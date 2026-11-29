@@ -241,7 +241,7 @@
     {
       "id": "shot_0_13",
       "prompt": "Continuing in the shadowy room, the camera holds a close-up as a lean dangerous East Asian woman in her 30s with sharp cold eyes, pale skin, and sleek dark hair injects a clear vaccine vial into her bare upper arm while tapping her smartphone screen to confirm a massive bank balance deposit, accompanied by liquid syringe sound and digital screen chimes, as the woman speaks in a cold businesslike female voice: 「那我們說好的酬勞」 immediately after, the officer's voice replies over speakerphone: 「放心 我已經先匯一半過去了 妳查一下戶頭 完事了再給另一半」 immediately after, the woman smirks with greedy delight and mutters: 「哼 老狐狸 算了 殺人越貨 速戰速決 哎喲 這可真是大手筆 軍方的活 給錢真不是開玩笑 這種大單子再來兩筆就能退休了」",
-      "duration": 9,
+      "duration": 13,
       "dialog": "「那我們說好的酬勞……」 / 「放心，我已經先匯一半過去了。妳查一下戶頭，完事了再給另一半。」 / 「哼，老狐狸。算了，殺人越貨，速戰速決……哎喲，這可真是大手筆……軍方的活，給錢真不是開玩笑！這種大單子再來兩筆就能退休了。」",
       "ref_ids": [
         "ref_female_assassin",
@@ -375,7 +375,7 @@
     {
       "id": "shot_0_26",
       "prompt": "Continuing inside the sedan cabin on the jammed bridge, the camera holds a medium close-up as an athletic East Asian woman in her late 20s with short tousled black hair, sharp determined eyes, strong jawline, and sun-kissed skin answers a ringing phone call from Colonel Floss and holds her smartphone out the window in video call mode, accompanied by blaring traffic horns and phone chimes, as a middle-aged male officer's voice greets over speakerphone: 「嘿喲 泰洛伊上士 我的大姑娘 休假順利嗎」 immediately after, the woman retorts sharply: 「佛羅斯上校 我轉視訊通話 你看看外面 老狐狸 難怪你叫我來這裡」 immediately after, the officer laughs over speakerphone: 「哈哈哈 我們的大姑娘真幽默 竟然特地排了休假來體驗塞車 等等進城別忘了先幫我買恐龍背包啊 哈哈哈哈 那你慢慢塞 我就不打擾你休假了」 immediately after, the woman yells angrily before being cut off: 「欸靠 老不修 你給我」",
-      "duration": 9,
+      "duration": 16,
       "dialog": "「嘿喲～～～泰洛伊上士～我的大姑娘～休假順利嗎？」 / 「佛羅斯上校……我轉視訊通話，你看看外面。老狐狸～難怪你叫我來這裡！」 / 「哈哈哈！我們的大姑娘真幽默！竟然特地排了休假來體驗塞車。等等進城別忘了先幫我買恐龍背包啊！哈哈哈哈！那你慢慢塞，我就不打擾你休假了。」 / 「欸靠！老不修～你給我——」",
       "ref_ids": [
         "ref_troy",
