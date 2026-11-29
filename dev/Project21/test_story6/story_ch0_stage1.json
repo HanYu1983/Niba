@@ -1,0 +1,1805 @@
+[
+  {
+    "id": "SEG_CH0_001",
+    "source_text": "「一群菜雞！死老百姓！」操場上，一名體格壯碩的軍官對著長長的行軍隊伍扯開嗓子吆喝，聲音如雷鳴般刺耳，「跑起來！還敢掉隊啊？沒睡飽嗎？不想休假了是不是！」",
+    "location": {
+      "place_name": "軍營操場",
+      "environment_lighting": "清晨晴朗日光，開闊泥土操場與遠處軍營建築"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧、面容粗暴的中年軍官",
+        "outfit_accessories": "深色軍裝制服、軍靴，手提手電筒與講話器姿態",
+        "physical_emotional_state": "面色鐵青、張口怒吼、氣勢洶湧"
+      },
+      {
+        "character_id": "Recruits",
+        "base_profile": "一群身形各異的新兵隊伍",
+        "outfit_accessories": "標準迷彩迷彩訓練服、背著迷彩戰術包",
+        "physical_emotional_state": "氣喘吁吁、大汗淋漓、艱難跑步"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Recruits",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "一群菜雞！死老百姓！跑起來！還敢掉隊啊？沒睡飽嗎？不想休假了是不是！"
+      },
+      {
+        "actor": "Recruits",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "沿著操場跑道維持陣形長跑，腳步沉重慌亂"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_002",
+    "source_text": "操場正中央，幾名工兵正圍繞著一名穿上外骨骼裝甲的技術員，神色凝重的調整著複雜的液壓管線。「好，試試看。」其中一人拍了拍手，示意操作員啟動機械臂。",
+    "location": {
+      "place_name": "軍營操場中央測試區",
+      "environment_lighting": "清晨日光，機械裝甲金屬質感反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Exoskeleton Technician",
+        "base_profile": "年輕身形精壯的裝甲操作員",
+        "outfit_accessories": "身穿滿布液壓管線與金屬關節的全套外骨骼裝甲",
+        "physical_emotional_state": "神情專注嚴肅，神經緊張"
+      },
+      {
+        "character_id": "Engineers",
+        "base_profile": "數名經驗豐富的軍事工兵",
+        "outfit_accessories": "工作連身服、配戴維修工具腰帶與手套",
+        "physical_emotional_state": "神色凝重，圍繞著裝甲緊密切監控管線"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Engineers",
+        "target": "Exoskeleton Technician",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "好，試試看。"
+      },
+      {
+        "actor": "Engineers",
+        "target": "Exoskeleton Technician",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "拍拍雙手並做出啟動機械臂的手勢"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_003",
+    "source_text": "一陣刺耳的金屬摩擦與馬達轟鳴聲驟然響起，巨大的金屬外殼彷彿注入了生命，精準抓起特製的大口徑步槍，指向百米外的靶心。砰——！砰——！砰——！那機械手臂就像擁有自律神經，自動定位、穩定擊發。三發子彈精準在靶紙正中央炸開，落點重合。",
+    "location": {
+      "place_name": "軍營操場靶場區",
+      "environment_lighting": "清晨日光，槍口發射時帶有煙霧與微光亮點"
+    },
+    "participant_states": [
+      {
+        "character_id": "Exoskeleton Technician",
+        "base_profile": "年輕身形精壯的裝甲操作員",
+        "outfit_accessories": "全套金屬外骨骼裝甲，機械臂緊握特製大口徑步槍",
+        "physical_emotional_state": "姿態極其平穩，機械臂震動後迅速鎖定"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Exoskeleton Technician",
+        "target": "Target Board",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "外骨骼機械臂自動定位抬高步槍，三連發擊中百米外的靶紙正中心"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_004",
+    "source_text": "一旁觀看的上校放下望遠鏡，臉上露出滿意的笑容，「嗯，真不錯。這新玩具把菜雞都變成戰神。」他轉向操作員，語氣帶著慣有的粗獷調侃：「以後你就穿著這玩意上廁所吧！哈哈哈哈！」",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服，手持雙筒軍用望遠鏡",
+        "physical_emotional_state": "嘴角上揚，露出一臉粗暴滿意的笑容"
+      },
+      {
+        "character_id": "Exoskeleton Technician",
+        "base_profile": "年輕裝甲操作員",
+        "outfit_accessories": "全套金屬外骨骼裝甲",
+        "physical_emotional_state": "站立於靶場前方"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Exoskeleton Technician",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "放下望遠鏡，露出滿意笑容並轉身面向操作員"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Exoskeleton Technician",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嗯，真不錯。這新玩具把菜雞都變成戰神。以後你就穿著這玩意上廁所吧！哈哈哈哈！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_005",
+    "source_text": "「上校。」笑聲未落，身後傳來一聲清脆且平穩的嗓音，「這是休長假的假單，請您批准。」女子將假單遞到上校面前。",
+    "location": {
+      "place_name": "軍營操場觀測台後方",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾、身姿筆挺健碩的女性軍人",
+        "outfit_accessories": "合身軍裝長褲與軍襯衫，手持紙質假單",
+        "physical_emotional_state": "眼神清澈平穩，神色從容"
+      },
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "笑聲驟停，轉頭看向身後"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "上校。這是休長假的假單，請您批准。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙手將紙質假單遞到佛羅斯上校眼前"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_006",
+    "source_text": "他回過頭，挑了挑眉，「哎喲，我們的大姑娘要休長假了？妳這是打算直接休到退伍嗎？」他接過假單，從口袋摸出鋼筆流利地簽了名。",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服，一手持鋼筆，一手拿假單",
+        "physical_emotional_state": "眉頭挑起，帶著調侃笑容"
+      },
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人",
+        "outfit_accessories": "合身軍裝",
+        "physical_emotional_state": "筆直站立"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哎喲，我們的大姑娘要休長假了？妳這是打算直接休到退伍嗎？"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "接過假單，從上衣口袋抽出鋼筆在假單上快速簽名"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_007",
+    "source_text": "「是啊。把積假一次用完，回來剛好領退伍令。」女子盤著高高的馬尾，軍姿筆挺，語氣中帶著一絲藏不住的興奮。「不過……還沒想好要去哪裡玩呢。」她伸手接回假單，微微瞇起眼，思緒已經飄向了營區外的世界。",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人",
+        "outfit_accessories": "合身軍裝，手持簽署好的假單",
+        "physical_emotional_state": "嘴角含笑，眼神充滿期待與興奮，微微瞇眼遠眺"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "是啊。把積假一次用完，回來剛好領退伍令。不過……還沒想好要去哪裡玩呢。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伸手接回假單收好，雙眼微微瞇起看向營區外遠處"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_008",
+    "source_text": "「這樣啊……那去一趟艾伯塔市怎麼樣？」上校彈了一個響指，語氣熱絡的提議：「那可是有名的恐龍之都，發現的化石數量全球之冠，一年一度的恐龍嘉年華也差不多要開始了。」",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "表情熱絡，神色熱情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "右拇指與中指用力彈出一個清脆的響指"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這樣啊……那去一趟艾伯塔市怎麼樣？那可是有名的恐龍之都，發現的化石數量全球之冠，一年一度的恐龍嘉年華也差不多要開始了。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_009",
+    "source_text": "「喔……我對死掉的骨頭並不是那麼感興趣。」她收起假單，摸著下巴嘀咕著，「不過嘉年華的熱鬧倒是值得一看。」",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人",
+        "outfit_accessories": "合身軍裝",
+        "physical_emotional_state": "手摸下巴，若有所思嘀咕"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "喔……我對死掉的骨頭並不是那麼感興趣。不過嘉年華的熱鬧倒是值得一看。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "將假單摺疊放入口袋，抬手撫摸下巴進行思考"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_010",
+    "source_text": "「那就這麼決定了！」上校拍了拍她的肩膀，比出一個讚的手勢，「記得，幫我帶個土產回來——綠色的暴龍造型背包！」",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "興奮爽朗，大笑拍肩"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伸手拍拍泰洛伊的肩膀，並對她豎起大拇指比讚"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那就這麼決定了！記得，幫我帶個土產回來——綠色的暴龍造型背包！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_011",
+    "source_text": "「嘖，你這是在私事公辦啊。」女子忍不住吐槽，嘴角卻掛著笑意，「行行行，幫你帶。我這就去收行李。」",
+    "location": {
+      "place_name": "軍營操場觀測台",
+      "environment_lighting": "清晨日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人",
+        "outfit_accessories": "合身軍裝",
+        "physical_emotional_state": "輕笑、嘴角上揚帶有調侃意味"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嘖，你這是在私事公辦啊。行行行，幫你帶。我這就去收行李。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_012",
+    "source_text": "她轉身往寢室的方向走去，步履輕快。在她背後，上校看著她離去的背影，臉上的笑容逐漸變得複雜陰沉…",
+    "location": {
+      "place_name": "軍營通路",
+      "environment_lighting": "清晨日光，上校臉部陰影漸濃"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人背影",
+        "outfit_accessories": "合身軍裝",
+        "physical_emotional_state": "步伐輕快走遠"
+      },
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "身材高大魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "嘴角笑容消失，眼神轉為冷酷陰沉與複雜"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "轉身邁著輕快的腳步向宿舍走去"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "凝視泰洛伊離去的背影，面部笑容逐漸收斂變為陰冷凝重"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_013",
+    "source_text": "深夜———「嗯——就位了嗎？」沙發上的男子聲音低沉，帶著一種不容置疑的厚度。他面容略顯老態，但寬闊的肩膀將軍服撐得緊繃，像是一頭隨時準備撲殺的精壯猛獸。他悠閒晃動著杯中的冰塊，對著電話下達指令：「很好，直接投入。完事後趕緊撤，別讓人看見了。」",
+    "location": {
+      "place_name": "高級軍官私人書房/奢華客廳",
+      "environment_lighting": "深夜昏暗暖黃燈光，沙發區陰影重重"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "寬肩魁梧、略顯老態的中年軍官",
+        "outfit_accessories": "深色軍裝制服，一手持智慧型手機，一手握著裝有冰塊的威士忌酒杯",
+        "physical_emotional_state": "姿態悠閒沉穩，眼神冷酷威嚴"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Phone Contact",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "悠閒晃動威士忌酒杯中的冰塊，冰塊撞擊發出清脆聲響"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Phone Contact",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嗯——就位了嗎？很好，直接投入。完事後趕緊撤，別讓人看見了。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_014",
+    "source_text": "男子嘴邊露出詭異的笑容，似乎在策劃一場不可告人的行動。隨著電話掛斷，數百公里外的水庫上方，兩名身著防護服的人員合力將一具腐敗乾枯的屍體拋入水庫中。",
+    "location": {
+      "place_name": "遠離市區的偏遠水庫堤壩",
+      "environment_lighting": "深夜漆黑無光，僅有防護人員的手電筒強光與水面倒影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Bio-Hazard Workers",
+        "base_profile": "兩名防護人員",
+        "outfit_accessories": "全套白色厚重生物防護服、防毒面具、頭頂手電筒",
+        "physical_emotional_state": "動作迅速僵硬，合力抬著包裹乾屍的袋子"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Bio-Hazard Workers",
+        "target": "Reservoir Water",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "合力將一具腐敗乾枯的人體遺骸拋入深黑的水庫湖水中"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_015",
+    "source_text": "穿著軍服的男子隨即撥通了另一組號碼。片刻後，電話另一頭傳來低沉且冷冽的女性聲音：「上校，我等你的電話一整天了。可以出發了嗎？」",
+    "location": {
+      "place_name": "高級軍官私人書房 / 雇傭兵整備室",
+      "environment_lighting": "雙分割畫面或遠端視訊：一方為深夜書房昏暗暖光，另一方為冷色金屬光澤"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "寬肩魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服，耳邊貼著手機",
+        "physical_emotional_state": "神色自若冷靜"
+      },
+      {
+        "character_id": "Female Mercenary",
+        "base_profile": "冷酷利落的女性僱傭兵",
+        "outfit_accessories": "黑色緊身戰術裝備，正在整備武器",
+        "physical_emotional_state": "語調冷冽，眼神肅殺"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Female Mercenary",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "按動手機螢幕撥通加密電話"
+      },
+      {
+        "actor": "Female Mercenary",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "上校，我等你的電話一整天了。可以出發了嗎？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_016",
+    "source_text": "「可以了。」男子一邊悠閒喝著酒，一邊囑咐道：「記得注射疫苗，一會那些傢伙瘋起來可是六親不認。找到目標就直接下手，別跟他廢話。存貨有多少全帶出來。」",
+    "location": {
+      "place_name": "高級軍官私人書房",
+      "environment_lighting": "深夜昏暗暖光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "寬肩魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服，手持酒杯慢飲",
+        "physical_emotional_state": "眼神狠辣冷酷"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Female Mercenary",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "舉杯抿了一口威士忌"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Female Mercenary",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "可以了。記得注射疫苗，一會那些傢伙瘋起來可是六親不認。找到目標就直接下手，別跟他廢話。存貨有多少全帶出來。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_017",
+    "source_text": "電話那頭傳來一陣金屬刀具的摩擦聲：「那我們說好的酬勞……」",
+    "location": {
+      "place_name": "僱傭兵整備室",
+      "environment_lighting": "金屬冷光與燈光反影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Female Mercenary",
+        "base_profile": "冷酷女性僱傭兵",
+        "outfit_accessories": "黑色戰術背心，手持軍用戰術刀",
+        "physical_emotional_state": "專注地用磨刀石拔抽戰術刀"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Female Mercenary",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "抽拔並擦拭鋒利的戰術金屬刀具，發出金屬摩擦聲"
+      },
+      {
+        "actor": "Female Mercenary",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那我們說好的酬勞……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_018",
+    "source_text": "「放心，我已經先匯一半過去了。妳查一下戶頭，完事了再給另一半。」不等對方回應，他俐落切斷通話，似乎不願意透露更多訊息。",
+    "location": {
+      "place_name": "高級軍官私人書房",
+      "environment_lighting": "深夜昏暗暖光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "寬肩魁梧的中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "果斷嚴肅，毫不拖泥帶水"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Female Mercenary",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "放心，我已經先匯一半過去了。妳查一下戶頭，完事了再給另一半。"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Female Mercenary",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "拇指果斷點擊螢幕紅鍵切斷電話"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_019",
+    "source_text": "「哼，老狐狸。」女子一邊整理著裝備，一邊將那管疫苗打進手臂。她嘴邊喃喃抱怨著，一邊滑著手機螢幕，確認帳戶裡的金額：「算了，殺人越貨，速戰速決……哎喲，這可真是大手筆……」",
+    "location": {
+      "place_name": "僱傭兵整備室",
+      "environment_lighting": "冷白螢光燈"
+    },
+    "participant_states": [
+      {
+        "character_id": "Female Mercenary",
+        "base_profile": "身形矯健的女性僱傭兵",
+        "outfit_accessories": "黑色緊身戰鬥服、槍套、針筒注射器、智慧型手機",
+        "physical_emotional_state": "嘴角上揚帶有貪婪興奮笑容"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Female Mercenary",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哼，老狐狸。"
+      },
+      {
+        "actor": "Female Mercenary",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "將疫苗針筒推進左手臂肌肉，隨後滑動手機查看銀行帳戶"
+      },
+      {
+        "actor": "Female Mercenary",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "算了，殺人越貨，速戰速決……哎喲，這可真是大手筆……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_020",
+    "source_text": "她看著那一串令人屏息的零，嘴邊露出壓抑不住的笑容：「軍方的活，給錢真不是開玩笑！這種大單子再來兩筆就能退休了。」幾分鐘後，她已整裝完畢。換上一身黑色緊身戰鬥服，跨上摩托車。引擎的轟鳴聲劃破夜色，朝著艾伯塔市的方向疾馳而去……",
+    "location": {
+      "place_name": "整備室外的暗巷與夜間公路",
+      "environment_lighting": "漆黑夜色，摩托車頭燈發出刺眼強光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Female Mercenary",
+        "base_profile": "身形矯健女性僱傭兵",
+        "outfit_accessories": "黑色全覆式戰術頭盔、黑色緊身皮質戰鬥服，騎乘重型戰術摩托車",
+        "physical_emotional_state": "神情狂熱殺氣騰騰"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Female Mercenary",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "軍方的活，給錢真不是開玩笑！這種大單子再來兩筆就能退休了。"
+      },
+      {
+        "actor": "Female Mercenary",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "戴上戰術頭盔，催動摩托車油門狂飆入夜色公路"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_021",
+    "source_text": "艾伯塔市中心———百層摩天大樓。奢華的俱樂部頂層，空氣中瀰漫著昂貴的雪茄味與粉色迷幻的燈光。舞者與服務生端著名貴紅酒穿梭其間，一群西裝筆挺的社會精英正低聲交談，臉上的笑意隱藏在酒杯後。",
+    "location": {
+      "place_name": "摩天大樓頂層奢華私人俱樂部",
+      "environment_lighting": "粉紫色霓虹迷幻燈光，晶瑩剔透的水晶吊燈與雪茄煙霧繞"
+    },
+    "participant_states": [
+      {
+        "character_id": "Elite Guests",
+        "base_profile": "一群西裝革履的上流社會男女",
+        "outfit_accessories": "高檔客製化西裝、晚禮服、手持紅酒杯與雪茄",
+        "physical_emotional_state": "優雅得意、面帶驕傲輕蔑笑容"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Elite Guests",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "穿過舞池低頭交談，端著紅酒杯優雅碰杯"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_022",
+    "source_text": "「看到沒？哥們！我也搶到門票了。」一名男子秀出手機螢幕裡閃爍藍光的二維碼，語氣中難掩得意。",
+    "location": {
+      "place_name": "摩天大樓頂層俱樂部酒吧吧台",
+      "environment_lighting": "迷幻霓虹燈光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Young Elite Zhuang",
+        "base_profile": "年輕梳著油頭的富二代男子",
+        "outfit_accessories": "高檔名牌西裝外套、名表，手持顯示藍色二維碼的手機",
+        "physical_emotional_state": "眉飛色舞、極其炫耀得意"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Young Elite Zhuang",
+        "target": "Elite Peers",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "高高舉起智慧型手機，展示螢幕上閃爍發光的動態二維碼"
+      },
+      {
+        "actor": "Young Elite Zhuang",
+        "target": "Elite Peers",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "看到沒？哥們！我也搶到門票了。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_023",
+    "source_text": "「哎呀，小莊真有本事！」周圍的人一陣簇擁，眼神中滿是羨慕。「噓——低調點，這可是上流社會的秘密。」他壓低聲音，隨即爆發出一陣低促的笑聲：「哈哈哈哈，底層那些牛馬真是可憐，還在為房貸車貸拼命。」",
+    "location": {
+      "place_name": "摩天大樓頂層俱樂部吧台",
+      "environment_lighting": "迷幻霓虹燈光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Young Elite Zhuang",
+        "base_profile": "油頭富二代男子",
+        "outfit_accessories": "名牌西裝",
+        "physical_emotional_state": "手指放唇邊做出噓聲，傲慢放聲嘲笑"
+      },
+      {
+        "character_id": "Elite Peers",
+        "base_profile": "數名年輕富豪友人",
+        "outfit_accessories": "昂貴正裝",
+        "physical_emotional_state": "眼神中充滿羨慕簇擁著小莊"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Elite Peers",
+        "target": "Young Elite Zhuang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哎呀，小莊真有本事！"
+      },
+      {
+        "actor": "Young Elite Zhuang",
+        "target": "Elite Peers",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "噓——低調點，這可是上流社會的秘密。哈哈哈哈，底層那些牛馬真是可憐，還在為房貸車貸拼命。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_024",
+    "source_text": "角落裡，身材肥胖、叼著雪茄的楊董吐出一口煙霧，看著一旁唯唯諾諾的跟班:「小劉啊，兩天後方舟落成典禮，很多大人物會帶著家屬去劃位。我帶你走一趟，你把握機會去攀關係，看能不能也卡個位子。」楊董彈了彈菸灰，眼神中透著一股施捨般的傲慢。",
+    "location": {
+      "place_name": "俱樂部貴賓角落皮革沙發區",
+      "environment_lighting": "昏暗沉穩的雪茄煙霧與柔光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Chairman Yang",
+        "base_profile": "中年身材肥胖、滿臉橫肉的富商",
+        "outfit_accessories": "豪華寬鬆條紋西裝、金錶、嘴叼古巴雪茄",
+        "physical_emotional_state": "高高在上，眼神施捨傲慢"
+      },
+      {
+        "character_id": "Follower Liu",
+        "base_profile": "身材瘦弱身形微駝的青年跟班",
+        "outfit_accessories": "普通略顯拘謹的黑色西裝",
+        "physical_emotional_state": "唯唯諾諾，點頭哈腰"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Chairman Yang",
+        "target": "Follower Liu",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "吐出一大口濃密雪茄煙霧，手指彈了彈雪茄灰"
+      },
+      {
+        "actor": "Chairman Yang",
+        "target": "Follower Liu",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "小劉啊，兩天後方舟落成典禮，很多大人物會帶著家屬去劃位。我帶你走一趟，你把握機會去攀關係，看能不能也卡個位子。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_025",
+    "source_text": "「方舟？楊董，那是什麼？」他搔著頭，一臉疑惑，「這跟升遷有關係嗎？」",
+    "location": {
+      "place_name": "俱樂部貴賓角落皮革沙發區",
+      "environment_lighting": "昏暗暖光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Follower Liu",
+        "base_profile": "瘦弱青年跟班",
+        "outfit_accessories": "普通西裝",
+        "physical_emotional_state": "表情迷茫疑惑，手搔腦袋"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Follower Liu",
+        "target": "Chairman Yang",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "疑惑地搔著後腦勺"
+      },
+      {
+        "actor": "Follower Liu",
+        "target": "Chairman Yang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "方舟？楊董，那是什麼？這跟升遷有關係嗎？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_026",
+    "source_text": "「哼，傻小子。」楊董冷笑一聲，眼神看向窗外的萬家燈火，「那是給這座城市的精英階層打造的！應付未來可能發生的天災、海嘯或是全球疫情。總之，那是『上等人』的避難所。所以你啊，放聰明點，別說我沒照顧你。」",
+    "location": {
+      "place_name": "俱樂部落地窗旁",
+      "environment_lighting": "窗外繁華夜景燈火輝煌，室內反射暗影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Chairman Yang",
+        "base_profile": "肥胖中年富商",
+        "outfit_accessories": "豪華西裝、雪茄",
+        "physical_emotional_state": "冷笑、轉頭俯瞰窗外萬家燈火"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Chairman Yang",
+        "target": "Follower Liu",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "冷笑著轉頭凝視百層大樓窗外的夜景燈火"
+      },
+      {
+        "actor": "Chairman Yang",
+        "target": "Follower Liu",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哼，傻小子。那是給這座城市的精英階層打造的！應付未來可能發生的天災、海嘯或是全球疫情。總之，那是『上等人』的避難所。所以你啊，放聰明點，別說我沒照顧你。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_027",
+    "source_text": "「我的老天……」小劉驚訝得差點把杯中的威士忌噴出來，「那我可得好好把握機會了。」",
+    "location": {
+      "place_name": "俱樂部貴賓沙發區",
+      "environment_lighting": "昏暗燈光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Follower Liu",
+        "base_profile": "瘦弱跟班",
+        "outfit_accessories": "普通西裝，手拿酒杯",
+        "physical_emotional_state": "雙眼圓睜，極度震驚"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Follower Liu",
+        "target": "Chairman Yang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我的老天……那我可得好好把握機會了。"
+      },
+      {
+        "actor": "Follower Liu",
+        "target": "Chairman Yang",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "猛然咳嗽並小心翼翼握緊威士忌杯"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_028",
+    "source_text": "與此同時，樓下的平行世界。夜晚的街道一如往常嘈雜。擁擠的車流、改裝機車的噪音，以及無數低著頭、對周遭漠不關心的趕路人群。",
+    "location": {
+      "place_name": "摩天大樓下都市十字路口",
+      "environment_lighting": "繁華夜間街燈、汽車頭燈與霓虹招牌"
+    },
+    "participant_states": [
+      {
+        "character_id": "Pedestrians",
+        "base_profile": "熙熙攘攘的普通市民路人",
+        "outfit_accessories": "各式便服、拿著手機、背著便包",
+        "physical_emotional_state": "神情冷漠疲憊，低頭滑手機趕路"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Pedestrians",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "低頭專注滑手機，穿過繁忙斑馬線"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_029",
+    "source_text": "「碰——！」一聲悶雷般的撞擊聲劃破了街頭的喧囂。忙碌的行人紛紛停下腳步，視線轉向路口。一台外送機車被撞翻，肇事者壓在外送員身上，地面迅速滲出一片令人膽寒的暗紅血跡。",
+    "location": {
+      "place_name": "都市十字路口瀝青地面",
+      "environment_lighting": "街道夜燈，路面滲出暗紅色血跡反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Infected Driver",
+        "base_profile": "中等身材男子",
+        "outfit_accessories": "撕裂沾血的便服",
+        "physical_emotional_state": "肢體抽搐扭曲，趴壓在外送員身上"
+      },
+      {
+        "character_id": "Delivery Worker",
+        "base_profile": "青年外送員",
+        "outfit_accessories": "外送員制服與安全帽",
+        "physical_emotional_state": "倒在地上滿頭大汗痛苦呻吟"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Infected Driver",
+        "target": "Delivery Worker",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "車禍後發出沉悶撞擊聲，死死重壓在外送員身上"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_030",
+    "source_text": "「臥槽！快叫救護車！」「報警啊！先報警！」人群開始騷動，肇事駕駛搖晃著從地上爬起，那動作不像是受傷的生還者，更像是一頭剛甦醒的野獸。他對著衝上來幫忙的路人張口就咬，現場瞬間爆發出一陣驚恐的尖叫。",
+    "location": {
+      "place_name": "車禍現場周圍路口",
+      "environment_lighting": "夜晚街燈，警示紅光車燈"
+    },
+    "participant_states": [
+      {
+        "character_id": "Infected Driver",
+        "base_profile": "中等身材男子",
+        "outfit_accessories": "沾血破爛便服",
+        "physical_emotional_state": "雙眼通紅狂暴、僵硬搖晃站起，面部肌肉瘋狂抽搐"
+      },
+      {
+        "character_id": "Panicked Onlookers",
+        "base_profile": "數名驚恐路人",
+        "outfit_accessories": "普通市民便服",
+        "physical_emotional_state": "滿臉驚恐尖叫後退"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Panicked Onlookers",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "臥槽！快叫救護車！報警啊！先報警！"
+      },
+      {
+        "actor": "Infected Driver",
+        "target": "Panicked Onlookers",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "搖晃站起後猛然撲向衝過來的熱心路人，張開大口猛咬"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_031",
+    "source_text": "「啊啊啊啊！媽的！你咬我幹嘛！操！」被咬的人奮力掙脫，那名駕駛隨即盯上另一個目標，報警的民眾走避不及，被硬生生逮個正著。肇事駕駛對著他的脖子一口咬下，大半塊肌肉被扯下，動脈的鮮血在半空中劃出一道弧形的血跡，濺落在冰冷的柏油路上。",
+    "location": {
+      "place_name": "車禍現場柏油馬路",
+      "environment_lighting": "夜晚街燈，濺射在柏油路上的鮮紅血跡"
+    },
+    "participant_states": [
+      {
+        "character_id": "Infected Driver",
+        "base_profile": "狂暴感染駕駛",
+        "outfit_accessories": "沾血破爛便服",
+        "physical_emotional_state": "滿嘴鮮血肉屑，眼神殘暴空洞"
+      },
+      {
+        "character_id": "Bitten Victim",
+        "base_profile": "中年市民男子",
+        "outfit_accessories": "便服，拿著智慧型手機",
+        "physical_emotional_state": "脖子大出血，面部極度痛苦扭曲"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Bitten Victim",
+        "target": "Infected Driver",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "啊啊啊啊！媽的！你咬我幹嘛！操！"
+      },
+      {
+        "actor": "Infected Driver",
+        "target": "Bitten Victim",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "一口狠咬在對方的頸部，用力撕扯下一大塊肌肉，動脈鮮血噴濺"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_032",
+    "source_text": "「靠！這是吸毒吸瘋了嗎？」「壓住他！別讓他跑了！」混亂像瘟疫一樣擴散，現場交通瞬間癱瘓，刺耳的喇叭聲與慘叫聲交織在一起。一切似乎一如往常，混亂中帶著秩序，微妙的平衡著。",
+    "location": {
+      "place_name": "癱瘓的城市主幹道路口",
+      "environment_lighting": "閃爍的汽車車燈、紅綠燈與混亂夜色"
+    },
+    "participant_states": [
+      {
+        "character_id": "Crowd",
+        "base_profile": "圍觀與恐慌逃跑的大量市民",
+        "outfit_accessories": "日常服飾",
+        "physical_emotional_state": "驚慌失措逃跑或試圖推擠"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Crowd",
+        "target": "Infected Driver",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "靠！這是吸毒吸瘋了嗎？壓住他！別讓他跑了！"
+      },
+      {
+        "actor": "Crowd",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "現場人群推擠尖叫逃跑，車輛按響刺耳喇叭造成大堵車"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_033",
+    "source_text": "清晨，艾伯塔市。窗外下著綿密的細雨。少女看著父親換上整潔的研究袍，正低頭整理公事包，準備前往那個傳聞中的地下設施。她不悅的嘟著嘴，手指流利且快速的比劃著：（加班笨蛋！工作笨蛋！）",
+    "location": {
+      "place_name": "少女與父親的居家客廳",
+      "environment_lighting": "清晨綿密細雨，窗外灰色柔和晨光透入"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "約12-14歲、面容清秀的聾啞少女",
+        "outfit_accessories": "舒適居家服飾",
+        "physical_emotional_state": "嘟嘴不悅，眼神帶有埋怨嬌嗔"
+      },
+      {
+        "character_id": "Father",
+        "base_profile": "戴眼鏡、文質彬彬的中年研究員",
+        "outfit_accessories": "整潔白色的科研袍，手提黑色皮革公事包",
+        "physical_emotional_state": "溫和微笑，整理公事包"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Father",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "嘟著嘴，雙手指節靈活快速流利地比劃手語：（加班笨蛋！工作笨蛋！）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_034",
+    "source_text": "「哈哈，怎麼了？我的小寶貝。」男子停下動作，摸了摸少女的頭，笑著將一支全新的手機和行動電源塞進她手裡，「來，這個收好。這可是爸爸利用特權弄到的。裡面有我跟妳說過的那個避難所通行證，還有地圖和緊急逃生口，連那些大人物都不知道喔。」",
+    "location": {
+      "place_name": "居家客廳玄關處",
+      "environment_lighting": "清晨細雨柔光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Father",
+        "base_profile": "文質彬彬的中年研究員",
+        "outfit_accessories": "整潔研究袍，拿著全新智慧型手機與行動電源",
+        "physical_emotional_state": "滿臉寵溺驕傲的笑容"
+      },
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "居家服",
+        "physical_emotional_state": "微微愣住"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Father",
+        "target": "Kairong",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "溫柔撫摸凱蓉的頭髮，將全新的手機與行動電源塞入少女手中"
+      },
+      {
+        "actor": "Father",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哈哈，怎麼了？我的小寶貝。來，這個收好。這可是爸爸利用特權弄到的。裡面有我跟妳說過的那個避難所通行證，還有地圖和緊急逃生口，連那些大人物都不知道喔。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_035",
+    "source_text": "男子臉上洋溢著驕傲的笑容，似乎對自己參與建造的地下工程充滿信心。他一邊整理行李，一邊開心說到：「等落成典禮結束，爸爸馬上就趕回來陪妳。如果我真的加班太久，妳就順著地圖的路線，來我辦公的地方找我。」",
+    "location": {
+      "place_name": "居家客廳玄關",
+      "environment_lighting": "清晨細雨晨光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Father",
+        "base_profile": "中年研究員父親",
+        "outfit_accessories": "研究袍、提包",
+        "physical_emotional_state": "笑容燦爛自信"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Father",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "等落成典禮結束，爸爸馬上就趕回來陪妳。如果我真的加班太久，妳就順著地圖的路線，來我辦公的地方找我。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_036",
+    "source_text": "少女一邊聽著，一邊賭氣地將新手機接上充電。她的手語比劃得飛快：（笨蛋爸爸！絕對會黃牛！）",
+    "location": {
+      "place_name": "居家客廳充電座旁",
+      "environment_lighting": "清晨細雨晨光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀聾啞少女",
+        "outfit_accessories": "居家服，拿著智慧型手機與充電線",
+        "physical_emotional_state": "嘴唇微嘟賭氣神情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Father",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "將手機插上充電線，隨即靈活飛快地比劃手語"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Father",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "比劃手語：（笨蛋爸爸！絕對會黃牛！）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_037",
+    "source_text": "「哈哈哈，我的小寶貝生氣了。」出門前，他又回頭看了一眼，臉上的笑容在晨光中顯得格外燦爛，「好啦，這次絕對不黃牛。爸爸過兩天就回來。」語畢，他轉身關上門。計程車早已在路邊等候多時。",
+    "location": {
+      "place_name": "家門口與公寓外街道",
+      "environment_lighting": "清晨細雨，灰色天光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Father",
+        "base_profile": "中年研究員父親",
+        "outfit_accessories": "研究袍、黑色公事包",
+        "physical_emotional_state": "回頭溫馨燦爛大笑"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Father",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哈哈哈，我的小寶貝生氣了。好啦，這次絕對不黃牛。爸爸過兩天就回來。"
+      },
+      {
+        "actor": "Father",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "轉身輕輕關上房門，提著公事包步入雨中"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_038",
+    "source_text": "「客人，去哪？」司機透過照後鏡問道。男子指著手機螢幕上的一個座標，「這裡，那間舊書攤。」司機雖然覺得奇怪，但沒再多問。計程車緩緩駛離，輪胎壓過積水的聲音在空曠的街道顯得格外清晰。",
+    "location": {
+      "place_name": "黃色計程車車內",
+      "environment_lighting": "雨水劃過車窗玻離，車內後照鏡鏡像光影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Taxi Driver",
+        "base_profile": "中年計程車司機",
+        "outfit_accessories": "便服、看著後照鏡",
+        "physical_emotional_state": "神情帶有一絲疑惑"
+      },
+      {
+        "character_id": "Father",
+        "base_profile": "研究員父親",
+        "outfit_accessories": "研究袍，手持顯示座標的手機",
+        "physical_emotional_state": "冷靜肅穆"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Taxi Driver",
+        "target": "Father",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "客人，去哪？"
+      },
+      {
+        "actor": "Father",
+        "target": "Taxi Driver",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這裡，那間舊書攤。"
+      },
+      {
+        "actor": "Father",
+        "target": "Taxi Driver",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "將手機螢幕上的衛星座標展示給後照鏡中的司機看"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_039",
+    "source_text": "清晨的街道一如往常。忙碌的行人撐著傘、低頭趕路，對周遭的一切漠不關心。手機螢幕上的新聞正播報著前一晚的「駕駛瘋狂咬人事件」，但大多數人只是隨手滑過，沒人在意。雨水正順著屋簷匯入排水系統。那是這座城市，最後一個平凡的早晨。",
+    "location": {
+      "place_name": "雨中艾伯塔市街道",
+      "environment_lighting": "清晨細雨濛濛，積水倒映街道新聞大螢幕"
+    },
+    "participant_states": [
+      {
+        "character_id": "Commuters",
+        "base_profile": "撐傘趕路的市民路人",
+        "outfit_accessories": "雨傘、雨衣、手持手機",
+        "physical_emotional_state": "冷漠滑過螢幕上的狂犬咬人新聞"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Commuters",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "撐傘在雨中行走，拇指快速滑過新聞畫面冷漠忽略"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_040",
+    "source_text": "叭————————————！刺耳的喇叭聲迴盪在四周，長長的車陣將橋面擠得水洩不通，連機車騎士都無法找到空隙穿越。進城的車隊、打算出城的當地居民，全都擠在了這一段路上。往外移動的人群各個神色緊張，貌似在逃避著什麼。「握了個……這都什麼跟什麼？」看著眼前完全沒打算移動的車潮和人潮，駕駛座上的女子忍不住抱怨，「什麼鬼度假勝地？這是塞車聖地吧？」",
+    "location": {
+      "place_name": "跨河大橋雙向車道",
+      "environment_lighting": "正午強烈陽光，幾近癱瘓的擁擠車流與金屬反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾、身形健碩的女性軍人",
+        "outfit_accessories": "便服戰術背心，坐在汽車駕駛座握著方向盤",
+        "physical_emotional_state": "面露極度煩躁躁怒神色"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "握了個……這都什麼跟什麼？什麼鬼度假勝地？這是塞車聖地吧？"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Traffic Jam",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "用力拍打方向盤，看向前方完全不動的車陣"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_041",
+    "source_text": "嘟嚕嚕——嘟嚕嚕——一陣手機鈴聲響起，她不耐煩的接起電話。「嘿喲～～～泰洛伊上士～我的大姑娘～休假順利嗎？」電話那頭，是那熟悉的問候。",
+    "location": {
+      "place_name": "泰洛伊車內與遠端軍官辦公室",
+      "environment_lighting": "正午車內強光 / 遠端辦公室昏暗暖光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "便服戰術背心，手拿響起的手機",
+        "physical_emotional_state": "不耐煩地接聽"
+      },
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "魁梧中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "聲音調侃歡快"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "皺眉劃開手機接聽鍵"
+      },
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嘿喲～～～泰洛伊上士～我的大姑娘～休假順利嗎？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_042",
+    "source_text": "「佛羅斯上校……我轉視訊通話，你看看外面。」泰洛伊將手機轉到視訊模式，伸出車窗外。「老狐狸～難怪你叫我來這裡！」",
+    "location": {
+      "place_name": "車內駕駛座與塞車公路橋面",
+      "environment_lighting": "正午陽光刺眼"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "便服戰術背心，手持手機伸出車窗外",
+        "physical_emotional_state": "眉頭深鎖，惱怒抱怨"
+      },
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "魁梧中年軍官",
+        "outfit_accessories": "軍裝制服（螢幕像素化呈現）",
+        "physical_emotional_state": "顯示於手機畫面中笑意盈盈"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "佛羅斯上校……我轉視訊通話，你看看外面。老狐狸～難怪你叫我來這裡！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "點擊手機轉為視訊鏡頭，並將手臂伸出車窗對準龐大塞車車潮"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_043",
+    "source_text": "「哈哈哈！我們的大姑娘真幽默！竟然特地排了休假來體驗塞車。」電話那頭像是算準了會塞車，一副理所當然的語氣接著調侃：「等等進城別忘了先幫我買恐龍背包啊！哈哈哈哈！那你慢慢塞，我就不打擾你休假了。」「欸靠！老不修～你給我——」",
+    "location": {
+      "place_name": "車內駕駛座",
+      "environment_lighting": "正午陽光刺眼"
+    },
+    "participant_states": [
+      {
+        "character_id": "Colonel Floss",
+        "base_profile": "魁梧中年軍官",
+        "outfit_accessories": "軍裝制服",
+        "physical_emotional_state": "笑聲粗獷大快人心"
+      },
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "怒不可遏正欲破口大罵"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Colonel Floss",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "哈哈哈！我們的大姑娘真幽默！竟然特地排了休假來體驗塞車。等等進城別忘了先幫我買恐龍背包啊！哈哈哈哈！那你慢慢塞，我就不打擾你休假了。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Colonel Floss",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "欸靠！老不修～你給我——"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_044",
+    "source_text": "轟—————————！她正想吐槽回去，橋下突然傳來一陣巨大的爆炸聲。接著是第二聲、第三聲……隨著一連串的爆炸，橋面開始劇烈晃動、路面應聲斷裂。湧動的人群和車輛順著斷裂的橋面滑落，重重砸在底部的河床上。喧鬧聲在瞬間被撕心裂肺的慘叫聲取代。",
+    "location": {
+      "place_name": "斷裂的跨河大橋與河床",
+      "environment_lighting": "爆炸火光竄起、濃煙滾滾、碎石與滾落車輛"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，身在翻滾車內",
+        "physical_emotional_state": "震驚恐懼，失重翻滾"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Bridge Explosion",
+        "target": "Teroi's Car",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "橋樑結構發生連續巨響爆炸，橋面斷裂崩塌，無數車輛墮入河床"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_045",
+    "source_text": "「我……靠……」泰洛伊的車子在經歷了一連串瘋狂的翻滾後，最終側翻傾倒，歪斜的躺在運河岸邊的碎石地上。四周瀰漫著汽油味與焦味，空氣沉重得讓人窒息。",
+    "location": {
+      "place_name": "運河岸邊碎石地側翻車內",
+      "environment_lighting": "黑煙濃密，汽油味焦味瀰漫"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心沾有灰塵汽油漬",
+        "physical_emotional_state": "頭暈目眩，氣喘吁吁痛苦咒罵"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我……靠……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_046",
+    "source_text": "「什麼鬼……」她忍著劇烈的暈眩，掙扎著解開安全帶。身體失去支撐後重重撞在車頂上，她調整姿勢，整個人狼狽的翻了半圈才將身體回正。變形的車廂像個鐵籠將她困在其中，門框因撞擊嚴重卡死，連一絲縫隙都推不開。",
+    "location": {
+      "place_name": "側翻變形車廂內部",
+      "environment_lighting": "昏暗狹窄，擋風玻璃碎裂成蛛網狀"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "面露痛苦暈眩，手解安全帶狼狽調整姿勢"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "解開卡住的安全帶，跌落撞擊車頂後靈巧翻身回正"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "什麼鬼……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_047",
+    "source_text": "「沒受傷……真是幸運……啊不對，是真他媽倒楣！」泰洛伊一邊檢查四肢的活動度，一邊對著變形的儀表板小聲咒罵，「等我回去，一定要罵死那死老頭！嗯……那是什麽東西？」",
+    "location": {
+      "place_name": "變形車廂內視角",
+      "environment_lighting": "透過蛛網狀擋風玻璃透入的光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "摸索檢查四肢關節，隨後目光凝重鎖定窗外"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "沒受傷……真是幸運……啊不對，是真他媽倒楣！等我回去，一定要罵死那死老頭！嗯……那是什麽東西？"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Window View",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "準備舉腳踢玻璃時，目光猛然停滯並盯向擋風玻璃裂縫外"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_048",
+    "source_text": "她本想踢碎裂成蛛網狀的擋風玻璃逃生，卻在舉腳的瞬間，透過玻璃裂痕看到了不遠處的駭人景象——一名渾身是血的男子在地上艱難爬行，口中發出微弱且絕望的呼救聲。而在那男子身後，一道人影正伴隨尖銳嚎叫迅速逼近。",
+    "location": {
+      "place_name": "車外河床碎石地",
+      "environment_lighting": "正午陽光照射，地上一片血跡與焦黑廢墟"
+    },
+    "participant_states": [
+      {
+        "character_id": "Injured Male Victim",
+        "base_profile": "渾身受傷男子",
+        "outfit_accessories": "沾滿血跡撕裂的衣物",
+        "physical_emotional_state": "絕望爬行、面露慘白痛苦"
+      },
+      {
+        "character_id": "Feral Infected Creature",
+        "base_profile": "皮膚呈灰紫色腐爛的人影",
+        "outfit_accessories": "破爛衣物",
+        "physical_emotional_state": "眼神充血狂暴，四肢迅速狂奔"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Injured Male Victim",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "拖著流血的雙腿在碎石地絕望艱難往前爬行"
+      },
+      {
+        "actor": "Feral Infected Creature",
+        "target": "Injured Male Victim",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伴隨著尖銳咆哮聲，以野獸姿態迅速逼近爬行男子"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_049",
+    "source_text": "那人影……早已看不出人類的模樣。他身上的衣服嚴重磨損，裸露出的皮膚呈現腐爛的灰紫色，身上布滿了觸目驚心的外傷。有些傷口又大又深，甚至能隱約看見翻出的內臟與蠕動的組織。然而，他卻彷彿感覺不到任何疼痛，雙眼充血，直勾勾盯著眼前的男子。",
+    "location": {
+      "place_name": "河床廢墟特寫鏡頭",
+      "environment_lighting": "正午陽光直射，顯露腐爛肌理與翻出內臟的細節"
+    },
+    "participant_states": [
+      {
+        "character_id": "Feral Infected Creature",
+        "base_profile": "灰紫色腐爛肌膚的人形怪物",
+        "outfit_accessories": "破爛掛在身上的衣條",
+        "physical_emotional_state": "無痛覺感、雙眼通紅充血、傷口可見翻出組織"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Feral Infected Creature",
+        "target": "Injured Male Victim",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "歪著頭、通紅雙眼死死盯著眼前的爬行男子"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_050",
+    "source_text": "他移動速度異常迅速，完全不像是一個重傷者該有的反應。靠近目標後，他立刻俯下身，對著男子的背部張口就咬。「啊啊啊啊啊——————！」悽慘的哀嚎聲刺破了河谷的死寂。怪物瘋狂撕扯，將男子背部肌肉一塊塊扯下、吞嚥，動作充滿了原始的飢渴。直到整條脊椎血淋淋裸露在外，那怪人才停止吞噬，緩緩起身。",
+    "location": {
+      "place_name": "河床廢墟死寂區域",
+      "environment_lighting": "正午強光，血淋淋脊椎骨反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Feral Infected Creature",
+        "base_profile": "灰紫色腐爛感染者",
+        "outfit_accessories": "滿嘴滿面殘留鮮血肉碎",
+        "physical_emotional_state": "原始飢渴、嘴角狂暴撕咬"
+      },
+      {
+        "character_id": "Injured Male Victim",
+        "base_profile": "趴地男子",
+        "outfit_accessories": "背部衣物被完全撕裂",
+        "physical_emotional_state": "背部肌肉被啃光、脊椎裸露在外死亡"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Injured Male Victim",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "啊啊啊啊啊——————！"
+      },
+      {
+        "actor": "Feral Infected Creature",
+        "target": "Injured Male Victim",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "俯身死死咬住男子背部瘋狂撕扯吞噬肌肉，直到裸露血淋淋脊椎後緩緩起身"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_051",
+    "source_text": "「媽的……這都什麼跟什麼？狂犬病？神經病？」泰洛伊屏住呼吸，軍人的本能讓她迅速壓低身體。救人？這情況根本是送死。她冷靜看向後車廂，目光落在那個被固定住的長形包裹上，喃喃自語：「幸好把祖傳的不鏽鋼棍帶來了。等等可以派上用場。」",
+    "location": {
+      "place_name": "變形車廂內部與後座視角",
+      "environment_lighting": "車內狹窄陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，看向後座固定包裹",
+        "physical_emotional_state": "冷靜警惕、壓低姿態屏住呼吸"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "媽的……這都什麼跟什麼？狂犬病？神經病？幸好把祖傳的不鏽鋼棍帶來了。等等可以派上用場。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Backseat Parcel",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "迅速降低身體避開窗外視線，目光鎖定後座被固定的長形包裹"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_052",
+    "source_text": "「嚎——————」一聲淒厲的嚎叫，硬生生將她的注意力拉回殘酷的現實。方才那個被撕掉大半個身體、理應必死無疑的男子，此時竟在地上緩緩爬了起來。他的皮膚在短短幾秒內失去了所有血色，呈現出死人皮膚的灰白。他張開嘴，喉嚨裡發出了與剛才那怪物如出一轍的野獸低吼。男子空洞的眼神環伺著四周，毫無生氣，隨即僵硬的轉動肢體，跟上了前一個怪人的腳步，朝著遠方尖叫聲起伏的源頭狂奔而去。",
+    "location": {
+      "place_name": "河床廢墟血跡地段",
+      "environment_lighting": "正午陽光，灰白死人皮膚"
+    },
+    "participant_states": [
+      {
+        "character_id": "Newly Infected Male",
+        "base_profile": "皮膚呈灰白色的新轉化感染者",
+        "outfit_accessories": "背部脊椎暴露、撕裂沾血衣物",
+        "physical_emotional_state": "眼神空洞僵硬，口發野獸低吼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Newly Infected Male",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "皮膚轉為死灰，四肢僵硬爬起，歪頭發出咆哮後向遠處狂奔"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_053",
+    "source_text": "「武器……」泰洛伊看傻了眼，大腦像是當機了半晌才找回思考能力。她轉向後座，將打包的行李拆開，「棍子……還有水、隨身醫療包。馬的！沒想到會在這種地方用上這玩意！搞屁啊！就不能讓我好好休個假嗎！」",
+    "location": {
+      "place_name": "側翻車廂內部",
+      "environment_lighting": "車內陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，拆開長形包裹取出不鏽鋼長棍與戰術包",
+        "physical_emotional_state": "憤怒取代驚恐，雙眼發狠"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "武器……棍子……還有水、隨身醫療包。馬的！沒想到會在這種地方用上這玩意！搞屁啊！就不能讓我好好休個假嗎！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Luggage",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "快速拆開包裹取出厚重的不鏽鋼長棍與醫療水包塞入戰術背包"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_054",
+    "source_text": "「準備好了——哈啊！！」確認怪人走遠後，泰洛伊深吸一口氣，一腳狠狠踢向早已龜裂的擋風玻璃。碎玻璃如雨點般飛濺，她靈巧的從變形的車廂中鑽了出來，雙腳重新踏在乾枯的河床上。",
+    "location": {
+      "place_name": "車頭擋風玻璃處與車外河床",
+      "environment_lighting": "正午強光，玻璃碎屑四飛閃爍"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "便服戰術背心、背著戰術背包、手握厚重不鏽鋼棍",
+        "physical_emotional_state": "眼神凌厲果斷，身手敏捷"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Windshield",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "準備好了——哈啊！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Windshield",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "深吸一口氣後一腳猛力踢碎擋風玻璃，順勢敏捷地鑽出車廂踏立於河床"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH0_055",
+    "source_text": "「好了……冷靜。先想辦法回到橋上。這鬼地方老娘一秒都不想待了！去你的恐龍包！」她抓緊了那根厚實的不鏽鋼棍，棍身在正午的陽光下透著冷冽的銀光。她沿著河岸探路，警惕觀察著四周的廢墟，一邊思索著要如何爬回那段斷裂的橋面。在泰洛伊眼前，整座艾伯塔市依然平靜，似乎與斷橋是兩個世界…——地獄已悄然降臨——",
+    "location": {
+      "place_name": "運河河岸碎石廢墟與遠處艾伯塔市天際線",
+      "environment_lighting": "正午陽光直射，不鏽鋼棍閃爍冷冽銀光，遠方城市一片安詳對比"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "高馬尾女性軍人",
+        "outfit_accessories": "便服戰術背心、戰術背包、右握厚重不鏽鋼長棍",
+        "physical_emotional_state": "眼神冷酷高度警惕，戒備地環視四周"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "好了……冷靜。先想辦法回到橋上。這鬼地方老娘一秒都不想待了！去你的恐龍包！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Surrounding Ruins",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "握緊銀色不鏽鋼長棍，警惕觀察四周廢墟並沿著河岸緩步探路"
+      }
+    ]
+  }
+]

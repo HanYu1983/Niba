@@ -1,0 +1,544 @@
+{
+  "references": [
+    {
+      "id": "ref_char_teroi",
+      "type": "character",
+      "prompt": "a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail, sharp resolute eyes, high cheekbones, clear almond eyes, and a slender muscular frame"
+    },
+    {
+      "id": "ref_char_infected_water_attackers",
+      "type": "character",
+      "prompt": "a group of rabid infected drowning survivors with pale gray discolored skin, bulging bloodshot eyes, torn wet clothes, and violent biting movements"
+    },
+    {
+      "id": "ref_char_injured_man",
+      "type": "character",
+      "prompt": "a middle-aged East Asian male civilian with a pale agonizing face, cold sweat, and crushed bloody lower legs below knees"
+    },
+    {
+      "id": "ref_char_zombie_man",
+      "type": "character",
+      "prompt": "an infected middle-aged male with pale gray skin, blood-red eyes, dark purple pulsating veins, and a shattered jaw dripping blood"
+    },
+    {
+      "id": "ref_char_dead_zombie_man",
+      "type": "character",
+      "prompt": "the bludgeoned corpse of an infected male with a crushed skull and motionless limp limbs"
+    },
+    {
+      "id": "ref_char_kairong",
+      "type": "character",
+      "prompt": "a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build"
+    },
+    {
+      "id": "ref_prop_steel_pipe",
+      "type": "prop",
+      "prompt": "a heavy cylindrical silver stainless steel pipe weapon with cold metallic sheen"
+    },
+    {
+      "id": "ref_prop_tactical_backpack",
+      "type": "prop",
+      "prompt": "a heavy olive green tactical backpack with military MOLLE webbing straps and side pockets"
+    },
+    {
+      "id": "ref_prop_medical_kit",
+      "type": "prop",
+      "prompt": "a compact green fabric tactical medical kit pouch with white cross symbol, tourniquet band, and bandage rolls"
+    },
+    {
+      "id": "ref_prop_combat_knife",
+      "type": "prop",
+      "prompt": "a tactical military combat knife with sharp stainless steel blade and textured black rubber grip"
+    },
+    {
+      "id": "ref_prop_rex_backpack",
+      "type": "prop",
+      "prompt": "a giant vibrant green metal-structured tyrannosaurus rex backpack suit with a zip-up hollow dinosaur head helmet, mechanical exoskeleton frame, cooling tubes, and thick thighs"
+    },
+    {
+      "id": "ref_env_riverbank_grass",
+      "type": "environment",
+      "prompt": "a grassy slope along a wide urban riverbank under scorching noon sunlight"
+    },
+    {
+      "id": "ref_env_river_waterfront",
+      "type": "environment",
+      "prompt": "a murky canal water edge with muddy shoreline, floating debris, and distant city bridge structures"
+    },
+    {
+      "id": "ref_env_riverbank_gravel_path",
+      "type": "environment",
+      "prompt": "a narrow gravel embankment path running between dense tree thickets and canal waters under bright sun"
+    },
+    {
+      "id": "ref_env_riverbank_thicket",
+      "type": "environment",
+      "prompt": "the edge of dense green bushes and overgrown riverbank thicket with muddy soil and shadows"
+    },
+    {
+      "id": "ref_env_open_riverbank",
+      "type": "environment",
+      "prompt": "a scorching open riverbank mudflat with no shade, cracked mud, and baking midday sun"
+    },
+    {
+      "id": "ref_env_grounded_ship_exterior",
+      "type": "environment",
+      "prompt": "a desolate muddy riverbank with a stranded rusted steel fishing vessel hull towering three stories high"
+    },
+    {
+      "id": "ref_env_ship_lower_deck",
+      "type": "environment",
+      "prompt": "a dim, damp, tilting lower interior corridor of a grounded steel fishing vessel with rusted metallic walls and water puddles"
+    },
+    {
+      "id": "ref_env_ship_upper_corridor",
+      "type": "environment",
+      "prompt": "a narrow tilted wooden corridor on the upper deck of a grounded ship leading to a captain room wooden door with sunbeams piercing dusty windows"
+    },
+    {
+      "id": "ref_env_captain_room",
+      "type": "environment",
+      "prompt": "a tilting ship captain room with weathered wood paneling, scattered debris, desiccated captain corpse, and a white plastic bathroom door"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_ch1_001",
+      "duration": 6,
+      "dialog": "這場騷動蔓延得也太快了吧！",
+      "ref_ids": [
+        "ref_env_riverbank_grass",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe",
+        "ref_prop_tactical_backpack"
+      ],
+      "prompt": "On a grassy slope along an urban riverbank under scorching noon sunlight, the camera pans into a medium close-up shot, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail wearing a tactical vest and carrying an olive green tactical backpack while holding a heavy cylindrical silver steel pipe, wiping sweat from her forehead while looking toward distantly burning urban skyline, accompanied by distant tire squeals, crash thuds, and scorching wind, as the female soldier winces with an annoyed expression while speaking in a grumbling stressed female voice: 「這場騷動蔓延得也太快了吧」"
+    },
+    {
+      "id": "shot_ch1_002",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_river_waterfront",
+        "ref_char_teroi",
+        "ref_char_infected_water_attackers"
+      ],
+      "prompt": "Along murky canal waters edge under bright midday sun, the camera holds a wide tracking shot, showing rabid infected drowning survivors with pale gray discolored skin and torn wet clothes thrashing violently in water while biting swimming civilians near muddy shoreline as a tough athletic female soldier in tactical vest watches alertly from embankment, accompanied by water splashing, gasping chokes, and horrific gurgling screams."
+    },
+    {
+      "id": "shot_ch1_003",
+      "duration": 5,
+      "dialog": "握槽……還好我落地的點靠近岸邊。",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Along a gravel riverbank path, the camera captures a medium shot, showing a female soldier with a sleek dark ponytail clutching her silver stainless steel pipe tighter while quickening her steps along gravel, accompanied by gravel crunch footfalls and wind, as she sighs with relief speaking in a low calm female voice: 「握槽 還好我落地的點靠近岸邊」"
+    },
+    {
+      "id": "shot_ch1_004",
+      "duration": 7,
+      "dialog": "看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。",
+      "ref_ids": [
+        "ref_env_riverbank_thicket",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Near dense green bushes bordering the riverbank, the camera frames a medium close-up, showing a female soldier with a dark ponytail stepping cautiously while observing distant infected chaos, her eyes calculating threat factors, accompanied by rustling leaf sounds, as her internal voiceover narration echoes in a cold analytical female voice: 「看來是某種未知的疾病 會產生強烈攻擊性 而且具備傳染性」"
+    },
+    {
+      "id": "shot_ch1_005",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbank_thicket",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Along a narrow muddy riverbank path between thick green bushes and canal water, the camera tracks in a steady medium shot, showing a female soldier in tactical vest moving with tense athletic grace, her eyes darting between dark bush shadows and water edge, accompanied by foliage rustles and gentle water lap audio."
+    },
+    {
+      "id": "shot_ch1_006",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Across an open sun-baked riverbank mudflat under blinding midday heat, the camera pulls back into a high-angle wide shot, showing a single female soldier with a dark ponytail holding a steel pipe as her small circular shadow stays beneath her feet on cracked mud, surrounded by vast empty river flats, accompanied by harsh cicada buzz and hot wind."
+    },
+    {
+      "id": "shot_ch1_007",
+      "duration": 6,
+      "dialog": "救……救命……有……有人嗎……",
+      "ref_ids": [
+        "ref_env_riverbank_thicket",
+        "ref_char_teroi",
+        "ref_char_injured_man",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "At the edge of dense riverbank bushes, the camera frames a medium shot, showing a pale middle-aged male civilian with mud-stained clothes crawling agonizingly out of bushes while a female soldier in tactical vest halts instantly with narrowed alert eyes, accompanied by painful groans and dragging mud sounds, as the crawling male civilian groans in a weak rasping male voice: 「救 救命 有 有人嗎」"
+    },
+    {
+      "id": "shot_ch1_008",
+      "duration": 7,
+      "dialog": "欸！老兄！小聲點！／臥槽！你這什麼情形……",
+      "ref_ids": [
+        "ref_env_riverbank_thicket",
+        "ref_char_teroi",
+        "ref_char_injured_man",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Beside muddy bush soil, the camera captures a medium two-shot, showing a female soldier setting down her steel pipe and crouching quickly to drag the crawling male civilian out of bushes by his arms, accompanied by rustling leaves and gasps, as the female soldier puts a finger to her lips whispering urgently in a sharp female voice: 「欸 老兄 小聲點」 immediately after seeing his mangled legs, she gasps in shock adding: 「臥槽 你這什麼情形」"
+    },
+    {
+      "id": "shot_ch1_009",
+      "duration": 7,
+      "dialog": "車……車子翻了……我的腳被捲進去……",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_injured_man",
+        "ref_char_teroi"
+      ],
+      "prompt": "On the open riverbank mud, the camera focuses in a close-up shot, showing a middle-aged male civilian lying on back with pale sweat-beaded face pointing back toward bus wreck while his lower legs below knees are crushed in bloody mud, accompanied by heavy painful breathing, as he stammers in a trembling pained male voice: 「車 車子翻了 我的腳被捲進去」"
+    },
+    {
+      "id": "shot_ch1_010",
+      "duration": 7,
+      "dialog": "你有被咬嗎？會有點痛，你忍一下。／嗚、嗚恩恩恩！！",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_char_injured_man",
+        "ref_prop_medical_kit"
+      ],
+      "prompt": "On muddy riverbank soil, the camera captures a dynamic medium shot, showing a female soldier opening a tactical medical kit pouch and pulling out a black tourniquet band to wrap around the male civilian's upper thigh, accompanied by zipper unfastening and fabric pull, as the female soldier speaks in a professional stern female voice: 「你有被咬嗎 會有點痛 你忍一下」 immediately after tightening strap, the male civilian twitches violently groaning in an agonizing muffled male cry: 「嗚 嗚恩恩恩」"
+    },
+    {
+      "id": "shot_ch1_011",
+      "duration": 7,
+      "dialog": "沒有……我沒被咬……那些怪胎……牠們到處都是……",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_injured_man",
+        "ref_char_teroi"
+      ],
+      "prompt": "On riverbank mud, the camera frames a close-up on the middle-aged male civilian's trembling face with cold sweat dripping, as a black tourniquet is cinched tight on his thigh, accompanied by heavy raspy gasps, as the male civilian shakes his head frantically speaking in a trembling traumatized male voice: 「沒有 我沒被咬 那些怪胎 牠們到處都是」"
+    },
+    {
+      "id": "shot_ch1_012",
+      "duration": 8,
+      "dialog": "行了！撐著點，我帶你去醫院。／那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_char_injured_man",
+        "ref_prop_steel_pipe",
+        "ref_prop_tactical_backpack"
+      ],
+      "prompt": "On open riverbank mud, the camera captures a medium shot, showing a female soldier slinging her tactical backpack to front chest, tucking steel pipe into side strap, and hoisting the injured male civilian onto her back in piggyback carry, accompanied by heavy grunt and gear clatter, as the female soldier speaks resolutely in a tough supportive female voice: 「行了 撐著點 我帶你去醫院／那接下來要麻煩你指路了 老兄 我是遊客 這城市我一點都不熟」"
+    },
+    {
+      "id": "shot_ch1_013",
+      "duration": 7,
+      "dialog": "欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_injured_man",
+        "ref_prop_tactical_backpack"
+      ],
+      "prompt": "Along a steep gravel riverbank path with no stairs, the camera tracks beside a female soldier sweating heavily while carrying a heavy civilian male on her back, panting under midday heat, accompanied by heavy staggering footsteps and sweat drops, as the female soldier turns her head asking in a puzzled exhausted female voice: 「欸 老兄 怎麼跟你說的不一樣啊 還要走多遠 欸」"
+    },
+    {
+      "id": "shot_ch1_014",
+      "duration": 6,
+      "dialog": "欸！？你別急著死啊！先跟我說怎麼離開這裡啊！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_injured_man"
+      ],
+      "prompt": "Along the gravel riverbank path, the camera moves into a close-up shot, showing a female soldier turning back to see the male civilian's head slumping lifelessly over her shoulder, his skin turning dead gray in seconds, accompanied by ominous low hums, as the female soldier panics slightly shouting in an urgent shocked female voice: 「欸 你別急著死啊 先跟我說怎麼離開這裡啊」"
+    },
+    {
+      "id": "shot_ch1_015",
+      "duration": 6,
+      "dialog": "嚎——啊————！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man"
+      ],
+      "prompt": "Along the gravel path, the camera captures a dramatic medium close-up, as the male civilian on her back abruptly opens blood-red eyes with dark purple veins pulsing across neck, violently clutching the female soldier's shoulders and snapping jaws toward her neck, accompanied by snapping teeth sound, as the infected man roars violently in a ferocious rabid male roar: 「嚎 啊」"
+    },
+    {
+      "id": "shot_ch1_016",
+      "duration": 6,
+      "dialog": "喝啊！！！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man"
+      ],
+      "prompt": "On the gravel riverbank path, the camera frames an intense action medium shot, as the female soldier reacts with military instinct, tilting her head back violently and slamming a powerful backward headbutt directly into the infected man's mouth, shattering several teeth with blood spray while claw marks tear into her shoulders, accompanied by bone crunch and teeth flying clatter, as the female soldier screams in a fierce combat female shout: 「喝啊」"
+    },
+    {
+      "id": "shot_ch1_017",
+      "duration": 6,
+      "dialog": "喝！哈！！赫啊！！！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man"
+      ],
+      "prompt": "On gravel path mud, the camera tracks a fast close-up action sequence, as the female soldier executes rapid headbutt strikes and shoulder twists to loosen the grip of the infected man, smashing his lower jaw to bloody pulp, accompanied by heavy blunt impacts and flesh tearing, as the female soldier grunts fiercely in rapid female combat shouts: 「喝 哈 赫啊」"
+    },
+    {
+      "id": "shot_ch1_018",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man",
+        "ref_prop_combat_knife"
+      ],
+      "prompt": "On the riverbank gravel path, the camera captures a swift action medium shot, showing a female soldier unsheathing a tactical combat knife from belt with reverse grip, slicing off the infected man's left thumb to break his shoulder grip and slamming him heavily onto gravel mud, accompanied by knife blade swoosh, severed bone slice, and heavy body thud onto gravel."
+    },
+    {
+      "id": "shot_ch1_019",
+      "duration": 7,
+      "dialog": "當老娘吃素的是吧！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man",
+        "ref_prop_combat_knife"
+      ],
+      "prompt": "On the muddy riverbank path, the camera captures a low-angle action close-up, showing a female soldier with ruthless fury pinning the infected man on ground and driving the steel blade of combat knife downward directly through his skull top, accompanied by knife plunging squelch, as the female soldier roars furiously in a ruthless fierce female voice: 「當老娘吃素的是吧」"
+    },
+    {
+      "id": "shot_ch1_020",
+      "duration": 6,
+      "dialog": "再來！再來！",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_zombie_man",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On the gravel riverbank path, the camera frames a dynamic action shot as the female soldier pulls out her heavy cylindrical silver steel pipe from backpack and strikes downward relentlessly onto the thrashing infected head, accompanied by metallic pipe impacts and bone crushing sound, as she yells fiercely in a ruthless aggressive female voice: 「再來 再來」"
+    },
+    {
+      "id": "shot_ch1_021",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_dead_zombie_man",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On the blood-splattered gravel path, the camera captures a gory medium close-up action shot, showing a female soldier swinging a blood-stained silver steel pipe in rapid succession until the infected head is bludgeoned into quiet gore on gravel, accompanied by heavy thuds and liquid gore splatter."
+    },
+    {
+      "id": "shot_ch1_022",
+      "duration": 6,
+      "dialog": "真他媽難搞！腦袋中刀都還死不透……",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On the gravel path beside bludgeoned corpse, the camera pushes into a medium close-up, showing a female soldier in tactical vest resting hands on knees while panting heavily, wiping sweat and blood off her neck with a bloody sleeve, accompanied by heavy rasping panting, as she curses in a tired gritty female voice: 「真他媽難搞 腦袋中刀都還死不透」"
+    },
+    {
+      "id": "shot_ch1_023",
+      "duration": 6,
+      "dialog": "嘖……還好沒被咬到。",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi"
+      ],
+      "prompt": "On the gravel riverbank path, the camera captures a tight close-up on the female soldier looking down at her shoulders where claw marks have torn through tactical vest, revealing bleeding scratch wounds on skin without teeth marks, accompanied by quiet wind rustle, as she sighs with relief in a low pained female voice: 「嘖 還好沒被咬到」"
+    },
+    {
+      "id": "shot_ch1_024",
+      "duration": 6,
+      "dialog": "看來今天……可能會餓肚子啊。",
+      "ref_ids": [
+        "ref_env_riverbank_thicket",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Near open riverbank thickets under hot sun, the camera tracks beside a female soldier carrying her backpack and holding steel pipe while quickening pace as distant screeching roars echo across river, accompanied by distant creature roars and cicadas, as she mutters humorously in a dry weary female voice: 「看來今天 可能會餓肚子啊」"
+    },
+    {
+      "id": "shot_ch1_025",
+      "duration": 7,
+      "dialog": "王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_prop_tactical_backpack"
+      ],
+      "prompt": "Along the gravel embankment, the camera captures a medium shot of a female soldier walking briskly under baking sun while mentally auditing remaining food, water, and stamina in backpack, accompanied by crunching gravel footfalls, as her internal voiceover narration vents furiously in a sharp annoyed female voice: 「王八蛋 這可不是那種拿著無限子彈 不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊」"
+    },
+    {
+      "id": "shot_ch1_026",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_dead_zombie_man"
+      ],
+      "prompt": "Back at the muddy combat site on gravel path, the camera frames a medium shot, showing a female soldier crouching beside the motionless bludgeoned male corpse, holding her nose against foul odor while turning over corpse limbs to inspect skin, accompanied by fly buzzing and mud squelches."
+    },
+    {
+      "id": "shot_ch1_027",
+      "duration": 7,
+      "dialog": "好傢伙……這小子真的沒說謊，他沒被咬。／沒傷口……所以說不只是要小心被咬，還有其他傳染途徑？",
+      "ref_ids": [
+        "ref_env_riverbank_gravel_path",
+        "ref_char_teroi",
+        "ref_char_dead_zombie_man"
+      ],
+      "prompt": "Beside the bludgeoned corpse on gravel mud, the camera focuses in a close-up shot, showing a female soldier examining every inch of unbitten skin on corpse legs and arms, finding zero bite marks, accompanied by fly buzzing, as she speaks thoughtfully in a serious analytical female voice: 「好傢伙 這小子真的沒說謊 他沒被咬」 immediately after, her brow furrows in grim realization as she adds: 「沒傷口 所以說不只是要小心被咬 還有其他傳染途徑」"
+    },
+    {
+      "id": "shot_ch1_028",
+      "duration": 7,
+      "dialog": "早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Standing on open riverbank mudflat looking toward distant city skyline, the camera frames a medium close-up, showing a female soldier standing up and hoisting her steel pipe over shoulder with a regretful sigh, accompanied by river wind, as she speaks in a self-deprecating dry female voice: 「早知道當初就去考醫官了 總之 盡量避免非必要的交戰吧」"
+    },
+    {
+      "id": "shot_ch1_029",
+      "duration": 6,
+      "dialog": "這是怎麼回事……",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi"
+      ],
+      "prompt": "On windless riverbank mudflat under noon sun, the camera moves into a tight close-up on the female soldier's ear twitching nervously as distant screams hundreds of meters away sound unnaturally clear directly beside her head, accompanied by amplified ringing audio, as she mutters in a bewildered alarmed female voice: 「這是怎麼回事」"
+    },
+    {
+      "id": "shot_ch1_030",
+      "duration": 7,
+      "dialog": "唔……好吵……閉嘴……",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On scorching riverbank ground, the camera captures a close-up shot, showing dark purple veins beginning to pulse across the female soldier's neck and temple as auditory overload causes agonizing head pain, forcing her to clutch her head, accompanied by piercing tinnitus ring, as she groans in a pained agonized female voice: 「唔 好吵 閉嘴」"
+    },
+    {
+      "id": "shot_ch1_031",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_prop_tactical_backpack"
+      ],
+      "prompt": "On cracked riverbank mud, the camera captures a wild action medium shot, showing a female soldier slinging off her tactical backpack frantically, dumping wrapped energy bars, bread, and chocolate onto ground and tearing packages open with ravenous frenzy, accompanied by plastic tearing and ravenous chewing."
+    },
+    {
+      "id": "shot_ch1_032",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi"
+      ],
+      "prompt": "On riverbank mud surrounded by empty food wrappers, the camera focuses in a close-up shot, showing a female soldier wiping breadcrumbs and chocolate off her lips with a trembling hand while her twitching ears remain alert like radar, accompanied by heavy swallowing and cicada buzz."
+    },
+    {
+      "id": "shot_ch1_033",
+      "duration": 7,
+      "dialog": "臥槽！",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi"
+      ],
+      "prompt": "On riverbank mud under noon sun, the camera holds a tight macro close-up on the female soldier's shoulder scratch wound where dark blue-purple web-like veins are actively spreading out across surrounding pale skin, accompanied by heartbeat thumping audio, as the female soldier's pupils dilate in horror while she gasps in a shocked terrified female voice: 「臥槽」"
+    },
+    {
+      "id": "shot_ch1_034",
+      "duration": 8,
+      "dialog": "操！操！操————！！！／媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi"
+      ],
+      "prompt": "On open riverbank mudflat, the camera captures a dramatic medium shot, showing a female soldier falling to her knees on mud while staring in utter panic at dark purple web-like veins spreading across both shoulders, punching mud furiously, accompanied by mud thuds, as she screams in furious rage: 「操 操 操」 immediately after, her voice breaks with despair as she adds in a trembling hopeless female voice: 「媽的 早知道就不救人了 我也會變成那種鬼樣子嗎」"
+    },
+    {
+      "id": "shot_ch1_035",
+      "duration": 7,
+      "dialog": "既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。",
+      "ref_ids": [
+        "ref_env_open_riverbank",
+        "ref_char_teroi",
+        "ref_prop_combat_knife",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On riverbank mud, the camera pushes into a close-up on the female soldier standing up from knees, her panic transforming into cold ruthless resolve as dark purple web-like veins pulse across both shoulders while she sheathes combat knife and tightens grip on steel pipe, accompanied by knife sheath click, as she speaks in a grim deadly female voice: 「既然要死 那就多拉幾個陪葬的 最後一刀 就留給我自己吧」"
+    },
+    {
+      "id": "shot_ch1_036",
+      "duration": 7,
+      "dialog": "好樣的……就從你開刀！",
+      "ref_ids": [
+        "ref_env_grounded_ship_exterior",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On riverbank mud near a stranded rusted steel fishing vessel hull towering three stories high, the camera frames a medium shot, showing a female soldier with dark purple web-like veins spreading across both shoulders looking up at the ship hull where faint metallic scratching echoes inside, accompanied by metallic hull scrapes, as she smirks ferociously speaking in a defiant aggressive female voice: 「好樣的 就從你開刀」"
+    },
+    {
+      "id": "shot_ch1_037",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_ship_lower_deck",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the dim, damp, tilting lower corridor of the grounded steel fishing vessel with rusted metallic walls and water puddles, the camera tracks in a medium shot, showing a female soldier with dark purple web-like veins across both shoulders ducking low as she enters ship deck holding her steel pipe, accompanied by wet boot squelches and dripping water in metal hold."
+    },
+    {
+      "id": "shot_ch1_038",
+      "duration": 7,
+      "dialog": "很好……一個都別想逃。來吧！老娘來超渡你啦！",
+      "ref_ids": [
+        "ref_env_ship_upper_corridor",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Along a narrow tilted wooden corridor on the upper deck of grounded ship leading toward a captain room wooden door under sunbeams, the camera tracks behind a female soldier with dark purple web-like veins across both shoulders stepping heavily up stairs gripping steel pipe, accompanied by wood floor creaks, as she shouts fiercely in a bloodthirsty confident female voice: 「很好 一個都別想逃 來吧 老娘來超渡你啦」"
+    },
+    {
+      "id": "shot_ch1_039",
+      "duration": 7,
+      "dialog": "午餐結束啦！小妞！看棒————！！",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_teroi",
+        "ref_char_kairong",
+        "ref_prop_steel_pipe",
+        "ref_prop_rex_backpack"
+      ],
+      "prompt": "Inside the tilting ship captain room with weathered wood paneling, the camera captures a dynamic action shot as the wooden captain room door is smashed to splinters by a violent kick, showing a tough athletic female soldier with dark purple web-like veins across both shoulders stepping inside wielding a heavy cylindrical silver steel pipe while a young East Asian teenage girl in a giant green dinosaur backpack suit with pale greyish-white bloodless hands kneels terrified by a corpse, accompanied by door explosion crash and wood splinter clatter, as the female soldier roars fiercely in a fierce confident female voice: 「午餐結束啦 小妞 看棒」"
+    }
+  ]
+}

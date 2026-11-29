@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "SEG_CH1_001",
+    "source_text": "唧——————砰！一陣尖銳的煞車聲從遠方城區傳來，緊接著是劇烈的碰撞聲與此起彼落的尖叫。「這場騷動蔓延得也太快了吧！」泰洛伊抱怨著，抹了一把額頭上的汗水。",
+    "location": {
+      "place_name": "艾伯塔市運河岸邊草地",
+      "environment_lighting": "正中午烈日曝曬，強光與刺眼金屬反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾、身材健碩的女性軍人",
+        "outfit_accessories": "便服戰術背心，背著戰術背包，手持厚重不鏽鋼棍",
+        "physical_emotional_state": "滿頭大汗，面露焦躁與煩躁表情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "抹去額頭上的汗水，轉頭看向遠方傳出煞車與碰撞聲的城區"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這場騷動蔓延得也太快了吧！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_002",
+    "source_text": "她轉頭看向河面，直到這時才注意到那些在大橋斷裂時落水的人。不少倖存者正拼命朝岸邊靠近，但其中混雜著許多已經失去血色的影子。那些人發出刺耳的嚎叫，在混濁的河水中對著周圍還沒上岸的人發動襲擊。水面上泛起一陣陣不自然的暗紅，隨即被湍急的河水沖散。",
+    "location": {
+      "place_name": "運河水面與沿岸灘頭",
+      "environment_lighting": "正午陽光直射，水面波光粼粼與暗紅血水"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁著高馬尾的女性軍人",
+        "outfit_accessories": "便服戰術背心，手持不鏽鋼棍",
+        "physical_emotional_state": "瞳孔微縮，警惕注視水面"
+      },
+      {
+        "character_id": "Infected Water Attackers",
+        "base_profile": "皮膚灰白發青的落水感染者",
+        "outfit_accessories": "殘破濕透的平民服飾",
+        "physical_emotional_state": "狂暴充血雙眼，瘋狂撕咬周圍落水平民"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Infected Water Attackers",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "轉頭凝視混濁河水中撕咬襲擊平民的灰白感染者"
+      },
+      {
+        "actor": "Infected Water Attackers",
+        "target": "Drowning Survivors",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "在混濁水中發出刺耳嚎叫，對著周圍求生平民發動狂暴撲咬"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_003",
+    "source_text": "「握槽……還好我落地的點靠近岸邊。」她一邊慶幸自己的運氣，一邊將手中的鐵棍握得更緊，加快了腳步。",
+    "location": {
+      "place_name": "運河河岸碎石路",
+      "environment_lighting": "正午炎熱日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "便服戰術背心，緊握不鏽鋼棍",
+        "physical_emotional_state": "暗自慶幸神情，眼神敏銳警惕"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "握槽……還好我落地的點靠近岸邊。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙手將手中的不鏽鋼棍握得更緊，在碎石路上加快腳步疾走"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_004",
+    "source_text": "「看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。」泰洛伊一邊沿著河岸移動，一邊在腦中回顧剛剛遭遇的情況，「看來絕對不能被咬到……」",
+    "location": {
+      "place_name": "運河河岸與樹叢交界處",
+      "environment_lighting": "強烈日光，茂密樹蔭下的陰影斑駁"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心與背部戰術背包",
+        "physical_emotional_state": "面色沉重，冷靜思考分析"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（看來絕對不能被咬到……）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_005",
+    "source_text": "兩旁茂密的樹叢不時傳出樹枝被撥動的沙沙聲，令她不自覺繃緊了神經，感覺隨時會有那種怪物從暗處衝出來。另一側是寬大的運河，河水裡的倖存者與怪物正不停往岸上擠，走水路逃生看來是完全不可能了。",
+    "location": {
+      "place_name": "夾在樹叢與運河之間的狹窄河岸",
+      "environment_lighting": "毒辣強烈日光，樹影抖動"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心，握緊不鏽鋼棍",
+        "physical_emotional_state": "肌肉緊繃，視線在樹叢與運河間迅速掃視"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Shrubbery & River",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "神經緊繃地快速環視發出沙沙異響的樹叢與擁擠的運河水面"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_006",
+    "source_text": "正中午的陽光在頭頂毒辣地照射著，腳下的影子縮成了一小圈。日光提供了絕佳的視野，卻也讓她在這片毫無遮蔽的河岸上無所遁形。",
+    "location": {
+      "place_name": "無遮蔽的開闊河岸灘頭",
+      "environment_lighting": "正中午頂光，毫無遮陰，光影對比強烈"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心、戰術背包、手握鋼棍",
+        "physical_emotional_state": "孤立無援感，腳下影子縮為一圈"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "站在熾熱頂光下孤身前行，影子縮至腳邊"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_007",
+    "source_text": "沙沙——沙沙——忽然間，前方的樹叢中爬出一個人影。泰洛伊停下腳步，警覺的瞇起眼觀察對方：膚色正常、不會嚎叫、表情充滿痛苦。「救……救命……」那人一邊爬著，一邊虛弱的喊著，「有……有人嗎……」",
+    "location": {
+      "place_name": "茂密樹叢邊緣泥地",
+      "environment_lighting": "頂光照射，樹叢陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心與鋼棍",
+        "physical_emotional_state": "警惕觀察，雙眼微瞇"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "膚色正常的中年男性平民",
+        "outfit_accessories": "沾滿爛泥的破舊衣服",
+        "physical_emotional_state": "面色慘白痛苦，在泥地上艱難爬行"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "停下腳步，警覺地瞇眼審視從樹叢中爬出的求救男人"
+      },
+      {
+        "actor": "Injured Man",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "救……救命……有……有人嗎……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_008",
+    "source_text": "「欸！老兄！小聲點！」泰洛伊舉起手，比出一個噤聲的手勢。她將鐵棍暫時放下，俯身抓著對方的雙手往外拖，「臥槽！你這什麼情形……」",
+    "location": {
+      "place_name": "樹叢旁泥地",
+      "environment_lighting": "陽光直射與樹蔭邊界"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心，鐵棍放於一旁",
+        "physical_emotional_state": "急切且震驚"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "爛泥污衣",
+        "physical_emotional_state": "極度虛弱，被拖拽移動"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "欸！老兄！小聲點！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "比出噤聲手勢，放下鐵棍並俯身抓緊男子雙手向樹叢外拖拽"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "臥槽！你這什麼情形……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_009",
+    "source_text": "將人拉出樹叢後，泰洛伊瞳孔驟縮。對方的膝蓋以下已是一片扭曲破碎的血肉，白森森的骨頭混在爛泥裡，一道長長的血痕從樹叢深處延伸至此，觸目驚心。「車……車子翻了……」他面無血色，嘴唇發白，聲音顫抖得幾乎聽不見，「我的腳被捲進去……」",
+    "location": {
+      "place_name": "開闊河岸泥地",
+      "environment_lighting": "正午強光，地面上顯眼的長條血痕"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "瞳孔劇烈收縮震驚"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "爛泥衣物",
+        "physical_emotional_state": "膝蓋以下雙腿粉碎性骨折肉爛，面無血色嘴唇發白"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "震撼地盯著男子膝蓋以下白骨露出的碎裂雙腿與泥地血痕"
+      },
+      {
+        "actor": "Injured Man",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "車……車子翻了……我的腳被捲進去……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_010",
+    "source_text": "「你有被咬嗎？」泰洛伊迅速打開隨身醫療包，翻出繃帶與止血帶:「會有點痛，你忍一下。」「嗚、嗚恩恩恩！！」",
+    "location": {
+      "place_name": "河岸碎石泥地",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心，手持急救包與止血帶",
+        "physical_emotional_state": "專業冷靜，動作迅捷"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "破爛血衣",
+        "physical_emotional_state": "劇痛抽搐，悶聲忍痛"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你有被咬嗎？會有點痛，你忍一下。"
+      },
+      {
+        "actor": "Injured Man",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嗚、嗚恩恩恩！！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_011",
+    "source_text": "泰洛伊手法極其純熟，將止血帶死死紮在那人的大腿根部。男人痛得全身抽搐，只能壓抑著聲音發出低沉的哀嚎。「沒有……我沒被咬……那些怪胎……牠們到處都是……」",
+    "location": {
+      "place_name": "河岸邊泥地",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "戰術背心，極其熟練地勒緊止血帶",
+        "physical_emotional_state": "神情專注俐落"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "大腿根部紮緊黑色止血帶",
+        "physical_emotional_state": "全身劇痛抽搐，冷汗直流"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "手法純熟地將止血帶狠狠拉緊綁死在男子大腿根部"
+      },
+      {
+        "actor": "Injured Man",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "沒有……我沒被咬……那些怪胎……牠們到處都是……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_012",
+    "source_text": "「行了！撐著點，我帶你去醫院。」泰洛伊俐落的完成止血，把鐵棍塞回背包側邊，並將背包調整到胸前，一把將受傷的男子揹在背上。「那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。」",
+    "location": {
+      "place_name": "河岸路邊",
+      "environment_lighting": "熾熱陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "背包胸前反背，鐵棍插在側邊，背負重傷男人",
+        "physical_emotional_state": "咬牙咬緊負重，堅毅帶路"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "雙腿包紮止血帶",
+        "physical_emotional_state": "虛弱趴在泰洛伊背上"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "行了！撐著點，我帶你去醫院。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "將背包改背胸前，一把將重傷男子扛起揹在背上"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_013",
+    "source_text": "負重行動讓泰洛伊體能消耗極大，速度明顯下降了不少。她背著受傷的男子，照著指示艱難的沿著河岸行走，卻遲遲看不到能通往上層街道的樓梯或是平緩斜坡。「欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？」",
+    "location": {
+      "place_name": "漫長且無梯步道的陡峭河岸",
+      "environment_lighting": "正午酷熱陽光，強烈曝曬"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "背著成年男子，胸前掛著戰術背包",
+        "physical_emotional_state": "汗流浹背，呼吸急促面露疑惑"
+      },
+      {
+        "character_id": "Injured Man",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "趴在泰洛伊背上",
+        "physical_emotional_state": "頭部無力垂落"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Injured Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_014",
+    "source_text": "她疑惑的轉頭詢問，卻驚覺對方的頭部頹然垂下，臉色在短短幾分鐘內已變得死灰。「欸！？你別急著死啊！先跟我說怎麼離開這裡啊！」她低聲叫喚著，試圖搖醒對方。男子似乎聽到了她的聲音一般，身體開始詭異且緩慢的扭動。",
+    "location": {
+      "place_name": "河岸路段",
+      "environment_lighting": "酷熱頂光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾的女性軍人",
+        "outfit_accessories": "背著男子",
+        "physical_emotional_state": "驚慌與焦急"
+      },
+      {
+        "character_id": "Infecting Man (Zombie)",
+        "base_profile": "中年男性平民",
+        "outfit_accessories": "雙腿包紮",
+        "physical_emotional_state": "臉色死灰，頭垂落後開始痙攣扭動"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Infecting Man (Zombie)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "欸！？你別急著死啊！先跟我說怎麼離開這裡啊！"
+      },
+      {
+        "actor": "Infecting Man (Zombie)",
+        "target": "Teroi",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "頭部頹然垂在泰洛伊肩頭，幾秒後全身開始發出詭異緩慢的肌肉抽搐與痙攣"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_015",
+    "source_text": "然後……「嚎——啊————！」背上的男子突然睜開眼睛，雙眼佈滿駭人的血絲。發出野獸般的嘶吼，雙手死死扣住泰洛伊肩膀，對準她的脖頸就要狠狠咬下！",
+    "location": {
+      "place_name": "河岸路段",
+      "environment_lighting": "正午直射光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "瞳孔震驚收縮"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "轉化為感染者的中年男性",
+        "outfit_accessories": "包扎殘腿",
+        "physical_emotional_state": "雙眼密佈恐怖血絲，張大血盆大口瘋狂撕咬"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Zombie Man",
+        "target": "Teroi",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嚎——啊————！"
+      },
+      {
+        "actor": "Zombie Man",
+        "target": "Teroi",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "雙手利爪死死扣入泰洛伊肩膀皮膚，張開大口朝泰洛伊脖子猛烈咬下"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_016",
+    "source_text": "「喝啊！！！」泰洛伊在千鈞一髮之際將頭拼命後仰，隨即一發剛猛的頭槌狠狠撞在對方的嘴部，巨大的衝擊力將那人的牙齒撞飛了數顆。但對方卻像感覺不到痛苦，指甲深陷進泰洛伊的肩膀裡，雙手依舊沒有鬆脫。",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "毒辣陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "肩膀處被爪子深深扣入抓破",
+        "physical_emotional_state": "極度狠勁爆發，神情凶悍"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "轉化感染者",
+        "outfit_accessories": "殘肢",
+        "physical_emotional_state": "嘴部遭猛烈重擊，數顆牙齒飛濺出，滿嘴鮮血"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "喝啊！！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "頭部極速後仰，以剛猛後腦勺/額頭猛烈反向撞擊背後怪物的嘴部，將其牙齒撞飛"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_017",
+    "source_text": "「喝！哈！！赫啊！！！」長年在軍中服役的她，面對這種近身纏鬥有著極其熟練的應對。泰洛伊利用身體的擺動，後仰的頭槌一下接著一下，每一下都精準命中對方的面門。沉悶的撞擊聲中，男子的下顎骨碎裂，一口牙齒被撞得稀爛。",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "凶狠搏殺，持續爆發力"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "轉化感染者",
+        "outfit_accessories": "血跡斑斑",
+        "physical_emotional_state": "下顎碎裂爛肉，牙齒全數被打飛"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "喝！哈！！赫啊！！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "連續用力擺動身體，瘋狂後仰頭槌重擊對方面門直至其下顎骨砸碎"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_018",
+    "source_text": "趁著對方頭部被撞歪的空隙，泰洛伊從腰間拔出軍用匕首，反手一揮，精準將男子左手的拇指削下。失去拇指的抓握力瞬間潰散。她看準時機，身體前傾發力，順勢將那頭怪物狠狠甩在地上。",
+    "location": {
+      "place_name": "河岸泥地路",
+      "environment_lighting": "正午強光，匕首金屬寒光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "手持反握軍用匕首，沾血戰術背心",
+        "physical_emotional_state": "眼神冷酷敏捷"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "轉化感染者",
+        "outfit_accessories": "左手拇指被切斷飛落",
+        "physical_emotional_state": "抓力潰散，被重重摔倒在地"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "拔出腰間軍用匕首反手一割切斷對方左手拇指，隨即身體前傾將怪物重摔在地"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_019",
+    "source_text": "「當老娘吃素的是吧！」泰洛伊怒吼一聲，反握匕首對準對方的頭頂一刀貫下。「扣咚——！」一聲悶響，鋒利的匕首從天靈蓋刺入，一路穿透顱底從下顎刺出。若是一般人早已必死無疑，但那男子竟像沒事一樣，雙手瘋狂抓撓，仍在劇烈掙扎。",
+    "location": {
+      "place_name": "河岸泥地",
+      "environment_lighting": "正午強光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，反握軍刀刺入對方頭頂",
+        "physical_emotional_state": "滿臉怒容，眼神狠戾"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "倒地轉化感染者",
+        "outfit_accessories": "頭頂至下顎貫穿一把軍用匕首",
+        "physical_emotional_state": "天靈蓋貫穿卻依然瘋狂抓撓掙扎"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "當老娘吃素的是吧！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "手起刀落將軍用匕首從怪物天靈蓋一刀刺穿至下顎"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_020",
+    "source_text": "「啪——！」沉重的撞擊聲再度響起。泰洛伊已在眨眼間抽出背後的不鏽鋼棍，對準對方的頭蓋骨全力敲下。她的動作乾淨俐落，眼神冷酷得沒有一絲猶豫。「再來！再來！」",
+    "location": {
+      "place_name": "河岸碎石泥地",
+      "environment_lighting": "陽光直射，金屬鋼棍殘影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "手持厚重不鏽鋼棍，沾滿血跡",
+        "physical_emotional_state": "眼神極度冷酷果斷"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "倒地感染者",
+        "outfit_accessories": "頭骨遭鋼棍重擊",
+        "physical_emotional_state": "頭蓋骨碎裂破開"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "再來！再來！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "抽出背後不鏽鋼棍，舉高全力對準怪物頭蓋骨猛力砸下"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_021",
+    "source_text": "啪——啪——啪——啪——！一連串沉重的重擊不斷落下。碎裂的骨片與灰白的腦漿順著傷口迸出，在不鏽鋼棍揮動的殘影中，牽出一道長長且黏稠的絲線。在將近二十次的暴力敲擊後，對方的頭部已變成一灘散碎的血花，抽動的四肢這才徹底停止掙扎。",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "陽光直射，血肉飛濺"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "雙手揮舞沾滿黏稠血肉與腦漿的鋼棍",
+        "physical_emotional_state": "瘋狂連續揮擊，殺氣騰騰"
+      },
+      {
+        "character_id": "Zombie Man",
+        "base_profile": "倒地感染者屍體",
+        "outfit_accessories": "頭部已被砸成稀爛血花腦漿",
+        "physical_emotional_state": "四肢最後一次抽動後徹底死寂"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "連續暴擊砸打對方頭部將近二十次，直至其頭顱徹底變成一灘碎爛血花與腦漿"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_022",
+    "source_text": "「呼——呼——」泰洛伊扶著膝蓋喘息，肺部像火燒一樣灼熱。她停下動作，用力擦掉脖子上的汗珠。「真他媽難搞！腦袋中刀都還死不透……」",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "正午酷熱頂光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "沾血戰術背心，手拿血跡鋼棍",
+        "physical_emotional_state": "雙手扶膝劇烈喘氣，熱汗流淌"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙手扶住膝蓋劇烈喘息，伸手粗暴擦去脖頸汗水"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "真他媽難搞！腦袋中刀都還死不透……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_023",
+    "source_text": "她調整了一下呼吸，將背包重新甩回背部。就在動作的瞬間，肩膀傳來一陣火辣辣的刺痛。她低下頭，看見兩邊肩膀上留下了幾道猙獰的抓痕，一小片皮膚被生生撕下，滲出點點血珠。「嘖……還好沒被咬到。」泰洛伊咬著牙，雖然嘴上慶幸，但心裡那股不安卻揮之不去。",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "正午陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心肩膀處撕裂，露出生撕爪痕傷口與鮮血",
+        "physical_emotional_state": "咬牙忍痛，眉頭緊鎖不安"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "低下頭凝視自己雙肩幾道破皮滲血的猙獰抓痕"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嘖……還好沒被咬到。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_024",
+    "source_text": "身後原本嘈雜的求救聲，正逐漸被非人嚎叫所取代。河岸邊的狀況正以肉眼可見的速度惡化，那些「東西」越來越多了。她加快了腳步。雖然想躲進旁邊茂密的樹叢中避暑，但一想到在視線受阻的草叢裡隨時可能被突襲，這種行為簡直跟自殺沒兩樣。「看來今天……可能會餓肚子啊。」",
+    "location": {
+      "place_name": "河岸邊狹窄空地",
+      "environment_lighting": "正午直射光與遠處混濁水氣"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "肩膀有抓痕滲血，手提鋼棍快步前行",
+        "physical_emotional_state": "警覺避開樹叢，步伐迅速"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "看來今天……可能會餓肚子啊。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Shrubbery",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "警惕瞥了一眼茂密樹叢後選擇繼續在河岸空地快步前進"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_025",
+    "source_text": "泰洛伊一邊趕路，腦袋裡卻像台高速運行的計算機，精確盤算著現有的籌碼：熱量、補給、飲水……在頭頂烈日的曝曬下，每走一步都是在消耗水分與耐力。(王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!)",
+    "location": {
+      "place_name": "河岸碎石路",
+      "environment_lighting": "正午毒辣陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "背著背包與手持鋼棍",
+        "physical_emotional_state": "眼神飛快計算分析，內心憤怒吐槽"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_026",
+    "source_text": "想到這裡，泰洛伊突然腳步一頓。她冒著可能被交戰聲引來怪物的風險，轉身朝那具被她砸爛的屍體走了回去。「嗯……」她蹲下身，忍著惡臭與血腥，開始仔細翻找這具屍體。除了那雙被車輪捲爛、血肉模糊的雙腳，以及被她親手砸爛的腦殼外，這名男子身上竟然完全沒有任何其他傷口。",
+    "location": {
+      "place_name": "之前的戰鬥現場泥地",
+      "environment_lighting": "正午強光，地面上崩飛的血肉與腦漿"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，蹲在血腥屍體旁",
+        "physical_emotional_state": "忍受惡臭，眼神專注縝密"
+      },
+      {
+        "character_id": "Dead Zombie Man",
+        "base_profile": "破碎的屍體",
+        "outfit_accessories": "頭部碎爛，雙腿捲爛血肉",
+        "physical_emotional_state": "無生命跡象"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Dead Zombie Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "蹲下身，忍著腥臭用手翻檢查屍體身上的每一處部位"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_027",
+    "source_text": "「好傢伙……這小子真的沒說謊，他沒被咬。」泰洛伊陷入了沉思。她甚至將屍體剝得一絲不掛，確認每一寸皮膚：沒有齒痕、沒有抓傷，但他卻病發轉化了。「沒傷口……所以說不只是要小心被咬，還有其他傳染途徑？」",
+    "location": {
+      "place_name": "戰鬥現場泥地",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "陷入深思，表情極度嚴肅"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "好傢伙……這小子真的沒說謊，他沒被咬。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "沒傷口……所以說不只是要小心被咬，還有其他傳染途徑？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_028",
+    "source_text": "她歪著頭，冷靜思索著所有傳染病的擴散方式：飛沫？水源？空氣？「早知道當初就去考醫官了。」泰洛伊懊惱的站起身，看向遠方看似平靜的城市:「總之，盡量避免非必要的交戰吧。」",
+    "location": {
+      "place_name": "河岸碎石地，遠眺艾伯塔市天際線",
+      "environment_lighting": "陽光燦爛但氣氛沉重"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，手拿不鏽鋼棍",
+        "physical_emotional_state": "歪頭懊惱，起身遠眺遠方城市"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Alberta City Skyline",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_029",
+    "source_text": "時間一分一秒流逝，她發現周圍的聲音開始變得異常清晰。那些淒厲的尖叫聲原本應在數百公尺外，此時卻清晰得像是緊貼著她的後腦勺，彷彿只有幾步之遙。但每當她驚覺回頭，身後卻是空無一人。「這是怎麼回事……」",
+    "location": {
+      "place_name": "寂靜無風的河岸邊",
+      "environment_lighting": "正午熱浪滾滾"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心",
+        "physical_emotional_state": "耳朵神經質微動，驚恐回頭"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Behind Her",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "猛地驚覺轉身回頭環顧空無一人的身後"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這是怎麼回事……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_030",
+    "source_text": "正中午的夏日，河岸邊悶熱得沒有一絲風，她卻能清楚聽見視線範圍外極遠處的動靜。更詭異的是，她的大腦竟然能自動解析這些雜亂的音訊：那是女人的哭喊、那是老人臨終前的抽咽、甚至連怪物重疊的嚎叫聲，她都能精準辨識出是幾頭在吼叫、是男是女。雙耳在瞬間接收了爆炸般的訊息量，震得她腦袋嗡嗡作響。「唔……好吵……閉嘴……」",
+    "location": {
+      "place_name": "河岸空地",
+      "environment_lighting": "正午悶熱陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "戰術背心，將鋼棍插入背包",
+        "physical_emotional_state": "太陽穴青筋暴起，痛苦萬分"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "痛得彎下腰，將鐵棍塞回背包並用雙手死死摀住雙耳"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Voices in Mind",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "唔……好吵……閉嘴……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_031",
+    "source_text": "與這種痛苦隨之而來的，是一陣前所未有的強烈飢餓感。那種飢餓如同黑洞般吞噬著她的意志，讓她再也顧不得趕路，粗暴的甩下背包。她顫抖著手打開所有零食：士力架巧克力、洋芋片、御飯糰、奶酥麵包……泰洛伊此時像個從戰俘收容所逃出來的難民，毫無形象的抓起食物往嘴裡塞。",
+    "location": {
+      "place_name": "河岸邊地表",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "背包散落地上，手持各種包裝零食",
+        "physical_emotional_state": "眼神發綠發狂，瘋狂狼吞虎咽"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Food",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "粗暴甩下背包，顫抖著撕開巧克力與麵包包裝狼吞虎咽塞入嘴中"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_032",
+    "source_text": "在瘋狂吞噬的過程中，她的耳朵依然像雷達般豎起，神經質的監控著方圓百米內的所有頻率，確保那些怪物沒有靠近。短短數分鐘，足以維持整天體力的糧食被一掃而空。她意猶未盡的舔了一下嘴唇，感覺似乎還可以再吃一點。",
+    "location": {
+      "place_name": "河岸邊地表，滿地食物包裝袋",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "嘴角沾滿麵包屑與巧克力",
+        "physical_emotional_state": "耳朵神經質微動，意猶未盡地舔嘴唇"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "舔拭嘴角殘餘碎屑，耳朵如雷達般警惕旋轉監控四周"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_033",
+    "source_text": "就在她舉手擦嘴的瞬間，目光落在自己肩膀那道細小的抓痕上——傷口周圍的血管竟然變成了詭異的深紫色，正沿著皮下組織往外擴散了一小圈。「臥槽！」泰洛伊強壓著幾乎崩潰的情緒，轉頭看向另一側的肩膀：一樣的紫色血管、一樣的擴散進度。",
+    "location": {
+      "place_name": "河岸邊地表",
+      "environment_lighting": "正午強光照耀紫色血管"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "雙肩傷口周圍呈現發青深紫色蛛網狀血管擴散",
+        "physical_emotional_state": "瞳孔崩潰狂震，極度震驚恐懼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Shoulder Scratches",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "舉手擦嘴時震驚盯著自己肩膀皮下擴散的深紫色蛛網血管"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "臥槽！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_034",
+    "source_text": "「操！操！操————！！！」看著肩頭那如蛛網般擴散的紫色血管，泰洛伊瞬間明白了一切。異常的飢餓感、近乎折磨的靈敏聽覺，全都是變異的徵兆。「媽的……早知道就不救人了。」她脫力的跪倒在碎石地上，雙手憤怒的搥打地面，指節滲出血絲，「我也會變成那種鬼樣子嗎……」",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "正午陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "深紫血管雙肩，雙手指節流血",
+        "physical_emotional_state": "跪倒在地，崩潰絕望與憤怒交織"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Ground",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "操！操！操————！！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Ground",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "脫力跪倒在碎石地上，發狂般用雙手拳頭重重錘打地面至指節破皮滲血"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_035",
+    "source_text": "絕望如潮水般襲來，但幾分鐘後，眼中的焦慮消退，取而代之的是一抹異樣且狠戾的光芒。「既然要死……那就多拉幾個陪葬的。」她冷靜起身，重新調整了腰間匕首的位置，確保在任何角度都能第一時間拔刀揮砍。她自言自語著，語氣冷得像冰：「最後一刀，就留給我自己吧。」",
+    "location": {
+      "place_name": "河岸碎石地",
+      "environment_lighting": "陽光照耀，殺氣凜冽"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "腰間插著軍用匕首，重新整裝",
+        "physical_emotional_state": "焦慮消退，轉為絕冷狠戾的光芒"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "冷靜站起身，重新調整腰間軍用匕首懸掛位置"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_036",
+    "source_text": "她閉上眼，屏息聆聽周圍的動靜。前方不遠處，一艘半傾倒、擱淺毀損的大型漁船靜靜躺在河岸邊，船艙深處傳來一陣陣細微且尖銳的刮擦聲。「好樣的……就從你開刀！」泰洛伊眼中燃起熊熊怒火，打算趁著理智尚未崩斷前，進行一場最後的殊死戰，能殺多少算多少。她再度握緊那根沾滿血跡的不鏽鋼棍，大步朝漁船走去。",
+    "location": {
+      "place_name": "擱淺廢棄大型漁船旁的河灘",
+      "environment_lighting": "正午陽光，巨船陰影投下"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "雙肩紫脈擴散，手握沾血不鏽鋼棍",
+        "physical_emotional_state": "眼中燃燒殊死戰怒火"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Stranded Vessel",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "好樣的……就從你開刀！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Stranded Vessel",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "閉眼聆聽後睜開殺氣騰騰的雙眼，緊握鋼棍踏入廢棄漁船陰影"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_037",
+    "source_text": "這艘大型漁船看來廢棄已久，藤壺爬滿了底部。船艙分為上中下三層，渾濁的河水正不停往底層艙室湧進。當泰洛伊彎腰踏入封閉的空間時，細小的水聲、金屬的顫動與遠處的嚎叫在艙內交織迴盪。她的聽覺在此刻發揮了聲納般的奇效，甚至能藉由河水在地面流動的頻率，在腦海中勾勒出整艘船的內部結構。",
+    "location": {
+      "place_name": "廢棄漁船底層陰暗潮濕艙室",
+      "environment_lighting": "昏暗陰沉，只有破洞透進的光線與積水反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "彎腰踏入陰暗艙室，持鋼棍",
+        "physical_emotional_state": "感官極度敏銳，如聲納般解析環境"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Interior Hull Structure",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "彎腰踏入底層積水艙室，聽覺如聲納般自動描繪出三層船艙結構"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_038",
+    "source_text": "「很好……一個都別想逃。」她循著那只有她聽得到的微小聲響，一步步往最上層的艙室移動。喀——喀——喀——靴子踩在潮濕木板上的回音在走道間迴盪。她停在一扇白色的門前，門牌上依稀寫著「船長室」三個字。「來吧！老娘來超渡你啦！」泰洛伊低聲吼著，抬起重靴對著腐朽的木門猛然一踹！砰————！",
+    "location": {
+      "place_name": "漁船三樓走廊與船長室木門前",
+      "environment_lighting": "昏暗傾斜走廊，塵埃飛揚的光柱"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "軍靴、戰術背心、手持鋼棍",
+        "physical_emotional_state": "殺意爆發，凶狠豪邁"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Captain Room Door",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "很好……一個都別想逃。來吧！老娘來超渡你啦！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Captain Room Door",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "抬起重靴對準腐朽的白色船長室木門猛力一腳踢碎"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_039",
+    "source_text": "木門應聲碎裂，映入眼簾的景象卻讓她渾身一震：一個背著巨大、鮮綠色暴龍造型背包的少女，正蹲在一名穿著航海服的男子屍體旁，雙手呈現死人般的灰白色，正急促的翻動著。「午餐結束啦！小妞！看棒————！！」泰洛伊根本不等對方回頭，在她的視角裡，這就是一頭正在進食的幼年怪物。她舉起鐵棍，化作一道殘影衝向少女，對準了她的後腦…",
+    "location": {
+      "place_name": "船長室內部",
+      "environment_lighting": "破窗照入的傾斜正午陽光光柱"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "揮舞不鏽鋼棍",
+        "physical_emotional_state": "渾身一震後瞬間化為凶狠襲擊姿態"
+      },
+      {
+        "character_id": "Kairong",
+        "base_profile": "背著巨型綠色暴龍背包的少女",
+        "outfit_accessories": "巨大鮮綠暴龍背包，灰白色雙手",
+        "physical_emotional_state": "背對門口蹲在屍體旁翻找"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "午餐結束啦！小妞！看棒————！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Kairong",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "舉起不鏽鋼棍化作一道殘影，全力砸向背對著她的暴龍背包少女後腦"
+      }
+    ]
+  }
+]

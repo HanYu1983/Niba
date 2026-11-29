@@ -1,0 +1,647 @@
+{
+  "version": "SOP_3.2",
+  "references": [
+    {
+      "id": "ref_char_kairong",
+      "type": "character",
+      "prompt": "a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth skin, and a slender youthful build"
+    },
+    {
+      "id": "ref_char_teroi",
+      "type": "character",
+      "prompt": "a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail, sharp resolute eyes, high cheekbones, and an agile muscular frame"
+    },
+    {
+      "id": "ref_char_infected_bus_driver",
+      "type": "character",
+      "prompt": "a middle-aged East Asian man in his late 40s with pale gray discolored skin, bloodshot bulging eyes, dark purple veins bulging on neck and face, and an erratic chaotic posture"
+    },
+    {
+      "id": "ref_char_infected_resident",
+      "type": "character",
+      "prompt": "a frenzy infected East Asian city resident with erratic aggressive posture, bloodshot eyes, and pale gray discolored skin"
+    },
+    {
+      "id": "ref_char_dead_captain",
+      "type": "character",
+      "prompt": "a desiccated dried corpse of a male ship captain in a rigid posture with shriveled pale gray skin"
+    },
+    {
+      "id": "ref_prop_smartphone",
+      "type": "prop",
+      "prompt": "a sleek modern rectangular smartphone with a glossy black glass screen, thin metal bezel, and blue glowing display"
+    },
+    {
+      "id": "ref_prop_rex_suit",
+      "type": "prop",
+      "prompt": "a giant vibrant green metal-structured tyrannosaurus rex backpack suit with a zip-up hollow dinosaur head helmet, mechanical exoskeleton frame, cooling tubes, and thick thigh pads"
+    },
+    {
+      "id": "ref_prop_canned_food",
+      "type": "prop",
+      "prompt": "small metallic tin cans of preserved food with clean printed labels and intact flat un-bulged metal lids"
+    },
+    {
+      "id": "ref_prop_steel_pipe",
+      "type": "prop",
+      "prompt": "a heavy cylindrical silver stainless steel pipe weapon with a cold metallic sheen and solid grip"
+    },
+    {
+      "id": "ref_env_kairong_living_room",
+      "type": "environment",
+      "prompt": "a cozy residential indoor living room with a comfortable fabric sofa, large glass patio windows, and soft post-storm morning sunlight"
+    },
+    {
+      "id": "ref_env_kairong_warehouse",
+      "type": "environment",
+      "prompt": "a spacious indoor home storage warehouse with dusty air, wooden double doors, concrete floors, and dramatic light beams"
+    },
+    {
+      "id": "ref_env_alberta_street",
+      "type": "environment",
+      "prompt": "an urban asphalt residential city street wet from recent rain under clearing golden morning post-storm sunlight"
+    },
+    {
+      "id": "ref_env_bus_stop",
+      "type": "environment",
+      "prompt": "an urban concrete sidewalk bus stop next to a busy paved city intersection under an overcast clearing sky"
+    },
+    {
+      "id": "ref_env_bus_interior",
+      "type": "environment",
+      "prompt": "the interior of a modern city bus with blue vinyl passenger seats, a central aisle, driver steering wheel, rubber floor mats, and large side glass windows"
+    },
+    {
+      "id": "ref_env_apocalyptic_street",
+      "type": "environment",
+      "prompt": "a chaotic urban street filled with abandoned vehicles, blood-stained pavement, smoke, and fleeing panic under harsh sunlight"
+    },
+    {
+      "id": "ref_env_muddy_riverbank",
+      "type": "environment",
+      "prompt": "a desolate muddy riverbank with dark gray wet mud, stranded river debris, and a grounded rusty steel fishing vessel under a monochrome sky"
+    },
+    {
+      "id": "ref_env_ship_interior",
+      "type": "environment",
+      "prompt": "a dimly lit interior corridor and storage compartment of a grounded steel fishing vessel with tilting metallic floors, rusty bulkheads, and dust"
+    },
+    {
+      "id": "ref_env_captain_room",
+      "type": "environment",
+      "prompt": "a tilting ship captain room with weathered wood paneling, a broken wooden door frame, scattered mess, and a pristine white plastic bathroom door"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_2_001",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside a cozy residential indoor living room with a comfortable fabric sofa and large glass patio windows, the camera slowly pushes in into a medium shot, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build wearing casual loungewear sitting on a cozy fabric sofa, holding a sleek modern rectangular smartphone with a glossy black glass screen and watching a glowing blue data backup progress bar on screen, soft post-storm morning sunlight filtering through the window, accompanied by quiet room atmosphere and soft clock ticking."
+    },
+    {
+      "id": "shot_2_002",
+      "duration": 5,
+      "dialog": "是爸爸，不會又加班了吧？",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Continuing directly from the previous shot inside a cozy residential indoor living room, the camera cuts to a tight close-up, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build looking surprised with slightly furrowed eyebrows as a digital chime sounds from her sleek modern rectangular smartphone, swiping open a text message display, accompanied by a soft phone alert chime, as the young East Asian teenage girl tilts her head with subtle eye micro-expressions, her lips firmly closed as her internal voiceover narration echoes in a gentle youthful female voice: 「是 爸爸 不會又加班了吧」"
+    },
+    {
+      "id": "shot_2_003",
+      "duration": 6,
+      "dialog": "笨蛋爸爸，果然又黃牛了。",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Continuing from the previous shot inside a cozy residential indoor living room under warm morning sunlight, the camera holds a close-up, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build pouting slightly with disappointed eyes while reading an apology text message on her sleek modern rectangular smartphone screen, accompanied by soft indoor morning ambience, as the young East Asian teenage girl lowers her phone with micro-facial tension, her lips firmly closed as her internal voiceover narration echoes in a sulking youthful female voice: 「笨蛋爸爸 果然又黃牛了」"
+    },
+    {
+      "id": "shot_2_004",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside a spacious dusty home storage warehouse with concrete flooring and wooden door frames, the camera holds a wide shot, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build pushing open heavy wooden double doors, revealing atmospheric sunbeams with floating dust particles illuminating a giant vibrant green metal-structured tyrannosaurus rex backpack suit with a zip-up hollow dinosaur head helmet standing in the center, accompanied by the heavy creak of wooden doors and low ambient room echoes."
+    },
+    {
+      "id": "shot_2_005",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the spacious dusty home storage warehouse, the camera cuts to a medium shot, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build examining a giant vibrant green metal-structured tyrannosaurus rex backpack suit, inspecting its front zipper running from jaw to belly, hollow dinosaur head helmet with internal padding, and arm openings under dramatic sun rays, accompanied by light footsteps on concrete floor and hum of soft warehouse air."
+    },
+    {
+      "id": "shot_2_006",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the spacious dusty home storage warehouse, the camera pulls in for a detailed close-up, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, smooth pale skin, and slender hands peeling back synthetic green leather skin on a giant vibrant green metal-structured tyrannosaurus rex backpack suit to reveal a lightweight mechanical exoskeleton frame, mini refrigeration box, and winding water-cooling tubes with custom welds, accompanied by metallic sliding sounds and soft leather friction."
+    },
+    {
+      "id": "shot_2_007",
+      "duration": 6,
+      "dialog": "這就是爸爸說的，穿上會變成超人？",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the spacious dusty home storage warehouse, the camera frames a medium shot, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build raising one eyebrow with a doubtful expression while inspecting the heavy tail section of a giant vibrant green metal-structured tyrannosaurus rex backpack suit loaded with battery packs and a universal charging plug, accompanied by soft metallic rustling, as the young East Asian teenage girl shakes her head slightly, her lips firmly closed as her internal voiceover narration echoes in a skeptical youthful female voice: 「這就是爸爸說的 穿上會變成超人」"
+    },
+    {
+      "id": "shot_2_008",
+      "duration": 7,
+      "dialog": "又是這種奇怪的改裝，開關在頭裡面，手是中空的，可以放很多東西。",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the spacious dusty home storage warehouse under industrial sunbeams, the camera drops to a low angle shot, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, smooth pale skin, and a slender youthful build crouching on the floor, carefully examining internal power switches inside the dinosaur head helmet and hollow detachable forearm storage pockets of a giant vibrant green metal-structured tyrannosaurus rex backpack suit, accompanied by faint mechanical clicking, as the young East Asian teenage girl inspects the internal switches with narrow eyes, her lips firmly closed as her internal voiceover narration echoes in an analytical youthful female voice: 「又是這種奇怪的改裝 開關在頭裡面 手是中空的 可以放很多東西」"
+    },
+    {
+      "id": "shot_2_009",
+      "duration": 6,
+      "dialog": "哈哈，我有個好主意了！",
+      "ref_ids": [
+        "ref_env_kairong_warehouse",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the spacious dusty home storage warehouse, the camera cuts to a medium close-up, showing a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright eyes, and smooth pale skin showing a mischievous devious smirk, stepping nimbly into a giant vibrant green metal-structured tyrannosaurus rex backpack suit as an electric servo motor hums and green status LED lights ignite, accompanied by the whir of electric motors and soft mechanical locks engaging, as the young East Asian teenage girl smiles mischievously inside the helmet, her lips firmly closed as her internal voiceover narration echoes in a playful devious youthful female voice: 「哈哈 我有個好主意了」"
+    },
+    {
+      "id": "shot_2_010",
+      "duration": 7,
+      "dialog": "嘿嘿，愛加班是吧？好，我就讓你加個夠！",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_prop_canned_food"
+      ],
+      "prompt": "Inside a bright residential kitchen adjacent to a living room, the camera tracks a medium shot, showing a young East Asian teenage girl around 12 to 14 years old wearing a giant vibrant green metal-structured tyrannosaurus rex backpack suit walking light-footedly, sweeping small metallic tin food cans from open pantry cabinets into the hollow body compartment of the suit, accompanied by the clatter of tin cans and heavy mechanical footsteps, as the young East Asian teenage girl giggles internally with a cheeky smirk, her lips firmly closed as her internal voiceover narration echoes in a mischievous youthful female voice: 「嘿嘿 愛加班是吧 好 我就讓你加個夠」"
+    },
+    {
+      "id": "shot_2_011",
+      "duration": 6,
+      "dialog": "啊，差點忘了，還有溝通用的筆記本！笨蛋爸爸，你就在辦公室啃乾糧加班到死吧！",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside a sunlit residential room, the camera follows a medium shot, showing a young East Asian teenage girl around 12 to 14 years old wearing a giant vibrant green metal-structured tyrannosaurus rex backpack suit jogging over to a desk, grabbing a spiral notebook and pencil case, and tucking them inside the suit storage pocket, accompanied by thudding suit footsteps and paper rustling, as the young East Asian teenage girl nods energetically inside the suit helmet, her lips firmly closed as her internal voiceover narration echoes in a fiery playful youthful female voice: 「啊 差點忘了 還有溝通用的筆記本 笨蛋爸爸 你就在辦公室啃乾糧加班到死吧」"
+    },
+    {
+      "id": "shot_2_012",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_alberta_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "On a quiet urban residential city street wet from recent rain under golden post-storm morning sunlight, the camera pans into a wide shot, showing a young East Asian teenage girl around 12 to 14 years old fully outfitted in a giant vibrant green metal-structured tyrannosaurus rex backpack suit with small dinosaur forearms stepping out of a residential house front door onto the pavement, accompanied by crisp morning bird chirps, gentle breeze, and heavy mechanical footsteps."
+    },
+    {
+      "id": "shot_2_013",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_alberta_street"
+      ],
+      "prompt": "Continuing on the residential city street under bright post-rain sunlight, the camera holds a wide tracking shot, showing anxious pedestrians moving nervously along wet sidewalks, with distant figures inexplicably brawling on the curb with blood-stained clothes under golden morning light, accompanied by distant chaotic shouts, car horns, and tense low urban ambiance."
+    },
+    {
+      "id": "shot_2_014",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_stop",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "At an urban sidewalk bus stop shelter adjacent to a road intersection under a clearing sky, the camera frames a medium shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit standing under the bus shelter glass panel, observing chaotic fighting crowds across the road with puzzled curious eyes through the dinosaur helmet opening, accompanied by background traffic sounds, distant sirens, and wind gusts."
+    },
+    {
+      "id": "shot_2_015",
+      "duration": 6,
+      "dialog": "大家都怎麼了？",
+      "ref_ids": [
+        "ref_env_bus_stop",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing at the urban sidewalk bus stop shelter under an overcast sky, the camera cuts to a close-up, showing a young East Asian teenage girl around 12 to 14 years old inside a giant vibrant green metal-structured tyrannosaurus rex backpack suit looking around with bewildered uneasy eyes as distant bloodcurdling screams echo across the intersection, accompanied by sharp echoey distant screams and rising wind noise, as the young East Asian teenage girl trembles slightly inside the suit helmet, her lips firmly closed as her internal voiceover narration echoes in a anxious confused youthful female voice: 「大家 都怎麼了」"
+    },
+    {
+      "id": "shot_2_016",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_stop",
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "At the urban sidewalk bus stop, the camera tracks a medium shot as a blue city bus pulls up to a sudden jerking stop at the curb, pneumatic doors open with a sharp hiss, and a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit steps quickly aboard the vehicle, accompanied by squealing bus brakes, pneumatic air hiss, and heavy suit footsteps."
+    },
+    {
+      "id": "shot_2_017",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the city bus with rows of blue vinyl passenger seats and rubber floor mats, the camera holds a medium shot from the central aisle, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit walking past the driver cockpit, where a middle-aged East Asian man in his late 40s with pale gray discolored skin, bloodshot bulging eyes, and dark neck veins sits slumped over the steering wheel trembling violently in dim interior light, accompanied by idling bus engine rumble and low unsettling groans."
+    },
+    {
+      "id": "shot_2_018",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Continuing inside the city bus interior, the camera frames a medium shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit squeezing into a single blue vinyl passenger seat directly behind the driver partition, looking around nervously through natural window light, accompanied by idling engine vibrations and quiet passenger murmurs."
+    },
+    {
+      "id": "shot_2_019",
+      "duration": 6,
+      "dialog": "客人，請回到座位上。",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the dim city bus interior, the camera cuts to a medium close-up, showing a middle-aged East Asian man in his late 40s with pale gray discolored skin, bloodshot bulging eyes, and prominent dark veins raising his head slowly from the steering wheel, looking stiffly toward passengers, accompanied by low mechanical engine rumble, as the middle-aged driver's mouth twitches and moves stiffly as he speaks in a cold flat rasping male voice: 「客人 請回到 座位上」"
+    },
+    {
+      "id": "shot_2_020",
+      "duration": 6,
+      "dialog": "靠！你在幹嘛啊？媽的，老子趕時間，到底會不會開車？開門啊！",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_infected_resident"
+      ],
+      "prompt": "Inside the city bus aisle under harsh ceiling lights, the camera frames a medium shot, showing a frenzied infected East Asian male city resident in his 30s with pale gray discolored skin and bloodshot wide eyes standing furiously in the aisle, violently kicking the driver cockpit partition glass, accompanied by loud metal kicks and harsh yelling echoes, as the infected resident's mouth opens wide moving violently while shouting in a harsh aggressive male voice: 「靠 你在幹嘛啊 媽的 老子趕時間 到底會不會開車 開門啊」"
+    },
+    {
+      "id": "shot_2_021",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_apocalyptic_street"
+      ],
+      "prompt": "Looking outside the city bus window onto a chaotic ruined city street, the camera holds a wide shot, showing panicked crowds fleeing in terror, overturned smoking vehicles, and aggressive infected individuals attacking pedestrians on blood-stained pavement under harsh sun, accompanied by muffled screaming outside, shattering glass, and chaotic street panic."
+    },
+    {
+      "id": "shot_2_022",
+      "duration": 6,
+      "dialog": "嚎——啊！",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the dim bus interior, the camera pulls in for a close-up, showing a middle-aged East Asian man in his late 40s with pale gray discolored skin and dark pulsating neck veins suddenly throwing back his head with bulging bloodshot eyes, lunging out of the driver seat, accompanied by a terrifying guttural roar, as the driver's mouth gapes open violently as he screams in a monstrous guttural male roar: 「嚎 啊」"
+    },
+    {
+      "id": "shot_2_023",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the bus aisle under flickering window light, the camera tracks a dynamic medium shot as a middle-aged East Asian man with pale gray discolored skin lunges wildly at a passenger in a chaotic struggle, while a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit cringes back in sheer horror against her blue vinyl seat, accompanied by crashing seat metal, violent scuffling, and terrified gasps."
+    },
+    {
+      "id": "shot_2_024",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the shadowy vehicle interior, the camera captures a medium close-up, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit extending her dinosaur sleeve hands to push the slumped shoulder of a middle-aged East Asian man in his late 40s with pale gray discolored skin on rubber floor mats next to the driver seat, as the man twitches violently before freezing completely motionless, accompanied by a heavy thud onto rubber mats and sudden ominous silence."
+    },
+    {
+      "id": "shot_2_025",
+      "duration": 6,
+      "dialog": "啊，他醒了！",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the quiet bus interior, the camera focuses in close-up, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit peeking terrified brown eyes over the passenger seat backrest, witnessing the body on the floor abruptly snap open blood-red eyes, accompanied by a sharp gasp sound, as the young East Asian teenage girl gasps with wide horrified eyes, her lips firmly closed as her internal voiceover narration echoes in a panicked whispery youthful female voice: 「啊 他醒了」"
+    },
+    {
+      "id": "shot_2_026",
+      "duration": 5,
+      "dialog": "嚎！",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the dim vehicle interior, the camera cuts to a dynamic action medium shot, showing a middle-aged East Asian man with pale gray discolored skin leaping up with rabid speed and lunging his bloodshot gaping mouth violently into the exposed right upper arm of a young East Asian teenage girl in a giant vibrant green dinosaur backpack suit, tearing flesh and causing blood to gush, as the young girl cringes in sheer agony, accompanied by a vicious snarling roar and flesh tearing sound, as the driver's mouth opens wide with bloodied teeth, roaring in a rabid ferocious male howl: 「嚎」"
+    },
+    {
+      "id": "shot_2_027",
+      "duration": 6,
+      "dialog": "嚎！",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the enclosed bus aisle amid tense shadows, the camera captures a dynamic action medium shot, showing a young East Asian teenage girl in a giant vibrant green dinosaur suit staggering back in shock and clutching her bleeding right upper arm wound tightly as fresh blood oozes between her fingers, while a middle-aged East Asian man with pale gray discolored skin and dark pulsating veins roars viciously, strained by a tight seatbelt harness between blue vinyl seats, accompanied by snapping jaws sound and footsteps, as the driver's mouth gapes wide while he roars in a ferocious aggressive male screech: 「嚎」"
+    },
+    {
+      "id": "shot_2_028",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_bus_driver"
+      ],
+      "prompt": "Inside the bus cockpit area under bright indicator lights, the camera frames a tight close-up, showing a young East Asian teenage girl with a bleeding right upper arm wound extending a slender hand from the sleeve of a giant vibrant green dinosaur backpack suit to slap the red emergency door release button on the driver dashboard, while the infected driver thrashes wildly against his buckling seatbelt in the background, accompanied by a sharp button click, pneumatic air release hiss, and metallic harness strain."
+    },
+    {
+      "id": "shot_2_029",
+      "duration": 6,
+      "dialog": "到底發生什麼事了？",
+      "ref_ids": [
+        "ref_env_bus_interior",
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Outside the opening bus doors under outdoor daylight, the camera executes a tracking shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit tumbling out of the bus doorway onto the pavement, looking back at the horrific blood-stained bus interior with wide terrified eyes, accompanied by outdoor street chaos and screaming, as the young East Asian teenage girl pants heavily inside the dinosaur helmet, her lips firmly closed as her internal voiceover narration echoes in a trembling horrified youthful female voice: 「到底 發生什麼事了」"
+    },
+    {
+      "id": "shot_2_030",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "On a chaotic ruined city street filled with abandoned smoking vehicles and blood-stained pavement, the camera pans into a wide shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit fleeing frantically down the street amid screaming crowds, burning cars, and pursuing infected figures under harsh sunlight filtering through smoke, accompanied by roaring flames, panic screams, and heavy suit footsteps."
+    },
+    {
+      "id": "shot_2_031",
+      "duration": 6,
+      "dialog": "別……別過來！",
+      "ref_ids": [
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "On the smoky ruined city street, the camera pulls into a medium close-up, showing a young East Asian teenage girl around 12 to 14 years old running desperately inside a giant vibrant green metal-structured tyrannosaurus rex backpack suit, looking back over her shoulder at approaching infected attackers with trembling fear, accompanied by rapid panting sound and distant shrieks, as the young East Asian teenage girl gasps with terrified wide eyes, her lips firmly closed as her internal voiceover narration echoes in a crying desperate youthful female voice: 「別 別過來」"
+    },
+    {
+      "id": "shot_2_032",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_infected_resident"
+      ],
+      "prompt": "On the ruined city street under harsh sunlight, the camera frames a medium action shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit squeezing through a tight gap between two abandoned trucks as an infected city resident's grasping hand scratches her exposed right upper arm, leaving fresh red blood drops staining smooth skin, accompanied by metallic scrapes, distant shouting, and frenzied footfalls."
+    },
+    {
+      "id": "shot_2_033",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside the dinosaur helmet under high visual contrast, the camera holds a close-up on the face of a young East Asian teenage girl around 12 to 14 years old as her visual vision violently glitches, vibrant city color hues rapidly draining away into stark black and white desaturation, accompanied by a ringing high-frequency audio hum, heartbeat thump, and color pulse audio effect."
+    },
+    {
+      "id": "shot_2_034",
+      "duration": 6,
+      "dialog": "什麼？我的眼睛，到底怎麼了？",
+      "ref_ids": [
+        "ref_env_apocalyptic_street",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "From a point-of-view perspective in desaturated black and white vision under high contrast lighting, the camera looks down at pale gray-white hands and a bloodless arm wound, accompanied by heavy muffled heartbeat thumps and high-pitched ear ringing, as the young East Asian teenage girl stares in shock at her bloodless arm, her lips firmly closed as her internal voiceover narration echoes in a confused panicking youthful female voice: 「什麼 我的眼睛 到底怎麼了」"
+    },
+    {
+      "id": "shot_2_035",
+      "duration": 6,
+      "dialog": "那裡……那裡最安全！",
+      "ref_ids": [
+        "ref_env_muddy_riverbank",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "In monochrome desaturated vision looking toward a distant riverbank, the camera holds a wide shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit gazing across black and white terrain toward a grounded rusted steel vessel resting far away from city crowds, accompanied by distant howling wind and low river hum, as the young East Asian teenage girl focuses her eyes on the distant ship, her lips firmly closed as her internal voiceover narration echoes in a resolute youthful female voice: 「那裡 那裡最安全」"
+    },
+    {
+      "id": "shot_2_036",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_muddy_riverbank",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "On a desolate muddy riverbank under a monochrome overcast gray sky, the camera frames a wide shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit walking alone across wet gray mud toward a grounded rusted steel fishing vessel, accompanied by squelching mud footsteps, soft river water lap, and whistling wind."
+    },
+    {
+      "id": "shot_2_037",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_muddy_riverbank",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Along the muddy riverbank under desaturated black and white lighting, the camera moves in a low angle tracking shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit approaching the massive rusted steel hull of a grounded fishing vessel stuck in dark mud, accompanied by heavy mud squelches and wind blowing against rusted hull plates."
+    },
+    {
+      "id": "shot_2_038",
+      "duration": 6,
+      "dialog": "好餓……先吃一點罐頭吧？不行，那是留給爸爸的！",
+      "ref_ids": [
+        "ref_env_ship_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside a dim tilted interior hallway of a grounded steel vessel under monochrome indoor shadows, the camera captures a medium shot, showing a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit crawling through a rusty iron entrance hatch into lower deck, clutching her stomach in hunger, accompanied by hollow metallic echoes and heavy breathing, as the young East Asian teenage girl presses her stomach with a conflicted expression, her lips firmly closed as her internal voiceover narration echoes in a hesitant hungry youthful female voice: 「好餓 先吃一點罐頭吧 不行 那是留給爸爸的」"
+    },
+    {
+      "id": "shot_2_039",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_ship_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside the dim tilted ship compartment, the camera captures a medium shot, showing a young East Asian teenage girl in a giant green dinosaur suit with a coagulated purple-grey bite scar on her right upper arm frantically searching through tilted storage cabinets for medical supplies and clothes, accompanied by creaking metal hull sounds, as the young girl's lips remain firmly closed while her internal voiceover narration echoes in a hesitant hungry youthful female voice: 「好餓 先吃一點罐頭吧 不行 那是留給爸爸的」"
+    },
+    {
+      "id": "shot_2_040",
+      "duration": 6,
+      "dialog": "這個沒有顏色，是……安全的。",
+      "ref_ids": [
+        "ref_env_ship_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_dead_captain"
+      ],
+      "prompt": "Inside the monochrome ship compartment, the camera cuts to a close-up on a young East Asian teenage girl's pale greyish-white bloodless hands trembling as she searches drawers and coat pockets beside frozen cold ship corpses, accompanied by rustling fabric and quiet breath, as the young girl's lips remain firmly closed while her internal voiceover narration whispers in a trembling relieved youthful female voice: 「這個沒有顏色 是 安全的」"
+    },
+    {
+      "id": "shot_2_041",
+      "duration": 6,
+      "dialog": "這罐頭沒有膨脹變形，應該還可以吃。",
+      "ref_ids": [
+        "ref_env_ship_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_prop_canned_food"
+      ],
+      "prompt": "Inside the second deck dining area, the camera frames a medium shot, showing a young East Asian teenage girl in a giant green dinosaur suit using pale greyish-white hands to pick up intact un-bulged tin cans from the messy floor and stuffing them into her dinosaur head helmet mouth, accompanied by metallic clinking of tin cans, as the young girl's lips remain firmly closed while her internal voiceover narration murmurs in a quiet calculating youthful female voice: 「這 罐頭沒有膨脹變形 應該還可以吃」"
+    },
+    {
+      "id": "shot_2_042",
+      "duration": 6,
+      "dialog": "然後是……三樓。",
+      "ref_ids": [
+        "ref_env_ship_interior",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Along the tilted second-floor hallway, the camera captures a medium shot, showing a young East Asian teenage girl in a giant green dinosaur suit with pale greyish-white hands and a tin-stuffed dinosaur head acting as an armored helmet climbing up tilted hallway stairs toward the third floor under noon sunbeams, accompanied by heavy footsteps on tilting metal, as the young girl's lips remain firmly closed while her internal voiceover narration speaks in a focused youthful female voice: 「然後是 三樓」"
+    },
+    {
+      "id": "shot_2_043",
+      "duration": 6,
+      "dialog": "這裡……應該會有醫藥箱吧？",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "At the end of the third deck corridor, the camera frames a medium shot, showing a young East Asian teenage girl in a giant green dinosaur suit extending pale greyish-white hands to push open a decaying white wooden door labeled Captain Room and stepping inside as the door creaks shut, accompanied by a creaking hinge and soft shadows, as the young girl's lips remain firmly closed while her internal voiceover narration mutters in a hopeful youthful female voice: 「這裡 應該會有醫藥箱吧」"
+    },
+    {
+      "id": "shot_2_044",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_dead_captain"
+      ],
+      "prompt": "Inside a tilted ship captain room under dusty noon sunbeams, the camera holds a wide shot, showing a desiccated dried male corpse in a rigid lifeless posture wearing a faded leather coat lying on dark wood floorboards beside a pristine white plastic bathroom door, while a young East Asian teenage girl around 12 to 14 years old in a giant vibrant green metal-structured tyrannosaurus rex backpack suit stands near the doorway, accompanied by creaking ship metal, dust motes drifting in sunbeams, and silent room atmosphere."
+    },
+    {
+      "id": "shot_2_045",
+      "duration": 7,
+      "dialog": "午餐結束啦！小妞，看棒！",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the captain room with weathered wood paneling, the camera captures a dynamic action shot as the wooden door is violently kicked to splinters, and a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail, sharp resolute eyes, and dark purple web-like veins spreading across her shoulders wearing tactical fatigues steps inside wielding a heavy cylindrical silver stainless steel pipe, roaring fiercely while a young East Asian teenage girl with pale greyish-white hands in a dinosaur suit kneels terrified, accompanied by a loud wooden door explosion crash and wood splinter clatter, as the female soldier's mouth opens wide shouting aggressively in a fierce confident female voice: 「午餐結束啦 小妞 看棒」"
+    },
+    {
+      "id": "shot_2_046",
+      "duration": 6,
+      "dialog": "握槽！好啊，還有戴頭盔是吧？",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the captain room under dusty sunbeams, the camera moves into a close-up shot, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail and dark purple web-like veins spreading across her shoulders striking a heavy cylindrical silver stainless steel pipe violently onto a young East Asian teenage girl's tin-stuffed dinosaur head helmet with a deafening metallic clang, the female soldier freezing in shock with recoiling wrist, accompanied by a loud ringing metallic clang reverberating through room, as the female soldier's mouth moves sharply in stunned surprise while yelling in a rugged surprised female voice: 「握槽 好啊 還有戴頭盔是吧」"
+    },
+    {
+      "id": "shot_2_047",
+      "duration": 6,
+      "dialog": "不要進來！不要進來！",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_kairong",
+        "ref_prop_rex_suit"
+      ],
+      "prompt": "Inside the captain room, the camera frames an action medium shot, showing a young East Asian teenage girl in a green dinosaur suit scrambling up in terror while clutching her injured upper arm, sprinting into the white plastic bathroom and slamming the door shut to press her body frantically against the panel, accompanied by quick shuffling footsteps, door slam bang, and heavy panting, as the young girl's lips remain firmly closed while her internal voiceover narration panics in a terrified whispering youthful female voice: 「不要進來 不要進來」"
+    },
+    {
+      "id": "shot_2_048",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the captain room with sunbeams and floating dust particles, the camera captures a medium shot, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail and dark purple web-like veins spreading across her shoulders standing baffled near the desiccated corpse, slowly lowering her heavy cylindrical silver stainless steel pipe with surprised eyes while staring at the closed white plastic bathroom door, accompanied by quiet room dust atmosphere and wind blowing outside."
+    },
+    {
+      "id": "shot_2_049",
+      "duration": 6,
+      "dialog": "妳……妳聽得懂我說話吧？",
+      "ref_ids": [
+        "ref_env_captain_room",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the captain room under soft sunbeams filtering through broken windows, the camera pulls into a medium close-up, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail and dark purple web-like veins spreading across her shoulders softening her face with a lowered weapon, looking inquiringly toward the closed white plastic bathroom door, accompanied by faint wind noise, as the female soldier's lips part gently as she speaks in a calm clear inquiring female voice: 「妳 妳聽得懂我說話吧」"
+    }
+  ]
+}

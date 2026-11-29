@@ -1,0 +1,1470 @@
+[
+  {
+    "id": "SEG_CH2_001",
+    "source_text": "窗外的雨勢逐漸緩和下來，金色的陽光穿透厚重的雲層，灑落在積水的街道上，艾伯塔市的天氣正緩慢放晴。少女坐在沙發上，正低頭擺弄著那支爸爸送的新手機，看著資料備份的進度條緩緩跑動。",
+    "location": {
+      "place_name": "凱蓉家中客廳沙發",
+      "environment_lighting": "雨後初晴，陽光穿透窗戶照亮積水街道與客廳"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "約12-14歲清秀少女",
+        "outfit_accessories": "居家便服，手中拿著全新智慧型手機",
+        "physical_emotional_state": "安靜坐在沙發上，神情專注看手機進度條"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Smartphone",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "坐在沙發上低頭看著新手機上的資料備份進度條"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_002",
+    "source_text": "愛豆——愛豆——手機發出清脆的提示音，打斷了室內的寂靜。她有些驚訝的拿起手機，螢幕上閃爍著來自爸爸的新簡訊。（是……爸爸？不會又加班了吧？）",
+    "location": {
+      "place_name": "客廳沙發",
+      "environment_lighting": "室內柔和晨光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "全新智慧型手機",
+        "physical_emotional_state": "略顯驚訝，眉頭微微皺起"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Smartphone",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（是……爸爸？不會又加班了吧？）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Smartphone",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "驚訝地拿起發出提示音的手機滑開簡訊"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_003",
+    "source_text": "她輕輕滑開螢幕，仔細閱讀著內容：「凱蓉寶貝（親），爸爸這兩天可能沒辦法回家，生日妳就自己過吧（掩面哭）。妳想要很久的恐龍背包，爸爸已經幫妳準備好了，還加了一些【終極改裝】在裡面喔（笑）。穿上它就可以變成超人！背包在倉庫裡，快點去看吧。愛妳的爸比（大心）。」（笨蛋爸爸！果然又黃牛了。）她對著螢幕嘟著嘴，難掩臉上的失落。",
+    "location": {
+      "place_name": "客廳沙發",
+      "environment_lighting": "雨後初晴光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "智慧型手機",
+        "physical_emotional_state": "嘟嘴失落，眼神埋怨"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Smartphone",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（笨蛋爸爸！果然又黃牛了。）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Smartphone",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "對著手機螢幕嘟起嘴唇，露出難掩失落的表情"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_004",
+    "source_text": "雖然心理帶著埋怨，但還是禁不起好奇心的驅使，緩緩走向家中的倉庫。推開沉重的倉庫大門，裡面靜靜站著一隻巨大的綠色暴龍。",
+    "location": {
+      "place_name": "家中倉庫大門與內部",
+      "environment_lighting": "推開門後塵埃飄散的光束照亮倉庫"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "居家便服",
+        "physical_emotional_state": "帶著好奇與狐疑神情"
+      },
+      {
+        "character_id": "Rex Backpack Suit",
+        "base_profile": "巨型鮮綠色金屬結構暴龍裝備",
+        "outfit_accessories": "下顎拉鍊、中空龍頭墊料、粗壯龍腿與長尾巴",
+        "physical_emotional_state": "靜靜立於倉庫中央"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Warehouse Door & Rex Suit",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "緩緩走過去推開沉重倉庫大門，驚奇看向裡面站立的巨大綠暴龍"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_005",
+    "source_text": "這隻暴龍背包的尺寸驚人，幾乎能遮蔽一個孩童的全身：長長的金屬拉鍊從暴龍的下顎開始，沿著頸部一路延伸到腹部；那顆中空的巨大龍頭內部設有柔軟的墊料，設計得剛好能扣在頭上充當防護頭盔。暴龍那雙短小的手掛在身體兩側，細節精緻，還設有可以拆卸的小型拉鍊。而在這具巨大身軀的兩側，則各開了一個圓潤的洞口，寬度正好能讓手臂輕鬆伸出來自由活動。",
+    "location": {
+      "place_name": "倉庫內部",
+      "environment_lighting": "室內昏暗光線與門外透入光束"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "站在暴龍背包旁",
+        "physical_emotional_state": "驚嘆與好奇打量"
+      },
+      {
+        "character_id": "Rex Backpack Suit",
+        "base_profile": "鮮綠色暴龍造型裝備",
+        "outfit_accessories": "下顎拉鍊、中空頭盔、兩側圓洞手臂開孔",
+        "physical_emotional_state": "金屬與柔軟墊料細節完整"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "細緻端詳暴龍背包從下顎拉鍊、中空頭盔到兩側手臂開孔的構造"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_006",
+    "source_text": "厚實的身軀與粗壯的大腿不僅是造型，更提供了驚人的收納容積。在上背部的位置，有一個精巧的小型製冷箱。她伸手撥開外層的綠色蒙皮，內層赫然露出一副結構嚴密的輕量化外骨骼支架，以及一套蜿蜒如血管般的水冷散熱管線。整套裝備佈滿了人工手作與焊接的改裝痕跡，透著一股不計成本的瘋狂。",
+    "location": {
+      "place_name": "倉庫內部",
+      "environment_lighting": "光線照亮內部水冷管線與金屬支架"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "伸手撥開綠色皮蒙",
+        "physical_emotional_state": "極度驚訝"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伸手撥開綠色外蒙皮，檢查內部輕量化外骨骼支架與蜿蜒水冷管線"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_007",
+    "source_text": "那條沉甸甸垂落在地的長尾巴，不僅僅是平衡重心，內部塞滿了高容量的蓄電池，為整套支架提供極佳的續航力。在靠近尾根的隱蔽處，還收納了一組萬用接口造型的充電插頭。（這就是爸爸說的，穿上會變成超人……？）凱蓉挑起眉毛，一臉狐疑的打量著眼前這具體積龐大的「背包」。",
+    "location": {
+      "place_name": "倉庫內部",
+      "environment_lighting": "室內陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "居家服",
+        "physical_emotional_state": "挑眉狐疑神情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（這就是爸爸說的，穿上會變成超人……？）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "挑起眉毛，一臉狐疑地打量尾巴蓄電池與萬用充電插頭"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_008",
+    "source_text": "(又是這種奇怪的改裝！就不能直接給一個正常的禮物嗎？)她一邊在心裡小聲抱怨著，一邊蹲下身，仔細摸索著這頭「暴龍」的內部構造。（恩…開關在頭裡面，手是中空的，可以拆下來裝在前臂，剛好可以放手機和充電器、身體和腳的空間都很大。可以放很多東西…）",
+    "location": {
+      "place_name": "倉庫地面",
+      "environment_lighting": "室內陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "清秀少女",
+        "outfit_accessories": "蹲在暴龍裝備旁",
+        "physical_emotional_state": "邊抱怨邊專注摸索學習"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（又是這種奇怪的改裝！開關在頭裡面，手是中空的……可以放很多東西…）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "蹲下身仔細觸摸測試暴龍內部開關與可拆卸前臂結構"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_009",
+    "source_text": "許久後，她像是終於熟悉了這具鋼鐵怪獸的規則，臉上原本的落寞一掃而空，取而代之的是一抹惡作劇小惡魔般的壞笑。（哈哈～我有個好主意了！）她利落的【穿】上了那個巨大的暴龍背包，電源啟動，響起了一陣輕微的電機運轉聲。",
+    "location": {
+      "place_name": "倉庫內部",
+      "environment_lighting": "陽光透入，電機啟動綠光亮起"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "穿上巨型綠色暴龍外骨骼裝備的少女",
+        "outfit_accessories": "全套綠暴龍外骨骼裝備，兩手穿出暴龍袖子，後尾垂地",
+        "physical_emotional_state": "露出惡作劇小惡魔壞笑"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（哈哈～我有個好主意了！）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Rex Backpack Suit",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "俐落將整個人穿入暴龍外骨骼裝備中，啟動電源發出輕微電機運轉聲"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_010",
+    "source_text": "她試著踏出一步，外骨骼支架完美抵消了重量，她輕盈的朝著廚房方向移動，最後在冰箱前停了下來。（嘿嘿～愛加班是吧！好！我就讓你加個夠！）她一邊竊笑著，一邊發揮掃蕩的氣勢，將廚房櫃子裡所有的罐頭，以及冰箱裡所有存放的食物通通塞進暴龍厚實的身體裡。",
+    "location": {
+      "place_name": "家中廚房與打開的冰箱前",
+      "environment_lighting": "廚房陽光與冰箱內部白光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "穿著巨型綠暴龍裝備的少女",
+        "outfit_accessories": "暴龍肚腹空間填滿各式罐頭與食品",
+        "physical_emotional_state": "壞笑竊喜，手腳利落掃蕩"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Refrigerator & Canned Food",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "打開冰箱與櫥櫃，發揮掃蕩氣勢將大批食物罐頭通通塞入暴龍身軀中"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_011",
+    "source_text": "（啊～差點忘了，還有溝通用的筆記本。）食物裝填完畢後，她又轉身小跑進房間，將慣用的手寫筆記與鉛筆盒一併帶走。（笨蛋爸爸，你就在辦公室啃乾糧加班到死吧！）",
+    "location": {
+      "place_name": "凱蓉的臥室書桌前",
+      "environment_lighting": "室內亮堂晨光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "穿著綠暴龍外骨骼裝備的少女",
+        "outfit_accessories": "暴龍背包塞滿食物、筆記本與鉛筆盒",
+        "physical_emotional_state": "得意洋洋，小跑移動"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Desk Notebook",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "小跑進房間抓起手寫筆記本與鉛筆盒塞入暴龍背包收納層"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_012",
+    "source_text": "凱蓉飛快的整理著行李，利用外骨骼強大的收納能力，將暴龍身體裡的每一寸空間都塞得嚴絲合縫。那兩隻短短的暴龍前臂套在她的手上，前端露出的指尖可以輕鬆操作手機螢幕。一切就緒後，她這隻武裝暴龍踏出了屋外，此時天空已經完全放晴。",
+    "location": {
+      "place_name": "家門外街道前",
+      "environment_lighting": "大放晴光，明亮陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "武裝暴龍造型少女",
+        "outfit_accessories": "整套綠暴龍裝備塞滿物資，短前臂套在手上露手指操作手機",
+        "physical_emotional_state": "整裝待發，自信踏出大門"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Outside Street",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "化身鮮綠暴龍裝備踏出大門，站在完全放晴的街道上"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_013",
+    "source_text": "原本平靜的街道，此刻卻陷入了莫名的焦慮。行人們神色驚惶，不少人正毫無預警地在路邊扭打在一起，空氣中瀰漫著一股令人不安的氣息。遠處不時傳來斷斷續續的尖叫與咒罵聲，幾個壯漢正合力壓制著一個拼命掙扎的人，雙方身上都沾染著大片刺眼的血跡。",
+    "location": {
+      "place_name": "住宅區周邊街道",
+      "environment_lighting": "晴朗陽光下瀰漫不安混亂氣息"
+    },
+    "participant_states": [
+      {
+        "character_id": "Panicked Pedestrians",
+        "base_profile": "路人平民與發狂者",
+        "outfit_accessories": "沾有大片刺眼鮮血的日常衣服",
+        "physical_emotional_state": "驚惶失措，路邊瘋狂扭打拉扯"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Panicked Pedestrians",
+        "target": "Infected Individual",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "數名壯漢身上帶血，正奮力壓制地上一個瘋狂嘶吼掙扎的血人"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_014",
+    "source_text": "車流也失去了往日的秩序，車輛像是要逃離某種恐怖的存在般橫衝直撞。一輛急馳的機車在她面前被轎車側撞倒地，發出刺耳的金屬摩擦聲，卻沒有任何一個路人駐足救援。那名倒地的騎士靜止了幾分鐘後，突然以一種極其扭曲的姿態爬了起來。他喉嚨裡發出刺耳的怪叫，迅速往轎車方向逼近。只見他雙手高舉，硬生生將駕駛座的強化玻璃一擊拍碎！",
+    "location": {
+      "place_name": "公車站牌前十字路口",
+      "environment_lighting": "晴天強光，玻璃碎屑四飛閃耀"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "巨型暴龍裝備",
+        "physical_emotional_state": "震驚停下腳步目擊"
+      },
+      {
+        "character_id": "Zombie Motorcyclist",
+        "base_profile": "摔車轉化的機車騎士",
+        "outfit_accessories": "全套機車裝備與安全帽殘片",
+        "physical_emotional_state": "肢體極度扭曲爬起，怪叫拍碎車窗"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Zombie Motorcyclist",
+        "target": "Car Window",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "以扭曲姿態爬起發出刺耳怪叫，雙手高舉拍碎轎車駕駛座強化玻璃"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_015",
+    "source_text": "「啊啊啊啊啊—————！」轎車內的駕駛發出絕望的尖叫，瘋狂踩下油門逃離現場，留下破碎的玻璃渣在陽光下閃爍。（大家……都怎麼了？）眼前的景象宛如一場失控的大規模暴動，原本熟悉的街道正迅速瓦解。",
+    "location": {
+      "place_name": "十字路口街道",
+      "environment_lighting": "陽光下地面的玻璃渣"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "困惑與恐懼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Street Chaos",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（大家……都怎麼了？）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_016",
+    "source_text": "凱蓉低著頭，試圖迴避那些拉扯與推擠的人群，快步往公車站牌移動。她驚訝的發現，根本沒有人在乎她這身怪異的打扮——她現在就像一隻長著人手、活生生的鮮綠暴龍，在平日足以吸引所有目光的行頭，此刻卻被這群被恐懼支配的人們完全無視。",
+    "location": {
+      "place_name": "公車站牌人行道",
+      "environment_lighting": "晴朗直射陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "鮮綠暴龍裝備，手伸出兩側洞口",
+        "physical_emotional_state": "低頭小心翼翼快步穿梭"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Bus Stop Pedestrians",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "低著頭迴避拉扯人群，以暴龍裝姿態快步走向公車站牌"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_017",
+    "source_text": "幾分鐘後，公車從轉角的街口緩慢駛來。在這毫無規則、充滿撞擊聲與叫喊的街道上，這輛老舊的巴士似乎成了唯一還在維持文明秩序的殘存象徵。她快步走進車廂。車內乘客們的臉色簡直是外面街道的縮影，每個人都神情凝重、目光呆滯。連司機都顯得極度不對勁，他滿頭大汗，握著方向盤的手不停顫抖，那張臉慘白得看不見血色。",
+    "location": {
+      "place_name": "公車車門與駕駛座前",
+      "environment_lighting": "車內光線緊繃昏暗"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "警惕與不安"
+      },
+      {
+        "character_id": "Bus Driver",
+        "base_profile": "中年公車司機",
+        "outfit_accessories": "司機制服，握著方向盤",
+        "physical_emotional_state": "滿頭大汗，雙手劇烈顫抖，面色慘白死灰"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Fare Box & Bus Driver",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "投下零錢發出清脆聲，看了一眼慘白汗流浹背的司機"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_018",
+    "source_text": "凱蓉投下零錢，發出清脆的聲響，隨後迅速坐在司機正後方的獨立座位上，下意識的收攏身體，盡量與其他乘客保持距離。道路上的混亂讓體積龐大的公車移動得更加艱難，像是沒入泥沼般緩慢。車廂內的空氣緊繃到了極點。",
+    "location": {
+      "place_name": "公車司機正後方獨立座位",
+      "environment_lighting": "車廂內光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "縮在大暴龍裝備內",
+        "physical_emotional_state": "收攏身軀，與他人保持距離"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Passengers",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "坐在司機正後方座位，下意識收攏暴龍身軀避免接觸他人"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_019",
+    "source_text": "乘客們漸漸按捺不住，開始對著司機大聲抱怨、甚至出言催促。一名男乘客煩躁的移動到駕駛座旁，伸手越過司機按下喇叭，刺耳的鳴笛聲在封閉的車廂內炸裂。「客人……請回到……座位上……」司機的聲音支離破碎，他的臉色在短短幾分鐘內從慘白轉變為死灰。他緩緩轉過頭，眼神卻已經渙散，講話斷斷續續，彷彿大腦正在失去功能。然後……砰——！司機的額頭重重地撞在方向盤上。",
+    "location": {
+      "place_name": "公車駕駛座",
+      "environment_lighting": "車廂內部"
+    },
+    "participant_states": [
+      {
+        "character_id": "Bus Driver",
+        "base_profile": "中年公車司機",
+        "outfit_accessories": "司機制服",
+        "physical_emotional_state": "臉色轉為死灰，眼神渙散，額頭重撞方向盤失去意識"
+      },
+      {
+        "character_id": "Angry Passenger",
+        "base_profile": "煩躁男乘客",
+        "outfit_accessories": "便服",
+        "physical_emotional_state": "怒氣衝衝催促"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Bus Driver",
+        "target": "Angry Passenger",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "客人……請回到……座位上……"
+      },
+      {
+        "actor": "Bus Driver",
+        "target": "Steering Wheel",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "額頭重重啪嗒砸撞在方向盤上昏死過去"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_020",
+    "source_text": "失去控制的公車瞬間暴衝了一下，引擎發出悶鳴後隨即熄火，車廂內陷入了一片短暫的死寂。然後───「靠！你在幹嘛啊！」「媽的！老子趕時間！到底會不會開車？」「什麼破爛司機！我要投訴你，讓你丟了這份工作！」「開門啊！這鬼地方下車用走的都還比較快！」",
+    "location": {
+      "place_name": "熄火的公車車廂內部",
+      "environment_lighting": "車廂內部"
+    },
+    "participant_states": [
+      {
+        "character_id": "Angry Bus Passengers",
+        "base_profile": "車內群眾",
+        "outfit_accessories": "各式便服",
+        "physical_emotional_state": "戾氣爆發，憤怒咒罵"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Angry Bus Passengers",
+        "target": "Bus Driver",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "靠！你在幹嘛啊！媽的！老子趕時間！到底會不會開車？開門啊！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_021",
+    "source_text": "見到司機頹然倒下，乘客們的第一反應並非關心與慰問，而是爆發出一陣陣充滿戾氣的咒罵。在焦慮與恐慌的催化下，人們失去了最後的憐憫。有些乘客甚至粗暴的扳動了緊急車門開關，氣衝衝的跳下車，瞬間被外面混亂的人流與橫衝直撞的車潮所吞沒。",
+    "location": {
+      "place_name": "公車後門與車外混亂馬路",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Escaping Passengers",
+        "base_profile": "衝動乘客",
+        "outfit_accessories": "便服",
+        "physical_emotional_state": "粗暴混亂，急忙跳車"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Escaping Passengers",
+        "target": "Emergency Door Valve",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "粗暴扳動緊急車門閥門，急衝跳下公車湧入混亂車潮"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_022",
+    "source_text": "而那些還留在座位上猶豫的人，卻沒發現噩夢已經在身邊成形。幾名神情扭曲的乘客突然發出刺耳的嚎叫，瞳孔縮小、眼眶佈滿暗紅血絲。他們像瘋掉的野獸般撲向身旁的人，張開布滿唾液與腥味的嘴，對著鄰座那張還在驚叫的臉孔狠狠咬了下去。「哇啊啊啊！」「呀啊啊啊啊啊啊————！」",
+    "location": {
+      "place_name": "封閉的公車車廂內座椅區",
+      "environment_lighting": "車廂內光線，鮮血噴濺車窗"
+    },
+    "participant_states": [
+      {
+        "character_id": "Infected Passengers",
+        "base_profile": "轉化的公車乘客",
+        "outfit_accessories": "便服，滿嘴唾液鮮血",
+        "physical_emotional_state": "瞳孔微縮充血，瘋狂嗜血"
+      },
+      {
+        "character_id": "Victim Passengers",
+        "base_profile": "普通乘客",
+        "outfit_accessories": "便服",
+        "physical_emotional_state": "極度驚恐尖叫，皮肉被撕裂"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Infected Passengers",
+        "target": "Victim Passengers",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嚎——啊————！"
+      },
+      {
+        "actor": "Infected Passengers",
+        "target": "Victim Passengers",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "瘋狂撲向鄰座乘客，張大血口生生咬下對方面部皮肉"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_023",
+    "source_text": "皮肉被撕裂的悶響伴隨著悽慘的求救聲，在狹窄的公車內交織成地獄般的迴響。前後不到一分鐘，車內的情況已經變得比外面的街道更糟——這是一個完全封閉、沒有任何躲藏空間的屠殺場。坐在司機後方的凱蓉，雙手因恐懼而顫抖。她深吸一口氣，強迫自己站了起來。",
+    "location": {
+      "place_name": "公車司機後方座位與走道",
+      "environment_lighting": "鮮血濺壁的封閉車廂"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備，雙手劇烈顫抖",
+        "physical_emotional_state": "極度恐懼但強迫自己冷靜站起"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Bus Driver Seat",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙手因恐懼顫抖，深吸一口氣站起身朝駕駛座走去"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_024",
+    "source_text": "她沒有理會後方那些瘋狂的人群，而是朝著駕駛座的方向走去。她伸出那雙被暴龍前臂包裹著的手，隔著制服推動司機那具沉重且冰冷的身體，試圖將司機喚醒。",
+    "location": {
+      "place_name": "公車駕駛座旁邊",
+      "environment_lighting": "車廂前段"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "套著暴龍前臂手的雙手",
+        "physical_emotional_state": "焦急推喚司機"
+      },
+      {
+        "character_id": "Bus Driver",
+        "base_profile": "倒在方向盤上的司機",
+        "outfit_accessories": "司機制服",
+        "physical_emotional_state": "身體沉重冰冷僵硬"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Bus Driver",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伸出套著暴龍手的雙手，持續推動司機沉重冰冷的肩膀試圖喚醒他"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_025",
+    "source_text": "十幾秒後，原本靜止的司機睜開雙眼，僵硬的坐直了身體！他的雙眼充血通紅，與死灰色的皮膚呈現出令人膽寒的強烈對比。皮膚下的紫色血管像是有生命一般，以肉眼可見的速度在全身蔓延開來。那雙血紅的眼睛起初茫然的盯著儀錶板，緊接著，他察覺到了身側那雙正不停推著自己的溫暖小手。（啊……他醒了。）",
+    "location": {
+      "place_name": "公車駕駛座",
+      "environment_lighting": "車廂前段日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "略微鬆一口氣"
+      },
+      {
+        "character_id": "Zombie Bus Driver",
+        "base_profile": "轉化為感染者的公車司機",
+        "outfit_accessories": "司機制服，蔓延深紫色脈絡血管",
+        "physical_emotional_state": "雙眼血紅充血，面色死灰，轉頭盯著凱蓉"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Zombie Bus Driver",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（啊……他醒了。）"
+      },
+      {
+        "actor": "Zombie Bus Driver",
+        "target": "Kairong",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙眼通紅充滿血絲，轉頭狠狠盯向身側推自己的小手"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_026",
+    "source_text": "凱蓉稍微鬆了一口氣，手還未收回，卻迎來了地獄。「嚎——！」司機毫無徵兆的發出一聲嘶吼，動作迅猛如雷。他張開布滿血絲的大口，對著凱蓉唯一暴露在外的上臂狠狠咬下。這一口直接貫穿了皮肉，在凱蓉驚恐的注視下，生生將她的上臂撕下了一塊肉。（——！？）",
+    "location": {
+      "place_name": "公車駕駛座旁",
+      "environment_lighting": "車廂內光線，鮮血噴灑"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "右側上臂曝露皮膚被生生撕咬掉一塊肉，鮮血流淌",
+        "physical_emotional_state": "極度驚恐痛苦，腦中一片空白"
+      },
+      {
+        "character_id": "Zombie Bus Driver",
+        "base_profile": "轉化公車司機",
+        "outfit_accessories": "嘴邊沾滿鮮血與凱蓉的上臂皮肉",
+        "physical_emotional_state": "狂暴嗜血嘶吼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Zombie Bus Driver",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嚎——！"
+      },
+      {
+        "actor": "Zombie Bus Driver",
+        "target": "Kairong",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "張開大血口迅猛咬向凱蓉裸露的上臂，貫穿皮肉生生撕下硬咬下一塊肉"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_027",
+    "source_text": "突如其來的劇痛讓她腦中一陣空白。她踉蹌著後退，本能的捂住傷口，鮮血卻依舊止不住的從指縫間流淌而出。對方的身體開始劇烈扭動，喉嚨深處發出渾濁的咆哮，像頭飢餓的猛獸般朝這裡撲過來，卻被繫在身上的安全帶死死限制了動作。「嚎—————！！！」",
+    "location": {
+      "place_name": "公車駕駛座走道旁",
+      "environment_lighting": "車廂內光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "捂住上臂劇痛傷口，鮮血從指縫流出",
+        "physical_emotional_state": "踉蹌後退，痛苦戰慄"
+      },
+      {
+        "character_id": "Zombie Bus Driver",
+        "base_profile": "轉化公車司機",
+        "outfit_accessories": "安全帶死死綁在駕駛座上",
+        "physical_emotional_state": "瘋狂扭動咆哮，被安全帶困住空咬"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "踉蹌後退，用另一手本能死死捂住流血傷口"
+      },
+      {
+        "actor": "Zombie Bus Driver",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嚎—————！！！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_028",
+    "source_text": "司機的叫聲越發瘋狂，雙手在空氣中揮舞抓取的動作變得極其激烈。然而，這個變異後的生物似乎失去了人類的邏輯，他只知道瘋狂拉扯掙扎，完全不知道該如何解開那條纖薄的安全帶，只能被困在狹小的駕駛座上對著空氣空咬。這恐怖的景象讓凱蓉的大腦陷入了凍結，她甚至忘了轉身逃走。直到固定安全帶的金屬環因為過度拉扯，發出了刺耳且尖銳的迸裂聲——喀達——！！！",
+    "location": {
+      "place_name": "公車駕駛座金屬釦環處",
+      "environment_lighting": "金屬扣環拉拽斷裂"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "手臂傷口流血",
+        "physical_emotional_state": "大腦凍結呆立"
+      },
+      {
+        "character_id": "Zombie Bus Driver",
+        "base_profile": "轉化公車司機",
+        "outfit_accessories": "安全帶扣環將斷裂",
+        "physical_emotional_state": "發狂拉扯安全帶"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Zombie Bus Driver",
+        "target": "Seatbelt Harness",
+        "interaction_type": "action",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "瘋狂拉扯安全帶致使金屬扣環發出清脆尖銳的迸裂斷裂聲"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_029",
+    "source_text": "這聲清脆的金屬斷裂聲將她瞬間拉回現實。她立刻回神，赫然發現車廂內早已是一片腥風血雨。乘客們正毫無理智的互相扭打、瘋狂嘶咬，鮮血如雨點般噴濺在車窗與地板上。整輛公車內充斥著令人作嘔的濃烈血腥味。後門擠滿了爭先恐後逃命的人群，而在那些人群後方，一群皮膚灰白的感染者正發出令人毛骨悚然的低吼，將那些企圖下車的人粗暴的拉回血腥的深淵。（到底……發生什麼事了？）",
+    "location": {
+      "place_name": "混亂血腥的公車前門與車廂走道",
+      "environment_lighting": "車窗遍佈血跡"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "手臂帶血暴龍裝備",
+        "physical_emotional_state": "求生本能被拉回，目瞪口呆"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Bus Carnage",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（到底……發生什麼事了？）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_030",
+    "source_text": "凱蓉看著眼前這幕人間慘劇，求生本能終於戰勝了恐懼。她連忙轉身，衝下公車前門。踏出公車的一瞬間，馬路上的景象讓她更加絕望。情況比起上車前變得更加詭異且失控：那些追著人群跑的怪物數量幾乎翻了一倍，街道上放眼望去，幾乎全是扭動的灰白身影。",
+    "location": {
+      "place_name": "公車前門階梯與馬路",
+      "environment_lighting": "晴朗強烈陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備，捂著受傷上臂",
+        "physical_emotional_state": "絕望狂奔逃命"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Bus Front Door & Street",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "轉身快速衝下公車前門階梯，踏入滿是灰白怪物的混亂馬路"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_031",
+    "source_text": "眼前的街道已成煉獄。那些追逐人群的身影一個個殘缺不全：有的失去了整條手臂、有的耳朵被撕落，有些甚至拖著流出體外的腸子在地上瘋狂奔跑。有些怪物的頭蓋骨已被掀開，裸露在大氣中的大腦缺了一塊，卻依然健步如飛，敏銳的循著混亂的尖叫與碰撞聲高速移動。（別……別過來！）",
+    "location": {
+      "place_name": "地獄般的大街",
+      "environment_lighting": "晴日直射光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "臉色慘白狂奔"
+      },
+      {
+        "character_id": "Mutilated Zombies",
+        "base_profile": "殘缺感染者群體",
+        "outfit_accessories": "斷臂、腸子拖地、腦蓋掀開裸露大腦",
+        "physical_emotional_state": "瘋狂狂奔追逐人群"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Mutilated Zombies",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（別……別過來！）"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_032",
+    "source_text": "凱蓉臉色慘白的拔腿狂奔，大腦一片混亂，完全忘記了此行的最初目的——前往父親的辦公室。此刻，背包內置的外骨骼支架忠實的發揮了它的機能。凱蓉背著一身連成年男子都難以負荷的沉重罐頭與物資，動作卻像一隻靈巧的麻雀，在擠滿驚恐人群與食人怪物的街道狹縫中輕盈穿梭。",
+    "location": {
+      "place_name": "混亂街道狹縫",
+      "environment_lighting": "陽光直射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "塞滿罐頭物資的暴龍外骨骼裝備發出輕盈運轉聲",
+        "physical_emotional_state": "極速靈巧穿梭逃命"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Street Gaps",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "外骨骼支架輔助下靈巧宛如麻雀，在人群與怪物狹縫中高速穿梭奔跑"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_033",
+    "source_text": "她一刻也不敢停歇。每當她掠過被感染的人群，身旁就會響起令人毛骨悚然的嘶吼聲。那些怪物猙獰的伸出手，試圖抓住這個瘦弱的身影，卻屢次被她靈活的從指縫間溜走。隨著一次次的抓捕失敗，那些怪物彷彿達成了某種詭異的默契，追逐的動作漸漸遲緩下來，或者說……它們漸漸不再在乎她。甚至有些迎面而來的怪物，在與凱蓉交錯的瞬間會主動繞開，越過她去追捕後方那些四散奔逃的人群。",
+    "location": {
+      "place_name": "街道中央",
+      "environment_lighting": "強烈陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "專注奔跑，毫未察覺怪物避開自己"
+      },
+      {
+        "character_id": "Bypassing Zombies",
+        "base_profile": "感染者怪物",
+        "outfit_accessories": "灰白膚色",
+        "physical_emotional_state": "主動繞開凱蓉，無視她並轉向追捕他人"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Bypassing Zombies",
+        "target": "Kairong",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "在與凱蓉擦身而過時主動繞開無視她，轉頭追向其他平民"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_034",
+    "source_text": "然而，隨著奔跑的時間拉長，她漸漸感受到了身體傳來的不尋常變化。眼前的世界開始迅速崩塌、褪色，原本繽紛的街道變得像是收訊不良的老舊黑白電視，失去了所有色彩。取而代之的，是人們與怪物身上籠罩著一圈奇異的彩色霧氣：白色、翠綠、深綠、灰色……唯獨這些色彩在灰白的視界中清晰可辨。凱蓉驚恐的發現，自己甚至能隔著薄薄的牆壁，隱約看見那一圈圈律動的光暈。（什麼……我的眼睛……到底怎麼了？）",
+    "location": {
+      "place_name": "退色成黑白的街道視覺中",
+      "environment_lighting": "黑白灰階視界，人物周圍發出彩色霧氣光暈"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "雙眼瞳孔異變，極度驚恐"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Color-Mist Vision World",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（什麼……我的眼睛……到底怎麼了？）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Color-Mist Vision World",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙眼看見整個世界褪色為黑白灰階，僅剩人們身上的彩霧光暈"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_035",
+    "source_text": "眼前世界的劇烈變化並沒能讓腳步停下，反而讓她在混亂中領悟到一條生存法則：【有顏色的地方，就有人和怪物！】確認了這個訊息，她果斷改變了逃命的方向——哪裡沒有色彩，就往哪裡跑！她略微放慢速度，調整著急促的呼吸，屏息環視周圍。在她的視界中，遠方河岸邊的顏色最為稀疏，那裡只有一片純粹且死寂的灰白。（那裡！那裡最安全！）",
+    "location": {
+      "place_name": "黑白視界中的街道，看向無顏色的河岸",
+      "environment_lighting": "遠方河岸呈現純粹灰白無色"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "果斷與冷靜覺悟"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Colorless Riverbank",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（那裡！那裡最安全！）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Colorless Riverbank",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "屏息看向遠方沒有任何彩色霧氣、純粹灰白的河岸方向"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_036",
+    "source_text": "確認了方向後，她再度發力狂奔。外骨骼支架運作時發出的一連串機械震動聲，在暴龍背包內部沉穩迴盪著。隨著她漸漸遠離嘈雜的人潮，這陣規律的「嗡——嗡——」聲在耳邊變得清晰起來。對此刻的凱蓉而言，這冰冷的機械運作聲，竟是這崩壞世界裡唯一能讓她安心的頻率。",
+    "location": {
+      "place_name": "遠離人煙的灰白河灘路段",
+      "environment_lighting": "黑白灰階視界，極度安靜"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "外骨骼發出沉穩嗡嗡聲",
+        "physical_emotional_state": "專注奔跑，感到心安"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Exoskeleton Mechanical Sound",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "奔跑中傾聽外骨骼沉穩規律的嗡嗡震動聲"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_037",
+    "source_text": "遠離人煙的河岸邊，一艘足足有三層樓高、擱淺毀損的大型漁船如同一頭垂死的鋼鐵巨獸，靜靜的躺在泥灘上。在那雙異變的眼中，這艘船是一處巨大的、黑白的鋼鐵避難所。那裡沒有任何色彩，對現在的她來說，這代表了絕對的安全。",
+    "location": {
+      "place_name": "黑白視界中的擱淺大型漁船外圍泥灘",
+      "environment_lighting": "絕對灰黑白色調"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "看到無色彩避難所的放鬆感"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Stranded Vessel Hull",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "凝視完全黑白無色彩的大型擱淺漁船"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_038",
+    "source_text": "（好餓……先吃一點罐頭吧？）踏入漁船陰影的那一刻，一陣突如其來的、幾乎要吞噬理智的強烈飢餓感瞬間蔓延全身。或許是長時間的高強度奔跑耗盡了體力，她的胃部像是燃起了一團火。（不行！那是留給爸爸的！）她倔強的壓抑住本能，不假思索的鑽進潮濕陰暗的底層船艙。",
+    "location": {
+      "place_name": "漁船底層陰暗入口",
+      "environment_lighting": "黑白灰階視界，昏暗陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "胃部灼熱飢餓，倔強忍耐"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（好餓……先吃一點罐頭吧？不行！那是留給爸爸的！）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Lower Deck Entrance",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "壓抑飢餓感，鑽入陰暗潮濕的底層船艙"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_039",
+    "source_text": "在封閉的空間內四處搜索，搜尋著任何可用的物資：食物、飲水、或是藥物。什麼都好，她甚至焦慮的想找件長袖的外套，試圖將這身暴龍裝唯一裸露在外的上臂保護起來，或者希望能找到一個隨身急救箱，好好處理上臂那道猙獰的傷口——儘管此刻那裡已經感受不到任何疼痛，甚至連鮮血都已詭異的凝固停止。",
+    "location": {
+      "place_name": "漁船底層艙室與走道",
+      "environment_lighting": "昏暗灰階光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "右臂受傷處鮮血凝固發紫發灰",
+        "physical_emotional_state": "焦慮急切翻找"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Lower Deck Supplies",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "焦慮地在底層艙室翻找外套、藥物與急救箱"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_040",
+    "source_text": "她像是一隻謹慎的工蜂，一層又一層、仔細搜索著這艘鋼鐵殘骸。每一扇能被推開的門、每一個能被拉開的抽屜，甚至是地上那些早已俯臥多時、毫無氣息的冰冷屍體，都沒有放過。（這個沒有顏色……是……安全的……）她顫抖著那雙已然失去溫度的手，屏住呼吸，小心翼翼地在屍體與雜物堆中翻找。",
+    "location": {
+      "place_name": "漁船中層艙室與屍體旁",
+      "environment_lighting": "黑白灰階視界"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "雙手呈現灰白無血色死寂膚色",
+        "physical_emotional_state": "顫抖小心翼翼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Cold Corpses & Drawers",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（這個沒有顏色……是……安全的……）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Cold Corpses & Drawers",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "用灰白色雙手小心翻找冰冷屍體與雜物抽屜"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_041",
+    "source_text": "最後，她在二樓艙室那歪斜且狼藉的用餐區地板上，發現了幾個字體模糊的鐵皮罐頭。雖然標籤已經破損不堪，但還能勉強辨識出保存期限──只剩下最後一星期。（這……罐頭沒有膨脹變形……應該還可以吃。）她一邊想著，一邊將地上那些尚未生鏽的罐頭一一撿起。順手將罐頭塞進暴龍頭盔那寬大的嘴巴裡。",
+    "location": {
+      "place_name": "漁船二樓狼藉用餐區地板",
+      "environment_lighting": "灰階光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍頭盔嘴部塞滿金屬罐頭",
+        "physical_emotional_state": "專注撿拾罐頭"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Canned Goods",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（這……罐頭沒有膨脹變形……應該還可以吃。）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Canned Goods & Rex Helmet",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "撿起地上的罐頭塞入暴龍頭盔大嘴中"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_042",
+    "source_text": "沒過多久，那顆暴龍頭就被塞得鼓鼓囊囊，金屬罐頭與內襯緊緊卡在一起，儼然成了一頂被鐵皮強化過的重型頭盔。（然後是……三樓。）不知不覺中，時間已來到了正午。毒辣的陽光穿透船體破裂的圓形窗戶，筆直照射進來，在塵土飛揚的傾斜走道中留下一道道光柱。",
+    "location": {
+      "place_name": "漁船三樓傾斜走道",
+      "environment_lighting": "正午陽光穿透破圓窗形成斜射光柱，塵埃飛揚"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍頭塞滿罐頭形成重型頭盔，灰色皮膚雙手",
+        "physical_emotional_state": "笨重且安靜緩慢移動"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Third Floor Corridor",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（然後是……三樓。）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Third Floor Corridor",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "戴著卡滿罐頭的暴龍頭盔，在光柱塵埃中緩慢走上三樓走道"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_043",
+    "source_text": "走廊盡頭是一扇腐朽的白色木門。脆弱的門板因長年受潮而略微變形，上面歪斜的黏著一塊褪色的牌子：【船長室】。（這裡……應該會有醫藥箱吧？）嘎吱——凱蓉輕輕推門而入，身後的門板隨即順著傾斜的船身再度緩緩闔上。",
+    "location": {
+      "place_name": "三樓走廊盡頭船長室門前與內部",
+      "environment_lighting": "微光陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備，灰白雙手",
+        "physical_emotional_state": "抱持希望與期待"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Captain Room Door",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（這裡……應該會有醫藥箱吧？）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Captain Room Door",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "輕輕推開腐朽白色木門進入，門板嘎吱滑動闔上"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_044",
+    "source_text": "映入眼簾的是一具穿著厚重白色大皮衣的屍體，身分顯然與底層的船員不同。唯一相同的是，這具軀體乾枯且僵硬，大致維持著完整，身上沒有任何被野獸襲擊或啃食的痕跡。房間盡頭還有一間獨立浴室，那扇白色的塑膠門是在這片腐朽廢墟中唯一顯得完好的物件。",
+    "location": {
+      "place_name": "船長室內部與獨立浴室塑膠門前",
+      "environment_lighting": "斜射陽光光柱"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備",
+        "physical_emotional_state": "冷靜觀察室內"
+      },
+      {
+        "character_id": "Dead Captain",
+        "base_profile": "船長乾枯屍體",
+        "outfit_accessories": "厚重白色大皮衣",
+        "physical_emotional_state": "僵硬乾枯"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Dead Captain & Bathroom Door",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "注視躺地穿白色大皮衣的船長屍體與完好的白色塑膠浴室門"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_045",
+    "source_text": "凱蓉緩緩在屍體旁跪了下來，雙手急促的翻動著對方的衣物與口袋，希望能找到任何能處理傷口的藥品。砰————！身後那扇脆弱的木門突然被一股巨力踹得粉碎，木屑飛濺。緊接著，一陣充滿憤怒的低吼聲傳了過來：「午餐結束啦！小妞！看棒————！！」",
+    "location": {
+      "place_name": "船長室門口與內部地面",
+      "environment_lighting": "碎木屑飛濺光影"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "灰白雙手急促翻動口袋",
+        "physical_emotional_state": "專注跪地被突如其來的爆響震怒嚇倒"
+      },
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "雙肩紫脈，手持不鏽鋼棍猛踹破門",
+        "physical_emotional_state": "殺氣騰騰咆哮破門"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Dead Captain Coat",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "跪在船長屍體旁，灰白雙手急促翻動對方大皮衣口袋"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "午餐結束啦！小妞！看棒————！！"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Captain Room Door",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "一腳踹爆船長室木門，木屑飛濺"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_046",
+    "source_text": "正專注於翻找動作的凱蓉完全來不及反應。她甚至沒回頭，一記沉重且致命的金屬重擊便結結實實砸在了她的頭頂上。鏗————！巨大的金屬撞擊聲在窄小的船長室內激盪，震得人耳膜生疼。「握槽？！」那人發出一陣驚呼，揮棍的動作硬生生停在了半空中:「好啊～還有戴頭盔是吧！」",
+    "location": {
+      "place_name": "船長室內部",
+      "environment_lighting": "日光照射"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍頭塞滿鐵皮罐頭保護頭部",
+        "physical_emotional_state": "劇烈金屬震響震得大腦回神驚恐"
+      },
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "手持打中鐵皮罐頭頭盔的不鏽鋼棍",
+        "physical_emotional_state": "手腕被反震，震驚呼喊"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Kairong Rex Helmet",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "揮動鋼棍一打砸在凱蓉塞滿罐頭的暴龍頭盔上發出鏗鏘金屬響聲"
+      },
+      {
+        "actor": "Teroi",
+        "target": "Kairong",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "握槽？！好啊～還有戴頭盔是吧！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_047",
+    "source_text": "這一棒的衝擊力讓凱蓉徹底回過神來。驚恐萬分的她根本顧不得肩膀的傷，連滾帶爬站起身，低著頭朝那間浴室衝去。進入後她立刻甩上門，用盡全身力氣死死抵住門板。（不要進來……不要進來……）",
+    "location": {
+      "place_name": "船長室獨立浴室門內外",
+      "environment_lighting": "浴室內昏暗，塑膠門緊閉"
+    },
+    "participant_states": [
+      {
+        "character_id": "Kairong",
+        "base_profile": "綠暴龍裝備少女",
+        "outfit_accessories": "暴龍裝備，受傷上臂帶血",
+        "physical_emotional_state": "慌不擇路極度驚恐，雙手死抵門板"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Kairong",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "內心獨白：（不要進來……不要進來……）"
+      },
+      {
+        "actor": "Kairong",
+        "target": "Bathroom Door",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "連滾帶爬站起衝入浴室甩上塑膠門，用全身力氣死死頂住門板"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_048",
+    "source_text": "門外的人愣住了。剛才那個雙手灰白、形跡可疑的怪物竟然一溜煙跑進了廁所。沒有野獸般的嚎叫、沒有轉身瘋狂纏鬥，更沒有任何試圖撕咬的意圖。那動作流暢靈活，甚至帶著人類特有的驚慌失措。這很明顯是一個「人」——或者說，是一個還保持著高度理智的人。",
+    "location": {
+      "place_name": "船長室浴室門前",
+      "environment_lighting": "正午陽光穿透碎木屑"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "手拿不鏽鋼棍，雙肩紫脈",
+        "physical_emotional_state": "呆住愣住，殺氣迅速軟化"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Bathroom Plastic Door",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "愣在原地，驚訝注視著被死死頂住的浴室塑膠門"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_049",
+    "source_text": "拿著鐵棍的人影，氣勢瞬間軟化了下來，聲音從憤怒轉為試探性的溫和：「妳……妳聽得懂我說話吧？」",
+    "location": {
+      "place_name": "船長室浴室門口",
+      "environment_lighting": "日光透照"
+    },
+    "participant_states": [
+      {
+        "character_id": "Teroi",
+        "base_profile": "綁高馬尾女性軍人",
+        "outfit_accessories": "放低手中鋼棍",
+        "physical_emotional_state": "眼神試探溫和，氣勢軟化"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Teroi",
+        "target": "Kairong (Inside Bathroom)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "妳……妳聽得懂我說話吧？"
+      }
+    ]
+  }
+]

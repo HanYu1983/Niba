@@ -1,0 +1,848 @@
+{
+  "references": [
+    {
+      "id": "ref_char_floss",
+      "type": "character",
+      "prompt": "a tall burly East Asian male military officer in his late 40s with a harsh rugged face, thick graying stubble, coarse bushy eyebrows, sharp authoritative eyes, and a broad muscular frame"
+    },
+    {
+      "id": "ref_char_recruits",
+      "type": "character",
+      "prompt": "a group of young athletic East Asian male military recruits with short buzz cut hairstyles, varied sweaty faces, and lean fatigued frames"
+    },
+    {
+      "id": "ref_char_technician",
+      "type": "character",
+      "prompt": "a young athletic East Asian male technician in his mid-20s with short dark hair, a focused serious expression, sharp eyes, and a lean muscular build"
+    },
+    {
+      "id": "ref_char_engineers",
+      "type": "character",
+      "prompt": "a group of experienced East Asian male military engineers in their 30s and 40s with rugged weather-beaten faces and short dark hair"
+    },
+    {
+      "id": "ref_char_teroi",
+      "type": "character",
+      "prompt": "a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail, sharp resolute eyes, high cheekbones, clear almond eyes, and a slender muscular frame"
+    },
+    {
+      "id": "ref_char_female_mercenary",
+      "type": "character",
+      "prompt": "a tough athletic East Asian female mercenary in her late 20s with a sleek dark ponytail, sharp ruthless eyes, high cheekbones, and an agile muscular frame"
+    },
+    {
+      "id": "ref_char_bio_workers",
+      "type": "character",
+      "prompt": "two tall broad-shouldered male bio-hazard sanitation workers with obscured facial features"
+    },
+    {
+      "id": "ref_char_young_zhuang",
+      "type": "character",
+      "prompt": "a wealthy young East Asian elite male in his mid-20s with styled slicked-back dark hair, a smug arrogant expression, smooth skin, and a slender groomed appearance"
+    },
+    {
+      "id": "ref_char_elite_peers",
+      "type": "character",
+      "prompt": "a group of wealthy young East Asian elite men and women in their mid-20s with stylish hairstyles and groomed polished features"
+    },
+    {
+      "id": "ref_char_chairman_yang",
+      "type": "character",
+      "prompt": "an obese middle-aged East Asian businessman in his late 50s with a round jowly face, small slick eyes, a double chin, and an arrogant demeanor"
+    },
+    {
+      "id": "ref_char_follower_liu",
+      "type": "character",
+      "prompt": "a slim nervous middle-aged East Asian male assistant in his late 30s with thin hair, timid wide eyes, and an obsequious facial expression"
+    },
+    {
+      "id": "ref_char_infected_driver",
+      "type": "character",
+      "prompt": "a middle-aged East Asian male driver with pale gray discolored skin, bloodshot bulging eyes, blood-stained mouth, and erratic chaotic violent movements"
+    },
+    {
+      "id": "ref_char_delivery_worker",
+      "type": "character",
+      "prompt": "a young East Asian male delivery rider in his 20s with a sweat-dripping pale face and a slender frame"
+    },
+    {
+      "id": "ref_char_bitten_victim",
+      "type": "character",
+      "prompt": "a middle-aged East Asian male pedestrian with a terrified twisted face and wide fearful eyes"
+    },
+    {
+      "id": "ref_char_kairong",
+      "type": "character",
+      "prompt": "a young East Asian teenage girl around 12 to 14 years old with neat shoulder-length dark straight hair, a clear delicate oval face, bright brown almond eyes, smooth pale skin, and a slender youthful build"
+    },
+    {
+      "id": "ref_char_father",
+      "type": "character",
+      "prompt": "a middle-aged East Asian male scientist in his early 40s with neat short dark hair, warm gentle eyes, and a slender intellectual build"
+    },
+    {
+      "id": "ref_char_taxi_driver",
+      "type": "character",
+      "prompt": "a middle-aged East Asian male taxi driver in his late 40s with short dark hair and a weary face"
+    },
+    {
+      "id": "ref_char_commuters",
+      "type": "character",
+      "prompt": "a group of diverse East Asian urban commuters with cold indifferent expressions and tired faces"
+    },
+    {
+      "id": "ref_char_injured_male_victim",
+      "type": "character",
+      "prompt": "a terrified middle-aged East Asian male survivor with a pale bloodless face and desperate agonized eyes"
+    },
+    {
+      "id": "ref_char_feral_infected",
+      "type": "character",
+      "prompt": "a rabid violent infected male creature with pale gray discolored skin, dark pulsing veins, blood-red eyes, and a gaping blood-stained mouth"
+    },
+    {
+      "id": "ref_char_newly_infected",
+      "type": "character",
+      "prompt": "a newly transformed male infected with pale gray discolored skin, bulging blood-red eyes, and dark pulsing purple veins"
+    },
+    {
+      "id": "ref_prop_exoskeleton_suit",
+      "type": "prop",
+      "prompt": "a heavy metallic military exoskeleton armor frame with hydraulic piston tubes, articulated joint servos, power cables, and mechanical arms"
+    },
+    {
+      "id": "ref_prop_rifle",
+      "type": "prop",
+      "prompt": "a custom heavy large-caliber military assault rifle with matte black metal casing and scope mount"
+    },
+    {
+      "id": "ref_prop_vacation_leave_form",
+      "type": "prop",
+      "prompt": "an official paper military leave request document with printed black text, line borders, and blue ink signature"
+    },
+    {
+      "id": "ref_prop_fountain_pen",
+      "type": "prop",
+      "prompt": "a sleek black metallic fountain pen with shiny gold clip and silver nib"
+    },
+    {
+      "id": "ref_prop_rex_backpack",
+      "type": "prop",
+      "prompt": "a giant vibrant green metal-structured tyrannosaurus rex backpack suit with a zip-up hollow dinosaur head helmet, mechanical exoskeleton frame, cooling tubes, and thick thighs"
+    },
+    {
+      "id": "ref_prop_vaccine_vial",
+      "type": "prop",
+      "prompt": "a small glass medical vial containing clear shimmering liquid with a rubber stopper and metallic cap"
+    },
+    {
+      "id": "ref_prop_smartphone",
+      "type": "prop",
+      "prompt": "a sleek modern rectangular smartphone with a black glass touchscreen displaying digital pass maps and messaging interface"
+    },
+    {
+      "id": "ref_prop_motorcycle",
+      "type": "prop",
+      "prompt": "a matte black heavy tactical motorcycle with shiny dual exhaust pipes and dark leather seat"
+    },
+    {
+      "id": "ref_prop_ark_ticket",
+      "type": "prop",
+      "prompt": "an elegant golden luxury vault pass ticket card with embossed silver serial numbers and holographic emblem"
+    },
+    {
+      "id": "ref_prop_cigar",
+      "type": "prop",
+      "prompt": "a thick dark brown tobacco cigar with a glowing amber tip and swirling gray ash"
+    },
+    {
+      "id": "ref_prop_steel_pipe",
+      "type": "prop",
+      "prompt": "a heavy cylindrical silver stainless steel pipe weapon with cold metallic sheen"
+    },
+    {
+      "id": "ref_env_military_parade_ground",
+      "type": "environment",
+      "prompt": "a vast open dirt military parade ground with running tracks, obstacle courses, and concrete barracks buildings under clear morning sunlight"
+    },
+    {
+      "id": "ref_env_target_range",
+      "type": "environment",
+      "prompt": "an open outdoor military shooting range with numbered paper target boards mounted on wooden frames against a dirt mound"
+    },
+    {
+      "id": "ref_env_observation_deck",
+      "type": "environment",
+      "prompt": "an elevated concrete military observation platform with steel railings overlooking the parade ground"
+    },
+    {
+      "id": "ref_env_commander_study",
+      "type": "environment",
+      "prompt": "a luxurious military commander private study with dark mahogany desk, leather armchair, brass desk lamp, and bookshelves"
+    },
+    {
+      "id": "ref_env_reservoir_dam",
+      "type": "environment",
+      "prompt": "a remote concrete water reservoir dam embankment surrounded by dense dark forests under overcast foggy sky"
+    },
+    {
+      "id": "ref_env_mercenary_armory",
+      "type": "environment",
+      "prompt": "a dimly lit military mercenary equipment room with metal weapon racks, ammunition crates, and harsh fluorescent overhead lighting"
+    },
+    {
+      "id": "ref_env_night_highway",
+      "type": "environment",
+      "prompt": "a dark urban highway asphalt under glowing yellow streetlight poles and faint night city skyline"
+    },
+    {
+      "id": "ref_env_elite_club",
+      "type": "environment",
+      "prompt": "an opulent high-rise penthouse private club with polished marble floors, ambient purple neon cove lights, plush leather couches, and panoramic city window views"
+    },
+    {
+      "id": "ref_env_city_intersection",
+      "type": "environment",
+      "prompt": "a busy urban city street intersection with zebra crosswalks, traffic lights, surrounding commercial buildings, and rain-slicked asphalt"
+    },
+    {
+      "id": "ref_env_kairong_living_room",
+      "type": "environment",
+      "prompt": "a cozy residential living room with comfortable sofa, wooden furniture, large glass window, soft morning sunlight piercing post-storm clouds"
+    },
+    {
+      "id": "ref_env_apartment_entrance",
+      "type": "environment",
+      "prompt": "a modern residential apartment building entrance lobby and exterior sidewalk with glass doors and rain gutters"
+    },
+    {
+      "id": "ref_env_taxi_interior",
+      "type": "environment",
+      "prompt": "the interior of a yellow city taxi with vinyl seating, dashboard meter, central mirror, and side windows"
+    },
+    {
+      "id": "ref_env_alberta_street",
+      "type": "environment",
+      "prompt": "a residential city street wet from recent rain under clearing post-storm morning sunlight"
+    },
+    {
+      "id": "ref_env_bridge_traffic",
+      "type": "environment",
+      "prompt": "a massive concrete multi-lane highway river bridge jammed with stranded automobiles under humid sunny sky"
+    },
+    {
+      "id": "ref_env_riverbed_wreckage",
+      "type": "environment",
+      "prompt": "a desolate muddy riverbed embankment with gray mud, sharp river rocks, overturned vehicle wreckage, and fallen bridge debris"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_ch0_001",
+      "duration": 7,
+      "dialog": "一群菜雞！死老百姓！跑起來！還敢掉隊啊？沒睡飽嗎？不想休假了是不是！",
+      "ref_ids": [
+        "ref_env_military_parade_ground",
+        "ref_char_floss",
+        "ref_char_recruits"
+      ],
+      "prompt": "On a vast open dirt military parade ground under clear morning sunlight, the camera holds a wide tracking shot along a dusty running track, showing a tall burly East Asian male military officer in his late 40s wearing a dark olive military officer uniform and leather combat boots shouting fiercely at a long line of young athletic male military recruits wearing camouflage training uniforms and tactical backpacks as they jog exhaustedly, accompanied by heavy boot thuds and loud parade ground ambient chatter, as the tall male officer steps forward aggressively while yelling in a booming harsh male voice: 「一群菜雞 死老百姓 跑起來 還敢掉隊啊 沒睡飽嗎 不想休假了是不是」"
+    },
+    {
+      "id": "shot_ch0_002",
+      "duration": 6,
+      "dialog": "好，試試看。",
+      "ref_ids": [
+        "ref_env_military_parade_ground",
+        "ref_char_technician",
+        "ref_char_engineers",
+        "ref_prop_exoskeleton_suit"
+      ],
+      "prompt": "Continuing from the previous shot at the center testing area of the dirt military parade ground, the camera pans into a medium shot, showing a young athletic East Asian male technician wearing a heavy metallic military exoskeleton armor frame with hydraulic piston tubes and articulated joint servos surrounded by a group of experienced male military engineers in blue work overalls inspecting hydraulic lines, accompanied by metallic servo hums and industrial tool clatter, as one male engineer claps his gloved hands together and gestures toward the arm, his lips moving clearly as he speaks in a steady firm male voice: 「好 試試看」"
+    },
+    {
+      "id": "shot_ch0_003",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_target_range",
+        "ref_char_technician",
+        "ref_prop_exoskeleton_suit",
+        "ref_prop_rifle"
+      ],
+      "prompt": "At an open outdoor military shooting range with wooden paper target frames against a dirt mound, the camera cuts to a medium action shot, showing a young athletic East Asian male technician wearing a heavy metallic military exoskeleton armor frame as the mechanical arm smoothly lifts a custom heavy large-caliber military assault rifle, locking onto a distant paper target and firing three precise automatic shots in rapid succession, accompanied by mechanical joint whining and loud rifle gunshots echoing across the field."
+    },
+    {
+      "id": "shot_ch0_004",
+      "duration": 7,
+      "dialog": "嗯，真不錯。這新玩具把菜雞都變成戰神。以後你就穿著這玩意上廁所吧！哈哈哈哈！",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_floss",
+        "ref_char_technician",
+        "ref_prop_exoskeleton_suit"
+      ],
+      "prompt": "On an elevated concrete military observation platform overlooking the parade ground, the camera captures a medium close-up shot, showing a tall burly East Asian male military officer wearing a dark military uniform holding brass military binoculars, lowering the optics with a satisfied smirk while facing the exoskeleton technician standing below, accompanied by distant wind and parade ground ambiance, as the tall male officer laughs boisterously with broad facial expressions and speaks in a rugged booming male voice: 「嗯 真不錯 這新玩具把菜雞都變成戰神 以後你就穿著這玩意上廁所吧 哈哈哈哈」"
+    },
+    {
+      "id": "shot_ch0_005",
+      "duration": 6,
+      "dialog": "上校。這是休長假的假單，請您批准。",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_teroi",
+        "ref_char_floss",
+        "ref_prop_vacation_leave_form"
+      ],
+      "prompt": "Behind the concrete military observation platform under bright daylight, the camera pushes in into a medium two-shot, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail wearing a fitted khaki military uniform and trousers standing erect while handing an official paper military leave request document to a tall burly male military officer, accompanied by paper rustling and wind noise, as the female soldier maintains a calm erect posture and speaks in a crisp smooth female voice: 「上校 這是休長假的假單 請您批准」"
+    },
+    {
+      "id": "shot_ch0_006",
+      "duration": 6,
+      "dialog": "哎喲，我們的大姑娘要休長假了？妳這是打算直接休到退伍嗎？",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_floss",
+        "ref_char_teroi",
+        "ref_prop_vacation_leave_form",
+        "ref_prop_fountain_pen"
+      ],
+      "prompt": "On the concrete military observation platform, the camera switches to a medium shot, showing a tall burly East Asian male military officer in a dark uniform turning around and raising an eyebrow playfully while receiving the paper leave form from a female soldier in a khaki military uniform and pulling a black fountain pen from his breast pocket, accompanied by pen cap clicking and wind, as the tall male officer signs the paper smoothly while speaking in a rugged teasing male voice: 「哎喲 我們的大姑娘要休長假了 妳這是打算直接休到退伍嗎」"
+    },
+    {
+      "id": "shot_ch0_007",
+      "duration": 7,
+      "dialog": "是啊。把積假一次用完，回來剛好領退伍令。不過……還沒想好要去哪裡玩呢。",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_teroi",
+        "ref_prop_vacation_leave_form"
+      ],
+      "prompt": "On the concrete military observation platform, the camera pulls into a medium close-up, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail wearing a khaki military uniform taking back the signed paper leave form, smiling subtly and squinting her eyes toward the distant horizon beyond the base gates, accompanied by soft wind rustling her dark ponytail, as the female soldier's lips move clearly while she speaks in a cheerful lighthearted female voice: 「是啊 把積假一次用完 回來剛好領退伍令 不過 還沒想好要去哪裡玩呢」"
+    },
+    {
+      "id": "shot_ch0_008",
+      "duration": 7,
+      "dialog": "這樣啊……那去一趟艾伯塔市怎麼樣？那可是有名的恐龍之都，發現的化石數量全球之冠，一年一度的恐龍嘉年華也差不多要開始了。",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_floss",
+        "ref_char_teroi"
+      ],
+      "prompt": "On the concrete military observation platform, the camera framing holds a medium shot, showing a tall burly East Asian male military officer snapping his fingers enthusiastically while suggesting a travel destination to a female soldier with a dark ponytail, accompanied by background bird chirps and wind, as the tall male officer gestures heartily while speaking in a warm engaging male voice: 「這樣啊 那去一趟艾伯塔市怎麼樣 那可是有名的恐龍之都 發現的化石數量全球之冠 一年一度的恐龍嘉年華也差不多要開始了」"
+    },
+    {
+      "id": "shot_ch0_009",
+      "duration": 6,
+      "dialog": "喔……我對死掉的骨頭並不是那麼感興趣。不過嘉年華的熱鬧倒是值得一看。",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_teroi",
+        "ref_prop_vacation_leave_form"
+      ],
+      "prompt": "On the concrete military observation platform, the camera frames a medium close-up shot, showing a tough athletic East Asian female soldier in her late 20s with a sleek dark ponytail tucking her paper leave form away and tapping her chin thoughtfully, accompanied by distant outdoor ambiance, as the female soldier tilts her head thoughtfully while speaking in a playful reflective female voice: 「喔 我對死掉的骨頭並不是那麼感興趣 不過嘉年華的熱鬧倒是值得一看」"
+    },
+    {
+      "id": "shot_ch0_010",
+      "duration": 6,
+      "dialog": "那就這麼決定了！記得，幫我帶個土產回來——綠色的暴龍造型背包！",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_floss",
+        "ref_char_teroi"
+      ],
+      "prompt": "On the concrete military observation platform, the camera zooms into a medium shot, showing a tall burly East Asian male military officer pointing a finger approvingly toward the female soldier with a dark ponytail, accompanied by wind noise, as the tall male officer grins broadly while giving instructions in a loud cheerful male voice: 「那就這麼決定了 記得 幫我帶個土產回來 綠色的暴龍造型背包」"
+    },
+    {
+      "id": "shot_ch0_011",
+      "duration": 6,
+      "dialog": "嘖，你這是在私事公辦啊。行行行，幫你帶。我這就去收行李。",
+      "ref_ids": [
+        "ref_env_observation_deck",
+        "ref_char_teroi",
+        "ref_char_floss"
+      ],
+      "prompt": "On the concrete military observation platform, the camera captures a medium shot, showing a tough athletic East Asian female soldier with a sleek dark ponytail smirking playfully and shrugging her shoulders before turning around, accompanied by light military base ambient sounds, as the female soldier shakes her head humorously while speaking in a crisp dry female voice: 「嘖 你這是在私事公辦啊 行行行 幫你帶 我這就去收行李」"
+    },
+    {
+      "id": "shot_ch0_012",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_military_parade_ground",
+        "ref_char_teroi",
+        "ref_char_floss"
+      ],
+      "prompt": "Along the paved walkway of the military base, the camera tracks from behind as a tough athletic female soldier with a sleek dark ponytail steps briskly toward the barracks corridor while in the background, a tall burly military commander stands silently watching her departing back with a dark somber expression, accompanied by footsteps on pavement and distant military bugle calls."
+    },
+    {
+      "id": "shot_ch0_013",
+      "duration": 7,
+      "dialog": "嗯——就位了嗎？很好，直接投入。完事後趕緊撤，別讓人看見了。",
+      "ref_ids": [
+        "ref_env_commander_study",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside a luxurious commander private study with a dark mahogany desk and leather armchair, the camera captures a medium close-up shot, showing a tall burly East Asian male military officer wearing a dark military uniform holding a sleek modern rectangular smartphone against his ear, dark shadows casting over his face, accompanied by quiet room atmosphere and soft clock ticking, as the male officer speaks in a low cold conspiratorial male voice: 「嗯 就位了嗎 很好 直接投入 完事後趕緊撤 別讓人看見了」"
+    },
+    {
+      "id": "shot_ch0_014",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_reservoir_dam",
+        "ref_char_bio_workers"
+      ],
+      "prompt": "At a remote concrete water reservoir dam embankment surrounded by dark misty forests under an overcast sky, the camera frames a wide shot, showing two tall broad-shouldered male bio-hazard workers in bulky white hazard suits lifting a desiccated gray corpse and hurling it over the concrete railing into the dark reservoir water below, accompanied by heavy water splash reverberation and foggy wind sounds."
+    },
+    {
+      "id": "shot_ch0_015",
+      "duration": 6,
+      "dialog": "上校，我等你的電話一整天了。可以出發了嗎？",
+      "ref_ids": [
+        "ref_env_mercenary_armory",
+        "ref_char_female_mercenary",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside a dimly lit mercenary equipment room with metal weapon racks under fluorescent lights, the camera frames a medium close-up, showing a tough athletic female mercenary with a sleek dark ponytail wearing a black tactical vest holding a modern rectangular smartphone to her ear, accompanied by fluorescent light hum and distant metallic clatter, as the female mercenary speaks with sharp expectant eyes in a crisp steady female voice: 「上校 我等你的電話一整天了 可以出發了嗎」"
+    },
+    {
+      "id": "shot_ch0_016",
+      "duration": 8,
+      "dialog": "可以了。記得注射疫苗，一會那些傢伙瘋起來可是六親不認。找到目標就直接下手，別跟他廢話。存貨有多少全帶出來。",
+      "ref_ids": [
+        "ref_env_commander_study",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the dimly lit commander study, the camera holds a tight close-up on a tall burly male military officer leaning back in a leather armchair with smartphone in hand, amber desk lamp light illuminating his sinister smirk, accompanied by faint telephone line static, as the male officer speaks ruthlessly in a stern authoritative male voice: 「可以了 記得注射疫苗 一會那些傢伙瘋起來可是六親不認 找到目標就直接下手 別跟他廢話 存貨有多少全帶出來」"
+    },
+    {
+      "id": "shot_ch0_017",
+      "duration": 5,
+      "dialog": "那我們說好的酬勞……",
+      "ref_ids": [
+        "ref_env_mercenary_armory",
+        "ref_char_female_mercenary",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the mercenary equipment room, the camera pushes into a close-up on a tough athletic female mercenary with a dark ponytail holding the phone, her eyebrow slightly raised with a calculating smile, accompanied by subtle room ambience, as she speaks in a sharp inquisitive female voice: 「那我們說好的酬勞」"
+    },
+    {
+      "id": "shot_ch0_018",
+      "duration": 6,
+      "dialog": "放心，我已經先匯一半過去了。妳查一下戶頭，完事了再給另一半。",
+      "ref_ids": [
+        "ref_env_commander_study",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the mahogany study, the camera frames a medium close-up on a tall burly male military officer smirking arrogantly while tapping a black fountain pen against the desk, accompanied by desk tapping sounds, as he speaks reassuringly in a low greedy male voice: 「放心 我已經先匯一半過去了 妳查一下戶頭 完事了再給另一半」"
+    },
+    {
+      "id": "shot_ch0_019",
+      "duration": 8,
+      "dialog": "哼，老狐狸。／算了，殺人越貨，速戰速決……哎喲，這可真是大手筆……",
+      "ref_ids": [
+        "ref_env_mercenary_armory",
+        "ref_char_female_mercenary",
+        "ref_prop_vaccine_vial",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the mercenary equipment room, the camera captures a medium shot, showing a tough athletic female mercenary with a sleek dark ponytail holding a small glass vaccine vial in one hand and pressing a liquid injection into her forearm while swiping her smartphone screen with the other hand, accompanied by phone chime and syringe click, as she smirks mockingly and speaks in a cold sharp female voice: 「哼 老狐狸」 immediately after checking the bank notification screen, her eyes widen with greedy satisfaction as she continues in a pleased female voice: 「算了 殺人越貨 速戰速決 哎喲 這可真是大手筆」"
+    },
+    {
+      "id": "shot_ch0_020",
+      "duration": 7,
+      "dialog": "軍方的活，給錢真不是開玩笑！這種大單子再來兩筆就能退休了。",
+      "ref_ids": [
+        "ref_env_night_highway",
+        "ref_char_female_mercenary",
+        "ref_prop_motorcycle"
+      ],
+      "prompt": "On a dark urban highway under glowing yellow streetlight poles, the camera executes a fast tracking shot alongside a tough athletic female mercenary wearing a black tactical suit and full-face helmet straddling a matte black tactical motorcycle, idling the rumbling engine, accompanied by loud motorcycle engine roars and wind, as the female mercenary's voice echoes inside her helmet in a thrilled confident female voice: 「軍方的活 給錢真不是開玩笑 這種大單子再來兩筆就能退休了」"
+    },
+    {
+      "id": "shot_ch0_021",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_elite_peers"
+      ],
+      "prompt": "Inside an opulent high-rise penthouse private club with polished marble floors, ambient purple neon lighting, and panoramic night city sky windows, the camera pans across wealthy young men and women in tailored formal wear clinking champagne glasses on plush leather couches, accompanied by smooth jazz music, laughter, and glass chimes."
+    },
+    {
+      "id": "shot_ch0_022",
+      "duration": 6,
+      "dialog": "看到沒？哥們！我也搶到門票了。",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_young_zhuang",
+        "ref_prop_ark_ticket"
+      ],
+      "prompt": "At the marble bar counter of the penthouse club under purple neon lights, the camera focuses in a medium close-up, showing a wealthy young East Asian elite male with slicked-back dark hair holding a glowing golden luxury vault pass ticket card between his fingers, boasting proudly to surrounding peers, accompanied by background bar chatter and jazz, as the young male speaks loudly in a smug arrogant male voice: 「看到沒 哥們 我也搶到門票了」"
+    },
+    {
+      "id": "shot_ch0_023",
+      "duration": 8,
+      "dialog": "哎呀，小莊真有本事！／噓——低調點，這可是上流社會的秘密。哈哈哈哈，底層那些牛馬真是可憐，還在為房貸車貸拼命。",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_young_zhuang",
+        "ref_char_elite_peers",
+        "ref_prop_ark_ticket"
+      ],
+      "prompt": "At the penthouse bar counter, the camera holds a medium two-shot across marble bar tables, showing a young elite male with slicked-back dark hair surrounded by polished peers in formal attire holding golden ticket passes, accompanied by cocktail shaker clatter, as an elite peer pats his shoulder and speaks in an admiring female voice: 「哎呀 小莊真有本事」 immediately after, the young elite male raises a finger to his lips grinning contemptuously and replies in a condescending arrogant male voice: 「噓 低調點 這可是上流社會的秘密 哈哈哈哈 底層那些牛馬真是可憐 還在為房貸車貸拼命」"
+    },
+    {
+      "id": "shot_ch0_024",
+      "duration": 7,
+      "dialog": "小劉啊，兩天後方舟落成典禮，很多大人物會帶著家屬去劃位。我帶你走一趟，你把握機會去攀關係，看能不能也卡個位子。",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_chairman_yang",
+        "ref_char_follower_liu",
+        "ref_prop_cigar"
+      ],
+      "prompt": "In a secluded leather sofa booth of the penthouse club under dim ambient lighting, the camera frames a medium shot, showing an obese middle-aged East Asian businessman in a dark pinstripe suit holding a glowing brown cigar puffing thick gray smoke, speaking patronizingly to a slim nervous male assistant in a grey suit sitting beside him, accompanied by lounge music, as the obese businessman taps his cigar ash and speaks in a raspy arrogant male voice: 「小劉啊 兩天後方舟落成典典禮 很多大人物會帶著家屬去劃位 我帶你走一趟 你把握機會去攀關係 看能不能也卡個位子」"
+    },
+    {
+      "id": "shot_ch0_025",
+      "duration": 5,
+      "dialog": "方舟？楊董，那是什麼？這跟升遷有關係嗎？",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_follower_liu",
+        "ref_char_chairman_yang"
+      ],
+      "prompt": "In the leather sofa booth, the camera pulls into a medium close-up, showing a slim nervous middle-aged male assistant leaning forward with wide curious eyes and a flattering smile, accompanied by background club music, as the assistant speaks in a timid eager male voice: 「方舟 楊董 那是什麼 這跟升遷有關係嗎」"
+    },
+    {
+      "id": "shot_ch0_026",
+      "duration": 8,
+      "dialog": "哼，傻小子。那是給這座城市的精英階層打造的！應付未來可能發生的天災、海嘯或是全球疫情。總之，那是『上等人』的避難所。所以你啊，放聰明點，別說我沒照顧你。",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_chairman_yang",
+        "ref_char_follower_liu",
+        "ref_prop_cigar"
+      ],
+      "prompt": "Beside panoramic floor-to-ceiling club windows overlooking the glittering city skyline at night, the camera captures a medium shot, showing an obese middle-aged businessman puffing cigar smoke and looking down at the urban lights below with a condescending chuckle, accompanied by quiet luxury room ambience, as the obese male speaks in a heavy superior male voice: 「哼 傻小子 那是給這座城市的精英階層打造的 應付未來可能發生的天災 海嘯或是全球疫情 總之 那是上等人的避難所 所以你啊 放聰明點 別說我沒照顧你」"
+    },
+    {
+      "id": "shot_ch0_027",
+      "duration": 5,
+      "dialog": "我的老天……那我可得好好把握機會了。",
+      "ref_ids": [
+        "ref_env_elite_club",
+        "ref_char_follower_liu",
+        "ref_char_chairman_yang"
+      ],
+      "prompt": "In the VIP booth, the camera frames a tight close-up on a slim nervous male assistant bowing his head repeatedly with wide starry eyes, accompanied by soft jazz piano, as the assistant speaks in an awestruck subservient male voice: 「我的老天 那我可得好好把握機會了」"
+    },
+    {
+      "id": "shot_ch0_028",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_city_intersection",
+        "ref_char_commuters"
+      ],
+      "prompt": "At a busy urban city street intersection under gray morning rain skies, the camera holds a high-angle wide shot, showing crowds of diverse commuters with umbrellas crossing zebra crosswalks beside congested vehicle traffic on rain-slicked asphalt, accompanied by city traffic hum, vehicle horns, and falling rain audio."
+    },
+    {
+      "id": "shot_ch0_029",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_city_intersection",
+        "ref_char_infected_driver",
+        "ref_char_delivery_worker"
+      ],
+      "prompt": "At a wet urban street crosswalk, the camera captures a dramatic low-angle action shot as a silver sedan crashes violently into a yellow delivery scooter, sending helmeted delivery rider tumbling onto asphalt while a middle-aged male driver with discolored pale gray skin and blood-stained clothes crawls out and pounces frantically onto the delivery rider, accompanied by loud metal crunch, tire squeals, and horrified screaming."
+    },
+    {
+      "id": "shot_ch0_030",
+      "duration": 6,
+      "dialog": "臥槽！快叫救護車！報警啊！先報警！",
+      "ref_ids": [
+        "ref_env_city_intersection",
+        "ref_char_infected_driver",
+        "ref_char_commuters"
+      ],
+      "prompt": "Around the crash scene on the wet city street, the camera pans across panicked onlookers backing away in shock while a middle-aged male driver with pale discolored skin and bloodshot eyes staggers up like a rabid beast, accompanied by chaotic crowd noise, as a shocked pedestrian shouts in a terrified high-pitched male voice: 「臥槽 快叫救護車 報警啊 先報警」"
+    },
+    {
+      "id": "shot_ch0_031",
+      "duration": 7,
+      "dialog": "啊啊啊啊！媽的！你咬我幹嘛！操！",
+      "ref_ids": [
+        "ref_env_city_intersection",
+        "ref_char_infected_driver",
+        "ref_char_bitten_victim"
+      ],
+      "prompt": "On the rain-slicked asphalt, the camera tracks a tight action medium shot as a middle-aged male driver with pale gray skin and blood-covered mouth violently bites into the neck of a panicked pedestrian holding a smartphone, arterial blood spurting onto asphalt, accompanied by gruesome biting flesh tears and loud screams, as the bitten male victim screams in agonizing terror: 「啊啊啊啊 媽的 你咬我幹嘛 操」"
+    },
+    {
+      "id": "shot_ch0_032",
+      "duration": 6,
+      "dialog": "靠！這是吸毒吸瘋了嗎？壓住他！別讓他跑了！",
+      "ref_ids": [
+        "ref_env_city_intersection",
+        "ref_char_infected_driver",
+        "ref_char_commuters"
+      ],
+      "prompt": "On the congested city street intersection, the camera frames a medium wide shot showing angry pedestrians yelling while attempting to pin down the rabid driver on asphalt amid chaotic car honking and sirens, accompanied by shouting crowds and blaring sirens, as a bystander shouts in an aggressive panicked male voice: 「靠 這是吸毒吸瘋了嗎 壓住他 別讓他跑了」"
+    },
+    {
+      "id": "shot_ch0_033",
+      "duration": 6,
+      "dialog": "加班笨蛋！工作笨蛋！",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_char_father"
+      ],
+      "prompt": "Inside a cozy residential living room with morning light filtering through rain-streaked windows, the camera captures a medium shot, showing a young East Asian teenage girl around 12 to 14 years old with shoulder-length dark hair sitting on a sofa wearing casual loungewear pouting angrily while making swift sign language gestures toward her father organizing his briefcase, accompanied by rain tapping glass and living room clock ticking, as the girl's lips remain firmly closed while her internal voiceover narration echoes in a sulky youthful female voice: 「加班笨蛋 工作笨蛋」"
+    },
+    {
+      "id": "shot_ch0_034",
+      "duration": 7,
+      "dialog": "哈哈，怎麼了？我的小寶貝。來，這個收好。這可是爸爸利用特權弄到的。裡面有我跟妳說過的那個避難所通行證，還有地圖和緊急逃生口，連那些大人物都不知道喔。",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_father",
+        "ref_char_kairong",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Near the living room entrance, the camera pushes in into a warm medium two-shot, showing a middle-aged East Asian male scientist in a white lab coat and rimless glasses smiling gently while patting the young teenage girl's head and handing her a sleek modern smartphone with charging cable, accompanied by soft rain sounds, as the male scientist speaks affectionately in a warm caring male voice: 「哈哈 怎麼了 我的小寶貝 來 這個收好 這可是爸爸利用特權弄到的 裡面有我跟妳說過的那個避難所通行證 還有地圖和緊急逃生口 連那些大人物都不知道喔」"
+    },
+    {
+      "id": "shot_ch0_035",
+      "duration": 6,
+      "dialog": "等落成典禮結束，爸爸馬上就趕回來陪妳。如果我真的加班太久，妳就順著地圖的路線，來我辦公的地方找我。",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_father",
+        "ref_char_kairong"
+      ],
+      "prompt": "At the residential doorway under soft morning indoor light, the camera frames a medium close-up shot, showing a male scientist in a white lab coat kneeling slightly to look into his teenage daughter's eyes while adjusting his glasses, accompanied by rain audio, as the father speaks lovingly in a reassuring fatherly male voice: 「等落成典禮結束 爸爸馬上就趕回來陪妳 如果我真的加班太久 妳就順著地圖的路線 來我辦公的地方找我」"
+    },
+    {
+      "id": "shot_ch0_036",
+      "duration": 5,
+      "dialog": "笨蛋爸爸！絕對會黃牛！",
+      "ref_ids": [
+        "ref_env_kairong_living_room",
+        "ref_char_kairong",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Beside the living room charging socket, the camera focuses in close-up, showing a young East Asian teenage girl in loungewear plugging the sleek smartphone into a wall charger, her lips pouting stubborn disbelief while making rapid finger signs, accompanied by charging chime and rain tapping, as her internal voiceover narration speaks in a stubborn playful female voice: 「笨蛋爸爸 絕對會黃牛」"
+    },
+    {
+      "id": "shot_ch0_037",
+      "duration": 6,
+      "dialog": "哈哈哈，我的小寶貝生氣了。好啦，這次絕對不黃牛。爸爸過兩天就回來。",
+      "ref_ids": [
+        "ref_env_apartment_entrance",
+        "ref_char_father"
+      ],
+      "prompt": "Outside the apartment building entrance on a rain-slicked sidewalk, the camera captures a medium shot, showing a middle-aged male scientist in a white lab coat holding a black umbrella turning back toward the building door with a warm laughing smile, accompanied by rain falling on umbrella canvas, as the father laughs gently while speaking in a cheerful tender male voice: 「哈哈哈 我的小寶貝生氣了 好啦 這次絕對不黃牛 爸爸過兩天就回來」"
+    },
+    {
+      "id": "shot_ch0_038",
+      "duration": 6,
+      "dialog": "客人，去哪？／這裡，那間舊書攤。",
+      "ref_ids": [
+        "ref_env_taxi_interior",
+        "ref_char_father",
+        "ref_char_taxi_driver"
+      ],
+      "prompt": "Inside a yellow city taxi under overcast morning rain, the camera holds a medium two-shot across taxi seats, showing a weary middle-aged male driver looking into central mirror while a male scientist in a lab coat sits in back seat holding a paper address note, accompanied by rain wiper swishes and engine hum, as the male taxi driver asks in a raspy male voice: 「客人 去哪」 immediately after, the father points to the paper note and replies in a polite clear male voice: 「這裡 那間舊書攤」"
+    },
+    {
+      "id": "shot_ch0_039",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_alberta_street",
+        "ref_char_commuters"
+      ],
+      "prompt": "Along a residential street in Alberta City under gentle morning rain, the camera glides in a slow tracking shot, showing umbrella-carrying pedestrians walking past store windows displaying news broadcasts of local violent brawls while water drains down gutters, accompanied by soft rain spatter and ambient street audio."
+    },
+    {
+      "id": "shot_ch0_040",
+      "duration": 7,
+      "dialog": "握了個……這都什麼跟什麼？什麼鬼度假勝地？這是塞車聖地吧？",
+      "ref_ids": [
+        "ref_env_bridge_traffic",
+        "ref_char_teroi"
+      ],
+      "prompt": "Inside a sedan stuck on a jammed multi-lane river bridge highway under hot humid sun, the camera frames a medium close-up shot through windshield, showing a tough athletic East Asian female soldier in her late 20s with a dark ponytail wearing a tactical vest clutching the steering wheel with irritated furrowed brows, accompanied by blaring car horns and engine idle hums, as the female soldier rolls her eyes while venting in a annoyed gruff female voice: 「握了個 這都什麼跟什麼 什麼鬼度假勝地 這是塞車聖地吧」"
+    },
+    {
+      "id": "shot_ch0_041",
+      "duration": 6,
+      "dialog": "嘿喲～～～泰洛伊上士～我的大姑娘～休假順利嗎？",
+      "ref_ids": [
+        "ref_env_bridge_traffic",
+        "ref_char_teroi",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the car on the jammed highway bridge, the camera captures a close-up, showing a female soldier with a dark ponytail picking up a ringing smartphone on dashboard with an annoyed sigh, accompanied by phone ringtone, as a speakerphone voice broadcasts a burly male commander laughing heartily in a loud cheerful male voice: 「嘿喲 泰洛伊上士 我的大姑娘 休假順利嗎」"
+    },
+    {
+      "id": "shot_ch0_042",
+      "duration": 7,
+      "dialog": "佛羅斯上校……我轉視訊通話，你看看外面。老狐狸～難怪你叫我來這裡！",
+      "ref_ids": [
+        "ref_env_bridge_traffic",
+        "ref_char_teroi",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the car on the river bridge, the camera frames a medium shot, showing a female soldier with a sleek dark ponytail switching smartphone to video call mode and extending her arm out the open driver window to show endless jammed traffic, accompanied by loud honking and bridge wind, as the female soldier speaks in a sharp sarcastic female voice: 「佛羅斯上校 我轉視訊通話 你看看外面 老狐狸 難怪你叫我來這裡」"
+    },
+    {
+      "id": "shot_ch0_043",
+      "duration": 8,
+      "dialog": "哈哈哈！我們的大姑娘真幽默！竟然特地排了休假來體驗塞車。等等進城別忘了先幫我買恐龍背包啊！哈哈哈哈！那你慢慢塞，我就不打擾你休假了。／欸靠！老不修～你給我——",
+      "ref_ids": [
+        "ref_env_bridge_traffic",
+        "ref_char_teroi",
+        "ref_char_floss",
+        "ref_prop_smartphone"
+      ],
+      "prompt": "Inside the car cockpit on the jammed bridge, the camera holds a close-up on the smartphone screen showing a burly male military commander laughing hysterically before hanging up call, accompanied by loud phone laughter and call end chime, as the video screen goes black while the female soldier glares furiously at phone shouting in a fierce loud female voice: 「哈哈哈 我們的大姑娘真幽默 竟然特地排了休假來體驗塞車 等等進城別忘了先幫我買恐龍背包啊 哈哈哈哈 那你慢慢塞 我就不打擾你休假了／欸靠 老不修 你給我」"
+    },
+    {
+      "id": "shot_ch0_044",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi"
+      ],
+      "prompt": "At a desolate muddy riverbed beneath a fractured concrete bridge span, the camera captures a wide cinematic shot showing an overturned dark sedan lying amid broken concrete bridge rubble and mud as river water splashes nearby, accompanied by creaking metal debris and rushing river currents."
+    },
+    {
+      "id": "shot_ch0_045",
+      "duration": 5,
+      "dialog": "我……靠……",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi"
+      ],
+      "prompt": "Inside the overturned dark car compartment resting on riverbed gravel, the camera frames a tight close-up on a tough athletic female soldier hanging upside down in seatbelt, groaning with dazed bruised forehead, accompanied by steam hiss and dripping liquid, as she groans weakly in a pained raspy female voice: 「我 靠」"
+    },
+    {
+      "id": "shot_ch0_046",
+      "duration": 5,
+      "dialog": "什麼鬼……",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi"
+      ],
+      "prompt": "Inside the crumpled car cabin, the camera pushes into a close-up, showing a female soldier with a sleek dark ponytail unbuckling seatbelt and landing onto car roof, shaking her head to clear dizziness, accompanied by seatbelt click and metal groans, as she mutters in a bewildered female voice: 「什麼鬼」"
+    },
+    {
+      "id": "shot_ch0_047",
+      "duration": 7,
+      "dialog": "沒受傷……真是幸運……啊不對，是真他媽倒楣！等我回去，一定要罵死那死老頭！嗯……那是什麽東西？",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi"
+      ],
+      "prompt": "Inside the upside-down vehicle cabin, the camera captures a medium shot, showing a female soldier in tactical vest inspecting her arms and torso for injuries before peering out broken car window toward distant riverbank debris, accompanied by dripping water, as she grumbles angrily in a sharp gritty female voice: 「沒受傷 真是幸運 啊不對 是真他媽倒楣 等我回去 一定要罵死那死老頭 嗯 那是什麽東西」"
+    },
+    {
+      "id": "shot_ch0_048",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_injured_male_victim",
+        "ref_char_feral_infected"
+      ],
+      "prompt": "On the muddy riverbed gravel outside the car wreckage, the camera captures a wide action shot, showing a terrified male survivor crawling desperately in mud while a rabid infected male creature with pale gray skin, pulsing dark veins, and blood-red eyes lunges violently onto his back, accompanied by terrifying creature roars and splash clatter."
+    },
+    {
+      "id": "shot_ch0_049",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_feral_infected"
+      ],
+      "prompt": "On the muddy riverbed, the camera moves into a terrifying close-up shot, showing a rabid infected male creature with discolored pale gray skin and bulging blood-red eyes tearing flesh with a gaping blood-soaked mouth, accompanied by gruesome flesh ripping sounds and guttural growls."
+    },
+    {
+      "id": "shot_ch0_050",
+      "duration": 6,
+      "dialog": "啊啊啊啊啊——————！",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_injured_male_victim",
+        "ref_char_feral_infected"
+      ],
+      "prompt": "On the riverbed mud, the camera frames a medium close-up action shot as a rabid infected male creature bites deeply into a male victim's back, tearing away flesh until bloodied spine bones are exposed, accompanied by gruesome tearing audio, as the male victim screams in agonizing death agony: 「啊啊啊啊啊」"
+    },
+    {
+      "id": "shot_ch0_051",
+      "duration": 7,
+      "dialog": "媽的……這都什麼跟什麼？狂犬病？神經病？幸好把祖傳的不鏽鋼棍帶來了。等等可以派上用場。",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the crumpled car cabin view looking back at rear seats, the camera frames a medium close-up, showing a female soldier in a tactical vest crouching low beneath window line while eyeing a long parcel strapped to rear seat, accompanied by tense ambient silence, as she whispers coldly in a low focused female voice: 「媽的 這都什麼跟什麼 狂犬病 神經病 幸好把祖傳的不鏽鋼棍帶來了 等等可以派上用場」"
+    },
+    {
+      "id": "shot_ch0_052",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_newly_infected"
+      ],
+      "prompt": "On the blood-stained riverbed gravel, the camera captures a medium shot, showing a newly transformed male infected with pale gray discolored skin and dark purple pulsing veins stiffly rising up from mud, opening blood-red eyes and staggering toward distant city screaming, accompanied by bone cracking and guttural roaring."
+    },
+    {
+      "id": "shot_ch0_053",
+      "duration": 7,
+      "dialog": "武器……棍子……還有水、隨身醫療包。馬的！沒想到會在這種地方用上這玩意！搞屁啊！就不能讓我好好休個假嗎！",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "Inside the overturned vehicle compartment, the camera frames a medium shot, showing a female soldier in a tactical vest unwrapping a long parcel to pull out a heavy cylindrical silver stainless steel pipe weapon and packing water pouches into her tactical backpack, accompanied by fabric tearing and metal clatter, as she curses in a fierce annoyed female voice: 「武器 棍子 還有水 隨身醫療包 馬的 沒想到會在這種地方用上這玩意 搞屁啊 就不能讓我好好休個假嗎」"
+    },
+    {
+      "id": "shot_ch0_054",
+      "duration": 6,
+      "dialog": "準備好了——哈啊！！",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "At the cracked windshield of the overturned car, the camera captures an explosive action medium shot as a tough athletic female soldier in tactical vest kicks out broken glass panels and crawls nimbly out onto riverbed gravel gripping a heavy cylindrical silver steel pipe weapon, accompanied by glass shattering crash, as she shouts fiercely in a bold confident female voice: 「準備好了 哈啊」"
+    },
+    {
+      "id": "shot_ch0_055",
+      "duration": 8,
+      "dialog": "好了……冷靜。先想辦法回到橋上。這鬼地方老娘一秒都不想待了！去你的恐龍包！",
+      "ref_ids": [
+        "ref_env_riverbed_wreckage",
+        "ref_char_teroi",
+        "ref_prop_steel_pipe"
+      ],
+      "prompt": "On the desolate riverbed embankment under high noon sun with city skyline in distance, the camera holds a wide cinematic tracking shot, showing a tough athletic female soldier with a sleek dark ponytail wearing a tactical vest holding a shiny silver stainless steel pipe weapon in hand as she surveys riverbed ruins, accompanied by wind blowing through river valley and distant sirens, as she speaks resolutely in a tough grounded female voice: 「好了 冷靜 先想辦法回到橋上 這鬼地方老娘一秒都不想待了 去你的恐龍包」"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+    "references": [
+        {
+            "id": "ref_char_officer",
+            "type": "character",
+            "prompt": "a burly muscular East Asian male officer in his late 30s with stern facial features, a thick neck, and a shaved buzz cut"
+        },
+        {
+            "id": "ref_char_teroi",
+            "type": "character",
+            "prompt": "a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face"
+        },
+        {
+            "id": "ref_char_floss",
+            "type": "character",
+            "prompt": "a broad-shouldered senior East Asian male officer in his late 40s with a weathered mature face, square jaw, and subtle ruthless expression"
+        },
+        {
+            "id": "ref_char_technician",
+            "type": "character",
+            "prompt": "a focused male technician in his late 20s with short black hair and sharp eyes"
+        },
+        {
+            "id": "ref_char_hazmat_worker",
+            "type": "character",
+            "prompt": "a tall male worker with a lean frame and agile posture"
+        },
+        {
+            "id": "ref_char_yang",
+            "type": "character",
+            "prompt": "a middle-aged overweight East Asian businessman in his 50s with a round face, thick slicked-back hair, and an arrogant expression"
+        },
+        {
+            "id": "ref_char_liu",
+            "type": "character",
+            "prompt": "a timid young East Asian male office assistant in his mid-20s with slim shoulders and a nervous posture"
+        },
+        {
+            "id": "ref_char_infected_driver",
+            "type": "character",
+            "prompt": "a wild-eyed male driver in his 30s with bloodshot eyes, greyish pale skin, and a feral hostile expression"
+        },
+        {
+            "id": "ref_char_civilian_victim",
+            "type": "character",
+            "prompt": "a terrified male civilian in his late 20s with pale skin and wide panicked eyes"
+        },
+        {
+            "id": "ref_char_father",
+            "type": "character",
+            "prompt": "a gentle East Asian father in his late 30s with soft almond eyes, clear skin, and tidy straight black hair"
+        },
+        {
+            "id": "ref_char_kairong",
+            "type": "character",
+            "prompt": "a young East Asian mute teenage girl in her mid-teens with shoulder-length black hair and expressive bright eyes"
+        },
+        {
+            "id": "ref_char_infected_zombie",
+            "type": "character",
+            "prompt": "a terrifying mutated male predator with decaying grey-purple skin, bloodshot frantic eyes, and deep visible wounds"
+        },
+        {
+            "id": "ref_prop_exoskeleton",
+            "type": "prop",
+            "prompt": "a heavy industrial military exoskeleton frame with hydraulic mechanical arm joints, steel piping, and a custom large-caliber rifle mounting"
+        },
+        {
+            "id": "ref_prop_leave_form",
+            "type": "prop",
+            "prompt": "an official paper military vacation request document with printed text fields and a red approval stamp signature line"
+        },
+        {
+            "id": "ref_prop_corpse",
+            "type": "prop",
+            "prompt": "a desiccated dried-up decayed human body with shriveled grey-brown skin and exposed skeletal contours"
+        },
+        {
+            "id": "ref_prop_smartphone_father",
+            "type": "prop",
+            "prompt": "a brand new sleek smartphone with a clear protective casing connected to a thick portable power bank"
+        },
+        {
+            "id": "ref_prop_steel_rod",
+            "type": "prop",
+            "prompt": "a solid heavy-duty stainless steel metal rod with a polished cold silver metallic gleam and textured grip base"
+        },
+        {
+            "id": "ref_env_parade_ground",
+            "type": "environment",
+            "prompt": "a vast sunlit military parade ground with dusty gravel tracks, distant shooting targets, and industrial military barracks under daylight"
+        },
+        {
+            "id": "ref_env_dark_office",
+            "type": "environment",
+            "prompt": "a dim luxurious private military office at night with plush leather sofa, low mood lighting, and city lights outside dark windows"
+        },
+        {
+            "id": "ref_env_reservoir",
+            "type": "environment",
+            "prompt": "a foggy remote water reservoir at deep night with high concrete dam walls, dark murky water, and dim security floodlights"
+        },
+        {
+            "id": "ref_env_club",
+            "type": "environment",
+            "prompt": "a high-end penthouse luxury lounge club at night filled with pink atmospheric neon lighting, leather booths, and sweeping city skyline windows"
+        },
+        {
+            "id": "ref_env_night_street",
+            "type": "environment",
+            "prompt": "a chaotic city street intersection at night lit by flickering streetlights, neon store signs, and congested vehicle headlights"
+        },
+        {
+            "id": "ref_env_cozy_apartment",
+            "type": "environment",
+            "prompt": "a cozy warm apartment interior on a rainy morning with soft natural daylight streaming through rain-patterned glass windows"
+        },
+        {
+            "id": "ref_env_traffic_bridge",
+            "type": "environment",
+            "prompt": "a massive multi-lane concrete bridge packed tight with bumper-to-bumper vehicles under overcast skies"
+        },
+        {
+            "id": "ref_env_riverbed_wreckage",
+            "type": "environment",
+            "prompt": "a dry rocky riverbed beneath a collapsed concrete bridge strewn with twisted metal vehicle wreckage, smoke, and debris under midday sun"
+        }
+    ],
+    "shots": [
+        {
+            "id": "shot_1_1",
+            "prompt": "In a vast sunlit military parade ground with dusty gravel tracks, distant shooting targets, and industrial military barracks under daylight, the camera opens with a dynamic medium shot tracking sideways, showing a burly muscular East Asian male officer in his late 30s with stern facial features, a thick neck, and a shaved buzz cut wearing a standard camouflage military combat uniform with tactical belt, gold whistle, and combat boots shouting fiercely at marching soldiers, accompanied by heavy marching boots stomping on gravel and crackling loudspeaker audio, as the burly male officer stands upright and shouts in a loud booming male voice: 「一群菜雞 死老百姓 跑起來 還敢掉隊啊 沒睡飽嗎 不想休假了是不是」",
+            "duration": 7,
+            "dialog": "「一群菜雞！死老百姓！跑起來！還敢掉隊啊？沒睡飽嗎？不想休假了是不是！」",
+            "ref_ids": [
+                "ref_env_parade_ground",
+                "ref_char_officer"
+            ]
+        },
+        {
+            "id": "shot_1_2",
+            "prompt": "Continuing directly from the previous shot in a vast sunlit military parade ground with dusty gravel tracks, distant shooting targets, and industrial military barracks under daylight, the camera cuts to a low-angle tracking shot, showing a focused male technician in his late 20s with short black hair and sharp eyes wearing a combat undersuit operating a heavy industrial military exoskeleton frame with hydraulic mechanical arm joints, steel piping, and a custom large-caliber rifle mounting as the mechanical arm automatically aligns and fires three rapid heavy gunshots precisely hitting a paper target hundred meters away, accompanied by screeching metallic friction, hydraulic motor whines, and three loud thunderous rifle gunfire blasts.",
+            "duration": 8,
+            "dialog": "",
+            "ref_ids": [
+                "ref_env_parade_ground",
+                "ref_char_technician",
+                "ref_prop_exoskeleton"
+            ]
+        },
+        {
+            "id": "shot_1_3",
+            "prompt": "Continuing from the previous shot on the edge of a vast sunlit military parade ground with dusty gravel tracks, distant shooting targets, and industrial military barracks under daylight, the camera cuts to a two-shot medium framing, showing a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face wearing a neatly fitted military combat uniform and holster standing upright and handing an official paper military vacation request document with printed text fields and a red approval stamp signature line to a broad-shouldered senior East Asian male officer in his late 40s with a weathered mature face, square jaw, and subtle ruthless expression wearing a formal officer uniform holding binoculars, accompanied by ambient outdoor breeze and distant shooting range echoes, as the young female soldier steps forward and speaks in a crisp calm female voice: 「上校 這是休長假的假單 請您批准」",
+            "duration": 8,
+            "dialog": "「上校，這是休長假的假單，請您批准。」",
+            "ref_ids": [
+                "ref_env_parade_ground",
+                "ref_char_teroi",
+                "ref_char_floss",
+                "ref_prop_leave_form"
+            ]
+        },
+        {
+            "id": "shot_1_4",
+            "prompt": "Continuing directly from the previous shot on the edge of a vast sunlit military parade ground with dusty gravel tracks, distant shooting targets, and industrial military barracks under daylight, the camera zooms into a medium close-up, showing a broad-shouldered senior East Asian male officer in his late 40s with a weathered mature face, square jaw, and subtle ruthless expression wearing a formal officer uniform handing back an official paper military vacation request document with printed text fields and a red approval stamp signature line while patting the shoulder of a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face and giving a thumb-up gesture, accompanied by a sharp finger snap and light wind, as the senior male officer smiles broadly and speaks in a warm boisterous male voice: 「那就這麼決定了 記得 幫我帶個土產回來 綠色的暴龍造型背包」",
+            "duration": 8,
+            "dialog": "「那就這麼決定了！記得，幫我帶個土產回來——綠色的暴龍造型背包！」",
+            "ref_ids": [
+                "ref_env_parade_ground",
+                "ref_char_floss",
+                "ref_char_teroi",
+                "ref_prop_leave_form"
+            ]
+        },
+        {
+            "id": "shot_1_5",
+            "prompt": "Continuing to a late-night atmosphere, the camera cuts between a dim luxurious private military office at night with plush leather sofa, low mood lighting, and city lights outside dark windows and a foggy remote water reservoir at deep night with high concrete dam walls, dark murky water, and dim security floodlights, showing a broad-shouldered senior East Asian male officer in his late 40s with a weathered mature face, square jaw, and subtle ruthless expression wearing a fitted military suit relaxing on a sofa holding a whisky glass while talking into a smartphone, intercut with two workers in white full-body biohazard suits throwing a desiccated dried-up decayed human body with shriveled grey-brown skin and exposed skeletal contours into murky reservoir water, accompanied by clinking ice cubes in glass and splashing water sounds, as the senior male officer smiles sinisterly and speaks into the phone in a low menacing male voice: 「很好 直接投入 完事後趕緊撤 別讓人看見了」",
+            "duration": 8,
+            "dialog": "「很好，直接投入。完事後趕緊撤，別讓人看見了。」",
+            "ref_ids": [
+                "ref_env_dark_office",
+                "ref_env_reservoir",
+                "ref_char_floss",
+                "ref_char_hazmat_worker",
+                "ref_prop_corpse"
+            ]
+        },
+        {
+            "id": "shot_1_6",
+            "prompt": "Continuing into a high-end penthouse luxury lounge club at night filled with pink atmospheric neon lighting, leather booths, and sweeping city skyline windows, the camera slowly tilts down in a medium framing, showing a middle-aged overweight East Asian businessman in his 50s with a round face, thick slicked-back hair, and an arrogant expression wearing a dark tailored business suit holding a burning cigar sitting beside a timid young East Asian male office assistant in his mid-20s with slim shoulders and a nervous posture wearing a standard suit, accompanied by smooth jazz music background and quiet ambient chatter, as the overweight businessman flicks cigar ash and speaks in a raspy arrogant male voice: 「那是給這座城市的精英階層打造的 應付未來可能發生的天災 海嘯或是全球疫情 總之 那是上等人的避難所」",
+            "duration": 8,
+            "dialog": "「那是給這座城市的精英階層打造的！應付未來可能發生的天災、海嘯或是全球疫情。總之，那是『上等人』的避難所。」",
+            "ref_ids": [
+                "ref_env_club",
+                "ref_char_yang",
+                "ref_char_liu"
+            ]
+        },
+        {
+            "id": "shot_1_7",
+            "prompt": "Continuing to a chaotic city street intersection at night lit by flickering streetlights, neon store signs, and congested vehicle headlights, the camera pans rapidly in a handheld style, showing a wild-eyed male driver in his 30s with bloodshot eyes, greyish pale skin, and a feral hostile expression wearing torn bloodied casual clothes pinning down a terrified male civilian in his late 20s with pale skin and wide panicked eyes wearing urban streetwear and biting viciously into his neck, accompanied by screeching vehicle brakes, blood tearing impact sounds, and chaotic crowd screams, as the terrified male civilian writhes on cold asphalt and screams in a high-pitched frantic male voice: 「啊啊啊啊 媽的 你咬我幹嘛」",
+            "duration": 8,
+            "dialog": "「啊啊啊啊！媽的！你咬我幹嘛！」",
+            "ref_ids": [
+                "ref_env_night_street",
+                "ref_char_infected_driver",
+                "ref_char_civilian_victim"
+            ]
+        },
+        {
+            "id": "shot_1_8",
+            "prompt": "Continuing to a cozy warm apartment interior on a rainy morning with soft natural daylight streaming through rain-patterned glass windows, the camera holds a gentle medium close-up, showing a gentle East Asian father in his late 30s with soft almond eyes, clear skin, and tidy straight black hair wearing a crisp white lab coat handing a brand new sleek smartphone with a clear protective casing connected to a thick portable power bank to a young East Asian mute teenage girl in her mid-teens with shoulder-length black hair and expressive bright eyes wearing casual loungewear as she gestures rapidly in sign language, accompanied by soft rain tapping on window glass and quiet morning ambience, as the gentle father pats her head and speaks in a warm caring male voice: 「來 這個收好 這可是爸爸利用特權弄到的 裡面有我跟妳說過的那個避難所通行證 還有地圖和緊急逃生口」",
+            "duration": 8,
+            "dialog": "「來，這個收好。這可是爸爸利用特權弄到的。裡面有我跟妳說過的那個避難所通行證，還有地圖和緊急逃生口……」",
+            "ref_ids": [
+                "ref_env_cozy_apartment",
+                "ref_char_father",
+                "ref_char_kairong",
+                "ref_prop_smartphone_father"
+            ]
+        },
+        {
+            "id": "shot_1_9",
+            "prompt": "Continuing to a massive multi-lane concrete bridge packed tight with bumper-to-bumper vehicles under overcast skies, the camera places inside a driver's seat framing, showing a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face wearing casual vacation civilian attire extending her smartphone out the car window to switch to video call mode showing endless gridlocked traffic outside, accompanied by deafening honking car horns, yelling crowds, and car engine hums, as the young female soldier groans annoyance and speaks into the phone in a playful annoyed female voice: 「佛羅斯上校 我轉視訊通話 你看看外面 老狐狸 難怪你叫我來這裡」",
+            "duration": 8,
+            "dialog": "「佛羅斯上校，我轉視訊通話，你看看外面。老狐狸，難怪你叫我來這裡！」",
+            "ref_ids": [
+                "ref_env_traffic_bridge",
+                "ref_char_teroi"
+            ]
+        },
+        {
+            "id": "shot_1_10",
+            "prompt": "Continuing directly into a dramatic disaster moment, the camera switches to a wide cinematic action view above a dry rocky riverbed beneath a collapsed concrete bridge strewn with twisted metal vehicle wreckage, smoke, and debris under midday sun, showing massive violent bridge explosions ripping through concrete pillars as cars and screaming crowds fall downward, while a sedan carrying a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face wearing casual vacation civilian attire tumbles violently and crashes sideways onto the rocky ground, accompanied by deafening explosion roars, tearing metal screeching, crashing heavy impacts, and horrified chaos screams.",
+            "duration": 8,
+            "dialog": "",
+            "ref_ids": [
+                "ref_env_riverbed_wreckage",
+                "ref_char_teroi"
+            ]
+        },
+        {
+            "id": "shot_1_11",
+            "prompt": "Continuing inside the wrecked sedan on a dry rocky riverbed beneath a collapsed concrete bridge strewn with twisted metal vehicle wreckage, smoke, and debris under midday sun, the camera holds a tight over-the-shoulder shot looking through the cracked windshield, showing a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face wearing scuffed casual clothes crouching low inside the car while watching outside as a terrifying mutated male predator with decaying grey-purple skin, bloodshot frantic eyes, and deep visible wounds pounces onto a bleeding crawling man and tears into his back, accompanied by terrifying non-human shrieks and flesh-tearing sounds, as the young female soldier holds her breath inside the car and mutters in a tense hushed female inner monologue voice: 「媽的 這都什麼跟什麼 狂犬病 神經病」",
+            "duration": 8,
+            "dialog": "（媽的……這都什麼跟什麼？狂犬病？神經病？）",
+            "ref_ids": [
+                "ref_env_riverbed_wreckage",
+                "ref_char_teroi",
+                "ref_char_infected_zombie",
+                "ref_char_civilian_victim"
+            ]
+        },
+        {
+            "id": "shot_1_12",
+            "prompt": "Continuing directly on a dry rocky riverbed beneath a collapsed concrete bridge strewn with twisted metal vehicle wreckage, smoke, and debris under midday sun, the camera tracks in a steady medium shot, showing a young athletic East Asian female soldier in her early 20s with a high dark ponytail, sharp confident eyes, and an oval face wearing scuffed casual clothes and a tactical backpack kicking open the cracked windshield, stepping out flexibly onto the gravel riverbed, and gripping a solid heavy-duty stainless steel metal rod with a polished cold silver metallic gleam and textured grip base in her hand, accompanied by shattering glass crunching, solid footsteps on stones, and metallic rod clanking, as the young female soldier looks around alertly and speaks in a grim resolute female voice: 「好了 冷靜 先想辦法回到橋上 這鬼地方老娘一秒都不想待了 去你的恐龍包」",
+            "duration": 8,
+            "dialog": "「好了，冷靜。先想辦法回到橋上。這鬼地方老娘一秒都不想待了！去你的恐龍包！」",
+            "ref_ids": [
+                "ref_env_riverbed_wreckage",
+                "ref_char_teroi",
+                "ref_prop_steel_rod"
+            ]
+        }
+    ]
+}
