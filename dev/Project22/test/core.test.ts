@@ -1,7 +1,31 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { unlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { buildSheet } from "../src/animation/sheet.js";
+import {
+  colorHistogram,
+  connectedRegions,
+  diffCanvases,
+  extractPalette,
+  lintCanvas,
+  opaqueBounds,
+  quantizeColors,
+} from "../src/core/analysis.js";
 import { parseColor, rgbaToHex } from "../src/core/color.js";
+import {
+  alignFrames,
+  ditherRegion,
+  drawEllipse,
+  drawGradient,
+  drawPolygon,
+  editRegion,
+  mirrorPoint,
+  paletteRamp,
+  stampCanvas,
+} from "../src/core/ops.js";
 import { PixelCanvas } from "../src/core/pixelCanvas.js";
 import {
   applyPalette,
@@ -19,6 +43,7 @@ import {
 } from "../src/core/transforms.js";
 import { encodeAPNG } from "../src/io/apng.js";
 import { encodeGIF } from "../src/io/gif.js";
+import { padCanvas, removeBackground, resizeBox, splitSpriteSheet, trimCanvas } from "../src/io/import.js";
 import { CanvasStore } from "../src/store/canvasStore.js";
 
 const RED = [255, 0, 0, 255] as const;
@@ -373,4 +398,178 @@ test("store frames: clone, insert, undo and per-frame durations", () => {
 
   assert.throws(() => store.addFrame(record.id, { at: 5 }), /out of range/);
   assert.throws(() => store.selectFrame(record.id, 3), /out of range/);
+});
+
+test("analysis: histogram, bounds, palette, regions, diff and lint", () => {
+  const canvas = new PixelCanvas(8, 8);
+  canvas.fillRect(1, 1, 3, 3, [...RED]);
+  canvas.setPixel(5, 5, [...BLUE]);
+
+  const histogram = colorHistogram(canvas);
+  assert.equal(histogram[0]!.hex, "#FF0000");
+  assert.equal(histogram[0]!.count, 9);
+  const exact = extractPalette(canvas, 2);
+  assert.equal(exact.length, 2);
+  assert.deepEqual(exact[0], [...RED]);
+  assert.deepEqual(exact[1], [...BLUE]);
+  const merged = extractPalette(canvas, 1);
+  assert.equal(merged.length, 1);
+  assert.ok(merged[0]![0]! > merged[0]![2]!, "single-entry palette averages the red-dominant histogram");
+  assert.deepEqual(opaqueBounds(canvas), { x: 1, y: 1, width: 5, height: 5 });
+
+  const regions = connectedRegions(canvas, { minArea: 1 });
+  assert.equal(regions.length, 2);
+  assert.deepEqual(regions[0]!.area, 9);
+  assert.deepEqual(regions[1]!.area, 1);
+
+  const same = diffCanvases(canvas, canvas);
+  assert.equal(same.changed, 0);
+  const changed = new PixelCanvas(8, 8);
+  changed.fillRect(1, 1, 3, 3, [...RED]);
+  changed.setPixel(5, 5, [...RED]);
+  const diff = diffCanvases(canvas, changed);
+  assert.equal(diff.changed, 1);
+  assert.deepEqual(diff.bbox, { x: 5, y: 5, width: 1, height: 1 });
+
+  const issues = lintCanvas(canvas, { maxColors: 1, symmetry: "h" });
+  assert.ok(issues.some((issue) => issue.type === "palette_overflow"));
+  assert.ok(issues.some((issue) => issue.type === "isolated_pixels"));
+  assert.ok(issues.some((issue) => issue.type === "asymmetry"));
+
+  const histogram2 = colorHistogram(canvas);
+  assert.equal(quantizeColors(histogram2, 1).length, 1);
+});
+
+test("ops: symmetry, ellipse, polygon, gradient, dither and region edits", () => {
+  assert.deepEqual(mirrorPoint({ x: 1, y: 2 }, 8, 8, "both"), [
+    { x: 1, y: 2 },
+    { x: 6, y: 2 },
+    { x: 1, y: 5 },
+    { x: 6, y: 5 },
+  ]);
+
+  const canvas = new PixelCanvas(16, 16);
+  drawEllipse(canvas, 8, 8, 4, 2, [...RED], true);
+  assert.deepEqual(canvas.getPixel(8, 8), [...RED]);
+  assert.deepEqual(canvas.getPixel(8, 10), [...RED]);
+  assert.deepEqual(canvas.getPixel(8, 11), [...TRANSPARENT]);
+
+  drawPolygon(
+    canvas,
+    [
+      { x: 0, y: 0 },
+      { x: 5, y: 0 },
+      { x: 0, y: 5 },
+    ],
+    [...BLUE],
+    true,
+  );
+  assert.deepEqual(canvas.getPixel(1, 1), [...BLUE]);
+
+  drawGradient(canvas, { x: 0, y: 0, width: 4, height: 1 }, [...RED], [...BLUE], "horizontal", false);
+  assert.deepEqual(canvas.getPixel(0, 0), [...RED]);
+  assert.deepEqual(canvas.getPixel(3, 0), [...BLUE]);
+
+  const dithered = new PixelCanvas(4, 4);
+  ditherRegion(dithered, { x: 0, y: 0, width: 4, height: 4 }, [...RED], [...BLUE], "checker", 0.5);
+  assert.deepEqual(dithered.getPixel(0, 0), [...BLUE]);
+  assert.deepEqual(dithered.getPixel(1, 0), [...RED]);
+
+  const region = new PixelCanvas(4, 2);
+  region.setPixel(0, 0, [...RED]);
+  editRegion(region, { x: 0, y: 0, width: 2, height: 1 }, { op: "flip_h" });
+  assert.deepEqual(region.getPixel(1, 0), [...RED]);
+  editRegion(region, { x: 2, y: 0, width: 2, height: 1 }, { op: "fill", color: [...BLUE] });
+  assert.deepEqual(region.getPixel(2, 0), [...BLUE]);
+
+  const ramp = paletteRamp([128, 128, 128, 255], 5);
+  assert.equal(ramp.length, 5);
+  assert.ok(ramp[0]![0]! < ramp[4]![0]!);
+});
+
+test("alignFrames aligns feet and horizontal centres", () => {
+  const first = new PixelCanvas(8, 8);
+  first.fillRect(2, 2, 2, 2, [...RED]);
+  const second = new PixelCanvas(8, 8);
+  second.fillRect(4, 5, 2, 2, [...BLUE]);
+
+  const aligned = alignFrames([first, second], "bottom");
+  assert.deepEqual(aligned.offsets, [
+    { frame: 0, dx: 1, dy: 3 },
+    { frame: 1, dx: -1, dy: 0 },
+  ]);
+  assert.deepEqual(aligned.frames[0]!.getPixel(3, 5), [...RED]);
+  assert.deepEqual(aligned.frames[1]!.getPixel(3, 5), [...BLUE]);
+});
+
+test("import helpers: box resize, background removal, split, trim and pad", () => {
+  const red = new PixelCanvas(8, 8, [...RED]);
+  const small = resizeBox(red, 4, 4);
+  assert.equal(small.width, 4);
+  assert.equal(small.height, 4);
+  assert.deepEqual(small.getPixel(0, 0), [...RED]);
+
+  const art = new PixelCanvas(5, 5, [0, 0, 0, 255]);
+  art.fillRect(1, 1, 3, 3, [...RED]);
+  art.setPixel(2, 2, [0, 0, 0, 255]);
+  removeBackground(art, [0, 0, 0, 255], 0, true);
+  assert.deepEqual(art.getPixel(0, 0), [...TRANSPARENT]);
+  assert.deepEqual(art.getPixel(1, 1), [...RED]);
+  assert.deepEqual(art.getPixel(2, 2), [0, 0, 0, 255], "interior same-colour pixels survive edges-only removal");
+
+  const sheet = new PixelCanvas(4, 2);
+  sheet.fillRect(0, 0, 2, 2, [...RED]);
+  sheet.fillRect(2, 0, 2, 2, [...BLUE]);
+  const frames = splitSpriteSheet(sheet, { frameWidth: 2, frameHeight: 2, columns: 2, rows: 1 });
+  assert.equal(frames.length, 2);
+  assert.deepEqual(frames[0]!.getPixel(0, 0), [...RED]);
+  assert.deepEqual(frames[1]!.getPixel(0, 0), [...BLUE]);
+
+  const padded = padCanvas(frames[0]!, 4, 4, 1, 1);
+  assert.deepEqual(padded.getPixel(1, 1), [...RED]);
+  const trimmed = trimCanvas(padded);
+  assert.equal(trimmed.width, 2);
+  assert.equal(trimmed.height, 2);
+});
+
+test("store: frame reorder/tags, undoTo, duplicate and project round-trip", async (t) => {
+  const store = new CanvasStore();
+  const record = store.create(4, 4, [0, 0, 0, 0], new Map(), {}, "hero");
+  store.mutate(record.id, "dot", (rec) => rec.canvas.setPixel(0, 0, [...RED]));
+  store.cloneFrame(record.id);
+  store.setFrameTag(record.id, 1, "idle");
+  store.setFrameDuration(record.id, 1, 250);
+  store.moveFrame(record.id, 1, 0);
+  assert.equal(record.frameTags[0], "idle");
+  assert.equal(record.durationMs, 250);
+
+  const undone = store.undoTo(record.id, { label: "set_frame_duration" });
+  assert.equal(undone.reached, true);
+  assert.equal(record.frameCount, 2);
+
+  const duplicate = store.duplicate(record.id, "copy");
+  assert.equal(duplicate.name, "copy");
+  assert.equal(duplicate.frameCount, 2);
+  assert.deepEqual(duplicate.canvas.getPixel(0, 0), [...RED]);
+
+  const path = join(tmpdir(), `pixel-project-${process.pid}-${Date.now()}.json`);
+  t.after(async () => {
+    if (existsSync(path)) await unlink(path);
+  });
+  await store.saveProject(path, [record.id]);
+  const other = new CanvasStore();
+  const loaded = await other.loadProject(path, true);
+  assert.equal(loaded.canvases.length, 1);
+  assert.equal(loaded.canvases[0]!.name, "hero");
+  assert.equal(loaded.canvases[0]!.frameCount, 2);
+  assert.deepEqual(loaded.canvases[0]!.canvas.getPixel(0, 0), [...RED]);
+});
+
+test("stampCanvas copies with optional transparent skipping", () => {
+  const dst = new PixelCanvas(3, 3);
+  const src = new PixelCanvas(2, 2);
+  src.setPixel(0, 0, [...RED]);
+  assert.equal(stampCanvas(dst, src, 1, 1, true).drawn, 1);
+  assert.deepEqual(dst.getPixel(1, 1), [...RED]);
+  assert.deepEqual(dst.getPixel(2, 2), [...TRANSPARENT]);
 });

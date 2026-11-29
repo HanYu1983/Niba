@@ -3,7 +3,32 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult, ImageContent, TextContent } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { autoColumns, autoScale, buildSheet } from "./animation/sheet.js";
+import {
+  canvasStats,
+  colorHistogram,
+  connectedRegions,
+  diffCanvases,
+  extractPalette,
+  lintCanvas,
+  nearestColor,
+  quantizeColors,
+  renderAscii,
+} from "./core/analysis.js";
 import { RGBA, isTransparentInput, parseColor, rgbaToHex } from "./core/color.js";
+import {
+  alignFrames,
+  ditherRegion,
+  drawEllipse,
+  drawGradient,
+  drawPolygon,
+  editRegion,
+  mirrorPoint,
+  mirrorRect,
+  paletteRamp,
+  type GradientDirection,
+  type RegionOp,
+  type SymmetryMode,
+} from "./core/ops.js";
 import { PixelCanvas } from "./core/pixelCanvas.js";
 import {
   applyPalette,
@@ -17,13 +42,24 @@ import {
   resizeNearest,
   rotate,
   shiftRect,
+  type Rect,
 } from "./core/transforms.js";
 import { encodeAPNG } from "./io/apng.js";
 import { encodePNG, writeFileBuffer, writePNGFile } from "./io/codec.js";
 import { encodeGIF } from "./io/gif.js";
 import {
+  autoBackgroundColor,
+  quantizeCanvas,
+  readPNG,
+  removeBackground,
+  resizeBox,
+  splitSpriteSheet,
+  trimCanvas,
+} from "./io/import.js";
+import {
   CanvasRecord,
   CanvasStore,
+  MAX_CANVASES,
   MAX_DIMENSION,
   MAX_FRAME_MS,
   MAX_FRAMES,
@@ -68,12 +104,15 @@ const previewSchema = z
 
 interface Metadata {
   imageId: string;
+  name: string | null;
   width: number;
   height: number;
   version: number;
   undoDepth: number;
   redoDepth: number;
   palette: string[];
+  paletteLocked: boolean;
+  pivot: { x: number; y: number } | null;
   frameCount: number;
   activeFrame: number;
   durationMs: number;
@@ -82,12 +121,15 @@ interface Metadata {
 function canvasMeta(record: CanvasRecord): Metadata {
   return {
     imageId: record.id,
+    name: record.name ?? null,
     width: record.canvas.width,
     height: record.canvas.height,
     version: record.version,
     undoDepth: record.history.length,
     redoDepth: record.redoStack.length,
     palette: Object.keys(record.paletteSource),
+    paletteLocked: record.paletteLocked,
+    pivot: record.pivot ? { ...record.pivot } : null,
     frameCount: record.frameCount,
     activeFrame: record.activeFrame,
     durationMs: record.durationMs,
@@ -131,15 +173,12 @@ function resolveDirOutput(input: string | undefined, fallbackName: string): stri
   return isAbsolute(input) ? input : resolve(process.cwd(), input);
 }
 
-function scaledFrameCanvases(record: CanvasRecord, scale: number): PixelCanvas[] {
-  const width = record.canvas.width * scale;
-  const height = record.canvas.height * scale;
-  if (width > MAX_EXPORT_SIDE || height > MAX_EXPORT_SIDE) {
-    throw new Error(`Scale ${scale} would make each frame ${width}x${height}; maximum side is ${MAX_EXPORT_SIDE}px.`);
-  }
-  return record.frames.map((frame) =>
-    scale === 1 ? frame.canvas : resizeNearest(frame.canvas, width, height),
-  );
+function resolveJsonOutput(input: string | undefined, fallbackName: string): string {
+  let candidate = input ?? join(PREVIEW_DIR, fallbackName);
+  if (!isAbsolute(candidate)) candidate = resolve(process.cwd(), candidate);
+  if (!extname(candidate)) candidate += ".json";
+  if (extname(candidate).toLowerCase() !== ".json") throw new Error("Atlas output must end with .json.");
+  return candidate;
 }
 
 async function respond(
@@ -179,6 +218,62 @@ function mergePalette(record: CanvasRecord, extra?: Record<string, unknown>): Ma
   return palette;
 }
 
+const symmetrySchema = z
+  .enum(["h", "v", "both"])
+  .optional()
+  .describe('Mirror every stroke: "h" left/right, "v" top/bottom, "both" four-way. Default: no mirroring.');
+
+const rectSchema = {
+  x: coordSchema,
+  y: coordSchema,
+  width: positiveSizeSchema,
+  height: positiveSizeSchema,
+};
+
+function paletteValues(record: CanvasRecord): RGBA[] {
+  return [...record.palette.values()];
+}
+
+function snapColor(record: CanvasRecord, color: RGBA): RGBA {
+  if (!record.paletteLocked || record.palette.size === 0 || color[3] === 0) return color;
+  return nearestColor(color, paletteValues(record));
+}
+
+function frameStats(record: CanvasRecord) {
+  return record.frames.map((frame, index) => {
+    const stats = canvasStats(frame.canvas, 32);
+    return {
+      index,
+      durationMs: frame.durationMs,
+      tag: record.frameTags[index] ?? null,
+      bbox: stats.bbox,
+      opaquePixels: stats.opaquePixels,
+      transparentPixels: stats.transparentPixels,
+      partialAlphaPixels: stats.partialAlphaPixels,
+      distinctColors: stats.distinctColors,
+    };
+  });
+}
+
+function paletteHexList(colors: RGBA[]): string[] {
+  return colors.map((color) => rgbaToHex(color));
+}
+
+function resolveInputPath(input: string | undefined, fallbackName: string): string {
+  if (!input) return join(PREVIEW_DIR, fallbackName);
+  return isAbsolute(input) ? input : resolve(process.cwd(), input);
+}
+
+function drawGridLines(canvas: PixelCanvas, cell: number, color: RGBA): void {
+  const step = Math.max(1, Math.floor(cell));
+  for (let x = 0; x < canvas.width; x += step) {
+    for (let y = 0; y < canvas.height; y++) canvas.setPixel(x, y, color);
+  }
+  for (let y = 0; y < canvas.height; y += step) {
+    for (let x = 0; x < canvas.width; x++) canvas.setPixel(x, y, color);
+  }
+}
+
 const shapeInputSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("line"),
@@ -207,6 +302,47 @@ const shapeInputSchema = z.discriminatedUnion("kind", [
     fill: z.boolean().optional(),
   }),
   z.object({
+    kind: z.literal("ellipse"),
+    cx: coordSchema,
+    cy: coordSchema,
+    rx: z.number().int().min(0).max(4096),
+    ry: z.number().int().min(0).max(4096),
+    color: colorSchema,
+    fill: z.boolean().optional(),
+  }),
+  z.object({
+    kind: z.literal("polygon"),
+    points: z
+      .array(z.object({ x: coordSchema, y: coordSchema }))
+      .min(2)
+      .max(256)
+      .describe("Polygon vertices in order; the last point connects back to the first."),
+    color: colorSchema,
+    fill: z.boolean().optional(),
+  }),
+  z.object({
+    kind: z.literal("gradient"),
+    x: coordSchema,
+    y: coordSchema,
+    width: positiveSizeSchema,
+    height: positiveSizeSchema,
+    from: colorSchema,
+    to: colorSchema,
+    direction: z.enum(["horizontal", "vertical", "diagonal", "radial"]).optional(),
+    dither: z.boolean().optional().describe("Use a 4x4 Bayer dither between the two colours instead of blending."),
+  }),
+  z.object({
+    kind: z.literal("dither"),
+    x: coordSchema,
+    y: coordSchema,
+    width: positiveSizeSchema,
+    height: positiveSizeSchema,
+    color_a: colorSchema,
+    color_b: colorSchema,
+    pattern: z.enum(["checker", "bayer4", "bayer8", "noise"]).optional(),
+    density: z.number().min(0).max(1).optional().describe("Coverage of color_b (default 0.5)."),
+  }),
+  z.object({
     kind: z.literal("flood_fill"),
     x: coordSchema,
     y: coordSchema,
@@ -214,6 +350,70 @@ const shapeInputSchema = z.discriminatedUnion("kind", [
     tolerance: z.number().int().min(0).max(255).optional(),
   }),
 ]);
+
+type ShapeInput = z.infer<typeof shapeInputSchema>;
+
+function shapeMirrors(shape: ShapeInput, width: number, height: number, symmetry?: SymmetryMode): ShapeInput[] {
+  if (!symmetry) return [shape];
+  const out: ShapeInput[] = [shape];
+  const push = (candidate: ShapeInput) => {
+    if (!out.some((entry) => JSON.stringify(entry) === JSON.stringify(candidate))) out.push(candidate);
+  };
+  const horizontal = symmetry === "h" || symmetry === "both";
+  const vertical = symmetry === "v" || symmetry === "both";
+
+  switch (shape.kind) {
+    case "line": {
+      const x0 = horizontal ? width - 1 - shape.x0 : shape.x0;
+      const x1 = horizontal ? width - 1 - shape.x1 : shape.x1;
+      const y0 = vertical ? height - 1 - shape.y0 : shape.y0;
+      const y1 = vertical ? height - 1 - shape.y1 : shape.y1;
+      if (horizontal) push({ ...shape, x0, x1, y0: shape.y0, y1: shape.y1 });
+      if (vertical) push({ ...shape, x0: shape.x0, x1: shape.x1, y0, y1 });
+      if (horizontal && vertical) push({ ...shape, x0, x1, y0, y1 });
+      break;
+    }
+    case "rect":
+    case "gradient":
+    case "dither": {
+      for (const rect of mirrorRect(shape, width, height, symmetry)) {
+        if (rect.x !== shape.x || rect.y !== shape.y) push({ ...shape, x: rect.x, y: rect.y });
+      }
+      break;
+    }
+    case "circle":
+    case "ellipse": {
+      const cx = horizontal ? width - 1 - shape.cx : shape.cx;
+      const cy = vertical ? height - 1 - shape.cy : shape.cy;
+      if (horizontal) push({ ...shape, cx, cy: shape.cy });
+      if (vertical) push({ ...shape, cx: shape.cx, cy });
+      if (horizontal && vertical) push({ ...shape, cx, cy });
+      break;
+    }
+    case "polygon": {
+      const mirrored = (flipX: boolean, flipY: boolean): ShapeInput => ({
+        ...shape,
+        points: shape.points.map((point) => ({
+          x: flipX ? width - 1 - point.x : point.x,
+          y: flipY ? height - 1 - point.y : point.y,
+        })),
+      });
+      if (horizontal) push(mirrored(true, false));
+      if (vertical) push(mirrored(false, true));
+      if (horizontal && vertical) push(mirrored(true, true));
+      break;
+    }
+    case "flood_fill": {
+      const x = horizontal ? width - 1 - shape.x : shape.x;
+      const y = vertical ? height - 1 - shape.y : shape.y;
+      if (horizontal) push({ ...shape, x, y: shape.y });
+      if (vertical) push({ ...shape, x: shape.x, y });
+      if (horizontal && vertical) push({ ...shape, x, y });
+      break;
+    }
+  }
+  return out;
+}
 
 const transformOpSchema = z.discriminatedUnion("op", [
   z.object({
@@ -263,6 +463,42 @@ const transformOpSchema = z.discriminatedUnion("op", [
   }),
 ]);
 
+const regionOpSchema = z.discriminatedUnion("op", [
+  z.object({ op: z.literal("fill"), color: colorSchema }),
+  z.object({ op: z.literal("clear") }),
+  z.object({ op: z.literal("flip_h") }),
+  z.object({ op: z.literal("flip_v") }),
+  z.object({
+    op: z.literal("rotate"),
+    degrees: z.union([z.literal(90), z.literal(180), z.literal(270)]),
+  }),
+  z.object({
+    op: z.literal("outline"),
+    color: colorSchema,
+    diagonal: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal("replace_color"),
+    from: colorSchema,
+    to: colorSchema,
+    tolerance: z.number().int().min(0).max(255).optional(),
+  }),
+  z.object({
+    op: z.literal("shift"),
+    dx: z.number().int().min(COORD_MIN).max(COORD_MAX),
+    dy: z.number().int().min(COORD_MIN).max(COORD_MAX),
+    clear: z.union([z.literal("keep"), colorSchema]).optional(),
+  }),
+  z.object({
+    op: z.literal("scale"),
+    width: z.number().int().min(1).max(4096),
+    height: z.number().int().min(1).max(4096),
+    dst_x: coordSchema.optional(),
+    dst_y: coordSchema.optional(),
+    clear: z.boolean().optional().describe("Clear the source rectangle before stamping the scaled copy."),
+  }),
+]);
+
 const INSTRUCTIONS = `Server-side pixel-art studio. Canvases live in server memory and are addressed by image_id; pixel data never travels over the wire unless you ask for it.
 
 Workflow: create_canvas -> draw_pixels / draw_shape / transform_canvas -> view_image (visual check, optional) -> export_image.
@@ -270,15 +506,24 @@ Workflow: create_canvas -> draw_pixels / draw_shape / transform_canvas -> view_i
 - Colors: #RGB, #RRGGBB, #RRGGBBAA, rgb()/rgba(), named colors, palette keys, or [r,g,b,a].
 - Prefer ASCII matrices (draw_pixels.ascii) or batch pixel lists over one call per pixel.
 - Out-of-bounds pixels are skipped and reported, never fatal.
-- Each mutating call creates one undo checkpoint (version + 1); use undo / redo.
+- Each mutating call creates one undo checkpoint (version + 1); use undo / redo. list_history and undo_to jump back by label or version.
 - preview:true attaches a downscaled PNG thumbnail; view_image does the same without mutating.
+- draw_pixels/draw_shape accept symmetry ("h"/"v"/"both") to mirror strokes across the canvas centre.
+- draw_shape also supports ellipse, polygon, gradient (linear/radial, optional dither) and dither fills.
+- edit_region applies selection-style ops (fill, clear, flip, rotate, outline, replace_color, shift, scale) to one rectangle in one checkpoint.
+- set_palette_lock snaps every later colour to the nearest canvas-palette entry.
+
+Reference work: import_image loads a PNG (downscale, background removal, quantise, trim); analyze_image reports bbox, palette, regions and ASCII; extract_palette returns a limited palette; import_sprite_sheet slices an existing sheet into frames. view_image accepts region, grid, underlay_path and scale for tracing.
 
 Animation: a canvas holds 1..${MAX_FRAMES} equally sized frames sharing one palette. Drawing tools always edit the ACTIVE frame.
 - Build a cycle by drawing frame 0, then clone_frame, then edit only the parts that move (shift_rect for limbs).
 - select_frame switches the editing cursor (no undo checkpoint unless you pass duration_ms).
 - view_image with onion_skin:true ghosts the previous frame so you can check alignment.
 - render_contact_sheet returns every frame on one image for a continuity check.
-- export_animation writes a sprite sheet, GIF, APNG or a PNG sequence.`;
+- diff_frames compares two frames; lint flags palette overflow, isolated pixels, edge contact and asymmetry; align_frames lines frames up.
+- Tag frames with set_frame_tag and store a pivot with set_pivot for engine metadata.
+- export_animation writes a sprite sheet, atlas (PNG + JSON), GIF, APNG or a PNG sequence; ping_pong builds a back-and-forth cycle.
+- save_project/load_project persist frames, palettes, tags and pivots as JSON; duplicate_canvas/rename_canvas/delete_canvas manage slots.`;
 
 export function createPixelStudioServer(store: CanvasStore = new CanvasStore()): McpServer {
   const server = new McpServer(
@@ -292,14 +537,17 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       title: "Create canvas",
       description:
         "Create a new blank RGBA canvas and return its image_id. Dimensions are capped at " +
-        `${MAX_DIMENSION}x${MAX_DIMENSION}; up to 16 canvases may be open. ` +
+        `${MAX_DIMENSION}x${MAX_DIMENSION}; up to ${MAX_CANVASES} canvases may be open. ` +
         'bg_color defaults to transparent; pass e.g. "#1a1c2c" for a solid background. ' +
-        "An optional named palette can be passed and referenced later by key.",
+        "An optional named palette can be passed and referenced later by key. " +
+        "palette_lock snaps every later drawing colour to the nearest palette entry.",
       inputSchema: {
         width: z.number().int().min(1).max(MAX_DIMENSION),
         height: z.number().int().min(1).max(MAX_DIMENSION),
         bg_color: colorSchema.optional(),
         palette: paletteSchema.optional(),
+        palette_lock: z.boolean().optional().describe("Snap all later drawing colours to the nearest palette entry."),
+        name: z.string().min(1).max(80).optional().describe("Human-readable label shown by list_canvases."),
         preview: previewSchema,
       },
     },
@@ -312,7 +560,8 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         palette.set(name, parseColor(value, palette));
       }
       const bg = args.bg_color === undefined ? ([0, 0, 0, 0] as RGBA) : parseColor(args.bg_color, palette);
-      const record = store.create(args.width, args.height, bg, palette, paletteSource);
+      const record = store.create(args.width, args.height, bg, palette, paletteSource, args.name);
+      record.paletteLocked = args.palette_lock ?? false;
 
       const paletteHex = Object.fromEntries([...palette.entries()].map(([key, value]) => [key, rgbaToHex(value)]));
       return respond(store, record, { bgColor: rgbaToHex(bg), paletteHex }, args.preview ?? false);
@@ -341,7 +590,8 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
     {
       title: "Get canvas info",
       description:
-        "Return metadata for one canvas: size, version, palette keys, undo/redo depth, frame count and per-frame durations. Does not modify it.",
+        "Return metadata for one canvas: size, version, palette keys, undo/redo depth, frame count and per-frame durations, " +
+        "plus per-frame stats (bounding box, opaque pixel count, distinct colours) and frame tags. Does not modify it.",
       inputSchema: {
         image_id: imageIdSchema,
         preview: previewSchema,
@@ -352,7 +602,13 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       return respond(
         store,
         record,
-        { createdAt: record.createdAt.toISOString(), ...frameList(record) },
+        {
+          createdAt: record.createdAt.toISOString(),
+          ...frameList(record),
+          frameStats: frameStats(record),
+          tags: Object.fromEntries(Object.entries(record.frameTags)),
+          totalDurationMs: record.totalDurationMs,
+        },
         args.preview ?? false,
       );
     },
@@ -368,7 +624,8 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         '- ascii: {rows:["..XX..",".X..X.","XXXXXX"], legend:{".":"transparent","X":"#ff5500"}, x?, y?}. ' +
         "Rows may use any single characters; every character must appear in legend. Without legend, only " +
         '"." and " " are accepted (transparent). Legend values may be palette keys or "transparent". ' +
-        "ASCII matrices are the most token-efficient way to draw sprites.",
+        "ASCII matrices are the most token-efficient way to draw sprites. " +
+        "Pass symmetry to mirror every point across the canvas centre (great for faces and symmetrical props).",
       inputSchema: {
         image_id: imageIdSchema,
         pixels: z
@@ -393,6 +650,7 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
           .optional()
           .describe("Character-matrix drawing with optional top-left origin (default 0,0)."),
         palette: paletteSchema.optional().describe("Additional named colors for this call only (merged with the canvas palette)."),
+        symmetry: symmetrySchema,
         preview: previewSchema,
       },
     },
@@ -402,15 +660,19 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       }
       const record = store.get(args.image_id);
       const palette = mergePalette(record, args.palette);
-      const pixels = (args.pixels ?? []).map((pixel) => ({
-        x: pixel.x,
-        y: pixel.y,
-        color: parseColor(pixel.color, palette),
-      }));
+      const basePixels: Array<{ x: number; y: number; color: RGBA; source: "pixels" | "ascii" }> = [];
 
-      let asciiPlan:
-        | { rows: string[]; colors: Map<string, RGBA | null>; x: number; y: number }
-        | undefined;
+      for (const pixel of args.pixels ?? []) {
+        basePixels.push({
+          x: pixel.x,
+          y: pixel.y,
+          color: snapColor(record, parseColor(pixel.color, palette)),
+          source: "pixels",
+        });
+      }
+
+      let asciiWidth = 0;
+      let asciiHeight = 0;
       if (args.ascii) {
         const colors = new Map<string, RGBA | null>();
         if (args.ascii.legend) {
@@ -418,36 +680,58 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
             if (Array.from(char).length !== 1) {
               throw new Error(`Legend key ${JSON.stringify(char)} must be a single character.`);
             }
-            colors.set(char, isTransparentInput(value) ? null : parseColor(value, palette));
+            colors.set(char, isTransparentInput(value) ? null : snapColor(record, parseColor(value, palette)));
           }
         } else {
           colors.set(".", null);
           colors.set(" ", null);
         }
-        asciiPlan = { rows: args.ascii.rows, colors, x: args.ascii.x ?? 0, y: args.ascii.y ?? 0 };
+
+        const matrix = args.ascii.rows.map((row) => Array.from(row));
+        const unknown = new Set<string>();
+        for (const row of matrix) for (const char of row) if (!colors.has(char)) unknown.add(char);
+        if (unknown.size > 0) {
+          const list = [...unknown].map((char) => JSON.stringify(char)).join(", ");
+          throw new Error(
+            `Unknown ASCII character(s) ${list}. Every character in rows must be defined in legend (use "." for transparent when no legend is given).`,
+          );
+        }
+
+        asciiWidth = Math.max(0, ...matrix.map((row) => row.length));
+        asciiHeight = matrix.length;
+        const originX = args.ascii.x ?? 0;
+        const originY = args.ascii.y ?? 0;
+        for (let row = 0; row < matrix.length; row++) {
+          for (let col = 0; col < matrix[row]!.length; col++) {
+            const color = colors.get(matrix[row]![col]!);
+            if (!color) continue;
+            basePixels.push({ x: originX + col, y: originY + row, color, source: "ascii" });
+          }
+        }
       }
+
+      const symmetry = args.symmetry as SymmetryMode | undefined;
+      const pixels = symmetry
+        ? basePixels.flatMap((pixel) =>
+            mirrorPoint(pixel, record.canvas.width, record.canvas.height, symmetry).map((point) => ({
+              ...pixel,
+              x: point.x,
+              y: point.y,
+            })),
+          )
+        : basePixels;
 
       const { result, record: updated } = store.mutate(record.id, "draw_pixels", (rec) => {
         let pixelsDrawn = 0;
+        let asciiDrawn = 0;
         let skipped = 0;
         for (const pixel of pixels) {
-          if (rec.canvas.setPixel(pixel.x, pixel.y, pixel.color)) pixelsDrawn++;
-          else skipped++;
-        }
-        let asciiDrawn = 0;
-        let asciiWidth = 0;
-        let asciiHeight = 0;
-        if (asciiPlan) {
-          const asciiResult = rec.canvas.drawAscii(
-            asciiPlan.rows,
-            asciiPlan.colors,
-            asciiPlan.x,
-            asciiPlan.y,
-          );
-          asciiDrawn = asciiResult.drawn;
-          skipped += asciiResult.skipped;
-          asciiWidth = asciiResult.asciiWidth;
-          asciiHeight = asciiResult.asciiHeight;
+          if (rec.canvas.setPixel(pixel.x, pixel.y, pixel.color)) {
+            if (pixel.source === "ascii") asciiDrawn++;
+            else pixelsDrawn++;
+          } else {
+            skipped++;
+          }
         }
         return { pixelsDrawn, asciiDrawn, skipped, asciiWidth, asciiHeight };
       });
@@ -461,6 +745,8 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
           asciiDrawn: result.asciiDrawn,
           skippedOutOfBounds: result.skipped,
           asciiSize: result.asciiWidth ? { width: result.asciiWidth, height: result.asciiHeight } : null,
+          symmetry: symmetry ?? null,
+          mirroredPixels: pixels.length - basePixels.length,
         },
         args.preview ?? false,
       );
@@ -476,41 +762,98 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         '- "line" {x0,y0,x1,y1,color}: Bresenham 1px line.\n' +
         '- "rect" {x,y,width,height,color,fill?,stroke_width?}: outline (stroke_width, default 1) or filled.\n' +
         '- "circle" {cx,cy,radius,color,fill?}: outline or filled circle.\n' +
+        '- "ellipse" {cx,cy,rx,ry,color,fill?}: outline or filled ellipse.\n' +
+        '- "polygon" {points:[{x,y}...],color,fill?}: outline or scanline-filled polygon.\n' +
+        '- "gradient" {x,y,width,height,from,to,direction?,dither?}: linear/radial gradient.\n' +
+        '- "dither" {x,y,width,height,color_a,color_b,pattern?,density?}: patterned two-colour fill.\n' +
         '- "flood_fill" {x,y,color,tolerance?}: iterative paint bucket (tolerance 0-255 per channel).\n' +
-        "Parts outside the canvas are clipped/skipped and reported.",
+        "Parts outside the canvas are clipped/skipped and reported. symmetry mirrors the shape.",
       inputSchema: {
         image_id: imageIdSchema,
         shape: shapeInputSchema,
+        symmetry: symmetrySchema,
         preview: previewSchema,
       },
     },
     async (args) => {
       const record = store.get(args.image_id);
-      const shape = args.shape;
-      const color = parseColor(shape.color, record.palette);
+      const symmetry = args.symmetry as SymmetryMode | undefined;
+      const shapes = shapeMirrors(args.shape, record.canvas.width, record.canvas.height, symmetry);
 
-      const { result, record: updated } = store.mutate(record.id, `draw_${shape.kind}`, (rec) => {
-        switch (shape.kind) {
-          case "line":
-            return rec.canvas.drawLine(shape.x0, shape.y0, shape.x1, shape.y1, color);
-          case "rect":
-            return rec.canvas.drawRect(
-              shape.x,
-              shape.y,
-              shape.width,
-              shape.height,
-              color,
-              shape.fill ?? false,
-              shape.stroke_width ?? 1,
-            );
-          case "circle":
-            return rec.canvas.drawCircle(shape.cx, shape.cy, shape.radius, color, { fill: shape.fill ?? false });
-          case "flood_fill":
-            return { filled: rec.canvas.floodFill(shape.x, shape.y, color, shape.tolerance ?? 0) };
+      const { result, record: updated } = store.mutate(record.id, `draw_${args.shape.kind}`, (rec) => {
+        const results: unknown[] = [];
+        for (const shape of shapes) {
+          const color = "color" in shape ? snapColor(rec, parseColor(shape.color, rec.palette)) : undefined;
+          switch (shape.kind) {
+            case "line":
+              results.push(rec.canvas.drawLine(shape.x0, shape.y0, shape.x1, shape.y1, color!));
+              break;
+            case "rect":
+              results.push(
+                rec.canvas.drawRect(
+                  shape.x,
+                  shape.y,
+                  shape.width,
+                  shape.height,
+                  color!,
+                  shape.fill ?? false,
+                  shape.stroke_width ?? 1,
+                ),
+              );
+              break;
+            case "circle":
+              results.push(rec.canvas.drawCircle(shape.cx, shape.cy, shape.radius, color!, { fill: shape.fill ?? false }));
+              break;
+            case "ellipse":
+              results.push(drawEllipse(rec.canvas, shape.cx, shape.cy, shape.rx, shape.ry, color!, shape.fill ?? false));
+              break;
+            case "polygon":
+              results.push(drawPolygon(rec.canvas, shape.points, color!, shape.fill ?? false));
+              break;
+            case "gradient":
+              results.push(
+                drawGradient(
+                  rec.canvas,
+                  { x: shape.x, y: shape.y, width: shape.width, height: shape.height },
+                  snapColor(rec, parseColor(shape.from, rec.palette)),
+                  snapColor(rec, parseColor(shape.to, rec.palette)),
+                  (shape.direction ?? "horizontal") as GradientDirection,
+                  shape.dither ?? false,
+                ),
+              );
+              break;
+            case "dither":
+              results.push(
+                ditherRegion(
+                  rec.canvas,
+                  { x: shape.x, y: shape.y, width: shape.width, height: shape.height },
+                  snapColor(rec, parseColor(shape.color_a, rec.palette)),
+                  snapColor(rec, parseColor(shape.color_b, rec.palette)),
+                  shape.pattern ?? "checker",
+                  shape.density ?? 0.5,
+                ),
+              );
+              break;
+            case "flood_fill":
+              results.push({ filled: rec.canvas.floodFill(shape.x, shape.y, color!, shape.tolerance ?? 0) });
+              break;
+          }
         }
+        return results;
       });
 
-      return respond(store, updated, { kind: shape.kind, result }, args.preview ?? false);
+      return respond(
+        store,
+        updated,
+        {
+          kind: args.shape.kind,
+          symmetry: symmetry ?? null,
+          shapes: shapes.length,
+          result: result[0] ?? null,
+          results: result,
+        },
+        args.preview ?? false,
+      );
     },
   );
 
@@ -653,6 +996,812 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       });
 
       return respond(store, updated, { ops: result }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "import_image",
+    {
+      title: "Import reference image",
+      description:
+        "Load a PNG from disk as a new editable canvas. Useful for tracing a reference or turning an existing " +
+        "illustration into a pixel-art draft. Options: max_size (area-average downscale), resample, remove_bg " +
+        '("auto" samples a corner; or a colour), palette_size (median-cut quantisation), trim and padding.',
+      inputSchema: {
+        path: z.string().min(1).describe("PNG path (absolute, or relative to the server working directory)."),
+        name: z.string().min(1).max(80).optional(),
+        max_size: z.number().int().min(1).max(MAX_DIMENSION).optional().describe("Longest side after import."),
+        resample: z.enum(["area", "nearest"]).optional().describe("Downscale filter (default area-average)."),
+        remove_bg: z
+          .union([z.literal("auto"), colorSchema])
+          .optional()
+          .describe('Make a background colour transparent. "auto" picks the most common corner colour.'),
+        bg_tolerance: z.number().int().min(0).max(255).optional().describe("Per-channel background tolerance (default 0)."),
+        edges_only: z.boolean().optional().describe("Only clear background connected to the border (default true)."),
+        palette_size: z.number().int().min(2).max(256).optional().describe("Quantise to this many colours."),
+        trim: z.boolean().optional().describe("Crop transparent margins after import."),
+        padding: z.number().int().min(0).max(64).optional().describe("Padding kept around the trimmed artwork."),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const sourcePath = resolveInputPath(args.path, "import.png");
+      const decoded = await readPNG(sourcePath);
+      let canvas = decoded.canvas;
+
+      if (args.max_size !== undefined) {
+        const longest = Math.max(canvas.width, canvas.height);
+        if (longest > args.max_size) {
+          if ((args.resample ?? "area") === "nearest") {
+            const scale = args.max_size / longest;
+            canvas = resizeNearest(
+              canvas,
+              Math.max(1, Math.round(canvas.width * scale)),
+              Math.max(1, Math.round(canvas.height * scale)),
+            );
+          } else {
+            canvas = resizeBox(canvas, args.max_size, args.max_size);
+          }
+        }
+      }
+
+      let removedBackground: string | null = null;
+      if (args.remove_bg !== undefined) {
+        const bg = args.remove_bg === "auto" ? autoBackgroundColor(canvas) : parseColor(args.remove_bg);
+        removeBackground(canvas, bg, args.bg_tolerance ?? 0, args.edges_only ?? true);
+        removedBackground = rgbaToHex(bg);
+      }
+
+      let palette: RGBA[] = [];
+      if (args.palette_size !== undefined) {
+        const quantized = quantizeCanvas(canvas, args.palette_size);
+        canvas = quantized.canvas;
+        palette = quantized.palette;
+      }
+
+      if (args.trim) canvas = trimCanvas(canvas, args.padding ?? 0);
+
+      const paletteMap = new Map<string, RGBA>();
+      const paletteSource: Record<string, string> = {};
+      palette.forEach((color, index) => {
+        const key = `c${index}`;
+        paletteMap.set(key, color);
+        paletteSource[key] = rgbaToHex(color);
+      });
+
+      const record = store.createFromCanvas(canvas, [0, 0, 0, 0], paletteMap, paletteSource, args.name);
+      return respond(
+        store,
+        record,
+        {
+          sourcePath,
+          sourceSize: `${decoded.sourceWidth}x${decoded.sourceHeight}`,
+          importedSize: `${canvas.width}x${canvas.height}`,
+          removedBackground,
+          palette: paletteHexList(palette),
+        },
+        args.preview ?? false,
+      );
+    },
+  );
+
+  server.registerTool(
+    "analyze_image",
+    {
+      title: "Analyze image",
+      description:
+        "Inspect a PNG on disk or an existing canvas: size, artwork bounding box, opaque/transparent pixel counts, " +
+        "dominant palette with counts, connected regions, and an optional character-matrix preview. Does not mutate anything.",
+      inputSchema: {
+        path: z.string().min(1).optional().describe("PNG path to inspect."),
+        image_id: imageIdSchema.optional(),
+        frame: z.number().int().min(0).max(MAX_FRAMES - 1).optional(),
+        palette_size: z.number().int().min(1).max(256).optional().describe("Number of dominant colours (default 12)."),
+        regions: z.boolean().optional().describe("Include connected-component bounding boxes."),
+        min_region_area: z.number().int().min(1).max(1000000).optional(),
+        ascii: z.boolean().optional().describe("Include a character-matrix rendering."),
+        ascii_max_width: z.number().int().min(4).max(256).optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      if (!args.path && !args.image_id) throw new Error("Provide either `path` or `image_id`.");
+      let canvas: PixelCanvas;
+      let record: CanvasRecord | undefined;
+      let source: string;
+      if (args.image_id) {
+        record = store.get(args.image_id);
+        const frameIndex = args.frame ?? record.activeFrame;
+        requireFrame(record, frameIndex);
+        canvas = record.frames[frameIndex]!.canvas;
+        source = `${record.id} frame ${frameIndex}`;
+      } else {
+        canvas = (await readPNG(resolveInputPath(args.path, "analyze.png"))).canvas;
+        source = resolveInputPath(args.path, "analyze.png");
+      }
+
+      const stats = canvasStats(canvas, args.palette_size ?? 12);
+      const meta: Record<string, unknown> = {
+        source,
+        width: canvas.width,
+        height: canvas.height,
+        bbox: stats.bbox,
+        opaquePixels: stats.opaquePixels,
+        transparentPixels: stats.transparentPixels,
+        partialAlphaPixels: stats.partialAlphaPixels,
+        distinctColors: stats.distinctColors,
+        palette: stats.palette.map((entry) => ({ hex: entry.hex, count: entry.count })),
+        paletteHex: stats.palette.map((entry) => entry.hex),
+      };
+      if (args.regions) {
+        meta.regions = connectedRegions(canvas, { minArea: args.min_region_area ?? 4 });
+      }
+      if (args.ascii) {
+        meta.ascii = renderAscii(canvas, { maxWidth: args.ascii_max_width ?? 48, maxColors: 48 });
+      }
+
+      if (record) {
+        return respond(store, record, meta, args.preview ?? false);
+      }
+      const content: Array<TextContent | ImageContent> = [{ type: "text", text: JSON.stringify(meta) }];
+      if (args.preview) {
+        const file = await store.saveCanvasPreview(canvas, 384, `analyze-${Date.now()}`);
+        meta.previewPath = file.path;
+        meta.previewSize = `${file.width}x${file.height}`;
+        content[0] = { type: "text", text: JSON.stringify(meta) };
+        content.push({ type: "image", data: file.png.toString("base64"), mimeType: "image/png" });
+      }
+      return { content };
+    },
+  );
+
+  server.registerTool(
+    "extract_palette",
+    {
+      title: "Extract palette",
+      description:
+        "Return the dominant colours of a PNG or canvas as hex values (median-cut). Handy for feeding a limited " +
+        "palette into create_canvas or transform_canvas.apply_palette.",
+      inputSchema: {
+        path: z.string().min(1).optional(),
+        image_id: imageIdSchema.optional(),
+        frame: z.number().int().min(0).max(MAX_FRAMES - 1).optional(),
+        count: z.number().int().min(1).max(256).optional().describe("Palette size (default 8)."),
+      },
+    },
+    async (args) => {
+      if (!args.path && !args.image_id) throw new Error("Provide either `path` or `image_id`.");
+      let canvas: PixelCanvas;
+      if (args.image_id) {
+        const record = store.get(args.image_id);
+        const frameIndex = args.frame ?? record.activeFrame;
+        requireFrame(record, frameIndex);
+        canvas = record.frames[frameIndex]!.canvas;
+      } else {
+        canvas = (await readPNG(resolveInputPath(args.path, "palette.png"))).canvas;
+      }
+      const colors = extractPalette(canvas, args.count ?? 8);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ count: colors.length, palette: paletteHexList(colors) }),
+          },
+        ],
+      };
+    },
+  );
+
+  server.registerTool(
+    "import_sprite_sheet",
+    {
+      title: "Import sprite sheet",
+      description:
+        "Slice an existing PNG sprite sheet into frames on a new canvas. frame_width/frame_height define one cell; " +
+        "columns/rows/count/offset/gap control the grid. Optional background removal and palette quantisation apply to the whole sheet.",
+      inputSchema: {
+        path: z.string().min(1),
+        frame_width: z.number().int().min(1).max(MAX_DIMENSION),
+        frame_height: z.number().int().min(1).max(MAX_DIMENSION),
+        columns: z.number().int().min(1).max(MAX_FRAMES).optional(),
+        rows: z.number().int().min(1).max(MAX_FRAMES).optional(),
+        count: z.number().int().min(1).max(MAX_FRAMES).optional(),
+        offset_x: z.number().int().min(0).max(MAX_DIMENSION).optional(),
+        offset_y: z.number().int().min(0).max(MAX_DIMENSION).optional(),
+        gap: z.number().int().min(0).max(64).optional(),
+        remove_bg: z.union([z.literal("auto"), colorSchema]).optional(),
+        bg_tolerance: z.number().int().min(0).max(255).optional(),
+        edges_only: z.boolean().optional(),
+        palette_size: z.number().int().min(2).max(256).optional(),
+        name: z.string().min(1).max(80).optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const sourcePath = resolveInputPath(args.path, "sheet.png");
+      const sheet = (await readPNG(sourcePath)).canvas;
+
+      if (args.remove_bg !== undefined) {
+        const bg = args.remove_bg === "auto" ? autoBackgroundColor(sheet) : parseColor(args.remove_bg);
+        removeBackground(sheet, bg, args.bg_tolerance ?? 0, args.edges_only ?? true);
+      }
+
+      let frames = splitSpriteSheet(sheet, {
+        frameWidth: args.frame_width,
+        frameHeight: args.frame_height,
+        columns: args.columns,
+        rows: args.rows,
+        count: args.count,
+        offsetX: args.offset_x,
+        offsetY: args.offset_y,
+        gap: args.gap,
+      });
+
+      let palette: RGBA[] = [];
+      if (args.palette_size !== undefined) {
+        const merged = new Map<string, { color: RGBA; hex: string; count: number }>();
+        for (const frame of frames) {
+          for (const entry of colorHistogram(frame)) {
+            const existing = merged.get(entry.hex);
+            if (existing) existing.count += entry.count;
+            else merged.set(entry.hex, { color: entry.color, hex: entry.hex, count: entry.count });
+          }
+        }
+        palette = quantizeColors([...merged.values()], args.palette_size);
+        for (const frame of frames) applyPalette(frame, palette);
+      }
+
+      const paletteMap = new Map<string, RGBA>();
+      const paletteSource: Record<string, string> = {};
+      palette.forEach((color, index) => {
+        const key = `c${index}`;
+        paletteMap.set(key, color);
+        paletteSource[key] = rgbaToHex(color);
+      });
+
+      const record = store.createFromFrames(frames, [0, 0, 0, 0], paletteMap, paletteSource, args.name);
+      return respond(
+        store,
+        record,
+        {
+          sourcePath,
+          sheetSize: `${sheet.width}x${sheet.height}`,
+          frameSize: `${args.frame_width}x${args.frame_height}`,
+          frameCount: frames.length,
+          palette: paletteHexList(palette),
+          ...frameList(record),
+        },
+        args.preview ?? false,
+      );
+    },
+  );
+
+  server.registerTool(
+    "edit_region",
+    {
+      title: "Edit region (selection)",
+      description:
+        "Apply selection-style edits to one rectangle of the active frame (or every frame): fill, clear, flip_h, flip_v, " +
+        "rotate 90/180/270, outline, replace_color, shift, or scale. All ops in one call share a single undo checkpoint.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        ...rectSchema,
+        ops: z.array(regionOpSchema).min(1).max(32),
+        all_frames: z.boolean().optional().describe("Apply to every frame instead of only the active one."),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const record = store.get(args.image_id);
+      const region: Rect = { x: args.x, y: args.y, width: args.width, height: args.height };
+      const ops: RegionOp[] = args.ops.map((op): RegionOp => {
+        switch (op.op) {
+          case "fill":
+            return { op: "fill", color: snapColor(record, parseColor(op.color, record.palette)) };
+          case "clear":
+            return { op: "clear" };
+          case "flip_h":
+            return { op: "flip_h" };
+          case "flip_v":
+            return { op: "flip_v" };
+          case "rotate":
+            return { op: "rotate", degrees: op.degrees };
+          case "outline":
+            return {
+              op: "outline",
+              color: snapColor(record, parseColor(op.color, record.palette)),
+              diagonal: op.diagonal,
+            };
+          case "replace_color":
+            return {
+              op: "replace_color",
+              from: parseColor(op.from, record.palette),
+              to: snapColor(record, parseColor(op.to, record.palette)),
+              tolerance: op.tolerance,
+            };
+          case "shift":
+            return {
+              op: "shift",
+              dx: op.dx,
+              dy: op.dy,
+              clear: op.clear === "keep" ? null : parseColor(op.clear ?? "transparent", record.palette),
+            };
+          case "scale":
+            return {
+              op: "scale",
+              width: op.width,
+              height: op.height,
+              dstX: op.dst_x,
+              dstY: op.dst_y,
+              clear: op.clear,
+            };
+        }
+      });
+
+      const { result, record: updated } = store.mutate(record.id, "edit_region", (rec) => {
+        const targets = args.all_frames ? rec.frames : [rec.frames[rec.activeFrame]!];
+        return targets.map((frame) => ops.map((op) => editRegion(frame.canvas, region, op)));
+      });
+      return respond(store, updated, { region, allFrames: args.all_frames ?? false, results: result }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "recolor",
+    {
+      title: "Recolor",
+      description:
+        "Replace colours across a canvas (all frames by default). Keys may be palette keys or hex values; values may be " +
+        "any colour. Example: {\"robe\":\"#2b4a8a\",\"#B83A3A\":\"#1a1a1f\"}. Great for palette swaps and day/night variants.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        mapping: z.record(z.string(), colorSchema).describe("old colour (palette key or hex) -> new colour."),
+        tolerance: z.number().int().min(0).max(255).optional(),
+        all_frames: z.boolean().optional().describe("Apply to every frame (default true)."),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const record = store.get(args.image_id);
+      const pairs = Object.entries(args.mapping).map(([from, to]) => ({
+        from: parseColor(from, record.palette),
+        to: snapColor(record, parseColor(to, record.palette)),
+      }));
+      if (pairs.length === 0) throw new Error("mapping must contain at least one entry.");
+
+      const { result, record: updated } = store.mutate(record.id, "recolor", (rec) => {
+        const targets = args.all_frames === false ? [rec.canvas] : rec.frames.map((frame) => frame.canvas);
+        return targets.map((canvas) => {
+          let replaced = 0;
+          for (const pair of pairs) replaced += replaceColor(canvas, pair.from, pair.to, args.tolerance ?? 0);
+          return replaced;
+        });
+      });
+      return respond(
+        store,
+        updated,
+        { replaced: result.reduce((sum, value) => sum + value, 0), perFrame: result },
+        args.preview ?? false,
+      );
+    },
+  );
+
+  server.registerTool(
+    "palette_ramp",
+    {
+      title: "Generate palette ramp",
+      description:
+        "Build a dark-to-light ramp around a base colour. With image_id + register, the ramp is added to that canvas " +
+        "palette as <prefix>0..n-1 so later draw calls can reference it by key.",
+      inputSchema: {
+        base: colorSchema,
+        steps: z.number().int().min(2).max(32).optional().describe("Number of ramp entries (default 5)."),
+        darkness: z.number().min(0).max(1).optional().describe("How dark the low end is (default 0.35)."),
+        lightness: z.number().min(0).max(1).optional().describe("How light the high end is (default 0.55)."),
+        image_id: imageIdSchema.optional(),
+        prefix: z.string().min(1).max(24).optional(),
+        register: z.boolean().optional().describe("Add the ramp to the canvas palette (needs image_id)."),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const base = parseColor(args.base);
+      const colors = paletteRamp(base, args.steps ?? 5, args.darkness ?? 0.35, args.lightness ?? 0.55);
+      const hex = paletteHexList(colors);
+
+      if (args.register && args.image_id) {
+        const record = store.get(args.image_id);
+        const prefix = args.prefix ?? "ramp";
+        const { record: updated } = store.mutate(record.id, "palette_ramp", (rec) => {
+          colors.forEach((color, index) => {
+            const key = `${prefix}${index}`;
+            rec.palette.set(key, color);
+            rec.paletteSource[key] = rgbaToHex(color);
+          });
+        });
+        return respond(store, updated, { base: rgbaToHex(base), ramp: hex, keys: colors.map((_, i) => `${prefix}${i}`) }, args.preview ?? false);
+      }
+
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify({ base: rgbaToHex(base), ramp: hex }) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "diff_frames",
+    {
+      title: "Diff frames",
+      description:
+        "Compare two frames pixel by pixel. Returns the changed-pixel count and bounding box, and can attach a diff " +
+        "image with changed pixels highlighted. Useful for catching unintended drift between animation frames.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        a: z.number().int().min(0).max(MAX_FRAMES - 1),
+        b: z.number().int().min(0).max(MAX_FRAMES - 1),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const record = store.get(args.image_id);
+      requireFrame(record, args.a);
+      requireFrame(record, args.b);
+      const diff = diffCanvases(record.frames[args.a]!.canvas, record.frames[args.b]!.canvas);
+      const meta: Record<string, unknown> = { ...canvasMeta(record), a: args.a, b: args.b, changed: diff.changed, bbox: diff.bbox };
+      const content: Array<TextContent | ImageContent> = [{ type: "text", text: JSON.stringify(meta) }];
+      if (args.preview) {
+        const file = await store.saveCanvasPreview(diff.canvas, 384, `${record.id}-diff-${args.a}-${args.b}`);
+        meta.previewPath = file.path;
+        content[0] = { type: "text", text: JSON.stringify(meta) };
+        content.push({ type: "image", data: file.png.toString("base64"), mimeType: "image/png" });
+      }
+      return { content };
+    },
+  );
+
+  server.registerTool(
+    "lint",
+    {
+      title: "Lint pixel art",
+      description:
+        "Check a frame for common pixel-art problems: palette overflow, off-palette pixels, partial alpha, isolated " +
+        "pixels, artwork touching the canvas edge, and symmetry errors. Returns a list of issues (empty means clean).",
+      inputSchema: {
+        image_id: imageIdSchema,
+        frame: z.number().int().min(0).max(MAX_FRAMES - 1).optional(),
+        max_colors: z.number().int().min(1).max(256).optional(),
+        palette: z.array(colorSchema).max(256).optional().describe("Allowed colours (default: the canvas palette)."),
+        symmetry: z.enum(["h", "v", "both"]).optional(),
+        isolated: z.boolean().optional(),
+        edge: z.boolean().optional(),
+        partial_alpha: z.boolean().optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const record = store.get(args.image_id);
+      const frameIndex = args.frame ?? record.activeFrame;
+      requireFrame(record, frameIndex);
+      const allowed = args.palette
+        ? args.palette.map((entry) => parseColor(entry, record.palette))
+        : args.max_colors === undefined && record.palette.size > 0
+          ? paletteValues(record)
+          : undefined;
+      const issues = lintCanvas(record.frames[frameIndex]!.canvas, {
+        maxColors: args.max_colors,
+        palette: allowed,
+        symmetry: args.symmetry,
+        isolated: args.isolated,
+        edge: args.edge,
+        partialAlpha: args.partial_alpha,
+      });
+      return respond(store, record, { frame: frameIndex, issues, clean: issues.length === 0 }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "delete_frame",
+    {
+      title: "Delete frame",
+      description: "Remove one frame and shift the remaining frames down. A canvas always keeps at least one frame.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        index: z.number().int().min(0).max(MAX_FRAMES - 1),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.deleteFrame(args.image_id, args.index);
+      return respond(store, updated, { deletedFrame: args.index, ...frameList(updated) }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "move_frame",
+    {
+      title: "Move frame",
+      description: "Reorder frames by moving `from` to `to`. Frame tags and the active-frame cursor follow the move.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        from: z.number().int().min(0).max(MAX_FRAMES - 1),
+        to: z.number().int().min(0).max(MAX_FRAMES - 1),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.moveFrame(args.image_id, args.from, args.to);
+      return respond(store, updated, { movedFrom: args.from, movedTo: args.to, ...frameList(updated) }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "set_frame_duration",
+    {
+      title: "Set frame duration",
+      description: `Set one frame's playback duration in milliseconds (1..${MAX_FRAME_MS}).`,
+      inputSchema: {
+        image_id: imageIdSchema,
+        index: z.number().int().min(0).max(MAX_FRAMES - 1),
+        duration_ms: z.number().int().min(1).max(MAX_FRAME_MS),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.setFrameDuration(args.image_id, args.index, args.duration_ms);
+      return respond(store, updated, frameList(updated), args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "set_frame_tag",
+    {
+      title: "Tag frame",
+      description:
+        'Attach a label such as "idle" or "attack" to a frame (stored in project files and atlas metadata). ' +
+        "Pass tag:null to clear it.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        index: z.number().int().min(0).max(MAX_FRAMES - 1),
+        tag: z.string().min(1).max(40).nullable(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.setFrameTag(args.image_id, args.index, args.tag);
+      return respond(
+        store,
+        updated,
+        { tags: Object.fromEntries(Object.entries(updated.frameTags)), ...frameList(updated) },
+        args.preview ?? false,
+      );
+    },
+  );
+
+  server.registerTool(
+    "align_frames",
+    {
+      title: "Align frames",
+      description:
+        'Translate every frame so the artwork lines up: "bottom" aligns feet and horizontal centres (usual for ' +
+        'walk/idle), "top"/"left"/"right" align that edge, "center" centres the bbox. reference optionally pins one frame.',
+      inputSchema: {
+        image_id: imageIdSchema,
+        mode: z.enum(["bottom", "top", "left", "right", "center"]),
+        reference: z.number().int().min(0).max(MAX_FRAMES - 1).optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const record = store.get(args.image_id);
+      const { offsets, frames } = alignFrames(
+        record.frames.map((frame) => frame.canvas),
+        args.mode,
+        args.reference,
+      );
+      const { record: updated } = store.mutate(record.id, "align_frames", (rec) => {
+        frames.forEach((canvas, index) => {
+          rec.frames[index]!.canvas = canvas;
+        });
+      });
+      return respond(store, updated, { mode: args.mode, offsets }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "set_pivot",
+    {
+      title: "Set pivot",
+      description:
+        "Store an origin/pivot point (usually the feet) for engine metadata. Pass pivot:null to clear it. " +
+        "The pivot is included in project files and atlas export.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        pivot: z.object({ x: z.number(), y: z.number() }).nullable(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.setPivot(args.image_id, args.pivot);
+      return respond(store, updated, {}, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "set_palette_lock",
+    {
+      title: "Set palette lock",
+      description:
+        "When locked, every colour passed to draw_pixels/draw_shape is snapped to the nearest canvas-palette entry. " +
+        "Useful for enforcing a strict limited palette.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        locked: z.boolean(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const updated = store.setPaletteLocked(args.image_id, args.locked);
+      return respond(store, updated, {}, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "save_project",
+    {
+      title: "Save project",
+      description:
+        "Serialise one or more canvases (frames, palettes, tags, pivots) to a JSON project file. Undo history is not saved. " +
+        "Defaults to all canvases and the OS temp directory.",
+      inputSchema: {
+        path: z.string().min(1).optional(),
+        image_ids: z.array(imageIdSchema).min(1).max(MAX_CANVASES).optional(),
+      },
+    },
+    async (args) => {
+      let filePath = args.path
+        ? isAbsolute(args.path)
+          ? args.path
+          : resolve(process.cwd(), args.path)
+        : join(PREVIEW_DIR, `pixel-studio-project-${Date.now()}.json`);
+      if (!extname(filePath)) filePath += ".json";
+      if (extname(filePath).toLowerCase() !== ".json") throw new Error("Project files must end with .json.");
+      const saved = await store.saveProject(filePath, args.image_ids);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ path: saved.path, canvases: saved.canvases, bytes: saved.bytes }),
+          },
+        ],
+      };
+    },
+  );
+
+  server.registerTool(
+    "load_project",
+    {
+      title: "Load project",
+      description:
+        "Restore canvases from a save_project JSON file. replace:true clears the current canvas store first; " +
+        "otherwise the project is added alongside existing canvases (subject to the 16-canvas limit).",
+      inputSchema: {
+        path: z.string().min(1),
+        replace: z.boolean().optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const filePath = isAbsolute(args.path) ? args.path : resolve(process.cwd(), args.path);
+      const loaded = await store.loadProject(filePath, args.replace ?? false);
+      const canvases = loaded.canvases.map((record) => ({ ...canvasMeta(record), name: record.name ?? null }));
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ path: filePath, replaced: loaded.replaced, count: canvases.length, canvases }),
+          },
+        ],
+      };
+    },
+  );
+
+  server.registerTool(
+    "duplicate_canvas",
+    {
+      title: "Duplicate canvas",
+      description: "Copy a canvas (all frames, palette, tags, pivot) into a new image_id.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        name: z.string().min(1).max(80).optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      const copy = store.duplicate(args.image_id, args.name);
+      return respond(store, copy, { duplicatedFrom: args.image_id }, args.preview ?? false);
+    },
+  );
+
+  server.registerTool(
+    "rename_canvas",
+    {
+      title: "Rename canvas",
+      description: "Set or clear the human-readable label of a canvas (pass name:null to clear).",
+      inputSchema: {
+        image_id: imageIdSchema,
+        name: z.string().min(1).max(80).nullable(),
+      },
+    },
+    async (args) => {
+      const record = store.rename(args.image_id, args.name);
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify(canvasMeta(record)) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "delete_canvas",
+    {
+      title: "Delete canvas",
+      description: "Remove a canvas from server memory to free one of the 16 slots. Export anything you want to keep first.",
+      inputSchema: {
+        image_id: imageIdSchema,
+      },
+    },
+    async (args) => {
+      const deleted = store.remove(args.image_id);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ deleted: args.image_id, removed: deleted, remaining: store.list().map((r) => r.id) }),
+          },
+        ],
+      };
+    },
+  );
+
+  server.registerTool(
+    "list_history",
+    {
+      title: "List undo history",
+      description: "List the undo checkpoints (version + operation label) for a canvas, oldest first.",
+      inputSchema: {
+        image_id: imageIdSchema,
+      },
+    },
+    async (args) => {
+      const history = store.history(args.image_id);
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify(history) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "undo_to",
+    {
+      title: "Undo to label/version",
+      description:
+        "Undo repeatedly until the most recent operation with the given label has been undone, or until the canvas " +
+        "version is at most `version`. Returns every undone label and whether the target was reached.",
+      inputSchema: {
+        image_id: imageIdSchema,
+        label: z.string().min(1).optional(),
+        version: z.number().int().min(1).optional(),
+        preview: previewSchema,
+      },
+    },
+    async (args) => {
+      if (args.label === undefined && args.version === undefined) {
+        throw new Error("Provide label or version.");
+      }
+      const { record, labels, reached } = store.undoTo(args.image_id, {
+        label: args.label,
+        version: args.version,
+      });
+      return respond(store, record, { undone: labels, reached }, args.preview ?? false);
     },
   );
 
@@ -804,7 +1953,9 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       description:
         "Return a PNG thumbnail (nearest-neighbour, default max 384px; small sprites are upscaled) plus its temp file path, " +
         "so you can visually inspect the canvas without mutating it. " +
-        "Pass frame to inspect a specific frame. onion_skin:true ghosts the previous frame underneath at 35% so you can check limb alignment.",
+        "Pass frame to inspect a specific frame. onion_skin:true ghosts the previous frame underneath at 35% so you can check limb alignment. " +
+        "region crops before rendering, grid overlays pixel guides, underlay_path blends a reference PNG underneath, " +
+        "and scale forces an exact integer upscale.",
       inputSchema: {
         image_id: imageIdSchema,
         frame: z.number().int().min(0).max(MAX_FRAMES - 1).optional().describe("Frame to render (default: the active frame)."),
@@ -812,6 +1963,19 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
           .boolean()
           .optional()
           .describe("Composite the previous frame underneath at low opacity (ignored for frame 0)."),
+        region: z
+          .object({ x: coordSchema, y: coordSchema, width: positiveSizeSchema, height: positiveSizeSchema })
+          .optional()
+          .describe("Crop to this rectangle before rendering (canvas coordinates)."),
+        grid: z.boolean().optional().describe("Overlay a 1px grid to check pixel alignment."),
+        grid_size: z.number().int().min(1).max(128).optional().describe("Grid cell size in canvas pixels (default 8)."),
+        grid_color: colorSchema.optional().describe('Grid line colour (default "#FFFFFF59").'),
+        underlay_path: z.string().min(1).optional().describe("Reference PNG blended underneath the artwork."),
+        underlay_opacity: z.number().min(0.05).max(1).optional().describe("Underlay opacity (default 0.35)."),
+        underlay_offset_x: coordSchema.optional(),
+        underlay_offset_y: coordSchema.optional(),
+        underlay_fit: z.enum(["stretch", "none"]).optional().describe("Resize the underlay to the canvas (default stretch)."),
+        scale: z.number().int().min(1).max(16).optional().describe("Force an exact integer upscale instead of max_size fitting."),
         max_size: z.number().int().min(16).max(1024).optional().describe("Longest side in pixels (default 384)."),
       },
     },
@@ -829,15 +1993,50 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         canvas = composed;
       }
 
-      const file = await store.saveCanvasPreview(
-        canvas,
-        args.max_size ?? 384,
-        `${record.id}-v${record.version}-f${frameIndex}${onion ? "-onion" : ""}`,
-      );
+      if (args.underlay_path) {
+        const underlay = (await readPNG(resolveInputPath(args.underlay_path, "underlay.png"))).canvas;
+        const fitted =
+          (args.underlay_fit ?? "stretch") === "stretch"
+            ? resizeNearest(underlay, canvas.width, canvas.height)
+            : underlay;
+        const composed = new PixelCanvas(canvas.width, canvas.height);
+        blendCanvas(composed, fitted, args.underlay_offset_x ?? 0, args.underlay_offset_y ?? 0, args.underlay_opacity ?? 0.35);
+        blendCanvas(composed, canvas, 0, 0, 1);
+        canvas = composed;
+      }
+
+      if (args.region) {
+        canvas = crop(canvas, args.region).canvas;
+      }
+
+      const scale = args.scale;
+      if (scale && scale > 1) {
+        const width = canvas.width * scale;
+        const height = canvas.height * scale;
+        if (width > MAX_EXPORT_SIDE || height > MAX_EXPORT_SIDE) {
+          throw new Error(`scale ${scale} would make the view ${width}x${height}; maximum side is ${MAX_EXPORT_SIDE}px.`);
+        }
+        canvas = resizeNearest(canvas, width, height);
+      }
+
+      if (args.grid) {
+        const cell = (args.grid_size ?? 8) * (scale && scale > 1 ? scale : 1);
+        drawGridLines(canvas, cell, parseColor(args.grid_color ?? "#FFFFFF59", record.palette));
+      }
+
+      const name = `${record.id}-v${record.version}-f${frameIndex}${onion ? "-onion" : ""}${args.region ? "-crop" : ""}${args.grid ? "-grid" : ""}`;
+      const file =
+        scale && scale > 1
+          ? await store.saveExactPreview(canvas, name)
+          : await store.saveCanvasPreview(canvas, args.max_size ?? 384, name);
       const meta = {
         ...canvasMeta(record),
         viewedFrame: frameIndex,
         onionSkin: onion && frameIndex > 0,
+        region: args.region ?? null,
+        grid: args.grid ? { size: args.grid_size ?? 8, color: rgbaToHex(parseColor(args.grid_color ?? "#FFFFFF59", record.palette)) } : null,
+        underlayPath: args.underlay_path ?? null,
+        scale: scale ?? null,
         previewPath: file.path,
         previewSize: `${file.width}x${file.height}`,
       };
@@ -1131,24 +2330,27 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
       description:
         "Write the frame sequence to disk. format:\n" +
         '- "sprite_sheet": one PNG grid; columns defaults to a single row, gap spaces the cells.\n' +
+        '- "atlas": a PNG sheet plus a JSON atlas (frame rects, durations, tags, pivot) for game engines.\n' +
         '- "gif": looping GIF89a, 1-bit transparency, exact palette while the art uses <=255 colours.\n' +
         '- "apng": animated PNG, keeps 8-bit alpha (use this for soft edges or semi-transparent ghosts).\n' +
         '- "frames": one PNG per frame in the given directory.\n' +
         "path defaults to the OS temp directory; relative paths resolve against the server working directory. " +
-        "scale is an integer nearest-neighbour upscale applied to every frame before encoding.",
+        "scale is an integer nearest-neighbour upscale applied to every frame before encoding. " +
+        "ping_pong duplicates the sequence in reverse (good for idle/bounce cycles).",
       inputSchema: {
         image_id: imageIdSchema,
-        format: z.enum(["sprite_sheet", "gif", "apng", "frames"]),
+        format: z.enum(["sprite_sheet", "atlas", "gif", "apng", "frames"]),
         path: z
           .string()
           .min(1)
           .optional()
-          .describe("Output file (sprite_sheet/gif/apng) or directory (frames). Defaults to the OS temp directory."),
+          .describe("Output file (sprite_sheet/atlas/gif/apng) or directory (frames). Defaults to the OS temp directory."),
         scale: z.number().int().min(1).max(16).optional().describe("Integer upscale per frame (default 1)."),
-        columns: z.number().int().min(1).max(MAX_FRAMES).optional().describe("sprite_sheet only: frames per row (default: one row)."),
-        gap: z.number().int().min(0).max(64).optional().describe("sprite_sheet only: spacing in output pixels (default 0)."),
+        columns: z.number().int().min(1).max(MAX_FRAMES).optional().describe("sprite_sheet/atlas only: frames per row (default: one row)."),
+        gap: z.number().int().min(0).max(64).optional().describe("sprite_sheet/atlas only: spacing in output pixels (default 0)."),
         loop: z.boolean().optional().describe("gif/apng only: loop forever (default true)."),
-        background: colorSchema.optional().describe('sprite_sheet only: gap fill, default "transparent".'),
+        background: colorSchema.optional().describe('sprite_sheet/atlas only: gap fill, default "transparent".'),
+        ping_pong: z.boolean().optional().describe("Append the sequence in reverse for a back-and-forth cycle."),
       },
     },
     async (args) => {
@@ -1161,22 +2363,85 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
           `Export at scale ${scale} would make each frame ${frameWidth}x${frameHeight}; maximum side is ${MAX_EXPORT_SIDE}px.`,
         );
       }
+
+      const forward = record.frames.map((frame, index) => ({
+        canvas: frame.canvas,
+        durationMs: frame.durationMs,
+        tag: record.frameTags[index] ?? null,
+      }));
+      const sequence =
+        args.ping_pong && forward.length > 1
+          ? [...forward, ...forward.slice(1, -1).reverse()]
+          : forward;
+      const scaled = sequence.map((entry) =>
+        scale === 1 ? entry.canvas : resizeNearest(entry.canvas, frameWidth, frameHeight),
+      );
+
       const base = {
         format: args.format,
         scale,
         frameWidth,
         frameHeight,
-        frameCount: record.frameCount,
-        durationsMs: record.frames.map((frame) => frame.durationMs),
-        totalDurationMs: record.totalDurationMs,
+        frameCount: sequence.length,
+        durationsMs: sequence.map((entry) => entry.durationMs),
+        totalDurationMs: sequence.reduce((sum, entry) => sum + entry.durationMs, 0),
+        pingPong: args.ping_pong ?? false,
+        pivot: record.pivot ?? null,
       };
 
-      if (args.format === "sprite_sheet") {
-        const columns = args.columns ?? record.frameCount;
+      if (args.format === "sprite_sheet" || args.format === "atlas") {
+        const columns = args.columns ?? (args.format === "atlas" ? autoColumns(sequence.length) : sequence.length);
         const gap = args.gap ?? 0;
         const background =
           args.background === undefined ? ([0, 0, 0, 0] as RGBA) : parseColor(args.background, record.palette);
-        const sheet = buildSheet(record.frames, { columns, gap, scale, background });
+        const sheet = buildSheet(
+          scaled.map((canvas, index) => ({ canvas, durationMs: sequence[index]!.durationMs })),
+          { columns, gap, scale: 1, background },
+        );
+        const atlasFrames = sheet.cells.map((cell, index) => ({
+          index,
+          x: cell.x,
+          y: cell.y,
+          width: frameWidth,
+          height: frameHeight,
+          durationMs: sequence[index]!.durationMs,
+          tag: sequence[index]!.tag,
+        }));
+        const atlas = {
+          imageWidth: sheet.layout.width,
+          imageHeight: sheet.layout.height,
+          frameWidth,
+          frameHeight,
+          columns: sheet.layout.columns,
+          rows: sheet.layout.rows,
+          gap: sheet.layout.gap,
+          pivot: record.pivot ?? null,
+          frames: atlasFrames,
+        };
+
+        if (args.format === "atlas") {
+          const jsonPath = resolveJsonOutput(args.path, `${record.id}-atlas.json`);
+          const imagePath = jsonPath.replace(/\.json$/i, ".png");
+          const imagePng = encodePNG(sheet.canvas);
+          await writePNGFile(imagePath, imagePng);
+          const payload = { image: imagePath, ...atlas };
+          const json = Buffer.from(JSON.stringify(payload, null, 2), "utf8");
+          await writeFileBuffer(jsonPath, json);
+          return respond(
+            store,
+            record,
+            {
+              ...base,
+              path: jsonPath,
+              imagePath,
+              bytes: json.byteLength,
+              imageBytes: imagePng.byteLength,
+              ...atlas,
+            },
+            false,
+          );
+        }
+
         const filePath = resolveFileOutput(args.path, `${record.id}-sheet.png`, ".png");
         const png = encodePNG(sheet.canvas);
         await writePNGFile(filePath, png);
@@ -1192,6 +2457,7 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
             columns: sheet.layout.columns,
             rows: sheet.layout.rows,
             spacing: sheet.layout.gap,
+            atlas,
           },
           false,
         );
@@ -1199,21 +2465,21 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
 
       if (args.format === "frames") {
         const directory = resolveDirOutput(args.path, `${record.id}-frames`);
-        const canvases = scaledFrameCanvases(record, scale);
         const files: string[] = [];
-        for (let i = 0; i < canvases.length; i++) {
+        for (let i = 0; i < scaled.length; i++) {
           const filePath = join(directory, `frame_${String(i).padStart(2, "0")}.png`);
-          await writePNGFile(filePath, encodePNG(canvases[i]!));
+          await writePNGFile(filePath, encodePNG(scaled[i]!));
           files.push(filePath);
         }
         return respond(store, record, { ...base, directory, files }, false);
       }
 
-      const canvases = scaledFrameCanvases(record, scale);
-      const durations = record.frames.map((frame) => frame.durationMs);
+      const durations = sequence.map((entry) => entry.durationMs);
       const loop = args.loop ?? true;
       const buffer =
-        args.format === "gif" ? encodeGIF(record.frames.map((frame, i) => ({ canvas: canvases[i]!, durationMs: frame.durationMs })), loop) : encodeAPNG(canvases, durations, loop);
+        args.format === "gif"
+          ? encodeGIF(scaled.map((canvas, index) => ({ canvas, durationMs: durations[index]! })), loop)
+          : encodeAPNG(scaled, durations, loop);
       const filePath =
         args.format === "apng"
           ? resolveFileOutput(args.path, `${record.id}.png`, ".png", [".png", ".apng"])

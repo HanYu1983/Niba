@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "pixel-studio": {
+      "type": "local",
+      "command": ["node", "F:\\han\\Niba\\dev\\Project22\\dist\\index.js"],
+      "enabled": true
+    }
+  }
+}

@@ -308,3 +308,365 @@ test("animation tools: frames, shift_rect, contact sheet and exports", async (t)
   });
   assert.equal(badFrame.isError, true);
 });
+
+test("reference import, analysis, selection, project and atlas tools", async (t) => {
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  const server = createPixelStudioServer();
+  await server.connect(serverTransport);
+
+  const client = new Client({ name: "pixel-studio-tools-test", version: "1.0.0" });
+  await client.connect(clientTransport);
+
+  const stamp = `${process.pid}-${Date.now()}`;
+  const sourcePng = join(tmpdir(), `pixel-ref-${stamp}.png`);
+  const sheetPng = join(tmpdir(), `pixel-sheet-${stamp}.png`);
+  const atlasJson = join(tmpdir(), `pixel-atlas-${stamp}.json`);
+  const atlasPng = atlasJson.replace(/\.json$/i, ".png");
+  const projectJson = join(tmpdir(), `pixel-project-${stamp}.json`);
+  const gifPath = join(tmpdir(), `pixel-pingpong-${stamp}.gif`);
+  t.after(async () => {
+    for (const path of [sourcePng, sheetPng, atlasJson, atlasPng, projectJson, gifPath]) {
+      if (existsSync(path)) await unlink(path);
+    }
+    await client.close().catch(() => {});
+    await server.close().catch(() => {});
+  });
+
+  const names = (await client.listTools()).tools.map((tool) => tool.name);
+  for (const expected of [
+    "import_image",
+    "analyze_image",
+    "extract_palette",
+    "import_sprite_sheet",
+    "edit_region",
+    "recolor",
+    "palette_ramp",
+    "diff_frames",
+    "lint",
+    "delete_frame",
+    "move_frame",
+    "set_frame_duration",
+    "set_frame_tag",
+    "align_frames",
+    "set_pivot",
+    "set_palette_lock",
+    "save_project",
+    "load_project",
+    "duplicate_canvas",
+    "rename_canvas",
+    "delete_canvas",
+    "list_history",
+    "undo_to",
+  ]) {
+    assert.ok(names.includes(expected), `missing tool ${expected}`);
+  }
+
+  const created = await client.callTool({
+    name: "create_canvas",
+    arguments: {
+      width: 12,
+      height: 12,
+      bg_color: "#1a1c2c",
+      palette: { ink: "#1a1c2c", skin: "#ffcd75" },
+      name: "reference",
+    },
+  });
+  const createdMeta = textMeta(created);
+  assert.equal(createdMeta.name, "reference");
+  assert.equal(createdMeta.paletteLocked, false);
+  const referenceId = createdMeta.imageId as string;
+
+  await client.callTool({
+    name: "draw_pixels",
+    arguments: {
+      image_id: referenceId,
+      ascii: { rows: ["XX.", "XXX", ".X."], legend: { X: "skin", ".": "transparent" }, x: 4, y: 4 },
+    },
+  });
+  const exportedRef = await client.callTool({
+    name: "export_image",
+    arguments: { image_id: referenceId, path: sourcePng },
+  });
+  assert.equal(textMeta(exportedRef).path, sourcePng);
+
+  const analyzed = await client.callTool({
+    name: "analyze_image",
+    arguments: { path: sourcePng, palette_size: 4, regions: true, ascii: true, preview: true },
+  });
+  const analyzedMeta = textMeta(analyzed);
+  assert.equal(analyzedMeta.width, 12);
+  assert.equal(analyzedMeta.height, 12);
+  assert.ok(analyzedMeta.paletteHex.includes("#1A1C2C"));
+  assert.ok(Array.isArray(analyzedMeta.regions));
+  assert.ok(analyzedMeta.ascii.rows.length > 0);
+  assert.ok(hasImage(analyzed));
+
+  const paletteRes = await client.callTool({
+    name: "extract_palette",
+    arguments: { path: sourcePng, count: 2 },
+  });
+  assert.equal(textMeta(paletteRes).palette.length, 2);
+
+  const imported = await client.callTool({
+    name: "import_image",
+    arguments: { path: sourcePng, max_size: 6, remove_bg: "auto", palette_size: 2, name: "draft", preview: true },
+  });
+  const importedMeta = textMeta(imported);
+  assert.equal(importedMeta.width, 6);
+  assert.equal(importedMeta.height, 6);
+  assert.equal(importedMeta.name, "draft");
+  assert.ok(importedMeta.palette.length <= 2);
+  assert.equal(importedMeta.removedBackground, "#1A1C2C");
+  assert.ok(hasImage(imported));
+  const draftId = importedMeta.imageId as string;
+
+  const locked = await client.callTool({
+    name: "set_palette_lock",
+    arguments: { image_id: draftId, locked: true },
+  });
+  assert.equal(textMeta(locked).paletteLocked, true);
+  const lockedDraw = await client.callTool({
+    name: "draw_pixels",
+    arguments: { image_id: draftId, pixels: [{ x: 0, y: 0, color: "#0000ff" }] },
+  });
+  assert.equal(textMeta(lockedDraw).paletteLocked, true);
+  const lockedRead = await client.callTool({
+    name: "get_pixels",
+    arguments: { image_id: draftId, x: 0, y: 0, width: 1, height: 1 },
+  });
+  const lockedReadMeta = textMeta(lockedRead);
+  assert.equal(lockedReadMeta.distinctColors, 1);
+  assert.notEqual(lockedReadMeta.legend["0"], "#0000FF");
+
+  await client.callTool({ name: "set_palette_lock", arguments: { image_id: draftId, locked: false } });
+
+  const ellipse = await client.callTool({
+    name: "draw_shape",
+    arguments: {
+      image_id: draftId,
+      shape: { kind: "ellipse", cx: 3, cy: 3, rx: 2, ry: 1, color: "#ffffff", fill: true },
+      symmetry: "h",
+    },
+  });
+  const ellipseMeta = textMeta(ellipse);
+  assert.equal(ellipseMeta.kind, "ellipse");
+  assert.equal(ellipseMeta.symmetry, "h");
+  assert.equal(ellipseMeta.shapes, 2);
+  assert.equal(ellipseMeta.results.length, 2);
+
+  const polygon = await client.callTool({
+    name: "draw_shape",
+    arguments: {
+      image_id: draftId,
+      shape: { kind: "polygon", points: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 0, y: 2 }], color: "#ff00ff", fill: true },
+    },
+  });
+  assert.equal(textMeta(polygon).kind, "polygon");
+
+  const gradient = await client.callTool({
+    name: "draw_shape",
+    arguments: {
+      image_id: draftId,
+      shape: { kind: "gradient", x: 0, y: 0, width: 6, height: 6, from: "#000000", to: "#ffffff", direction: "radial", dither: true },
+    },
+  });
+  assert.equal(textMeta(gradient).kind, "gradient");
+
+  const dither = await client.callTool({
+    name: "draw_shape",
+    arguments: {
+      image_id: draftId,
+      shape: { kind: "dither", x: 0, y: 0, width: 4, height: 4, color_a: "#000000", color_b: "#ffffff", pattern: "bayer4", density: 0.4 },
+    },
+  });
+  assert.equal(textMeta(dither).kind, "dither");
+
+  const edited = await client.callTool({
+    name: "edit_region",
+    arguments: {
+      image_id: draftId,
+      x: 0,
+      y: 0,
+      width: 3,
+      height: 3,
+      ops: [{ op: "fill", color: "#112233" }, { op: "flip_h" }, { op: "outline", color: "#445566" }],
+    },
+  });
+  const editedMeta = textMeta(edited);
+  assert.equal(editedMeta.results.length, 1);
+  assert.equal(editedMeta.results[0].length, 3);
+
+  const recolored = await client.callTool({
+    name: "recolor",
+    arguments: { image_id: draftId, mapping: { "#112233": "#778899" }, all_frames: false },
+  });
+  assert.ok(textMeta(recolored).replaced >= 1);
+
+  const ramp = await client.callTool({
+    name: "palette_ramp",
+    arguments: { base: "#804020", steps: 4, image_id: draftId, register: true, prefix: "wood" },
+  });
+  const rampMeta = textMeta(ramp);
+  assert.equal(rampMeta.ramp.length, 4);
+  assert.deepEqual(rampMeta.keys, ["wood0", "wood1", "wood2", "wood3"]);
+  assert.ok(rampMeta.palette.includes("wood0"));
+
+  const viewed = await client.callTool({
+    name: "view_image",
+    arguments: {
+      image_id: draftId,
+      region: { x: 0, y: 0, width: 4, height: 4 },
+      grid: true,
+      grid_size: 2,
+      scale: 4,
+    },
+  });
+  const viewedMeta = textMeta(viewed);
+  assert.deepEqual(viewedMeta.region, { x: 0, y: 0, width: 4, height: 4 });
+  assert.equal(viewedMeta.previewSize, "16x16");
+  assert.ok(hasImage(viewed));
+
+  const cloned1 = await client.callTool({ name: "clone_frame", arguments: { image_id: draftId } });
+  assert.equal(textMeta(cloned1).frameCount, 2);
+  await client.callTool({ name: "clone_frame", arguments: { image_id: draftId } });
+
+  const tagged = await client.callTool({
+    name: "set_frame_tag",
+    arguments: { image_id: draftId, index: 1, tag: "idle" },
+  });
+  assert.equal(textMeta(tagged).tags["1"], "idle");
+
+  const duration = await client.callTool({
+    name: "set_frame_duration",
+    arguments: { image_id: draftId, index: 1, duration_ms: 250 },
+  });
+  assert.equal(textMeta(duration).frames[1].durationMs, 250);
+
+  const diff = await client.callTool({
+    name: "diff_frames",
+    arguments: { image_id: draftId, a: 0, b: 1, preview: true },
+  });
+  assert.equal(textMeta(diff).changed, 0);
+  assert.ok(hasImage(diff));
+
+  const moved = await client.callTool({
+    name: "move_frame",
+    arguments: { image_id: draftId, from: 2, to: 0 },
+  });
+  assert.equal(textMeta(moved).movedFrom, 2);
+  assert.equal(textMeta(moved).frames.length, 3);
+
+  const aligned = await client.callTool({
+    name: "align_frames",
+    arguments: { image_id: draftId, mode: "bottom" },
+  });
+  assert.equal(textMeta(aligned).offsets.length, 3);
+
+  const linted = await client.callTool({
+    name: "lint",
+    arguments: { image_id: draftId, frame: 0, max_colors: 2, symmetry: "h" },
+  });
+  assert.ok(Array.isArray(textMeta(linted).issues));
+  assert.equal(typeof textMeta(linted).clean, "boolean");
+
+  const history = await client.callTool({ name: "list_history", arguments: { image_id: draftId } });
+  assert.ok(textMeta(history).entries.length > 0);
+
+  const undoneTo = await client.callTool({
+    name: "undo_to",
+    arguments: { image_id: draftId, label: "align_frames" },
+  });
+  assert.equal(textMeta(undoneTo).reached, true);
+
+  const pivot = await client.callTool({
+    name: "set_pivot",
+    arguments: { image_id: draftId, pivot: { x: 3, y: 5 } },
+  });
+  assert.deepEqual(textMeta(pivot).pivot, { x: 3, y: 5 });
+
+  const duplicate = await client.callTool({
+    name: "duplicate_canvas",
+    arguments: { image_id: draftId, name: "draft copy" },
+  });
+  const duplicateMeta = textMeta(duplicate);
+  assert.equal(duplicateMeta.name, "draft copy");
+  assert.deepEqual(duplicateMeta.pivot, { x: 3, y: 5 });
+  const duplicateId = duplicateMeta.imageId as string;
+
+  const renamed = await client.callTool({
+    name: "rename_canvas",
+    arguments: { image_id: duplicateId, name: "draft v2" },
+  });
+  assert.equal(textMeta(renamed).name, "draft v2");
+
+  const deletedCanvas = await client.callTool({
+    name: "delete_canvas",
+    arguments: { image_id: duplicateId },
+  });
+  assert.equal(textMeta(deletedCanvas).removed, true);
+
+  const deletedFrame = await client.callTool({
+    name: "delete_frame",
+    arguments: { image_id: draftId, index: 2 },
+  });
+  const deletedFrameMeta = textMeta(deletedFrame);
+  assert.equal(deletedFrameMeta.deletedFrame, 2);
+  assert.equal(deletedFrameMeta.frames.length, 2);
+
+  const saved = await client.callTool({ name: "save_project", arguments: { path: projectJson } });
+  assert.ok(textMeta(saved).canvases >= 1);
+  assert.ok(existsSync(projectJson));
+
+  const loaded = await client.callTool({
+    name: "load_project",
+    arguments: { path: projectJson, replace: true },
+  });
+  const loadedMeta = textMeta(loaded);
+  assert.equal(loadedMeta.replaced, true);
+  assert.equal(loadedMeta.count, textMeta(saved).canvases);
+  assert.ok(loadedMeta.canvases.some((entry: any) => entry.name === "draft"));
+
+  const sheetExport = await client.callTool({
+    name: "export_animation",
+    arguments: { image_id: draftId, format: "sprite_sheet", path: sheetPng, columns: 2 },
+  });
+  assert.equal(textMeta(sheetExport).columns, 2);
+
+  const sheetImport = await client.callTool({
+    name: "import_sprite_sheet",
+    arguments: {
+      path: sheetPng,
+      frame_width: importedMeta.width,
+      frame_height: importedMeta.height,
+      columns: 2,
+      count: 2,
+      name: "sliced",
+    },
+  });
+  const sheetImportMeta = textMeta(sheetImport);
+  assert.equal(sheetImportMeta.frameCount, 2);
+  assert.equal(sheetImportMeta.name, "sliced");
+  const slicedId = sheetImportMeta.imageId as string;
+
+  const atlas = await client.callTool({
+    name: "export_animation",
+    arguments: { image_id: draftId, format: "atlas", path: atlasJson },
+  });
+  const atlasMeta = textMeta(atlas);
+  assert.equal(atlasMeta.path, atlasJson);
+  assert.equal(atlasMeta.imagePath, atlasPng);
+  assert.ok(existsSync(atlasJson));
+  assert.ok(existsSync(atlasPng));
+  const atlasFile = JSON.parse(await readFile(atlasJson, "utf8"));
+  assert.equal(atlasFile.frames.length, atlasMeta.frameCount);
+  assert.equal(atlasFile.frameWidth, importedMeta.width);
+
+  await client.callTool({ name: "clone_frame", arguments: { image_id: slicedId } });
+  const pingPong = await client.callTool({
+    name: "export_animation",
+    arguments: { image_id: slicedId, format: "gif", path: gifPath, ping_pong: true },
+  });
+  assert.equal(textMeta(pingPong).pingPong, true);
+  assert.equal(textMeta(pingPong).frameCount, 4);
+  assert.ok((await readFile(gifPath)).toString("latin1", 0, 6) === "GIF89a");
+});
