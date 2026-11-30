@@ -2377,6 +2377,7 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         scale === 1 ? entry.canvas : resizeNearest(entry.canvas, frameWidth, frameHeight),
       );
 
+      const scaledPivot = record.pivot ? { x: record.pivot.x * scale, y: record.pivot.y * scale } : null;
       const base = {
         format: args.format,
         scale,
@@ -2386,7 +2387,7 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
         durationsMs: sequence.map((entry) => entry.durationMs),
         totalDurationMs: sequence.reduce((sum, entry) => sum + entry.durationMs, 0),
         pingPong: args.ping_pong ?? false,
-        pivot: record.pivot ?? null,
+        pivot: scaledPivot,
       };
 
       if (args.format === "sprite_sheet" || args.format === "atlas") {
@@ -2415,7 +2416,7 @@ export function createPixelStudioServer(store: CanvasStore = new CanvasStore()):
           columns: sheet.layout.columns,
           rows: sheet.layout.rows,
           gap: sheet.layout.gap,
-          pivot: record.pivot ?? null,
+          pivot: scaledPivot,
           frames: atlasFrames,
         };
 
