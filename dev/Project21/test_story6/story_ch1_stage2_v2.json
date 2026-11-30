@@ -1,0 +1,571 @@
+{
+  "references": [
+    {
+      "id": "ref_teroi_tactical",
+      "type": "character",
+      "prompt": "An athletic female soldier Teroi with a high ponytail, wearing a casual tactical vest over a short-sleeved top, carrying a tactical backpack, sweat-glistening skin, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_teroi_holding_pipe",
+      "type": "character_with_prop",
+      "prompt": "A fierce female soldier Teroi with a high ponytail, wearing a tactical vest, tightly gripping a heavy stainless steel pipe weapon with both hands, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_teroi_front_pack",
+      "type": "character_with_prop",
+      "prompt": "A determined female soldier Teroi with a high ponytail, carrying an injured middle-aged man on her back, wearing her tactical backpack on her chest in reverse, steel pipe tucked in pack side, sweat-glistening skin, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_teroi_scratched",
+      "type": "character",
+      "prompt": "A female soldier Teroi with high ponytail, torn vest shoulders revealing raw scratched bleeding skin on her shoulders, wincing in pain, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_teroi_purple_veins",
+      "type": "character",
+      "prompt": "A furious female soldier Teroi with high ponytail, dark purple spiderweb-like veins visibly spreading beneath the skin around her shoulder scratches, ruthless ferocious glare in her eyes, blood-stained knuckles, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_infected_water_attackers",
+      "type": "character",
+      "prompt": "A group of transformed water-infected humans, ash-gray skin, pulsing dark purple veins, bloodshot crimson eyes, ragged wet civilian clothing, savagely biting drowning survivors in muddy river water, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_injured_man",
+      "type": "character",
+      "prompt": "A middle-aged male civilian in mud-stained torn clothes, pale white face, knees down shredded into a mangled mess of bloody flesh and exposed white bone, dragging himself in mud, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_zombie_man",
+      "type": "character",
+      "prompt": "A newly transformed male zombie with ash-gray skin, dark purple veins on face and neck, bloodshot eyes, mouth open dripping saliva and blood, mangled crushed legs, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_zombie_man_mutilated",
+      "type": "character",
+      "prompt": "A male zombie body lying on ground, severed left thumb, crushed lower jaw, skull top smashed into shattered bone fragments and viscous dark red blood and gray brain splatter, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_kairong_rex_suit",
+      "type": "character_with_prop",
+      "prompt": "A young Asian girl Kairong squatting on floor, wearing a giant bright green metallic T-Rex dinosaur exoskeleton backpack suit, with grayish hands and dinosaur head lined with tin cans, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_dead_captain",
+      "type": "character",
+      "prompt": "Dried rigid corpse of a ship captain lying on floor, wearing a heavy white leather coat, intact pale skin, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_steel_pipe",
+      "type": "prop",
+      "prompt": "A heavy stainless steel pipe weapon with silver metallic luster, stained with thick dark crimson blood and tissue residue, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_combat_knife",
+      "type": "prop",
+      "prompt": "A sharp military combat knife with metallic silver blade and dark tactical handle, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_medical_tourniquet",
+      "type": "prop",
+      "prompt": "A black tactical tourniquet band wrapped tightly around a thigh, emergency medical pouch on ground, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_snack_food",
+      "type": "prop",
+      "prompt": "Scattered opened snack wrappers including chocolate bars, potato chip bags, rice balls, and cream bread on gravel ground, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_canal_meadow",
+      "type": "environment",
+      "prompt": "Alberta city canal riverbank grassy meadow, bright scorching noon sunlight, harsh metallic glints from distant city, sunny post-rain sky, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_env_riverbank_water",
+      "type": "environment",
+      "prompt": "Muddy canal river water and beach, dark red blood spreading into turbid water currents under bright noon sun, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_gravel_path",
+      "type": "environment",
+      "prompt": "Riverbank gravel path under intense hot summer noon sun, scattered pebbles, foliage shadows on border, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_foliage_border",
+      "type": "environment",
+      "prompt": "Border area between dense green foliage shrubbery and narrow canal bank, dappled tree shadows and hot sunlight, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_muddy_bank_trail",
+      "type": "environment",
+      "prompt": "Open riverbank mudland under blazing noon sun, a long continuous trail of dark crimson blood dragged through the mud from shrubbery, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_steep_riverbank",
+      "type": "environment",
+      "prompt": "Long steep riverbank with no steps or ramps, scorched by intense noon sun, heatwaves rising from dry ground, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_battle_ground",
+      "type": "environment",
+      "prompt": "Gravel mud riverbank battle scene, scattered bone fragments, dark red blood puddle and brain matter splatter on ground under bright noon sun, anime-style 3D."
+    },
+    {
+      "id": "ref_env_city_skyline",
+      "type": "environment",
+      "prompt": "Sunny riverbank looking across quiet water towards distant Alberta city skyline in summer noon light, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_stranded_vessel_exterior",
+      "type": "environment",
+      "prompt": "Giant 3-story damaged steel fishing vessel stranded tilted on riverbank mudflat, barnacles covering hull, sunny noon light casting large vessel shadow, anime-style 3D."
+    },
+    {
+      "id": "ref_env_vessel_lower_deck",
+      "type": "environment",
+      "prompt": "Dim damp lower deck interior cabin of stranded fishing vessel, dark shadows, turbid river water seeping across floor, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_vessel_corridor_3f",
+      "type": "environment",
+      "prompt": "Tilted third-floor corridor of vessel, noon sunlight beams streaming through broken round portholes with floating dust particles, white wooden door, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_captain_room",
+      "type": "environment",
+      "prompt": "Decayed captain's cabin interior with shattered white wooden door fragments, dusty sunlight beams filtering through broken window onto ship floor, anime-style 3D rendering."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SEG_CH1_001",
+      "prompt": "Medium tracking shot on a sunny riverbank meadow near Alberta city canal, intense noon sunlight with glare, anime-style 3D cinematic rendering. Teroi, a high-ponytailed athletic female soldier wearing a tactical vest and backpack, has sweat-glistening skin and a face twisted in annoyance. She wipes sweat from her forehead with her hand, turning her head toward the distant urban area as screeching brakes and crash sounds echo, speaking aloud with open mouth: \"這場騷動蔓延得也太快了吧！\". Blazing noon sun overhead casts sharp shadows. Subtle handheld tracking shot, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "這場騷動蔓延得也太快了吧！",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_env_canal_meadow"
+      ]
+    },
+    {
+      "id": "SEG_CH1_002",
+      "prompt": "Wide shot overlooking the muddy canal water and shoreline, bright noon sunlight glinting off water ripples, anime-style 3D cinematic rendering. Teroi with high ponytail in tactical vest stands on the bank, pupils constricted in alert watchfulness with her mouth tightly closed. In the muddy water, infected water attackers with pale ash-gray skin, bloodshot eyes, and torn clothing savagely bite struggling drowning survivors, shrieking ferociously with open mouths as clouds of dark crimson blood spread into turbid water currents. Slow panning shot across river water, handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_infected_water_attackers",
+        "ref_env_riverbank_water"
+      ]
+    },
+    {
+      "id": "SEG_CH1_003",
+      "prompt": "Medium tracking shot along a riverbank gravel path, hot summer noon sunlight, anime-style 3D cinematic rendering. Teroi, a high-ponytailed female soldier in tactical vest, walks briskly along the gravel path with a face showing a mix of relief and sharp vigilance. She tightens her grip with both hands on a heavy stainless steel pipe, quickening her pace. She speaks aloud with open mouth: \"握槽……還好我落地的點靠近岸邊。\", then tightly closes her mouth as she walks faster. Low-angle tracking shot following her feet and steel pipe, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "握槽……還好我落地的點靠近岸邊。",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_004",
+      "prompt": "Medium close-up tracking shot along the riverbank near dense foliage border, dappled tree shadows and hot sunlight, anime-style 3D cinematic rendering. Teroi with high ponytail in tactical vest moves along the bank with a somber, analytical expression. She speaks aloud with open mouth while reviewing the situation: \"看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。\", then closes her mouth tightly, her eyes narrowing thoughtfully, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（看來絕對不能被咬到……）\". Smooth tracking camera movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。 （看來絕對不能被咬到……）",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_env_foliage_border"
+      ]
+    },
+    {
+      "id": "SEG_CH1_005",
+      "prompt": "Medium wide tracking shot on a narrow riverbank between rustling green foliage and canal water, scorching noon sunlight, anime-style 3D cinematic rendering. Teroi in tactical vest tightly grips her steel pipe with tense muscles, keeping her mouth tightly closed while her eyes dart rapidly back and forth between shifting foliage shadows and crowded river water. Sunlight flickers through swaying tree branches while distant splashes echo. Dynamic handheld tracking shot, quick whip-pan movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_foliage_border"
+      ]
+    },
+    {
+      "id": "SEG_CH1_006",
+      "prompt": "High-angle wide shot on an open unshaded riverbank beach, intense midday top light, anime-style 3D cinematic rendering. Teroi, a high-ponytailed female soldier with tactical vest and backpack, walks alone across the open terrain with her mouth tightly closed. Her small circular shadow shrinks right beneath her feet under the harsh overhead sun. Blazing sun glares down, creating a stark contrast between the bright ground and her compact shadow. Slow high-angle pull-back camera shot, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_007",
+      "prompt": "Medium shot at the mud edge near dense shrubbery under noon sunlight, anime-style 3D cinematic rendering. Teroi stops walking, narrowing her eyes alertly with her mouth closed. Ahead in the mud, an injured middle-aged male civilian in muddy torn clothes crawls out weakly, his face pale and twisted in agonizing pain. As he drags himself forward, he speaks weakly with broken breaths and open mouth: \"救……救命……有……有人嗎……\". Static shot with subtle handheld shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "救……救命……有……有人嗎……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_injured_man",
+        "ref_env_foliage_border"
+      ]
+    },
+    {
+      "id": "SEG_CH1_008",
+      "prompt": "Medium shot in mud near foliage under midday sun, anime-style 3D cinematic rendering. Teroi in tactical vest raises a hand to make a shushing gesture, shouting urgently with open mouth: \"欸！老兄！小聲點！\". She sets down her metal pipe, bends over to grab the injured man's hands, and drags him out of the bushes, shouting in shock with open mouth: \"臥槽！你這什麼情形……\". Handheld tracking shot moving backward as she drags him, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "欸！老兄！小聲點！ 臥槽！你這什麼情形……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_injured_man",
+        "ref_env_foliage_border"
+      ]
+    },
+    {
+      "id": "SEG_CH1_009",
+      "prompt": "Close-up shot on open muddy riverbank, bright noon light illuminating blood trail, anime-style 3D cinematic rendering. Teroi's pupils constrict in severe shock with her mouth tightly closed. Below the injured man's knees, his legs are a mangled mess of shredded flesh and exposed white bone, leaving a long drag blood trail in mud. The pale man with white lips stammers tremulously with open mouth: \"車……車子翻了……我的腳被捲進去……\". Slow tilt up from mangled bloody legs to Teroi's shocked face, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "車……車子翻了……我的腳被捲進去……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_injured_man",
+        "ref_env_muddy_bank_trail"
+      ]
+    },
+    {
+      "id": "SEG_CH1_010",
+      "prompt": "Medium close-up shot on riverbank gravel mud under bright noon sun, anime-style 3D cinematic rendering. Teroi kneels on the ground, efficiently opening her tactical medical pouch and pulling out a black tourniquet. She speaks coolly and professionally with open mouth: \"你有被咬嗎？會有點痛，你忍一下。\". The injured man twitches violently from pain, groaning loud with open mouth: \"嗚、嗚恩恩恩！！\". Rapid forward push-in camera movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "你有被咬嗎？會有點痛，你忍一下。 嗚、嗚恩恩恩！！",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_injured_man",
+        "ref_medical_tourniquet",
+        "ref_env_muddy_bank_trail"
+      ]
+    },
+    {
+      "id": "SEG_CH1_011",
+      "prompt": "Close-up shot on injured man's upper thigh, direct midday sunshine, anime-style 3D cinematic rendering. Teroi expertly pulls a black tourniquet band tight around the man's upper thigh with focused, skilled hands and her mouth closed. The injured man convulses violently in agony, sweat pouring down his pale face, speaking through clenched teeth with open mouth: \"沒有……我沒被咬……那些怪胎……牠們到處都是……\". Tight macro camera angle, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "沒有……我沒被咬……那些怪胎……牠們到處都是……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_injured_man",
+        "ref_medical_tourniquet",
+        "ref_env_muddy_bank_trail"
+      ]
+    },
+    {
+      "id": "SEG_CH1_012",
+      "prompt": "Medium shot on riverbank edge, scorching midday sunlight, anime-style 3D cinematic rendering. Teroi straps her backpack onto her chest, tucks her steel pipe into the side strap, and hoists the heavy injured man onto her back. She speaks aloud with open mouth while lifting him: \"行了！撐著點，我帶你去醫院。\". After lifting him, she speaks again with open mouth: \"那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。\". Low angle upward tracking shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "行了！撐著點，我帶你去醫院。 那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_injured_man",
+        "ref_steel_pipe",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_013",
+      "prompt": "Medium tracking shot along a steep continuous riverbank under blistering noon sun, anime-style 3D cinematic rendering. Teroi sweats profusely and breathes heavily while trudging forward carrying the heavy man on her back with front-mounted pack. She turns her head back in confusion, speaking with open mouth and labored breaths: \"欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？\". The man's head droops limply on her shoulder. Side tracking shot moving alongside her heavy steps, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_injured_man",
+        "ref_env_steep_riverbank"
+      ]
+    },
+    {
+      "id": "SEG_CH1_014",
+      "prompt": "Close-up shot over Teroi's shoulder, hot midday light, anime-style 3D cinematic rendering. Teroi turns her face back in alarm as the man's head hangs limply against her shoulder, his skin turned ash-gray within minutes. Teroi speaks in panic with open mouth: \"欸！？你別急著死啊！先跟我說怎麼離開這裡啊！\", attempting to shake him. The man's corpse begins slow, rhythmic muscle spasms while keeping his mouth closed. Tight close-up camera angle, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "欸！？你別急著死啊！先跟我說怎麼離開這裡啊！",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_zombie_man",
+        "ref_env_steep_riverbank"
+      ]
+    },
+    {
+      "id": "SEG_CH1_015",
+      "prompt": "Dynamic close-up shot on Teroi's shoulder under direct noon sun, anime-style 3D cinematic rendering. The transformed zombie man on her back suddenly snaps his eyes open with bloodshot crimson veins. He digs his claws into Teroi's shoulders and opens his wide jaws to bite her neck, shouting ferociously with open mouth: \"嚎——啊————！\". Teroi's pupils shrink in shock with her mouth tightly closed. Rapid whip-pan camera movement, intense handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "嚎——啊————！",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_zombie_man",
+        "ref_env_steep_riverbank"
+      ]
+    },
+    {
+      "id": "SEG_CH1_016",
+      "prompt": "Dynamic medium close-up action shot, harsh midday sun, anime-style 3D cinematic rendering. Teroi tilts her head backward violently, headbutting the zombie's mouth with a loud impact, shouting fiercely with open mouth: \"喝啊！！！\". Blood and several shattered teeth fly out of the zombie's mouth into the air, yet his claws dig deeper into her shoulders. Aggressive handheld camera shake, slow-motion impact freeze frame, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "喝啊！！！",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_zombie_man",
+        "ref_env_steep_riverbank"
+      ]
+    },
+    {
+      "id": "SEG_CH1_017",
+      "prompt": "Medium close-up rapid action shot, bright noon sunlight, anime-style 3D cinematic rendering. Teroi swings her body repeatedly, slamming her head backward in rapid succession against the zombie's face, shouting with open mouth: \"喝！哈！！赫啊！！！\". Heavy thuds echo as the zombie's jaw fractures into mangled bloody flesh. Rapid shaking camera movements, dynamic motion blur, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "喝！哈！！赫啊！！！",
+      "ref_ids": [
+        "ref_teroi_front_pack",
+        "ref_zombie_man",
+        "ref_env_steep_riverbank"
+      ]
+    },
+    {
+      "id": "SEG_CH1_018",
+      "prompt": "Medium shot on gravel mud path, metallic glints under midday sun, anime-style 3D cinematic rendering. Teroi draws a military combat knife from her waist with a swift reverse grip and slashes backwards, cleanly slicing off the zombie's left thumb in a splash of blood. As his grip collapses, she leans forward with her mouth tightly closed, forcefully throwing the zombie over her shoulder onto the ground. Dynamic arc panning camera shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_zombie_man",
+        "ref_combat_knife",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_019",
+      "prompt": "Close-up dramatic action shot on gravel mud, direct noon sun glinting off knife blade, anime-style 3D cinematic rendering. Teroi stands over the fallen zombie, her face fierce with anger and ruthless rage. She shouts in fury with open mouth: \"當老娘吃素的是吧！\", driving her reverse-gripped knife straight down through the top of the zombie's skull down through his jaw. Despite the knife penetrating his head, the zombie keeps frantically clawing with open jaws. Low-angle downward push-in shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "當老娘吃素的是吧！",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_zombie_man",
+        "ref_combat_knife",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_020",
+      "prompt": "Medium shot on riverbank gravel, bright noon light, metal pipe swinging motion blur, anime-style 3D cinematic rendering. Teroi draws her heavy stainless steel pipe from back strap, her expression ruthless and icy cold. She raises the steel pipe high and strikes full force down onto the zombie's skull, shouting furiously with open mouth: \"再來！再來！\". The heavy steel pipe fractures the skull bone with a loud crack. Dynamic downward tracking shot, handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "再來！再來！",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_zombie_man",
+        "ref_steel_pipe",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_021",
+      "prompt": "Medium close-up brutal action shot on gravel battle scene, noon sun illuminating blood splatter, anime-style 3D cinematic rendering. Teroi repeatedly smashes her steel pipe nearly twenty times onto the zombie's head with her mouth tightly closed in fierce concentration, until the skull is completely crushed into dark crimson blood, bone fragments, and gray brain splatter. Rapid shaking camera, motion blur on pipe, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_zombie_man_mutilated",
+        "ref_steel_pipe",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_022",
+      "prompt": "Medium shot on gravel battle ground, harsh midday top sun, anime-style 3D cinematic rendering. Teroi holds her bloody steel pipe in one hand, leaning forward with hands resting on knees, panting heavily. She wipes sweat from her neck with a blood-stained sleeve, panting hard, speaking aloud with open mouth: \"真他媽難搞！腦袋中刀都還死不透……\". Slow camera zoom-in, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "真他媽難搞！腦袋中刀都還死不透……",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_023",
+      "prompt": "Close-up shot on Teroi's shoulders under noon sun, anime-style 3D cinematic rendering. Teroi readjusts her backpack straps, wincing in sudden burning pain as torn vest fabric reveals raw scratched skin on both shoulders. She lowers her head to look down at the bleeding claw scratches on her shoulders, gritting her teeth and speaking aloud with open mouth: \"嘖……還好沒被咬到。\", while her eyes betray deep uneasy concern. Macro tilt shot down to shoulder scratches, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "嘖……還好沒被咬到。",
+      "ref_ids": [
+        "ref_teroi_scratched",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_024",
+      "prompt": "Medium tracking shot along a narrow riverbank open clearing, direct noon light, anime-style 3D cinematic rendering. Teroi, carrying steel pipe with bleeding shoulder scratches, walks rapidly forward with a vigilant posture. She glances warily at the dense foliage shrubbery beside her, choosing to stay on open ground, speaking aloud with open mouth: \"看來今天……可能會餓肚子啊。\", then quickens her stride. Forward tracking camera shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "看來今天……可能會餓肚子啊。",
+      "ref_ids": [
+        "ref_teroi_scratched",
+        "ref_steel_pipe",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_025",
+      "prompt": "Medium tracking shot on riverbank gravel path, scorching noon top sun, anime-style 3D cinematic rendering. Teroi walks forward briskly, carrying her backpack and steel pipe, eyes sharp and calculating. She moves forward rapidly while analyzing calorie and water needs, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!）\". Tracking shot moving ahead of her steps, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!）",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_steel_pipe",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_026",
+      "prompt": "Medium close-up shot at the previous battle scene mud ground, bright noon light illuminating blood and crushed skull, anime-style 3D cinematic rendering. Teroi stops walking, turns back to kneel beside the corpse, and inspects every limb and torso carefully with her hands while keeping her mouth tightly closed, noting no bite marks besides the crushed legs and head. Slow camera tilt down from Teroi's face to her inspecting hands, camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_zombie_man_mutilated",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_027",
+      "prompt": "Medium close-up shot on battle scene mud ground under direct noon sun, anime-style 3D cinematic rendering. Teroi stands over the inspected corpse, her face grave and deeply thoughtful. She speaks aloud with open mouth in grim realization: \"好傢伙……這小子真的沒說謊，他沒被咬。\", then ponders intently, speaking aloud again: \"沒傷口……所以說不只是要小心被咬，還有其他傳染途徑？\". Static camera angle on Teroi's serious face, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "好傢伙……這小子真的沒說謊，他沒被咬。 沒傷口……所以說不只是要小心被咬，還有其他傳染途徑？",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_env_battle_ground"
+      ]
+    },
+    {
+      "id": "SEG_CH1_028",
+      "prompt": "Wide shot on riverbank gravel overlooking distant Alberta city skyline in summer noon sunshine, anime-style 3D cinematic rendering. Teroi tilts her head, sighs in annoyance, stands up and looks out toward the peaceful city skyline, speaking aloud with open mouth: \"早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。\". Slow panning shot from Teroi to distant city skyline, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_city_skyline"
+      ]
+    },
+    {
+      "id": "SEG_CH1_029",
+      "prompt": "Medium tracking shot on quiet windless riverbank, rolling midday heatwaves, anime-style 3D cinematic rendering. Teroi stops abruptly as distant screams sound unnaturally loud right behind her head, turning her head violently around to check behind her, finding empty air, speaking aloud with open mouth in bewilderment: \"這是怎麼回事……\". Rapid 180-degree whip-pan camera shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "這是怎麼回事……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_030",
+      "prompt": "Medium close-up shot on open riverbank under sultry noon sun, anime-style 3D cinematic rendering. Teroi tucks her steel pipe into backpack, bends double in agony, tightly covering her ears with both hands, groaning painfully with open mouth: \"唔……好吵……閉嘴……\". Push-in camera shot on her painful face, heavy camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "唔……好吵……閉嘴……",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_steel_pipe",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_031",
+      "prompt": "Medium shot on riverbank ground under bright noon sun, anime-style 3D cinematic rendering. Teroi kneels on ground with green wild eyes, violently slinging her backpack off and tearing open snack wrappers with trembling hands. She aggressively opens chocolate bars, bread, and rice balls, voraciously stuffing food into her mouth like a starving person, chewing wildly with open mouth. Low angle tracking shot on her desperate ravenous eating, camera shake, shallow depth of field, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_snack_food",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_032",
+      "prompt": "Close-up shot on riverbank ground surrounded by empty food wrappers, bright noon sunlight, anime-style 3D cinematic rendering. Teroi with chocolate and bread crumbs around her lips, her ears twitching like radar dishes. She licks her lips greedily with mouth slightly open, while her eyes and ears dart alertly around to monitor all surrounding sounds. Macro tilt-up shot from empty wrappers to her face, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_tactical",
+        "ref_snack_food",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_033",
+      "prompt": "Close-up shot on Teroi's bare shoulder under intense noon sunlight, anime-style 3D cinematic rendering. Teroi raises her hand to wipe her mouth, freezing in horror as she notices dark purple spiderweb veins spreading outward beneath the skin around her shoulder claw scratches. She stares in shocked panic at her purple-veined shoulder, then turns to check the other side, shouting aloud in horror with open mouth: \"臥槽！\". Extreme macro close-up on purple veins, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "臥槽！",
+      "ref_ids": [
+        "ref_teroi_purple_veins",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_034",
+      "prompt": "Medium shot on riverbank gravel under noon sun, anime-style 3D cinematic rendering. Teroi collapses onto her knees in despair, purple veins spreading on shoulders, bleeding knuckles from punching ground. She screams in rage with open mouth: \"操！操！操————！！！\", slamming her fists violently onto the gravel until knuckles bleed, then groans in despair with open mouth: \"媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……\". High-angle camera plunge down to her kneeling figure, camera shake, shallow depth of field, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "操！操！操————！！！ 媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……",
+      "ref_ids": [
+        "ref_teroi_purple_veins",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_035",
+      "prompt": "Medium close-up shot on riverbank gravel, bright noon sunlight casting harsh shadows, anime-style 3D cinematic rendering. Teroi stands calmly, readjusting her combat knife on her belt, speaking in an icy tone with open mouth: \"既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。\". Slow upward tracking shot as she stands, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。",
+      "ref_ids": [
+        "ref_teroi_purple_veins",
+        "ref_combat_knife",
+        "ref_env_gravel_path"
+      ]
+    },
+    {
+      "id": "SEG_CH1_036",
+      "prompt": "Wide shot on riverbank mudflat near giant stranded fishing vessel, vessel shadow cast over terrain, anime-style 3D cinematic rendering. Teroi holding her bloody stainless steel pipe, her eyes blazing with suicidal battle fury. She closes her eyes to listen, opens them fiercely, speaking aloud with open mouth: \"好樣的……就從你開刀！\", then strides purposefully into the shadow of the stranded vessel. Wide tracking shot following her walking toward the vessel shadow, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "好樣的……就從你開刀！",
+      "ref_ids": [
+        "ref_teroi_purple_veins",
+        "ref_steel_pipe",
+        "ref_env_stranded_vessel_exterior"
+      ]
+    },
+    {
+      "id": "SEG_CH1_037",
+      "prompt": "Medium shot inside dim humid lower deck cabin of stranded vessel, dark shadows and water reflections, anime-style 3D cinematic rendering. Teroi steps into the wet cabin with her mouth tightly closed, her eyes scanning the shadows as her sonar-like auditory sense maps out the ship. Slow forward camera tracking shot into dark cabin interior, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_vessel_lower_deck"
+      ]
+    },
+    {
+      "id": "SEG_CH1_038",
+      "prompt": "Medium shot in tilted third-floor corridor outside white wooden captain's room door, dust floating in sunbeams, anime-style 3D cinematic rendering. Teroi in combat boots and tactical vest, holding steel pipe, standing before the captain's door. She speaks aloud in fierce anticipation with open mouth: \"很好……一個都別想逃。來吧！老娘來超渡你啦！\", then raises her boot and violently kicks down the decayed white wooden door with a loud crash. Low-angle tracking shot as her boot smashes the door, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "很好……一個都別想逃。來吧！老娘來超渡你啦！",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_steel_pipe",
+        "ref_env_vessel_corridor_3f"
+      ]
+    },
+    {
+      "id": "SEG_CH1_039",
+      "prompt": "Medium close-up action shot inside captain's cabin, sunbeams through broken window, anime-style 3D cinematic rendering. Teroi charges forward like a blur, raising her pipe high and shouting ferociously with open mouth: \"午餐結束啦！小妞！看棒————！！\", striking full power toward the back of Kairong's head as Kairong turns in shock. Fast push-in action shot, motion blur on steel pipe, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "午餐結束啦！小妞！看棒————！！",
+      "ref_ids": [
+        "ref_teroi_holding_pipe",
+        "ref_kairong_rex_suit",
+        "ref_dead_captain",
+        "ref_steel_pipe",
+        "ref_env_captain_room"
+      ]
+    }
+  ]
+}
