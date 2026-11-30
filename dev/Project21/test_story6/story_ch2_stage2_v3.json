@@ -1,0 +1,664 @@
+{
+  "references": [
+    {
+      "id": "ref_kairong_home",
+      "type": "character",
+      "prompt": "A young Asian girl Kairong, around 12-14 years old with a neat featured face, wearing simple casual loungewear, quiet focused expression, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_kairong_rex_suit",
+      "type": "character_with_prop",
+      "prompt": "A young Asian girl Kairong wearing a giant bright green metallic T-Rex dinosaur exoskeleton backpack suit, with dinosaur forearm sleeves on her hands and long tail behind, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_rex_backpack_suit",
+      "type": "prop",
+      "prompt": "A giant bright green metallic dinosaur exoskeleton suit standing upright, featuring jaw zipper, hollow helmet with inner padding, sturdy legs, and water-cooling tubing details, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_smartphone",
+      "type": "prop",
+      "prompt": "A modern slim smartphone held in hand with glowing screen, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_bus_driver",
+      "type": "character",
+      "prompt": "A middle-aged male bus driver in blue uniform, sweating pale skin, trembling hands on steering wheel, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_zombie_bus_driver",
+      "type": "character",
+      "prompt": "An infected male bus driver in uniform, deathly ash-gray skin, pulsing dark purple veins on neck and face, bloodshot crimson eyes, dripping saliva jaws, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_angry_passengers",
+      "type": "character",
+      "prompt": "A group of panicked, hostile passengers in casual clothing with angry, aggressive facial expressions, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_infected_passengers",
+      "type": "character",
+      "prompt": "Transformed zombie passengers, ash-gray skin, bloodshot eyes, dark purple veins, saliva dripping from open jaws, bloodstained clothing, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_zombie_motorcyclist",
+      "type": "character",
+      "prompt": "An infected motorcyclist in damaged riding gear, distorted posture, ash-gray skin, bloodshot eyes, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_mutilated_zombies",
+      "type": "character",
+      "prompt": "A crowd of severely mutilated infected humans on street, ash-gray skin, missing limbs or torn clothing, aggressively pursuing targets, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_teroi",
+      "type": "character_with_prop",
+      "prompt": "A fierce high-ponytailed female soldier Teroi, wearing tactical outfit with dark purple veins on shoulders, holding a stainless steel pipe, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_dead_captain",
+      "type": "character",
+      "prompt": "Dried rigid corpse of a ship captain lying on floor, wearing a heavy white leather coat, intact pale skin, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_living_room",
+      "type": "environment",
+      "prompt": "Cozy living room sofa after rain, golden sunlight filtering through window onto flooded city street outside, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_env_warehouse",
+      "type": "environment",
+      "prompt": "Dim home warehouse interior with heavy metal door open, dust motes floating in sunlight beam, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_env_kitchen",
+      "type": "environment",
+      "prompt": "Home kitchen interior with open refrigerator glowing with white light, bright morning sunlight, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_bedroom",
+      "type": "environment",
+      "prompt": "Bright bedroom desk area with morning sunlight illuminating notebook and stationery, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_street_sunny",
+      "type": "environment",
+      "prompt": "Bright sunlit urban city street after rain clears, clear blue sky, anime-style 3D cinematic rendering."
+    },
+    {
+      "id": "ref_env_street_chaos",
+      "type": "environment",
+      "prompt": "Panicked urban intersection, swerving cars, shattered glass sparkling in bright sunlight, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_bus_interior",
+      "type": "environment",
+      "prompt": "Dim claustrophobic public bus interior aisle and driver's cabin, tense atmosphere, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_bus_carnage",
+      "type": "environment",
+      "prompt": "Blood-stained bus interior, dark crimson blood splatters across seat cushions and window glass, slaughterhouse mood, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_hell_street",
+      "type": "environment",
+      "prompt": "Apocalyptic sunlit city street, abandoned cars and chaotic atmosphere, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_colorless_world",
+      "type": "environment",
+      "prompt": "Desaturated monochromatic gray-scale city vision, black and white TV aesthetic with colorful glowing mist auras surrounding living beings, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_riverbank_grey",
+      "type": "environment",
+      "prompt": "Monochromatic gray-scale riverbank and mudflat, desolate colorless atmosphere, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_stranded_vessel",
+      "type": "environment",
+      "prompt": "Giant stranded 3-story damaged steel fishing vessel hull resting on river mudflat, desaturated gray-scale rendering, anime-style 3D."
+    },
+    {
+      "id": "ref_env_vessel_lower_deck",
+      "type": "environment",
+      "prompt": "Dim humid lower deck cabin and corridor of stranded vessel, dark shadows and gray-scale light, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_vessel_dining_area",
+      "type": "environment",
+      "prompt": "Messy tilted second-floor dining area floor of stranded vessel, scattered un-rusted tin cans, gray lighting, anime-style 3D."
+    },
+    {
+      "id": "ref_env_vessel_corridor_3f",
+      "type": "environment",
+      "prompt": "Tilted third-floor corridor of vessel, noon sunlight beams streaming through broken round portholes with floating dust particles, anime-style 3D."
+    },
+    {
+      "id": "ref_env_captain_room",
+      "type": "environment",
+      "prompt": "Decayed captain's cabin with broken white wooden door, dusty sunlight beams filtering through, anime-style 3D rendering."
+    },
+    {
+      "id": "ref_env_bathroom",
+      "type": "environment",
+      "prompt": "Small private bathroom interior with intact white plastic door, dim lighting, anime-style 3D rendering."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SEG_CH2_001",
+      "prompt": "Medium shot in a cozy home living room, golden sunlight filtering through windows after rain onto flooded street outside, anime-style 3D cinematic rendering. Kairong, a young Asian girl in casual loungewear, sits quietly on the sofa. She lowers her head attentively looking down at a new smartphone in her hands, watching the data backup progress bar move slowly across the screen with her mouth tightly closed. Dust motes float gently in the soft warm sunlight. Slow pan camera movement, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_smartphone",
+        "ref_env_living_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_002",
+      "prompt": "Close-up shot on the sofa in soft morning light, anime-style 3D cinematic rendering. Kairong, a young girl in casual loungewear, picks up her smartphone in mild surprise as it emits a crisp chime. Her eyebrows furrow slightly as she glides open the screen to read a text message from her father, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（是……爸爸？不會又加班了吧？）\". Soft ambient sunlight glows on the phone screen. Gentle zoom-in camera movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（是……爸爸？不會又加班了吧？）",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_smartphone",
+        "ref_env_living_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_003",
+      "prompt": "Medium close-up shot of Kairong on the sofa, bright post-rain sunlight illuminating the room, anime-style 3D cinematic rendering. Kairong reads the detailed birthday message from her dad on her smartphone screen about the T-Rex backpack gift in the warehouse. She pouts her lips with lingering disappointment and resentment, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（笨蛋爸爸！果然又黃牛了。）\". Warm light reflects off the phone screen onto her face. Static camera with subtle handheld movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（笨蛋爸爸！果然又黃牛了。）",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_smartphone",
+        "ref_env_living_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_004",
+      "prompt": "Wide shot at the home warehouse entrance, shafts of sunlight cutting through floating dust particles as the heavy door swings open, anime-style 3D cinematic rendering. Kairong in casual loungewear walks over slowly and pushes open the heavy warehouse door, looking inside with curious, doubtful eyes. Standing quietly in the center of the warehouse is a giant bright green metallic T-Rex dinosaur suit with sturdy legs and a long tail. Slow forward tracking camera shot, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_rex_backpack_suit",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_005",
+      "prompt": "Medium shot inside the dim warehouse with sunlight filtering through the open doorway, anime-style 3D cinematic rendering. Kairong stands beside the giant bright green T-Rex backpack suit, looking up in wonder and amazement. She carefully inspects the detailed construction: a long metal zipper extending from jaw to abdomen, a hollow dinosaur head lined with soft padding for a helmet, and small dinosaur arms with side armhole openings. Dust motes drift in the sunbeams. Slow panning shot around the suit, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_rex_backpack_suit",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_006",
+      "prompt": "Close-up shot inside the warehouse, dramatic lighting illuminating metal components, anime-style 3D cinematic rendering. Kairong reaches out her hand to peel back the outer green skin of the dinosaur suit, her face showing extreme astonishment with her mouth tightly closed. Beneath the skin, a lightweight exoskeleton frame and serpentine water-cooling tubes are revealed, covered with handcrafted welding marks. Slow camera zoom onto the inner mechanical skeleton, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_rex_backpack_suit",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_007",
+      "prompt": "Medium close-up shot inside the warehouse in bright interior sunlight, anime-style 3D cinematic rendering. Kairong raises an eyebrow with a suspicious, skeptical expression as she examines the heavy dinosaur tail resting on the floor. She inspects the tail's hidden high-capacity battery compartment and universal charging plug, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（這就是爸爸說的，穿上會變成超人……？）\". Low angle camera shot panning up from the tail to her face, subtle camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（這就是爸爸說的，穿上會變成超人……？）",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_rex_backpack_suit",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_008",
+      "prompt": "Low-angle medium shot on the warehouse floor, soft sunlight, anime-style 3D cinematic rendering. Kairong squats down beside the giant green T-Rex suit, exploring its internal structure with focused curiosity. She touches the power switch inside the helmet padding and tests the detachable forearm sleeves, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（又是這種奇怪的改裝！開關在頭裡面，手是中空的……可以放很多東西…）\". Subtle handheld tracking camera movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 7,
+      "dialog": "（又是這種奇怪的改裝！開關在頭裡面，手是中空的……可以放很多東西…）",
+      "ref_ids": [
+        "ref_kairong_home",
+        "ref_rex_backpack_suit",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_009",
+      "prompt": "Full shot inside the warehouse, sunlight streaming in as green indicator lights illuminate the exoskeleton, anime-style 3D cinematic rendering. Kairong nimbly steps into the giant green dinosaur exoskeleton suit and powers it on. A soft mechanical motor hum sounds as green status lights glow along the joints. Wearing the full suit with her arms extending through the side sleeves, she flashes a mischievous, devilish smirk with her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（哈哈～我有個好主意了！）\". Dynamic upward camera tracking movement, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（哈哈～我有個好主意了！）",
+      "ref_ids": [
+        " c",
+        "ref_env_warehouse"
+      ]
+    },
+    {
+      "id": "SEG_CH2_010",
+      "prompt": "Medium shot in the home kitchen in front of an open glowing refrigerator, bright morning light, anime-style 3D cinematic rendering. Kairong, wearing the giant green T-Rex exoskeleton suit, moves smoothly and lightly to the fridge. With a mischievous grin and her mouth tightly closed, she rapidly raids the kitchen cabinets and open fridge, efficiently stuffing stack after stack of canned food and supplies into the spacious dinosaur suit belly storage. Dynamic side-tracking shot, handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（嘿嘿～愛加班是吧！好！我就讓你加個夠！）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_kitchen"
+      ]
+    },
+    {
+      "id": "SEG_CH2_011",
+      "prompt": "Medium tracking shot in Kairong's bedroom in bright morning sunlight, anime-style 3D cinematic rendering. Kairong, clad in the giant green dinosaur exoskeleton suit packed with food, trots triumphantly to her desk. She grabs her handwritten notebook and pencil case, stashing them into the suit compartment with a smirking, triumphant expression while keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（笨蛋爸爸，你就在辦公室啃乾糧加班到死吧！）\". Forward tracking shot following her movement, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（笨蛋爸爸，你就在辦公室啃乾糧加班到死吧！）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_bedroom"
+      ]
+    },
+    {
+      "id": "SEG_CH2_012",
+      "prompt": "Wide shot outside the house on a bright sunlit street under clear blue skies, anime-style 3D cinematic rendering. Kairong, fully equipped in her giant bright green T-Rex dinosaur exoskeleton suit filled with supplies, steps confidently out the front door. Her small fingers extend from the dinosaur arm sleeves to effortlessly operate her smartphone. Brilliant sunlight reflects off the metallic suit green skin. Slow forward tracking camera shot, lens flare, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_street_sunny"
+      ]
+    },
+    {
+      "id": "SEG_CH2_013",
+      "prompt": "Wide shot of a panicked residential street under bright sunlight, anime-style 3D cinematic rendering. The usually quiet street is plunged into hostile chaos as panicked pedestrians in blood-stained clothes grapple uncontrollably on the roadside. In the middle ground, several muscular men covered in bright crimson blood stains strain forcefully to hold down a wildly thrashing infected person on the pavement, screaming with wide-open mouth expressions in chaotic panic. Rapid handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_angry_passengers",
+        "ref_env_street_chaos"
+      ]
+    },
+    {
+      "id": "SEG_CH2_014",
+      "prompt": "Dynamic medium-wide shot at a bus stop intersection in intense sunlight, anime-style 3D cinematic rendering. A speeding motorcycle is sideswiped by a car, sending metallic sparks flying. The downed motorcyclist in full riding gear lies still before suddenly pushing up in a distorted, unnatural posture. With his ash-gray skin and bloodshot eyes, he charges at the car driver's window, raising both hands to violently smash the reinforced window glass into sparkling shards, shrieking ferociously with an open mouth. Fast whip-pan camera tracking movement, aggressive camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zombie_motorcyclist",
+        "ref_env_street_chaos"
+      ]
+    },
+    {
+      "id": "SEG_CH2_015",
+      "prompt": "Medium shot at the street intersection, sunbeams catching flying glass shards, anime-style 3D cinematic rendering. Inside the sedan, the terrified driver screams aloud in sheer desperation: \"啊啊啊啊啊—————！\", slamming the accelerator to speed away into the distance. Beside the road, Kairong in her green dinosaur suit stops in frozen shock, watching the chaos with her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（大家……都怎麼了？）\". Slow zoom-in on Kairong's panicked face, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "啊啊啊啊啊—————！",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_street_chaos"
+      ]
+    },
+    {
+      "id": "SEG_CH2_016",
+      "prompt": "Medium tracking shot along a sunlit bus stop sidewalk, anime-style 3D cinematic rendering. Kairong, dressed as a bright green giant dinosaur with human hands extending from sleeves, lowers her head cautiously as she weaves past pushing, shouting crowds. Panicked pedestrians completely ignore her bizarre dinosaur outfit in their blind terror. Direct sunlight illuminates the bustling sidewalk. Handheld tracking shot following Kairong's fast step, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_street_sunny"
+      ]
+    },
+    {
+      "id": "SEG_CH2_017",
+      "prompt": "Medium shot inside the entrance of an old public bus, dim tense interior lighting, anime-style 3D cinematic rendering. Kairong in her dinosaur suit boards the bus, dropping coins into the fare box with a crisp chime. She looks anxiously at the bus driver sitting in the cabin; his face is deathly pale, covered in heavy sweat, and his hands tremble violently on the steering wheel while keeping his mouth closed. Slow pan from fare box to driver's pale face, subtle camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_bus_driver",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_018",
+      "prompt": "Medium close-up shot inside the bus, dim claustrophobic lighting, anime-style 3D cinematic rendering. Kairong sits down in the isolated seat directly behind the driver's cabin, instinctively huddling her body inside the bulky dinosaur exoskeleton suit to maintain distance from other solemn, dull-eyed passengers. The bus moves sluggishly through the chaotic street outside. Static camera with subtle handheld vibrations, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_019",
+      "prompt": "Close-up shot of the bus driver's cabin, dim interior lighting, anime-style 3D cinematic rendering. An angry male passenger steps over to slam the horn button. The middle-aged driver's face turns deathly gray with vacant unfocused eyes; speaking weakly with broken breaths and open mouth, he stammers: \"客人……請回到……座位上……\". Suddenly, his eyes roll back and his forehead slams violently onto the steering wheel with a loud thud, going unconscious. Rapid push-in camera shot, camera shake, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "客人……請回到……座位上……",
+      "ref_ids": [
+        "ref_bus_driver",
+        "ref_angry_passengers",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_020",
+      "prompt": "Wide interior shot of a stalled public bus, dim interior lighting casting tense shadows across the crowded aisle, anime-style 3D cinematic rendering. A crowd of angry bus passengers dressed in casual everyday clothing, their faces twisted with explosive rage and hostile panic. As the uncontrolled bus violently jolts and its engine dies with a low muffled sputter, the agitated passengers surge up, slamming fists against seatbacks and pointing furiously toward the driver with wide-open mouth expressions and veins bulging on their necks, shouting in angry unison: \"靠！你在幹嘛啊！媽的！老子趕時間！到底會不會開車？開門啊！\". Dust particles float through the flickering overhead lights while shadows sway across the aisle. Aggressive handheld camera shake, slight forward tracking motion, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "靠！你在幹嘛啊！媽的！老子趕時間！到底會不會開車？開門啊！",
+      "ref_ids": [
+        "ref_angry_passengers",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_021",
+      "prompt": "Dynamic tracking shot from inside the bus looking toward the rear exit under harsh direct sunlight, anime-style 3D cinematic rendering. Impulsive, panicked passengers in casual clothing, their faces twisted with hostile anxiety and frantic self-preservation. With their mouths tightly closed and teeth grit in tension, a male passenger violently reaches out and yanks the red emergency door valve lever, forcing the pneumatic doors to hiss and swing wide open. Dust particles and intense sunlight flood the doorway as the passengers impulsively scramble out, leaping off the bus steps and plunging straight into the chaotic street outside, quickly swallowed by swerving vehicles and disorderly crowds. Rapid tracking motion following the jumping movement, aggressive handheld camera shake, shallow depth of field, bright lens flare, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_angry_passengers",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_022",
+      "prompt": "Close-up dynamic tracking shot inside the narrow bus seating aisle, dim interior lighting with dramatic dark crimson fluid splattering across the window glass, anime-style 3D cinematic rendering. Several transformed infected passengers in casual attire, their skin pale ash-gray with dark purple veins visibly pulsing, pupils constricted within bloodshot crimson eyes. Beside them, terrified victim passengers cringe back in sheer horror. The infected passengers suddenly lunge like rabid beasts toward their adjacent targets, opening their wide jaws dripping with saliva to bite violently into the victims' faces, bellowing ferociously with open mouths: \"嚎——啊————！\". Simultaneously, the panicked victim passengers twist in agony with wide-open mouth expressions, shrieking aloud in terror: \"哇啊啊啊！呀啊啊啊啊啊啊————！\". Dark crimson liquid dramatically splatters across the seat cushions and window glass under the flickering interior lights. Rapid whip-pan camera movement, intense handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "嚎——啊————！ 哇啊啊啊！呀啊啊啊啊啊啊————！",
+      "ref_ids": [
+        "ref_infected_passengers",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_023",
+      "prompt": "Medium shot inside a narrow closed bus aisle, dim claustrophobic lighting with dark crimson blood splatters smeared across the walls and seat cushions, anime-style 3D cinematic rendering. Kairong, a young girl wearing a giant bright green dinosaur exoskeleton backpack suit, sits in the isolated seat directly behind the driver's cabin. Her small hands in the dinosaur sleeve extensions tremble uncontrollably with overwhelming terror, her pale face tight with panic yet burning with forced resolve. Keeping her mouth tightly closed, she takes a deep ragged breath, pushes herself up from her seat, and steadily stands up into the narrow corridor facing toward the driver's seat with her mouth closed. In the background shadow, chaotic figures twist in a gore-stained slaughterhouse atmosphere. Slow tracking shot moving forward behind her, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_024",
+      "prompt": "Medium close-up shot near the bus driver's cabin, dim interior lighting with soft sunlight filtering through the front windshield, anime-style 3D cinematic rendering. Kairong, a young girl wearing a bright green dinosaur exoskeleton suit with dinosaur forearm extensions covering her hands, her face tight with desperate anxious hope and worry. Beside her, the middle-aged bus driver in a driver uniform lies slumped heavily over the steering wheel, his body cold, rigid, and motionless. Ignoring the chaotic violence behind her, Kairong reaches out her hands clad in dinosaur forearms, pressing against the driver's uniform-clad shoulder and pushing his heavy, stiff body repeatedly to wake him up while keeping her mouth tightly closed with a worried expression. Dust motes float subtly near the dashboard under shafts of light. Slow forward tracking camera movement, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_bus_driver",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_025",
+      "prompt": "Medium close-up shot inside the front bus cabin near the driver's seat, soft sunlight filtering through the windshield, anime-style 3D cinematic rendering. The middle-aged bus driver in a driver uniform suddenly snaps his eyes open and sits up rigidly, his skin turning deathly ash-gray with dark purple veins rapidly spreading and pulsing beneath his neck and face, his eyes entirely bloodshot and crimson. Beside him, Kairong, a young girl wearing a bright green dinosaur exoskeleton backpack suit, relaxes her shoulders in brief relief. The infected driver initially stares blankly at the dashboard, then slowly turns his terrifying blood-red eyes with his mouth tightly closed to glare straight at Kairong's small hands pushing on his shoulder. Kairong watches him with her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（啊……他醒了。）\". Slow tracking pan following the driver's head turn, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（啊……他醒了。）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_zombie_bus_driver",
+        "ref_env_bus_interior"
+      ]
+    },
+    {
+      "id": "SEG_CH2_026",
+      "prompt": "Medium close-up shot near the bus driver's seat, dim interior lighting with dramatic sunlight filtering through window, anime-style 3D cinematic rendering. Kairong, a young girl wearing a bright green dinosaur exoskeleton backpack suit with dinosaur forearm extensions, her bare right upper arm exposed. Beside her, the transformed infected bus driver with ash-gray skin, pulsing dark purple veins, and bloodshot crimson eyes. Without warning, the infected driver lunges forward with thunderous speed, opening his blood-stained wide jaws to let out a ferocious wide-mouthed roar, shouting: \"嚎——！\", and clamps his jaws violently onto Kairong's bare upper arm, tearing into her arm as crimson blood splatters dramatically into the air. Kairong recoils in terrifying agony with her eyes wide in shock. Crimson blood droplets splatter across the steering wheel and window under flickering overhead lights. Rapid whip-pan camera tracking movement, intense handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "嚎——！",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_zombie_bus_driver",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_027",
+      "prompt": "Medium shot inside the bus aisle near the driver's cabin, dim claustrophobic lighting with dramatic shafts of sunlight filtering through the windshield, anime-style 3D cinematic rendering. Kairong, a young girl in a bright green dinosaur exoskeleton backpack suit, staggers backward in shock and agony with her mouth tightly closed, her pale face trembling as she instinctively clutches her wounded right upper arm, crimson blood trickling profusely between her fingers. Beside her in the driver's seat, the transformed infected bus driver with ash-gray skin, dark purple pulsing veins, and bloodshot eyes twists violently like a starving beast, lunging forward with wide-open blood-stained jaws, held back tightly by his seatbelt harness while roaring ferociously, shouting: \"嚎—————！！！\". Crimson blood droplets splatter against the aisle floor under flickering overhead lights. Slow backward tracking camera movement, intense handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "嚎—————！！！",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_zombie_bus_driver",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_028",
+      "prompt": "Close-up shot on the bus driver's seatbelt harness buckle, dim interior lighting, anime-style 3D cinematic rendering. The infected zombie bus driver violently thrashes and pulls against the seatbelt harness with frantic feral strength, his wide-open jaws snapping furiously at the air. The thin seatbelt strap strains under immense tension until the metal harness buckle suddenly cracks and snaps open with a sharp, echoing metallic crack sound. In the background, Kairong stands frozen in terror with her mouth tightly closed, her arm bleeding. Rapid zoom-in camera shot on the snapping buckle, camera shake, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zombie_bus_driver",
+        "ref_kairong_rex_suit",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_029",
+      "prompt": "Wide interior shot of the blood-stained bus aisle looking toward the rear exit, anime-style 3D cinematic rendering. The metallic snap instantly pulls Kairong back to reality. Her eyes widen as she looks around the horror scene: passengers mindlessly biting each other with crimson blood splattering over windows and floor. Near the rear exit, panicked crowds struggle to escape while grey-skinned zombies grab escaping victims, dragging them back into the dark interior. Kairong watches with her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（到底……發生什麼事了？）\". Dynamic panning camera shot, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（到底……發生什麼事了？）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_infected_passengers",
+        "ref_env_bus_carnage"
+      ]
+    },
+    {
+      "id": "SEG_CH2_030",
+      "prompt": "Medium tracking shot at the front door steps of the bus, bright sunlight streaming down, anime-style 3D cinematic rendering. Driven by survival instinct, Kairong turns rapidly and rushes down the front bus door steps onto the sunlit asphalt road. As she steps outside holding her bleeding right arm, she gasps silently in despair: the street is completely overrun with twice as many twisting gray-skinned zombies pursuing fleeing crowds under harsh sunlight. Rapid forward tracking shot following her dash, aggressive camera shake, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_mutilated_zombies",
+        "ref_env_street_chaos"
+      ]
+    },
+    {
+      "id": "SEG_CH2_031",
+      "prompt": "Wide dynamic tracking shot of an apocalyptic sunlit street, anime-style 3D cinematic rendering. A terrifying horde of mutilated infected figures chases screaming civilians: some missing arms, others with exposed intestines, and some with cracked skull covers revealing brains. They move with unnatural agility toward loud sounds. Kairong in her green dinosaur suit runs frantically with a pale face and her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（別……別過來！）\". Wide tracking pan, camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（別……別過來！）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_mutilated_zombies",
+        "ref_env_hell_street"
+      ]
+    },
+    {
+      "id": "SEG_CH2_032",
+      "prompt": "Dynamic low-angle tracking shot along a narrow street gap between abandoned cars, bright sunlight, anime-style 3D cinematic rendering. Despite carrying heavy supplies and cans in her T-Rex suit, the internal lightweight exoskeleton powers Kairong's movements like a nimble sparrow. She darts swiftly and gracefully through tight gaps between panicked crowds and pursuing monsters while keeping her mouth tightly closed. Low-angle tracking camera movement, high motion blur, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_hell_street"
+      ]
+    },
+    {
+      "id": "SEG_CH2_033",
+      "prompt": "Medium shot in the middle of a sunlit street, anime-style 3D cinematic rendering. As Kairong sprints past infected crowds, menacing zombies reach out their ash-gray arms to grab her, but she nimbly slips past their fingertips. Surprisingly, after failing to catch her, the zombies lose interest, actively bypassing Kairong to chase other fleeing civilians behind her. Kairong runs focused ahead with her mouth closed, unaware of the monsters ignoring her. Panning tracking shot following her movement, camera shake, shallow depth of field, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_mutilated_zombies",
+        "ref_env_hell_street"
+      ]
+    },
+    {
+      "id": "SEG_CH2_034",
+      "prompt": "Point-of-view perspective shot shifting into a desaturated monochromatic vision, anime-style 3D cinematic rendering. The vibrant sunlit street rapidly drains into a black-and-white gray-scale TV visual. Glowing colored mist auras—white, emerald, dark green, gray—surround figures and zombies, pulsating clearly through thin walls. Kairong's eyes show altered pupil veins in horror, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（什麼……我的眼睛……到底怎麼了？）\". Slow handheld POV pan across the color-mist vision world, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（什麼……我的眼睛……到底怎麼了？）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_colorless_world"
+      ]
+    },
+    {
+      "id": "SEG_CH2_035",
+      "prompt": "Medium shot in the desaturated gray-scale vision street, looking toward a distant riverbank, anime-style 3D cinematic rendering. Realizing her survival rule—where there are colors, there are people and monsters—Kairong adjusts her ragged breathing and looks toward the riverbank. In her vision, the riverbank is a pure, dead gray-white devoid of any colored mist. With resolute determination, she keeps her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（那裡！那裡最安全！）\". Panning shot toward the colorless riverbank, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（那裡！那裡最安全！）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_riverbank_grey"
+      ]
+    },
+    {
+      "id": "SEG_CH2_036",
+      "prompt": "Full shot along a quiet desaturated gray-scale riverbank road, anime-style 3D cinematic rendering. Kairong sprints away from the noisy city crowd toward the silent riverbank. The exoskeleton frame inside her green T-Rex suit emits a steady, rhythmic mechanical humming vibration sound (\"hummm... hummm...\"), comforting her mind in the broken world as she runs focused with her mouth tightly closed. Forward tracking shot following her steady sprint, subtle handheld camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_riverbank_grey"
+      ]
+    },
+    {
+      "id": "SEG_CH2_037",
+      "prompt": "Wide shot of a mudflat riverbank under a desaturated gray-scale vision, anime-style 3D cinematic rendering. A massive stranded three-story damaged steel fishing vessel lies like a dying metallic beast on the mudflat. In Kairong's vision, the vessel is completely black-and-white without any glowing color mist, representing an absolute safe shelter. Kairong in her dinosaur suit gaze up at the ship in relief with her mouth closed. Slow upward tilting camera shot, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_stranded_vessel"
+      ]
+    },
+    {
+      "id": "SEG_CH2_038",
+      "prompt": "Medium shot at the dark lower deck shadow entrance of the stranded vessel, desaturated gray-scale rendering, anime-style 3D. As Kairong steps into the ship shadow, intense burning hunger pangs assault her stomach. She presses her hand over her suit belly, stubbornly suppressing her urge to eat the canned food meant for her father, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（好餓……先吃一點罐頭吧？不行！那是留給爸爸的！）\". She ducks stubbornly into the damp, dark lower deck cabin. Forward tracking shot entering shadows, camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（好餓……先吃一點罐頭吧？不行！那是留給爸爸的！）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_vessel_lower_deck"
+      ]
+    },
+    {
+      "id": "SEG_CH2_039",
+      "prompt": "Medium close-up shot inside the dim lower deck corridor of the vessel, desaturated gray-scale lighting, anime-style 3D cinematic rendering. Kairong, a young girl wearing a giant bright green dinosaur exoskeleton backpack suit, anxiously searches through dark storage compartments looking for long-sleeve jackets or a first-aid kit, desperate to cover and protect her bare right upper arm—the only exposed part of her dinosaur suit. She glances down at her hideous arm wound where blood has unnaturally congealed into a dark purplish-gray crust without feeling pain. She continues rummaging through supplies with her mouth tightly closed. Slow panning shot across storage shelves, subtle handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_vessel_lower_deck"
+      ]
+    },
+    {
+      "id": "SEG_CH2_040",
+      "prompt": "Low-angle medium shot inside a middle-deck cabin of the vessel, desaturated gray-scale rendering, anime-style 3D cinematic rendering. Kairong, clad in her giant bright green dinosaur exoskeleton backpack suit, carefully searches like a cautious bee through drawers and beside cold, colorless motionless corpses on the floor. Her small hands extending from the dinosaur arm sleeves appear pale gray, cold, and bloodless. Holding her breath nervously with her mouth tightly closed, she is accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（這個沒有顏色……是……安全的……）\". Low-angle handheld camera pan across corpses and debris, subtle camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（這個沒有顏色……是……安全的……）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_dead_captain",
+        "ref_env_vessel_lower_deck"
+      ]
+    },
+    {
+      "id": "SEG_CH2_041",
+      "prompt": "Medium close-up shot on the tilted second-floor dining room floor, desaturated gray-scale lighting, anime-style 3D cinematic rendering. Kairong discovers several intact metal tin cans scattered on the messy floor. Inspecting the damaged labels with her mouth tightly closed, she is accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（這……罐頭沒有膨脹變形……應該還可以吃。）\". She picks up the un-rusted cans one by one and stuffs them securely into the wide mouth opening of her T-Rex helmet. Camera pan from floor to helmet mouth, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（這……罐頭沒有膨脹變形……應該還可以吃。）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_vessel_dining_area"
+      ]
+    },
+    {
+      "id": "SEG_CH2_042",
+      "prompt": "Full shot along the tilted third-floor corridor of the vessel, noon sunlight beams streaming through broken round portholes with floating dust motes, anime-style 3D cinematic rendering. Kairong wears the T-Rex helmet now bulging and reinforced with stuffed tin cans, acting like a heavy iron helmet. Showing gray skin on her small hands, she walks slowly and quietly up the inclined corridor, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（然後是……三樓。）\". Slow forward tracking camera shot through light beams, shallow depth of field, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（然後是……三樓。）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_vessel_corridor_3f"
+      ]
+    },
+    {
+      "id": "SEG_CH2_043",
+      "prompt": "Medium shot at the end of the third-floor corridor before a decayed white wooden door with a faded sign reading 'Captain Room', anime-style 3D cinematic rendering. Kairong in her green dinosaur suit and heavy canned helmet stands before the door, keeping her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（這裡……應該會有醫藥箱吧？）\". She gently pushes the creaking wooden door open and steps inside as the door slowly swings shut behind her. Slow push-in tracking shot, subtle camera shake, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（這裡……應該會有醫藥箱吧？）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_captain_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_044",
+      "prompt": "Medium shot inside the captain's quarters, dusty shafts of sunlight, anime-style 3D cinematic rendering. Kairong quietly observes the room. On the floor lies the dried, rigid corpse of the captain dressed in a heavy white leather coat, intact and un-bitten. At the far end of the cabin stands an intact white plastic bathroom door. Kairong watches with her mouth tightly closed. Slow panning shot from corpse to bathroom door, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_dead_captain",
+        "ref_env_captain_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_045",
+      "prompt": "Dynamic medium shot inside the captain's room near the entrance, sunbeams streaming through flying wood splinters, anime-style 3D cinematic rendering. Kairong, a young girl wearing a giant bright green dinosaur exoskeleton backpack suit with dinosaur forearm extensions, kneels beside the captain's dried corpse, her pale gray hands frantically searching through the heavy white leather coat pockets while keeping her mouth tightly closed. Suddenly, the fragile wooden door behind her is kicked violently into splinters with explosive force. Teroi, a fierce high-ponytailed female soldier in a tactical outfit with dark purple veins pulsing on her shoulders, bursts into the cabin wielding a stainless steel pipe, opening her mouth wide to roar furiously, shouting: \"午餐結束啦！小妞！看棒————！！\". Kairong recoils on the floor in frozen terror with her mouth closed. Flying wood debris and floating dust particles scatter under sharp shafts of sunlight. Rapid whip-pan camera tracking movement, intense handheld camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 3,
+      "dialog": "午餐結束啦！小妞！看棒————！！",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_teroi",
+        "ref_env_captain_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_046",
+      "prompt": "Close-up shot inside the captain's room, dust particles sparkling in sunbeams, anime-style 3D cinematic rendering. Before Kairong can react, Teroi swings the heavy stainless steel pipe in a lethal arc, landing a heavy blow right onto Kairong's head. A loud metallic clang (\"CLANG!\") echoes through the cabin as the pipe bounces off Kairong's tin-can-stuffed T-Rex helmet. Teroi's wrist recoil from the vibration; stopping her pipe mid-air, she shouts in amazement with an open mouth: \"握槽？！好啊～還有戴頭盔是吧！\". Kairong's eyes widen under the impact. Rapid camera push-in, camera shake, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "握槽？！好啊～還有戴頭盔是吧！",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_teroi",
+        "ref_env_captain_room"
+      ]
+    },
+    {
+      "id": "SEG_CH2_047",
+      "prompt": "Medium tracking shot near the captain's bathroom door, dim interior lighting, anime-style 3D cinematic rendering. Snapped back to awareness by the metal impact, a terrified Kairong scrambles to her feet, ignoring her arm pain. She dashes wildly into the bathroom, slams the white plastic door shut, and braces her entire body against the door with her mouth tightly closed, accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"（不要進來……不要進來……）\". Dynamic tracking shot following her desperate flee into the bathroom, camera shake, shallow depth of field, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "（不要進來……不要進來……）",
+      "ref_ids": [
+        "ref_kairong_rex_suit",
+        "ref_env_bathroom"
+      ]
+    },
+    {
+      "id": "SEG_CH2_048",
+      "prompt": "Medium close-up shot outside the captain's bathroom door, dust motes floating in sunbeams, anime-style 3D cinematic rendering. Teroi stands stunned in place holding her steel pipe, her hostile aggressiveness instantly softening. She stares in surprise at the plastic bathroom door being braced from inside, realizing that the gray-handed suspect moved with human panic rather than feral zombie rage. Slow camera pan on Teroi's surprised face, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_teroi",
+        "ref_env_bathroom"
+      ]
+    },
+    {
+      "id": "SEG_CH2_049",
+      "prompt": "Medium close-up shot before the bathroom plastic door, soft sunlight filtering through, anime-style 3D cinematic rendering. Teroi lowers her stainless steel pipe, her eyes turning warm and tentative. Speaking softly toward the closed bathroom door with her mouth open, she asks gently: \"妳……妳聽得懂我說話吧？\". Inside the bathroom, Kairong listens silently behind the plastic door. Static camera shot with subtle camera shake, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 5,
+      "dialog": "妳……妳聽得懂我說話吧？",
+      "ref_ids": [
+        "ref_teroi",
+        "ref_env_bathroom"
+      ]
+    }
+  ]
+}

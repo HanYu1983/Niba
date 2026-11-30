@@ -137,3 +137,15 @@ node workspace/tools/concat_videos_from_report.mjs .\test_story7\output\ch1\vide
 
 node workspace/tools/build_subtitles_from_json.mjs .\test_story7\ch1.json --film .\test_story7\output\ch1\video\merged.mp4
 ```
+
+```
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story6\story_ch2_stage2_v3.json --output .\test_story6\output\story_ch2_stage2_v3\refs
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch2_stage2_v3.json --output .\test_story6\output\story_ch2_stage2_v3\video --mode r2v --seed 100
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch2_stage2_v3.json --output .\test_story6\output\story_ch2_stage2_v3\video --mode r2v --seed 100 --id SEG_CH2_040 --force
+
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story6\output\story_ch2_stage2_v3\video\render_jobs.json --output .\test_story6\output\story_ch2_stage2_v3\video --force 
+
+node workspace/tools/concat_videos_from_report.mjs .\test_story6\output\story_ch2_stage2_v3\video\render_jobs.json
+```
