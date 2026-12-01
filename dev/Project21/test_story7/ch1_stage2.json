@@ -1,0 +1,144 @@
+{
+  "references": [
+    {
+      "id": "REF_CHAR_GUTANG",
+      "type": "character",
+      "prompt": "32-year-old female film editor, neat short hair, calm and guarded expression, wearing simple dark casual clothes, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_GREYCOAT",
+      "type": "character",
+      "prompt": "Adult male of slender build, wearing a long grey overcoat, quiet melancholic face, walking steadily, East Asian"
+    },
+    {
+      "id": "REF_CHAR_LABLEAD",
+      "type": "character",
+      "prompt": "Middle-aged male lab director, composed and confident, wearing a casual shirt, no accessories, East Asian"
+    },
+    {
+      "id": "REF_ENV_PROJECTION_ROOM",
+      "type": "environment",
+      "prompt": "Empty dark screening room shaped like a hollowed giant shell, breathing wall surface gently undulating, deep-sea blue glow from the walls, no windows, a single armchair in the center with a small round table and a glass of water beside it"
+    },
+    {
+      "id": "REF_ENV_TRAINSTATION",
+      "type": "environment",
+      "prompt": "Old-fashioned railway station platform, warm yellow tungsten lamps mixed with grey-blue daylight, coal smoke haze in the air, retro color tone, passengers waiting, embracing and smoking, far end of platform dimmer"
+    },
+    {
+      "id": "REF_ENV_EDIT_ROOM",
+      "type": "environment",
+      "prompt": "Dim editing suite, cool white monitor glow lighting the face, timecode and film frames flowing on screens, cluttered timeline workspace"
+    },
+    {
+      "id": "REF_ENV_NIGHT_LAPTOP",
+      "type": "environment",
+      "prompt": "Dark indoor room at night, cool laptop screen glow illuminating a desk, surroundings in shadow"
+    },
+    {
+      "id": "REF_ENV_SERVER_ROOM",
+      "type": "environment",
+      "prompt": "Huge server room ten times the size of the screening room, no natural light, rows of servers with cold blue and green blinking lights, dim space, cooling fans roaring like endless rain"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SHOT_CH1_001",
+      "prompt": "A 32-year-old woman with neat short hair in simple dark casual clothes walks into an empty dark screening room shaped like a hollowed giant shell. Breathing wall surface gently undulates with deep-sea blue glow. No seats, no screen, no popcorn machine. A single armchair in the center with a small round table and a glass of water. She stops, looks around with puzzled and guarded expression. Slow cinematic camera, dim blue ambient light. No dialogue, silent scene.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_PROJECTION_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_002",
+      "prompt": "Same dark shell-shaped screening room with deep-sea blue breathing walls. The short-haired woman in dark casual clothes hears a voice from everywhere, pauses briefly, then sits down on the single armchair, body slightly tense. No one else visible in frame. Off-screen warm male voice speaks in Chinese: 「顧小姐，請坐。」 — voice-over only, nobody's lips move.",
+      "duration": 4,
+      "dialog": "顧小姐，請坐。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_PROJECTION_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_003",
+      "prompt": "The wall darkens, then light and shadow surge out from every corner of the shell and wrap around the woman. Transition: she is now standing on an old-fashioned railway station platform. Warm yellow tungsten lamps mix with grey-blue daylight, coal smoke haze in the air, retro color tone. Passengers waiting, embracing, smoking. The short-haired woman in dark casual clothes looks around in surprise and confusion, mouth closed. Wide cinematic shot. Silent scene.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_004",
+      "prompt": "Old-fashioned railway station platform with coal smoke haze and warm tungsten light. A slender man in a long grey overcoat walks past the short-haired woman in dark casual clothes. She instinctively steps aside to make way, then realizes there is no physical body here and she cannot bump into anyone, her expression turning to subtle unease. Medium tracking shot. Silent scene.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_CHAR_GREYCOAT", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_005",
+      "prompt": "Old-fashioned railway station platform, warm tungsten and grey-blue daylight, coal smoke haze. The short-haired woman in dark casual clothes stands still, listening attentively with a slightly scrutinizing look, mouth closed. No one in frame is speaking. Off-screen warm male voice speaks in Chinese: 「這是我們最新的即時生成系統，代號『繭』。」 — voice-over only, no lip movement.",
+      "duration": 4,
+      "dialog": "這是我們最新的即時生成系統，代號『繭』。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_006",
+      "prompt": "Same old-fashioned railway station platform with coal smoke haze and retro warm light. The short-haired woman in dark casual clothes stands amid the platform, expression focused, mouth closed, no lip movement. Slight slow push-in, passengers blurred in background. Off-screen warm male voice speaks in Chinese: 「它現在正在根據您的生理數據，即時生成一部專屬於您的電影。」 — voice-over only.",
+      "duration": 4,
+      "dialog": "它現在正在根據您的生理數據，即時生成一部專屬於您的電影。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_007",
+      "prompt": "Old-fashioned railway station platform, coal smoke haze, warm tungsten and grey-blue daylight. The short-haired woman in dark casual clothes freezes slightly, looking uncomfortable as if her body data has been read out, mouth closed. Close-up on her subtle uneasy expression. Off-screen warm male voice speaks in Chinese: 「您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。」 — voice-over only.",
+      "duration": 4,
+      "dialog": "您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_008",
+      "prompt": "Old-fashioned railway station platform, coal smoke haze, far end dimmer. The slender man in a long grey overcoat walks to the end of the platform, stops, and turns back to look at the short-haired woman in dark casual clothes. His eyes are sad and strangely familiar, as if he has known her for a long time. She stares at him in silence, visibly moved. Medium shot, melancholic retro tone. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_CHAR_GREYCOAT", "REF_ENV_TRAINSTATION"]
+    },
+    {
+      "id": "SHOT_CH1_009",
+      "prompt": "Dim editing suite, cool white monitor glow on the face, timecode and film frames flowing on screens. The short-haired woman in dark casual clothes operates the timeline with focused and confident eyes, selecting and cutting among 24-frame footage to shape a narrative line. Close-up on hands on the control and her determined face. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_EDIT_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_010",
+      "prompt": "Dark indoor room at night, cool laptop screen glow on a desk. The short-haired woman in dark casual clothes reads an email at the laptop, hesitates briefly, then her expression turns resolute as she decides to accept. Close-up on the screen glow and her face. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_NIGHT_LAPTOP"]
+    },
+    {
+      "id": "SHOT_CH1_011",
+      "prompt": "Huge dim server room, rows of servers with cold blue and green blinking lights, cooling fans roaring like endless rain. A middle-aged male lab director in a casual shirt leads the short-haired woman in dark casual clothes through the aisle, gesturing toward the server racks. She follows, looking around in awe. Wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_CHAR_LABLEAD", "REF_ENV_SERVER_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_012",
+      "prompt": "Dim server room with blinking blue-green lights and roaring fans. The middle-aged male lab director in a casual shirt walks beside the short-haired woman in dark casual clothes, speaking to her with a composed, slightly testing tone, lips moving in sync. She answers calmly with lips moving. Both in frame, medium shot. Dialogue in Chinese — director: 「你知道生成一首三分鐘的 AI 音樂要多少算力嗎？」 ; woman: 「不知道。」 ; director: 「大約等於你手機充一次電。」",
+      "duration": 6,
+      "dialog": "你知道生成一首三分鐘的 AI 音樂要多少算力嗎？不知道。大約等於你手機充一次電。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_CHAR_LABLEAD", "REF_ENV_SERVER_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_013",
+      "prompt": "Dim server room, cold blue and green blinking lights, fans roaring. The middle-aged male lab director in a casual shirt points at the rows of servers, speaking with a serious and proud tone, lips moving. The short-haired woman in dark casual clothes listens intently, mouth closed, a thoughtful look in her eyes. Medium shot, both in frame. Dialogue in Chinese — director: 「但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。」",
+      "duration": 9,
+      "dialog": "但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_CHAR_LABLEAD", "REF_ENV_SERVER_ROOM"]
+    },
+    {
+      "id": "SHOT_CH1_014",
+      "prompt": "Dim server room with cold blue and green blinking lights, fans roaring like endless rain. The short-haired woman in dark casual clothes gazes at the blinking server lights alone, her expression complex, a sense of absurdity and quiet emotion surfacing. Close-up on her face reflected in the blinking lights. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["REF_CHAR_GUTANG", "REF_ENV_SERVER_ROOM"]
+    }
+  ]
+}

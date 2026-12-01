@@ -1,0 +1,444 @@
+[
+  {
+    "id": "SEG_CH1_001",
+    "source_text": "顧棠第一次走進那間放映室的時候，以為自己走錯了地方。那不是電影院。沒有座椅，沒有銀幕，沒有爆米花機。整個房間像一個被掏空的巨大貝殼，牆面是某種會呼吸的材質，微微起伏，泛著深海般的藍光。正中央擺著一張單人沙發，沙發旁邊有一個小小的圓桌，桌上放著一杯水。",
+    "location": {
+      "place_name": "未來影像實驗室放映室",
+      "environment_lighting": "室內昏暗，牆面散發深海般藍光並微微起伏如呼吸，無窗，光源來自牆體本身，氣氛詭異而安靜"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "初入陌生空間，略帶困惑與警戒，緩步環視"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "走進放映室，停下腳步環視四周，確認自己是否走錯地方"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "目光掃過沒有座椅與銀幕的空曠房間，注視中央單人沙發與圓桌上的水杯"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_002",
+    "source_text": "「顧小姐，請坐。」聲音從四面八方傳來，是個溫和的男聲，沒有具體來源。她坐下。",
+    "location": {
+      "place_name": "未來影像實驗室放映室",
+      "environment_lighting": "室內昏暗，深海藍光自呼吸牆面滲出，無具體光源方向"
+    },
+    "participant_states": [
+      {
+        "character_id": "System_Voice",
+        "base_profile": "無實體溫和男聲，聲音從四面八方傳來，無具體來源",
+        "outfit_accessories": "無（非視覺實體）",
+        "physical_emotional_state": "語氣平靜溫和，帶引導性"
+      },
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "聽到聲音後略一遲疑，依言坐下，保持警戒"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "System_Voice",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "顧小姐，請坐。"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "在單人沙發上坐下，身體微微緊繃"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_003",
+    "source_text": "牆面忽然暗了下來，然後——不是亮起，而是「展開」。光影從貝殼的每個角落湧出來，包裹住她，她發現自己不在房間裡了。她在一個火車站。月台上有人在等車，有人擁抱，有人抽菸。空氣裡有煤煙味。",
+    "location": {
+      "place_name": "繭系統即時生成場景：老式火車站月台",
+      "environment_lighting": "月台暖黃鎢絲燈與灰藍天光混合，空氣中有煤煙霧氣，復古色調，光影從四周湧出包裹觀者"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "牆面暗下後被光影包裹，發現身處火車站，驚訝而困惑，尚未開口"
+      },
+      {
+        "character_id": "Platform_Crowd",
+        "base_profile": "月台上的群眾，等車、擁抱、抽菸的旅客，面貌模糊不特定",
+        "outfit_accessories": "復古灰褐系大衣與便裝",
+        "physical_emotional_state": "日常候車氛圍，各自動作自然"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "環視月台上等車、擁抱、抽菸的人群，感受煤煙味與復古氛圍"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_004",
+    "source_text": "一個穿灰色大衣的男人從她身邊走過，她下意識側身讓路——然後她想起來，這裡沒有實體，她不會撞到任何人。",
+    "location": {
+      "place_name": "繭系統即時生成場景：老式火車站月台",
+      "environment_lighting": "月台暖黃鎢絲燈與灰藍天光混合，煤煙霧氣瀰漫，復古色調"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "下意識側身讓路，隨即想起自己無實體，神情轉為恍然與微妙不安"
+      },
+      {
+        "character_id": "Grey_Coat_Man",
+        "base_profile": "穿灰色大衣的成年男性，身形修長，面容沉靜",
+        "outfit_accessories": "灰色長大衣",
+        "physical_emotional_state": "從顧棠身邊走過，步伐平穩，神情略帶憂鬱"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Grey_Coat_Man",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "穿灰色大衣從顧棠身邊走過，朝月台盡頭走去"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "Grey_Coat_Man",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "下意識側身讓路，隨即想起此處無實體、不會撞到任何人"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_005",
+    "source_text": "「這是我們最新的即時生成系統，」那個聲音說，「代號『繭』。它現在正在根據您的生理數據，即時生成一部專屬於您的電影。」",
+    "location": {
+      "place_name": "繭系統即時生成場景：老式火車站月台",
+      "environment_lighting": "月台暖黃鎢絲燈與灰藍天光混合，煤煙霧氣瀰漫，復古色調，聲音無具體來源"
+    },
+    "participant_states": [
+      {
+        "character_id": "System_Voice",
+        "base_profile": "無實體溫和男聲，聲音從四面八方傳來，無具體來源",
+        "outfit_accessories": "無（非視覺實體）",
+        "physical_emotional_state": "語氣平靜溫和，帶展示與解說意味"
+      },
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "站在月台中，聽到系統解說，神情專注而略帶審視"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "System_Voice",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這是我們最新的即時生成系統，代號『繭』。它現在正在根據您的生理數據，即時生成一部專屬於您的電影。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_006",
+    "source_text": "「您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。」",
+    "location": {
+      "place_name": "繭系統即時生成場景：老式火車站月台",
+      "environment_lighting": "月台暖黃鎢絲燈與灰藍天光混合，煤煙霧氣瀰漫，復古色調，聲音無具體來源"
+    },
+    "participant_states": [
+      {
+        "character_id": "System_Voice",
+        "base_profile": "無實體溫和男聲，聲音從四面八方傳來，無具體來源",
+        "outfit_accessories": "無（非視覺實體）",
+        "physical_emotional_state": "語氣平靜溫和，帶數據分析與安撫意味"
+      },
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "聽到生理數據被讀出，神情微僵，略帶被看穿的不適"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "System_Voice",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_007",
+    "source_text": "顧棠沒有回答。她盯著那個穿灰色大衣的男人——他走到月台盡頭，停了下來，回頭看了她一眼。那一瞬間，她覺得那個男人的眼神有點悲傷，像是認識她很久了。",
+    "location": {
+      "place_name": "繭系統即時生成場景：老式火車站月台",
+      "environment_lighting": "月台暖黃鎢絲燈與灰藍天光混合，煤煙霧氣瀰漫，月台盡頭光線較暗，復古色調"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "沉默盯著男人，被那一眼觸動，感到莫名悲傷與熟悉感"
+      },
+      {
+        "character_id": "Grey_Coat_Man",
+        "base_profile": "穿灰色大衣的成年男性，身形修長，面容沉靜",
+        "outfit_accessories": "灰色長大衣",
+        "physical_emotional_state": "走到月台盡頭停下，回頭凝視顧棠，眼神悲傷而熟悉"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Grey_Coat_Man",
+        "target": "Gu_Tang",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "走到月台盡頭停下來，回頭看了顧棠一眼"
+      },
+      {
+        "actor": "Grey_Coat_Man",
+        "target": "Gu_Tang",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "眼神悲傷地凝視顧棠，像認識她很久了"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "Grey_Coat_Man",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "沉默盯著男人，被那一眼觸動，感到莫名熟悉"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_008",
+    "source_text": "顧棠三十二歲，職業是電影剪輯師。她剪過十七部長片，得過一次金馬獎最佳剪輯。她的工作是在二十四格裡找出節奏，在一堆混亂的素材中剪出一條敘事線。她相信電影是「選擇的藝術」——你留下什麼、刪掉什麼，決定了觀眾會哭還是會睡著。",
+    "location": {
+      "place_name": "敘事插入：剪輯室意象（顧棠過往工作場景）",
+      "environment_lighting": "剪輯室昏暗，螢幕冷白光映照臉部，時間碼與素材格在畫面上流動"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "專注而自信，談及剪輯專業時眼神堅定"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "在剪輯室操作時間軸，於二十四格素材間取捨，剪出一條敘事線"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_009",
+    "source_text": "三個月前，她收到一封 email，寄件人是「未來影像實驗室」。信裡說，他們正在開發一套即時生成電影系統，想請一位專業剪輯師擔任「人類顧問」，協助系統理解「什麼是好電影」。薪資是她在業界的三倍。她答應了。",
+    "location": {
+      "place_name": "敘事插入：顧棠住處／工作桌（回憶）",
+      "environment_lighting": "室內夜間，筆電螢幕冷光照亮桌面，周遭昏暗"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "閱讀 email 時略帶猶豫，看到三倍薪資後神色轉為決然"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "在夜間筆電前閱讀未來影像實驗室的邀約信，思索後按下回覆答應"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_010",
+    "source_text": "第一天上工，實驗室的負責人帶她參觀機房。那是一個比放映室大十倍的空間，堆滿了伺服器，散熱風扇的轟鳴聲像永遠不會停的雨。",
+    "location": {
+      "place_name": "未來影像實驗室機房",
+      "environment_lighting": "無自然光，伺服器燈號冷藍與綠色閃爍，空間昏暗，散熱風扇轟鳴如不停歇的雨"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "跟隨參觀，神情專注，對龐大機房略感震撼"
+      },
+      {
+        "character_id": "Lab_Lead",
+        "base_profile": "未來影像實驗室負責人，成年男性，具體外貌原文未明（推論為中年、沉穩）",
+        "outfit_accessories": "實驗室便裝或襯衫，無明顯配件",
+        "physical_emotional_state": "帶路解說，語氣從容帶自豪"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Lab_Lead",
+        "target": "Gu_Tang",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "帶領顧棠走進機房，抬手示意成排伺服器"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "環視比放映室大十倍的機房與閃爍燈號，聆聽風扇轟鳴"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_011",
+    "source_text": "「你知道生成一首三分鐘的 AI 音樂要多少算力嗎？」負責人問她。「不知道。」「大約等於你手機充一次電。」",
+    "location": {
+      "place_name": "未來影像實驗室機房",
+      "environment_lighting": "無自然光，伺服器燈號冷藍與綠色閃爍，空間昏暗，風扇轟鳴"
+    },
+    "participant_states": [
+      {
+        "character_id": "Lab_Lead",
+        "base_profile": "未來影像實驗室負責人，成年男性，具體外貌原文未明（推論為中年、沉穩）",
+        "outfit_accessories": "實驗室便裝或襯衫，無明顯配件",
+        "physical_emotional_state": "邊走邊問，語氣從容，帶考題意味"
+      },
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "簡短回應，神情平靜略帶思索"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Lab_Lead",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你知道生成一首三分鐘的 AI 音樂要多少算力嗎？"
+      },
+      {
+        "actor": "Gu_Tang",
+        "target": "Lab_Lead",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "不知道。"
+      },
+      {
+        "actor": "Lab_Lead",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "大約等於你手機充一次電。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_012",
+    "source_text": "他指了指機房，「但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。」",
+    "location": {
+      "place_name": "未來影像實驗室機房",
+      "environment_lighting": "無自然光，伺服器燈號冷藍與綠色閃爍，空間昏暗，風扇轟鳴"
+    },
+    "participant_states": [
+      {
+        "character_id": "Lab_Lead",
+        "base_profile": "未來影像實驗室負責人，成年男性，具體外貌原文未明（推論為中年、沉穩）",
+        "outfit_accessories": "實驗室便裝或襯衫，無明顯配件",
+        "physical_emotional_state": "指著機房說明，語氣轉為嚴肅而自豪"
+      },
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "聆聽說明，神情專注，眼中浮現思索"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Lab_Lead",
+        "target": "Gu_Tang",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "伸手指向整排機房伺服器"
+      },
+      {
+        "actor": "Lab_Lead",
+        "target": "Gu_Tang",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_013",
+    "source_text": "顧棠看著那些閃爍的燈號，忽然覺得有點荒謬。這些機器燒掉的電，是為了讓一個人在沙發上哭。",
+    "location": {
+      "place_name": "未來影像實驗室機房",
+      "environment_lighting": "無自然光，伺服器燈號冷藍與綠色閃爍，空間昏暗，風扇轟鳴如雨"
+    },
+    "participant_states": [
+      {
+        "character_id": "Gu_Tang",
+        "base_profile": "三十二歲女性電影剪輯師，俐落短髮，神情冷靜（髮型為推論）",
+        "outfit_accessories": "深色簡約便服，無明顯配件",
+        "physical_emotional_state": "凝視閃爍燈號，神情複雜，浮現荒謬與微妙感慨"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Gu_Tang",
+        "target": "None",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "凝視伺服器閃爍燈號，神情複雜，心中浮現荒謬感"
+      }
+    ]
+  }
+]

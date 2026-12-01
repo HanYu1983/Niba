@@ -154,6 +154,8 @@ node workspace/tools/generate_refs_from_json.mjs --json .\test_story6\story_ch1_
 
 node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v2.json --output .\test_story6\output\story_ch1_stage2_v2\video --mode r2v --seed 100
 
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v3.json --output .\test_story6\output\story_ch1_stage2_v3\video --mode r2v --ref-types character --seed 110 --width 416 --height 736 --no-turbo --force
+
 node workspace/tools/download_videos_from_json.mjs --jobs .\test_story6\output\story_ch1_stage2_v2\video\render_jobs.json --output .\test_story6\output\story_ch1_stage2_v2\video
 
 node workspace/tools/concat_videos_from_report.mjs .\test_story6\output\story_ch1_stage2_v2\video\render_jobs.json
