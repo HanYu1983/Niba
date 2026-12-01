@@ -10,14 +10,16 @@
  *   by that id under `--refs` (exact id or a non-id `_...` / `-...` take), then the newest image
  *   inside it. Overlapping ids such as `ref_kairong` / `ref_kairong_father` stay distinct.
  *   If r2v is requested but a shot has no bound reference images, that shot falls back to t2v.
+ *   `--ref-types character,prop` filters shot.ref_ids by the `type` in story.references;
+ *   an empty list (the default) allows every type. Filtered-out or missing refs trigger t2v.
  * * Downloads are meant to land in `<output>/<shot.id>/` (e.g. video/shot_1_1/shot_00001.mp4).
  * * Submission is async (`wait:false`). `<output>/render_jobs.json` holds prompt_ids + ComfyUI
  *   connection info so the clips can be downloaded later, e.g.:
  *     node comfyui_mcp/cli.mjs --job <prompt_id> --wait true --download true --output_dir <dir>
  *
- * Options: --json, --output, --refs / --ref-root, --id / --shot, --mode, --width, --height,
- *          --fps, --duration, --turbo / --no-turbo, --seed, --prefix, --ref-size, --force,
- *          --dry-run, --jobs <file>, --reorder / --rebuild-order / --sync-order
+ * Options: --json, --output, --refs / --ref-root, --id / --shot, --mode, --ref-types,
+ *          --width, --height, --fps, --duration, --turbo / --no-turbo, --seed, --prefix,
+ *          --ref-size, --force, --dry-run, --jobs <file>, --reorder / --rebuild-order / --sync-order
  *          (--reorder 只依 story.json 重排既有 render_jobs.json 的 shots[]，不聯絡 ComfyUI；
  *           不在 story 裡的 entry 預設保留在最後，--drop-extra 可丟棄)。
  */
@@ -72,6 +74,20 @@ const knownRefIds = [
   ...story.shots.flatMap((s) => (Array.isArray(s?.ref_ids) ? s.ref_ids : []))
 ].filter(Boolean);
 
+// Optional r2v whitelist, e.g. `--ref-types character,prop`. Empty means allow all.
+if (args["ref-types"] === true) {
+  usage("--ref-types needs a value (comma separated or repeated)", ["example: --ref-types character,prop"]);
+}
+const allowedRefTypes = [...new Set(listArg(args, "ref-types").map((t) => String(t).toLowerCase()))];
+const refTypeById = new Map(
+  (Array.isArray(story.references) ? story.references : [])
+    .filter((r) => r?.id)
+    .map((r) => [
+      String(r.id),
+      Array.isArray(r.type) ? r.type.map((t) => String(t).toLowerCase()) : String(r.type ?? "").toLowerCase()
+    ])
+);
+
 const requestedIds = [...new Set([...listArg(args, "id"), ...listArg(args, "shot"), ...listArg(args, "shots")])];
 const availableIds = story.shots.map((s) => s?.id).filter(Boolean);
 const unknown = requestedIds.filter((id) => !availableIds.includes(id));
@@ -120,12 +136,22 @@ function newestImage(dir) {
 function refsFor(shot) {
   const refs = [];
   const missing = [];
-  for (const id of shot.ref_ids ?? []) {
+  const filtered = [];
+  for (const rawId of shot.ref_ids ?? []) {
+    const id = String(rawId);
+    const types = refTypeById.get(id);
+    const typeAllowed =
+      !allowedRefTypes.length ||
+      (Array.isArray(types) ? types.some((t) => allowedRefTypes.includes(t)) : allowedRefTypes.includes(types));
+    if (!typeAllowed) {
+      filtered.push(id);
+      continue;
+    }
     const image = newestImage(newestRefFolder(id));
     if (image) refs.push(image);
     else missing.push(id);
   }
-  return { refs, missing };
+  return { refs, missing, filtered };
 }
 
 function durationFor(shot) {
@@ -208,6 +234,7 @@ if (reorder) {
 const prepared = [];
 const skippedExisting = [];
 const missingRefs = [];
+const t2vFallbacks = [];
 const invalid = [];
 for (const shot of targets) {
   const id = shot.id;
@@ -220,15 +247,30 @@ for (const shot of targets) {
     continue;
   }
   let shotMode = mode;
+  let fallbackReason = null;
   let refs = [];
   let missing = [];
+  let filtered = [];
   if (mode === "r2v") {
-    ({ refs, missing } = refsFor(shot));
-    if (missing.length) {
-      missingRefs.push({ id, ref_ids: missing, refs_root: refsRoot });
-      continue;
+    ({ refs, missing, filtered } = refsFor(shot));
+    if (refs.length) {
+      if (missing.length) {
+        missingRefs.push({ id, ref_ids: missing, refs_root: refsRoot });
+        continue;
+      }
+    } else {
+      // No usable image after the whitelist/lookup: send this shot as t2v.
+      shotMode = "t2v";
+      fallbackReason = missing.length ? "missing_ref_images" : "no_allowed_refs";
+      t2vFallbacks.push({
+        id,
+        reason: fallbackReason,
+        ref_ids: shot.ref_ids ?? [],
+        ...(missing.length ? { missing } : {}),
+        ...(filtered.length ? { filtered } : {}),
+        refs_root: refsRoot
+      });
     }
-    if (!refs.length) shotMode = "t2v"; // no bound refs: r2v would be invalid
   }
   let durationSec;
   try {
@@ -237,7 +279,7 @@ for (const shot of targets) {
     invalid.push({ id, reason: e.message });
     continue;
   }
-  prepared.push({ shot, destDir: dirFor(id), refs, durationSec, shotMode });
+  prepared.push({ shot, destDir: dirFor(id), refs, durationSec, shotMode, fallbackReason, filtered });
 }
 
 console.log(
@@ -248,10 +290,12 @@ console.log(
       refs_root: mode === "r2v" ? refsRoot : null,
       jobs_file: jobsFile,
       mode,
+      ref_types: allowedRefTypes,
       shots: targets.length,
       submitting: prepared.length,
       skipped_existing: skippedExisting.length,
       missing_refs: missingRefs.length,
+      t2v_fallbacks: t2vFallbacks.length,
       invalid: invalid.length,
       size: `${width}x${height}`,
       turbo,
@@ -263,10 +307,11 @@ console.log(
 );
 
 if (dryRun) {
-  for (const { shot, destDir, refs, durationSec, shotMode } of prepared) {
-    const modeTag = shotMode !== mode ? ` [${shotMode}]` : "";
+  for (const { shot, destDir, refs, durationSec, shotMode, fallbackReason, filtered } of prepared) {
+    const modeTag = shotMode !== mode ? ` [${shotMode}:${fallbackReason ?? "fallback"}]` : "";
+    const excludedTag = filtered.length ? ` excluded=${filtered.join(",")}` : "";
     console.log(
-      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"}${modeTag} -> ${destDir}/${prefix}`
+      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"}${modeTag}${excludedTag} -> ${destDir}/${prefix}`
     );
   }
   process.exitCode = missingRefs.length || invalid.length ? 1 : 0;
@@ -297,6 +342,7 @@ if (dryRun) {
           json: jsonFile,
           output: outputRoot,
           mode,
+          ref_types: allowedRefTypes,
           refs_root: mode === "r2v" ? refsRoot : null,
           submitted_at: null,
           shots: []
@@ -314,7 +360,7 @@ if (dryRun) {
     saveInfo();
 
     const failures = [];
-    for (const [i, { shot, destDir, refs, durationSec, shotMode }] of prepared.entries()) {
+    for (const [i, { shot, destDir, refs, durationSec, shotMode, fallbackReason, filtered }] of prepared.entries()) {
       const tag = `[${i + 1}/${prepared.length}] ${shot.id}`;
       mkdirSync(destDir, { recursive: true });
 
@@ -352,6 +398,9 @@ if (dryRun) {
           reference_images: refs,
           requested_mode: mode,
           mode: shotMode,
+          ...(fallbackReason ? { fallback_reason: fallbackReason } : {}),
+          ref_types: allowedRefTypes,
+          excluded_ref_ids: filtered,
           width,
           height,
           fps,
@@ -392,6 +441,7 @@ if (dryRun) {
           failed: failures,
           skipped_existing: skippedExisting,
           missing_refs: missingRefs,
+          t2v_fallbacks: t2vFallbacks,
           invalid,
           jobs_file: jobsFile,
           shots: info.shots.map((s) => ({ id: s.id, status: s.status, prompt_id: s.prompt_id ?? null }))
