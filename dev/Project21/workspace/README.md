@@ -229,6 +229,7 @@ node workspace/tools/generate_videos_from_json.mjs --json .\test_story5\story.js
 `<output>/../refs`）找出**建立日期最新**的對應資料夾，再取該資料夾內最新的圖片。
 資料夾可為 `<id>` 或 `<id>_...`／`<id>-...`；若有前綴重疊的 id（例如 `ref_kairong` 與
 `ref_kairong_father`），會以最長且完全符合的 id 為準，不會拿到別人的資料夾。
+若 `--mode r2v` 但某 shot 沒有綁定任何參考圖，該 shot 會自動改用 t2v。
 每次提交都是 `wait:false`，結果預計下載到 `<output>/<shot.id>/`；`prompt_id` 與
 ComfyUI 連線資訊即時寫入 `<output>/render_jobs.json`，每筆 `download` 欄位可直接交給
 `comfy_job`（或檔案內的 `download_command`）把算好的影片拉回來。已有 `prompt_id` 的

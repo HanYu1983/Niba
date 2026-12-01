@@ -9,6 +9,7 @@
  * * `--mode t2v|r2v` (default r2v). r2v resolves each `shot.ref_ids` to the newest folder owned
  *   by that id under `--refs` (exact id or a non-id `_...` / `-...` take), then the newest image
  *   inside it. Overlapping ids such as `ref_kairong` / `ref_kairong_father` stay distinct.
+ *   If r2v is requested but a shot has no bound reference images, that shot falls back to t2v.
  * * Downloads are meant to land in `<output>/<shot.id>/` (e.g. video/shot_1_1/shot_00001.mp4).
  * * Submission is async (`wait:false`). `<output>/render_jobs.json` holds prompt_ids + ComfyUI
  *   connection info so the clips can be downloaded later, e.g.:
@@ -218,6 +219,7 @@ for (const shot of targets) {
     skippedExisting.push({ id, prompt_id: byId.get(id).prompt_id });
     continue;
   }
+  let shotMode = mode;
   let refs = [];
   let missing = [];
   if (mode === "r2v") {
@@ -226,6 +228,7 @@ for (const shot of targets) {
       missingRefs.push({ id, ref_ids: missing, refs_root: refsRoot });
       continue;
     }
+    if (!refs.length) shotMode = "t2v"; // no bound refs: r2v would be invalid
   }
   let durationSec;
   try {
@@ -234,7 +237,7 @@ for (const shot of targets) {
     invalid.push({ id, reason: e.message });
     continue;
   }
-  prepared.push({ shot, destDir: dirFor(id), refs, durationSec });
+  prepared.push({ shot, destDir: dirFor(id), refs, durationSec, shotMode });
 }
 
 console.log(
@@ -260,9 +263,10 @@ console.log(
 );
 
 if (dryRun) {
-  for (const { shot, destDir, refs, durationSec } of prepared) {
+  for (const { shot, destDir, refs, durationSec, shotMode } of prepared) {
+    const modeTag = shotMode !== mode ? ` [${shotMode}]` : "";
     console.log(
-      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"} -> ${destDir}/${prefix}`
+      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"}${modeTag} -> ${destDir}/${prefix}`
     );
   }
   process.exitCode = missingRefs.length || invalid.length ? 1 : 0;
@@ -310,7 +314,7 @@ if (dryRun) {
     saveInfo();
 
     const failures = [];
-    for (const [i, { shot, destDir, refs, durationSec }] of prepared.entries()) {
+    for (const [i, { shot, destDir, refs, durationSec, shotMode }] of prepared.entries()) {
       const tag = `[${i + 1}/${prepared.length}] ${shot.id}`;
       mkdirSync(destDir, { recursive: true });
 
@@ -323,12 +327,12 @@ if (dryRun) {
         turbo,
         ...(seed === undefined ? {} : { seed }),
         filename_prefix: prefix,
-        ...(mode === "r2v" ? { reference_images: refs, ref_image_size: refSize } : {})
+        ...(shotMode === "r2v" ? { reference_images: refs, ref_image_size: refSize } : {})
       };
-      const label = { project: "story_videos", json: jsonFile, shot_id: shot.id, mode, model: "minimax_h3" };
+      const label = { project: "story_videos", json: jsonFile, shot_id: shot.id, mode: shotMode, model: "minimax_h3" };
 
       try {
-        const result = await runTool(mode === "r2v" ? "minimax_r2v" : "minimax_t2v", payload, {
+        const result = await runTool(shotMode === "r2v" ? "minimax_r2v" : "minimax_t2v", payload, {
           label,
           output_dir: destDir,
           wait: false
@@ -346,6 +350,8 @@ if (dryRun) {
           duration_sec: durationSec,
           ref_ids: shot.ref_ids ?? [],
           reference_images: refs,
+          requested_mode: mode,
+          mode: shotMode,
           width,
           height,
           fps,
@@ -367,7 +373,7 @@ if (dryRun) {
         if (at >= 0) info.shots[at] = entry;
         else info.shots.push(entry);
         saveInfo(); // persist each prompt_id as soon as ComfyUI accepts it
-        console.log(`${tag} ${result.status} prompt_id=${result.prompt_id} queue=${result.queue_number ?? "-"}`);
+        console.log(`${tag} ${shotMode} ${result.status} prompt_id=${result.prompt_id} queue=${result.queue_number ?? "-"}`);
       } catch (e) {
         failures.push({ id: shot.id, error: e.message });
         const at = info.shots.findIndex((s) => s.id === shot.id);

@@ -100,7 +100,7 @@
     {
       "id": "SHOT_CH1_001",
       "prompt": "Live-action cinematic. Harsh noon sun over a grassy canal-side field in Alberta City, blinding glare and metallic reflections, heat haze. A muscular female soldier with a high ponytail, drenched in sweat, face tight with irritation, wearing a casual tactical vest and tactical backpack, grips a heavy stainless steel rod. Medium close-up, slight handheld shake. From the distant city: a sharp prolonged tire-screech and a violent crash with scattered screams. She wipes sweat from her forehead with the back of her hand, then turns her head sharply toward the distant city skyline. She mutters with moving lips: 「這場騷動蔓延得也太快了吧！」 Gritty realistic color grading, high contrast, overexposed highlights.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "這場騷動蔓延得也太快了吧！",
       "ref_ids": [
         "REF_TEROI",
@@ -141,7 +141,7 @@
     {
       "id": "SHOT_CH1_005",
       "prompt": "Live-action cinematic. Narrow riverside strip squeezed between dense shrubbery and the canal, fierce harsh sunlight, trembling tree shadows. A muscular female soldier with a high ponytail in a tactical vest grips her stainless steel rod, muscles tense, eyes darting rapidly between rustling bushes and the crowded canal water where survivors and monsters keep pushing toward shore. Quick panning shot between bushes and water, tense atmosphere. Gritty realistic, high contrast.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -152,7 +152,7 @@
     {
       "id": "SHOT_CH1_006",
       "prompt": "Live-action cinematic. Open unshaded riverside beach under direct overhead noon sun, no shade, strong light-shadow contrast, her shadow shrunk to a small circle at her feet. A muscular female soldier with a high ponytail, tactical vest, backpack and steel rod, walks alone across the blazing exposed bank, a sense of isolation. Wide shot emphasizing her small figure under the brutal sun. Gritty realistic, overexposed highlights, heat shimmer.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -162,7 +162,7 @@
     {
       "id": "SHOT_CH1_007",
       "prompt": "Live-action cinematic. Muddy ground at the edge of dense shrubbery, overhead light meeting shrub shadow. Rustling sounds — a figure crawls out from the bushes. A muscular female soldier with a high ponytail in a tactical vest holds her steel rod, stops walking, narrows her eyes warily observing. A middle-aged male civilian with normal skin color, pale pained face, mud-stained torn clothes, crawls weakly on the mud, no howling, face full of suffering. He calls out weakly with moving lips: 「救……救命……有……有人嗎……」 Medium shot from her wary POV. Gritty realistic.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "救……救命……有……有人嗎……",
       "ref_ids": [
         "REF_TEROI",
@@ -173,7 +173,7 @@
     {
       "id": "SHOT_CH1_008",
       "prompt": "Live-action cinematic. Muddy ground beside shrubbery, sunlight and shade boundary. A muscular female soldier with a high ponytail in a tactical vest raises a hand in a hush gesture, sets her steel rod aside, bends down grabbing the injured man's hands and drags him out from the bushes, eager and shocked. The middle-aged male civilian, mud-stained torn clothes, extremely weak, is dragged along. She speaks urgently with moving lips: 「欸！老兄！小聲點！」 then while dragging: 「臥槽！你這什麼情形……」 Medium shot, gritty realistic.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "欸！老兄！小聲點！臥槽！你這什麼情形……",
       "ref_ids": [
         "REF_TEROI",
@@ -184,7 +184,7 @@
     {
       "id": "SHOT_CH1_009",
       "prompt": "Live-action cinematic. Open riverside mud ground under strong noon light, a long striking blood trail smeared across the ground. After pulling the man out, a muscular female soldier with a high ponytail in a tactical vest freezes, pupils violently contracting in shock, staring at the man's legs crushed below the knees — mangled flesh and exposed white bone mixed in mud. The middle-aged male civilian, bloodless pale face, white lips, trembling voice, speaks with moving lips: 「車……車子翻了……我的腳被捲進去……」 Close-up on the horrific leg wound then his pale face. Gritty realistic horror, high contrast.",
-      "duration": 10,
+      "duration": 5,
       "dialog": "車……車子翻了……我的腳被捲進去……",
       "ref_ids": [
         "REF_TEROI",
@@ -195,7 +195,7 @@
     {
       "id": "SHOT_CH1_010",
       "prompt": "Live-action cinematic. Riverside gravel mud ground, direct sunlight. A muscular female soldier with a high ponytail in a tactical vest quickly opens a medical kit, pulls out bandages and a tourniquet, professional and swift. She speaks with moving lips: 「你有被咬嗎？會有點痛，你忍一下。」 The middle-aged male civilian in torn bloody clothes convulses in agony, clenching his teeth, muffled groan with moving lips: 「嗚、嗚恩恩恩！！」 Close-up on her skilled hands and his pained face. Gritty realistic.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "你有被咬嗎？會有點痛，你忍一下。嗚、嗚恩恩恩！！",
       "ref_ids": [
         "REF_TEROI",
@@ -206,7 +206,7 @@
     {
       "id": "SHOT_CH1_011",
       "prompt": "Live-action cinematic. Riverside mud ground, direct sunlight. A muscular female soldier with a high ponytail in a tactical vest, focused and deft, expertly yanks the tourniquet tight and knots it hard at the man's upper thigh. The middle-aged male civilian's whole body convulses in agony, cold sweat streaming, speaking with moving lips: 「沒有……我沒被咬……那些怪胎……牠們到處都是……」 Close-up on the black tourniquet cinched on the thigh, then his sweat-soaked face. Gritty realistic.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "沒有……我沒被咬……那些怪胎……牠們到處都是……",
       "ref_ids": [
         "REF_TEROI",
@@ -217,7 +217,7 @@
     {
       "id": "SHOT_CH1_012",
       "prompt": "Live-action cinematic. Riverside roadside under blazing sun. A muscular female soldier with a high ponytail in a tactical vest finishes the bleeding control, stuffs her steel rod back into the side of her backpack, swings the backpack to her chest, and hoists the badly injured man onto her back with a grunt, resolute. The middle-aged male civilian with bandaged legs lies weakly on her back. She speaks with moving lips: 「行了！撐著點，我帶你去醫院。」 then: 「那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。」 Medium shot, gritty realistic.",
-      "duration": 10,
+      "duration": 8,
       "dialog": "行了！撐著點，我帶你去醫院。那接下來要麻煩你指路了，老兄。我是遊客，這城市我一點都不熟。",
       "ref_ids": [
         "REF_TEROI",
@@ -228,7 +228,7 @@
     {
       "id": "SHOT_CH1_013",
       "prompt": "Live-action cinematic. Long steep riverside path with no stairs, harsh noon sun, strong exposure. A muscular female soldier with a high ponytail, carrying an adult man on her back with a tactical backpack on her chest, trudges along the bank drenched in sweat, breathing hard, a confused look on her face, no stairs or ramp to upper streets in sight. The injured man's head hangs limply. She turns her head and speaks with moving lips: 「欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？」 Tracking shot, gritty realistic, heat shimmer.",
-      "duration": 10,
+      "duration": 5,
       "dialog": "欸，老兄...怎麼跟你說的不一樣啊？還要走多遠？欸？",
       "ref_ids": [
         "REF_TEROI",
@@ -239,7 +239,7 @@
     {
       "id": "SHOT_CH1_014",
       "prompt": "Live-action cinematic. Riverside path under blazing overhead light. A muscular female soldier with a high ponytail carrying a man turns her head to ask, then is startled — the man's head hangs limp, his face turned deathly gray within minutes. She calls out in a low anxious voice with moving lips: 「欸！？你別急著死啊！先跟我說怎麼離開這裡啊！」 and tries to shake him awake. As if hearing her, the man's body begins to twist eerily and slowly. Close-up on the ashen face then the unnatural twitching. Gritty realistic horror.",
-      "duration": 10,
+      "duration": 5,
       "dialog": "欸！？你別急著死啊！先跟我說怎麼離開這裡啊！",
       "ref_ids": [
         "REF_TEROI",
@@ -250,7 +250,7 @@
     {
       "id": "SHOT_CH1_015",
       "prompt": "Live-action cinematic. Riverside path under direct noon light. Suddenly the man on her back opens his eyes, terrifying bloodshot eyes bulging, lets out a beast-like roar: 「嚎——啊————！」 His hands clamp hard into the woman's shoulders, jaws wide open lunging to bite her neck. A muscular female soldier with a high ponytail in a tactical vest, pupils contracting in shock. Sudden violent close-up, handheld camera jerk. Gritty realistic horror, high contrast.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "嚎——啊————！",
       "ref_ids": [
         "REF_TEROI",
@@ -261,7 +261,7 @@
     {
       "id": "SHOT_CH1_016",
       "prompt": "Live-action cinematic. Riverside gravel ground under fierce sun. At the last moment a muscular female soldier with a high ponytail yanks her head far back, then slams a ferocious backward headbutt into the zombie's mouth, knocking several teeth flying. But the zombie feels no pain, nails digging deep into her shoulders, hands still clamped tight. She shouts with moving lips: 「喝啊！！！」 Blood sprays, teeth scatter. Dynamic close combat shot, gritty realistic horror, high contrast.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "喝啊！！！",
       "ref_ids": [
         "REF_TEROI",
@@ -272,7 +272,7 @@
     {
       "id": "SHOT_CH1_017",
       "prompt": "Live-action cinematic. Riverside gravel ground, direct sunlight. A muscular female soldier with a high ponytail in a tactical vest, fierce and savage, uses body swings to deliver backward headbutt after headbutt, each precisely hitting the zombie's face. Dull impact sounds, the zombie's jawbone shatters, its teeth smashed to pulp. She shouts with moving lips: 「喝！哈！！赫啊！！！」 Rapid rhythmic close combat, handheld shake. Gritty realistic horror, blood spray.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "喝！哈！！赫啊！！！",
       "ref_ids": [
         "REF_TEROI",
@@ -283,7 +283,7 @@
     {
       "id": "SHOT_CH1_018",
       "prompt": "Live-action cinematic. Riverside muddy path, strong noon light, cold metallic glint of a blade. As the zombie's head is knocked aside, a muscular female soldier with a high ponytail draws a military knife from her waist, backhand slashes precisely cutting off the zombie's left thumb, its grip instantly collapsing. She leans forward with force and hurls the monster hard onto the ground. Quick precise action, close-up on the severed thumb and the throw. Gritty realistic horror.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -294,7 +294,7 @@
     {
       "id": "SHOT_CH1_019",
       "prompt": "Live-action cinematic. Riverside mud ground under strong noon light. A muscular female soldier with a high ponytail roars with moving lips: 「當老娘吃素的是吧！」 and drives the reverse-gripped knife down through the zombie's skull from the crown, piercing through to the jaw with a dull thud. But the zombie acts as if unharmed, hands clawing wildly, still thrashing violently. Overhead close-up on the knife piercing through, then the still-struggling body. Gritty realistic horror, high contrast.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "當老娘吃素的是吧！",
       "ref_ids": [
         "REF_TEROI",
@@ -305,7 +305,7 @@
     {
       "id": "SHOT_CH1_020",
       "prompt": "Live-action cinematic. Riverside gravel mud ground, direct sunlight, motion blur of a metal rod. A heavy impact sound — in a blink a muscular female soldier with a high ponytail has drawn the stainless steel rod from her back and swings it down with full force onto the zombie's skull. Clean decisive motion, cold ruthless eyes, no hesitation. She shouts with moving lips: 「再來！再來！」 Dynamic low-angle shot on the descending rod. Gritty realistic horror, blood spatter.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "再來！再來！",
       "ref_ids": [
         "REF_TEROI",
@@ -316,7 +316,7 @@
     {
       "id": "SHOT_CH1_021",
       "prompt": "Live-action cinematic. Riverside gravel ground, direct sunlight, blood and gore splattering. A relentless barrage of heavy blows rains down — shattered bone fragments and gray brain matter burst from the wound, trailing a long sticky strand in the motion blur of the swinging steel rod. After nearly twenty brutal strikes the zombie's head is a scattered splash of blood, its twitching limbs finally go still. A muscular female soldier with a high ponytail swings the gore-coated rod again and again, murderous aura. Rapid montage of strikes, gritty realistic horror, high contrast.",
-      "duration": 10,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -327,7 +327,7 @@
     {
       "id": "SHOT_CH1_022",
       "prompt": "Live-action cinematic. Riverside gravel ground under blazing overhead noon light. A muscular female soldier with a high ponytail, blood-stained tactical vest, bloody rod in hand, braces both hands on her knees gasping violently, lungs burning, sweat pouring. She wipes sweat roughly from her neck and speaks with moving lips: 「真他媽難搞！腦袋中刀都還死不透……」 Medium shot, heavy breathing, gritty realistic, harsh sunlight.",
-      "duration": 8,
+      "duration": 6,
       "dialog": "真他媽難搞！腦袋中刀都還死不透……",
       "ref_ids": [
         "REF_TEROI",
@@ -337,7 +337,7 @@
     {
       "id": "SHOT_CH1_023",
       "prompt": "Live-action cinematic. Riverside gravel ground, direct noon sunlight. A muscular female soldier with a high ponytail adjusts her breathing and swings the backpack back onto her back — instantly a searing pain in her shoulders. She looks down and sees several savage claw marks on both shoulders, small patches of skin torn away, beads of blood seeping out. She clenches her teeth, brow furrowed with unease, and speaks with moving lips: 「嘖……還好沒被咬到。」 Close-up on the torn bloody shoulder wounds. Gritty realistic.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "嘖……還好沒被咬到。",
       "ref_ids": [
         "REF_TEROI",
@@ -347,7 +347,7 @@
     {
       "id": "SHOT_CH1_024",
       "prompt": "Live-action cinematic. Narrow riverside clearing under direct noon light with murky water vapor in the distance. Behind her, the once-noisy cries for help are gradually replaced by inhuman howls, the bank visibly worsening, the 'things' multiplying. A muscular female soldier with a high ponytail, bleeding claw marks on her shoulders, carries her rod and quickens her pace, warily glancing at the dense bushes but choosing to keep moving along the open bank, avoiding the shrubbery. She speaks with moving lips: 「看來今天……可能會餓肚子啊。」 Tracking shot, gritty realistic, tense.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "看來今天……可能會餓肚子啊。",
       "ref_ids": [
         "REF_TEROI",
@@ -356,9 +356,9 @@
     },
     {
       "id": "SHOT_CH1_025",
-      "prompt": "Live-action cinematic. Riverside gravel path under fierce noon sun. A muscular female soldier with a high ponytail, backpack and steel rod, walks on while her eyes dart rapidly, mind calculating like a high-speed computer — calories, supplies, water — every step under the blazing sun draining moisture and stamina, an angry inner complaint on her face. Close-up on her calculating eyes and sweat. Silent inner monologue, mouth closed. Gritty realistic, harsh sunlight.",
+      "prompt": "Live-action cinematic. Riverside gravel path under fierce noon sun. A muscular female soldier with a high ponytail, backpack and steel rod, walks on while her eyes dart rapidly, mind calculating like a high-speed computer — calories, supplies, water — every step under the blazing sun draining moisture and stamina, an angry inner complaint on her face. Close-up on her calculating eyes and sweat. Her lips stay completely still and closed, no mouth movement, while an angry inner monologue is heard as voice-over with audible sound: 「王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!」 Gritty realistic, harsh sunlight, high contrast.",
       "duration": 8,
-      "dialog": "（內心獨白：王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!）",
+      "dialog": "王八蛋!這可不是那種拿著無限子彈、不用考慮吃喝休息就能一路掃射的王道電子爽GAME啊!",
       "ref_ids": [
         "REF_TEROI",
         "ENV_CITY_VIEW"
@@ -367,7 +367,7 @@
     {
       "id": "SHOT_CH1_026",
       "prompt": "Live-action cinematic. Previous battle site on muddy ground under strong noon light, splattered blood and brain matter on the ground. A muscular female soldier with a high ponytail in a tactical vest suddenly stops, turns and walks back toward the corpse she smashed, risking drawing monsters with the noise. She crouches down, enduring the stench and gore, and carefully searches the body. Close-up on her hands examining the corpse, then the crushed legs and smashed skull. Gritty realistic horror, high contrast.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -389,7 +389,7 @@
     {
       "id": "SHOT_CH1_028",
       "prompt": "Live-action cinematic. Riverside gravel ground overlooking the distant Alberta City skyline, bright sunshine but heavy atmosphere. A muscular female soldier with a high ponytail in a tactical vest tilts her head, calmly thinking through all transmission routes — droplets, water, air — then stands up regretfully, looking toward the seemingly calm distant city, steel rod in hand. She speaks with moving lips: 「早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。」 Wide shot toward the city skyline. Gritty realistic.",
-      "duration": 9,
+      "duration": 8,
       "dialog": "早知道當初就去考醫官了。總之，盡量避免非必要的交戰吧。",
       "ref_ids": [
         "REF_TEROI",
@@ -399,7 +399,7 @@
     {
       "id": "SHOT_CH1_029",
       "prompt": "Live-action cinematic. Silent windless canal bank, rolling noon heat waves. Time passes — surrounding sounds become abnormally clear. Shrill screams that should be hundreds of meters away now sound as if right behind her head, only steps away. But each time she spins around in alarm, there is no one behind her. A muscular female soldier with a high ponytail in a tactical vest, ears twitching nervously, whips her head around to scan the empty space behind, fearful. She speaks with moving lips: 「這是怎麼回事……」 Tense handheld shot, gritty realistic.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "這是怎麼回事……",
       "ref_ids": [
         "REF_TEROI",
@@ -409,7 +409,7 @@
     {
       "id": "SHOT_CH1_030",
       "prompt": "Live-action cinematic. Riverside clearing, hot muggy noon sunlight. A windless summer noon, yet she clearly hears activity far beyond sight. Her brain automatically parses the chaotic audio — a woman's wailing, an old man's dying sob, even precisely identifying how many monsters are howling and their gender. Her ears receive an explosive flood of information, head buzzing. A muscular female soldier with a high ponytail, veins bulging at her temples, in agony, bends over, stuffs the rod into her backpack and clamps both hands over her ears. She speaks with moving lips: 「唔……好吵……閉嘴……」 Close-up on pained face and hands over ears. Gritty realistic.",
-      "duration": 10,
+      "duration": 4,
       "dialog": "唔……好吵……閉嘴……",
       "ref_ids": [
         "REF_TEROI",
@@ -419,7 +419,7 @@
     {
       "id": "SHOT_CH1_031",
       "prompt": "Live-action cinematic. Riverside ground, direct sunlight. Along with the pain comes an unprecedented intense hunger, a black hole devouring her will. A muscular female soldier with a high ponytail, no longer caring about the journey, violently throws down her backpack, trembling hands tearing open all snacks — chocolate bar, potato chips, rice ball, butter bread — and stuffs food into her mouth like a refugee from a POW camp, devouring without any dignity. Frenzied starving expression. Close-up on hands cramming food. Gritty realistic.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -428,18 +428,15 @@
     },
     {
       "id": "SHOT_CH1_032",
-      "prompt": "Live-action cinematic. Riverside ground littered with food wrappers, direct sunlight. During the frenzied devouring her ears stay pricked up like radar, nervously monitoring all frequencies within a hundred meters to ensure no monsters approach. In minutes, food that could sustain a whole day's energy is wiped out. A muscular female soldier with a high ponytail, crumbs and chocolate smeared at her mouth corners, licks her lips reluctantly, feeling she could eat a bit more, ears twitching like radar scanning around. Close-up on her face and scattered wrappers. Gritty realistic.",
-      "duration": 8,
+      "prompt": "Live-action cinematic. Riverside ground littered with food wrappers, direct sunlight. During the frenzied devouring she stays nervously alert, monitoring all frequencies within a hundred meters to ensure no monsters approach. In minutes, food that could sustain a whole day's energy is wiped out. A muscular female soldier with a high ponytail, crumbs and chocolate smeared at her mouth corners, licks her lips reluctantly, feeling she could eat a bit more. Normal human ears, no elongated or animal-like ears. Instead, show her alertness through a visual effect: subtle translucent concentric sound-wave rings rippling outward from her head into the surroundings, faint glowing audio waveform lines pulsing in the air around her as she detects distant noises, her eyes flicking toward the faintest sounds. Close-up on her face and the scattered wrappers, sound-wave VFX shimmering around her. Gritty realistic with subtle sci-fi audio-detection VFX overlay, harsh sunlight.",
+      "duration": 4,
       "dialog": "",
-      "ref_ids": [
-        "REF_TEROI",
-        "ENV_FOOD_GROUND"
-      ]
+      "ref_ids": ["REF_TEROI", "ENV_FOOD_GROUND"]
     },
     {
       "id": "SHOT_CH1_033",
       "prompt": "Live-action cinematic. Riverside ground, strong noon light illuminating purple veins. As she raises a hand to wipe her mouth, her gaze falls on the small scratch on her shoulder — the blood vessels around the wound have turned an eerie deep purple, spreading outward a small ring along the subcutaneous tissue. She looks at the other shoulder: same purple veins, same spread. A muscular female soldier with a high ponytail, pupils violently shaking in collapse, extreme shock and terror. She speaks with moving lips: 「臥槽！」 Close-up on the purple spider-web veins under the skin. Gritty realistic horror.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "臥槽！",
       "ref_ids": [
         "REF_TEROI",
@@ -449,7 +446,7 @@
     {
       "id": "SHOT_CH1_034",
       "prompt": "Live-action cinematic. Riverside gravel ground under direct noon sunlight. Seeing the spider-web purple veins spreading on her shoulders, she instantly understands everything — the abnormal hunger, the torturous superhuman hearing, all signs of mutation. A muscular female soldier with a high ponytail, purple veins on both shoulders, collapses to her knees on the gravel, pounding the ground furiously with both fists until her knuckles bleed, despair and rage mixed. She shouts with moving lips: 「操！操！操————！！！」 then: 「媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……」 Close-up on bleeding knuckles and anguished face. Gritty realistic.",
-      "duration": 10,
+      "duration": 8,
       "dialog": "操！操！操————！！！媽的……早知道就不救人了。我也會變成那種鬼樣子嗎……",
       "ref_ids": [
         "REF_TEROI",
@@ -459,7 +456,7 @@
     {
       "id": "SHOT_CH1_035",
       "prompt": "Live-action cinematic. Riverside gravel ground, sunlight with a chilling murderous aura. Despair floods in, but minutes later the anxiety in her eyes fades, replaced by an eerie ruthless gleam. A muscular female soldier with a high ponytail calmly stands up and readjusts the position of the military knife at her waist, ensuring she can draw and slash from any angle at the first moment. She speaks to herself with moving lips, voice cold as ice: 「既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。」 Close-up on the knife being repositioned, then her cold eyes. Gritty realistic.",
-      "duration": 10,
+      "duration": 8,
       "dialog": "既然要死……那就多拉幾個陪葬的。最後一刀，就留給我自己吧。",
       "ref_ids": [
         "REF_TEROI",
@@ -469,7 +466,7 @@
     {
       "id": "SHOT_CH1_036",
       "prompt": "Live-action cinematic. Riverbank beside a large half-tilted beached wrecked fishing boat, noon sunlight, massive boat shadow. She closes her eyes and holds her breath listening — not far ahead, a half-collapsed grounded ruined large fishing boat lies on the bank, faint sharp scratching sounds coming from deep in its cabin. A muscular female soldier with a high ponytail, purple veins spreading on both shoulders, grips the blood-stained steel rod, fury burning in her eyes, ready for a final desperate battle. She speaks with moving lips: 「好樣的……就從你開刀！」 then opens her murderous eyes and strides into the boat's shadow. Wide shot toward the wrecked boat. Gritty realistic.",
-      "duration": 10,
+      "duration": 4,
       "dialog": "好樣的……就從你開刀！",
       "ref_ids": [
         "REF_TEROI",
@@ -479,7 +476,7 @@
     {
       "id": "SHOT_CH1_037",
       "prompt": "Live-action cinematic. Dark damp lower deck cabin of an abandoned fishing boat, dim gloomy light, murky river water flooding in, light beams through hull holes reflecting off standing water. The boat is long abandoned, barnacles crusting its bottom, three deck levels, murky water pouring into the lowest cabin. A muscular female soldier with a high ponytail bends down entering the enclosed space, rod in hand, her hearing working like sonar — small water sounds, metal vibrations, distant howls echoing in the cabin, even mapping the whole internal structure from the water's flow frequency. Close-up on her intensely focused senses. Gritty realistic horror.",
-      "duration": 10,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
@@ -489,7 +486,7 @@
     {
       "id": "SHOT_CH1_038",
       "prompt": "Live-action cinematic. Tilted dim third-floor corridor of an abandoned fishing boat, dusty light beams. Following the tiny sounds only she can hear, a muscular female soldier with a high ponytail moves step by step up to the top cabin. Clack—clack—clack—boots echoing on damp wooden planks. She stops before a white door, the sign faintly reading 'Captain's Room'. She speaks in a low growl with moving lips: 「很好……一個都別想逃。來吧！老娘來超渡你啦！」 Then raises her heavy boot and kicks the decayed wooden door with a violent bang. Dynamic shot on the kick, dust bursting. Gritty realistic horror.",
-      "duration": 10,
+      "duration": 5,
       "dialog": "很好……一個都別想逃。來吧！老娘來超渡你啦！",
       "ref_ids": [
         "REF_TEROI",
@@ -499,7 +496,7 @@
     {
       "id": "SHOT_CH1_039",
       "prompt": "Live-action cinematic. Interior of fishing boat captain's room, slanted noon sunlight beams through broken window. The door shatters — revealing a young girl with a huge bright-green T-rex shaped backpack crouching beside the corpse of a man in a sailor uniform, her hands deathly gray-white, frantically rummaging. A muscular female soldier with a high ponytail jolts, then in her view this is a juvenile monster feeding. She raises the steel rod, becoming a blur rushing at the girl, aiming at the back of her head, shouting with moving lips: 「午餐結束啦！小妞！看棒————！！」 Fast dynamic charge, motion blur. Gritty realistic horror, high contrast.",
-      "duration": 9,
+      "duration": 4,
       "dialog": "午餐結束啦！小妞！看棒————！！",
       "ref_ids": [
         "REF_TEROI",
