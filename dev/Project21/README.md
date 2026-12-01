@@ -158,5 +158,7 @@ node workspace/tools/download_videos_from_json.mjs --jobs .\test_story6\output\s
 
 node workspace/tools/concat_videos_from_report.mjs .\test_story6\output\story_ch1_stage2_v2\video\render_jobs.json
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\ch0.json --output .\test_story6\output\ch0\video --refs .\test_story6\output\ch0\refs --mode r2v --ref-types character,prop
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v3.json --output .\test_story6\output\story_ch1_stage2_v3\video --mode r2v --ref-types character
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v3.json --output .\test_story6\output\story_ch1_stage2_v3\video --mode r2v --ref-types character --id SHOT_CH1_039 --seed 110 --force
 ```

@@ -130,8 +130,8 @@
     },
     {
       "id": "SHOT_CH1_004",
-      "prompt": "Live-action cinematic. Edge where canal bank meets dense shrubbery, intense sunlight and dappled shadows under thick foliage. A muscular female soldier with a high ponytail, tactical vest and backpack, moves along the bank with a heavy solemn expression, calmly analyzing, eyes narrowed in thought. Medium close-up on her face. She speaks with moving lips: 「看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。」 Then a silent inner monologue, mouth closed, uneasy eyes. Gritty realistic, high contrast.",
-      "duration": 9,
+      "prompt": "Live-action cinematic. Edge where canal bank meets dense shrubbery, intense sunlight and dappled shadows under thick foliage. A muscular female soldier with a high ponytail, tactical vest and backpack, moves along the bank with a heavy solemn expression, calmly analyzing, eyes narrowed in thought. Medium close-up on her face. She speaks with active mouth movement and moving lips: 「看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。」 Then her lips stay completely still and closed, no mouth movement, while an uneasy inner monologue is heard as voice-over with audible sound: 「看來絕對不能被咬到……」 Her eyes show quiet unease. Gritty realistic, high contrast.",
+      "duration": 10,
       "dialog": "看來是某種未知的疾病……會產生強烈攻擊性，而且具備傳染性。（內心獨白：看來絕對不能被咬到……）",
       "ref_ids": [
         "REF_TEROI",
@@ -371,7 +371,6 @@
       "dialog": "",
       "ref_ids": [
         "REF_TEROI",
-        "REF_ZOMBIE_MAN",
         "ENV_BATTLE_SITE"
       ]
     },
@@ -431,7 +430,10 @@
       "prompt": "Live-action cinematic. Riverside ground littered with food wrappers, direct sunlight. During the frenzied devouring she stays nervously alert, monitoring all frequencies within a hundred meters to ensure no monsters approach. In minutes, food that could sustain a whole day's energy is wiped out. A muscular female soldier with a high ponytail, crumbs and chocolate smeared at her mouth corners, licks her lips reluctantly, feeling she could eat a bit more. Show her superhuman alertness only through a visual effect: subtle translucent concentric sound-wave rings rippling outward from around her head into the surroundings, faint glowing audio waveform lines pulsing in the air, her eyes flicking toward the faintest distant sounds. Close-up on her face and the scattered wrappers, sound-wave VFX shimmering around her. Gritty realistic with subtle sci-fi audio-detection VFX overlay, harsh sunlight.",
       "duration": 4,
       "dialog": "",
-      "ref_ids": ["REF_TEROI", "ENV_FOOD_GROUND"]
+      "ref_ids": [
+        "REF_TEROI",
+        "ENV_FOOD_GROUND"
+      ]
     },
     {
       "id": "SHOT_CH1_033",
@@ -495,7 +497,7 @@
     },
     {
       "id": "SHOT_CH1_039",
-      "prompt": "Live-action cinematic. Interior of fishing boat captain's room, slanted noon sunlight beams through broken window. The door shatters — revealing a young girl with a huge bright-green T-rex shaped backpack crouching beside the corpse of a man in a sailor uniform, her hands deathly gray-white, frantically rummaging. A muscular female soldier with a high ponytail jolts, then in her view this is a juvenile monster feeding. She raises the steel rod, becoming a blur rushing at the girl, aiming at the back of her head, shouting with moving lips: 「午餐結束啦！小妞！看棒————！！」 Fast dynamic charge, motion blur. Gritty realistic horror, high contrast.",
+      "prompt": "Live-action cinematic. Interior of fishing boat captain's room, slanted noon sunlight beams through broken window. The decayed wooden door bursts open — the muscular female soldier with a high ponytail is the one who just kicked the door in, her heavy boot still extended forward through the splintering wood frame, wood fragments flying. She stands in the doorway, steel rod raised high overhead. Inside the room, revealed in the slanted light: a young girl with a huge bright-green T-rex shaped backpack crouches beside the corpse of a man in a sailor uniform, her hands deathly gray-white, frantically rummaging, back turned to the doorway. The soldier jolts, then in her view this is a juvenile monster feeding. She lunges forward through the broken doorway, becoming a blur rushing at the girl, aiming the steel rod at the back of her head, shouting with moving lips: 「午餐結束啦！小妞！看棒————！！」 Fast dynamic charge from the doorway, motion blur. Gritty realistic horror, high contrast.",
       "duration": 4,
       "dialog": "午餐結束啦！小妞！看棒————！！",
       "ref_ids": [
