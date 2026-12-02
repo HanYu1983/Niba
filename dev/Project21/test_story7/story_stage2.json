@@ -159,7 +159,7 @@
   "shots": [
     {
       "id": "SHOT_CH1_001",
-      "prompt": "A 32-year-old woman with neat short hair in simple dark casual clothes walks into a vast empty dark screening room shaped like a hollowed giant shell. The wall surface undulates slowly with a deep-sea blue glow. In the center stands a single armchair with a small round table and a glass of water beside it. She stops and looks around with a puzzled, guarded expression. Slow cinematic camera, dim blue ambient light. Silent. No ambient sound, no music, no sound effects, no voice.",
+      "prompt": "A 32-year-old woman with neat short hair in simple dark casual clothes walks into a vast empty dark screening room shaped like a hollowed giant shell. The wall surface undulates slowly with a deep-sea blue glow. In the center stands a single armchair with a small round table and a glass of water beside it. She stops and looks around with a puzzled, guarded expression. Slow cinematic camera, dim blue ambient light. Audio is filled entirely with soft steady white noise, masking any ambient sound or sound effect.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -179,7 +179,7 @@
     },
     {
       "id": "SHOT_CH1_003",
-      "prompt": "Same dark shell-shaped screening room. The short-haired woman in dark casual clothes sits down on the single armchair. The wall suddenly darkens, then light and shadow surge out from every corner of the shell, wrapping around her. She realizes she is no longer in the room. Cinematic transition, deep-sea blue glow. Silent scene, no dialogue.",
+      "prompt": "Same dark shell-shaped screening room. The short-haired woman in dark casual clothes sits down on the single armchair. The wall suddenly darkens, then light and shadow surge out from every corner of the shell, wrapping around her. She realizes she is no longer in the room. Cinematic transition, deep-sea blue glow. Audio is filled entirely with soft steady white noise, masking any ambient sound or sound effect.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -189,7 +189,7 @@
     },
     {
       "id": "SHOT_CH1_004",
-      "prompt": "Old-fashioned railway station platform, warm yellow tungsten lamps mixed with grey-blue daylight, coal smoke haze, retro tone. Passengers waiting, embracing, smoking. The short-haired woman in dark casual clothes stands on the platform, looking around in surprise and confusion, mouth closed. Wide cinematic shot. Silent scene, no dialogue.",
+      "prompt": "Old-fashioned railway station platform, warm yellow tungsten lamps mixed with grey-blue daylight, coal smoke haze, retro tone. Passengers waiting, embracing, smoking. The short-haired woman in dark casual clothes stands on the platform, looking around in surprise and confusion, mouth closed. Wide cinematic shot. Audio is filled entirely with soft steady white noise, masking any crowd murmur or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -251,7 +251,7 @@
     },
     {
       "id": "SHOT_CH1_010",
-      "prompt": "Dim editing suite, cool white monitor glow on the face, timecode and film frames flowing on screens. The short-haired woman in dark casual clothes operates the timeline with focused confident eyes, selecting and cutting among 24-frame footage to shape a narrative line. Close-up on hands and determined face. Silent scene, no dialogue.",
+      "prompt": "Dim editing suite, cool white monitor glow on the face, timecode and film frames flowing on screens. The short-haired woman in dark casual clothes operates the timeline with focused confident eyes, selecting and cutting among 24-frame footage to shape a narrative line. Close-up on hands and determined face. Audio is filled entirely with soft steady white noise, masking any keyboard, click or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -271,7 +271,7 @@
     },
     {
       "id": "SHOT_CH1_012",
-      "prompt": "Huge dim server room, rows of servers with cold blue and green blinking lights, cooling fans roaring like endless rain. A middle-aged male lab director in a casual shirt leads the short-haired woman in dark casual clothes through the aisle, gesturing toward the server racks. She follows, looking around in awe. Wide shot. Silent scene, no dialogue.",
+      "prompt": "Huge dim server room, rows of servers with cold blue and green blinking lights, cooling fans roaring like endless rain. A middle-aged male lab director in a casual shirt leads the short-haired woman in dark casual clothes through the aisle, gesturing toward the server racks. She follows, looking around in awe. Wide shot. Audio is filled entirely with soft steady white noise, masking any fan roar or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -304,7 +304,7 @@
     },
     {
       "id": "SHOT_CH1_015",
-      "prompt": "Dim server room with cold blue and green blinking lights, fans roaring like endless rain. The short-haired woman in dark casual clothes gazes alone at the blinking server lights, her expression complex, a sense of absurdity and quiet emotion surfacing. Close-up on her face reflected in the blinking lights. Silent scene, no dialogue.",
+      "prompt": "Dim server room with cold blue and green blinking lights, fans roaring like endless rain. The short-haired woman in dark casual clothes gazes alone at the blinking server lights, her expression complex, a sense of absurdity and quiet emotion surfacing. Close-up on her face reflected in the blinking lights. Audio is filled entirely with soft steady white noise, masking any fan roar or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -314,7 +314,7 @@
     },
     {
       "id": "SHOT_CH2_001",
-      "prompt": "Rainy night street, neon lights reflecting on wet pavement, cold blue and magenta tones. A lone woman in a red raincoat walks into a convenience store with warm white interior. Wide cinematic shot. Silent scene, no dialogue.",
+      "prompt": "Rainy night street, neon lights reflecting on wet pavement, cold blue and magenta tones. A lone woman in a red raincoat walks into a convenience store with warm white interior. Wide cinematic shot. Audio is filled entirely with soft steady white noise, masking any rain, footstep or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -324,7 +324,7 @@
     },
     {
       "id": "SHOT_CH2_002",
-      "prompt": "Rainy night street and convenience store interior. The lonely woman in a red raincoat buys a bottle of milk and walks out the door. Next shot the raincoat suddenly turns blue — a continuity glitch. Medium shot. Silent scene, no dialogue.",
+      "prompt": "Rainy night street and convenience store interior. The lonely woman in a red raincoat buys a bottle of milk and walks out the door. Next shot the raincoat suddenly turns blue — a continuity glitch. Medium shot. Audio is filled entirely with soft steady white noise, masking any rain or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -354,7 +354,7 @@
     },
     {
       "id": "SHOT_CH2_005",
-      "prompt": "Generated footage montage: the lone woman's hairstyle changes, convenience store sign changes from 7-11 to a different brand, she enters an apartment elevator, presses floor 5 but the elevator opens on floor 6. Cold white elevator light, metallic reflections. Fast continuity-error montage. Silent scene, no dialogue.",
+      "prompt": "Generated footage montage: the lone woman's hairstyle changes, convenience store sign changes from 7-11 to a different brand, she enters an apartment elevator, presses floor 5 but the elevator opens on floor 6. Cold white elevator light, metallic reflections. Fast continuity-error montage. Audio is filled entirely with soft steady white noise, masking any ding, footstep or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -444,7 +444,7 @@
     },
     {
       "id": "SHOT_CH2_014",
-      "prompt": "Late-night dark screening room, only deep-sea blue wall glow, quiet lonely atmosphere. The short-haired woman in dark casual clothes sits alone watching a frozen still picture on the curved wall, focused, sometimes absorbed, sometimes noticing tiny unnatural details, slightly tired and thoughtful. Medium shot. Her lips stay closed. Silent. No playback sound, no ambient sound, no music, no voice.",
+      "prompt": "Late-night dark screening room, only deep-sea blue wall glow, quiet lonely atmosphere. The short-haired woman in dark casual clothes sits alone watching a frozen still picture on the curved wall, focused, sometimes absorbed, sometimes noticing tiny unnatural details, slightly tired and thoughtful. Medium shot. Her lips stay closed. Audio is filled entirely with soft steady white noise, masking any playback or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -497,7 +497,7 @@
     },
     {
       "id": "SHOT_CH2_019",
-      "prompt": "Old-fashioned living room, warm yellow lamp light, TV and VCR glow, nostalgic cozy atmosphere. The short-haired woman in dark casual clothes, shown in memory, has a soft reminiscent expression, then turns wistful, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "prompt": "Old-fashioned living room, warm yellow lamp light, TV and VCR glow, nostalgic cozy atmosphere. The short-haired woman in dark casual clothes, shown in memory, has a soft reminiscent expression, then turns wistful, mouth closed. Medium shot. Audio is filled entirely with soft steady white noise, masking any TV or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -518,7 +518,7 @@
     },
     {
       "id": "SHOT_CH2_021",
-      "prompt": "Night street outside an old cinema, street lamps and warm marquee light, long queue silhouettes, nostalgic warm atmosphere. The short-haired woman in dark casual clothes stands across the street watching, soft wistful expression, mouth closed. Wide shot. Silent scene, no dialogue.",
+      "prompt": "Night street outside an old cinema, street lamps and warm marquee light, long queue silhouettes, nostalgic warm atmosphere. The short-haired woman in dark casual clothes stands across the street watching, soft wistful expression, mouth closed. Wide shot. Audio is filled entirely with soft steady white noise, masking any crowd or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -528,7 +528,7 @@
     },
     {
       "id": "SHOT_CH2_022",
-      "prompt": "Summer afternoon classroom, warm yellow sunlight through window, tree shadows swaying, green and warm tones, cicada ambience. A high school boy in school uniform sits alone in the classroom, looking at cicadas outside the window, lonely expression. Medium shot. Silent scene, no dialogue.",
+      "prompt": "Summer afternoon classroom, warm yellow sunlight through window, tree shadows swaying, green and warm tones. A high school boy in school uniform sits alone in the classroom, looking at cicadas outside the window, lonely expression. Medium shot. Audio is filled entirely with soft steady white noise, masking any cicada or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -570,7 +570,7 @@
     },
     {
       "id": "SHOT_CH2_026",
-      "prompt": "Afternoon campus or street side, warm slanting sunlight, nostalgic tone. The short-haired woman in dark casual clothes, shown in memory, has a soft wistful expression, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "prompt": "Afternoon campus or street side, warm slanting sunlight, nostalgic tone. The short-haired woman in dark casual clothes, shown in memory, has a soft wistful expression, mouth closed. Medium shot. Audio is filled entirely with soft steady white noise, masking any ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -610,7 +610,7 @@
     },
     {
       "id": "SHOT_CH2_030",
-      "prompt": "Bright laboratory office, cold white fluorescent light, city light through windows. The short-haired woman in dark casual clothes writes a report with focused calm expression, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "prompt": "Bright laboratory office, cold white fluorescent light, city light through windows. The short-haired woman in dark casual clothes writes a report with focused calm expression, mouth closed. Medium shot. Audio is filled entirely with soft steady white noise, masking any writing or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -620,7 +620,7 @@
     },
     {
       "id": "SHOT_CH2_031",
-      "prompt": "Dark cinema auditorium, screen light on audience faces, shared focused atmosphere. Multiple viewers sit together watching the same film, faces softly lit. Wide shot. Silent scene, no dialogue.",
+      "prompt": "Dark cinema auditorium, screen light on audience faces, shared focused atmosphere. Multiple viewers sit together watching the same film, faces softly lit. Wide shot. Audio is filled entirely with soft steady white noise, masking any audience or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "SHOT_CH2_034",
-      "prompt": "Abandoned factory interior, dim vast space, cold white projection screen light as main source, broken industrial structures around, private lonely atmosphere. The short-haired woman in dark casual clothes sits down and watches the projection, focused expression, mouth closed. The man in his thirties in casual clothes stands nearby holding a glass of wine, lips moving briefly. Medium shot. Dialogue in Chinese — man: 「坐。」",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection screen light as main source, broken industrial structures around, private lonely atmosphere. The short-haired woman in dark casual clothes sits down and watches the projection, focused expression, mouth closed. The man in his thirties in casual clothes stands nearby holding a glass of wine, lips moving briefly. Medium shot. Dialogue in Chinese — on-screen man speaks: 「坐。」",
       "duration": 4,
       "dialog": "坐。",
       "ref_ids": [
@@ -705,7 +705,7 @@
     },
     {
       "id": "SHOT_CH2_039",
-      "prompt": "Server room doorway, cold blue and green blinking lights inside, natural daylight from outside, sharp light-dark boundary. The short-haired woman in dark casual clothes stands at the doorway with a backpack, calm thoughtful expression, mouth closed. Off-screen warm male voice asks in Chinese: 「顧小姐，你覺得我算是導演嗎？」 — voice-over only.",
+      "prompt": "Server room doorway, cold blue and green blinking lights inside, natural daylight from outside, sharp light-dark boundary. The short-haired woman in dark casual clothes stands at the doorway with a backpack, calm thoughtful expression, mouth closed. Off-screen warm male voice asks in Chinese: 「顧小姐，你覺得我算是導演嗎？」 — voice-over only, nobody else in frame and no other lips move.",
       "duration": 5,
       "dialog": "顧小姐，你覺得我算是導演嗎？",
       "ref_ids": [
@@ -765,7 +765,7 @@
     },
     {
       "id": "SHOT_CH2_045",
-      "prompt": "Small cinema auditorium, dim warm light, screen glow, audience seats in soft shadow. The 37-year-old woman with neat short hair in simple casual clothes sits in the last row listening to a few regular viewers discuss after the screening, satisfied peaceful expression, mouth closed. Wide shot. Silent scene, no dialogue.",
+      "prompt": "Small cinema auditorium, dim warm light, screen glow, audience seats in soft shadow. The 37-year-old woman with neat short hair in simple casual clothes sits in the last row listening to a few regular viewers discuss after the screening, satisfied peaceful expression, mouth closed. Wide shot. Audio is filled entirely with soft steady white noise, masking any murmur or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -786,7 +786,7 @@
     },
     {
       "id": "SHOT_CH2_047",
-      "prompt": "Night street outside small cinema, street lamps and cinema sign glow, handwritten board visible, quiet nostalgic atmosphere. The young adult male visitor nods half-understanding and leaves. The 37-year-old woman with neat short hair in simple casual clothes turns off the lights, locks the door, crosses the street and looks back at the handwritten board. Medium wide shot. Silent scene, no dialogue.",
+      "prompt": "Night street outside small cinema, street lamps and cinema sign glow, handwritten board visible, quiet nostalgic atmosphere. The young adult male visitor nods half-understanding and leaves. The 37-year-old woman with neat short hair in simple casual clothes turns off the lights, locks the door, crosses the street and looks back at the handwritten board. Medium wide shot. Audio is filled entirely with soft steady white noise, masking any footstep or ambient sound.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
