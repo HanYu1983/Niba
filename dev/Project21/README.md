@@ -136,6 +136,14 @@ node workspace/tools/download_videos_from_json.mjs --jobs .\test_story7\output\c
 node workspace/tools/concat_videos_from_report.mjs .\test_story7\output\ch1\video\download_report.json
 
 node workspace/tools/build_subtitles_from_json.mjs .\test_story7\ch1.json --film .\test_story7\output\ch1\video\merged.mp4
+
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story7\story_stage2.json --output .\test_story7\output\story_stage2\refs
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story7\story_stage2.json --output .\test_story7\output\story_stage2\video --mode r2v --ref-types character
+
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story7\output\story_stage2\video\render_jobs.json --output .\test_story7\output\story_stage2\video
+
+node workspace/tools/concat_videos_from_report.mjs .\test_story7\output\story_stage2\video\download_report.json
 ```
 
 ```
@@ -163,4 +171,6 @@ node workspace/tools/concat_videos_from_report.mjs .\test_story6\output\story_ch
 node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v3.json --output .\test_story6\output\story_ch1_stage2_v3\video --mode r2v --ref-types character
 
 node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch1_stage2_v3.json --output .\test_story6\output\story_ch1_stage2_v3\video --mode r2v --ref-types character --id SHOT_CH1_039 --seed 110 --force
+
+node workspace/tools/build_subtitles_from_json.mjs .\test_story6\story_ch1_stage2_v3.json --film .\test_story6\output\story_ch1_stage2_v3\video\merged.mp4
 ```

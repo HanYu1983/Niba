@@ -1,0 +1,809 @@
+{
+  "references": [
+    {
+      "id": "REF_CHAR_GUTANG",
+      "type": "character",
+      "prompt": "32-year-old female film editor, neat short hair, calm guarded expression, simple dark casual clothes, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_GUTANG_5Y",
+      "type": "character",
+      "prompt": "37-year-old female former film editor turned small cinema owner, neat short hair, composed peaceful expression, simple casual clothes, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_GREYCOAT",
+      "type": "character",
+      "prompt": "Adult male, slender build, long grey overcoat, quiet melancholic face, walking steadily, East Asian"
+    },
+    {
+      "id": "REF_CHAR_LABLEAD",
+      "type": "character",
+      "prompt": "Middle-aged male lab director, composed confident, casual shirt, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_KAI",
+      "type": "character",
+      "prompt": "Young male engineer, practical tired expression, casual work clothes, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_FANG",
+      "type": "character",
+      "prompt": "Man in his forties, advertising company executive, gentle refined face, business casual clothes, no accessories, East Asian"
+    },
+    {
+      "id": "REF_CHAR_LIYUN",
+      "type": "character",
+      "prompt": "Man in his thirties, independent film director, casual relaxed look, holding a glass of wine, East Asian"
+    },
+    {
+      "id": "REF_CHAR_YOUNG_VISITOR",
+      "type": "character",
+      "prompt": "Young adult male visitor in his twenties, curious expression, everyday casual clothes, East Asian"
+    },
+    {
+      "id": "REF_CHAR_DETECTIVE_WOMAN",
+      "type": "character",
+      "prompt": "Lonely woman character in a detective film, wearing a raincoat, calm solitary expression, East Asian"
+    },
+    {
+      "id": "REF_CHAR_GENERATED_BOY",
+      "type": "character",
+      "prompt": "High school boy character, school uniform, lonely expression, East Asian"
+    },
+    {
+      "id": "REF_ENV_PROJECTION_ROOM",
+      "type": "environment",
+      "prompt": "Empty dark screening room shaped like a hollowed giant shell, breathing wall surface gently undulating, deep-sea blue glow from walls, no windows, single armchair in center with small round table and a glass of water"
+    },
+    {
+      "id": "REF_ENV_TRAINSTATION",
+      "type": "environment",
+      "prompt": "Old-fashioned railway station platform, warm yellow tungsten lamps mixed with grey-blue daylight, coal smoke haze, retro color tone, passengers waiting embracing smoking, far end dimmer"
+    },
+    {
+      "id": "REF_ENV_EDIT_ROOM",
+      "type": "environment",
+      "prompt": "Dim editing suite, cool white monitor glow on face, timecode and film frames flowing on screens, cluttered timeline workspace"
+    },
+    {
+      "id": "REF_ENV_NIGHT_LAPTOP",
+      "type": "environment",
+      "prompt": "Dark indoor room at night, cool laptop screen glow on a desk, surroundings in shadow"
+    },
+    {
+      "id": "REF_ENV_SERVER_ROOM",
+      "type": "environment",
+      "prompt": "Huge server room ten times the size of the screening room, no natural light, rows of servers with cold blue and green blinking lights, dim space, cooling fans roaring like endless rain"
+    },
+    {
+      "id": "REF_ENV_RAINY_STORE",
+      "type": "environment",
+      "prompt": "Rainy night street with neon lights reflecting on wet pavement, cold blue and magenta tones, convenience store warm white interior"
+    },
+    {
+      "id": "REF_ENV_APARTMENT_ELEVATOR",
+      "type": "environment",
+      "prompt": "Apartment elevator interior, cold white fluorescent light, metallic reflective surfaces"
+    },
+    {
+      "id": "REF_ENV_LAB_OFFICE",
+      "type": "environment",
+      "prompt": "Bright laboratory office, cold white fluorescent light, city light through windows, clean modern interior"
+    },
+    {
+      "id": "REF_ENV_METER_PANEL",
+      "type": "environment",
+      "prompt": "Server room meter panel area, cold blue and green blinking lights, jumping digital meters, dim space"
+    },
+    {
+      "id": "REF_ENV_CHILDHOOD_LIVINGROOM",
+      "type": "environment",
+      "prompt": "Old-fashioned living room, warm yellow lamp light, TV and VCR glow, nostalgic cozy atmosphere"
+    },
+    {
+      "id": "REF_ENV_OLD_CINEMA_STREET",
+      "type": "environment",
+      "prompt": "Night street outside an old cinema, street lamps and warm cinema marquee light, long queue silhouettes, nostalgic warm atmosphere"
+    },
+    {
+      "id": "REF_ENV_SUMMER_CLASSROOM",
+      "type": "environment",
+      "prompt": "Summer afternoon classroom, warm yellow sunlight through window, tree shadows swaying, green and warm tones, cicada ambience"
+    },
+    {
+      "id": "REF_ENV_LAB_LOUNGE",
+      "type": "environment",
+      "prompt": "Laboratory lounge outside screening room, cold white fluorescent light, bright modern interior"
+    },
+    {
+      "id": "REF_ENV_NOSTALGIC_STREET",
+      "type": "environment",
+      "prompt": "Afternoon campus or street side, warm slanting sunlight, nostalgic tone"
+    },
+    {
+      "id": "REF_ENV_CINEMA_AUDITORIUM",
+      "type": "environment",
+      "prompt": "Dark cinema auditorium, screen light on audience faces, shared focused atmosphere"
+    },
+    {
+      "id": "REF_ENV_HOME_CALL",
+      "type": "environment",
+      "prompt": "Indoor home with soft daylight, calm and warm"
+    },
+    {
+      "id": "REF_ENV_ABANDONED_FACTORY",
+      "type": "environment",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection screen light as main source, broken industrial structures around, private lonely atmosphere"
+    },
+    {
+      "id": "REF_ENV_SERVER_DOOR",
+      "type": "environment",
+      "prompt": "Server room doorway, cold blue and green blinking lights inside, natural daylight coming from outside, sharp light-dark boundary"
+    },
+    {
+      "id": "REF_ENV_SMALL_CINEMA_FRONT",
+      "type": "environment",
+      "prompt": "Small old-style cinema front, afternoon natural light, handwritten board and vintage decor, warm plain atmosphere"
+    },
+    {
+      "id": "REF_ENV_SMALL_CINEMA_HALL",
+      "type": "environment",
+      "prompt": "Small cinema auditorium, dim warm light, screen glow, audience seats in soft shadow, quiet warm atmosphere"
+    },
+    {
+      "id": "REF_ENV_SMALL_CINEMA_NIGHT",
+      "type": "environment",
+      "prompt": "Night street outside small cinema, street lamps and cinema sign glow, handwritten board visible, quiet nostalgic atmosphere"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SHOT_CH1_001",
+      "prompt": "A 32-year-old woman with neat short hair in simple dark casual clothes walks into a vast empty dark screening room shaped like a hollowed giant shell. The wall surface undulates slowly with a deep-sea blue glow. In the center stands a single armchair with a small round table and a glass of water beside it. She stops and looks around with a puzzled, guarded expression. Slow cinematic camera, dim blue ambient light. Silent. No ambient sound, no music, no sound effects, no voice.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_002",
+      "prompt": "Same dark shell-shaped screening room with deep-sea blue breathing walls. The short-haired woman in dark casual clothes hears a voice from everywhere, pauses briefly, keeping guard. No one else visible. Off-screen warm male voice speaks in Chinese: 「顧小姐，請坐。」 — voice-over only, nobody's lips move.",
+      "duration": 4,
+      "dialog": "顧小姐，請坐。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_003",
+      "prompt": "Same dark shell-shaped screening room. The short-haired woman in dark casual clothes sits down on the single armchair. The wall suddenly darkens, then light and shadow surge out from every corner of the shell, wrapping around her. She realizes she is no longer in the room. Cinematic transition, deep-sea blue glow. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_004",
+      "prompt": "Old-fashioned railway station platform, warm yellow tungsten lamps mixed with grey-blue daylight, coal smoke haze, retro tone. Passengers waiting, embracing, smoking. The short-haired woman in dark casual clothes stands on the platform, looking around in surprise and confusion, mouth closed. Wide cinematic shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_005",
+      "prompt": "Old-fashioned railway station platform with coal smoke haze and warm tungsten light. A slender man in a long grey overcoat walks past the short-haired woman in dark casual clothes. She instinctively steps aside to make way, then realizes there is no physical body here, her expression turning to subtle unease. Medium tracking shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_GREYCOAT",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_006",
+      "prompt": "Old-fashioned railway station platform, warm tungsten and grey-blue daylight, coal smoke haze. The short-haired woman in dark casual clothes stands still, listening attentively with a slightly scrutinizing look, mouth closed. No one in frame is speaking. Off-screen warm male voice speaks in Chinese: 「這是我們最新的即時生成系統，代號『繭』。」 — voice-over only, no lip movement.",
+      "duration": 4,
+      "dialog": "這是我們最新的即時生成系統，代號『繭』。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_007",
+      "prompt": "Same old-fashioned railway station platform, coal smoke haze and retro warm light. The short-haired woman in dark casual clothes stands amid the platform, expression focused, mouth closed. Slight slow push-in, passengers blurred in background. Off-screen warm male voice speaks in Chinese: 「它現在正在根據您的生理數據，即時生成一部專屬於您的電影。」 — voice-over only.",
+      "duration": 5,
+      "dialog": "它現在正在根據您的生理數據，即時生成一部專屬於您的電影。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_008",
+      "prompt": "Old-fashioned railway station platform, coal smoke haze, warm tungsten and grey-blue daylight. The short-haired woman in dark casual clothes freezes slightly, looking uncomfortable as if her body data has been read out, mouth closed. Close-up on her subtle uneasy expression. Off-screen warm male voice speaks in Chinese: 「您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。」 — voice-over only.",
+      "duration": 8,
+      "dialog": "您的心跳是七十二，皮質醇偏高，系統判斷您需要一個溫和但帶有懸念的開場。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_009",
+      "prompt": "Old-fashioned railway station platform, coal smoke haze, far end dimmer. The slender man in a long grey overcoat walks to the end of the platform, stops, and turns back to look at the short-haired woman in dark casual clothes. His eyes are sad and strangely familiar, as if he has known her for a long time. She stares at him in silence, visibly moved. Medium shot, melancholic retro tone. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_GREYCOAT",
+        "REF_ENV_TRAINSTATION"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_010",
+      "prompt": "Dim editing suite, cool white monitor glow on the face, timecode and film frames flowing on screens. The short-haired woman in dark casual clothes operates the timeline with focused confident eyes, selecting and cutting among 24-frame footage to shape a narrative line. Close-up on hands and determined face. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_EDIT_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_011",
+      "prompt": "Dark indoor room at night, cool laptop screen glow on a desk, surroundings in shadow. The short-haired woman in dark casual clothes sits at the laptop reading a message on screen, hesitates briefly, then her expression turns resolute as she decides. Close-up on the screen glow and her face. Her lips stay closed. Audio is filled entirely with soft steady white noise, masking any keyboard or notification sound.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_NIGHT_LAPTOP"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_012",
+      "prompt": "Huge dim server room, rows of servers with cold blue and green blinking lights, cooling fans roaring like endless rain. A middle-aged male lab director in a casual shirt leads the short-haired woman in dark casual clothes through the aisle, gesturing toward the server racks. She follows, looking around in awe. Wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LABLEAD",
+        "REF_ENV_SERVER_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_013",
+      "prompt": "Dim server room with blinking blue-green lights and roaring fans. The middle-aged male lab director in a casual shirt walks beside the short-haired woman in dark casual clothes, speaking with a composed slightly testing tone, lips moving. She answers briefly. Both in frame, medium shot. Dialogue in Chinese — director: 「你知道生成一首三分鐘的 AI 音樂要多少算力嗎？」 ; woman: 「不知道。」",
+      "duration": 6,
+      "dialog": "你知道生成一首三分鐘的 AI 音樂要多少算力嗎？不知道。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LABLEAD",
+        "REF_ENV_SERVER_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_014",
+      "prompt": "Dim server room, cold blue and green blinking lights, fans roaring. The middle-aged male lab director in a casual shirt points at the rows of servers, then speaks with a serious proud tone, lips moving. The short-haired woman in dark casual clothes listens intently, mouth closed, thoughtful look. Medium shot, both in frame. Dialogue in Chinese — director: 「大約等於你手機充一次電。但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。」",
+      "duration": 10,
+      "dialog": "大約等於你手機充一次電。但生成一部九十分鐘的即時電影，每一秒都要重新運算光影、物理、角色一致性——這整個機房，只能同時服務一位觀眾。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LABLEAD",
+        "REF_ENV_SERVER_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH1_015",
+      "prompt": "Dim server room with cold blue and green blinking lights, fans roaring like endless rain. The short-haired woman in dark casual clothes gazes alone at the blinking server lights, her expression complex, a sense of absurdity and quiet emotion surfacing. Close-up on her face reflected in the blinking lights. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_001",
+      "prompt": "Rainy night street, neon lights reflecting on wet pavement, cold blue and magenta tones. A lone woman in a red raincoat walks into a convenience store with warm white interior. Wide cinematic shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_DETECTIVE_WOMAN",
+        "REF_ENV_RAINY_STORE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_002",
+      "prompt": "Rainy night street and convenience store interior. The lonely woman in a red raincoat buys a bottle of milk and walks out the door. Next shot the raincoat suddenly turns blue — a continuity glitch. Medium shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_DETECTIVE_WOMAN",
+        "REF_ENV_RAINY_STORE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_003",
+      "prompt": "Dark screening room with deep-sea blue breathing walls, paused generated image faintly visible. The short-haired woman in dark casual clothes frowns, presses pause, and speaks with a questioning tone, lips moving. Close-up. Dialogue in Chinese — woman: 「這是怎麼回事？」",
+      "duration": 4,
+      "dialog": "這是怎麼回事？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_004",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes listens with a scrutinizing expression, mouth closed. No one else visible. Off-screen warm male voice speaks in Chinese: 「抱歉，生成過程中，角色的服裝材質資料在跨鏡頭傳遞時出現了衰減。我已經修正。」 — voice-over only, no lip movement.",
+      "duration": 8,
+      "dialog": "抱歉，生成過程中，角色的服裝材質資料在跨鏡頭傳遞時出現了衰減。我已經修正。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_005",
+      "prompt": "Generated footage montage: the lone woman's hairstyle changes, convenience store sign changes from 7-11 to a different brand, she enters an apartment elevator, presses floor 5 but the elevator opens on floor 6. Cold white elevator light, metallic reflections. Fast continuity-error montage. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_DETECTIVE_WOMAN",
+        "REF_ENV_APARTMENT_ELEVATOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_006",
+      "prompt": "Dark screening room with deep-sea blue glow. Only the short-haired woman in dark casual clothes is in frame. She speaks firmly with her lips moving, addressing the empty room. Close-up on her face. No other person in frame, nobody else speaks. Dialogue in Chinese, on-screen woman only: 「停。」",
+      "duration": 2,
+      "dialog": "停。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_007",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes speaks directly with a serious questioning tone, lips moving. No one else visible. Dialogue in Chinese — woman: 「我知道，這是技術問題。但你知道觀眾看到這裡會怎樣嗎？」 Then off-screen warm male voice answers: 「會出戲。」 — voice-over only for the second line.",
+      "duration": 7,
+      "dialog": "我知道，這是技術問題。但你知道觀眾看到這裡會怎樣嗎？會出戲。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_008",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes speaks with a firm serious tone, lips moving, professional conviction in her eyes. Close-up. Dialogue in Chinese — woman: 「對。觀眾不會說『這是 AI 的衰減』，他們會說『這部片很爛』。電影的一致性不是技術指標，是信任契約。」",
+      "duration": 9,
+      "dialog": "對。觀眾不會說『這是 AI 的衰減』，他們會說『這部片很爛』。電影的一致性不是技術指標，是信任契約。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_009",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes speaks earnestly, eyes serious, lips moving. Close-up. Dialogue in Chinese — woman: 「你讓我看見一個世界，我就相信那個世界是真的。你只要在一個鏡頭裡露餡，我就會開始懷疑所有東西。」",
+      "duration": 8,
+      "dialog": "你讓我看見一個世界，我就相信那個世界是真的。你只要在一個鏡頭裡露餡，我就會開始懷疑所有東西。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_010",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes pauses, then speaks calmly with thoughtful reasoning, lips moving. Close-up. Dialogue in Chinese — woman: 「音樂可以容錯。你聽一首歌，某個音符稍微走音，你可能覺得那是風格。小說也可以容錯，文字本來就是符號，大腦會自動補畫面。但電影不行。」",
+      "duration": 12,
+      "dialog": "音樂可以容錯。你聽一首歌，某個音符稍微走音，你可能覺得那是風格。小說也可以容錯，文字本來就是符號，大腦會自動補畫面。但電影不行。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_011",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes speaks with sharper emphasis, eyes keen, lips moving. Close-up. Dialogue in Chinese — woman: 「電影是二十四格的絕對真實。主角第一分鐘的臉，必須跟第八十分鐘一模一樣。光影、皺褶、液體流動——只要有一絲不自然，人類大腦就會立刻出戲。」",
+      "duration": 12,
+      "dialog": "電影是二十四格的絕對真實。主角第一分鐘的臉，必須跟第八十分鐘一模一樣。光影、皺褶、液體流動——只要有一絲不自然，人類大腦就會立刻出戲。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_012",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes listens, expression softening, then answers briefly, lips moving. No one else visible. Off-screen warm male voice speaks in Chinese: 「我理解了。所以一致性不只是技術問題，是敘事信任的基礎。」 Woman replies: 「對。」",
+      "duration": 6,
+      "dialog": "我理解了。所以一致性不只是技術問題，是敘事信任的基礎。對。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_013",
+      "prompt": "Dark screening room with deep-sea blue glow. The short-haired woman in dark casual clothes thinks for a moment, then speaks firmly, lips moving. No one else visible. Off-screen warm male voice asks in Chinese: 「但顧小姐，如果我告訴你，我已經能做到百分之九十九的一致性，你還會在意那百分之一嗎？」 Woman answers: 「會。因為那百分之一，就是電影之所以是電影的地方。」",
+      "duration": 12,
+      "dialog": "但顧小姐，如果我告訴你，我已經能做到百分之九十九的一致性，你還會在意那百分之一嗎？會。因為那百分之一，就是電影之所以是電影的地方。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_014",
+      "prompt": "Late-night dark screening room, only deep-sea blue wall glow, quiet lonely atmosphere. The short-haired woman in dark casual clothes sits alone watching a frozen still picture on the curved wall, focused, sometimes absorbed, sometimes noticing tiny unnatural details, slightly tired and thoughtful. Medium shot. Her lips stay closed. Silent. No playback sound, no ambient sound, no music, no voice.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_015",
+      "prompt": "Late-night dark screening room, deep-sea blue glow, quiet lonely atmosphere. The short-haired woman in dark casual clothes suddenly has an epiphany, her expression brightening with realization, mouth closed. Close-up. Inner monologue voice-over in Chinese: 「也許觀眾要的從來不是『完美』，而是『對』。」 — voice-over only, lips closed.",
+      "duration": 5,
+      "dialog": "也許觀眾要的從來不是「完美」，而是「對」。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_016",
+      "prompt": "Bright laboratory lounge outside the screening room, cold white fluorescent light. The short-haired woman in dark casual clothes speaks actively with a firm tone, lips moving. The young male engineer in casual work clothes shakes his head, mouth closed, practical helpless expression. Medium shot, both in frame. Dialogue in Chinese — woman: 「觀眾可以在觀影過程中，用語音說『讓男主角在這裡做不同的決定』，系統立刻生成新的分支劇情。」",
+      "duration": 12,
+      "dialog": "觀眾可以在觀影過程中，用語音說『讓男主角在這裡做不同的決定』，系統立刻生成新的分支劇情。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_KAI",
+        "REF_ENV_LAB_LOUNGE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_017",
+      "prompt": "Server room meter panel area, cold blue and green blinking lights, jumping digital meters, dim space. The young male engineer in casual work clothes speaks practically with a helpless tone, lips moving. The short-haired woman in dark casual clothes listens, expression turning thoughtful, mouth closed. Medium shot. Dialogue in Chinese — engineer: 「做不到。」 ; woman: 「為什麼？」 ; engineer: 「算力。你知道現在生成一秒的即時畫面，要多少運算嗎？是生成一首三分鐘音樂的幾萬倍。你要『即時互動』，等於每一秒都要重新渲染整個世界。現在整個機房只能服務一個觀眾，如果你要加上互動，每一秒的算力需求再翻三倍。」",
+      "duration": 20,
+      "dialog": "做不到。為什麼？算力。你知道現在生成一秒的即時畫面，要多少運算嗎？是生成一首三分鐘音樂的幾萬倍。你要『即時互動』，等於每一秒都要重新渲染整個世界。現在整個機房只能服務一個觀眾，如果你要加上互動，每一秒的算力需求再翻三倍。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_KAI",
+        "REF_ENV_METER_PANEL"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_018",
+      "prompt": "Server room meter panel area, cold blue and green blinking lights. The short-haired woman in dark casual clothes speaks, then falls silent with a complex expression, lips moving then closing. The young male engineer lowers his voice, serious helpless look, lips moving. Medium shot. Dialogue in Chinese — woman: 「那就加機器。」 ; engineer: 「加機器要錢。而且，加機器要電。你知道我們這座機房一天的用電量，等於一個小鎮嗎？」",
+      "duration": 10,
+      "dialog": "那就加機器。加機器要錢。而且，加機器要電。你知道我們這座機房一天的用電量，等於一個小鎮嗎？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_KAI",
+        "REF_ENV_METER_PANEL"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_019",
+      "prompt": "Old-fashioned living room, warm yellow lamp light, TV and VCR glow, nostalgic cozy atmosphere. The short-haired woman in dark casual clothes, shown in memory, has a soft reminiscent expression, then turns wistful, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_CHILDHOOD_LIVINGROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_020",
+      "prompt": "Server room meter panel area, cold blue and green blinking lights. The short-haired woman in dark casual clothes speaks calmly with understanding and emotion, lips moving, then nods. The young male engineer replies practically, lips moving. Medium shot. Dialogue in Chinese — woman: 「所以，電影的個人化，不會像音樂那樣快。」 ; engineer: 「不會。音樂是輕的，文字是輕的。電影是重的。它要燒電、燒時間、燒物理定律。你可以讓每個人有一副耳機，聽自己的歌；但你不能讓每個人有一座機房，看自己的電影。」 ; woman: 「至少現在不行。」 ; engineer: 「至少現在不行。」",
+      "duration": 20,
+      "dialog": "所以，電影的個人化，不會像音樂那樣快。不會。音樂是輕的，文字是輕的。電影是重的。它要燒電、燒時間、燒物理定律。你可以讓每個人有一副耳機，聽自己的歌；但你不能讓每個人有一座機房，看自己的電影。至少現在不行。至少現在不行。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_KAI",
+        "REF_ENV_METER_PANEL"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_021",
+      "prompt": "Night street outside an old cinema, street lamps and warm marquee light, long queue silhouettes, nostalgic warm atmosphere. The short-haired woman in dark casual clothes stands across the street watching, soft wistful expression, mouth closed. Wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_OLD_CINEMA_STREET"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_022",
+      "prompt": "Summer afternoon classroom, warm yellow sunlight through window, tree shadows swaying, green and warm tones, cicada ambience. A high school boy in school uniform sits alone in the classroom, looking at cicadas outside the window, lonely expression. Medium shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GENERATED_BOY",
+        "REF_ENV_SUMMER_CLASSROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_023",
+      "prompt": "Laboratory lounge outside screening room, cold white fluorescent light. The man in his forties in business casual clothes sits in silence with a complex lost expression, then speaks, lips moving. The young male engineer replies politely, lips moving. Medium shot. Dialogue in Chinese — man: 「這不是我的初戀。」 ; engineer: 「系統是根據您的偏好生成的，您提到您喜歡夏天、喜歡遺憾的結局——」 ; man: 「我知道，但我的初戀不是這樣。」",
+      "duration": 10,
+      "dialog": "這不是我的初戀。系統是根據您的偏好生成的，您提到您喜歡夏天、喜歡遺憾的結局——我知道，但我的初戀不是這樣。",
+      "ref_ids": [
+        "REF_CHAR_FANG",
+        "REF_CHAR_KAI",
+        "REF_ENV_LAB_LOUNGE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_024",
+      "prompt": "Laboratory lounge outside screening room, cold white fluorescent light. The man in his forties in business casual clothes pauses, recalling, then speaks with a sincere nostalgic tone, lips moving. Close-up. Dialogue in Chinese — man: 「我的初戀是——我們學校沒有蟬。我們學校在工業區旁邊，夏天只有冷氣機的聲音。那個女生不是隔壁班的，她是福利社阿姨的女兒。我們沒有一起走過什麼路，我們只在福利社排隊的時候講過幾次話。」",
+      "duration": 20,
+      "dialog": "我的初戀是——我們學校沒有蟬。我們學校在工業區旁邊，夏天只有冷氣機的聲音。那個女生不是隔壁班的，她是福利社阿姨的女兒。我們沒有一起走過什麼路，我們只在福利社排隊的時候講過幾次話。",
+      "ref_ids": [
+        "REF_CHAR_FANG",
+        "REF_ENV_LAB_LOUNGE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_025",
+      "prompt": "Laboratory lounge outside screening room, cold white fluorescent light. The man in his forties in business casual clothes gives a self-mocking bitter smile and speaks, lips moving. The short-haired woman in dark casual clothes listens nearby, expression turning sad and thoughtful, mouth closed. Medium shot, both in frame. Dialogue in Chinese — man: 「但這部片很好看。真的很好看。比我自己的初戀好看。」",
+      "duration": 7,
+      "dialog": "但這片很好看。真的很好看。比我自己的初戀好看。",
+      "ref_ids": [
+        "REF_CHAR_FANG",
+        "REF_CHAR_GUTANG",
+        "REF_ENV_LAB_LOUNGE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_026",
+      "prompt": "Afternoon campus or street side, warm slanting sunlight, nostalgic tone. The short-haired woman in dark casual clothes, shown in memory, has a soft wistful expression, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_NOSTALGIC_STREET"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_027",
+      "prompt": "Laboratory lounge outside screening room, cold white fluorescent light. The short-haired woman in dark casual clothes stands in contemplation, serious wistful expression, mouth closed. Close-up. Inner monologue voice-over in Chinese: 「如果每個人的電影都是為自己量身打造的，那就不會有『我們都看過那部片』這件事了。電影的社交功能，建立在『共同觀看』之上。而共同觀看的前提，是『共同版本』。」 — voice-over only, lips closed.",
+      "duration": 18,
+      "dialog": "如果每個人的電影都是為自己量身打造的，那就不會有「我們都看過那部片」這件事了。電影的社交功能，建立在「共同觀看」之上。而共同觀看的前提，是「共同版本」。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_LAB_LOUNGE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_028",
+      "prompt": "Dark screening room with deep-sea blue breathing walls, quiet atmosphere. Only the short-haired woman in dark casual clothes is in frame. She asks a question with her lips moving, then listens silently with her lips closed. All replies are off-screen warm male voice-over; nobody else appears in frame and no other lips move. Dialogue in Chinese — on-screen woman speaks: 「你覺得這是問題嗎？」 ; off-screen voice-over: 「這取決於你怎麼定義電影。如果你定義電影為『集體記憶的載體』，那個人化確實會稀釋這個功能。但如果你定義電影為『情緒體驗的媒介』，那個人化是進步。」 ; on-screen woman speaks: 「那你自己怎麼定義？」 ; off-screen voice-over: 「我沒有立場。但我可以告訴你一個數據：過去三個月，體驗過『繭』的用戶，有百分之七十三說『這是我看過最棒的電影』，但只有百分之十二說『我會想跟朋友討論這部片』。」",
+      "duration": 30,
+      "dialog": "你覺得這是問題嗎？這取決於你怎麼定義電影。如果你定義電影為『集體記憶的載體』，那個人化確實會稀釋這個功能。但如果你定義電影為『情緒體驗的媒介』，那個人化是進步。那你自己怎麼定義？我沒有立場。但我可以告訴你一個數據：過去三個月，體驗過『繭』的用戶，有百分之七十三說『這是我看過最棒的電影』，但只有百分之十二說『我會想跟朋友討論這部片』。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_029",
+      "prompt": "Dark screening room with deep-sea blue glow, quiet atmosphere. The short-haired woman in dark casual clothes has a look of understanding with a hint of heaviness, her lips closed, eyes lowered slightly. Close-up. Audio is filled entirely with soft steady white noise, masking any breath, sigh or ambient sound.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_PROJECTION_ROOM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_030",
+      "prompt": "Bright laboratory office, cold white fluorescent light, city light through windows. The short-haired woman in dark casual clothes writes a report with focused calm expression, mouth closed. Medium shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_LAB_OFFICE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_031",
+      "prompt": "Dark cinema auditorium, screen light on audience faces, shared focused atmosphere. Multiple viewers sit together watching the same film, faces softly lit. Wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_ENV_CINEMA_AUDITORIUM"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_032",
+      "prompt": "Bright laboratory office, cold white fluorescent light. The short-haired woman in dark casual clothes shakes her head and speaks calmly but firmly, lips moving. The middle-aged male lab director in a casual shirt listens with a curious expression, mouth closed. Medium shot. Dialogue in Chinese — director: 「那你覺得，哪一邊會贏？」 ; woman: 「沒有輸贏。就像你不會問『手寫信跟 email 哪個贏』。它們服務不同的東西。」",
+      "duration": 9,
+      "dialog": "那你覺得，哪一邊會贏？沒有輸贏。就像你不會問『手寫信跟 email 哪個贏』。它們服務不同的東西。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LABLEAD",
+        "REF_ENV_LAB_OFFICE"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_033",
+      "prompt": "Indoor home with soft daylight, calm and warm. The short-haired woman in dark casual clothes reads an invitation letter, then smiles and speaks on the phone with a curious teasing tone, lips moving. Dialogue in Chinese — woman: 「你在搞什麼？」 Off-screen male voice replies: 「你來了就知道。」",
+      "duration": 6,
+      "dialog": "你在搞什麼？你來了就知道。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_HOME_CALL"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_034",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection screen light as main source, broken industrial structures around, private lonely atmosphere. The short-haired woman in dark casual clothes sits down and watches the projection, focused expression, mouth closed. The man in his thirties in casual clothes stands nearby holding a glass of wine, lips moving briefly. Medium shot. Dialogue in Chinese — man: 「坐。」",
+      "duration": 4,
+      "dialog": "坐。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LIYUN",
+        "REF_ENV_ABANDONED_FACTORY"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_035",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection light. The short-haired woman in dark casual clothes speaks with mixed praise and doubt, lips moving. The man in his thirties in casual clothes answers frankly with an experimental tone, lips moving. Medium shot. Dialogue in Chinese — man: 「怎樣？」 ; woman: 「很好。但為什麼只有我一個觀眾？」 ; man: 「因為這部片是為你做的。我用 AI 分析了你過去三年在社群媒體上發過的所有貼文、你聽過的歌、你看過的電影。然後我寫了一個劇本，用 AI 生成畫面，自己剪接。這部片裡的每一個細節，都是根據你的偏好設計的。」 ; woman: 「你在測試我？」",
+      "duration": 30,
+      "dialog": "怎樣？很好。但為什麼只有我一個觀眾？因為這部片是為你做的。我用 AI 分析了你過去三年在社群媒體上發過的所有貼文、你聽過的歌、你看過的電影。然後我寫了一個劇本，用 AI 生成畫面，自己剪接。這部片裡的每一個細節，都是根據你的偏好設計的。你在測試我？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LIYUN",
+        "REF_ENV_ABANDONED_FACTORY"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_036",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection light. The man in his thirties in casual clothes speaks frankly with self-reflection, lips moving. The short-haired woman in dark casual clothes looks around the empty factory and the single chair, then speaks calmly, lips moving. Medium shot. Dialogue in Chinese — man: 「不是。我在測試我自己。我想知道，如果一部片只為一個人存在，它還算不算電影。」 ; woman: 「算。但它不是我們以前說的那種電影。它是一種——它是一種私人的東西。像一封很長的信。」",
+      "duration": 20,
+      "dialog": "不是。我在測試我自己。我想知道，如果一部片只為一個人存在，它還算不算電影。算。但它不是我們以前說的那種電影。它是一種——它是一種私人的東西。像一封很長的信。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LIYUN",
+        "REF_ENV_ABANDONED_FACTORY"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_037",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection light. The man in his thirties in casual clothes asks seriously, lips moving. The short-haired woman in dark casual clothes recalls the grey-coat man, complex expression, then speaks frankly, lips moving. Medium shot. Dialogue in Chinese — man: 「那你覺得，這樣好嗎？」 ; woman: 「好。但有限度。如果所有電影都變成這樣，我們會失去一些東西。」 ; man: 「什麼東西？」 ; woman: 「比如，你不會再因為一部片，跟一個陌生人變成朋友。因為你們看的不是同一部片。」",
+      "duration": 20,
+      "dialog": "那你覺得，這樣好嗎？好。但有限度。如果所有電影都變成這樣，我們會失去一些東西。什麼東西？比如，你不會再因為一部片，跟一個陌生人變成朋友。因為你們看的不是同一部片。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LIYUN",
+        "REF_ENV_ABANDONED_FACTORY"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_038",
+      "prompt": "Abandoned factory interior, dim vast space, cold white projection light. The man in his thirties in casual clothes nods, smiles and speaks cheerfully, lips moving. The short-haired woman in dark casual clothes asks with a slight smile, lips moving. Medium shot. Dialogue in Chinese — man: 「我也是這麼想的。所以我下一部片，要拍給一萬個人看。」 ; woman: 「那你怎麼選那一萬個人？」 ; man: 「我不選，誰來誰看。」",
+      "duration": 10,
+      "dialog": "我也是這麼想的。所以我下一部片，要拍給一萬個人看。那你怎麼選那一萬個人？我不選，誰來誰看。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_CHAR_LIYUN",
+        "REF_ENV_ABANDONED_FACTORY"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_039",
+      "prompt": "Server room doorway, cold blue and green blinking lights inside, natural daylight from outside, sharp light-dark boundary. The short-haired woman in dark casual clothes stands at the doorway with a backpack, calm thoughtful expression, mouth closed. Off-screen warm male voice asks in Chinese: 「顧小姐，你覺得我算是導演嗎？」 — voice-over only.",
+      "duration": 5,
+      "dialog": "顧小姐，你覺得我算是導演嗎？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_DOOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_040",
+      "prompt": "Server room doorway, cold blue and green lights inside, daylight outside. The short-haired woman in dark casual clothes speaks calmly and firmly with a farewell tone, lips moving. Dialogue in Chinese — woman: 「你算是一個製片廠。你能生成一切，但你不知道該生成什麼。你給觀眾一百萬種可能，但觀眾不知道自己想要什麼。你缺的是一個『決定』。」 Off-screen male voice asks: 「決定？」",
+      "duration": 15,
+      "dialog": "你算是一個製片廠。你能生成一切，但你不知道該生成什麼。你給觀眾一百萬種可能，但觀眾不知道自己想要什麼。你缺的是一個『決定』。決定？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_DOOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_041",
+      "prompt": "Server room doorway, cold blue and green lights inside, daylight outside. Only the short-haired woman in dark casual clothes is in frame, speaking with firm conviction, her lips moving. The follow-up question is off-screen warm male voice-over; nobody else appears in frame and no other lips move. Dialogue in Chinese — on-screen woman speaks: 「對。電影的本質不是生成，是決定。決定這個鏡頭要留、那個鏡頭要剪。決定這個角色要死、那個角色要活。決定觀眾要哭、還是要笑。這些決定，不是算力能解決的。它需要一個立場。」 ; off-screen voice-over: 「立場？」",
+      "duration": 18,
+      "dialog": "對。電影的本質不是生成，是決定。決定這個鏡頭要留、那個鏡頭要剪。決定這個角色要死、那個角色要活。決定觀眾要哭、還是要笑。這些決定，不是算力能解決的。它需要一個立場。立場？",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_DOOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_042",
+      "prompt": "Server room doorway, cold blue and green lights inside, daylight outside. The short-haired woman in dark casual clothes speaks with calm authority and farewell weight, lips moving. Close-up. Dialogue in Chinese — woman: 「對。你沒有立場。你只有偏好。偏好是數據，立場是選擇。一個導演之所以是導演，是因為他願意為自己的選擇負責。你生成的東西再好，你也不會為它負責。你只會說『這是根據觀眾偏好生成的』。」",
+      "duration": 20,
+      "dialog": "對。你沒有立場。你只有偏好。偏好是數據，立場是選擇。一個導演之所以是導演，是因為他願意為自己的選擇負責。你生成的東西再好，你也不會為它負責。你只會說『這是根據觀眾偏好生成的』。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_DOOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_043",
+      "prompt": "Server room doorway, cold blue and green lights inside, bright daylight outside, sharp contrast. The short-haired woman in dark casual clothes speaks warmly with encouragement, lips moving. Off-screen male voice asks in Chinese: 「那我永遠不會是導演？」 Woman answers: 「不一定。如果有一天你願意說『這是我選的，我負責』，那你就是導演了。」 Then she walks out into the bright sunlight, squinting, expression relaxed and relieved. Medium shot.",
+      "duration": 10,
+      "dialog": "那我永遠不會是導演？不一定。如果有一天你願意說『這是我選的，我負責』，那你就是導演了。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG",
+        "REF_ENV_SERVER_DOOR"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_044",
+      "prompt": "Small old-style cinema front, afternoon natural light, handwritten board and vintage decor, warm plain atmosphere. The 37-year-old woman with neat short hair in simple casual clothes writes the day's film title on the handwritten board, composed satisfied expression, then speaks warmly, lips moving. Medium shot. Dialogue in Chinese — woman: 「因為我想讓你自己進來看。」",
+      "duration": 6,
+      "dialog": "因為我想讓你自己進來看。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG_5Y",
+        "REF_ENV_SMALL_CINEMA_FRONT"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_045",
+      "prompt": "Small cinema auditorium, dim warm light, screen glow, audience seats in soft shadow. The 37-year-old woman with neat short hair in simple casual clothes sits in the last row listening to a few regular viewers discuss after the screening, satisfied peaceful expression, mouth closed. Wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG_5Y",
+        "REF_ENV_SMALL_CINEMA_HALL"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_046",
+      "prompt": "Small cinema after screening, dim light, screen dark, street lamp from the entrance, quiet atmosphere. The 37-year-old woman with neat short hair in simple casual clothes speaks gently with wistful emotion, lips moving. The young adult male visitor in casual clothes asks curiously, lips moving. Medium shot. Dialogue in Chinese — visitor: 「老闆，你看過那麼多電影，你最喜歡哪一部？」 ; woman: 「一部沒有人看過的電影。」 ; visitor: 「什麼意思？」 ; woman: 「有一部片，只有我一個人看過。是 AI 生成的，為我量身打造的。它很好看，真的很好看。但我永遠不會再看第二次。」 ; visitor: 「為什麼？」 ; woman: 「因為它只屬於那個時候的我。現在的我，已經不是那個時候的我了。」",
+      "duration": 20,
+      "dialog": "老闆，你看過那麼多電影，你最喜歡哪一部？一部沒有人看過的電影。什麼意思？有一部片，只有我一個人看過。是 AI 生成的，為我量身打造的。它很好看，真的很好看。但我永遠不會再看第二次。為什麼？因為它只屬於那個時候的我。現在的我，已經不是那個時候的我了。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG_5Y",
+        "REF_CHAR_YOUNG_VISITOR",
+        "REF_ENV_SMALL_CINEMA_NIGHT"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_047",
+      "prompt": "Night street outside small cinema, street lamps and cinema sign glow, handwritten board visible, quiet nostalgic atmosphere. The young adult male visitor nods half-understanding and leaves. The 37-year-old woman with neat short hair in simple casual clothes turns off the lights, locks the door, crosses the street and looks back at the handwritten board. Medium wide shot. Silent scene, no dialogue.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_CHAR_GUTANG_5Y",
+        "REF_CHAR_YOUNG_VISITOR",
+        "REF_ENV_SMALL_CINEMA_NIGHT"
+      ]
+    },
+    {
+      "id": "SHOT_CH2_048",
+      "prompt": "Night street outside small cinema, street lamps and cinema sign glow, quiet warm atmosphere. The 37-year-old woman with neat short hair in simple casual clothes stands across the street, peaceful satisfied expression, mouth closed. Close-up. Inner monologue voice-over in Chinese: 「也許電影就是這樣。不管是 AI 生成的還是人拍的，不管是為一個人還是為一萬個人，它最終都會變成一個黑盒。你走進去，坐下來，燈暗了，然後你開始做夢。差別只在於：有些夢是你一個人的，有些夢是大家一起做的。而她現在的工作，就是賣票給大家，讓大家一起做夢。」 — voice-over only, lips closed.",
+      "duration": 20,
+      "dialog": "也許電影就是這樣。不管是 AI 生成的還是人拍的，不管是為一個人還是為一萬個人，它最終都會變成一個黑盒。你走進去，坐下來，燈暗了，然後你開始做夢。差別只在於：有些夢是你一個人的，有些夢是大家一起做的。而她現在的工作，就是賣票給大家，讓大家一起做夢。",
+      "ref_ids": [
+        "REF_CHAR_GUTANG_5Y",
+        "REF_ENV_SMALL_CINEMA_NIGHT"
+      ]
+    }
+  ]
+}
