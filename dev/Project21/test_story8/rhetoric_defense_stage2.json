@@ -94,7 +94,7 @@
     {
       "id": "SEG_CH1_004",
       "prompt": "Medium shot of the classroom central audio display screen in a dimmed circular lecture hall, anime-style 3D cinematic rendering. A holographic soundwave interface pulses with vibrant red light alongside low rhythmic drumbeats. A magnetic male voice speaks aloud from the speaker audio track in Mandarin: \"我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！\". Red soundwave reflections pulse dramatically across empty desks. Dynamic subtle camera zoom, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 18,
+      "duration": 16,
       "dialog": "我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！",
       "ref_ids": [
         "ref_orator_audio",
@@ -104,7 +104,7 @@
     {
       "id": "SEG_CH1_005",
       "prompt": "Close-up shot on the third-row desk in the tiered lecture hall, anime-style 3D cinematic rendering. A young male student with neat dark hair in a gray-blue uniform keeps his mouth tightly closed, staring calmly at his desk display as harsh glowing red light suddenly surges across the spectral analyzer screen. In the background, a female professor's cold voice speaks from off-screen (mouth closed for student): \"分析結果。\". Red holographic glow intensely illuminates his calm, unbothered face. Static tight framing, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 3,
+      "duration": 2,
       "dialog": "分析結果。",
       "ref_ids": [
         "ref_leo_student",
@@ -115,7 +115,7 @@
     {
       "id": "SEG_CH1_006",
       "prompt": "Medium close-up shot at the third-row desk of the circular tiered lecture hall, anime-style 3D cinematic rendering. Only one person is in frame: a handsome young male student with neat short dark hair in a gray-blue university uniform. He raises his hand with steady composure, then speaks aloud with steady, unfluctuating mouth movement in Mandarin: \"演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。\". Cold blue desk lighting casts subtle highlights on his uniform. Gentle tilt movement, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 15,
+      "duration": 17,
       "dialog": "演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。",
       "ref_ids": [
         "ref_leo_student",
@@ -135,7 +135,7 @@
     {
       "id": "SEG_CH1_008",
       "prompt": "Medium close-up shot focused on a young male student operating virtual screens at his desk, anime-style 3D cinematic rendering. Only one person is in frame: a handsome young student with dark hair, sliding his fingers across the touch surface to convert speech audio into floating glowing data curves. Speaking aloud with precise lip movement in Mandarin: \"第二，關於『光榮』與『尊嚴』。這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。\". Glowing green and blue data streams illuminate his fingers. Smooth camera tracking, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 25,
+      "duration": 20,
       "dialog": "第二，關於『光榮』與『尊嚴』。這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。",
       "ref_ids": [
         "ref_leo_intense",
@@ -145,7 +145,7 @@
     {
       "id": "SEG_CH1_009",
       "prompt": "Close-up shot of a focused young male student in a gray-blue uniform, anime-style 3D cinematic rendering. Only one person is in frame: he taps the holographic screen to pull up a simulated heart-rate graph pulsating steadily at 72 BPM. Speaking aloud with calm, clear lip-sync in Mandarin: \"演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。\". Green heart-rate wave reflections dance across his steady eyes. Slow push-in shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 10,
+      "duration": 13,
       "dialog": "演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。",
       "ref_ids": [
         "ref_leo_intense",
@@ -164,7 +164,7 @@
     {
       "id": "SEG_CH1_011",
       "prompt": "Medium close-up shot of a young male student in a gray-blue uniform, anime-style 3D cinematic rendering. Only one person is in frame: he keeps his mouth tightly closed with a tranquil expression while submitting typed text on his glowing green interface, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"（目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。）\". Green text code scrolls smoothly on screen. Static shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 25,
+      "duration": 20,
       "dialog": "（目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。）",
       "ref_ids": [
         "ref_leo_student",
@@ -174,7 +174,7 @@
     {
       "id": "SEG_CH1_012",
       "prompt": "Medium shot of the sharp-eyed female professor standing on the podium, anime-style 3D cinematic rendering. Only one person is in frame: she nods approvingly toward the student off-camera, speaking aloud with sharp articulation in Mandarin: \"很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。\". Cold lighting emphasizes her composed demeanor. Steady tripod shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 15,
+      "duration": 16,
       "dialog": "很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。",
       "ref_ids": [
         "ref_professor",
@@ -204,7 +204,7 @@
     {
       "id": "SEG_CH1_015",
       "prompt": "Medium close-up shot of the young female exchange student Alice in her vibrant silk dress, anime-style 3D cinematic rendering. Only one person is in frame: looking at the male student off-camera with a passionate, teasing smile, her lips move naturally as she speaks in Mandarin: \"你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。\". Warm sunlight shines on her vibrant attire. Subtle camera sway, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 15,
+      "duration": 16,
       "dialog": "你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。",
       "ref_ids": [
         "ref_alice_colorful",
@@ -225,7 +225,7 @@
     {
       "id": "SEG_CH1_017",
       "prompt": "Close-up shot of the young male student Leo in his gray-blue uniform on the campus path, anime-style 3D cinematic rendering. Only one person is in frame: remaining still with a subtle glint of curiosity in his eyes, his lips move calmly as he speaks in Mandarin: \"那種聲音，它掛載了什麼代價包？\". Soft sunlight illuminates his calm face. Static tight framing, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 4,
+      "duration": 3,
       "dialog": "那種聲音，它掛載了什麼代價包？",
       "ref_ids": [
         "ref_leo_student",
@@ -266,7 +266,7 @@
     {
       "id": "SEG_CH2_003",
       "prompt": "Close-up shot of the young male student near the entrance of the underground shelter, anime-style 3D cinematic rendering. Only one person is in frame: pressing his hand against his temple in pain as red warning HUD stripes flash violently in his vision, his lips move with strained anguish as he speaks in Mandarin: \"關掉它……這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響。\". Red emergency lights pulse dramatically over his pained face. Handheld shaky camera effect, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 10,
+      "duration": 12,
       "dialog": "關掉它……這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響。",
       "ref_ids": [
         "ref_leo_student",
@@ -276,7 +276,7 @@
     {
       "id": "SEG_CH2_004",
       "prompt": "Medium close-up shot in a dark corner of the underground shelter, anime-style 3D cinematic rendering. Alice grabs Leo's hand and leans close to his ear, her lips moving softly as she whispers in Mandarin: \"別分析它，里歐。試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。\". Red ambient lighting accentuates their close proximity while Leo keeps his mouth tightly closed. Slow camera arc around them, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 9,
+      "duration": 11,
       "dialog": "別分析它，里歐。試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。",
       "ref_ids": [
         "ref_alice_colorful",
@@ -287,7 +287,7 @@
     {
       "id": "SEG_CH2_005",
       "prompt": "Medium close-up shot in the underground shelter, anime-style 3D cinematic rendering. The young male student Leo catches his breath and steps back from Alice, speaking aloud with firm lip-sync in Mandarin: \"這不對……艾莉絲，這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。他在試圖讓我們變成同一個生物，他在剝奪我們的個體獨立性。\". Pulsing red light cuts through dense shadows. Steady camera framing, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 20,
+      "duration": 18,
       "dialog": "這不對……艾莉絲，這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。他在試圖讓我們變成同一個生物，他在剝奪我們的個體獨立性。",
       "ref_ids": [
         "ref_leo_student",
@@ -298,7 +298,7 @@
     {
       "id": "SEG_CH2_006",
       "prompt": "Medium shot in a gloomy corridor of the underground shelter, anime-style 3D cinematic rendering. The young male student Leo blocks Alice's path, holding a mobile terminal displaying recorded soundwave patterns. Speaking aloud with cold analytical conviction in Mandarin: \"你不是普通的交換生。剛才那首詩的隱喻結構，與境外那個『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，對吧？你想看看我們這群『理性人』，在面對純粹的非理性攻擊時，防禦力到底剩多少。\". Dim amber hall lighting reflects on metallic walls. Static shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 30,
+      "duration": 21,
       "dialog": "你不是普通的交換生。剛才那首詩的隱喻結構，與境外那個『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，對吧？你想看看我們這群『理性人』，在面對純粹的非理性攻擊時，防禦力到底剩多少。",
       "ref_ids": [
         "ref_leo_student",
@@ -309,7 +309,7 @@
     {
       "id": "SEG_CH2_007",
       "prompt": "Close-up shot of Alice in the gloomy shelter corridor, anime-style 3D cinematic rendering. Only one person is in frame: her smile vanishes completely, replaced by professional cold sharpness as her lips move in Mandarin: \"沒錯，里歐。而測試結果令我驚訝。你的心率剛才一度達到了 140，這意味著你的『自然法』教育只是在一層薄薄的冰面上行走。只要我們找到正確的旋律，這座理性的堡壘會像沙堡一樣崩塌。\". Moody shadows define her sharp composure. Slow tracking zoom, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 20,
+      "duration": 18,
       "dialog": "沒錯，里歐。而測試結果令我驚訝。你的心率剛才一度達到了 140，這意味著你的『自然法』教育只是在一層薄薄的冰面上行走。只要我們找到正確的旋律，這座理性的堡壘會像沙堡一樣崩塌。",
       "ref_ids": [
         "ref_alice_colorful",
@@ -319,7 +319,7 @@
     {
       "id": "SEG_CH3_001",
       "prompt": "Medium shot in the high-level architecture design classroom, anime-style 3D cinematic rendering. The young male student Leo stands up beside his desk facing the professor off-camera, speaking aloud with resolute conviction in Mandarin: \"教授，我反對任何形式的『良性假象』。因為假象的代價包是不可控的，它會導致人民的認知免疫系統退化。我們不應該給予『虛假的糖分』，而是應該發展『感性的邏輯防禦』。\". Bright clean classroom daylight highlights his resolute composure. Tripod shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 18,
+      "duration": 16,
       "dialog": "教授，我反對任何形式的『良性假象』。因為假象的代價包是不可控的，它會導致人民的認知免疫系統退化。我們不應該給予『虛假的糖分』，而是應該發展『感性的邏輯防禦』。",
       "ref_ids": [
         "ref_leo_student",
@@ -349,7 +349,7 @@
     {
       "id": "SEG_CH4_002",
       "prompt": "Medium shot at the exam hall presentation podium, anime-style 3D cinematic rendering. Only one person is in frame: the young male student Leo stands before a massive holographic display showing a stark 'Historical Liability Balance Sheet' and a counting-down 'Civilization Remaining Seconds' clock. Speaking aloud with heavy gravitational authority in Mandarin: \"公民們，根據當前的熵增速度與地緣數據模擬，人類在不進行星際資源擴張的情況下，文明崩潰的臨界點將在 142 年後到達。這不是一個『可能』，而是一個基於現有物理常數的『必然』。\". Bright presentation light reflects on his uniform. Steady camera angle, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 20,
+      "duration": 17,
       "dialog": "公民們，根據當前的熵增速度與地緣數據模擬，人類在不進行星際資源擴張的情況下，文明崩潰的臨界點將在 142 年後到達。這不是一個『可能』，而是一個基於現有物理常數的『必然』。",
       "ref_ids": [
         "ref_leo_intense",
@@ -359,7 +359,7 @@
     {
       "id": "SEG_CH4_003",
       "prompt": "Medium close-up shot in the exam hall, anime-style 3D cinematic rendering. Only one person is in frame: the sharp-eyed middle-aged female professor stands up slowly, clapping her hands with steady approval as voting boards flash past 68%. Speaking aloud in Mandarin: \"里歐，你掌握了這門課的核心：事實是不需要修飾的煽動。當你把代價說得足夠清楚，理性的恐懼會轉化為最強大的動能。\". Green voting bar glows brightly behind her. Slow camera pan up, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 10,
+      "duration": 11,
       "dialog": "里歐，你掌握了這門課的核心：事實是不需要修飾的煽動。當你把代價說得足夠清楚，理性的恐懼會轉化為最強大的動能。",
       "ref_ids": [
         "ref_professor",
