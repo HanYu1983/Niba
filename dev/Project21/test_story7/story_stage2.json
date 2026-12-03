@@ -465,7 +465,7 @@
     {
       "id": "SHOT_CH2_016",
       "prompt": "Bright laboratory lounge outside the screening room, cold white fluorescent light. The short-haired woman in dark casual clothes speaks actively with a firm tone, lips moving. The young male engineer in casual work clothes shakes his head, mouth closed, practical helpless expression. Medium shot, both in frame. Dialogue in Chinese — woman: 「觀眾可以在觀影過程中，用語音說『讓男主角在這裡做不同的決定』，系統立刻生成新的分支劇情。」",
-      "duration": 12,
+      "duration": 7,
       "dialog": "觀眾可以在觀影過程中，用語音說『讓男主角在這裡做不同的決定』，系統立刻生成新的分支劇情。",
       "ref_ids": [
         "REF_CHAR_GUTANG",
@@ -590,7 +590,7 @@
     },
     {
       "id": "SHOT_CH2_028",
-      "prompt": "Dark screening room with deep-sea blue breathing walls, quiet atmosphere. Only the short-haired woman in dark casual clothes is in frame. She asks a question with her lips moving, then listens silently with her lips closed. All replies are off-screen warm male voice-over; nobody else appears in frame and no other lips move. Dialogue in Chinese — on-screen woman speaks: 「你覺得這是問題嗎？」 ; off-screen voice-over: 「這取決於你怎麼定義電影。如果你定義電影為『集體記憶的載體』，那個人化確實會稀釋這個功能。但如果你定義電影為『情緒體驗的媒介』，那個人化是進步。」 ; on-screen woman speaks: 「那你自己怎麼定義？」 ; off-screen voice-over: 「我沒有立場。但我可以告訴你一個數據：過去三個月，體驗過『繭』的用戶，有百分之七十三說『這是我看過最棒的電影』，但只有百分之十二說『我會想跟朋友討論這部片』。」",
+      "prompt": "Medium close-up shot inside a quiet, dark screening room featuring deep-sea blue breathing walls with subtle, slow ambient light pulses. Only one person is in frame: a short-haired East Asian woman wearing dark casual clothes, no accessories.[Beat 1 — First On-Screen Question / Active Lip-Sync]: She looks toward the off-camera space, her lips moving naturally as she asks in Mandarin: \"你覺得這是問題嗎？\"[Beat 2 — First Off-Screen Reply / Closed Lips]: She stops speaking, closes her lips completely, and listens quietly with a calm, attentive expression while a warm male voice-over speaks from off-screen: \"這取決於你怎麼定義電影。如果你定義電影為『集體記憶的載體』，那個人化確實會稀釋這個功能。但如果你定義電影為『情緒體驗的媒介』，那個人化是進步。\"[Beat 3 — Second On-Screen Question / Active Lip-Sync]: After the first reply finishes, her lips move again as she asks in Mandarin: \"那你自己怎麼定義？\"[Beat 4 — Second Off-Screen Reply / Closed Lips]: She immediately closes her lips and keeps her mouth still, listening intently with a composed expression while the warm male voice-over replies from off-screen: \"我沒有立場。但我可以告訴你一個數據：過去三個月，體驗過『繭』的用戶，有百分之七十三說『這是我看過最棒的電影』，但只有百分之十二說『我會想跟朋友討論這部片』。\"Visual constraints: Strictly single-person shot, nobody else appears in frame, no extra lip movements; her lips move ONLY during the two Mandarin questions and stay closed and still during both off-screen male voice-overs. Deep-sea blue breathing walls, quiet mood, 35mm cinematic look.",
       "duration": 30,
       "dialog": "你覺得這是問題嗎？這取決於你怎麼定義電影。如果你定義電影為『集體記憶的載體』，那個人化確實會稀釋這個功能。但如果你定義電影為『情緒體驗的媒介』，那個人化是進步。那你自己怎麼定義？我沒有立場。但我可以告訴你一個數據：過去三個月，體驗過『繭』的用戶，有百分之七十三說『這是我看過最棒的電影』，但只有百分之十二說『我會想跟朋友討論這部片』。",
       "ref_ids": [
@@ -640,7 +640,7 @@
     },
     {
       "id": "SHOT_CH2_033",
-      "prompt": "Indoor home with soft daylight, calm and warm. The short-haired woman in dark casual clothes reads an invitation letter, then smiles and speaks on the phone with a curious teasing tone, lips moving. Dialogue in Chinese — woman: 「你在搞什麼？」 Off-screen male voice replies: 「你來了就知道。」",
+      "prompt": "Medium close-up shot inside a calm, warm home illuminated by soft natural daylight. Only one person is in frame: a short-haired East Asian woman wearing dark casual clothes, no accessories.[Beat 1 — Reading & Smiling]: She reads an invitation card calmly, then a gentle, amused smile appears on her face as she brings a smartphone to her ear.[Beat 2 — On-Screen Dialogue / Active Lip-Sync]: Speaking into the phone with a curious, playful teasing tone, her lips move naturally as she says in Mandarin: \"你在搞什麼？\"[Beat 3 — Off-Screen Voice-Over / No Lip Movement]: Right after finishing her question, she stops speaking, closes her lips with a slight, attentive smile as she listens to the call. A warm, calm male voice replies from off-screen (out of frame): \"你來了就知道。\"Visual constraints: Strictly single-person shot, nobody else appears in frame, no lip movement from the woman during the off-screen male reply, soft natural daylight, warm calm atmosphere, 35mm cinematic look.",
       "duration": 6,
       "dialog": "你在搞什麼？你來了就知道。",
       "ref_ids": [
@@ -725,7 +725,7 @@
     },
     {
       "id": "SHOT_CH2_041",
-      "prompt": "Server room doorway, cold blue and green lights inside, daylight outside. Only the short-haired woman in dark casual clothes is in frame, speaking with firm conviction, her lips moving. The follow-up question is off-screen warm male voice-over; nobody else appears in frame and no other lips move. Dialogue in Chinese — on-screen woman speaks: 「對。電影的本質不是生成，是決定。決定這個鏡頭要留、那個鏡頭要剪。決定這個角色要死、那個角色要活。決定觀眾要哭、還是要笑。這些決定，不是算力能解決的。它需要一個立場。」 ; off-screen voice-over: 「立場？」",
+      "prompt": "Medium close-up shot at the doorway of a server room, contrasting cold blue-green server LED lights inside with soft natural daylight from the hallway outside. Only one person is in frame: a 32-year-old East Asian woman with a neat short haircut in dark minimalist casual clothes.[00:00–00:11 On-screen dialogue]: Facing slightly toward the camera with firm, quiet conviction, her lips move naturally as she speaks in Mandarin: \"對。電影的本質不是生成，是決定。決定這個鏡頭要留、那個鏡頭要剪。決定這個角色要死、那個角色要活。決定觀眾要哭、還是要笑。這些決定，不是算力能解決的。它需要一個立場。\"[00:11–00:13 Off-screen voice-over]: She stops speaking completely, closes her mouth, and holds a steady, composed gaze toward the off-camera space as a warm, calm male voice-over asks from off-screen: \"立場？\"Visual constraints: Strictly single-person shot, no other people enter frame, clear mouth closure during the final male voice-over, subtle ambient server hum, shallow depth of field, 35mm cinematic film look.",
       "duration": 18,
       "dialog": "對。電影的本質不是生成，是決定。決定這個鏡頭要留、那個鏡頭要剪。決定這個角色要死、那個角色要活。決定觀眾要哭、還是要笑。這些決定，不是算力能解決的。它需要一個立場。立場？",
       "ref_ids": [
