@@ -282,6 +282,18 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story5\story.json --fi
 給 `--film` 時 SRT/VTT 寫在影片旁邊，否則寫在 story.json 旁邊；也可 `--out` 指定。
 內部獨白會自動用 `<i>` 標示。
 
+#### 7.2 依 dialog 重算 shot duration
+
+```bat
+node workspace/tools/set_durations_from_dialog.mjs .\test_story8\rhetoric_defense_stage2.json
+node workspace/tools/set_durations_from_dialog.mjs .\test_story8\rhetoric_defense_stage2.json --output .\stage2.timed.json
+node workspace/tools/set_durations_from_dialog.mjs .\test_story8\rhetoric_defense_stage2.json --rate 5 --min-duration 2 --dry-run
+```
+
+用 `shot.dialog` 去除空白後的字元數除以語速（預設 5 字/秒），無條件進位到整秒；
+少於 `--min-duration`（預設 2 秒）時用最小值。標點計入字數，當作停頓成本。
+`dialog` 為空的 shot 不改動 duration。`--output` 預設就是輸入 JSON，會直接覆寫。
+
 ### 8. 批次渲染
 
 ```bat

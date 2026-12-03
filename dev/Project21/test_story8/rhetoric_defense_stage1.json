@@ -1,0 +1,920 @@
+[
+  {
+    "id": "SEG_CH1_001",
+    "source_text": "聯邦大學的「認知安全學院」座落在特區的一角，建築風格極其簡約，外牆沒有任何裝飾性的浮雕或校訓。對這裡的學生來說，文字是危險的載體，除非它被精確地定義。",
+    "location": {
+      "place_name": "聯邦大學認知安全學院大樓與外牆",
+      "environment_lighting": "白晝冷色調自然光，極簡灰白建築線條，空曠無裝飾浮雕與裝飾"
+    },
+    "participant_states": [
+      {
+        "character_id": "Academy_Environment",
+        "base_profile": "極簡主義風格未來學術建築，灰白色調無雕飾外牆",
+        "outfit_accessories": "無裝飾建築主體，冷光視覺結構",
+        "physical_emotional_state": "莊嚴、肅穆且高度理性的環境氛圍"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Academy_Environment",
+        "target": "None",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "鏡頭緩慢推過認知安全學院極簡的外牆，無任何裝飾浮雕，展現肅穆冷峻的建築視覺"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_002",
+    "source_text": "里歐（Leo）坐在圓形階梯教室的第三排，他的桌面上跳動著一個虛擬的光譜儀——這是「語意頻譜分析儀」。",
+    "location": {
+      "place_name": "圓形階梯教室第三排",
+      "environment_lighting": "階梯教室淡藍色環境光，桌面虛擬光譜儀跳動著刺眼與微藍光動態"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落，眼神冷靜專注",
+        "outfit_accessories": "聯邦大學極簡灰藍制服，佩帶隱形耳機",
+        "physical_emotional_state": "冷靜理智，姿態端正，專注注視桌面虛擬光譜儀"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Semantic_Analyzer",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐端坐於第三排桌面，閉唇專注凝視眼前跳動的虛擬藍光語意頻譜分析儀"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_003",
+    "source_text": "「各位同學，」教授是一位眼神銳利、說話從不帶修飾語的女性，她敲了敲螢幕，「今天我們要進行的是『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。」",
+    "location": {
+      "place_name": "圓形階梯教室講台",
+      "environment_lighting": "講台上方冷光聚光燈，大螢幕顯示數據模組"
+    },
+    "participant_states": [
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者，眼神銳利，剪裁幹練的短髮",
+        "outfit_accessories": "深灰高領極簡導師制服，手持授課控制儀",
+        "physical_emotional_state": "面容冷峻嚴肅，語速穩定缺乏修飾"
+      },
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落，眼神冷靜專注",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "冷靜聆聽"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Professor",
+        "target": "Class",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "教授眼神銳利地敲擊控制面板螢幕"
+      },
+      {
+        "actor": "Professor",
+        "target": "Class",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "各位同學，今天我們要進行的是『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_004",
+    "source_text": "教室的音響響起，那是一個富有磁性的男聲，背景伴隨著低沉而有力的鼓聲：「我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！」",
+    "location": {
+      "place_name": "圓形階梯教室中央音響與主螢幕",
+      "environment_lighting": "教室光線微暗，主螢幕隨著演說音軌脈動閃爍紅色視覺波形"
+    },
+    "participant_states": [
+      {
+        "character_id": "Political_Orator_Audio",
+        "base_profile": "20世紀末政治演說者聲紋波形（無實體登場，聲音播送）",
+        "outfit_accessories": "聲紋紅光脈動波形示意",
+        "physical_emotional_state": "富有強烈磁性、激情與鼓動力的抑揚頓挫語調"
+      },
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "冷靜觀察螢幕與光譜儀變化"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Political_Orator_Audio",
+        "target": "Class",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_005",
+    "source_text": "里歐看著眼前的光譜儀。隨著演說者的聲音波動，螢幕上出現了一片刺眼的紅光。「分析結果。」教授冷冷地說。",
+    "location": {
+      "place_name": "圓形階梯教室第三排與講台",
+      "environment_lighting": "桌面頻譜儀爆發刺眼紅光，映射在里歐無波瀾的面龐上"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "雙眼映照刺眼紅光，冷靜平視前方"
+      },
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者，眼神銳利",
+        "outfit_accessories": "深灰導師制服",
+        "physical_emotional_state": "神情冷冰"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Semantic_Analyzer",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐注視著光譜儀畫面上劇烈波動的刺眼紅光，保持閉唇平靜"
+      },
+      {
+        "actor": "Professor",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "分析結果。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_006",
+    "source_text": "里歐舉起手，他的聲音穩定且缺乏起伏：「演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。」",
+    "location": {
+      "place_name": "圓形階梯教室第三排",
+      "environment_lighting": "冷藍色教室燈光，桌面顯示「偽緊急狀態陷阱」分析框"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "舉起單手，面部無起伏，眼神平穩冷靜"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Professor",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐穩穩舉起手，隨後開口回答"
+      },
+      {
+        "actor": "Leo",
+        "target": "Professor",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_007",
+    "source_text": "「繼續。」教授示意。",
+    "location": {
+      "place_name": "圓形階梯教室講台",
+      "environment_lighting": "講台聚光燈"
+    },
+    "participant_states": [
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者，眼神銳利",
+        "outfit_accessories": "深灰導師制服",
+        "physical_emotional_state": "微微點頭，目光專注"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Professor",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "繼續。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_008",
+    "source_text": "「第二，關於『光榮』與『尊嚴』。」里歐在桌面上滑動，將演說的音軌轉化為數據曲線，「這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。」",
+    "location": {
+      "place_name": "圓形階梯教室第三排",
+      "environment_lighting": "桌面顯示滑動音軌數據曲線與「語意高度降熵」標籤"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "手指在觸控桌面上精準滑動，眼神專業精確"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Semantic_Analyzer",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐手指在虛擬面板上滑動，將音軌轉化為波動的數據曲線"
+      },
+      {
+        "actor": "Leo",
+        "target": "Professor",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "第二，關於『光榮』與『尊嚴』。這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_009",
+    "source_text": "里歐停頓了一下，點開了演說者的心率分析模擬（基於聲紋抖動）：「演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。」",
+    "location": {
+      "place_name": "圓形階梯教室第三排",
+      "environment_lighting": "桌面螢幕閃爍綠色 72 BPM 平穩心率模擬曲線"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "語氣篤定，神情嚴肅理性"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Semantic_Analyzer",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐手指輕點螢幕，調出心率聲紋分析數據圖"
+      },
+      {
+        "actor": "Leo",
+        "target": "Professor",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_010",
+    "source_text": "教室裡的其他同學正在進行補救練習。他們必須將這段煽情的話轉譯成符合《真自由憲法》的「真實陳述」。",
+    "location": {
+      "place_name": "圓形階梯教室全景",
+      "environment_lighting": "教室多處桌面螢幕跳動著文本轉譯計算畫面"
+    },
+    "participant_states": [
+      {
+        "character_id": "Classmates",
+        "base_profile": "多名聯邦大學青年學生，身著極簡制服",
+        "outfit_accessories": "學生制服，操作虛擬面板",
+        "physical_emotional_state": "專注且嚴肅地在面板上寫入邏輯轉譯數據"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Classmates",
+        "target": "Desks",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "全班同學閉唇專注在桌面輸入轉譯代碼與憲法條文轉換"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_011",
+    "source_text": "里歐在螢幕上輸入轉譯後的結果：「目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。」",
+    "location": {
+      "place_name": "圓形階梯教室第三排",
+      "environment_lighting": "里歐桌面顯示精確的綠色與白字代價包報告"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服",
+        "physical_emotional_state": "神情專注，完成最後一筆數據輸入"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Semantic_Analyzer",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐在螢幕上敲入並提交精確的《真自由憲法》真實陳述文本"
+      },
+      {
+        "actor": "Leo",
+        "target": "Class",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_012",
+    "source_text": "「很好，里歐。」教授點了點頭，「這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。」",
+    "location": {
+      "place_name": "圓形階梯教室講台",
+      "environment_lighting": "講台前方燈光聚焦"
+    },
+    "participant_states": [
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者，眼神銳利",
+        "outfit_accessories": "深灰導師制服",
+        "physical_emotional_state": "微微點頭，目光冷峻而堅定"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Professor",
+        "target": "Leo",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "教授向里歐微微點頭讚許"
+      },
+      {
+        "actor": "Professor",
+        "target": "Class",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_013",
+    "source_text": "課後，里歐走在校園的林蔭道上。他的耳機裡播放著統計學講座，這是他的休息方式。",
+    "location": {
+      "place_name": "校園樹蔭步道",
+      "environment_lighting": "自然日光透過樹葉散射，地面呈現幾何樹影，環境肅穆極簡"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡制服，佩帶隱形耳機",
+        "physical_emotional_state": "獨自行走，神情放鬆且平穩，聆聽耳機音訊"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐雙手插口袋，戴著耳機獨自行走在肅穆靜謐的校園林蔭道上"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_014",
+    "source_text": "這時，一個穿著鮮豔絲綢長裙、與周圍素色環境格格不入的女生攔住了他。她是艾莉絲，這學期剛來的境外交換生。",
+    "location": {
+      "place_name": "校園樹蔭步道轉角",
+      "environment_lighting": "明亮日光，鮮紅與金色絲綢裙擺在素色步道上形成視覺衝擊"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡灰藍制服，佩帶隱形耳機",
+        "physical_emotional_state": "腳步微頓，神情平淡"
+      },
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性，長髮隨風飄逸，眼神熱情生動",
+        "outfit_accessories": "鮮豔紅金絲綢長裙，精緻耳飾",
+        "physical_emotional_state": "面帶笑容，眼神中透出煽動性的熱情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "艾莉絲長裙搖曳，笑著在步道轉角突然伸手攔住里歐"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_015A",
+    "source_text": "「你不覺得這很無聊嗎？」艾莉絲笑著看著他，她的眼神裡有一種里歐在課堂模擬中才看過的、被定義為「煽動性」的熱情。",
+    "location": {
+      "place_name": "校園樹蔭步道",
+      "environment_lighting": "午後日光照耀艾莉絲生動微表情"
+    },
+    "participant_states": [
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性，長髮隨風飄逸",
+        "outfit_accessories": "鮮豔紅金絲綢長裙",
+        "physical_emotional_state": "嘴角上揚，目光灼灼地盯著里歐"
+      },
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "閉唇平靜注視艾莉絲"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你不覺得這很無聊嗎？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_015B",
+    "source_text": "「你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。」",
+    "location": {
+      "place_name": "校園樹蔭步道",
+      "environment_lighting": "日光灑落，絲綢裙擺微揚"
+    },
+    "participant_states": [
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性，長髮隨風飄逸",
+        "outfit_accessories": "鮮豔紅金絲綢長裙",
+        "physical_emotional_state": "微微向前傾身，神情帶有誘惑與熱情"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_016",
+    "source_text": "里歐看著艾莉絲。他的認知防禦系統在腦中瘋狂警示： 警告！偵測到高濃度非理性誘導，建議立即終止對話。",
+    "location": {
+      "place_name": "校園樹蔭步道（里歐第一人稱/特寫視角）",
+      "environment_lighting": "里歐視野前方浮現紅色警示虛擬HUD框架"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "神情僵硬一瞬，雙眼瞳孔微微收縮，閉唇狀態"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐保持閉唇冷靜注視艾莉絲，視野內跳出紅色警告「警告！偵測到高濃度非理性誘導，建議立即終止對話」"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_017",
+    "source_text": "但他沒有走。他那被高度訓練的理智中，產生了一絲微小的、無法被數據解釋的好奇。「那種聲音，」里歐平靜地問，「它掛載了什麼代價包？」",
+    "location": {
+      "place_name": "校園樹蔭步道",
+      "environment_lighting": "午後陽光照耀，氣氛微妙停頓"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生，短髮俐落",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "神情收斂好奇，平靜發問"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那種聲音，它掛載了什麼代價包？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_018",
+    "source_text": "艾莉絲笑得更燦爛了：「它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。」",
+    "location": {
+      "place_name": "校園樹蔭步道",
+      "environment_lighting": "斜陽微黃，照射在艾莉絲燦爛而充滿危險的笑容上"
+    },
+    "participant_states": [
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性，長髮隨風飄逸",
+        "outfit_accessories": "鮮豔紅金絲綢長裙",
+        "physical_emotional_state": "笑容極其燦爛，目光深邃帶有些許嘲諷與挑釁"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_001",
+    "source_text": "艾莉絲帶著里歐穿過校園後方廢棄的舊圖書館，進入了一個被厚重鉛層屏蔽的地下防空洞。在這裡，所有的「語意分析監控」與「社會信用傳感器」都失去了訊號。",
+    "location": {
+      "place_name": "廢棄舊圖書館地下防空洞入口",
+      "environment_lighting": "昏暗地下道，牆面塗有厚重鉛層，微弱紅色應急燈閃爍"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "謹慎觀察周圍，閉唇無語"
+      },
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性",
+        "outfit_accessories": "鮮豔長裙",
+        "physical_emotional_state": "動作熟練地引路"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "艾莉絲引領里歐走進被鉛層屏蔽的黑暗防空洞"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_002",
+    "source_text": "推開厚重的鐵門，中央有一個小平台，一個學生正閉著眼睛，對著麥克風朗誦著：「……那火，在血液中燃燒；那旗幟，在廢墟中飛揚。我們不問代價，我們只問：何時能與星辰同歸？」",
+    "location": {
+      "place_name": "地下感性集會小平台",
+      "environment_lighting": "閃爍紅光與濃重霧氣，瀰漫泥土與舊紙張氣味"
+    },
+    "participant_states": [
+      {
+        "character_id": "Reciting_Student",
+        "base_profile": "約20歲男性學生，雙眼緊閉，面露狂熱表情",
+        "outfit_accessories": "隨意休閒服，手握金屬麥克風",
+        "physical_emotional_state": "閉眼狂熱朗誦"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Reciting_Student",
+        "target": "Underground_Audience",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "……那火，在血液中燃燒；那旗幟，在廢墟中飛揚。我們不問代價，我們只問：何時能與星辰同歸？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_003",
+    "source_text": "里歐的大腦瞬間劇烈抽痛。他的認知防禦系統在他的視網膜上刷出無數紅色警告。「關掉它……」里歐痛苦地按著太陽穴，「這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響。」",
+    "location": {
+      "place_name": "地下感性集會入口處",
+      "environment_lighting": "強烈閃動紅光，視網膜刷出大量紅色 HUD 警告條紋"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "單手痛苦地緊按太陽穴，眉頭深鎖"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Self",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐面露痛苦地按住頭部太陽穴"
+      },
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "關掉它……這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_004",
+    "source_text": "艾莉絲拉住里歐的手。「別分析它，里歐。」艾莉絲湊到他耳邊，氣息溫熱，「試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。」",
+    "location": {
+      "place_name": "地下感性集會角落",
+      "environment_lighting": "紅光昏暗，人影交錯"
+    },
+    "participant_states": [
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性",
+        "outfit_accessories": "鮮豔長裙",
+        "physical_emotional_state": "牽住里歐的手，湊近耳邊微語"
+      },
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "心率加速，身體僵硬"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "艾莉絲拉起里歐的手並湊近其耳旁"
+      },
+      {
+        "actor": "Alice",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "別分析它，里歐。試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_005",
+    "source_text": "「這不對……」里歐喘著氣，推開了艾莉絲：「艾莉絲，這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。他在試圖讓我們變成同一個生物，他在剝奪我們的個體獨立性。」",
+    "location": {
+      "place_name": "地下感性集會角落",
+      "environment_lighting": "紅光脈動"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "大口喘氣，眼神從混亂迅速轉為理性冰冷，伸手推開距離"
+      },
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性",
+        "outfit_accessories": "鮮豔長裙",
+        "physical_emotional_state": "後退半步，面露微嘲"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐喘著氣伸手拉開與艾莉絲的距離"
+      },
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這不對……艾莉絲，這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。他在試圖讓我們變成同一個生物，他在剝奪我們的個體獨立性。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_006",
+    "source_text": "集會結束後，里歐在昏暗的走廊裡攔住了艾莉絲：「你不是普通的交換生。剛才那首詩的隱喻結構，與境外那個『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，對吧？你想看看我們這群『理性人』，在面對純粹的非理性攻擊時，防禦力到底剩多少。」",
+    "location": {
+      "place_name": "地下防空洞昏暗走廊",
+      "environment_lighting": "昏暗黃光，牆面金屬線條反光"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服，手中操控手持數據終端",
+        "physical_emotional_state": "理智全面回歸，目光銳利冰冷"
+      },
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性",
+        "outfit_accessories": "鮮豔長裙",
+        "physical_emotional_state": "停下腳步，笑容收斂"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Alice",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你不是普通的交換生。剛才那首詩的隱喻結構，與境外那個『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，對吧？你想看看我們這群『理性人』，在面對純粹的非理性攻擊時，防禦力到底剩多少。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_001",
+    "source_text": "隔天的「高級架構設計」課上，教授拋出議題。里歐站起身：「教授，我反對任何形式的『良性假象』。因為假象的代價包是不可控的，它會導致人民的認知免疫系統退化。我們不應該給予『虛假的糖分』，而是應該發展『感性的邏輯防禦』。」",
+    "location": {
+      "place_name": "高級架構設計階梯教室",
+      "environment_lighting": "明亮白光，主大螢幕顯示「幸福 vs 真相」結構圖"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "眼神深邃堅定，在講台前方站立"
+      },
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者",
+        "outfit_accessories": "深灰導師制服",
+        "physical_emotional_state": "挑起眉毛，饒富興味"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Professor",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "教授，我反對任何形式的『良性假象』。因為假象的代價包是不可控的，它會導致人民的認知免疫系統退化。我們不應該給予『虛假的糖分』，而是應該發展『感性的邏輯防禦』。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_002",
+    "source_text": "里歐點開了他連夜寫好的程序插件：【情感代價實時映射器】。他將那首煽情的詩重新播放，但這一次，每當詩人說到「與星辰同歸」時，螢幕上會同步出現衛星軌道上的殘骸數據、長期太空航行的骨質流失率，以及放棄個體意志後的社會靜態化模型。",
+    "location": {
+      "place_name": "高級架構設計階梯教室主螢幕",
+      "environment_lighting": "螢幕閃爍數據地圖、衛星殘骸圖像與客觀代價表格"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "冷靜展示插件運作"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Classroom_Screen",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐在控制台上啟動【情感代價實時映射器】，將煽情台詞實時轉換為精確的物理與社會代價數據"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_001",
+    "source_text": "期末考週，教授在大螢幕上顯示考題：任務：提出一項「國家大型建設案」並進行全民動員。限制：1. 禁止使用任何感性形容詞。2. 禁止使用非理性的視覺修辭。3. 必須獲得 50% 以上的模擬公民點擊「參與」。",
+    "location": {
+      "place_name": "期末考考場階梯大廳",
+      "environment_lighting": "高對比白光，中央大螢幕顯示簡約考題文字"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "凝視大螢幕考題，沉思"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Exam_Screen",
+        "target": "Class",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "大螢幕顯示期末考題目：國家大型建設案全民動員，嚴禁使用形容詞與非理性視覺修辭"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_002",
+    "source_text": "里歐上台報告：《深空觀測站建設案：關於人類作為碳基物種的存續精算》。「公民們，根據當前的熵增速度與地緣數據模擬，人類在不進行星際資源擴張的情況下，文明崩潰的臨界點將在 142 年後到達。這不是一個『可能』，而是一個基於現有物理常數的『必然』。」",
+    "location": {
+      "place_name": "期末考大廳簡報台",
+      "environment_lighting": "簡報大螢幕顯示血淋淋的「歷史負債表」與【文明剩餘秒數】倒數計時"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服",
+        "physical_emotional_state": "語氣無起伏卻帶有重力般壓迫感，眼神無畏清澈"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Audience",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "公民們，根據當前的熵增速度與地緣數據模擬，人類在不進行星際資源擴張的情況下，文明崩潰的臨界點將在 142 年後到達。這不是一個『可能』，而是一個基於現有物理常數的『必然』。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_003",
+    "source_text": "投票板的數字在最後一刻衝破了 68%。教授站了起來，緩緩鼓掌：「里歐，你掌握了這門課的核心：事實是不需要修飾的煽動。當你把代價說得足夠清楚，理性的恐懼會轉化為最強大的動能。」",
+    "location": {
+      "place_name": "期末考大廳",
+      "environment_lighting": "螢幕綠色投票數據狂飆突破 68%"
+    },
+    "participant_states": [
+      {
+        "character_id": "Professor",
+        "base_profile": "約45歲女性學者",
+        "outfit_accessories": "深灰導師制服",
+        "physical_emotional_state": "站立起身，緩緩鼓掌，面露深沉的讚賞"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Professor",
+        "target": "Leo",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "教授起身緩緩鼓掌"
+      },
+      {
+        "actor": "Professor",
+        "target": "Leo",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "里歐，你掌握了這門課的核心：事實是不需要修飾的煽動。當你把代價說得足夠清楚，理性的恐懼會轉化為最強大的動能。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_004",
+    "source_text": "考試結束後，里歐在校門口遇見拖著行李箱的艾莉絲。里歐視網膜跳出「檢測到心理波動：輕微遺憾」。里歐揮手關掉提示，從口袋裡拿出一片艾莉絲留下的舊時代枯葉，將它收好，轉身走回校園。",
+    "location": {
+      "place_name": "聯邦大學校門口與接駁艙停靠站",
+      "environment_lighting": "夕陽金黃餘暉將影子拉長，微風吹拂枯葉"
+    },
+    "participant_states": [
+      {
+        "character_id": "Leo",
+        "base_profile": "約20歲東亞青年學生",
+        "outfit_accessories": "聯邦大學極簡制服，手持一片枯葉",
+        "physical_emotional_state": "目光凝視手心枯葉，眼神深邃，轉身迎著夕陽走回校園"
+      },
+      {
+        "character_id": "Alice",
+        "base_profile": "約20歲境外交換生女性",
+        "outfit_accessories": "長裙，拉著銀色行李箱",
+        "physical_emotional_state": "走入接駁艙，微笑揮手告別"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "Leo",
+        "target": "Leaf",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "里歐閉唇關閉視網膜 HUD 警示，將艾莉絲留下的枯葉細心收進口袋，轉身走回夕陽中的校園"
+      }
+    ]
+  }
+]

@@ -176,3 +176,11 @@ node workspace/tools/generate_videos_from_json.mjs --json .\test_story6\story_ch
 
 node workspace/tools/build_subtitles_from_json.mjs .\test_story6\story_ch1_stage2_v3.json --film .\test_story6\output\story_ch1_stage2_v3\video\merged.mp4
 ```
+
+```
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story8\rhetoric_defense_stage2.json --output .\test_story8\output\rhetoric_defense_stage2\refs
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story8\rhetoric_defense_stage2.json --output .\test_story8\output\rhetoric_defense_stage2\video --mode r2v --ref-types character --seed 100
+
+node workspace/tools/set_durations_from_dialog.mjs .\test_story8\rhetoric_defense_stage2.json
+```
