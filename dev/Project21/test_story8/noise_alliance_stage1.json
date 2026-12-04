@@ -1,0 +1,1718 @@
+[
+  {
+    "id": "SEG_CH1_001",
+    "source_text": "黎明前的林間，空氣冷得像金屬。灰紋停在一根枯枝上，胸口那團灰白色的羽毛每分鐘起伏數百次。牠的體重只有十幾克，心臟像一只瘋狂敲擊的微型鼓槌，每一次跳動都在提醒牠同一件事：能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。",
+    "location": {
+      "place_name": "黎明前冷冽松林",
+      "environment_lighting": "黎明前冷藍昏暗光線，寒氣逼人如冷金屬"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "體重僅十幾克的微型山雀，羽毛豐滿靈動",
+        "outfit_accessories": "胸口擁有一團鮮明的灰白色羽毛標記",
+        "physical_emotional_state": "立於枯枝上，胸口羽毛急促起伏，體內心臟劇烈敲擊，保持高度警惕"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "緊扣枯枝樹皮，胸口灰白羽毛每分鐘急促起伏數百次"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_002",
+    "source_text": "在灰紋的大腦裡，世界從來不是溫暖的樹洞與翠綠的葉片，而是一組不斷刷新的變數。風向、氣溫、枝葉遮蔽率，以及——掠食者出現的機率。",
+    "location": {
+      "place_name": "林間樹冠層底部",
+      "environment_lighting": "微弱晨光穿透樹枝，形成交錯的陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "體重僅十幾克的微型山雀",
+        "outfit_accessories": "胸口灰白色羽毛，細小深色雙爪",
+        "physical_emotional_state": "眼神冷靜沉著，大腦快速進行博弈數值運算"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "快速擺動視線掃描風向、氣溫、枝葉遮蔽率與掠食者出現機率"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_003",
+    "source_text": "五十公尺外的橡樹頂端，一雙巨大的黃色眼睛緩緩睜開。那是「靜默者」，一隻成年大雕鴞。牠的羽毛邊緣有著特殊的鋸齒結構，能把氣流切碎成毫無聲響的微風。當牠張開雙翼從高處滑降時，整片森林連一片落葉摩擦的聲音都沒有。",
+    "location": {
+      "place_name": "五十公尺外老橡樹樹冠與天空空域",
+      "environment_lighting": "高處樹冠陰影，黎明前冷冽無風的暗藍色微光"
+    },
+    "participant_states": [
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "體型龐大的成年大雕鴞，翼展超過一公尺半",
+        "outfit_accessories": "羽毛邊緣具特殊鋸齒降噪結構，鋒利利爪",
+        "physical_emotional_state": "高處緩緩睜開黃色巨眼，展開雙翼進行極致無聲滑降"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "靜默者 (The Silent One)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "在橡樹頂端睜開黃色巨眼，展開巨大雙翼從高處無聲滑降俯衝"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_004",
+    "source_text": "下方樹幹上，一隻啄木鳥還在專注地敲擊樹皮，尋找藏在木質纖維裡的幼蟲。牠的節奏規律、毫無防備，就像一個把所有籌碼都攤在桌上的賭徒。",
+    "location": {
+      "place_name": "林間樹幹中段",
+      "environment_lighting": "晨霧瀰漫的濕潤樹幹表面"
+    },
+    "participant_states": [
+      {
+        "character_id": "啄木鳥 (Woodpecker)",
+        "base_profile": "中型啄木鳥，擁有堅硬的長喙",
+        "outfit_accessories": "斑駁羽毛，堅硬爪子",
+        "physical_emotional_state": "專注敲擊樹皮尋找幼蟲，對危險毫無防備"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "啄木鳥 (Woodpecker)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "以規律節奏用長喙持續敲擊樹皮，尋找藏在纖維裡的幼蟲"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_005",
+    "source_text": "灰紋的瞳孔瞬間收縮成兩粒黑針。牠沒有發出聲音。發出警報意味著暴露自己的座標；獨自衝過去騷擾，等於把十幾克的血肉直接送進那對足以捏碎頭骨的利爪裡。在這個賽局裡，第一名衝出去的永遠是死人。",
+    "location": {
+      "place_name": "枯枝隱蔽處",
+      "environment_lighting": "冷藍暗色光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "微型灰白色山雀",
+        "outfit_accessories": "胸口灰白羽毛",
+        "physical_emotional_state": "瞳孔瞬間收縮成黑針，緊壓身體保持絕對靜音"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "瞳孔收縮成黑針，凝視靜默者的俯衝軌跡"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "發出警報意味著暴露自己的座標；獨自衝過去騷擾，等於把十幾克的血肉直接送進那對足以捏碎頭骨的利爪裡。在這個賽局裡，第一名衝出去的永遠是死人。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_006",
+    "source_text": "「啪」的一聲輕響，甚至算不上撞擊聲。雕鴞的利爪精準地扣住了啄木鳥的背部，巨大的翼展帶起一股冰冷的氣流，轉眼間便將獵物捲入深沉的夜色中。只剩幾片灰白色的羽毛在半空中打了個旋，緩緩飄落。",
+    "location": {
+      "place_name": "樹幹中段與夜色空域",
+      "environment_lighting": "漆黑陰冷的黎明前夜色"
+    },
+    "participant_states": [
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "龐大成年大雕鴞",
+        "outfit_accessories": "鋒利鋼爪，巨大的鋸齒雙翼",
+        "physical_emotional_state": "迅猛無聲抓扣獵物，捲入夜色"
+      },
+      {
+        "character_id": "啄木鳥 (Woodpecker)",
+        "base_profile": "中型啄木鳥",
+        "outfit_accessories": "灰白色羽毛飄落",
+        "physical_emotional_state": "背部被利爪精準扣住，被捲入黑暗"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "靜默者 (The Silent One)",
+        "target": "啄木鳥 (Woodpecker)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "利爪精準扣住啄木鳥背部，揮動巨翼帶起冰冷氣流將獵物捲入夜色"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH1_007",
+    "source_text": "樹冠層的陰影裡，幾雙眼睛同時亮了一下，隨即又死死壓低了身體。沒有一隻鳥敢在這一刻振翅。灰紋盯著那片消失在黑暗中的空域，在心裡默默更新了今晚的生存機率：少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；而留在這片林子裡的獵物，又少了一個分擔風險的目標。誰會是下一個？這不是運氣問題，而是機率問題。",
+    "location": {
+      "place_name": "樹冠層陰影深處",
+      "environment_lighting": "沉重冰冷的晨霧與陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "微型灰白色山雀",
+        "outfit_accessories": "胸口灰白羽毛",
+        "physical_emotional_state": "死死壓低身體，凝視夜色空域，冷酷更新生存機率"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "死死盯著啄木鳥消失的黑暗空域"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；而留在這片林子裡的獵物，又少了一個分擔風險的目標。誰會是下一個？這不是運氣問題，而是機率問題。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_001",
+    "source_text": "日出後的第一道光線切開樹冠，溫度回升了兩度，但林間的空氣卻比黎明前更加黏稠。紅胸蹲伏在一叢茂密的刺柏深處，兩隻細長的爪子死死扣住樹枝，指節因為過度用力而泛出灰白色。他的胸口是一大片鮮豔的鐵鏽紅——在求偶季，這抹紅色是吸引雌鳥的強力信號，代表著充足的類胡蘿蔔素與健康的免疫系統；但在一個有大雕鴞駐紮的早晨，這塊顏色就像一盞在暗室裡閃爍的紅色信標。「別動。只要別動，光線就不會在羽毛上產生位移。」紅胸在心裡對自己下達指令，語速急促得像連珠炮。",
+    "location": {
+      "place_name": "茂密刺柏叢深處",
+      "environment_lighting": "日出光線穿透樹冠形成的強烈光影對比，刺柏陰影濃重"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "體型修長敏捷的知更鳥",
+        "outfit_accessories": "胸口有一大片極其鮮豔耀眼的鐵鏽紅羽毛，細長雙爪",
+        "physical_emotional_state": "爪子死扣樹枝至泛白，腎上腺素飆升，精神極度緊張"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "別動。只要別動，光線就不會在羽毛上產生位移。"
+      },
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "蹲伏在刺柏深處，細長雙爪死死扣住樹枝，指節用力至泛出灰白色"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_002",
+    "source_text": "腎上腺素正源源不絕地泵入他的血液。他的體溫升高了零點五度，消化道幾乎完全停止蠕動，所有原本用來分解昨晚那幾隻蚯蚓的能量，全數被徵調到胸大肌與翅膀的肌腱上。這是他體內最古老的一套程式：戰或逃（Fight-or-Flight）。但問題在於，面對靜默者，這個程式出現了邏輯死循環。「戰」的勝率是零。他的喙是為翻找泥土裡的軟蟲而設計的，連一隻甲蟲的硬殼都啄不穿，更別提雕鴞那身厚實的羽毛。那麼「逃」呢？",
+    "location": {
+      "place_name": "刺柏叢深處",
+      "environment_lighting": "班駁晨光與樹影交錯"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "鐵鏽紅胸羽知更鳥",
+        "outfit_accessories": "鮮豔紅胸羽毛",
+        "physical_emotional_state": "體溫升高，胸大肌緊繃，陷於戰或逃的死循環恐懼"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "「戰」的勝率是零。我的喙連甲蟲硬殼都啄不穿，更別提雕鴞那身厚羽毛。那麼「逃」呢？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_003",
+    "source_text": "紅胸微微偏過頭，透過刺柏的縫隙，看見三公尺外的枯藤上停著一團灰白色的小球。是灰紋。這隻山雀正用一種近乎冷酷的穩定節奏，左右轉動著腦袋，像一台正在掃描周邊地形的測距儀。「你在發抖，紅胸。」灰紋沒有看他，聲音壓得極低，幾乎融化在風吹過松針的沙沙聲裡，「你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。」",
+    "location": {
+      "place_name": "三公尺外枯藤與刺柏縫隙",
+      "environment_lighting": "晨光穿過松針的微光"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "微型灰白色山雀",
+        "outfit_accessories": "胸口灰白羽毛",
+        "physical_emotional_state": "冷靜穩定，如測距儀般轉動頭部掃描地形"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "鐵鏽紅胸羽知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "尾羽每兩秒抽搐一次，身體發抖"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你在發抖，紅胸。你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_004",
+    "source_text": "「我得離開這片林子，」紅胸的喉嚨發緊，發出的音節帶著高頻的顫音，「往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——」",
+    "location": {
+      "place_name": "刺柏叢與枯藤周邊",
+      "environment_lighting": "林間金黃晨光對比深色陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "喉嚨發緊，發聲顫抖，眼神慌亂求生"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "灰白色山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "沉著冷靜"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我得離開這片林子，往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_005",
+    "source_text": "「然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。」灰紋打斷了他，爪子在樹皮上輕輕敲了兩下，「靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。」",
+    "location": {
+      "place_name": "枯藤處與遠方西側老橡樹方向",
+      "environment_lighting": "溫暖日出晨光與樹冠陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "灰白色山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "爪子輕敲樹皮，冷酷果斷打破對方的幻想"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "呼吸窒息，胸大肌瞬間緊繃"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_006",
+    "source_text": "紅胸的呼吸猛地一窒。他的胸大肌瞬間緊繃到極限，翅膀微微張開了半公分——只要再一毫秒，他的本能就會接管大腦，強迫他彈射出去。他太想逃了。「你為什麼不逃？」紅胸盯著灰紋那雙黑得發亮的眼睛，語氣裡帶著一絲近乎絕望的試探，「你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。」",
+    "location": {
+      "place_name": "刺柏深處與枯藤之間",
+      "environment_lighting": "強烈日光漸漸照亮樹冠"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "翅膀張開半公分，雙眼盯著灰紋，語氣帶絕望試探"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "灰白色山雀",
+        "outfit_accessories": "灰白胸羽，漆黑發亮的眼睛",
+        "physical_emotional_state": "目光如針，堅定不移"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你為什麼不逃？你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_007",
+    "source_text": "「因為算術不允許。」灰紋終於轉過頭，目光像兩根細針刺在紅胸鮮紅的胸口上，「我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。」灰紋向前跳了一小步，拉近了與紅胸的距離。「你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。」",
+    "location": {
+      "place_name": "刺柏叢前方枝椏",
+      "environment_lighting": "明亮溫暖的早晨陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "灰白色山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "向前躍進半步，目光嚴肅，語速冷酷精確"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "腹部微微顫抖，面露震驚與僵硬"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "因為算術不允許。我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "向前跳了一小步，拉近與紅胸的距離，目光直視紅胸的胸口"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_008",
+    "source_text": "紅胸僵住了。他低頭看了一眼自己微微顫抖的腹部，一陣空虛的痙攣正從胃部往上蔓延。恐懼和飢餓像兩把鉗子，從不同的方向夾住了他的神經系統。逃跑是死，躲藏也是死，單獨覓食更是死路一條。「那你打算怎麼辦？」紅胸的聲音乾澀得像兩片枯葉在摩擦，「難道你要去跟那頭怪物談判？」",
+    "location": {
+      "place_name": "刺柏叢枝椏",
+      "environment_lighting": "漸漸升高的日頭與微風"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "腹部痙攣顫抖，聲音乾澀沙啞"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "冷靜沉著"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那你打算怎麼辦？難道你要去跟那頭怪物談判？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH2_009",
+    "source_text": "「不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。」灰紋抬起頭，望向高處交錯的樹枝，幾隻同樣僵硬如雕像的藍松鴉與麻雀正躲在葉片後面，「但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。」灰紋轉回頭，語氣平靜得像在陳述一個物理定律：「單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。」灰紋振翅一躍，像一道灰色的閃電，悄無聲息地鑽進了通往北側高樹區的陰影裡。",
+    "location": {
+      "place_name": "刺柏叢枝椏與上方高樹陰影通道",
+      "environment_lighting": "日照斑駁，高處陰影交錯"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "昂首遠眺，隨即振翅如灰色閃電躍入陰影"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "原地發呆，聽著雷鳴般的心跳聲"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "振翅一躍，如灰色閃電般鑽入通往北側高樹區的陰影"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_001",
+    "source_text": "北側高樹區的氣流比林間底層更冷，也更乾淨。大嘴烏鴉鐵喙正停在一根粗壯的松枝上，全身覆蓋著像黑曜石般泛著藍紫色金屬光澤的羽毛。牠的體型是灰紋的三十倍，那張厚實、微彎的黑色鳥喙就像一把鍛造精良的鐵鉗。當灰紋悄無聲息地落在距離牠兩公尺外的細枝上時，鐵喙連頭都沒有轉，只是用左側那隻眼睛的餘光鎖定了這團只有十幾克重的小東西。「別靠近，小傢伙。」鐵喙的聲音低沉、沙啞，像兩塊乾燥的木頭在摩擦，「我的晨間覓食預算只剩四十分鐘。如果你是來向我討要橡實的，我建議你現在就飛走，免得浪費我們彼此的基礎代謝率。」",
+    "location": {
+      "place_name": "北側高樹區粗壯松枝",
+      "environment_lighting": "高空冷冽乾淨的光線，亮藍光澤映照羽毛"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "龐大大嘴烏鴉，體型為灰紋三十倍",
+        "outfit_accessories": "黑曜石般泛藍紫金屬光澤羽毛，厚實微彎黑色鐵鉗鳥喙",
+        "physical_emotional_state": "威嚴高冷，用左眼餘光冷酷鎖定灰紋"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "十幾克重微型山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "停在兩公尺外細枝，保持安全距離"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。如果你是來向我討要橡實的，我建議你現在就飛走，免得浪費我們彼此的基礎代謝率。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_002",
+    "source_text": "「我不是來討食物的，鐵喙。」灰紋收攏翅膀，胸口劇烈起伏了兩下，迅速將剛才飛行消耗的氧氣補回來，「我是來幫你止損的。」鐵喙終於微微偏過頭，那雙充滿算計的眼睛上下打量著灰紋。「止損？」鐵喙發出一聲短促、乾澀的喉音，聽起來像是在冷笑，「昨晚死的是啄木鳥。今天早上這片林子裡少了一張搶蟲子的嘴，對我來說是淨收益。」",
+    "location": {
+      "place_name": "北側高樹區松枝與細枝",
+      "environment_lighting": "高空清晨冷光"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "收攏翅膀，胸口起伏補氧，神情自信冷靜"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "金屬光澤黑羽，黑色鐵喙",
+        "physical_emotional_state": "偏過頭上下打量，發出乾澀冷笑"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我不是來討食物的，鐵喙。我是來幫你止損的。"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "止損？昨晚死的是啄木鳥。今天早上這片林子裡少了一張搶蟲子的嘴，對我來說是淨收益。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_003",
+    "source_text": "「那只是短期帳面盈利。」灰紋向前跳了半步，精準地停在鐵喙視覺焦點的邊緣——既能讓對方看清自己，又保持在烏鴉一記啄擊無法觸及的安全距離之外，「我們來算一筆長遠的帳。靜默者是一隻體重超過一公斤半的成年大雕鴞。牠每天需要攝取至少一百五十克的肉類才能維持體溫。昨晚那隻啄木鳥大約七十克，扣除羽毛和消化不了的骨頭，靜默者昨晚最多只攝取了五十克。這意味著，今晚太陽下山後，牠的胃袋還有整整一百克的缺口。」",
+    "location": {
+      "place_name": "高樹松枝兩公尺邊緣",
+      "environment_lighting": "晴朗冷冽的高空光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "向前躍半步停在安全邊緣，語速極快精確"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑色金屬羽毛",
+        "physical_emotional_state": "瞬膜快速滑過眼球，進入深度精算"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "那只是短期帳面盈利。我們來算一筆長遠的帳。靜默者是一隻體重超過一公斤半的成年大雕鴞。牠每天需要攝取至少一百五十克的肉類才能維持體溫。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "昨晚那隻啄木鳥大約七十克，扣除羽毛和消化不了的骨頭，靜默者昨晚最多只攝取了五十克。這意味著，今晚太陽下山後，牠的胃袋還有整整一百克的缺口。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_004",
+    "source_text": "「林子裡還有十幾隻知更鳥、麻雀和藍松鴉。」鐵喙冷冷地回應，「等牠把你們這些小體型的零食吃光，自然會飛去別的領地。在此之前，我只要待在高樹區，把身體緊貼著樹幹，牠在夜色裡根本分辨不出我和樹皮的輪廓。」「說得沒錯。在接下來的五天裡，你的存活率高達百分之九十五。」灰紋點了點頭，語氣沒有絲毫波瀾，「但五天之後呢？當我們這些『零食』被清空，整片森林裡只剩下你——一隻體重超過五百克、肉質厚實、而且無法鑽進細小灌木叢的肥美目標。」",
+    "location": {
+      "place_name": "北側高樹松枝與樹幹處",
+      "environment_lighting": "強烈的高空日光與樹幹陰影"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑色羽毛，鐵喙",
+        "physical_emotional_state": "背部羽毛微炸後強行壓平，語氣冷漠"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "平靜點頭，點破對方的致命弱點"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "林子裡還有十幾隻知更鳥、麻雀和藍松鴉。等牠把你們這些小體型的零食吃光，自然會飛去別的領地。在此之前，我只要待在高樹區，把身體緊貼著樹幹，牠在夜色裡根本分辨不出我和樹皮的輪廓。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "說得沒錯。在接下來的五天裡，你的存活率高達百分之九十五。但五天之後呢？當我們這些『零食』被清空，整片森林裡只剩下你——一隻體重超過五百克、肉質厚實、而且無法鑽進細小灌木叢的肥美目標。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_005",
+    "source_text": "「即使到那時候，我也可以選擇棄巢遷徙。」鐵喙的聲音沉了下來，「飛過北邊的山脊，那裡有另一片松林。」「棄巢？」灰紋發出一聲尖銳的短鳴，像是在嘲笑對方的算術失誤，「你以為我沒看見你這兩天在忙什麼嗎？你每天往返溪邊七趟，銜回濕泥和枯枝，築在最高那棵冷杉的樹杈上。你的伴侶體內的卵殼已經開始鈣化了，最多再過四天就會產卵。」",
+    "location": {
+      "place_name": "高樹區冷杉樹杈巢穴旁",
+      "environment_lighting": "日光照射下高聳的冷杉樹"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽，黑色鐵喙",
+        "physical_emotional_state": "瞳孔驟然收縮，頸部肌肉緊繃，喉嚨發出低沉威脅"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "發出尖銳短鳴，毫不退縮"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "即使到那時候，我也可以選擇棄巢遷徙。飛過北邊的山脊，那裡有另一片松林。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "棄巢？你以為我沒看見你這兩天在忙什麼嗎？你每天往返溪邊七趟，銜回濕泥和枯枝，築在最高那棵冷杉的樹杈上。你的伴侶體內的卵殼已經開始鈣化了，最多再過四天就會產卵。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_006",
+    "source_text": "灰紋沒有退縮，牠的聲音變得更加冰冷、精準：「一旦產卵，你們就失去了遷徙的能力。一整窩未孵化的蛋，加上孵蛋時無法移動的雌鳥——在靜默者眼裡，這不是一個巢穴，而是一份擺在餐盤上、不會逃跑的蛋白質大餐。如果你現在選擇當旁觀者，五天後，你今年的基因延續率就是百分之零。」",
+    "location": {
+      "place_name": "高樹松枝處",
+      "environment_lighting": "松針間風吹過的光影晃動"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "眼神精準嚴肅，氣勢壓制大烏鴉"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽，鐵喙微張",
+        "physical_emotional_state": "陷入死寂沉思，兩套演化指令激烈對撞"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "一旦產卵，你們就失去了遷徙的能力。一整窩未孵化的蛋，加上孵蛋時無法移動的雌鳥——在靜默者眼裡，這不是一個巢穴，而是一份擺在餐盤上、不會逃跑的蛋白質大餐。如果你現在選擇當旁觀者，五天後，你今年的基因延續率就是百分之零。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_007",
+    "source_text": "「就算你算得都對，」鐵喙的聲音從牙縫裡擠出來，帶著一絲冷酷的審視，「去騷擾一隻大雕鴞需要消耗多少卡路里？俯衝、急停、閃避利爪，我的心率會飆升到極限，這會耗光我今天早上吃下去的所有脂肪。更何況——誰當第一個？」鐵喙向前探出半個身子，黑色的陰影瞬間籠罩了灰紋：「你這麼懂算術，應該很清楚什麼叫『出頭鳥』。第一個飛進雕鴞視野裡的傢伙，會承受牠百分之百的注意力。你憑什麼認為，我會拿自己五百克的命，去替你們這群十幾克的小東西擋爪子？」",
+    "location": {
+      "place_name": "高樹松枝與龐大黑色陰影處",
+      "environment_lighting": "烏鴉龐大身軀擋住日光形成的影子"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "龐大黑羽，鐵喙",
+        "physical_emotional_state": "探出半個身子投下巨大陰影，壓迫感十足"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "平靜迎向陰影，神色泰然"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "就算你算得都對，去騷擾一隻大雕鴞需要消耗多少卡路里？俯衝、急停、閃避利爪，我的心率會飆升到極限，這會耗光我今天早上吃下去的所有脂肪。更何況——誰當第一個？"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "探出半個龐大身子，用黑色的陰影瞬間籠罩灰紋"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你這麼懂算術，應該很清楚什麼叫『出頭鳥』。第一個飛進雕鴞視野裡的傢伙，會承受牠百分之百的注意力。你憑什麼認為，我會拿自己五百克的命，去替你們這群十幾克的小東西擋爪子？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_008",
+    "source_text": "「我沒打算讓你當第一個。」灰紋平靜地迎著那道充滿壓迫感的陰影，「也沒有人需要當第一個。」「什麼意思？」「雕鴞之所以無敵，是因為牠在黑暗中擁有無聲飛行的能力，以及那對不對稱的耳朵——左耳偏高、右耳偏低，能讓牠在零點零一秒內精準鎖定獵物的三維座標。」灰紋抬起頭，望向西側老橡樹的方向，「但這套精密的聲學雷達，有一個致命的物理缺陷：它只能處理單一聲源。」",
+    "location": {
+      "place_name": "高樹松枝處，望向遠方西側老橡樹",
+      "environment_lighting": "高空耀眼日光與遠方橡樹輪廓"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "抬頭遠眺老橡樹，眼神閃爍精算的光芒"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "龐大黑羽",
+        "physical_emotional_state": "凝神傾聽"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我沒打算讓你當第一個。也沒有人需要當第一個。"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "什麼意思？"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "雕鴞之所以無敵，是因為牠在黑暗中擁有無聲飛行的能力，以及那對不對稱的耳朵——左耳偏高、右耳偏低，能讓牠在零點零一秒內精準鎖定獵物的三維座標。但這套精密的聲學雷達，有一個致命的物理缺陷：它只能處理單一聲源。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_009",
+    "source_text": "「如果只有一隻鳥在叫，牠能閉著眼睛抓到你。但如果我們把這片林子裡所有不同種族的鳥——山雀、知更鳥、藍松鴉、還有你們烏鴉——全部集中在同一秒升空。三十張嘴同時在牠耳邊發出最高分貝的高頻雜音，三十雙翅膀同時在牠的視野盲區裡製造氣流亂流。牠的聽覺神經會瞬間過載，大腦的座標運算會徹底崩潰。」「聽起來很美妙，但這是一個典型的信任死局。只要有一半的鳥在最後一秒因為恐懼而轉頭逃跑，剩下的一半就會立刻變成雕鴞的晚餐。我憑什麼相信那群膽小如鼠的知更鳥不會臨陣脫逃？」「因為我會設計一個讓牠們『想逃都逃不掉』的信號，而且——最靠近雕鴞利爪的那個位置，由我來飛。」",
+    "location": {
+      "place_name": "高樹松枝處",
+      "environment_lighting": "正午陽光下光影交織"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "爪子穩站樹枝，神色堅決昂揚"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽",
+        "physical_emotional_state": "瞇起眼睛大腦高速模擬畫面"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "如果只有一隻鳥在叫，牠能閉著眼睛抓到你。但如果我們把這片林子裡所有不同種族的鳥——山雀、知更鳥、藍松鴉、還有你們烏鴉——全部集中在同一秒升空。三十張嘴同時在牠耳邊發出最高分貝的高頻雜音，三十雙翅膀同時在牠的視野盲區裡製造氣流亂流。牠的聽覺神經會瞬間過載，大腦的座標運算會徹底崩潰。"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "聽起來很美妙，但這是一個典型的信任死局。只要有一半的鳥在最後一秒因為恐懼而轉頭逃跑，剩下的一半就會立刻變成雕鴞的晚餐。我憑什麼相信那群膽小如鼠的知更鳥不會臨陣脫逃？"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "因為我會設計一個讓牠們『想逃都逃不掉』的信號，而且——最靠近雕鴞利爪的那個位置，由我來飛。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH3_010",
+    "source_text": "鐵喙盯著灰紋看了整整五秒鐘，隨即緩緩收起了身上的攻擊姿態。「成交。」鐵喙轉過身，重新將目光投向遠方的森林，聲音恢復了商人的冷漠，「但記住，小傢伙，這不是什麼高尚的同盟。這只是兩筆壞帳之間的對沖交易。一旦我發現你的信號失靈，或者那群知更鳥開始潰散，我會第一個拉高高度飛走——絕不回頭。」「這正是我想要的。」灰紋振翅一躍，消失在枝葉間，「準備好你的喉嚨吧，鐵喙。黃昏見。」",
+    "location": {
+      "place_name": "高樹松枝與天空樹冠邊緣",
+      "environment_lighting": "正午直射日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽",
+        "physical_emotional_state": "收起攻擊姿態，轉身遠眺，恢復冷酷商人態度"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "果斷振翅躍起消失於枝葉間"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "成交。但記住，小傢伙，這不是什麼高尚的同盟。這只是兩筆壞帳之間的對沖交易。一旦我發現你的信號失靈，或者那群知更鳥開始潰散，我會第一個拉高高度飛走——絕不回頭。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "鐵喙 (Iron Beak)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "振翅一躍，快速消失在枝葉繁茂的陰影間"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_001",
+    "source_text": "正午的陽光垂直穿過樹冠，在林間落葉上投下斑駁的光點。這是整座森林溫度最高、光線最充足的時刻，也是靜默者視覺最受限、陷入深度睡眠的唯一窗口。但森林裡沒有任何一隻鳥在休息。在白樺樹交錯的枝幹間，一場異常安靜、卻又暗流湧動的集會正在進行。灰紋站在中央一根橫斜的細枝上，下方與周圍聚集了二十多隻不同物種的鳥類——胸口赤紅的旅鶇（知更鳥）、羽冠高聳的藍松鴉、幾隻體型圓滾的五子雀，還有停在最高處、像兩尊黑色石像般俯瞰全局的烏鴉鐵喙與牠的伴侶。",
+    "location": {
+      "place_name": "白樺樹林交錯枝幹區（全鳥類集會）",
+      "environment_lighting": "正午直射光穿透樹冠形成的耀眼斑駁光點"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "站在中央細枝上，冷靜主持集會"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑色羽毛",
+        "physical_emotional_state": "與伴侶像黑色石像般停在最高處俯瞰全局"
+      },
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "羽冠高聳、羽毛藍亮的大型鳥",
+        "outfit_accessories": "高聳藍色羽冠",
+        "physical_emotional_state": "羽毛緊貼，焦慮警惕"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "赤紅胸羽",
+        "physical_emotional_state": "蹲在低處枝椏，高度緊張"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "gaze",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "站在中央橫斜細枝上，環視周圍二十多隻集會鳥類"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_002",
+    "source_text": "「這根本是自殺。」一隻年長的藍松鴉率先打破沉默，牠的羽冠因為焦慮而完全豎起，發出沙啞的警告聲，「我是藍松鴉，我的職責是在發現老鷹時大叫一聲，然後鑽進最密的灌木叢裡。你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許我執行這種指令！」",
+    "location": {
+      "place_name": "白樺樹集會中央枝幹",
+      "environment_lighting": "強烈正午陽光"
+    },
+    "participant_states": [
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "年長藍松鴉",
+        "outfit_accessories": "完全豎起的藍色羽冠",
+        "physical_emotional_state": "羽冠豎起，十分焦慮抗拒"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "安靜等待"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "藍松鴉 (Blue Jay)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫一聲，然後鑽進最密的灌木叢裡。你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許我執行這種指令！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_003",
+    "source_text": "「沒錯，」紅胸蹲在低處的枝椏上，聲音因為過度換氣而顯得尖細，「昨晚啄木鳥死的時候，我們都看到了。只要有一隻鳥衝出去，雕鴞甚至不需要張開翅膀，一爪子就能捏碎牠的胸骨。灰紋，你憑什麼保證我們衝出去的時候，旁邊的傢伙不會在最後一秒煞車逃跑？」",
+    "location": {
+      "place_name": "白樺樹低處枝椏",
+      "environment_lighting": "光點斑駁"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "過度換氣，聲音尖細，充滿疑慮"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "冷靜沉著"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "沒錯，昨晚啄木鳥死的時候，我們都看到了。只要有一隻鳥衝出去，雕鴞甚至不需要張開翅膀，一爪子就能捏碎牠的胸骨。灰紋，你憑什麼保證我們衝出去的時候，旁邊的傢伙不會在最後一秒煞車逃跑？"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_004",
+    "source_text": "「你們說得都對。」灰紋終於開口，聲音清脆、冷靜，像冰塊撞擊在石頭上，「如果我們靠『勇氣』或『信任』去衝鋒，今晚我們全都會死在靜默者的胃袋裡。因為恐懼是寫在我們基因裡的底層代碼，在死亡威脅面前，沒有任何一隻鳥能戰勝自己的本能。」「所以，我們不對抗本能。我們要利用本能。」「而我們山雀，擁有一套全森林最精密的聲學警報系統。當我發出一聲『Chick-a-dee』時，代表附近有輕微干擾；但如果我在後面加上五個急促的『dee-dee-dee-dee-dee』，在場所有物種的聽覺皮層都會在零點一秒內產生強制性的生理反應——心率飆升、肌肉充血、進入最高警戒狀態。這不是你們『決定』要聽我的，而是幾百萬年的演化把這組聲波刻進了你們的耳蝸裡。」",
+    "location": {
+      "place_name": "白樺樹集會中央枝條",
+      "environment_lighting": "正午強光照耀"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "向前跳一步，胸口鼓起，講述演化聲學"
+      },
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "藍松鴉",
+        "outfit_accessories": "藍色羽冠",
+        "physical_emotional_state": "警惕聽講"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "藍松鴉 (Blue Jay)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你們說得都對。如果我們靠『勇氣』或『信任』去衝鋒，今晚我們全都會死在靜默者的胃袋裡。因為恐懼是寫在我們基因裡的底層代碼，在死亡威脅面前，沒有任何一隻鳥能戰勝自己的本能。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "藍松鴉 (Blue Jay)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "所以，我們不對抗本能。我們要利用本能。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "藍松鴉 (Blue Jay)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "當我發出一聲『Chick-a-dee』時，代表附近有輕微干擾；但如果我在後面加上五個急促的『dee-dee-dee-dee-dee』，在場所有物種的聽覺皮層都會在零點一秒內產生強制性的生理反應——心率飆升、肌肉充血、進入最高警戒狀態。這不是你們『決定』要聽我的，而是幾百萬年的演化把這組聲波刻進了你們的耳蝸裡。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_005",
+    "source_text": "「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」紅胸急促地反駁。「如果是平時，是的。」灰紋的瞳孔微微收縮，語氣變得像手術刀一樣精準，「但今天黃昏，我們要修改這組信號的執行參數。我不需要你們去攻擊雕鴞——沒有任何一隻鳥需要碰觸到牠的羽毛。我們要做的，是『同步聲波過載』。」",
+    "location": {
+      "place_name": "白樺樹集會枝椏",
+      "environment_lighting": "正午直射光線"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "急促反駁"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "瞳孔微縮，語氣如手術刀精準"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "如果是平時，是的。但今天黃昏，我們要修改這組信號的執行參數。我不需要你們去攻擊雕鴞——沒有任何一隻鳥需要碰觸到牠的羽毛。我們要做的，是『同步聲波過載』。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_006",
+    "source_text": "灰紋展開雙翅，在空中懸停了半秒，做了一個極具侵略性的俯衝假動作，隨即輕巧地落回樹枝上：「靜默者的耳朵是不對稱的。左耳偏高，右耳偏低。這讓牠在黑暗中能透過聲波抵達兩耳的微秒級時間差，精準算出獵物的位置。這套系統在面對單一目標時是神級的；但在面對三十個同時從不同角度高速移動、並發出高頻噪音的聲源時，它會產生嚴重的『音頻混疊』。聽清楚規則。黃昏太陽完全沉入山脊線的那一刻，靜默者會從老橡樹的樹洞裡鑽出來。那時天色還沒全黑，牠的視覺最差，完全依賴聽覺。我會飛到離牠最近的那根枯枝上，發出五個音節的集結信號。」",
+    "location": {
+      "place_name": "白樺樹空中與枝幹",
+      "environment_lighting": "日光照射"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "展翅空中懸停假動作，講述戰術細節"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "展開雙翅在空中懸停半秒，做出極具侵略性的俯衝假動作後落回樹枝"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "靜默者的耳朵是不對稱的。左耳偏高，右耳偏低。這讓牠在黑暗中能透過聲波抵達兩耳的微秒級時間差，精準算出獵物的位置。這套系統在面對單一目標時是神級的；但在面對三十個同時從不同角度高速移動、並發出高頻噪音的聲源時，它會產生嚴重的『音頻混疊』。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "聽清楚規則。黃昏太陽完全沉入山脊線的那一刻，靜默者會從老橡樹的樹洞裡鑽出來。那時天色還沒全黑，牠的視覺最差，完全依賴聽覺。我會飛到離牠最近的那根枯枝上，發出五個音節的集結信號。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_007",
+    "source_text": "「你飛在最前面？」紅胸不可置信地瞪大眼睛，「牠只要一撲就能抓到你！」「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。這意味著，在最初的三秒鐘裡，你們所有人都是絕對安全的。沒有任何一隻鳥需要當『出頭鳥』，因為那個位置已經被我佔據了。」",
+    "location": {
+      "place_name": "白樺樹枝椏處",
+      "environment_lighting": "陽光透射"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "眼睛不可置信地瞪大"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "冷靜宣佈個人擔當出頭鳥"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你飛在最前面？牠只要一撲就能抓到你！"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。這意味著，在最初的三秒鐘裡，你們所有人都是絕對安全的。沒有任何一隻鳥需要當『出頭鳥』，因為那個位置已經被我佔據了。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_008",
+    "source_text": "「但這三秒鐘就是你們唯一的機會。」灰紋的聲音陡然轉冷，「如果在三秒之內，你們沒有從四面八方同時俯衝、發出最大分貝的尖叫來干擾牠的聽覺，我就會被牠抓走。而一旦我死了，接下來就是一對一的獵殺——紅胸，你胸口那片紅羽毛在黃昏的微光裡最顯眼，你會是第二個；藍松鴉，你的體型最大，你是第三個。反過來，只要在信號響起的瞬間，你們壓制住轉身逃跑的衝動，朝著我的方向俯衝並放聲大叫。三十張嘴同時發出高頻噪音，靜默者的聽覺神經會像被強光直射的眼睛一樣瞬間致盲。牠根本分不清哪個聲音是真、哪個是假，甚至連翅膀都無法正常保持平衡。到那時，單一隻鳥被抓到的機率，會從百分之百驟降到接近於零。」",
+    "location": {
+      "place_name": "白樺樹集會枝幹",
+      "environment_lighting": "正午強光照耀"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "聲音陡然轉冷，嚴厲點明背叛的代價"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "喉嚨滾動，脊椎爬上寒意"
+      },
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "藍松鴉",
+        "outfit_accessories": "藍色羽冠",
+        "physical_emotional_state": "神色緊繃肅穆"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "但這三秒鐘就是你們唯一的機會。如果在三秒之內，你們沒有從四面八方同時俯衝、發出最大分貝的尖叫來干擾牠的聽覺，我就會被牠抓走。而一旦我死了，接下來就是一對一的獵殺——紅胸，你胸口那片紅羽毛在黃昏的微光裡最顯眼，你會是第二個；藍松鴉，你的體型最大，你是第三個。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "反過來，只要在信號響起的瞬間，你們壓制住轉身逃跑的衝動，朝著我的方向俯衝並放聲大叫。三十張嘴同時發出高頻噪音，靜默者的聽覺神經會像被強光直射的眼睛一樣瞬間致盲。牠根本分不清哪個聲音是真、哪個是假，甚至連翅膀都無法正常保持平衡。到那時，單一隻鳥被抓到的機率，會從百分之百驟降到接近於零。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_009",
+    "source_text": "「我還有一個問題。」藍松鴉壓低身體，低聲問道，「我們怎麼知道什麼時候該撤退？萬一牠被逼急了，盲目亂抓怎麼辦？」「看鐵喙。」灰紋抬頭看了一眼高處那兩道漆黑的身影，「烏鴉的視野最廣，高度最高。只要靜默者開始拍打翅膀、試圖拉高高度離開這片林子，鐵喙就會發出一聲長鳴。聽到那聲長鳴，所有人立刻停止鳴叫，垂直鑽入低矮的灌木叢裡。絕不追擊，絕不浪費多餘的卡路里。」",
+    "location": {
+      "place_name": "白樺樹枝椏與最高處烏鴉位置",
+      "environment_lighting": "正午日光"
+    },
+    "participant_states": [
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "藍松鴉",
+        "outfit_accessories": "羽冠",
+        "physical_emotional_state": "壓低身體低聲發問"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "抬頭看向高處鐵喙，冷靜發布撤退協議"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽",
+        "physical_emotional_state": "高處矗立備戰"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "藍松鴉 (Blue Jay)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "我還有一個問題。我們怎麼知道什麼時候該撤退？萬一牠被逼急了，盲目亂抓怎麼辦？"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "藍松鴉 (Blue Jay)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "看鐵喙。烏鴉的視野最廣，高度最高。只要靜默者開始拍打翅膀、試圖拉高高度離開這片林子，鐵喙就會發出一聲長鳴。聽到那聲長鳴，所有人立刻停止鳴叫，垂直鑽入低矮的灌木叢裡。絕不追擊，絕不浪費多餘的卡路里。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH4_010",
+    "source_text": "紅胸低頭看著自己緊扣樹皮的爪子，胸口那顆瘋狂跳動的心臟，第一次在恐懼之外，感受到了一種冰冷的確定性。「五個『dee』音。」紅胸深吸了一口氣，壓低聲音重複了一遍，像是在校準體內的生物鐘，「一秒都不能晚。」「一秒都不能晚。」灰紋抬起頭，望向西方逐漸西沉的太陽。天邊的雲層已經開始染上暗紅色，距離黃昏的獵殺時刻，只剩下不到三個小時。",
+    "location": {
+      "place_name": "白樺樹林與西方雲層邊彩",
+      "environment_lighting": "午後日光開始帶有暗紅晚霞微光"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "深吸一口氣，眼神轉為確定與堅毅"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "凝視西方暗紅雲彩，眼神嚴肅"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "五個『dee』音，一秒都不能晚。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "一秒都不能晚。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_001",
+    "source_text": "太陽的最後一絲橘紅色邊緣沒入西側山脊，森林瞬間被抽乾了溫度，墜入一種近乎墨藍的暮色之中。西側那棵老橡樹的高處，樹洞裡傳來一聲極其輕微的爪子抓撓樹皮的聲響。緊接著，一團龐大、暗褐色的陰影無聲地滑出了樹洞，停在最粗壯的橫枝上。靜默者睜開了雙眼。兩顆巨大的金黃色瞳孔在昏暗的林間亮起。在距離靜默者不到十五公尺的枯枝上，灰紋一動也不動。牠的心率已經飆升到每分鐘九百下。「逃！現在就鑽進樹皮縫隙裡！牠的翼展超過一公尺半，只要振翅兩次就能把你撕成碎片！」灰紋死死壓制住這股逃跑衝動。就是現在。",
+    "location": {
+      "place_name": "西側老橡樹與十五公尺外枯枝",
+      "environment_lighting": "黃昏墨藍色的極致昏暗微光，金黃色眼睛閃亮"
+    },
+    "participant_states": [
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "龐大暗褐色大雕鴞",
+        "outfit_accessories": "巨大金黃色瞳孔，鋸齒降噪翼羽",
+        "physical_emotional_state": "滑出樹洞立於橫枝，金黃雙眼亮起搜尋獵物"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "微型山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "站在十五公尺外枯枝，心率每分鐘九百下，強行壓制逃跑衝動"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "逃！現在就鑽進樹皮縫隙裡！牠的翼展超過一公尺半，只要振翅兩次就能把你撕成碎片！"
+      },
+      {
+        "actor": "靜默者 (The Silent One)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "無聲滑出樹洞停在橫枝上，睜開巨大金黃色瞳孔"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_002",
+    "source_text": "灰紋深吸一口氣，小小的肺葉擴張到極限，胸大肌猛然收縮，對著那片充滿死寂的暮色，爆發出一串清脆、尖銳、彷彿能刺穿耳膜的音節：「Chick-a-dee-dee-dee-dee-dee——！」五個急促的『dee』音，像五顆鋼珠砸在結冰的湖面上。",
+    "location": {
+      "place_name": "枯枝高點",
+      "environment_lighting": "墨藍暮色"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "胸大肌收縮，張嘴爆發最高分貝尖銳警報音"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "Chick-a-dee-dee-dee-dee-dee——！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_003",
+    "source_text": "老橡樹上的靜默者猛然轉頭。那對金黃色的巨眼瞬間縮成兩條細縫，死死鎖定了枯枝上那團只有十幾克重的小小身影。沒有任何前兆，雕鴞的雙腿肌肉猛然發力，巨大的雙翼無聲展開，像一張從天而降的死亡巨網，朝著灰紋所在的枯枝無聲俯衝！死亡正以每秒二十公尺的速度逼近。第一秒。躲在刺柏叢裡的紅胸全身僵硬，「灰紋死定了！」他的本能正在狂吼，「快往反方向飛！趁牠抓著灰紋的時候逃命！」",
+    "location": {
+      "place_name": "老橡樹與枯枝之間的空域",
+      "environment_lighting": "昏暗墨藍"
+    },
+    "participant_states": [
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "大雕鴞",
+        "outfit_accessories": "金黃巨眼細縫，龐大雙翼",
+        "physical_emotional_state": "金黃巨眼鎖定灰紋，雙翼展開無聲急速俯衝"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "刺柏叢中全身僵硬，本能狂吼逃命"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "靜默者 (The Silent One)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙翼無聲展開，以每秒二十公尺速度朝灰紋俯衝捕殺"
+      },
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "Self",
+        "interaction_type": "monologue",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "灰紋死定了！快往反方向飛！趁牠抓著灰紋的時候逃命！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_004",
+    "source_text": "第二秒。是鐵喙。這隻大嘴烏鴉沒有退縮，牠發出一聲撕裂空氣的粗礪嘶吼「嘎——！」，收攏雙翼，像一顆黑色的砲彈從高空垂直俯衝而下，精準地切入了靜默者左側的視野盲區！紅胸閉上眼睛，強行切斷了大腦裡關於恐懼的迴路。「啾——！！」紅胸尖叫著衝出了刺柏叢。緊接著，樹林的每一個角落同時炸開了鍋。藍松鴉發出模仿紅尾鵟的刺耳尖嘯；五子雀像一顆顆灰色子彈從樹幹側面彈射而出；幾十隻麻雀與山雀從灌木叢裡同時升空。",
+    "location": {
+      "place_name": "空域視野盲區與全森林樹冠層",
+      "environment_lighting": "昏暗暮色中無數動態影跡"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑色炮彈般身軀",
+        "physical_emotional_state": "收翅如黑砲彈垂直俯衝，切入盲區發出戰吼"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "赤紅胸羽",
+        "physical_emotional_state": "尖叫衝出刺柏叢"
+      },
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "藍松鴉",
+        "outfit_accessories": "羽冠",
+        "physical_emotional_state": "發出刺耳尖嘯升空"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嘎——！"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "收攏雙翼如黑色砲彈垂直俯衝，切入靜默者左側視野盲區"
+      },
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "啾——！！"
+      },
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "彈射衝出刺柏叢，向空域俯衝"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_005",
+    "source_text": "第三秒。就在靜默者的利爪距離灰紋的尾羽只剩不到半公尺的瞬間，灰紋雙腿一蹬，以一個近乎九十度的急轉彎貼著樹幹滑開。與此同時，三十多張鳥喙在距離雕鴞頭部不到兩公尺的半空中，同時張開到最大極限！「保持距離！兩公尺！絕不靠近利爪半徑！」灰紋一邊在枝椏間高速折返，一邊用最高頻的短音校準著整個陣型的節奏。",
+    "location": {
+      "place_name": "雕鴞頭部周圍兩公尺空域",
+      "environment_lighting": "暮色中狂暴的鳥群動態"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "九十度急轉彎貼樹幹滑開，極速折返指揮"
+      },
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "大雕鴞",
+        "outfit_accessories": "鋒利鋼爪，巨翼",
+        "physical_emotional_state": "聽覺神經被幾十個聲源瞬間轟炸過載，飛行姿態致命失衡"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "靜默者 (The Silent One)",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "雙腿一蹬，以九十度急轉彎貼著樹幹滑開，避開爪擊"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "保持距離！兩公尺！絕不靠近利爪半徑！"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH5_006",
+    "source_text": "靜默者發出一聲低沉而憤怒的嘶鳴，猛地揮動右爪朝空中一抓，卻只抓到了一團冷空氣。恐懼在食物鏈頂端的獵手體內蔓延。靜默者放棄了。牠猛力拍打雙翼，狼狽地拉高高度，朝著森林邊緣的開闊地帶倉皇逃竄。高空之上，一直盤旋在制高點的鐵喙發出一聲低沉、悠長、穿透整座森林的鳴叫：「嘎——嗚——！」撤退信號。半空中那場震耳欲聾的噪音風暴戛然而止。三十多隻鳥同時收攏翅膀，垂直墜入下方濃密的灌木與樹冠陰影中。",
+    "location": {
+      "place_name": "森林邊緣空域與高空制高點",
+      "environment_lighting": "暗藍暮色"
+    },
+    "participant_states": [
+      {
+        "character_id": "靜默者 (The Silent One)",
+        "base_profile": "大雕鴞",
+        "outfit_accessories": "巨翼",
+        "physical_emotional_state": "右爪揮空重心偏移，充滿恐懼狼狽向森林外倉皇逃竄"
+      },
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽",
+        "physical_emotional_state": "高空盤旋，發出穿透性長鳴撤退信號"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "靜默者 (The Silent One)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "揮爪抓空，狂暴拍打雙翼拉高高度仓皇逃離森林"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "嘎——嗚——！"
+      },
+      {
+        "actor": "Noise Alliance",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "三十多隻鳥同時停止鳴叫收籠雙翼，垂直墜入灌木陰影"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH6_001",
+    "source_text": "夜幕徹底降臨，林間的氣溫在短短十分鐘內驟降了三度。當靜默者龐大的黑影徹底消失在森林邊緣的天際線時，演算法的下一個指令立刻在所有鳥類的大腦裡同步啟動：補充能量，否則活不過今晚。刺柏叢裡率先傳來細微的聲響。紅胸從陰影裡鑽了出來，低頭用鳥喙精準地翻開一塊腐爛的樹皮，叼出一條肥碩的蚯蚓，仰起脖子一口吞下。",
+    "location": {
+      "place_name": "刺柏叢與地面腐爛樹皮處",
+      "environment_lighting": "深夜黑暗，僅有微弱星光"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "喘息喘急，翻開樹皮叼吞蚯蚓補充肝醣"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "翻開腐爛樹皮叼出肥碩蚯蚓仰頭吞下"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH6_002",
+    "source_text": "紅胸這才微微偏過頭，看了一眼不遠處正在樹幹上忙碌的灰紋。「剛才最後那一下俯衝，」紅胸吞下第二條蟲子，聲音低沉而沙啞，「你距離牠的左爪不到三十公分。如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」",
+    "location": {
+      "place_name": "樹幹與地面落葉堆",
+      "environment_lighting": "深夜微弱星光"
+    },
+    "participant_states": [
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "吞下蟲子，聲音低沉沙啞"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "倒掛細枝末端，如縫紉機般快速啄食蟲卵"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "剛才最後那一下俯衝，你距離牠的左爪不到三十公分。如果我晚了半秒衝出去，你現在已經在牠的胃裡了。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH6_003",
+    "source_text": "「你不會晚半秒的，紅胸。」灰紋沒有停下進食的動作，聲音含糊卻冷靜，「因為在那一刻，你的大腦已經算清楚了——如果我死了，下一秒你胸口那片紅羽毛就會成為整片森林裡最顯眼的座標。你衝出去不是為了救我，而是為了不讓自己變成排隊名單上的第一個。」紅胸愣了一下，隨即發出一聲極輕的喉音，低頭繼續在泥土裡翻找：「這聽起來真夠冷血的。」「這叫穩定。」灰紋吞下最後一顆蟲卵，輕巧地翻身站回樹枝上，抖了抖羽毛，將體表的空氣層重新鎖住以對抗夜寒，「靠『義氣』維持的同盟，在下次遇到更兇猛的獵手時就會瓦解；但靠『生存算術』綁在一起的規則，只要這片森林還存在一天，它就永遠有效。」",
+    "location": {
+      "place_name": "細枝與地面",
+      "environment_lighting": "夜寒星光"
+    },
+    "participant_states": [
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "吞食蟲卵後翻身站回樹枝，抖動羽毛對抗夜寒"
+      },
+      {
+        "character_id": "紅胸 (Red Breast)",
+        "base_profile": "知更鳥",
+        "outfit_accessories": "鮮紅胸羽",
+        "physical_emotional_state": "低頭繼續翻找泥土"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "你不會晚半秒的，紅胸。因為在那一刻，你的大腦已經算清楚了——如果我死了，下一秒你胸口那片紅羽毛就會成為整片森林裡最顯眼的座標。你衝出去不是為了救我，而是為了不讓自己變成排隊名單上的第一個。"
+      },
+      {
+        "actor": "紅胸 (Red Breast)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這聽起來真夠冷血的。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "紅胸 (Red Breast)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "這叫穩定。靠『義氣』維持的同盟，在下次遇到更兇猛的獵手時就會瓦解；但靠『生存算術』綁在一起的規則，只要這片森林還存在一天，它就永遠有效。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH6_004",
+    "source_text": "高處的冷杉樹梢傳來一陣沉重的振翅聲。大嘴烏鴉鐵喙落在了距離牠們五公尺外的橫枝上，嘴裡銜著一顆剛從地底挖出來的橡實。「剛才那場噪音，消耗了我大約四十卡路里的熱量。」鐵喙用爪子按住橡實，慢條斯理地啄開堅硬的外殼，聲音沙啞地說道，「但根據我的估算，這筆投資的回報率相當不錯。至少在接下來的兩週內，那頭大雕鴞不會再靠近這片領地。」",
+    "location": {
+      "place_name": "五公尺外冷杉橫枝",
+      "environment_lighting": "深夜淡藍星光"
+    },
+    "participant_states": [
+      {
+        "character_id": "鐵喙 (Iron Beak)",
+        "base_profile": "大嘴烏鴉",
+        "outfit_accessories": "黑羽，爪按橡實",
+        "physical_emotional_state": "啄開橡實外殼，神態慢條斯理"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "落在橫枝上，用爪子按住橡實並啄開外殼"
+      },
+      {
+        "actor": "鐵喙 (Iron Beak)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "剛才那場噪音，消耗了我大約四十卡路里的熱量。但根據我的估算，這筆投資的回報率相當不錯。至少在接下來的兩週內，那頭大雕鴞不會再靠近這片領地。"
+      }
+    ]
+  },
+  {
+    "id": "SEG_CH6_005",
+    "source_text": "「兩週後呢？」樹冠另一側的藍松鴉壓低聲音問道，「如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」灰紋抬起頭，望向漆黑一片的夜空。「如果牠回來，或者換成任何其他掠食者，」灰紋轉過身，朝著自己今晚選定的樹皮縫隙跳去，「這片林子裡所有物種的耳蝸，都已經記住了這組頻率。只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」",
+    "location": {
+      "place_name": "樹冠側邊與樹皮縫隙睡窩",
+      "environment_lighting": "深夜安靜漆黑天空與星光"
+    },
+    "participant_states": [
+      {
+        "character_id": "藍松鴉 (Blue Jay)",
+        "base_profile": "藍松鴉",
+        "outfit_accessories": "藍羽冠",
+        "physical_emotional_state": "壓低聲音詢問"
+      },
+      {
+        "character_id": "灰紋 (Gray Stripe)",
+        "base_profile": "山雀",
+        "outfit_accessories": "灰白胸羽",
+        "physical_emotional_state": "跳向樹皮縫隙睡窩，露雙眼於黑暗中，平靜收尾"
+      }
+    ],
+    "interactions": [
+      {
+        "actor": "藍松鴉 (Blue Jay)",
+        "target": "灰紋 (Gray Stripe)",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "如果牠回來，或者換成任何其他掠食者，這片林子裡所有物種的耳蝸，都已經記住了這組頻率。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Noise Alliance",
+        "interaction_type": "dialogue",
+        "lip_sync_state": "active_speaking",
+        "content_or_text": "只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。"
+      },
+      {
+        "actor": "灰紋 (Gray Stripe)",
+        "target": "Environment",
+        "interaction_type": "action",
+        "lip_sync_state": "closed_mouth_narration",
+        "content_or_text": "鑽進樹皮縫隙睡窩，只露出一雙在黑暗中閃亮的眼睛"
+      }
+    ]
+  }
+]

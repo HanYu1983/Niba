@@ -1,0 +1,569 @@
+{
+  "references": [
+    {
+      "id": "REF_GRAY_STRIPE_DAWN_PINES",
+      "type": "character_with_env",
+      "prompt": "A tiny songbird weighing around 10 grams with dark stripes and a distinct grayish-white feather patch on its chest, perched on a frosty branch in a cold dawn pine forest with dim icy blue ambient lighting."
+    },
+    {
+      "id": "REF_SILENT_ONE_OLD_OAK",
+      "type": "character_with_env",
+      "prompt": "A massive adult Eurasian eagle-owl with a 1.5-meter wingspan, sharp serrated feathers, and fierce glowing yellow eyes, perched high in a dark old oak canopy in the chilly dawn."
+    },
+    {
+      "id": "REF_WOODPECKER_TREE_TRUNK",
+      "type": "character_with_env",
+      "prompt": "A medium-sized bird with mottled grey-black feathers, a crimson cap patch, and a long sturdy chisel beak, clinging to a damp mist-shrouded tree trunk."
+    },
+    {
+      "id": "REF_RED_BREAST_JUNIPER",
+      "type": "character_with_env",
+      "prompt": "A small songbird with a vivid reddish-orange breast patch and slender dark legs, crouching deep inside a thick, thorny green juniper bush."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_JUNIPER",
+      "type": "character_with_env",
+      "prompt": "A tiny songbird with a grayish-white chest patch, hidden amongst dry vines and dense thorny juniper branches under dim forest light."
+    },
+    {
+      "id": "REF_IRON_BEAK_TALL_FIR",
+      "type": "character_with_env",
+      "prompt": "A large, heavy black crow with glossy dark plumage and a massive thick beak, perched on a thick fir branch in the northern high forest."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_TALL_FIR",
+      "type": "character_with_env",
+      "prompt": "A small songbird with dark stripes and a grayish-white chest patch, balancing on fine twigs of a tall fir tree under cold morning sun rays."
+    },
+    {
+      "id": "REF_BLUE_JAY_BIRCH_GROVE",
+      "type": "character_with_env",
+      "prompt": "A vibrant songbird with a bright blue crest, white-patterned wings, and a dark collar band, standing on a birch branch in a dense birch tree grove."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_BIRCH_GROVE",
+      "type": "character_with_env",
+      "prompt": "A small songbird with a grayish-white chest patch, standing centrally on a birch tree branch amidst a gathering of forest birds."
+    },
+    {
+      "id": "REF_RED_BREAST_BIRCH_GROVE",
+      "type": "character_with_env",
+      "prompt": "A small songbird with a bright orange-red breast, perched nervously on lower birch branches in the birch grove."
+    },
+    {
+      "id": "REF_IRON_BEAK_BIRCH_GROVE",
+      "type": "character_with_env",
+      "prompt": "A heavy black crow with a massive beak, observing from a high birch treetop against the twilight sky."
+    },
+    {
+      "id": "REF_SILENT_ONE_DUSK_OAK",
+      "type": "character_with_env",
+      "prompt": "A giant Eurasian eagle-owl with intense yellow eyes emerging from a hollow oak tree hollow at dusk under a deep orange and violet sky."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_DEAD_BRANCH",
+      "type": "character_with_env",
+      "prompt": "A tiny songbird with a grayish-white chest patch perched on a high dead branch facing an oak tree in dusk silhouette."
+    },
+    {
+      "id": "REF_RED_BREAST_DUSK_AIR",
+      "type": "character_with_env",
+      "prompt": "A small songbird with an orange-red breast diving through dusk air amidst leaves and sonic reverberation."
+    },
+    {
+      "id": "REF_BLUE_JAY_DUSK_AIR",
+      "type": "character_with_env",
+      "prompt": "A blue crested songbird swooping through dusk air alongside other songbirds in dynamic flight motion."
+    },
+    {
+      "id": "REF_IRON_BEAK_HIGH_AIR",
+      "type": "character_with_env",
+      "prompt": "A large black crow soaring high over the forest canopy at dusk overlooking the surrounding tree tops."
+    },
+    {
+      "id": "REF_RED_BREAST_NIGHT_GROUND",
+      "type": "character_with_env",
+      "prompt": "A small songbird with a red chest standing on damp earth amidst rotten bark and fallen leaves at night."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_NIGHT_TWIG",
+      "type": "character_with_env",
+      "prompt": "A tiny songbird hanging upside down from a night twig, picking tiny insect eggs in cold starlight."
+    },
+    {
+      "id": "REF_IRON_BEAK_NIGHT_FIR",
+      "type": "character_with_env",
+      "prompt": "A heavy black crow perched on a night fir branch, holding an acorn under its claw in starlight."
+    },
+    {
+      "id": "REF_BLUE_JAY_NIGHT_CANOPY",
+      "type": "character_with_env",
+      "prompt": "A blue crested songbird resting near a tree bark crevice in the quiet dark night."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SEG_CH1_001",
+      "prompt": "Extreme close-up shot in a freezing dawn pine forest filled with metallic cold blue ambient light, 35mm cinematic film rendering. A tiny songbird weighing around 10 grams with dark stripes and a distinct grayish-white feather patch on its chest perches tightly on a frosty withered twig. Its chest feathers heave rapidly hundreds of times per minute while its tiny body trembles with intense vigilance. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。\" Frost glimmers on the tree bark, cold mist rising in the freezing morning air, ambient icy wind filling the background audio. Slow static tracking shot, shallow depth of field, high contrast, 4k, 60fps, no subtitles on screen.",
+      "duration": 11,
+      "dialog": "能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DAWN_PINES"
+      ]
+    },
+    {
+      "id": "SEG_CH1_002",
+      "prompt": "Medium close-up shot at the base of a forest canopy with faint dawn light piercing through interlocking branches to cast crisscrossing shadows, 35mm cinematic rendering. Only a tiny songbird with dark stripes and a grayish-white chest patch is in frame. It perches attentively on a slender branch, its sharp eyes darting swiftly from side to side as its calm, analytical mind evaluates wind direction, temperature, branch cover, and predator risks. Keeping its beak tightly closed with no speech, its body remains tense and still. Cold ambient atmospheric breeze and gentle leaf rustles fill the background audio. Static locked-off camera, high crisp detail, shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DAWN_PINES"
+      ]
+    },
+    {
+      "id": "SEG_CH1_003",
+      "prompt": "Low-angle wide shot looking up at the crown of an ancient oak tree fifty meters away against a cold, dark blue dawn sky, 35mm cinematic rendering. A giant adult Eurasian eagle-owl with a 1.5-meter wingspan opens its massive glowing yellow eyes slowly. It smoothly unfolds its giant wings featuring specialized serrated noise-cancelling feather edges and launches into a silent, effortless glide descending from the high canopy. Keeping its beak tightly closed with no sound, its intimidating shadow cuts through the misty air. Ambient silent white noise and subtle cold air currents fill the background audio. Dynamic slow tracking shot following the downward glide, dramatic lighting, 4k, 60fps, no subtitles on screen.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "REF_SILENT_ONE_OLD_OAK"
+      ]
+    },
+    {
+      "id": "SEG_CH1_004",
+      "prompt": "Medium shot on a damp, mossy tree trunk shrouded in morning mist, 35mm cinematic rendering. A medium-sized bird with mottled grey-black feathers, a crimson cap patch, and a long chisel beak clings securely to the wood with sturdy claws. Completely focused and oblivious to danger, it rhythmically pecks into the tree bark with its long, hard chisel-like beak to search for hidden larvae inside the wood fibers. Keeping its beak engaged solely in pecking, hollow wood-tapping sound echoing repeatedly in the damp forest background audio. Gentle camera tilt, shallow depth of field, subtle mist floating, 4k, 60fps, no subtitles on screen.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_WOODPECKER_TREE_TRUNK"
+      ]
+    },
+    {
+      "id": "SEG_CH1_005",
+      "prompt": "Close-up shot in a sheltered withered twig thicket bathed in dim cold blue light, 35mm cinematic rendering. A tiny songbird with dark stripes and a grayish-white chest patch contracts its black pupils into pinpoints as it tracks the swooping predator. It presses its tiny body flat against the branch to remain absolutely silent. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"發出警報意味著暴露自己的座標；獨自衝過去騷擾，等於把十幾克的血肉直接送進那對足以捏碎頭骨的利爪裡。在這個賽局裡，第一名衝出去的永遠是死人。\" Cold shadows drift across its feathers, ambient silent air filling the background audio. Handheld subtle camera quiver, shallow depth of field, dramatic high contrast, 4k, 60fps, no subtitles on screen.",
+      "duration": 21,
+      "dialog": "發出警報意味著暴露自己的座標；獨自衝過去騷擾，等於把十幾克的血肉直接送進那對足以捏碎頭骨的利爪裡。在這個賽局裡，第一名衝出去的永遠是死人。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DAWN_PINES"
+      ]
+    },
+    {
+      "id": "SEG_CH1_006",
+      "prompt": "Dynamic action shot in the mid-section tree trunk extending into icy dawn night air, 35mm cinematic rendering. The giant adult Eurasian eagle-owl plunges silently, its razor-sharp steel claws snapping onto the wood-pecking bird's back in a swift, devastating grip without impact sound. Its massive serrated wings sweep a burst of cold wind, instantly dragging the prey up into the dark night sky. A few grayish-white feathers swirl gently in mid-air before drifting downward. Keeping their beaks closed, soft dull thud and wind gust filling the background audio. Rapid whip-pan motion following the owl's flight into dark shadows, high motion blur detail, 4k, 60fps, no subtitles on screen.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "REF_SILENT_ONE_OLD_OAK",
+        "REF_WOODPECKER_TREE_TRUNK"
+      ]
+    },
+    {
+      "id": "SEG_CH1_007",
+      "prompt": "Medium close-up shot deep inside the canopy shadows of the pine forest, 35mm cinematic rendering. A tiny songbird with dark stripes and a grayish-white chest patch perches motionless in dark pine needles, gazing calmly into the empty night sky where the predator vanished. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；而留在這片林子裡的獵物，又少了一個分擔風險的目標。誰會是下一個？這不是運氣問題，而是機率問題。\" Subtle morning wind sways the pine needles, ambient forest white noise filling the background audio. Slow zoom-in on the bird's steady dark eyes, shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 21,
+      "dialog": "少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；而留在這片林子裡的獵物，又少了一個分擔風險的目標。誰會是下一個？這不是運氣問題，而是機率問題。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DAWN_PINES"
+      ]
+    },
+    {
+      "id": "SEG_CH2_001",
+      "prompt": "Close-up shot deep inside a dense, thorny green juniper bush bathed in dim morning shadows, 35mm cinematic rendering. A small songbird with a vivid reddish-orange breast patch and slender dark legs crouches rigid and motionless. Its rapid heartbeat causes subtle chest tremors while its round eyes stare into the dark foliage. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"別動。只要別動，光線就不會在羽毛上產生位移。\" Sharp juniper needles frame its trembling silhouette, quiet forest atmospheric hum filling the background audio. Static macro framing, shallow depth of field, ultra-crisp focus, 4k, 60fps, no subtitles on screen.",
+      "duration": 8,
+      "dialog": "別動。只要別動，光線就不會在羽毛上產生位移。",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_002",
+      "prompt": "Macro close-up shot inside the shadowed juniper bush, 35mm cinematic rendering. Only the small songbird with a vivid reddish-orange breast is in frame, its slender legs gripping a thorny stem as cold sweat-like moisture glimmers on its feathers. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"「戰」的勝率是零。我的喙連甲蟲硬殼都啄不穿，更別提雕鴞那身厚羽毛。那麼「逃」呢？\" It glances toward the outside foliage gap nervously, ambient soft breeze rustling needles filling the background audio. Subtle handheld micro-shake, high contrast lighting, shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 13,
+      "dialog": "「戰」的勝率是零。我的喙連甲蟲硬殼都啄不穿，更別提雕鴞那身厚羽毛。那麼「逃」呢？",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_003",
+      "prompt": "Two-person shot across a three-meter gap between withered vines and thorny juniper branches, 35mm cinematic rendering. A tiny songbird with a grayish-white chest patch perches calmly on a vine, looking toward the small songbird with an orange-red breast whose tail feathers twitch uncontrollably every two seconds. The tiny songbird speaks calmly with subtle beak movement, speaking aloud in Mandarin: \"你在發抖，紅胸。你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。\" Meanwhile, the orange-breasted songbird keeps its beak tightly closed in fear. Soft light filters through tangled vines, faint wind noise filling the background audio. Over-the-shoulder shot panning slightly, 35mm cinematic look, 4k, 60fps, no subtitles on screen.",
+      "duration": 14,
+      "dialog": "你在發抖，紅胸。你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_004",
+      "prompt": "Medium shot in the tangled juniper bush and surrounding dead vines, 35mm cinematic rendering. The small songbird with the bright orange-red breast twitches nervously and speaks in a rapid, panic-stricken voice with active beak movement, speaking aloud in Mandarin: \"我得離開這片林子，往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——\" Nearby on the vine, the tiny grayish-white songbird keeps its beak tightly closed, watching attentively. Dust particles float in pale light rays, nervous rustling sounds filling the background audio. Shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 16,
+      "dialog": "我得離開這片林子，往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_005",
+      "prompt": "Medium close-up shot on the withered vine, looking toward the distant western old oak tree in the background, 35mm cinematic rendering. The tiny grayish-white songbird speaks with sharp, cold precision, its beak moving naturally as it says in Mandarin: \"然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。\" In the background gap, the orange-breasted songbird keeps its mouth closed, stiffening in horror. Pale sunlight cuts through foggy branches, ambient cold breeze filling the background audio. Steady camera framing with rack focus between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_006",
+      "prompt": "Close-up shot inside the juniper shadow, 35mm cinematic rendering. The small orange-breasted songbird tilts its head desperately, speaking aloud with trembling beak movements in Mandarin: \"你為什麼不逃？你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。\" On the nearby branch, the tiny songbird remains composed with its beak tightly closed. Cold foliage shadows sway, forest ambient white noise filling the background audio. Subtle camera pan, sharp focus on the bird's emotive eye, 4k, 60fps, no subtitles on screen.",
+      "duration": 11,
+      "dialog": "你為什麼不逃？你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_007",
+      "prompt": "Medium shot on the branch ahead of the juniper bush, 35mm cinematic rendering. The tiny songbird with the grayish-white chest patch delivers a clear, rational explanation with steady beak movements, speaking aloud in Mandarin: \"因為算術不允許。我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。\" Beside it, the orange-breasted songbird keeps its beak tightly closed in silent shock. Soft morning sunbeam highlighting floating frost dust, gentle wind hum filling background audio. Slow smooth camera tracking, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "因為算術不允許。我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_008",
+      "prompt": "Close-up shot on the juniper branch, 35mm cinematic rendering. The orange-breasted songbird leans forward incredulously, speaking with an anxious, questioning tone as its beak moves in Mandarin: \"那你打算怎麼辦？難道你要去跟那頭怪物談判？\" The tiny songbird stands firm with its beak tightly closed, staring back with sharp intelligence. Cold foliage shadows sway, forest ambient white noise filling the background audio. Quick push-in camera move, 4k, 60fps, no subtitles on screen.",
+      "duration": 8,
+      "dialog": "那你打算怎麼辦？難道你要去跟那頭怪物談判？",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_009",
+      "prompt": "Medium shot looking up from the juniper branch toward a high shadow corridor above, 35mm cinematic rendering. The tiny songbird with dark stripes and a grayish-white chest patch turns its gaze toward the high northern canopy, speaking with firm, resolute conviction with active lip movement in Mandarin: \"不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。\" The orange-breasted songbird behind keeps its beak tightly closed in awe. High canopy shadows looming above, breeze whistling through upper boughs filling the background audio. Slow tilt-up camera movement, high contrast cinematic look, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH3_001",
+      "prompt": "Medium close-up shot on a thick fir branch in the northern high forest, 35mm cinematic rendering. A large heavy black crow with glossy feathers and a massive beak holds an acorn under its powerful claw, speaking in a deep, gravelly voice with active beak movements in Mandarin: \"別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。如果你是來向我討要橡實的，我建議你現在就飛走，免得浪費我們彼此的基礎代謝率。\" A tiny grayish-white songbird landing on a nearby fine twig keeps its beak tightly closed. Cold morning sunlight filtering through dense fir needles, pine branch creaking filling the background audio. Low-angle tracking shot, crisp detail, 4k, 60fps, no subtitles on screen.",
+      "duration": 19,
+      "dialog": "別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。如果你是來向我討要橡實的，我建議你現在就飛走，免得浪費我們彼此的基礎代謝率。",
+      "ref_ids": [
+        "REF_IRON_BEAK_TALL_FIR",
+        "REF_GRAY_STRIPE_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_002",
+      "prompt": "Medium shot across the fir branch gap, 35mm cinematic rendering. The tiny songbird speaks calmly with natural beak movement in Mandarin: \"我不是來討食物的，鐵喙。我是來幫你止損的。\" Immediately after, the heavy black crow snorts disdainfully and speaks aloud with sharp beak movement in Mandarin: \"止損？昨晚死的是啄木鳥。今天早上這片林子裡少了一張搶蟲子的嘴，對我來說是淨收益。\" Both show realistic lip-sync during speech. Cold morning rays illuminating frost, wind blowing through pine boughs filling the background audio. Dynamic shot panning between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 19,
+      "dialog": "我不是來討食物的，鐵喙。我是來幫你止損的。止損？昨晚死的是啄木鳥。今天早上這片林子裡少了一張搶蟲子的嘴，對我來說是淨收益。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_TALL_FIR",
+        "REF_IRON_BEAK_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_003",
+      "prompt": "Close-up shot on the tiny songbird perched two meters away on a slender fir twig, 35mm cinematic rendering. The tiny songbird with the grayish-white chest patch delivers a rapid mathematical breakdown with steady beak movement, speaking aloud in Mandarin: \"那只是短期帳面盈利。我們來算一筆長遠的帳。靜默者是一隻體重超過一公斤半的成年大雕鴞。牠每天需要攝取至少一百五十克的肉類才能維持體溫。昨晚那隻啄木鳥大約七十克，扣除羽毛和消化不了的骨頭，靜默者昨晚最多只攝取了五十克。這意味著，今晚太陽下山後，牠的胃袋還有整整一百克的缺口。\" On the thick branch behind, the heavy black crow keeps its beak closed, listening intently. Frost particles glistening on pine needles, crisp icy air filling the background audio. Shallow depth of field, steady focus tracking, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "那只是短期帳面盈利。我們來算一筆長遠的帳。靜默者是一隻體重超過一公斤半的成年大雕鴞。牠每天需要攝取至少一百五十克的肉類才能維持體溫。昨晚那隻啄木鳥大約七十克，扣除羽毛和消化不了的骨頭，靜默者昨晚最多只攝取了五十克。這意味著，今晚太陽下山後，牠的胃袋還有整整一百克的缺口。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_TALL_FIR",
+        "REF_IRON_BEAK_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_004",
+      "prompt": "Two-shot on the high fir branch near the trunk, 35mm cinematic rendering. First, the heavy black crow presses its body against the dark trunk bark, speaking confidently with beak movement in Mandarin: \"林子裡還有十幾隻知更鳥、麻雀和藍松鴉。等牠把你們這些小體型的零食吃光，自然會飛去別的領地。在此之前，我只要待在高樹區，把身體緊貼著樹幹，牠在夜色裡根本分辨不出我和樹皮的輪廓。\" The tiny songbird responds immediately with active beak movement in Mandarin: \"說得沒錯。在接下來的五天裡，你的存活率高達百分之九十五。但五天之後呢？當我們這些『零食』被清空，整片森林裡只剩下你——一隻體重超過五百克、肉質厚實、而且無法鑽進細小灌木叢的肥美目標。\" Clear vocal turns for each speaker. Deep fir shadows, pine needle rustling filling the background audio. Cinematic framing, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "林子裡還有十幾隻知更鳥、麻雀和藍松鴉。等牠把你們這些小體型的零食吃光，自然會飛去別的領地。在此之前，我只要待在高樹區，把身體緊貼著樹幹，牠在夜色裡根本分辨不出我和樹皮的輪廓。說得沒錯。在接下來的五天裡，你的存活率高達百分之九十五。但五天之後呢？當我們這些『零食』被清空，整片森林裡只剩下你——一隻體重超過五百克、肉質厚實、而且無法鑽進細小灌木叢的肥美目標。",
+      "ref_ids": [
+        "REF_IRON_BEAK_TALL_FIR",
+        "REF_GRAY_STRIPE_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_005",
+      "prompt": "Medium close-up shot near a newly built stick-and-mud nest in a high fir fork, 35mm cinematic rendering. First, the black crow snarls defensively with beak movement in Mandarin: \"即使到那時候，我也可以選擇棄巢遷徙。飛過北邊的山脊，那裡有另一片松林。\" The tiny songbird steps closer on a branch, revealing the crow's nest, speaking calmly with active beak movement in Mandarin: \"棄巢？你以為我沒看見你這兩天在忙什麼嗎？你每天往返溪邊七趟，銜回濕泥和枯枝，築在最高那棵冷杉的樹杈上。你的伴侶體內的卵殼已經開始鈣化了，最多再過四天就會產卵。\" Fresh damp mud glimmers on the nest twigs, cold high-altitude breeze filling the background audio. Smooth push-in tracking shot, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "即使到那時候，我也可以選擇棄巢遷徙。飛過北邊的山脊，那裡有另一片松林。棄巢？你以為我沒看見你這兩天在忙什麼嗎？你每天往返溪邊七趟，銜回濕泥和枯枝，築在最高那棵冷杉的樹杈上。你的伴侶體內的卵殼已經開始鈣化了，最多再過四天就會產卵。",
+      "ref_ids": [
+        "REF_IRON_BEAK_TALL_FIR",
+        "REF_GRAY_STRIPE_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_006",
+      "prompt": "Close-up shot of the tiny songbird on the fir twig, with the nest in shallow background blur, 35mm cinematic rendering. The tiny songbird with the grayish-white chest patch delivers a piercing truth with firm beak movement, speaking aloud in Mandarin: \"一旦產卵，你們就失去了遷徙的能力。一整窩未孵化的蛋，加上孵蛋時無法移動的雌鳥——在靜默者眼裡，這不是一個巢穴，而是一份擺在餐盤上、不會逃跑的蛋白質大餐。如果你現在選擇當旁觀者，五天後，你今年的基因延續率就是百分之零。\" The heavy black crow stiffens beside the nest, its beak tightly closed in grim silence. Wind whistling around fir needles filling background audio. Dramatic low-angle camera, high crisp detail, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "一旦產卵，你們就失去了遷徙的能力。一整窩未孵化的蛋，加上孵蛋時無法移動的雌鳥——在靜默者眼裡，這不是一個巢穴，而是一份擺在餐盤上、不會逃跑的蛋白質大餐。如果你現在選擇當旁觀者，五天後，你今年的基因延續率就是百分之零。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_TALL_FIR",
+        "REF_IRON_BEAK_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_007",
+      "prompt": "Medium shot on the high fir branch as dark shadow clouds pass over, 35mm cinematic rendering. The heavy black crow paces back and forth along the branch, speaking harshly with rapid, aggressive beak movement in Mandarin: \"就算你算得都對，去騷擾一隻大雕鴞需要消耗多少卡路里？俯衝、急停、閃避利爪，我的心率會飆升到極限，這會耗光我今天早上吃下去的所有脂肪。更何況——誰當第一個？你這麼懂算術，應該很清楚什麼叫『出頭鳥』。第一個飛進雕鴞視野裡的傢伙，會承受牠百分之百的注意力。你憑什麼認為，我會拿自己五百克的命，去替你們這群十幾克的小東西擋爪子？\" The tiny songbird keeps its beak closed, standing unphased. Shadows deepening, high wind creaking fir branches filling background audio. Dynamic handheld camera movement, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "就算你算得都對，去騷擾一隻大雕鴞需要消耗多少卡路里？俯衝、急停、閃避利爪，我的心率會飆升到極限，這會耗光我今天早上吃下去的所有脂肪。更何況——誰當第一個？你這麼懂算術，應該很清楚什麼叫『出頭鳥』。第一個飛進雕鴞視野裡的傢伙，會承受牠百分之百的注意力。你憑什麼認為，我會拿自己五百克的命，去替你們這群十幾克的小東西擋爪子？",
+      "ref_ids": [
+        "REF_IRON_BEAK_TALL_FIR",
+        "REF_GRAY_STRIPE_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_008",
+      "prompt": "Medium close-up shot facing toward the distant western oak forest, 35mm cinematic rendering. The tiny songbird turns its head toward the oak, speaking calmly with clear beak movement in Mandarin: \"我沒打算讓你當第一個。也沒有人需要當第一個。\" The black crow interjects with open beak in Mandarin: \"什麼意思？\" The tiny songbird continues with steady speech in Mandarin: \"雕鴞之所以無敵，是因為牠在黑暗中擁有無聲飛行的能力，以及那對不對稱的耳朵——左耳偏高、右耳偏低，能讓牠在零點零一秒內精準鎖定獵物的三維座標。但這套精密的聲學雷達，有一個致命的物理缺陷：它只能處理單一聲源。\" Each bird speaks with active lip-sync during their dialogue. Distant forest misty background, cold wind hum filling background audio. Rack focus pan between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "我沒打算讓你當第一個。也沒有人需要當第一個。什麼意思？雕鴞之所以無敵，是因為牠在黑暗中擁有無聲飛行的能力，以及那對不對稱的耳朵——左耳偏高、右耳偏低，能讓牠在零點零一秒內精準鎖定獵物的三維座標。但這套精密的聲學雷達，有一個致命的物理缺陷：它只能處理單一聲源。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_TALL_FIR",
+        "REF_IRON_BEAK_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_009",
+      "prompt": "Close-up shot of the tiny songbird on the fir twig, bathed in bright morning sunlight, 35mm cinematic rendering. The tiny songbird with dark stripes and a grayish-white chest patch articulates its strategic plan with sharp beak movement, speaking aloud in Mandarin: \"如果只有一隻鳥在叫，牠能閉著眼睛抓到你。但如果我們把這片林子裡所有不同種族的鳥——山雀、知更鳥、藍松鴉、還有你們烏鴉——全部集中在同一秒升空。三十張嘴同時在牠耳邊發出最高分貝的高頻雜音，三十雙翅膀同時在牠的視野盲區裡製造氣流亂流。牠的聽覺神經會瞬間過載，大腦的座標運算會徹底崩潰。聽起來很美妙，但這是一個典型的信任死局。只要有一半的鳥在最後一秒因為恐懼而轉頭逃跑，剩下的一半就會立刻變成雕鴞的晚餐。我憑什麼相信那群膽小如鼠的知更鳥不會臨陣脫逃？因為我會設計一個讓牠們『想逃都逃不掉』的信號，而且——最靠近雕鴞利爪的那個位置，由我來飛。\" The heavy black crow beside keeps its beak closed, eyes widening in shock. Sunbeams cutting through pine fog, icy wind whistling filling background audio. Slow orbital camera tracking, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "如果只有一隻鳥在叫，牠能閉著眼睛抓到你。但如果我們把這片林子裡所有不同種族的鳥——山雀、知更鳥、藍松鴉、還有你們烏鴉——全部集中在同一秒升空。三十張嘴同時在牠耳邊發出最高分貝的高頻雜音，三十雙翅膀同時在牠的視野盲區裡製造氣流亂流。牠的聽覺神經會瞬間過載，大腦的座標運算會徹底崩潰。聽起來很美妙，但這是一個典型的信任死局。只要有一半的鳥在最後一秒因為恐懼而轉頭逃跑，剩下的一半就會立刻變成雕鴞的晚餐。我憑什麼相信那群膽小如鼠的知更鳥不會臨陣脫逃？因為我會設計一個讓牠們『想逃都逃不掉』的信號，而且——最靠近雕鴞利爪的那個位置，由我來飛。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_TALL_FIR",
+        "REF_IRON_BEAK_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH3_010",
+      "prompt": "Medium two-shot on the high fir branch under dark green pine foliage, 35mm cinematic rendering. The heavy black crow tilts its head and speaks in a low, resonant gravelly voice with active beak movement in Mandarin: \"成交。但記住，小傢伙，這不是什麼高尚的同盟。這只是兩筆壞帳之間的對沖交易。一旦我發現你的信號失靈，或者那群知更鳥開始潰散，我會第一個拉高高度飛走——絕不回頭。\" The tiny songbird replies with clear beak movement in Mandarin: \"這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。\" Both demonstrate realistic lip-sync during speech. Pine branches swaying in the wind, rustling needles filling background audio. Slow cinematic dolly-out camera, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "成交。但記住，小傢伙，這不是什麼高尚的同盟。這只是兩筆壞帳之間的對沖交易。一旦我發現你的信號失靈，或者那群知更鳥開始潰散，我會第一個拉高高度飛走——絕不回頭。這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。",
+      "ref_ids": [
+        "REF_IRON_BEAK_TALL_FIR",
+        "REF_GRAY_STRIPE_TALL_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH4_001",
+      "prompt": "Wide shot of a dense birch tree grove with pale white bark and intertwined branches under dim afternoon light, 35mm cinematic rendering. Dozens of forest birds of various species—small tits, red-breasted songbirds, blue crested songbirds, and a heavy black crow perched on top—gather quietly across different branch heights. The tiny songbird with a grayish-white chest patch stands on a central birch branch. Keeping all beaks tightly closed in tense anticipation, cold mist floating through pale birch trunks, ambient forest leaf rustle and soft wind filling background audio. Slow sweeping camera pan across the bird assembly, high artistic detail, 4k, 60fps, no subtitles on screen.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_BIRCH_GROVE",
+        "REF_IRON_BEAK_BIRCH_GROVE",
+        "REF_BLUE_JAY_BIRCH_GROVE",
+        "REF_RED_BREAST_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_002",
+      "prompt": "Medium close-up shot on a central birch branch, 35mm cinematic rendering. A vibrant songbird with a bright blue crest flutters its wings in agitation, speaking loudly with energetic beak movement in Mandarin: \"這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫一聲，然後鑽進最密的灌木叢裡。你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許我執行這種指令！\" The tiny grayish-white songbird opposite keeps its beak tightly closed, watching calmly. Birch leaf shadows swaying, excited flutter sounds filling background audio. Handheld camera motion, 4k, 60fps, no subtitles on screen.",
+      "duration": 23,
+      "dialog": "這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫一聲，然後鑽進最密的灌木叢裡。你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許我執行這種指令！",
+      "ref_ids": [
+        "REF_BLUE_JAY_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_003",
+      "prompt": "Medium shot on lower birch twigs, 35mm cinematic rendering. The small orange-breasted songbird shivers nervously on a lower birch branch and speaks with trembling beak movement in Mandarin: \"沒錯，昨晚啄木鳥死的時候，我們都看到了。只要有一隻鳥衝出去，雕鴞甚至不需要張開翅膀，一爪子就能捏碎牠的胸骨。灰紋，你憑什麼保證我們衝出去的時候，旁邊的傢伙不會在最後一秒煞車逃跑？\" Surrounding birds remain silent with beaks closed. Pale afternoon fog swirling around white birch trunks, atmospheric wind noise filling background audio. Focus pan between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "沒錯，昨晚啄木鳥死的時候，我們都看到了。只要有一隻鳥衝出去，雕鴞甚至不需要張開翅膀，一爪子就能捏碎牠的胸骨。灰紋，你憑什麼保證我們衝出去的時候，旁邊的傢伙不會在最後一秒煞車逃跑？",
+      "ref_ids": [
+        "REF_RED_BREAST_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_004",
+      "prompt": "Medium shot from the central birch branch looking across the assembled birds, 35mm cinematic rendering. The tiny songbird with dark stripes and a grayish-white chest patch addresses the crowd with authoritative composure, its beak moving naturally as it speaks in Mandarin: \"你們說得都對。如果我們靠『勇氣』或『信任』去衝鋒，今晚我們全都會死在靜默者的胃袋裡。因為恐懼是寫在我們基因裡的底層代碼，在死亡威脅面前，沒有任何一隻鳥能戰勝自己的本能。所以，我們不對抗本能。我們要利用本能。當我發出一聲『Chick-a-dee』時，代表附近有輕微干擾；但如果我在後面加上五個急促的『dee-dee-dee-dee-dee』，在場所有物種的聽覺皮層都會在零點一秒內產生強制性的生理反應——心率飆升、肌肉充血、進入最高警戒狀態。這不是你們『決定』要聽我的，而是幾百萬年的演化把這組聲波刻進了你們的耳蝸裡。\" The blue crested songbird and other birds keep beaks closed, transfixed. Pale light filtering through birch twigs, quiet wind filling background audio. Smooth orbital camera motion, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "你們說得都對。如果我們靠『勇氣』或『信任』去衝鋒，今晚我們全都會死在靜默者的胃袋裡。因為恐懼是寫在我們基因裡的底層代碼，在死亡威脅面前，沒有任何一隻鳥能戰勝自己的本能。所以，我們不對抗本能。我們要利用本能。當我發出一聲『Chick-a-dee』時，代表附近有輕微干擾；但如果我在後面加上五個急促的『dee-dee-dee-dee-dee』，在場所有物種的聽覺皮層都會在零點一秒內產生強制性的生理反應——心率飆升、肌肉充血、進入最高警戒狀態。這不是你們『決定』要聽我的，而是幾百萬年的演化把這組聲波刻進了你們的耳蝸裡。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_BIRCH_GROVE",
+        "REF_BLUE_JAY_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_005",
+      "prompt": "Close-up two-shot on birch branches, 35mm cinematic rendering. The orange-breasted songbird blurts out with frantic beak movement in Mandarin: \"就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！\" The tiny songbird responds immediately with clear, firm beak movement in Mandarin: \"如果是平時，是的。但今天黃昏，我們要修改這組信號的執行參數。我不需要你們去攻擊雕鴞——沒有任何一隻鳥需要碰觸到牠的羽毛。我們要做的，是『同步聲波過載』。\" Both exhibit precise dialogue lip-sync. Birch bark textures crisp, light wind noise filling background audio. Shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！如果是平時，是的。但今天黃昏，我們要修改這組信號的執行參數。我不需要你們去攻擊雕鴞——沒有任何一隻鳥需要碰觸到牠的羽毛。我們要做的，是『同步聲波過載』。",
+      "ref_ids": [
+        "REF_RED_BREAST_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_006",
+      "prompt": "Low-angle medium shot of the tiny songbird on the main birch branch against the darkening twilight sky, 35mm cinematic rendering. The tiny songbird delivers its acoustic battle blueprint with resolute beak movement, speaking in Mandarin: \"靜默者的耳朵是不對稱的。左耳偏高，右耳偏低。這讓牠在黑暗中能透過聲波抵達兩耳的微秒級時間差，精準算出獵物的位置。這套系統在面對單一目標時是神級的；但在面對三十個同時從不同角度高速移動、並發出高頻噪音的聲源時，它會產生嚴重的『音頻混疊』。聽清楚規則。黃昏太陽完全沉入山脊線的那一刻，靜默者會從老橡樹的樹洞裡鑽出來。那時天色還沒全黑，牠的視覺最差，完全依賴聽覺。我會飛到離牠最近的那根枯枝上，發出五個音節的集結信號。\" Orange dusk sky glowing through white birch leaves, breeze rustling leaves filling background audio. Slow tilt-up cinematic camera movement, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "靜默者的耳朵是不對稱的。左耳偏高，右耳偏低。這讓牠在黑暗中能透過聲波抵達兩耳的微秒級時間差，精準算出獵物的位置。這套系統在面對單一目標時是神級的；但在面對三十個同時從不同角度高速移動、並發出高頻噪音的聲源時，它會產生嚴重的『音頻混疊』。聽清楚規則。黃昏太陽完全沉入山脊線的那一刻，靜默者會從老橡樹的樹洞裡鑽出來。那時天色還沒全黑，牠的視覺最差，完全依賴聽覺。我會飛到離牠最近的那根枯枝上，發出五個音節的集結信號。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_007",
+      "prompt": "Medium close-up shot on birch twigs, 35mm cinematic rendering. The orange-breasted songbird exclaims in shock with wide open beak in Mandarin: \"你飛在最前面？牠只要一撲就能抓到你！\" The tiny grayish-white songbird replies with absolute calmness, its beak moving naturally in Mandarin: \"只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。這意味著，在最初的三秒鐘裡，你們所有人都是絕對安全的。沒有任何一隻鳥需要當『出頭鳥』，因為那個位置已經被我佔據了。\" Clear lip-sync for both turns. Twilight orange light hitting bird feathers, quiet forest ambiance filling background audio. Dynamic rack focus camera, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "你飛在最前面？牠只要一撲就能抓到你！只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。這意味著，在最初的三秒鐘裡，你們所有人都是絕對安全的。沒有任何一隻鳥需要當『出頭鳥』，因為那個位置已經被我佔據了。",
+      "ref_ids": [
+        "REF_RED_BREAST_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_008",
+      "prompt": "Wide angle shot across the assembled forest birds in the birch grove, 35mm cinematic rendering. The tiny songbird points its wing toward the orange-breasted and blue crested birds, speaking forcefully with steady beak movement in Mandarin: \"但這三秒鐘就是你們唯一的機會。如果在三秒之內，你們沒有從四面八方同時俯衝、發出最大分貝的尖叫來干擾牠的聽覺，我就會被牠抓走。而一旦我死了，接下來就是一對一的獵殺——紅胸，你胸口那片紅羽毛在黃昏的微光裡最顯眼，你會是第二個；藍松鴉，你的體型最大，你是第三個。反過來，只要在信號響起的瞬間，你們壓制住轉身逃跑的衝動，朝著我的方向俯衝並放聲大叫。三十張嘴同時發出高頻噪音，靜默者的聽覺神經會像被強光直射的眼睛一樣瞬間致盲。牠根本分不清哪個聲音是真、哪個是假，甚至連翅膀都無法正常保持平衡。到那時，單一隻鳥被抓到的機率，會從百分之百驟降到接近於零。\" The orange-breasted bird and blue crested bird keep beaks closed, held in intense suspense. Purple dusk sky glowing in background, heavy wind gust filling background audio. Slow tracking sweep camera, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "但這三秒鐘就是你們唯一的機會。如果在三秒之內，你們沒有從四面八方同時俯衝、發出最大分貝的尖叫來干擾牠的聽覺，我就會被牠抓走。而一旦我死了，接下來就是一對一的獵殺——紅胸，你胸口那片紅羽毛在黃昏的微光裡最顯眼，你會是第二個；藍松鴉，你的體型最大，你是第三個。反過來，只要在信號響起的瞬間，你們壓制住轉身逃跑的衝動，朝著我的方向俯衝並放聲大叫。三十張嘴同時發出高頻噪音，靜默者的聽覺神經會像被強光直射的眼睛一樣瞬間致盲。牠根本分不清哪個聲音是真、哪個是假，甚至連翅膀都無法正常保持平衡。到那時，單一隻鳥被抓到的機率，會從百分之百驟降到接近於零。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_BIRCH_GROVE",
+        "REF_RED_BREAST_BIRCH_GROVE",
+        "REF_BLUE_JAY_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_009",
+      "prompt": "Medium shot looking up toward the heavy black crow at the top of the birch canopy, 35mm cinematic rendering. The blue crested songbird asks with open beak movement in Mandarin: \"我還有一個問題。我們怎麼知道什麼時候該撤退？萬一牠被逼急了，盲目亂抓怎麼辦？\" The tiny songbird glances up at the crow and answers with clear beak movement in Mandarin: \"看鐵喙。烏鴉的視野最廣，高度最高。只要靜默者開始拍打翅膀、試圖拉高高度離開這片林子，鐵喙就會發出一聲長鳴。聽到那聲長鳴，所有人立刻停止鳴叫，垂直鑽入低矮的灌木叢裡。絕不追擊，絕不浪費多餘的卡路里。\" High crow silhouette against twilight sky, wind howling filling background audio. Tilt-up camera motion, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "我還有一個問題。我們怎麼知道什麼時候該撤退？萬一牠被逼急了，盲目亂抓怎麼辦？看鐵喙。烏鴉的視野最廣，高度最高。只要靜默者開始拍打翅膀、試圖拉高高度離開這片林子，鐵喙就會發出一聲長鳴。聽到那聲長鳴，所有人立刻停止鳴叫，垂直鑽入低矮的灌木叢裡。絕不追擊，絕不浪費多餘的卡路里。",
+      "ref_ids": [
+        "REF_BLUE_JAY_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE",
+        "REF_IRON_BEAK_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH4_010",
+      "prompt": "Extreme close-up two-shot of the small orange-breasted songbird and tiny songbird facing each other as dusk clouds turn deep magenta along the western ridge line, 35mm cinematic rendering. The orange-breasted songbird speaks with serious beak movement, speaking aloud in Mandarin: \"五個『dee』音，一秒都不能晚。\" The tiny songbird nods firmly and answers with matching beak movement in Mandarin: \"一秒都不能晚。\" Both show precise dialogue lip-sync. Deep dusk glow casting dramatic rim light on feathers, atmospheric wind whistle filling background audio. Static tight shot, 4k, 60fps, no subtitles on screen.",
+      "duration": 8,
+      "dialog": "五個『dee』音，一秒都不能晚。一秒都不能晚。",
+      "ref_ids": [
+        "REF_RED_BREAST_BIRCH_GROVE",
+        "REF_GRAY_STRIPE_BIRCH_GROVE"
+      ]
+    },
+    {
+      "id": "SEG_CH5_001",
+      "prompt": "Wide shot across a fifteen-meter gap between a high dead branch and the western old oak tree under dusk twilight, 35mm cinematic rendering. The giant adult Eurasian eagle-owl emerges from its tree hollow with glowing yellow eyes. On the dead branch, the tiny songbird stands exposed. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"逃！現在就鑽進樹皮縫隙裡！牠的翼展超過一公尺半，只要振翅兩次就能把你撕成碎片！\" Cold wind whipping dead twigs, ambient dusk wind filling background audio. Dramatic split-screen composition, high motion tension, 4k, 60fps, no subtitles on screen.",
+      "duration": 13,
+      "dialog": "逃！現在就鑽進樹皮縫隙裡！牠的翼展超過一公尺半，只要振翅兩次就能把你撕成碎片！",
+      "ref_ids": [
+        "REF_SILENT_ONE_DUSK_OAK",
+        "REF_GRAY_STRIPE_DEAD_BRANCH"
+      ]
+    },
+    {
+      "id": "SEG_CH5_002",
+      "prompt": "Extreme close-up shot of the tiny songbird on the high dead twig under dark dusk sky, 35mm cinematic rendering. Throwing its head back, its beak opens wide and vibrates violently as it lets out a ferocious high-pitched distress call, shouting aloud: \"Chick-a-dee-dee-dee-dee-dee——！\" Its throat muscles strain wildly under intense illumination from twilight rim light. High-frequency bird screech echoing dramatically filling background audio. Rapid push-in camera shot, high contrast lighting, 4k, 60fps, no subtitles on screen.",
+      "duration": 10,
+      "dialog": "Chick-a-dee-dee-dee-dee-dee——！",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DEAD_BRANCH"
+      ]
+    },
+    {
+      "id": "SEG_CH5_003",
+      "prompt": "Dynamic action shot in the air space between the oak tree and dead branch, 35mm cinematic rendering. The giant eagle-owl swoops downwards with talons outstretched toward the tiny songbird. In the nearby canopy gap, the small orange-breasted songbird panics. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"灰紋死定了！快往反方向飛！趁牠抓著灰紋的時候逃命！\" Shadow of giant wings engulfing light, rushing wind gust filling background audio. Rapid tracking shot following the owl's plunge, 4k, 60fps, no subtitles on screen.",
+      "duration": 9,
+      "dialog": "灰紋死定了！快往反方向飛！趁牠抓著灰紋的時候逃命！",
+      "ref_ids": [
+        "REF_SILENT_ONE_DUSK_OAK",
+        "REF_RED_BREAST_DUSK_AIR"
+      ]
+    },
+    {
+      "id": "SEG_CH5_004",
+      "prompt": "Wide aerial shot of the entire forest canopy bursting into chaos under purple dusk sky, 35mm cinematic rendering. From thirty different angles, dozens of songbirds, robins, blue crested songbirds, and the heavy black crow dive simultaneously toward the owl. The black crow opens its massive beak shouting aloud: \"嘎——！\" while surrounding songbirds open their beaks screaming aloud: \"啾——！！\" Thousands of acoustic sound waves visibly reverberate through misty air. Deafening synchronized mobbing screech noise filling background audio. Dynamic sweeping camera swirl, high motion blur, 4k, 60fps, no subtitles on screen.",
+      "duration": 4,
+      "dialog": "嘎——！啾——！！",
+      "ref_ids": [
+        "REF_IRON_BEAK_HIGH_AIR",
+        "REF_RED_BREAST_DUSK_AIR",
+        "REF_BLUE_JAY_DUSK_AIR"
+      ]
+    },
+    {
+      "id": "SEG_CH5_005",
+      "prompt": "Close-up action shot within a two-meter sphere around the owl's head in mid-air, 35mm cinematic rendering. The giant eagle-owl shakes its head in complete auditory overload, its yellow eyes wide in disorientation as birds dart everywhere. The tiny songbird swoops past, shouting aloud with open beak in Mandarin: \"保持距離！兩公尺！絕不靠近利爪半徑！\" Feather turbulence and sonic overload visual ripples distorting air, chaotic shrieking chorus filling background audio. Rapid handheld tracking motion, 4k, 60fps, no subtitles on screen.",
+      "duration": 7,
+      "dialog": "保持距離！兩公尺！絕不靠近利爪半徑！",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_DEAD_BRANCH",
+        "REF_SILENT_ONE_DUSK_OAK"
+      ]
+    },
+    {
+      "id": "SEG_CH5_006",
+      "prompt": "Wide shot at the forest edge against the high dusk sky, 35mm cinematic rendering. Flapping its giant wings frantically, the disoriented giant eagle-owl retreats into high airspace, abandoning the forest. Perched at the highest treetop, the heavy black crow throws its head back and lets out a long, resonant signal caw, shouting aloud in Mandarin: \"嘎——嗚——！\" Immediately, all diving birds drop vertically into low bushes. Owl wingbeats fading and crow echo filling background audio. High-angle cinematic crane shot, 4k, 60fps, no subtitles on screen.",
+      "duration": 4,
+      "dialog": "嘎——嗚——！",
+      "ref_ids": [
+        "REF_SILENT_ONE_DUSK_OAK",
+        "REF_IRON_BEAK_HIGH_AIR"
+      ]
+    },
+    {
+      "id": "SEG_CH6_001",
+      "prompt": "Medium close-up shot deep inside a night juniper bush near damp ground covered in rotten bark and fallen leaves, 35mm cinematic rendering. Only the small orange-breasted songbird is in frame, panting heavily with subtle feather tremors after the intense retreat. Keeping its beak tightly closed with no speech, cold starlight filtering through dark foliage, quiet night wind filling background audio. Static locked-off camera, shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "REF_RED_BREAST_NIGHT_GROUND"
+      ]
+    },
+    {
+      "id": "SEG_CH6_002",
+      "prompt": "Two-shot on a damp tree trunk and ground leaf pile in night starlight, 35mm cinematic rendering. The orange-breasted songbird swallows an insect and speaks in a low, husky voice with active beak movement in Mandarin: \"剛才最後那一下俯衝，你距離牠的左爪不到三十公分。如果我晚了半秒衝出去，你現在已經在牠的胃裡了。\" Hanging upside down from a nearby thin twig, the tiny grayish-white songbird keeps its beak closed while rapidly picking insect eggs. Night crickets chirping and starlight glowing filling background audio. Rack focus pan between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 15,
+      "dialog": "剛才最後那一下俯衝，你距離牠的左爪不到三十公分。如果我晚了半秒衝出去，你現在已經在牠的胃裡了。",
+      "ref_ids": [
+        "REF_RED_BREAST_NIGHT_GROUND",
+        "REF_GRAY_STRIPE_NIGHT_TWIG"
+      ]
+    },
+    {
+      "id": "SEG_CH6_003",
+      "prompt": "Medium shot on the thin twig and ground under starlight night, 35mm cinematic rendering. The tiny songbird swallows an insect egg, flips gracefully back onto the branch, flutters its feathers to lock in warmth, and speaks with calm precision with active beak movement in Mandarin: \"你不會晚半秒的，紅胸。因為在那一刻，你的大腦已經算清楚了——如果我死了，下一秒你胸口那片紅羽毛就會成為整片森林裡最顯眼的座標。你衝出去不是為了救我，而是為了不讓自己變成排隊名單上的第一個。\" The orange-breasted songbird bows its head to forage and grunts in Mandarin: \"這聽起來真夠冷血的。\" The tiny songbird finishes in Mandarin: \"這叫穩定。靠『義氣』維持的同盟，在下次遇到更兇猛的獵手時就會瓦解；但靠『生存算術』綁在一起的規則，只要這片森林還存在一天，它就永遠有效。\" Accurate alternating lip-sync. Cold night air rustling leaves filling background audio. Smooth cinematic dolly shot, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "你不會晚半秒的，紅胸。因為在那一刻，你的大腦已經算清楚了——如果我死了，下一秒你胸口那片紅羽毛就會成為整片森林裡最顯眼的座標。你衝出去不是為了救我，而是為了不讓自己變成排隊名單上的第一個。這聽起來真夠冷血的。這叫穩定。靠『義氣』維持的同盟，在下次遇到更兇猛的獵手時就會瓦解；但靠『生存算術』綁在一起的規則，只要這片森林還存在一天，它就永遠有效。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_NIGHT_TWIG",
+        "REF_RED_BREAST_NIGHT_GROUND"
+      ]
+    },
+    {
+      "id": "SEG_CH6_004",
+      "prompt": "Medium close-up shot on a fir bough five meters away under late night blue starlight, 35mm cinematic rendering. The heavy black crow holds an acorn firm under its claw and slowly pecks open the hard shell, speaking in a gravelly voice with active beak movement in Mandarin: \"剛才那場噪音，消耗了我大約四十卡路里的熱量。但根據我的估算，這筆投資的回報率相當不錯。至少在接下來的兩週內，那頭大雕鴞不會再靠近這片領地。\" Acorn shell cracking sound and cold night breeze filling background audio. Steady low-angle shot, sharp feather textures, 4k, 60fps, no subtitles on screen.",
+      "duration": 21,
+      "dialog": "剛才那場噪音，消耗了我大約四十卡路里的熱量。但根據我的估算，這筆投資的回報率相當不錯。至少在接下來的兩週內，那頭大雕鴞不會再靠近這片領地。",
+      "ref_ids": [
+        "REF_IRON_BEAK_NIGHT_FIR"
+      ]
+    },
+    {
+      "id": "SEG_CH6_005",
+      "prompt": "Close-up shot of the tree bark crevice night sleeping nest under quiet starlight, 35mm cinematic rendering. First, the blue crested songbird in the canopy shadow asks with open beak in Mandarin: \"兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？\" The tiny songbird turns, hopping into its bark crevice nest, and speaks with clear beak movement in Mandarin: \"如果牠回來，或者換成任何其他掠食者，這片林子裡所有物種的耳蝸，都已經記住了這組頻率。只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。\" It tucks inside leaving only glowing eyes visible in the dark. Deep calm night forest silence filling background audio. Slow fade-out camera tilt toward star-filled sky, 4k, 60fps, no subtitles on screen.",
+      "duration": 25,
+      "dialog": "兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？如果牠回來，或者換成任何其他掠食者，這片林子裡所有物種的耳蝸，都已經記住了這組頻率。只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。",
+      "ref_ids": [
+        "REF_BLUE_JAY_NIGHT_CANOPY",
+        "REF_GRAY_STRIPE_NIGHT_TWIG"
+      ]
+    }
+  ]
+}
