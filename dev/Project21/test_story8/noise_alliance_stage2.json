@@ -83,12 +83,12 @@
     {
       "id": "REF_RED_BREAST_NIGHT_GROUND",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small songbird with a red chest standing on damp earth amidst rotten bark and fallen leaves at night. Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated wild bird creature design. Strictly 100% avian bird anatomy, small winged robin songbird with tiny avian claws, sharp beak, feathered body, strictly no human face, no human body features. A small songbird with a vivid orange-red chest patch standing on damp dark forest earth amidst mossy rotten bark and fallen leaves at night under soft starlight. Stylized 3D rendering, detailed plumage, serene night ambiance. Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy."
     },
     {
       "id": "REF_GRAY_STRIPE_NIGHT_TWIG",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A tiny songbird hanging upside down from a night twig, picking tiny insect eggs in cold starlight. Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated wild bird creature design. Strictly 100% avian bird anatomy, small winged songbird with tiny bird claws, sharp beak, feathered body, strictly no human face, no human body features. A tiny songbird weighing around 10 grams with dark striped feathers and a distinct grayish-white chest patch, hanging upside down from a slender night twig under cold starlight, using its tiny beak to peck insect eggs on the tree bark. Stylized 3D rendering, detailed feather texture, cold starlight illumination. Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy."
     },
     {
       "id": "REF_IRON_BEAK_NIGHT_FIR",
