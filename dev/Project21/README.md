@@ -180,7 +180,13 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story6\story_ch1_stage
 ```
 node workspace/tools/generate_refs_from_json.mjs --json .\test_story8\rhetoric_defense_stage2.json --output .\test_story8\output\rhetoric_defense_stage2\refs
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story8\rhetoric_defense_stage2.json --output .\test_story8\output\rhetoric_defense_stage2\video --mode r2v --ref-types character --seed 100
-
 node workspace/tools/set_durations_from_dialog.mjs .\test_story8\rhetoric_defense_stage2.json
+
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story8\rhetoric_defense_stage2.json --output .\test_story8\output\rhetoric_defense_stage2\video --mode r2v --ref-types character --seed 100 --width 416 --height 736 --no-turbo --force
+
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story8\output\rhetoric_defense_stage2\video\render_jobs.json --output .\test_story8\output\rhetoric_defense_stage2\video
+
+node workspace/tools/concat_videos_from_report.mjs .\test_story8\output\rhetoric_defense_stage2\video\render_jobs.json
+
+node workspace/tools/build_subtitles_from_json.mjs .\test_story8\rhetoric_defense_stage2.json --film .\test_story8\output\rhetoric_defense_stage2\video\merged.mp4
 ```

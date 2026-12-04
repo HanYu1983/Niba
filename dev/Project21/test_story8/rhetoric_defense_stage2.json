@@ -163,8 +163,8 @@
     },
     {
       "id": "SEG_CH1_011",
-      "prompt": "Medium close-up shot of a young male student in a gray-blue uniform, anime-style 3D cinematic rendering. Only one person is in frame: he keeps his mouth tightly closed with a tranquil expression while submitting typed text on his glowing green interface, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"（目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。）\". Green text code scrolls smoothly on screen. Static shot, shallow depth of field, high contrast, 4k, 60fps.",
-      "duration": 20,
+      "prompt": "Medium close-up shot, anime-style 3D cinematic rendering. A single young male student in a gray-blue uniform sits quietly with a serene expression, mouth firmly closed with zero facial movement. He presses a key to submit text on a glowing green interface as green code scrolls smoothly. Voiceover track (Mandarin Chinese, calm and analytical young male narrator, steady pacing, clear articulation): \"目前的資源分配模型顯示，過往的決策，導致百分之十五的產出，未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升百分之三，且可能引發高收入群體，百分之五的移民風險。請在閱讀完代價包後，進行邏輯判定。\" Static shot, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 22,
       "dialog": "（目前的資源分配模型顯示，過往的決策導致 15% 的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升 3%，且可能引發高收入群體 5% 的移民風險。請在閱讀完代價包後進行邏輯判定。）",
       "ref_ids": [
         "ref_leo_student",
@@ -339,7 +339,7 @@
     },
     {
       "id": "SEG_CH4_001",
-      "prompt": "Wide shot of a spacious high-contrast white examination hall, anime-style 3D cinematic rendering. A giant central holographic screen displays final exam prompts in crisp black text: 'Task: Mobilize citizens for a major national infrastructure project. Constraints: 1. No emotional adjectives. 2. No irrational visual rhetoric. 3. Achieve 50%+ simulation citizen participation.'. No character in frame speaking. Crisp clean indoor lighting. Slow dolly zoom, shallow depth of field, high contrast, 4k, 60fps.",
+      "prompt": "Wide shot of a spacious high-contrast minimalist white examination hall in a cognitive security academy, anime-style 3D cinematic rendering. A giant central holographic screen displays final exam instructions in sharp, bold text: 'Task: Mobilize citizens for a major national infrastructure project. Constraints: 1. No emotional adjectives. 2. No irrational visual rhetoric. 3. Achieve 50%+ simulation citizen participation.' In the foreground, students sit in quiet posture with their mouths tightly closed and silent (closed-mouth narration state). Sound atmosphere features constant subtle background white noise, clean acoustic room tone, and low ambient ventilation hum to prevent weird audio artifacts and speech glitches. Cold high-contrast white indoor lighting casts crisp sharp shadows across the minimalist hall. Slow dolly zoom towards the screen, shallow depth of field, high contrast, 4k resolution, 60fps.",
       "duration": 6,
       "dialog": "",
       "ref_ids": [
