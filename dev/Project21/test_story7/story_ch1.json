@@ -1,0 +1,101 @@
+{
+  "references": [
+    {
+      "id": "env_classroom",
+      "type": "character_with_env",
+      "prompt": "Ultra-minimalist circular amphitheater classroom, smooth white walls without decorative moldings, sleek dark grey curved desks, ambient soft blue holographic UI screens, cold futuristic educational architecture, cinematic 4k."
+    },
+    {
+      "id": "char_leo_classroom",
+      "type": "character_with_env",
+      "prompt": "A slim, tall 20-year-old East Asian male student with short black neat hair, calm emotionless face, sharp intense eyes, wearing a buttoned-up minimalist grey uniform in a sleek minimalist circular classroom with blue holographic UI."
+    },
+    {
+      "id": "char_professor_classroom",
+      "type": "character_with_env",
+      "prompt": "A stern 45-year-old East Asian female professor with sharp hawk-like eyes, neatly styled dark hair, wearing a dark grey high-collared minimalist robe, standing in a sleek white futuristic classroom."
+    },
+    {
+      "id": "char_alice_campus",
+      "type": "character_with_env",
+      "prompt": "A slender 20-year-old East Asian female exchange student with long flowing black hair, passionate vibrant eyes, bright smile, wearing a vibrant crimson red silk dress, standing on a minimalist outdoor campus path under sunlight."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_1_1",
+      "prompt": "Medium shot, minimalist circular futuristic classroom illuminated by cool white lighting and blue holographic UI glows. A stern 45-year-old East Asian female professor with sharp hawk-like eyes, wearing a dark grey high-collared robe, stands behind a podium. She taps the glowing glass screen firmly and speaks aloud with an authoritative, cold tone: \"各位同學，今天進行『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。\" Ambient blue holographic UI ripples in the air, soft cool light casting sharp shadows, steady camera, shallow depth of field, high contrast, 4k, 60fps.",
+      "duration": 14,
+      "dialog": "各位同學，今天進行『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。",
+      "ref_ids": [
+        "char_professor_classroom",
+        "env_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_2",
+      "prompt": "Close-up shot of a holographic interface on a sleek desk in a white minimalist classroom. A glowing red semantic frequency analyzer waveform fluctuates wildly with pulsing crimson light spikes. A deep masculine voice echoes from hidden ceiling speakers, speaking aloud with magnetic cadence: \"我的同胞們，我們站在歷史的十字路口！長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義！\" Pulsing red reflections cast upon the polished desk surface, subtle atmospheric particles, slow push-in shot, high contrast, cinematic 4k, 60fps.",
+      "duration": 13,
+      "dialog": "我的同胞們，我們站在歷史的十字路口！長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義！",
+      "ref_ids": [
+        "env_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_3",
+      "prompt": "Medium close-up shot, white minimalist amphitheater classroom with blue holographic UI elements float in the background. A slim 20-year-old East Asian male student with short black hair, wearing a buttoned-up grey uniform, stands up steadily from his desk. His lips move naturally as he speaks aloud with a calm, flat tone: \"演說者在三十秒內使用了五個無錨點詞彙。首先，『歷史的十字路口』，這是典型的偽緊急狀態陷阱，旨在誘發聽眾的戰或逃反應，降低前額葉皮質的邏輯審核能力。\" Cold ambient daylight, soft blue UI reflections in his calm eyes, locked-off camera shot, shallow depth of field, 4k, 60fps.",
+      "duration": 15,
+      "dialog": "演說者在三十秒內使用了五個無錨點詞彙。首先，『歷史的十字路口』，這是典型的偽緊急狀態陷阱，旨在誘發聽眾的戰或逃反應，降低前額葉皮質的邏輯審核能力。",
+      "ref_ids": [
+        "char_leo_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_4",
+      "prompt": "Close-up shot of hands interacting with a glowing touchscreen in a sleek white classroom. The slim 20-year-old male student slides his long fingers across the glass interface, transforming soundwaves into detailed graphical curves. He speaks aloud with precise composure: \"第二，關於『光榮』與『尊嚴』，這屬於語意高度降熵。他將複雜的資源分配簡化為情緒化道德虧欠。根據自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。\" Blue light illuminates his focused eyes, crisp digital graphic overlay, handheld micro-shake, high contrast, 4k, 60fps.",
+      "duration": 19,
+      "dialog": "第二，關於『光榮』與『尊嚴』，這屬於語意高度降熵。他將複雜的資源分配簡化為情緒化道德虧欠。根據自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。",
+      "ref_ids": [
+        "char_leo_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_5",
+      "prompt": "Medium shot, front of the minimalist white classroom. The slim 20-year-old male student remains standing as a heart-rate curve glows on his desktop screen. He speaks aloud with calm objectivity: \"演說者的心率維持在 72 拍，呼吸平穩。這證明他本人並未激動，而是在精確操控語氣頻率。這是一場純粹的認知侵略行為。\" In the foreground, the 45-year-old female professor nods slowly with approbation and speaks aloud with cold approval: \"很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。\" Clean futuristic daylight, smooth pan camera motion, 4k, 60fps.",
+      "duration": 27,
+      "dialog": "演說者的心率維持在 72 拍，呼吸平穩。這證明他本人並未激動，而是在精確操控語氣頻率。這是一場純粹的認知侵略行為。很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。",
+      "ref_ids": [
+        "char_leo_classroom",
+        "char_professor_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_6",
+      "prompt": "Medium wide shot, outdoor campus path with minimalist grey architecture under soft daylight. A slim 20-year-old male student in a grey uniform walks with wireless earbuds. Suddenly, a slender 20-year-old female student with long flowing hair in a striking crimson red silk dress steps out from a path corner, intercepting him with a bright smile. She speaks aloud with vibrant, teasing charm: \"你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。\" Contrast between grey architecture and bright red dress, subtle breeze moving tree shadows, tracking shot, shallow depth of field, 4k, 60fps.",
+      "duration": 16,
+      "dialog": "你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。",
+      "ref_ids": [
+        "char_leo_classroom",
+        "char_alice_campus"
+      ]
+    },
+    {
+      "id": "shot_1_7",
+      "prompt": "Close-up shot of the 20-year-old male student's eyes on the sunlit campus path. A red transparent warning pop-up flashes across his retinal interface display with text reading warning. He stares intently into her eyes, his mouth moving as he speaks aloud with cool, inquisitive tone: \"那種聲音，它掛載了什麼代價包？\" Soft outdoor sunlight, subtle red reflections in his pupils, tight close-up, static shot, shallow depth of field, 4k, 60fps.",
+      "duration": 3,
+      "dialog": "那種聲音，它掛載了什麼代價包？",
+      "ref_ids": [
+        "char_leo_classroom"
+      ]
+    },
+    {
+      "id": "shot_1_8",
+      "prompt": "Close-up shot of the 20-year-old female student in the red silk dress on the sunlit campus path. She leans closer, her eyes glittering with intense passion and mischievous warmth. Her lips move naturally as she speaks aloud in a soft, provocative whisper: \"它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。\" Bright sunlight highlighting her facial contours and red dress fabric, subtle handheld movement, shallow depth of field, cinematic 4k, 60fps.",
+      "duration": 7,
+      "dialog": "它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。",
+      "ref_ids": [
+        "char_alice_campus"
+      ]
+    }
+  ]
+}

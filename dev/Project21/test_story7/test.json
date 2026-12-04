@@ -1,0 +1,153 @@
+{
+    "references": [
+        {
+            "id": "ref_professor_hall",
+            "type": "character_with_env",
+            "prompt": "A sharp-eyed East Asian female professor in sleek dark formal attire, standing in front of a large digital podium screen inside a minimalist, bare circular tiered lecture hall with pale gray walls and cool white overhead ceiling light matrix."
+        },
+        {
+            "id": "ref_leo_hall",
+            "type": "character_with_env",
+            "prompt": "A young East Asian male student with short dark hair in dark minimalist clothes, sitting at a desk in the third row of a bare circular tiered lecture hall, watching a holographic glowing blue and red spectrum analyzer floating on his desktop."
+        },
+        {
+            "id": "ref_leo_walkway",
+            "type": "character_with_env",
+            "prompt": "A young East Asian male student with short dark hair in dark minimalist clothes wearing modern earphones, standing on a quiet campus tree-lined walkway with minimalist pale concrete buildings in the background under soft daylight."
+        },
+        {
+            "id": "ref_iris_walkway",
+            "type": "character_with_env",
+            "prompt": "A vibrant young East Asian female exchange student wearing a flowing vivid colorful silk dress that stands out against minimalist surroundings, with a warm passionate smile on a campus tree-lined walkway with pale concrete buildings."
+        }
+    ],
+    "shots": [
+        {
+            "id": "CUT01",
+            "prompt": "Medium shot at a slight low angle in a minimalist circular tiered lecture hall with pale gray walls and cool white overhead ceiling light matrix. Only one person is in main focus: a sharp-eyed female professor wearing sleek dark formal attire. She taps a large digital podium screen calmly with her index finger, her lips moving naturally as she speaks in Mandarin with a sharp, stern, and unadorned tone: \"各位同學，今天我們要進行的是『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。\" Bright cool white light illuminates her face while pale concrete desks in the background remain in soft focus. Static camera shot, 35mm cinematic rendering, crisp focus, high contrast, 4k, 24fps, ambient low-frequency room hum, no on-screen subtitles.",
+            "duration": 15,
+            "dialog": "各位同學，今天我們要進行的是『遠古意識形態復刻測試』。我將播放一段取自二十世紀末的政治演說，你們的任務是：在不被誘導的情況下，找出其資訊熵的流失點。",
+            "ref_ids": [
+                "ref_professor_hall"
+            ]
+        },
+        {
+            "id": "CUT02",
+            "prompt": "Medium close-up shot inside a minimalist circular tiered lecture hall with pale gray walls and cool white overhead ceiling light matrix. Only one student is in frame: a young East Asian male student with short dark hair in dark minimalist clothes sitting in the third row. He keeps his mouth tightly closed with no lip movement, staring attentively and motionlessly ahead. On the wooden desk in front of him, a virtual spectrum analyzer projects a glowing holographic interface. As the audio plays, the holographic screen flashes a stark, bright red light, casting intense crimson reflections onto his calm face. From off-screen classroom speakers, accompanied by a heavy rhythmic drumbeat, a magnetic male voice-over speaks in Mandarin: \"我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！\" The male student maintains his silent listening posture without speaking. Slow dolly-in toward his face and the glowing red screen, shallow depth of field, 35mm cinematic film rendering, high contrast, 4k, 24fps, ambient room sound, off-screen speech and drumbeat, no on-screen subtitles.",
+            "duration": 16,
+            "dialog": "我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！",
+            "ref_ids": [
+                "ref_leo_hall"
+            ]
+        },
+        {
+            "id": "CUT03",
+            "prompt": "Close-up shot of the female professor standing at the podium inside the minimalist circular lecture hall with pale gray walls. She looks coldly across the auditorium, her lips moving briefly as she speaks in Mandarin with a cold, concise tone: \"分析結果。\" Cold overhead daylight accentuates her sharp facial structure. Static camera, shallow depth of field, 35mm cinematic look, 4k, 24fps, ambient quiet classroom atmosphere, no on-screen subtitles.",
+            "duration": 2,
+            "dialog": "分析結果。",
+            "ref_ids": [
+                "ref_professor_hall"
+            ]
+        },
+        {
+            "id": "CUT04",
+            "prompt": "Medium shot in a minimalist circular tiered lecture hall with bare gray walls. Only one student is in focus: a short-haired male student sitting at a wooden desk. He raises his right hand steadily, his face calm and unruffled. His lips move naturally as he speaks in Mandarin with a flat, steady, and emotionless tone: \"演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。\" On his desk, holographic blue text and wave diagrams hover gently in the air. Static camera shot, 35mm cinematic rendering, crisp detail, 4k, 24fps, ambient quiet classroom sound, no on-screen subtitles.",
+            "duration": 17,
+            "dialog": "演說者在三十秒內使用了五個『無錨點詞彙』。首先，『歷史的十字路口』。這是一個典型的『偽緊急狀態陷阱』，旨在誘發聽眾的戰或逃反應，從而降低前額葉皮質的邏輯審核能力。",
+            "ref_ids": [
+                "ref_leo_hall"
+            ]
+        },
+        {
+            "id": "CUT05",
+            "prompt": "Medium close-up shot of the female professor at the front podium inside the pale gray circular lecture hall. She gives a subtle nod toward the student, her lips moving as she utters in Mandarin with a calm, approving tone: \"繼續。\" Cold daylight illuminates her face. Static camera, 35mm cinematic look, 4k, 24fps, ambient quiet classroom sound, no on-screen subtitles.",
+            "duration": 2,
+            "dialog": "繼續。",
+            "ref_ids": [
+                "ref_professor_hall"
+            ]
+        },
+        {
+            "id": "CUT06",
+            "prompt": "Medium close-up shot of the short-haired male student in dark minimalist clothes at his desk in the circular lecture hall with pale gray walls. As he speaks in Mandarin with a calm and fluently steady voice, his fingers slide across the desktop touch interface, converting the audio waveform into precise floating data curves: \"第二，關於『光榮』與『尊嚴』。這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。\" Blue holographic text and fiscal balance charts hover before him. Static camera, shallow depth of field, 35mm cinematic rendering, 4k, 24fps, ambient room sound, no on-screen subtitles.",
+            "duration": 20,
+            "dialog": "第二，關於『光榮』與『尊嚴』。這屬於『語意高度降熵』。他將複雜的社會分配問題簡化為情緒化的道德虧欠。根據本國自然法，任何提及『尊嚴』的訴求，若不掛載『心理滿意度與稅收支出平衡表』，皆視為無效資訊。",
+            "ref_ids": [
+                "ref_leo_hall"
+            ]
+        },
+        {
+            "id": "CUT07",
+            "prompt": "Close-up shot of the desktop holographic interface and the male student's focused face inside the minimalist circular lecture hall with pale gray walls. His finger taps a floating window showing a simulated heart rate curve displaying \"72 BPM\" in bright cyan numbers. Looking up slightly, his lips move as he speaks in Mandarin with a cold, unwavering tone: \"演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。\" Cyan and blue holographic light illuminates his eyes. Slow pan from the interface to his steady gaze, 35mm cinematic rendering, high contrast, 4k, 24fps, ambient room sound, no on-screen subtitles.",
+            "duration": 13,
+            "dialog": "演說者的心率維持在 72 拍，呼吸極其平穩。這證明他本人並不處於激動狀態，而是在精確地操控語氣頻率。這是一場純粹的認知侵略行為。",
+            "ref_ids": [
+                "ref_leo_hall"
+            ]
+        },
+        {
+            "id": "CUT08",
+            "prompt": "Extreme close-up shot of the floating virtual screen on the desk inside the pale gray circular lecture hall. Crisp Chinese text materializes rapidly as the male student inputs data: \"目前的資源分配模型顯示，過往的決策導致百分之十五的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升百分之三，且可能引發高收入群體百分之五的移民風險。請在閱讀完代價包後進行邏輯判定。\" A male voiceover in Mandarin reads the text aloud without lip movement as his hands type smoothly. Cyan visual HUD glow, crisp 4k detail, 24fps, ambient low hum, no on-screen subtitles.",
+            "duration": 21,
+            "dialog": "目前的資源分配模型顯示，過往的決策導致百分之十五的產出未能有效反饋至勞動階層。我建議重新調整分配係數。這將導致行政成本上升百分之三，且可能引發高收入群體百分之五的移民風險。請在閱讀完代價包後進行邏輯判定。",
+            "ref_ids": [
+                "ref_leo_hall"
+            ]
+        },
+        {
+            "id": "CUT09",
+            "prompt": "Medium shot of the female professor standing by the digital podium in the minimalist circular lecture hall with pale gray walls. She nods approvingly, her sharp eyes fixing on the class, her lips moving as she speaks in Mandarin with a stern, authoritative voice: \"很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。\" Cold overhead light illuminates the podium and pale concrete backdrop. Static camera shot, 35mm cinematic film look, 4k, 24fps, ambient room sound, no on-screen subtitles.",
+            "duration": 16,
+            "dialog": "很好，里歐。這就是我們與『舊人類』的區別。舊人類是被詞彙驅動的畜牲，而你們是資訊的審計員。記住，任何讓你感到『熱血沸騰』的政治訊息，都是對你智力的非法入侵。",
+            "ref_ids": [
+                "ref_professor_hall"
+            ]
+        },
+        {
+            "id": "CUT10",
+            "prompt": "Medium tracking shot along a quiet campus tree-lined walkway with minimalist pale concrete buildings under soft natural daylight. Only one person is walking: a young male student with short dark hair in dark minimalist casual clothes, wearing sleek earphone plugs. He walks calmly at a steady pace, looking straight ahead. Ambient voice of a dull statistics lecture leaks softly from his earphones. Gentle breeze rustles the green tree leaves above, casting soft dapples of sunlight onto the walkway pavement. Tracking camera movement, shallow depth of field, 35mm cinematic rendering, 4k, 24fps, ambient wind rustle and subtle earphone murmur, no on-screen subtitles.",
+            "duration": 4,
+            "dialog": "",
+            "ref_ids": [
+                "ref_leo_walkway"
+            ]
+        },
+        {
+            "id": "CUT11",
+            "prompt": "Medium close-up shot on a sunny campus tree-lined walkway with pale concrete buildings in the background. A vibrant female exchange student with neat dark hair, wearing a bright flowing silk dress, steps into the frame and blocks the walkway. Smiling playfully with passionate eyes, her lips move naturally as she speaks in Mandarin with an alluring, lively tone: \"你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。\" Soft dappled sunlight filters through tree leaves onto her colorful dress. Static shot, shallow depth of field, 35mm cinematic look, 4k, 24fps, ambient soft wind sound, no on-screen subtitles.",
+            "duration": 16,
+            "dialog": "你不覺得這很無聊嗎？你們把世界拆解成了一堆零件，卻忘了看整部機器的美。里歐，你想聽聽看什麼是真正的『歌』嗎？不是那種數據分析，而是能讓你心跳漏掉一拍的聲音。",
+            "ref_ids": [
+                "ref_iris_walkway"
+            ]
+        },
+        {
+            "id": "CUT12",
+            "prompt": "Close-up shot of the male student standing on the pale campus walkway. Hearing her words, his footsteps halt immediately. A subtle red holographic HUD warning text \"警告！偵測到高濃度非理性誘導\" momentarily flashes over his retinas as a visual FX before fading. Pausing his earphone with a subtle finger touch, he looks at her with a calm, curious gaze, his lips moving as he asks in Mandarin with a flat, inquiring tone: \"那種聲音，它掛載了什麼代價包？\" Soft daylight illuminates his face against green tree leaves. Static camera shot, 35mm cinematic rendering, 4k, 24fps, ambient breeze sound, no on-screen subtitles.",
+            "duration": 3,
+            "dialog": "那種聲音，它掛載了什麼代價包？",
+            "ref_ids": [
+                "ref_leo_walkway"
+            ]
+        },
+        {
+            "id": "CUT13",
+            "prompt": "Close-up shot of the female exchange student in her vivid silk dress on the campus walkway with pale concrete buildings. Her smile grows even brighter and more brilliant, her eyes deep and mysterious. Her lips move as she speaks in Mandarin with a captivating, profound voice: \"它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。\" Sunlight gleams on her silk dress and hair. Slow push-in shot (slow dolly-in), shallow depth of field, 35mm cinematic film rendering, high contrast, 4k, 24fps, ambient quiet wind sound, no on-screen subtitles.",
+            "duration": 7,
+            "dialog": "它的代價，就是你會發現你過去二十年的生活，其實是一場清醒的死亡。",
+            "ref_ids": [
+                "ref_iris_walkway"
+            ]
+        },
+        {
+            "id": "CUT14",
+            "prompt": "Medium profile two-shot on the quiet campus tree-lined walkway with pale concrete buildings. On the left, a short-haired male student in dark clothes stands still, keeping his mouth tightly closed as he stares at the woman in quiet contemplation; on the right, the female student in a vivid silk dress stands facing him with a lingering radiant smile, keeping her mouth closed. Leaves sway overhead in the gentle breeze, casting flickering shadows across the pale concrete walkway between them. Static wide profile hold shot, deep depth of field, 35mm cinematic look, 4k, 24fps, ambient wind rustling through trees, no on-screen subtitles.",
+            "duration": 4,
+            "dialog": "",
+            "ref_ids": [
+                "ref_leo_walkway",
+                "ref_iris_walkway"
+            ]
+        }
+    ]
+}

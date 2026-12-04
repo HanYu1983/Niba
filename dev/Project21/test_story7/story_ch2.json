@@ -1,0 +1,111 @@
+{
+  "references": [
+    {
+      "id": "env_abandoned_library",
+      "type": "character_with_env",
+      "prompt": "Dark gloomy abandoned library corridor, piles of dusty ancient books in corners, heavy lead-lined metallic fallout shelter iron door at the end of the corridor, dim shadows, cinematic 4k."
+    },
+    {
+      "id": "env_bunker_hall",
+      "type": "character_with_env",
+      "prompt": "Dark underground concrete fallout shelter bunker, pulsing crimson red strobe lights, atmospheric airborne dust particles, vintage microphones on raised metallic platform, dark intense cinematic lighting."
+    },
+    {
+      "id": "char_leo_bunker",
+      "type": "character_with_env",
+      "prompt": "A tall slim 20-year-old East Asian male student with short black hair, pale focused face, sharp intense eyes, wearing a dark grey minimalist buttoned uniform in a dark underground bunker with pulsing red lighting."
+    },
+    {
+      "id": "char_alice_bunker",
+      "type": "character_with_env",
+      "prompt": "A slender 20-year-old East Asian female student with long black flowing hair, vibrant passionate gaze, wearing a vivid crimson silk dress, standing in a dark concrete corridor under flickering red ambient light."
+    },
+    {
+      "id": "char_speaker_student",
+      "type": "character_with_env",
+      "prompt": "A passionate 20-year-old male student speaker with closed eyes, fanatical emotional expression, gripping a vintage metallic microphone on a raised platform under intense red spotlight."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_2_1",
+      "prompt": "Medium shot, dark abandoned library corridor with piles of old books scattered in corners. A slender 20-year-old East Asian female student in a vivid red silk dress leads a slim 20-year-old East Asian male student in a grey uniform to a heavy lead-lined iron door at the end of the hallway. She pushes the heavy door open, revealing dark pulsing crimson red strobe lights and low bass vibration reflections from inside. Atmospheric dust in dim shadows, steady tracking shot, shallow depth of field, high contrast, cinematic 4k, 60fps.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "char_alice_bunker",
+        "char_leo_bunker",
+        "env_abandoned_library"
+      ]
+    },
+    {
+      "id": "shot_2_2",
+      "prompt": "Medium wide shot, dark concrete underground fallout shelter illuminated by pulsing red strobe lighting. On a raised metallic platform, a passionate 20-year-old male student grips a metallic microphone, his eyes closed in fanatical ecstasy. He speaks aloud with wild, hysterical fervor: \"那火，在血液中燃燒！那旗幟，在廢墟中飛揚！我們不問代價，我們只問：何時能與星辰同歸？！\" Swirling dust particles in red beam lights, crowd silhouettes in low light, dynamic tilt up shot, high contrast, 4k, 60fps.",
+      "duration": 9,
+      "dialog": "那火，在血液中燃燒！那旗幟，在廢墟中飛揚！我們不問代價，我們只問：何時能與星辰同歸？！",
+      "ref_ids": [
+        "char_speaker_student",
+        "env_bunker_hall"
+      ]
+    },
+    {
+      "id": "shot_2_3",
+      "prompt": "Close-up shot of the slim 20-year-old male student's face under pulsing crimson red lights. He winces, grimacing as he presses his palm tightly to his temple, his pupils contracting. Red holographic text warnings float across his field of vision with glowing text reading WARNING: High purity anti-entropy slogan detected. He speaks aloud with gritted teeth and breathless intensity: \"關掉它……這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響！\" Intense red lighting, slow push-in shot, shallow depth of field, 4k, 60fps.",
+      "duration": 12,
+      "dialog": "關掉它……這簡直是……認知強姦。他根本沒有給出星辰同歸的具體燃料消耗率，也沒有說明那面旗幟的織物來源與環境影響！",
+      "ref_ids": [
+        "char_leo_bunker",
+        "env_bunker_hall"
+      ]
+    },
+    {
+      "id": "shot_2_4",
+      "prompt": "Extreme close-up shot of hands and faces in dim red lighting. The slender 20-year-old female student in the crimson silk dress gently holds his trembling fingers, leaning close to his ear with warm breath. Her lips move naturally as she speaks aloud in a soft, alluring whisper: \"別分析它，里歐。試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。\" The male student's breathing grows heavy as glowing heart-rate digital numbers spike on his wrist display. Soft red ambient glow, subtle camera handheld shake, shallow depth of field, 4k, 60fps.",
+      "duration": 11,
+      "dialog": "別分析它，里歐。試著用你的邊緣系統去接收，而不是用你的前額葉。這就是我們先祖活著的感覺——『盲從的狂喜』。",
+      "ref_ids": [
+        "char_alice_bunker",
+        "char_leo_bunker"
+      ]
+    },
+    {
+      "id": "shot_2_5",
+      "prompt": "Medium shot, dim concrete corridor after the assembly. The slim 20-year-old male student shoves the female student away, his back hitting the cold damp wall. He pants heavily, his eyes returning to icy calm composure. He speaks aloud with sharp, precise tone: \"這不對……這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。你在剝奪我們的個體獨立性。\" Cold shadows intersecting red exit signs, side profile shot, high contrast, 4k, 60fps.",
+      "duration": 14,
+      "dialog": "這不對……這首歌的結構完全模仿了二十世紀的極權主義動員曲。它的節奏是 120BPM，這是最容易誘導集體步行的頻率。你在剝奪我們的個體獨立性。",
+      "ref_ids": [
+        "char_leo_bunker",
+        "char_alice_bunker"
+      ]
+    },
+    {
+      "id": "shot_2_6",
+      "prompt": "Medium close-up shot of the 20-year-old female student in the red silk dress leaning against the concrete wall in dim light. She speaks aloud with calm, seductive charm: \"里歐，你真的覺得『獨立』比『聯結』更好嗎？你看外面那些清醒的公民，他們像一個個互不相干的原子。而這裡，我們是一個整體。\" The male student steps into the frame, interrupting firmly as he speaks aloud: \"一個不需要大腦的整體！當我們成為星辰的一部分，我們也就失去了定義星辰的權利。\" Shadows flickering over their faces, over-the-shoulder shot, shallow depth of field, 4k, 60fps.",
+      "duration": 20,
+      "dialog": "里歐，你真的覺得『獨立』比『聯結』更好嗎？你看外面那些清醒的公民，他們像一個個互不相干的原子。而這裡，我們是一個整體。一個不需要大腦的整體！當我們成為星辰的一部分，我們也就失去了定義星辰的權利。",
+      "ref_ids": [
+        "char_alice_bunker",
+        "char_leo_bunker"
+      ]
+    },
+    {
+      "id": "shot_2_7",
+      "prompt": "Close-up shot of a glowing blue holographic audio frequency spectrum projected between them in the dark corridor. The slim male student swipes his fingers across the glass interface, displaying wave pattern comparisons. He speaks aloud with calm, resolute objectivity: \"你不是普通的交換生。剛才那首詩的隱喻結構，與『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，想看看我們這群『理性人』面對非理性攻擊時防禦力剩多少。\" Blue and red light reflections in their eyes, crisp digital HUD graphics, static macro shot, 4k, 60fps.",
+      "duration": 17,
+      "dialog": "你不是普通的交換生。剛才那首詩的隱喻結構，與『聖戰共和國』的宣傳樣式完全一致。艾莉絲，你在這裡進行『生物感性測試』，想看看我們這群『理性人』面對非理性攻擊時防禦力剩多少。",
+      "ref_ids": [
+        "char_leo_bunker",
+        "char_alice_bunker"
+      ]
+    },
+    {
+      "id": "shot_2_8",
+      "prompt": "Close-up shot of the 20-year-old female student's face as her bright smile instantly vanishes, replaced by a cold, sharp operative glare. She speaks aloud in a sinister, quiet tone: \"沒錯，里歐。你的心率剛才一度達到了 140，這意味著你的自然法教育只是在一層薄薄的冰面上行走。只要我們找到正確的旋律，這座理性的堡壘會像沙堡一樣崩塌。\" Red ambient glow dimming into dark shadows, slow push-out zoom, shallow depth of field, cinematic 4k, 60fps.",
+      "duration": 15,
+      "dialog": "沒錯，里歐。你的心率剛才一度達到了 140，這意味著你的自然法教育只是在一層薄薄的冰面上行走。只要我們找到正確的旋律，這座理性的堡壘會像沙堡一樣崩塌。",
+      "ref_ids": [
+        "char_alice_bunker"
+      ]
+    }
+  ]
+}
