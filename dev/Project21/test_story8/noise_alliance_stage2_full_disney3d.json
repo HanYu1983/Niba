@@ -1,7 +1,7 @@
 {
   "project_meta": {
     "title": "噪音同盟 (Noise Alliance) - 全書一至六章迪士尼3D動畫二階段提示詞彙總 (Flat)",
-    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "art_style": "Disney 3D animation style, Pixar-style 3D animated character design",
     "schema_version": "v2.1_prompt_json_flat",
     "voice_strategy": "Preposed Voice Anchor (Subject-Anchor Front-Loading Workflow)",
     "total_chapters": 6,
@@ -20,133 +20,133 @@
     {
       "id": "ref_graymark_barren_branch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small, cute black-capped chickadee bird with dense gray, white, and black feathers sitting on a frost-covered barren oak branch. The dark forest background is bathed in cold twilight daylight with misty dawn atmosphere."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small, cute black-capped chickadee bird with dense gray, white, and black feathers sitting on a frost-covered barren oak branch. The dark forest background is bathed in cold twilight daylight with misty dawn atmosphere."
     },
     {
       "id": "ref_silent_one_oak_top",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering. A massive adult great horned owl perched at the top of a 50-meter-tall old oak tree in a dimly lit dark winter forest. The owl has glowing golden-yellow eyes, sharp facial disc feathers, and soft serrated wing edges."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive adult great horned owl perched at the top of a 50-meter-tall old oak tree in a dimly lit dark winter forest. The owl has glowing golden-yellow eyes, sharp facial disc feathers, and soft serrated wing edges."
     },
     {
       "id": "ref_woodpecker_bark",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, stylized 3D animal rendering. A bright red-capped woodpecker clinging vertically to a textured oak tree trunk, tapping its beak into the wood bark under cool morning twilight lighting."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A bright red-capped woodpecker clinging vertically to a textured oak tree trunk, tapping its beak into the wood bark under cool morning twilight lighting."
     },
     {
       "id": "ref_canopy_shadows_birds",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, dramatic dark forest canopy background. Multiple small stylized songbirds crouched low inside dark foliage and pine needle shadows, with wide glittering eyes reflecting dim moonlight and dawn mist."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. Multiple small stylized songbirds crouched low inside dark foliage and pine needle shadows, with wide glittering eyes reflecting dim moonlight and dawn mist."
     },
     {
       "id": "ref_redbreast_juniper",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A cute stylized robin bird named Redbreast with a vibrant rust-red chest patch and dark brown back, crouching deep inside a dense green juniper bush. Sunbeams cut through dark canopy leaves, creating dramatic light spots."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A cute stylized robin bird named Redbreast with a vibrant rust-red chest patch and dark brown back, crouching deep inside a dense green juniper bush. Sunbeams cut through dark canopy leaves, creating dramatic light spots."
     },
     {
       "id": "ref_graymark_withered_vine",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, Pixar-quality stylized 3D animal rendering. A sleek black-capped chickadee bird named Graymark with sharp gray, white, and black feathers, perched on a dry withered vine three meters away under cool morning twilight daylight."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A sleek black-capped chickadee bird named Graymark with sharp gray, white, and black feathers, perched on a dry withered vine three meters away under cool morning twilight daylight."
     },
     {
       "id": "ref_canopy_birds_hiding",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, atmospheric forest canopy shot. Small stylized songbirds and sparrows frozen like statues inside pine needle shadows, with wide glittering eyes reflecting soft morning mist."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. Small stylized songbirds and sparrows frozen like statues inside pine needle shadows, with wide glittering eyes reflecting soft morning mist."
     },
     {
       "id": "ref_ironbeak_pine_branch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. A massive adult crow bird, thirty times larger than a chickadee, with glossy obsidian black-violet iridescent plumage, a thick heavy curved black iron-like beak, and sharp dark brown eyes. Perched on a frost-covered thick pine branch in the high tree canopy under bright cold morning sunlight."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive adult crow bird, thirty times larger than a chickadee, with glossy obsidian black-violet iridescent plumage, a thick heavy curved black iron-like beak, and sharp dark brown eyes. Perched on a frost-covered thick pine branch in the high tree canopy under bright cold morning sunlight."
     },
     {
       "id": "ref_graymark_slender_twig",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end stylized 3D rendering. A small black-capped chickadee bird with dense gray, white, and black feathers standing alert on a slender frost-covered pine twig in a high-altitude winter forest bathed in crisp cold daylight."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small black-capped chickadee bird with dense gray, white, and black feathers standing alert on a slender frost-covered pine twig in a high-altitude winter forest bathed in crisp cold daylight."
     },
     {
       "id": "ref_crow_chickadee_confrontation",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, dramatic dual-character composition. A tiny gray chickadee bird facing a massive obsidian-black crow bird on snow-dusted pine tree branches. High canopy setting with crisp cold morning daylight and soft floating mist."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A tiny gray chickadee bird facing a massive obsidian-black crow bird on snow-dusted pine tree branches. High canopy setting with crisp cold morning daylight and soft floating mist."
     },
     {
       "id": "ref_graymark_birch_branch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small black-capped chickadee bird perched on a slanting white birch tree branch, surrounded by dappled high-noon sunlight filtering through green leaves."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small black-capped chickadee bird perched on a slanting white birch tree branch, surrounded by dappled high-noon sunlight filtering through green leaves."
     },
     {
       "id": "ref_bluejay_birch_canopy",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A vibrant blue jay bird with a sharp erect blue crest perched defensively on a birch branch under bright dapple daylight illumination."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A vibrant blue jay bird with a sharp erect blue crest perched defensively on a birch branch under bright dapple daylight illumination."
     },
     {
       "id": "ref_redbreast_juniper_low",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering. A bright red-capped robin bird crouching low on a pine branch, its vibrant rust-red chest feathers trembling under dapple sunlight shadows."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A bright red-capped robin bird crouching low on a pine branch, its vibrant rust-red chest feathers trembling under dapple sunlight shadows."
     },
     {
       "id": "ref_ironbeak_high_pine",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, dramatic stylized 3D environment. A massive crow bird with glossy obsidian black-purple iridescent feathers perched silently on the highest fir tree branch, overlooking the forest."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive crow bird with glossy obsidian black-purple iridescent feathers perched silently on the highest fir tree branch, overlooking the forest."
     },
     {
       "id": "ref_flock_birch_assembly",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, wide shot environment rendering. Over twenty stylized forest songbirds of various species perched tensely in birch branches, surrounded by bright noon sunlight and deep shadow patches."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. Over twenty stylized forest songbirds of various species perched tensely in birch branches, surrounded by bright noon sunlight and deep shadow patches."
     },
     {
       "id": "ref_twilight_forest_oak",
       "type": "environment",
-      "prompt": "Disney 3D animation style, dark twilight ink-blue forest atmosphere. An ancient giant oak tree standing tall against fading orange sunset twilight on the horizon, cold misty air drifting through canopy branches."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. An ancient giant oak tree standing tall against fading orange sunset twilight on the horizon, cold misty air drifting through canopy branches."
     },
     {
       "id": "ref_silent_one_predator",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end 3D character animation. A massive adult great horned owl emerging from a dark tree hollow, with huge glowing golden-yellow eyes, dark brown mottled feathers, and razor-sharp talons under twilight ink-blue lighting."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive adult great horned owl emerging from a dark tree hollow, with huge glowing golden-yellow eyes, dark brown mottled feathers, and razor-sharp talons under twilight ink-blue lighting."
     },
     {
       "id": "ref_graymark_withered_branch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, cinematic 3D animal rendering. A small black-capped chickadee bird perched tightly on a withered branch 15 meters from an oak tree, chest vibrating violently with high-frequency heartbeat under twilight blue light."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small black-capped chickadee bird perched tightly on a withered branch 15 meters from an oak tree, chest vibrating violently with high-frequency heartbeat under twilight blue light."
     },
     {
       "id": "ref_ironbeak_dive",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, dynamic action 3D rendering. A massive black crow with glossy obsidian black-purple feathers diving vertically downward like a missile from high canopy twilight sky."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive black crow with glossy obsidian black-purple feathers diving vertically downward like a missile from high canopy twilight sky."
     },
     {
       "id": "ref_redbreast_juniper_launch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A small robin bird with a vibrant rust-red chest leaping outward from dark green juniper foliage with wings spread wide."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small robin bird with a vibrant rust-red chest leaping outward from dark green juniper foliage with wings spread wide."
     },
     {
       "id": "ref_sonic_storm_flock",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, grand cinematic action shot. Over thirty small colorful songbirds (blue jays, robins, sparrows, nuthatches) flying in a tight chaotic formation around a disoriented great horned owl in dusk canopy."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. Over thirty small colorful songbirds (blue jays, robins, sparrows, nuthatches) flying in a tight chaotic formation around a disoriented great horned owl in dusk canopy."
     },
     {
       "id": "ref_graymark_tree_hole",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small cute black-capped chickadee bird hanging on a frosty tree branch next to a cozy dark tree-hole nest. Night lighting with starry sky atmosphere."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small cute black-capped chickadee bird hanging on a frosty tree branch next to a cozy dark tree-hole nest. Night lighting with starry sky atmosphere."
     },
     {
       "id": "ref_redbreast_leaf_litter",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A small robin bird with a vibrant rust-red chest hopping on dark damp autumn leaf litter in a night forest, swallowing a worm under dim moonlight."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A small robin bird with a vibrant rust-red chest hopping on dark damp autumn leaf litter in a night forest, swallowing a worm under dim moonlight."
     },
     {
       "id": "ref_ironbeak_fir_branch",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, cinematic 3D animal rendering. A massive adult crow with glossy obsidian black-purple feathers perched on a cold fir tree branch, holding a hard acorn under its claw under starlight."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A massive adult crow with glossy obsidian black-purple feathers perched on a cold fir tree branch, holding a hard acorn under its claw under starlight."
     },
     {
       "id": "ref_bluejay_night_canopy",
       "type": "character_with_env",
-      "prompt": "Disney 3D animation style, stylized 3D animation. A blue jay with a sleek head crest perched among dark night foliage and pine needles under cold blue starry ambient light."
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated character design. A blue jay with a sleek head crest perched among dark night foliage and pine needles under cold blue starry ambient light."
     }
   ],
   "shots": [
     {
       "id": "SC01_CH01_SHOT01",
-      "prompt": "Extreme close-up macro shot, Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. Focus on a small black-capped chickadee bird perched on a frost-dusted barren branch. Its chest feathers micro-tremble rapidly at a high frequency due to intense physiological tension. Its black pin-point pupils contract sharply into tiny needles. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）\" Surrounded by cold metallic dawn air and glowing frost mist. Static shot with macro shallow depth of field, 35mm Disney-Pixar 3D animated film look, no subtitles.",
+      "prompt": "Extreme close-up macro shot, Disney 3D animation style, Pixar-style 3D animated character design. Focus on a small black-capped chickadee bird perched on a frost-dusted barren branch. Its chest feathers micro-tremble rapidly at a high frequency due to intense physiological tension. Its black pin-point pupils contract sharply into tiny needles. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）\" Surrounded by cold metallic dawn air and glowing frost mist. Static shot with macro shallow depth of field, 35mm Disney-Pixar 3D animated film look, no subtitles.",
       "duration": 7,
       "dialog": "（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）",
       "ref_ids": [
@@ -161,7 +161,7 @@
     },
     {
       "id": "SC01_CH01_SHOT02",
-      "prompt": "Low-angle wide establishing shot looking up at a 50-meter-tall ancient oak tree top, Disney 3D animation style, dark stylized 3D cinematic rendering. At the apex of the tree, a massive adult great horned owl slowly opens a pair of giant, glowing golden-yellow eyes. It unfolds its broad wings smoothly, stepping off the branch into a completely silent glide downward through cold blue-gray morning mist. Soft atmospheric wind particles, shallow depth of field, slow dramatic tilt camera movement, 35mm animation rendering, no subtitles.",
+      "prompt": "Low-angle wide establishing shot looking up at a 50-meter-tall ancient oak tree top, Disney 3D animation style, Pixar-style 3D animated character design. At the apex of the tree, a massive adult great horned owl slowly opens a pair of giant, glowing golden-yellow eyes. It unfolds its broad wings smoothly, stepping off the branch into a completely silent glide downward through cold blue-gray morning mist. Soft atmospheric wind particles, shallow depth of field, slow dramatic tilt camera movement, 35mm animation rendering, no subtitles.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -176,7 +176,7 @@
     },
     {
       "id": "SC01_CH01_SHOT03",
-      "prompt": "Medium shot, Disney 3D animation style, stylized 3D animal character animation. On a textured vertical oak tree trunk, a red-capped woodpecker is dedicatedly tapping its beak in a rhythmic, mechanical pattern to find larvae inside the wood fiber. It is completely oblivious to any danger, maintaining a relaxed posture. Soft ambient wood-pecking sound, cool twilight side-lighting, static camera with sharp focus on the wood chips flaking off, 35mm Pixar-style look, no subtitles.",
+      "prompt": "Medium shot, Disney 3D animation style, Pixar-style 3D animated character design. On a textured vertical oak tree trunk, a red-capped woodpecker is dedicatedly tapping its beak in a rhythmic, mechanical pattern to find larvae inside the wood fiber. It is completely oblivious to any danger, maintaining a relaxed posture. Soft ambient wood-pecking sound, cool twilight side-lighting, static camera with sharp focus on the wood chips flaking off, 35mm Pixar-style look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -191,7 +191,7 @@
     },
     {
       "id": "SC01_CH01_SHOT04",
-      "prompt": "Dynamic high-speed tracking shot, Disney 3D animation style, action-packed cinematic 3D rendering. The massive predator owl sweeps into frame from the dark upper canopy, its sharp talons clamping precisely onto the woodpecker's back with a soft thud impact. Its massive wings beat down once, generating a cold gust of air that sweeps the captured prey into the deep twilight gloom. A few small gray-white feathers float softly down in slow motion through the icy air. Rapid whip-pan camera tracking the falling feathers, dramatic dark volumetric lighting, no gore, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Dynamic high-speed tracking shot, Disney 3D animation style, Pixar-style 3D animated character design. The massive predator owl sweeps into frame from the dark upper canopy, its sharp talons clamping precisely onto the woodpecker's back with a soft thud impact. Its massive wings beat down once, generating a cold gust of air that sweeps the captured prey into the deep twilight gloom. A few small gray-white feathers float softly down in slow motion through the icy air. Rapid whip-pan camera tracking the falling feathers, dramatic dark volumetric lighting, no gore, 35mm animated cinematic look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -207,7 +207,7 @@
     },
     {
       "id": "SC01_CH01_SHOT05",
-      "prompt": "Medium wide shot inside the dense dark canopy shadows, Disney 3D animation style, dramatic dark forest atmosphere. Several small stylized songbirds in the shadows have their eyes flash brightly in sudden terror, then instantly duck their bodies flat against the pine branches, maintaining complete immobility and absolute silence. Cold blue-gray ambient backlight, subtle mist drifting between branches, static camera, shallow depth of field, 35mm Pixar animation look, no subtitles.",
+      "prompt": "Medium wide shot inside the dense dark canopy shadows, Disney 3D animation style, Pixar-style 3D animated character design. Several small stylized songbirds in the shadows have their eyes flash brightly in sudden terror, then instantly duck their bodies flat against the pine branches, maintaining complete immobility and absolute silence. Cold blue-gray ambient backlight, subtle mist drifting between branches, static camera, shallow depth of field, 35mm Pixar animation look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -222,7 +222,7 @@
     },
     {
       "id": "SC01_CH01_SHOT06",
-      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D cinematic rendering. The small black-capped chickadee remains perched on the frosty branch, staring quietly at the empty dark sky where the predator disappeared. Its black pupils remain sharp and steady with a cold, analytical intelligence. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）\" Cold dawn daylight illumination, gentle atmospheric particle drift, subtle slow dolly-in camera movement, 35mm animated cinematic film look, no subtitles.",
+      "prompt": "Medium close-up shot, Disney 3D animation style, Pixar-style 3D animated character design. The small black-capped chickadee remains perched on the frosty branch, staring quietly at the empty dark sky where the predator disappeared. Its black pupils remain sharp and steady with a cold, analytical intelligence. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）\" Cold dawn daylight illumination, gentle atmospheric particle drift, subtle slow dolly-in camera movement, 35mm animated cinematic film look, no subtitles.",
       "duration": 12,
       "dialog": "（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）",
       "ref_ids": [
@@ -237,7 +237,7 @@
     },
     {
       "id": "SC01_CH02_SHOT01",
-      "prompt": "Medium close-up shot, Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. Redbreast, a small robin bird with a vibrant rust-red chest, crouches trembling inside a dense green juniper bush. His thin claws grip a frosty twig tightly, knuckles turning pale white from extreme tension. His tail feather twitches violently every two seconds. Morning sunlight cuts through canopy leaves creating sharp light spots. Static shot with macro shallow depth of field, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Medium close-up shot, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast, a small robin bird with a vibrant rust-red chest, crouches trembling inside a dense green juniper bush. His thin claws grip a frosty twig tightly, knuckles turning pale white from extreme tension. His tail feather twitches violently every two seconds. Morning sunlight cuts through canopy leaves creating sharp light spots. Static shot with macro shallow depth of field, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -252,7 +252,7 @@
     },
     {
       "id": "SC01_CH02_SHOT02",
-      "prompt": "Extreme macro close-up on Redbreast's bright rust-red chest feathers, Disney 3D animation style, stylized 3D rendering. The vivid red feathers micro-rise and fall rapidly with his thundering heart rate. He keeps his beak tightly closed, mouth closed, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"（別動。只要別動，光線就不會在羽毛上產生位移。）\" Cold morning air and glowing mist, shallow depth of field, static camera, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Extreme macro close-up on Redbreast's bright rust-red chest feathers, Disney 3D animation style, Pixar-style 3D animated character design. The vivid red feathers micro-rise and fall rapidly with his thundering heart rate. He keeps his beak tightly closed, mouth closed, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"（別動。只要別動，光線就不會在羽毛上產生位移。）\" Cold morning air and glowing mist, shallow depth of field, static camera, 35mm animated cinematic look, no subtitles.",
       "duration": 5,
       "dialog": "（別動。只要別動，光線就不會在羽毛上產生位移。）",
       "ref_ids": [
@@ -267,7 +267,7 @@
     },
     {
       "id": "SC01_CH02_SHOT03",
-      "prompt": "POV medium shot from Redbreast's perspective, Disney 3D animation style, cinematic stylized 3D rendering. Three meters away on a weathered vine, Graymark the black-capped chickadee turns his head left and right with mechanical, razor-sharp precision, like a optical scanner analyzing terrain. Cool morning backlight, gentle forest mist drifting, static shot, 35mm Pixar animation aesthetic, no subtitles.",
+      "prompt": "POV medium shot from Redbreast's perspective, Disney 3D animation style, Pixar-style 3D animated character design. Three meters away on a weathered vine, Graymark the black-capped chickadee turns his head left and right with mechanical, razor-sharp precision, like a optical scanner analyzing terrain. Cool morning backlight, gentle forest mist drifting, static shot, 35mm Pixar animation aesthetic, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -282,7 +282,7 @@
     },
     {
       "id": "SC01_CH02_SHOT04",
-      "prompt": "Close-up shot on Graymark, Disney 3D animation style, high-end stylized 3D character animation. Graymark stays perched on the vine, eyes cool and analytical, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving with precise speech articulation (lip_sync_state: speaking): \"「你在發抖，紅胸。」\" Voice suppressed very low, blending into the wind rustling through pine needles. Cold blue-gray ambient lighting, subtle slow pan camera movement, 35mm animated cinematic render, no subtitles.",
+      "prompt": "Close-up shot on Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Graymark stays perched on the vine, eyes cool and analytical, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving with precise speech articulation (lip_sync_state: speaking): \"「你在發抖，紅胸。」\" Voice suppressed very low, blending into the wind rustling through pine needles. Cold blue-gray ambient lighting, subtle slow pan camera movement, 35mm animated cinematic render, no subtitles.",
       "duration": 2,
       "dialog": "「你在發抖，紅胸。」",
       "ref_ids": [
@@ -297,7 +297,7 @@
     },
     {
       "id": "SC01_CH02_SHOT05",
-      "prompt": "Medium close-up shot on Graymark, Disney 3D animation style, stylized 3D rendering. Graymark continues looking forward without turning, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving with calm speech (lip_sync_state: speaking): \"「你的尾羽每兩秒就會抽搐一次，看起來就像一隻受傷的蛾子。」\" Crisp morning daylight illumination, gentle atmospheric breeze, static camera with shallow focus, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot on Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Graymark continues looking forward without turning, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving with calm speech (lip_sync_state: speaking): \"「你的尾羽每兩秒就會抽搐一次，看起來就像一隻受傷的蛾子。」\" Crisp morning daylight illumination, gentle atmospheric breeze, static camera with shallow focus, 35mm Disney-Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「你的尾羽每兩秒就會抽搐一次，看起來就像一隻受傷的蛾子。」",
       "ref_ids": [
@@ -312,7 +312,7 @@
     },
     {
       "id": "SC01_CH02_SHOT06",
-      "prompt": "Close-up shot on Redbreast inside the juniper bush, Disney 3D animation style, expressive 3D character animation. Redbreast's throat constricts, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving nervously with high-pitched trembling audio (lip_sync_state: speaking): \"「我得離開這片林子，往南飛兩公里！」\" Eyes wide with growing panic, rust-red chest feathers fluffed up. Warm golden sunbeam highlights his face, static camera, 35mm animated film look, no subtitles.",
+      "prompt": "Close-up shot on Redbreast inside the juniper bush, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast's throat constricts, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving nervously with high-pitched trembling audio (lip_sync_state: speaking): \"「我得離開這片林子，往南飛兩公里！」\" Eyes wide with growing panic, rust-red chest feathers fluffed up. Warm golden sunbeam highlights his face, static camera, 35mm animated film look, no subtitles.",
       "duration": 4,
       "dialog": "「我得離開這片林子，往南飛兩公里！」",
       "ref_ids": [
@@ -327,7 +327,7 @@
     },
     {
       "id": "SC01_CH02_SHOT07",
-      "prompt": "Medium shot on Redbreast, Disney 3D animation style, cinematic 3D rendering. Redbreast turns his head frantically toward the open canopy gap, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving anxiously (lip_sync_state: speaking): \"「跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老——」\" High-contrast morning forest lighting, subtle slow zoom-in camera movement, shallow depth of field, 35mm Pixar animation aesthetic, no subtitles.",
+      "prompt": "Medium shot on Redbreast, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast turns his head frantically toward the open canopy gap, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving anxiously (lip_sync_state: speaking): \"「跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老——」\" High-contrast morning forest lighting, subtle slow zoom-in camera movement, shallow depth of field, 35mm Pixar animation aesthetic, no subtitles.",
       "duration": 6,
       "dialog": "「跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老——」",
       "ref_ids": [
@@ -342,7 +342,7 @@
     },
     {
       "id": "SC01_CH02_SHOT08",
-      "prompt": "Close-up shot on Graymark interrupting firmly, Disney 3D animation style, stylized 3D character animation. Graymark taps his claws twice on the vine bark with a sharp sound, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving calmly (lip_sync_state: speaking): \"「然後你就會在開闊地上空，變成一個移動靶。」\" Icy cold gaze piercing through mist, static camera shot, 35mm animated cinematic style, no subtitles.",
+      "prompt": "Close-up shot on Graymark interrupting firmly, Disney 3D animation style, Pixar-style 3D animated character design. Graymark taps his claws twice on the vine bark with a sharp sound, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving calmly (lip_sync_state: speaking): \"「然後你就會在開闊地上空，變成一個移動靶。」\" Icy cold gaze piercing through mist, static camera shot, 35mm animated cinematic style, no subtitles.",
       "duration": 5,
       "dialog": "「然後你就會在開闊地上空，變成一個移動靶。」",
       "ref_ids": [
@@ -357,7 +357,7 @@
     },
     {
       "id": "SC01_CH02_SHOT09",
-      "prompt": "Medium close-up on Graymark, Disney 3D animation style, cinematic stylized rendering. Graymark gestures with his beak toward the distant western oak tree, speaking with icy precision (lip_sync_state: speaking): \"「靜默者正躲在西側老橡樹的樹洞裡，牠只需要順著風向俯衝一次。」\" Cool morning lighting with misty background depth, slow camera track right, 35mm Pixar-style look, no subtitles.",
+      "prompt": "Medium close-up on Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Graymark gestures with his beak toward the distant western oak tree, speaking with icy precision (lip_sync_state: speaking): \"「靜默者正躲在西側老橡樹的樹洞裡，牠只需要順著風向俯衝一次。」\" Cool morning lighting with misty background depth, slow camera track right, 35mm Pixar-style look, no subtitles.",
       "duration": 7,
       "dialog": "「靜默者正躲在西側老橡樹的樹洞裡，牠只需要順著風向俯衝一次。」",
       "ref_ids": [
@@ -372,7 +372,7 @@
     },
     {
       "id": "SC01_CH02_SHOT10",
-      "prompt": "Extreme close-up on Redbreast's face and eyes, Disney 3D animation style, dramatic stylized 3D rendering. Redbreast's breath hitches violently, his wings unfold by half a centimeter in reflex then freeze stiff. Pupils dilated in sheer dread, beak tightly closed (lip_sync_state: listening). Dramatic side light highlight, macro lens shallow depth of field, static camera, 35mm animated cinematic rendering, no subtitles.",
+      "prompt": "Extreme close-up on Redbreast's face and eyes, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast's breath hitches violently, his wings unfold by half a centimeter in reflex then freeze stiff. Pupils dilated in sheer dread, beak tightly closed (lip_sync_state: listening). Dramatic side light highlight, macro lens shallow depth of field, static camera, 35mm animated cinematic rendering, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -387,7 +387,7 @@
     },
     {
       "id": "SC01_CH02_SHOT11",
-      "prompt": "Medium close-up shot over Redbreast's shoulder looking at Graymark, Disney 3D animation style. Redbreast asks with desperate longing, beak moving with rapid agitation (lip_sync_state: speaking): \"「你為什麼不逃？你飛得這麼快，鑽進灌木叢連松鼠都抓不到你。」\" Morning sunbeam glinting on foliage, gentle camera push-in, 35mm Pixar animated look, no subtitles.",
+      "prompt": "Medium close-up shot over Redbreast's shoulder looking at Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast asks with desperate longing, beak moving with rapid agitation (lip_sync_state: speaking): \"「你為什麼不逃？你飛得這麼快，鑽進灌木叢連松鼠都抓不到你。」\" Morning sunbeam glinting on foliage, gentle camera push-in, 35mm Pixar animated look, no subtitles.",
       "duration": 6,
       "dialog": "「你為什麼不逃？你飛得這麼快，鑽進灌木叢連松鼠都抓不到你。」",
       "ref_ids": [
@@ -403,7 +403,7 @@
     },
     {
       "id": "SC01_CH02_SHOT12",
-      "prompt": "Close-up shot on Graymark turning his head completely toward Redbreast, Disney 3D animation style, stylized 3D character animation. Graymark's eyes lock onto Redbreast's red chest like sharp needles, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving coldly (lip_sync_state: speaking): \"「因為算術不允許。」\" Cold morning daylight, crisp feather detail, static shot, 35mm Disney-Pixar cinematic look, no subtitles.",
+      "prompt": "Close-up shot on Graymark turning his head completely toward Redbreast, Disney 3D animation style, Pixar-style 3D animated character design. Graymark's eyes lock onto Redbreast's red chest like sharp needles, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving coldly (lip_sync_state: speaking): \"「因為算術不允許。」\" Cold morning daylight, crisp feather detail, static shot, 35mm Disney-Pixar cinematic look, no subtitles.",
       "duration": 2,
       "dialog": "「因為算術不允許。」",
       "ref_ids": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "SC01_CH02_SHOT13",
-      "prompt": "Medium close-up on Graymark, Disney 3D animation style, high-end stylized 3D rendering. Graymark details his metabolic breakdown, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak articulating each word with calm logic (lip_sync_state: speaking): \"「到今天下午四點，我的血糖跌破臨界值，肌肉會開始痙攣。」\" Subsurface scattering on soft gray chest feathers, subtle panning camera movement, 35mm animated film look, no subtitles.",
+      "prompt": "Medium close-up on Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Graymark details his metabolic breakdown, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak articulating each word with calm logic (lip_sync_state: speaking): \"「到今天下午四點，我的血糖跌破臨界值，肌肉會開始痙攣。」\" Subsurface scattering on soft gray chest feathers, subtle panning camera movement, 35mm animated film look, no subtitles.",
       "duration": 6,
       "dialog": "「到今天下午四點，我的血糖跌破臨界值，肌肉會開始痙攣。」",
       "ref_ids": [
@@ -433,7 +433,7 @@
     },
     {
       "id": "SC01_CH02_SHOT14",
-      "prompt": "Medium shot on Graymark hopping one step closer on the vine into Redbreast's field of view, Disney 3D animation style. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), speaks with intense focus (lip_sync_state: speaking): \"「你體內的肝醣最多支撐到中午，恐懼壓不住飢餓時，你還是得去地面找蚯蚓。」\" Bright dawn sunlight spot illuminating both birds, static camera shot, 35mm Pixar animation look, no subtitles.",
+      "prompt": "Medium shot on Graymark hopping one step closer on the vine into Redbreast's field of view, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), speaks with intense focus (lip_sync_state: speaking): \"「你體內的肝醣最多支撐到中午，恐懼壓不住飢餓時，你還是得去地面找蚯蚓。」\" Bright dawn sunlight spot illuminating both birds, static camera shot, 35mm Pixar animation look, no subtitles.",
       "duration": 8,
       "dialog": "「你體內的肝醣最多支撐到中午，恐懼壓不住飢餓時，你還是得去地面找蚯蚓。」",
       "ref_ids": [
@@ -449,7 +449,7 @@
     },
     {
       "id": "SC01_CH02_SHOT15",
-      "prompt": "Close-up shot on Redbreast looking down at his trembling abdomen, Disney 3D animation style, emotional 3D character animation. An empty stomach spasm ripples across his body. Claws trembling on the branch, beak closed, mouth closed (lip_sync_state: listening). Shadowy juniper environment, macro shallow focus, static camera, 35mm animated rendering, no subtitles.",
+      "prompt": "Close-up shot on Redbreast looking down at his trembling abdomen, Disney 3D animation style, Pixar-style 3D animated character design. An empty stomach spasm ripples across his body. Claws trembling on the branch, beak closed, mouth closed (lip_sync_state: listening). Shadowy juniper environment, macro shallow focus, static camera, 35mm animated rendering, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -464,7 +464,7 @@
     },
     {
       "id": "SC01_CH02_SHOT16",
-      "prompt": "Close-up on Redbreast looking up dryly, Disney 3D animation style, stylized 3D rendering. Redbreast's voice is dry like rubbing dry leaves, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving with desperate inquiry (lip_sync_state: speaking): \"「那你打算怎麼辦？難道你要去跟那頭怪物談判？」\" Cold green foliage background, gentle slow tilt up camera movement, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up on Redbreast looking up dryly, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast's voice is dry like rubbing dry leaves, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), beak moving with desperate inquiry (lip_sync_state: speaking): \"「那你打算怎麼辦？難道你要去跟那頭怪物談判？」\" Cold green foliage background, gentle slow tilt up camera movement, 35mm Pixar look, no subtitles.",
       "duration": 5,
       "dialog": "「那你打算怎麼辦？難道你要去跟那頭怪物談判？」",
       "ref_ids": [
@@ -479,7 +479,7 @@
     },
     {
       "id": "SC01_CH02_SHOT17",
-      "prompt": "Low-angle tilt-up shot from Graymark looking up at the high pine canopy, Disney 3D animation style, cinematic stylized rendering. Dozens of hidden blue jays and sparrows sit frozen in dark branches. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), speaks clearly (lip_sync_state: speaking): \"「單獨一隻鳥是獵物，但把三十隻鳥的警報聲疊加在一起——那就是雪崩。」\" Atmospheric sunbeams filtering through tall pines, slow vertical tilt camera movement, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Low-angle tilt-up shot from Graymark looking up at the high pine canopy, Disney 3D animation style, Pixar-style 3D animated character design. Dozens of hidden blue jays and sparrows sit frozen in dark branches. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), speaks clearly (lip_sync_state: speaking): \"「單獨一隻鳥是獵物，但把三十隻鳥的警報聲疊加在一起——那就是雪崩。」\" Atmospheric sunbeams filtering through tall pines, slow vertical tilt camera movement, 35mm animated cinematic look, no subtitles.",
       "duration": 7,
       "dialog": "「單獨一隻鳥是獵物，但把三十隻鳥的警報聲疊加在一起——那就是雪崩。」",
       "ref_ids": [
@@ -495,7 +495,7 @@
     },
     {
       "id": "SC01_CH02_SHOT18",
-      "prompt": "Close-up on Graymark turning his gaze toward the dark northern forest trees, Disney 3D animation style, high-end stylized 3D rendering. Graymark delivers his final resolution, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving sharply (lip_sync_state: speaking): \"「在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算帳。」\" Cold blue dawn backlight highlighting sharp feather silhouette, static shot, 35mm Pixar animation aesthetic, no subtitles.",
+      "prompt": "Close-up on Graymark turning his gaze toward the dark northern forest trees, Disney 3D animation style, Pixar-style 3D animated character design. Graymark delivers his final resolution, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), beak moving sharply (lip_sync_state: speaking): \"「在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算帳。」\" Cold blue dawn backlight highlighting sharp feather silhouette, static shot, 35mm Pixar animation aesthetic, no subtitles.",
       "duration": 7,
       "dialog": "「在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算帳。」",
       "ref_ids": [
@@ -510,7 +510,7 @@
     },
     {
       "id": "SC01_CH02_SHOT19",
-      "prompt": "Dynamic high-speed tracking shot, Disney 3D animation style, action cinematic 3D rendering. Graymark leaps off the withered vine like a gray bolt of lightning, silently darting into the deep shadows of the northern canopy. Branches sway gently, leaves rustle silently. Fast whip-pan camera following Graymark's flight path into mist, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Dynamic high-speed tracking shot, Disney 3D animation style, Pixar-style 3D animated character design. Graymark leaps off the withered vine like a gray bolt of lightning, silently darting into the deep shadows of the northern canopy. Branches sway gently, leaves rustle silently. Fast whip-pan camera following Graymark's flight path into mist, 35mm animated cinematic look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "ref_ids": [
@@ -525,7 +525,7 @@
     },
     {
       "id": "SC01_CH02_SHOT20",
-      "prompt": "Medium close-up shot on Redbreast remaining alone in the juniper bush, Disney 3D animation style, poignant stylized 3D rendering. Sunlight flickers on his vibrant rust-red chest as he listens in silence to his own thundering heartbeats. He sits frozen, beak closed (lip_sync_state: listening). Cold morning air particle effect, slow dolly-out camera movement, 35mm Disney-Pixar animated film look, no subtitles.",
+      "prompt": "Medium close-up shot on Redbreast remaining alone in the juniper bush, Disney 3D animation style, Pixar-style 3D animated character design. Sunlight flickers on his vibrant rust-red chest as he listens in silence to his own thundering heartbeats. He sits frozen, beak closed (lip_sync_state: listening). Cold morning air particle effect, slow dolly-out camera movement, 35mm Disney-Pixar animated film look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -540,7 +540,7 @@
     },
     {
       "id": "SC01_CH03_SHOT01",
-      "prompt": "Medium close-up shot, Disney 3D animation style, cinematic stylized 3D rendering. A massive adult crow bird with glossy obsidian black-violet iridescent feathers perches on a thick pine branch. Its dark brown eyes adjust focal length calmly as a translucent nictitating membrane flashes swiftly across its eye once. Its heavy black beak remains tightly closed, mouth closed. Surrounding high-canopy atmosphere with cold wind blowing gently through pine needles and subtle ambient wind white noise. Static shot, shallow depth of field, 35mm Pixar animated film look, no subtitles.",
+      "prompt": "Medium close-up shot, Disney 3D animation style, Pixar-style 3D animated character design. A massive adult crow bird with glossy obsidian black-violet iridescent feathers perches on a thick pine branch. Its dark brown eyes adjust focal length calmly as a translucent nictitating membrane flashes swiftly across its eye once. Its heavy black beak remains tightly closed, mouth closed. Surrounding high-canopy atmosphere with cold wind blowing gently through pine needles and subtle ambient wind white noise. Static shot, shallow depth of field, 35mm Pixar animated film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -555,7 +555,7 @@
     },
     {
       "id": "SC01_CH03_SHOT02",
-      "prompt": "Medium shot, Disney 3D animation style, stylized 3D character animation. A small black-capped chickadee bird lands silently on a slender pine twig two meters away from the massive crow. The small bird folds its wings tightly and heaves its chest rapidly twice to catch its breath from flying up to the high tree layer. Its beak remains tightly closed, mouth closed. Cold morning sunlight illuminating snow particles in the air, static camera, 35mm Pixar film look, no subtitles.",
+      "prompt": "Medium shot, Disney 3D animation style, Pixar-style 3D animated character design. A small black-capped chickadee bird lands silently on a slender pine twig two meters away from the massive crow. The small bird folds its wings tightly and heaves its chest rapidly twice to catch its breath from flying up to the high tree layer. Its beak remains tightly closed, mouth closed. Cold morning sunlight illuminating snow particles in the air, static camera, 35mm Pixar film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -570,7 +570,7 @@
     },
     {
       "id": "SC01_CH03_SHOT03",
-      "prompt": "Over-the-shoulder close-up shot focusing on the massive crow's profile, Disney 3D animation style, high-end 3D rendering. The crow turns its head slightly, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy curved black beak opening with slow calculating articulation (lip_sync_state: speaking), speaking in Mandarin: \"「別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。」\" Gravelly baritone tone, low raspy wood-friction texture. Crisp side lighting from morning sky, slow pan camera movement, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Over-the-shoulder close-up shot focusing on the massive crow's profile, Disney 3D animation style, Pixar-style 3D animated character design. The crow turns its head slightly, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy curved black beak opening with slow calculating articulation (lip_sync_state: speaking), speaking in Mandarin: \"「別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。」\" Gravelly baritone tone, low raspy wood-friction texture. Crisp side lighting from morning sky, slow pan camera movement, 35mm Disney-Pixar look, no subtitles.",
       "duration": 5,
       "dialog": "「別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。」",
       "audio_prompt": {
@@ -585,7 +585,7 @@
     },
     {
       "id": "SC01_CH03_SHOT04",
-      "prompt": "Close-up shot of the massive crow, Disney 3D animation style, stylized 3D character animation. The crow speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), continues speaking with deliberate, heavy beak movements (lip_sync_state: speaking), saying in Mandarin: \"「如果你是來討橡實的，建議你現在就飛走，免得浪費基礎代謝率。」\" Cold, sharp dark brown eyes looking down at the small bird. Bright morning sunlight reflecting on black-purple feathers, static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the massive crow, Disney 3D animation style, Pixar-style 3D animated character design. The crow speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), continues speaking with deliberate, heavy beak movements (lip_sync_state: speaking), saying in Mandarin: \"「如果你是來討橡實的，建議你現在就飛走，免得浪費基礎代謝率。」\" Cold, sharp dark brown eyes looking down at the small bird. Bright morning sunlight reflecting on black-purple feathers, static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「如果你是來討橡實的，建議你現在就飛走，免得浪費基礎代謝率。」",
       "audio_prompt": {
@@ -600,7 +600,7 @@
     },
     {
       "id": "SC01_CH03_SHOT05",
-      "prompt": "Close-up shot of the small chickadee bird, Disney 3D animation style, cinematic stylized 3D rendering. The small bird stands firm on the thin twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「我不是來討食物的，鐵喙。我是來幫你止損的。」\" Crisp young male voice, calm and razor-sharp analytical delivery. Cold morning daylight highlighting soft white cheek feathers, subtle slow tilt up, 35mm Pixar cinematic look, no subtitles.",
+      "prompt": "Close-up shot of the small chickadee bird, Disney 3D animation style, Pixar-style 3D animated character design. The small bird stands firm on the thin twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「我不是來討食物的，鐵喙。我是來幫你止損的。」\" Crisp young male voice, calm and razor-sharp analytical delivery. Cold morning daylight highlighting soft white cheek feathers, subtle slow tilt up, 35mm Pixar cinematic look, no subtitles.",
       "duration": 5,
       "dialog": "「我不是來討食物的，鐵喙。我是來幫你止損的。」",
       "audio_prompt": {
@@ -615,7 +615,7 @@
     },
     {
       "id": "SC01_CH03_SHOT06",
-      "prompt": "Medium close-up shot of the massive crow, Disney 3D animation style, dramatic 3D animation. The crow tilts its head slightly, letting out a short dry raspy throat sound, its beak moving with sarcastic cadence speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「止損？昨晚死的是啄木鳥，少了一張搶蟲子的嘴，對我是淨收益。」\" Calculating eyes narrowing coldness. Cold blue-gray ambient lighting, static camera, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Medium close-up shot of the massive crow, Disney 3D animation style, Pixar-style 3D animated character design. The crow tilts its head slightly, letting out a short dry raspy throat sound, its beak moving with sarcastic cadence speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「止損？昨晚死的是啄木鳥，少了一張搶蟲子的嘴，對我是淨收益。」\" Calculating eyes narrowing coldness. Cold blue-gray ambient lighting, static camera, 35mm animated cinematic look, no subtitles.",
       "duration": 7,
       "dialog": "「止損？昨晚死的是啄木鳥，少了一張搶蟲子的嘴，對我是淨收益。」",
       "audio_prompt": {
@@ -630,7 +630,7 @@
     },
     {
       "id": "SC01_CH03_SHOT07",
-      "prompt": "Medium close-up shot, Disney 3D animation style, stylized 3D rendering. The small chickadee hops half a step forward on the twig, stopping precisely at the edge of the crow's visual focal point. Its beak opens smoothly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking), speaking in Mandarin: \"「那只是短期帳面盈利。靜默者今晚的胃袋還有整整一百克的缺口。」\" Cold analytical tone, steady body posture. Sunlight filtering through needle foliage, static camera with shallow focus, 35mm Pixar rendering, no subtitles.",
+      "prompt": "Medium close-up shot, Disney 3D animation style, Pixar-style 3D animated character design. The small chickadee hops half a step forward on the twig, stopping precisely at the edge of the crow's visual focal point. Its beak opens smoothly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking), speaking in Mandarin: \"「那只是短期帳面盈利。靜默者今晚的胃袋還有整整一百克的缺口。」\" Cold analytical tone, steady body posture. Sunlight filtering through needle foliage, static camera with shallow focus, 35mm Pixar rendering, no subtitles.",
       "duration": 7,
       "dialog": "「那只是短期帳面盈利。靜默者今晚的胃袋還有整整一百克的缺口。」",
       "audio_prompt": {
@@ -645,7 +645,7 @@
     },
     {
       "id": "SC01_CH03_SHOT08",
-      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, high-end stylized character rendering. The feathers on the crow's back ruffle slightly in reflex then flatten under force. Its black speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cold indifference (lip_sync_state: speaking): \"「林子裡還有十幾隻知更鳥。我只要待在高樹區緊貼樹幹，牠分不出我和樹皮。」\" Dark brown eyes staring steadily. Cold directional sunlight, static shot, 35mm animated film look, no subtitles.",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, Pixar-style 3D animated character design. The feathers on the crow's back ruffle slightly in reflex then flatten under force. Its black speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cold indifference (lip_sync_state: speaking): \"「林子裡還有十幾隻知更鳥。我只要待在高樹區緊貼樹幹，牠分不出我和樹皮。」\" Dark brown eyes staring steadily. Cold directional sunlight, static shot, 35mm animated film look, no subtitles.",
       "duration": 8,
       "dialog": "「林子裡還有十幾隻知更鳥。我只要待在高樹區緊貼樹幹，牠分不出我和樹皮。」",
       "audio_prompt": {
@@ -660,7 +660,7 @@
     },
     {
       "id": "SC01_CH03_SHOT09",
-      "prompt": "Close-up shot of the chickadee's eyes and beak, Disney 3D animation style, macro 3D character detail. The small bird's black pin-point pupils fixate on the crow, beak moving with sharp conviction speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「五天後呢？當小體型獵物被清空，只剩下你這隻體重五百克的肥美目標。」\" Intense analytical gaze, soft chest feather motion. Macro shallow depth of field, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee's eyes and beak, Disney 3D animation style, Pixar-style 3D animated character design. The small bird's black pin-point pupils fixate on the crow, beak moving with sharp conviction speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「五天後呢？當小體型獵物被清空，只剩下你這隻體重五百克的肥美目標。」\" Intense analytical gaze, soft chest feather motion. Macro shallow depth of field, static camera, 35mm Disney-Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「五天後呢？當小體型獵物被清空，只剩下你這隻體重五百克的肥美目標。」",
       "audio_prompt": {
@@ -675,7 +675,7 @@
     },
     {
       "id": "SC01_CH03_SHOT10",
-      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, dramatic character animation. The crow's neck muscles tense up instantly, its beak lowering and opening slightly with a deep raspy voice speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「即使到那時候，我也可以選擇棄巢遷徙，飛過北邊的山脊。」\" Sub-tone of suppressed insecurity. Cold morning rim lighting, subtle slow dolly-in, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, Pixar-style 3D animated character design. The crow's neck muscles tense up instantly, its beak lowering and opening slightly with a deep raspy voice speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「即使到那時候，我也可以選擇棄巢遷徙，飛過北邊的山脊。」\" Sub-tone of suppressed insecurity. Cold morning rim lighting, subtle slow dolly-in, 35mm animated cinematic look, no subtitles.",
       "duration": 6,
       "dialog": "「即使到那時候，我也可以選擇棄巢遷徙，飛過北邊的山脊。」",
       "audio_prompt": {
@@ -690,7 +690,7 @@
     },
     {
       "id": "SC01_CH03_SHOT11",
-      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, stylized 3D rendering. The chickadee utters a sharp short call, beak moving rapidly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「棄巢？你每天往返溪邊七趟銜泥築巢，伴侶四天內就要產卵了。」\" Direct sharp eye gaze piercing through the crow's bluff. Cold winter daylight, static shot, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee utters a sharp short call, beak moving rapidly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「棄巢？你每天往返溪邊七趟銜泥築巢，伴侶四天內就要產卵了。」\" Direct sharp eye gaze piercing through the crow's bluff. Cold winter daylight, static shot, 35mm Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「棄巢？你每天往返溪邊七趟銜泥築巢，伴侶四天內就要產卵了。」",
       "audio_prompt": {
@@ -705,7 +705,7 @@
     },
     {
       "id": "SC01_CH03_SHOT12",
-      "prompt": "Extreme close-up shot on the crow's head, Disney 3D animation style, dramatic rendering. The crow's dark pupils contract violently, its black iron-like beak slightly agape with a low suppressed threat hiss, listening as the chickadee's voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) continues in Mandarin (mouth closed, lip_sync_state: listening): \"「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」\" High contrast side light, tense atmosphere, static shot, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Extreme close-up shot on the crow's head, Disney 3D animation style, Pixar-style 3D animated character design. The crow's dark pupils contract violently, its black iron-like beak slightly agape with a low suppressed threat hiss, listening as the chickadee speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) continues in Mandarin (mouth closed, lip_sync_state: listening): \"「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」\" High contrast side light, tense atmosphere, static shot, 35mm animated cinematic look, no subtitles.",
       "duration": 7,
       "dialog": "「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」",
       "audio_prompt": {
@@ -715,12 +715,13 @@
         "speaking_speed": 1
       },
       "ref_ids": [
+        "ref_graymark_slender_twig",
         "ref_ironbeak_pine_branch"
       ]
     },
     {
       "id": "SC01_CH03_SHOT13",
-      "prompt": "Medium shot with dynamic low-angle composition, Disney 3D animation style, action-tension 3D animation. The massive crow leans half of its body forward, its huge black shadow completely shrouding the tiny chickadee below. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with menacing gravelly resonance (lip_sync_state: speaking): \"「第一個飛進雕鴞視野裡的傢伙會承受百分百注意力。誰當第一個？」\" Cold shadowy lighting, slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium shot with dynamic low-angle composition, Disney 3D animation style, Pixar-style 3D animated character design. The massive crow leans half of its body forward, its huge black shadow completely shrouding the tiny chickadee below. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with menacing gravelly resonance (lip_sync_state: speaking): \"「第一個飛進雕鴞視野裡的傢伙會承受百分百注意力。誰當第一個？」\" Cold shadowy lighting, slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「第一個飛進雕鴞視野裡的傢伙會承受百分百注意力。誰當第一個？」",
       "audio_prompt": {
@@ -735,7 +736,7 @@
     },
     {
       "id": "SC01_CH03_SHOT14",
-      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D character animation. Standing steadily inside the dark shadow, the small chickadee raises its head, beak opening calmly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「我沒打算讓你當第一個。雕鴞的聲學雷達只能處理單一聲源。」\" Eyes glittering with intelligence and unyielding composure. Soft shadow fill light, static shot, 35mm Pixar animated look, no subtitles.",
+      "prompt": "Medium close-up shot, Disney 3D animation style, Pixar-style 3D animated character design. Standing steadily inside the dark shadow, the small chickadee raises its head, beak opening calmly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「我沒打算讓你當第一個。雕鴞的聲學雷達只能處理單一聲源。」\" Eyes glittering with intelligence and unyielding composure. Soft shadow fill light, static shot, 35mm Pixar animated look, no subtitles.",
       "duration": 6,
       "dialog": "「我沒打算讓你當第一個。雕鴞的聲學雷達只能處理單一聲源。」",
       "audio_prompt": {
@@ -750,7 +751,7 @@
     },
     {
       "id": "SC01_CH03_SHOT15",
-      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, stylized rendering. The bird's eyes illuminate with a brilliant analytical spark. Its beak moves articulate speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「如果三十張嘴同時發出高頻雜音，牠的聽覺神經會瞬間過載，座標計算會徹底崩潰。」\" Cold morning daylight rimming its silhouette, slow pan camera, 35mm animated cinematic film look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, Pixar-style 3D animated character design. The bird's eyes illuminate with a brilliant analytical spark. Its beak moves articulate speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「如果三十張嘴同時發出高頻雜音，牠的聽覺神經會瞬間過載，座標計算會徹底崩潰。」\" Cold morning daylight rimming its silhouette, slow pan camera, 35mm animated cinematic film look, no subtitles.",
       "duration": 8,
       "dialog": "「如果三十張嘴同時發出高頻雜音，牠的聽覺神經會瞬間過載，座標計算會徹底崩潰。」",
       "audio_prompt": {
@@ -765,7 +766,7 @@
     },
     {
       "id": "SC01_CH03_SHOT16",
-      "prompt": "Medium shot of the crow, Disney 3D animation style, stylized character animation. The crow narrows its dark brown eyes, simulating the strategic scenario in its mind. Its speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cynicism (lip_sync_state: speaking): \"「聽起來很美妙，但只要有人恐懼逃跑，剩下的一半就會變成晚餐。我憑什麼相信牠們？」\" Cold ambient backlight, static shot, 35mm Pixar film render, no subtitles.",
+      "prompt": "Medium shot of the crow, Disney 3D animation style, Pixar-style 3D animated character design. The crow narrows its dark brown eyes, simulating the strategic scenario in its mind. Its speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cynicism (lip_sync_state: speaking): \"「聽起來很美妙，但只要有人恐懼逃跑，剩下的一半就會變成晚餐。我憑什麼相信牠們？」\" Cold ambient backlight, static shot, 35mm Pixar film render, no subtitles.",
       "duration": 8,
       "dialog": "「聽起來很美妙，但只要有人恐懼逃跑，剩下的一半就會變成晚餐。我憑什麼相信牠們？」",
       "audio_prompt": {
@@ -780,7 +781,7 @@
     },
     {
       "id": "SC01_CH03_SHOT17",
-      "prompt": "Close-up shot on the chickadee, Disney 3D animation style, high-end 3D rendering. The small bird's claws grip the frosty twig solidly. Its beak opens with unwavering, solemn determination speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「因為最靠近雕鴞利爪的那個位置，由我來飛。」\" Crisp young voice carrying supreme sacrifice resolve. Dramatic sunlight break through mist, static camera with shallow focus, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Close-up shot on the chickadee, Disney 3D animation style, Pixar-style 3D animated character design. The small bird's claws grip the frosty twig solidly. Its beak opens with unwavering, solemn determination speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「因為最靠近雕鴞利爪的那個位置，由我來飛。」\" Crisp young voice carrying supreme sacrifice resolve. Dramatic sunlight break through mist, static camera with shallow focus, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 5,
       "dialog": "「因為最靠近雕鴞利爪的那個位置，由我來飛。」",
       "audio_prompt": {
@@ -795,7 +796,7 @@
     },
     {
       "id": "SC01_CH03_SHOT18",
-      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, character animation. The crow gazes intensely at the chickadee for five seconds, then slowly retracts its imposing posture. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with merchant-like coldness (lip_sync_state: speaking): \"「成交。這只是兩筆壞帳之間的對沖交易。信號失靈我第一個飛走。」\" Cold daylight illuminating its black-purple iridescent feathers, slow dolly-back camera, 35mm animated cinematic rendering, no subtitles.",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, Pixar-style 3D animated character design. The crow gazes intensely at the chickadee for five seconds, then slowly retracts its imposing posture. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with merchant-like coldness (lip_sync_state: speaking): \"「成交。這只是兩筆壞帳之間的對沖交易。信號失靈我第一個飛走。」\" Cold daylight illuminating its black-purple iridescent feathers, slow dolly-back camera, 35mm animated cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「成交。這只是兩筆壞帳之間的對沖交易。信號失靈我第一個飛走。」",
       "audio_prompt": {
@@ -810,7 +811,7 @@
     },
     {
       "id": "SC01_CH03_SHOT19",
-      "prompt": "Medium shot of the chickadee bird launching into flight, Disney 3D animation style, action rendering. The small bird leaps into the air with a swift flap of gray wings, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening briefly in mid-flight (lip_sync_state: speaking): \"「這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。」\" It transforms into a gray streak diving into the canopy shadows. Rapid tracking camera movement, cold morning light ray, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of the chickadee bird launching into flight, Disney 3D animation style, Pixar-style 3D animated character design. The small bird leaps into the air with a swift flap of gray wings, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening briefly in mid-flight (lip_sync_state: speaking): \"「這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。」\" It transforms into a gray streak diving into the canopy shadows. Rapid tracking camera movement, cold morning light ray, 35mm Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。」",
       "audio_prompt": {
@@ -825,7 +826,7 @@
     },
     {
       "id": "SC01_CH03_SHOT20",
-      "prompt": "Wide establishing shot of the north high tree canopy, Disney 3D animation style, cinematic environment rendering. The massive crow stands alone on the high pine branch, turning its gaze quietly toward the distant forest horizon. Cold wind rustles the pine needles, accompanied by gentle ambient wind white noise. Subtle daylight atmosphere, static camera with deep focus, 35mm Disney-Pixar 3D animated film look, no subtitles.",
+      "prompt": "Wide establishing shot of the north high tree canopy, Disney 3D animation style, Pixar-style 3D animated character design. The massive crow stands alone on the high pine branch, turning its gaze quietly toward the distant forest horizon. Cold wind rustles the pine needles, accompanied by gentle ambient wind white noise. Subtle daylight atmosphere, static camera with deep focus, 35mm Disney-Pixar 3D animated film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -840,7 +841,7 @@
     },
     {
       "id": "SC01_CH04_SHOT01",
-      "prompt": "Wide establishing shot of a sunlit birch forest at high noon, Disney 3D animation style, high-end stylized 3D rendering. Dappled yellow sunlight filters through the dense leafy canopy, illuminating over twenty small stylized songbirds perched tensely across birch branches. Their feathers are pressed tight, bodies crouched low in extreme alertness. Static shot with soft atmospheric light beams, 35mm Disney-Pixar 3D film look, no subtitles.",
+      "prompt": "Wide establishing shot of a sunlit birch forest at high noon, Disney 3D animation style, Pixar-style 3D animated character design. Dappled yellow sunlight filters through the dense leafy canopy, illuminating over twenty small stylized songbirds perched tensely across birch branches. Their feathers are pressed tight, bodies crouched low in extreme alertness. Static shot with soft atmospheric light beams, 35mm Disney-Pixar 3D film look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -855,7 +856,7 @@
     },
     {
       "id": "SC01_CH04_SHOT02",
-      "prompt": "Medium shot of a blue jay bird, Disney 3D animation style, stylized 3D character animation. The blue jay's tall head crest erects fully in panic, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its sharp beak opening with rapid, raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫鑽灌木叢。」\" Bright dappled sunlight on blue feathers, static camera, 35mm Pixar animated cinematic rendering, no subtitles.",
+      "prompt": "Medium shot of a blue jay bird, Disney 3D animation style, Pixar-style 3D animated character design. The blue jay's tall head crest erects fully in panic, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its sharp beak opening with rapid, raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫鑽灌木叢。」\" Bright dappled sunlight on blue feathers, static camera, 35mm Pixar animated cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫鑽灌木叢。」",
       "audio_prompt": {
@@ -870,7 +871,7 @@
     },
     {
       "id": "SC01_CH04_SHOT03",
-      "prompt": "Medium close-up shot of the blue jay, Disney 3D animation style, cinematic 3D rendering. The blue jay leans forward on the birch twig, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak continuing to articulate rapidly (lip_sync_state: speaking), saying in Mandarin: \"「你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許！」\" Sharp side-lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Medium close-up shot of the blue jay, Disney 3D animation style, Pixar-style 3D animated character design. The blue jay leans forward on the birch twig, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak continuing to articulate rapidly (lip_sync_state: speaking), saying in Mandarin: \"「你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許！」\" Sharp side-lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 6,
       "dialog": "「你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許！」",
       "audio_prompt": {
@@ -885,7 +886,7 @@
     },
     {
       "id": "SC01_CH04_SHOT04",
-      "prompt": "Medium shot of a robin bird with a bright red chest crouching on a lower branch, Disney 3D animation style, high-end 3D rendering. The robin hyperventilates rapidly, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling articulation (lip_sync_state: speaking), saying in Mandarin: \"「沒錯，昨晚啄木鳥死的時候我們都看到了。只要一隻鳥衝出去，一爪就能捏碎胸骨。」\" Soft sun dappling on rust-red chest, subtle handheld micro-shake camera movement, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of a robin bird with a bright red chest crouching on a lower branch, Disney 3D animation style, Pixar-style 3D animated character design. The robin hyperventilates rapidly, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling articulation (lip_sync_state: speaking), saying in Mandarin: \"「沒錯，昨晚啄木鳥死的時候我們都看到了。只要一隻鳥衝出去，一爪就能捏碎胸骨。」\" Soft sun dappling on rust-red chest, subtle handheld micro-shake camera movement, 35mm Pixar look, no subtitles.",
       "duration": 8,
       "dialog": "「沒錯，昨晚啄木鳥死的時候我們都看到了。只要一隻鳥衝出去，一爪就能捏碎胸骨。」",
       "audio_prompt": {
@@ -900,7 +901,7 @@
     },
     {
       "id": "SC01_CH04_SHOT05",
-      "prompt": "Close-up shot on the robin's trembling face, Disney 3D animation style, stylized 3D character animation. The robin stares frantically up at the central branch, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with high-pitched cadence (lip_sync_state: speaking), saying in Mandarin: \"「灰紋，你憑什麼保證我們衝出去時，旁邊的傢伙不會最後一秒煞車逃跑？」\" Macro depth of field, static camera, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Close-up shot on the robin's trembling face, Disney 3D animation style, Pixar-style 3D animated character design. The robin stares frantically up at the central branch, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with high-pitched cadence (lip_sync_state: speaking), saying in Mandarin: \"「灰紋，你憑什麼保證我們衝出去時，旁邊的傢伙不會最後一秒煞車逃跑？」\" Macro depth of field, static camera, 35mm animated cinematic look, no subtitles.",
       "duration": 7,
       "dialog": "「灰紋，你憑什麼保證我們衝出去時，旁邊的傢伙不會最後一秒煞車逃跑？」",
       "audio_prompt": {
@@ -915,7 +916,7 @@
     },
     {
       "id": "SC01_CH04_SHOT06",
-      "prompt": "Medium wide shot of various songbirds perched across birch branches, Disney 3D animation style, dramatic lighting. A low murmur of rustling feathers and tense murmurs spreads through the crowd. Sunlight cuts through mist between leaves. Static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium wide shot of various songbirds perched across birch branches, Disney 3D animation style, Pixar-style 3D animated character design. A low murmur of rustling feathers and tense murmurs spreads through the crowd. Sunlight cuts through mist between leaves. Static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -930,7 +931,7 @@
     },
     {
       "id": "SC01_CH04_SHOT07",
-      "prompt": "Close-up shot of a small black-capped chickadee bird perched on a slanting birch branch, Disney 3D animation style, cinematic 3D rendering. The chickadee bird stands calm and unperturbed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with precise, ice-cool articulation (lip_sync_state: speaking), saying in Mandarin: \"「你們說得都對。如果靠勇氣去衝鋒，今晚我們全都會死在靜默者胃袋裡。」\" Cold daylight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of a small black-capped chickadee bird perched on a slanting birch branch, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee bird stands calm and unperturbed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with precise, ice-cool articulation (lip_sync_state: speaking), saying in Mandarin: \"「你們說得都對。如果靠勇氣去衝鋒，今晚我們全都會死在靜默者胃袋裡。」\" Cold daylight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「你們說得都對。如果靠勇氣去衝鋒，今晚我們全都會死在靜默者胃袋裡。」",
       "audio_prompt": {
@@ -945,7 +946,7 @@
     },
     {
       "id": "SC01_CH04_SHOT08",
-      "prompt": "Medium close-up shot of the chickadee stepping forward on the birch branch, Disney 3D animation style, stylized 3D rendering. The chickadee takes one step forward, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「因為恐懼是寫在基因裡的底層代碼，死亡面前沒有鳥能戰勝本能。」\" Soft dappled sunlight, subtle slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium close-up shot of the chickadee stepping forward on the birch branch, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee takes one step forward, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「因為恐懼是寫在基因裡的底層代碼，死亡面前沒有鳥能戰勝本能。」\" Soft dappled sunlight, subtle slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「因為恐懼是寫在基因裡的底層代碼，死亡面前沒有鳥能戰勝本能。」",
       "audio_prompt": {
@@ -960,7 +961,7 @@
     },
     {
       "id": "SC01_CH04_SHOT09",
-      "prompt": "Close-up shot of the chickadee scanning the surrounding bird crowd with sharp black eyes, Disney 3D animation style, high-end 3D character animation. The chickadee raises its head slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with deliberate clarity (lip_sync_state: speaking), saying in Mandarin: \"「所以，我們不對抗本能。我們要利用本能。」\" Macro focus, static shot, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee scanning the surrounding bird crowd with sharp black eyes, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee raises its head slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with deliberate clarity (lip_sync_state: speaking), saying in Mandarin: \"「所以，我們不對抗本能。我們要利用本能。」\" Macro focus, static shot, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 5,
       "dialog": "「所以，我們不對抗本能。我們要利用本能。」",
       "audio_prompt": {
@@ -975,7 +976,7 @@
     },
     {
       "id": "SC01_CH04_SHOT10",
-      "prompt": "Medium shot looking towards the blue jay, Disney 3D animation style, cinematic 3D rendering. The chickadee turns its gaze toward the blue jay, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating smoothly (lip_sync_state: speaking), saying in Mandarin: \"「藍松鴉有一種天生模仿能力，能發出跟紅尾鵟一模一樣的尖嘯嚇跑搶食者，對吧？」\" Bright green canopy background, subtle slow pan camera movement, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot looking towards the blue jay, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee turns its gaze toward the blue jay, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating smoothly (lip_sync_state: speaking), saying in Mandarin: \"「藍松鴉有一種天生模仿能力，能發出跟紅尾鵟一模一樣的尖嘯嚇跑搶食者，對吧？」\" Bright green canopy background, subtle slow pan camera movement, 35mm Pixar look, no subtitles.",
       "duration": 8,
       "dialog": "「藍松鴉有一種天生模仿能力，能發出跟紅尾鵟一模一樣的尖嘯嚇跑搶食者，對吧？」",
       "audio_prompt": {
@@ -991,7 +992,7 @@
     },
     {
       "id": "SC01_CH04_SHOT11",
-      "prompt": "Close-up shot of the blue jay nodding guardedly, Disney 3D animation style, stylized 3D animal animation. The blue jay lowers its head crest slightly, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening with sharp raspy brevity (lip_sync_state: speaking), saying in Mandarin: \"「那是我的生存工具。」\" Dappled sun spots on blue feathers, static camera, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Close-up shot of the blue jay nodding guardedly, Disney 3D animation style, Pixar-style 3D animated character design. The blue jay lowers its head crest slightly, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening with sharp raspy brevity (lip_sync_state: speaking), saying in Mandarin: \"「那是我的生存工具。」\" Dappled sun spots on blue feathers, static camera, 35mm animated cinematic look, no subtitles.",
       "duration": 3,
       "dialog": "「那是我的生存工具。」",
       "audio_prompt": {
@@ -1006,7 +1007,7 @@
     },
     {
       "id": "SC01_CH04_SHOT12",
-      "prompt": "Close-up shot of the chickadee puffing its white-and-gray chest feathers, Disney 3D animation style, cinematic 3D rendering. The chickadee swells its chest slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with rhythmic cadence (lip_sync_state: speaking), saying in Mandarin: \"「而我們山雀，發出 Chick-a-dee 加上五個急促的 dee，全林聽覺皮層零點一秒內強制警報。」\" Soft rim light on feathers, static macro shot, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee puffing its white-and-gray chest feathers, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee swells its chest slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with rhythmic cadence (lip_sync_state: speaking), saying in Mandarin: \"「而我們山雀，發出 Chick-a-dee 加上五個急促的 dee，全林聽覺皮層零點一秒內強制警報。」\" Soft rim light on feathers, static macro shot, 35mm Pixar look, no subtitles.",
       "duration": 10,
       "dialog": "「而我們山雀，發出 Chick-a-dee 加上五個急促的 dee，全林聽覺皮層零點一秒內強制警報。」",
       "audio_prompt": {
@@ -1021,7 +1022,7 @@
     },
     {
       "id": "SC01_CH04_SHOT13",
-      "prompt": "Medium close-up shot of the robin with the red chest jumping upward slightly, Disney 3D animation style, high-end 3D rendering. The robin interjects frantically, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling rapid articulation (lip_sync_state: speaking), saying in Mandarin: \"「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」\" Dappled daylight illumination, handheld micro-shake camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of the robin with the red chest jumping upward slightly, Disney 3D animation style, Pixar-style 3D animated character design. The robin interjects frantically, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling rapid articulation (lip_sync_state: speaking), saying in Mandarin: \"「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」\" Dappled daylight illumination, handheld micro-shake camera, 35mm Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」",
       "audio_prompt": {
@@ -1036,7 +1037,7 @@
     },
     {
       "id": "SC01_CH04_SHOT14",
-      "prompt": "Close-up shot of the chickadee's eyes contracting sharply into needle points, Disney 3D animation style, stylized 3D character animation. The chickadee's expression turns razor-sharp, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「但今天黃昏我們要修改參數。不需要去碰觸羽毛，我們要『同步聲波過載』。」\" High contrast side light, slow dolly-in camera movement, 35mm Disney-Pixar cinematic rendering, no subtitles.",
+      "prompt": "Close-up shot of the chickadee's eyes contracting sharply into needle points, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee's expression turns razor-sharp, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「但今天黃昏我們要修改參數。不需要去碰觸羽毛，我們要『同步聲波過載』。」\" High contrast side light, slow dolly-in camera movement, 35mm Disney-Pixar cinematic rendering, no subtitles.",
       "duration": 8,
       "dialog": "「但今天黃昏我們要修改參數。不需要去碰觸羽毛，我們要『同步聲波過載』。」",
       "audio_prompt": {
@@ -1051,7 +1052,7 @@
     },
     {
       "id": "SC01_CH04_SHOT15",
-      "prompt": "Dynamic medium shot of the chickadee fluttering into a half-second aggressive swoop in mid-air then landing back gracefully, Disney 3D animation style, action 3D animation. The chickadee lands back on the twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「靜默者的耳朵左高右低，面對三十個高頻聲源時，會產生嚴重的音頻混疊。」\" Dynamic atmospheric light rays, quick tracking camera movement, 35mm Pixar film look, no subtitles.",
+      "prompt": "Dynamic medium shot of the chickadee fluttering into a half-second aggressive swoop in mid-air then landing back gracefully, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee lands back on the twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「靜默者的耳朵左高右低，面對三十個高頻聲源時，會產生嚴重的音頻混疊。」\" Dynamic atmospheric light rays, quick tracking camera movement, 35mm Pixar film look, no subtitles.",
       "duration": 7,
       "dialog": "「靜默者的耳朵左高右低，面對三十個高頻聲源時，會產生嚴重的音頻混疊。」",
       "audio_prompt": {
@@ -1066,7 +1067,7 @@
     },
     {
       "id": "SC01_CH04_SHOT16",
-      "prompt": "Close-up shot of the chickadee addressing all surrounding bird species, Disney 3D animation style, cinematic 3D rendering. The chickadee speaks with authority, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening deliberately (lip_sync_state: speaking), saying in Mandarin: \"「黃昏太陽沉山脊時，我會飛到離牠最近的枯枝，發出五個音節的集結信號。」\" Soft rim lighting from canopy sunlight, static shot with macro depth of field, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee addressing all surrounding bird species, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee speaks with authority, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening deliberately (lip_sync_state: speaking), saying in Mandarin: \"「黃昏太陽沉山脊時，我會飛到離牠最近的枯枝，發出五個音節的集結信號。」\" Soft rim lighting from canopy sunlight, static shot with macro depth of field, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「黃昏太陽沉山脊時，我會飛到離牠最近的枯枝，發出五個音節的集結信號。」",
       "audio_prompt": {
@@ -1081,7 +1082,7 @@
     },
     {
       "id": "SC01_CH04_SHOT17",
-      "prompt": "Extreme close-up shot of the robin's eyes widening in complete shock, Disney 3D animation style, dramatic 3D animation. The robin stares in disbelief, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening wide in trembling shock (lip_sync_state: speaking), saying in Mandarin: \"「你飛在最前面？牠只要一撲就能抓到你！」\" Bright highlight reflection in dark eyes, static camera, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Extreme close-up shot of the robin's eyes widening in complete shock, Disney 3D animation style, Pixar-style 3D animated character design. The robin stares in disbelief, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening wide in trembling shock (lip_sync_state: speaking), saying in Mandarin: \"「你飛在最前面？牠只要一撲就能抓到你！」\" Bright highlight reflection in dark eyes, static camera, 35mm animated cinematic look, no subtitles.",
       "duration": 4,
       "dialog": "「你飛在最前面？牠只要一撲就能抓到你！」",
       "audio_prompt": {
@@ -1096,7 +1097,7 @@
     },
     {
       "id": "SC01_CH04_SHOT18",
-      "prompt": "Close-up shot of the chickadee remaining entirely calm, Disney 3D animation style, high-end 3D rendering. The chickadee stands resolute, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with steady, unbothered tone (lip_sync_state: speaking), saying in Mandarin: \"「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。」\" Crisp daylight lighting, static shot, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee remaining entirely calm, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee stands resolute, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with steady, unbothered tone (lip_sync_state: speaking), saying in Mandarin: \"「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。」\" Crisp daylight lighting, static shot, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。」",
       "audio_prompt": {
@@ -1111,7 +1112,7 @@
     },
     {
       "id": "SC01_CH04_SHOT19",
-      "prompt": "Medium close-up shot of the chickadee's tone turning ice-cold, Disney 3D animation style, dramatic stylized 3D animation. The chickadee speaks with cold intensity, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with sharp emphasis (lip_sync_state: speaking), saying in Mandarin: \"「最初的三秒鐘裡你們絕對安全。但三秒內沒同時俯衝尖叫，我就會被抓走。」\" Dramatic shadow falling over eyes, slow tilt down camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium close-up shot of the chickadee's tone turning ice-cold, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee speaks with cold intensity, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with sharp emphasis (lip_sync_state: speaking), saying in Mandarin: \"「最初的三秒鐘裡你們絕對安全。但三秒內沒同時俯衝尖叫，我就會被抓走。」\" Dramatic shadow falling over eyes, slow tilt down camera movement, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「最初的三秒鐘裡你們絕對安全。但三秒內沒同時俯衝尖叫，我就會被抓走。」",
       "audio_prompt": {
@@ -1126,7 +1127,7 @@
     },
     {
       "id": "SC01_CH04_SHOT20",
-      "prompt": "Close-up shot on the chickadee looking directly at the robin then the blue jay, Disney 3D animation style, dramatic 3D rendering. The chickadee points out the harsh consequence, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating coldly (lip_sync_state: speaking), saying in Mandarin: \"「一旦我死了就是一對一獵殺——紅胸你是第二個，藍松鴉你是第三個。」\" Dark shadow cast across birch branch, static camera with sharp focus, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot on the chickadee looking directly at the robin then the blue jay, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee points out the harsh consequence, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating coldly (lip_sync_state: speaking), saying in Mandarin: \"「一旦我死了就是一對一獵殺——紅胸你是第二個，藍松鴉你是第三個。」\" Dark shadow cast across birch branch, static camera with sharp focus, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「一旦我死了就是一對一獵殺——紅胸你是第二個，藍松鴉你是第三個。」",
       "audio_prompt": {
@@ -1141,7 +1142,7 @@
     },
     {
       "id": "SC01_CH04_SHOT21",
-      "prompt": "Medium shot of the bird crowd freezing in intense realization, Disney 3D animation style, cinematic 3D rendering. The chickadee continues, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak moving cleanly (lip_sync_state: speaking), saying in Mandarin: \"「反過來，三十張嘴同時尖叫，靜默者聽覺神經會像強光直射眼睛般瞬間致盲。」\" Sunbeam filtering through leafy background, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Medium shot of the bird crowd freezing in intense realization, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee continues, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak moving cleanly (lip_sync_state: speaking), saying in Mandarin: \"「反過來，三十張嘴同時尖叫，靜默者聽覺神經會像強光直射眼睛般瞬間致盲。」\" Sunbeam filtering through leafy background, static camera, 35mm Disney-Pixar look, no subtitles.",
       "duration": 8,
       "dialog": "「反過來，三十張嘴同時尖叫，靜默者聽覺神經會像強光直射眼睛般瞬間致盲。」",
       "audio_prompt": {
@@ -1157,7 +1158,7 @@
     },
     {
       "id": "SC01_CH04_SHOT22",
-      "prompt": "Medium shot of the blue jay crouching lower on the birch branch, Disney 3D animation style, stylized 3D animal animation. The blue jay asks cautiously, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening in low raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「我們怎麼知道什麼時候該撤退？萬一牠被逼急了盲目亂抓怎麼辦？」\" Dappled sun shadow on blue feathers, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of the blue jay crouching lower on the birch branch, Disney 3D animation style, Pixar-style 3D animated character design. The blue jay asks cautiously, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening in low raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「我們怎麼知道什麼時候該撤退？萬一牠被逼急了盲目亂抓怎麼辦？」\" Dappled sun shadow on blue feathers, static camera, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「我們怎麼知道什麼時候該撤退？萬一牠被逼急了盲目亂抓怎麼辦？」",
       "audio_prompt": {
@@ -1172,7 +1173,7 @@
     },
     {
       "id": "SC01_CH04_SHOT23",
-      "prompt": "Low angle shot looking up toward the massive crow perched on the highest fir tree branch, Disney 3D animation style, high-end 3D rendering. The chickadee points toward the crow, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating clearly (lip_sync_state: speaking), saying in Mandarin: \"「看鐵喙。當靜默者試圖拉高離林，鐵喙發出長鳴，所有人立刻垂直鑽入灌木叢。」\" Deep blue sky background behind black-purple crow feathers, slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Low angle shot looking up toward the massive crow perched on the highest fir tree branch, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee points toward the crow, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating clearly (lip_sync_state: speaking), saying in Mandarin: \"「看鐵喙。當靜默者試圖拉高離林，鐵喙發出長鳴，所有人立刻垂直鑽入灌木叢。」\" Deep blue sky background behind black-purple crow feathers, slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 8,
       "dialog": "「看鐵喙。當靜默者試圖拉高離林，鐵喙發出長鳴，所有人立刻垂直鑽入灌木叢。」",
       "audio_prompt": {
@@ -1187,7 +1188,7 @@
     },
     {
       "id": "SC01_CH04_SHOT24",
-      "prompt": "Close-up shot of the robin with the red chest taking a deep breath, Disney 3D animation style, stylized 3D character animation. The robin lowers its voice, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak moving with quiet focus (lip_sync_state: speaking), saying in Mandarin: \"「五個 dee 音。一秒都不能晚。」\" Soft side lighting on chest feathers, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the robin with the red chest taking a deep breath, Disney 3D animation style, Pixar-style 3D animated character design. The robin lowers its voice, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak moving with quiet focus (lip_sync_state: speaking), saying in Mandarin: \"「五個 dee 音。一秒都不能晚。」\" Soft side lighting on chest feathers, static camera, 35mm Pixar look, no subtitles.",
       "duration": 4,
       "dialog": "「五個 dee 音。一秒都不能晚。」",
       "audio_prompt": {
@@ -1202,7 +1203,7 @@
     },
     {
       "id": "SC01_CH04_SHOT25",
-      "prompt": "Wide static closing shot of the chickadee looking toward the western sky where dark red clouds gather around the setting sun, Disney 3D animation style, dramatic atmospheric 3D cinematic rendering. The chickadee speaks with finality, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating firmly (lip_sync_state: speaking), saying in Mandarin: \"「一秒都不能晚。」\" Sunset twilight red lighting filling the sky, static shot, slow fade out, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Wide static closing shot of the chickadee looking toward the western sky where dark red clouds gather around the setting sun, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee speaks with finality, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating firmly (lip_sync_state: speaking), saying in Mandarin: \"「一秒都不能晚。」\" Sunset twilight red lighting filling the sky, static shot, slow fade out, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 2,
       "dialog": "「一秒都不能晚。」",
       "audio_prompt": {
@@ -1217,7 +1218,7 @@
     },
     {
       "id": "SC01_CH05_SHOT01",
-      "prompt": "Wide establishing shot of the forest at twilight, Disney 3D animation style, high-end stylized 3D cinematic rendering. The last orange ray of sunset sinks below the western mountain ridge, plunging the canopy into deep ink-blue twilight. In an ancient oak tree, a massive dark brown shadow glides silently out of a hollow and alights on a thick branch. Static shot, cold volumetric mist, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Wide establishing shot of the forest at twilight, Disney 3D animation style, Pixar-style 3D animated character design. The last orange ray of sunset sinks below the western mountain ridge, plunging the canopy into deep ink-blue twilight. In an ancient oak tree, a massive dark brown shadow glides silently out of a hollow and alights on a thick branch. Static shot, cold volumetric mist, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1233,7 +1234,7 @@
     },
     {
       "id": "SC01_CH05_SHOT02",
-      "prompt": "Close-up shot of the massive owl's head, Disney 3D animation style, dramatic 3D character animation. The owl opens two giant golden-yellow eyes glowing brightly like searchlights in the gloom. It slowly rotates its head 180 degrees, its asymmetric ear openings expanding to filter every leaf noise in the forest, beak tightly closed (lip_sync_state: listening). Low-angle camera, macro shallow depth of field, 35mm Pixar animation look, no subtitles.",
+      "prompt": "Close-up shot of the massive owl's head, Disney 3D animation style, Pixar-style 3D animated character design. The owl opens two giant golden-yellow eyes glowing brightly like searchlights in the gloom. It slowly rotates its head 180 degrees, its asymmetric ear openings expanding to filter every leaf noise in the forest, beak tightly closed (lip_sync_state: listening). Low-angle camera, macro shallow depth of field, 35mm Pixar animation look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1248,7 +1249,7 @@
     },
     {
       "id": "SC01_CH05_SHOT03",
-      "prompt": "Extreme close-up macro shot of the small chickadee bird on a withered branch 15 meters away, Disney 3D animation style, high-end 3D rendering. Its chest feathers vibrate at extreme speed from a 900 bpm heart rate. It keeps its beak tightly closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（逃！現在就鑽進樹皮縫隙裡！牠只要振翅兩次就能把我撕成碎片！）\" Cold twilight backlight, static macro shot, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Extreme close-up macro shot of the small chickadee bird on a withered branch 15 meters away, Disney 3D animation style, Pixar-style 3D animated character design. Its chest feathers vibrate at extreme speed from a 900 bpm heart rate. It keeps its beak tightly closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（逃！現在就鑽進樹皮縫隙裡！牠只要振翅兩次就能把我撕成碎片！）\" Cold twilight backlight, static macro shot, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 7,
       "dialog": "（逃！現在就鑽進樹皮縫隙裡！牠只要振翅兩次就能把我撕成碎片！）",
       "audio_prompt": {
@@ -1263,7 +1264,7 @@
     },
     {
       "id": "SC01_CH05_SHOT04",
-      "prompt": "Close-up shot of the chickadee's eyes contracting into sharp points, Disney 3D animation style, stylized 3D rendering. The small bird suppresses its fleeing reflex, keeping its beak closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（就是現在。）\" Its chest muscles swell as it expands its lungs to the limit. Subtle dolly-in camera movement, cold twilight light glow, 35mm Pixar cinematic look, no subtitles.",
+      "prompt": "Close-up shot of the chickadee's eyes contracting into sharp points, Disney 3D animation style, Pixar-style 3D animated character design. The small bird suppresses its fleeing reflex, keeping its beak closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（就是現在。）\" Its chest muscles swell as it expands its lungs to the limit. Subtle dolly-in camera movement, cold twilight light glow, 35mm Pixar cinematic look, no subtitles.",
       "duration": 2,
       "dialog": "（就是現在。）",
       "audio_prompt": {
@@ -1278,7 +1279,7 @@
     },
     {
       "id": "SC01_CH05_SHOT05",
-      "prompt": "Medium close-up shot of the chickadee, Disney 3D animation style, explosive 3D action rendering. The chickadee opens its beak wide, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating rapidly (lip_sync_state: speaking), unleashing a piercing high-pitched alarm signal into dusk Mandarin syllables: \"「Chick-a-dee-dee-dee-dee-dee——！」\" Cold light mist shivering around soundwaves, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of the chickadee, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee opens its beak wide, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating rapidly (lip_sync_state: speaking), unleashing a piercing high-pitched alarm signal into dusk Mandarin syllables: \"「Chick-a-dee-dee-dee-dee-dee——！」\" Cold light mist shivering around soundwaves, static camera, 35mm Pixar look, no subtitles.",
       "duration": 7,
       "dialog": "「Chick-a-dee-dee-dee-dee-dee——！」",
       "audio_prompt": {
@@ -1293,7 +1294,7 @@
     },
     {
       "id": "SC01_CH05_SHOT06",
-      "prompt": "Quick reaction shot of the owl on the oak branch, Disney 3D animation style, dramatic 3D animation. The owl snaps its head around instantly, its golden eyes narrowing into thin slitted needles locked onto the chickadee's position. It launches off the branch with zero sound, wings unfolding like a massive dark net. Fast whip-pan camera tracking the owl launching into dive, 35mm Pixar cinematic look, no subtitles.",
+      "prompt": "Quick reaction shot of the owl on the oak branch, Disney 3D animation style, Pixar-style 3D animated character design. The owl snaps its head around instantly, its golden eyes narrowing into thin slitted needles locked onto the chickadee's position. It launches off the branch with zero sound, wings unfolding like a massive dark net. Fast whip-pan camera tracking the owl launching into dive, 35mm Pixar cinematic look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1308,7 +1309,7 @@
     },
     {
       "id": "SC01_CH05_SHOT07",
-      "prompt": "Close-up shot of the robin bird inside the juniper bush, Disney 3D animation style, high-end 3D rendering. The robin freezes in terror, its claws loosening on the branch as its body tilts backward in reflex. Its beak remains tightly closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（灰紋死定了！快往反方向飛！）\" Shaking camera angle, dim dusk lighting, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Close-up shot of the robin bird inside the juniper bush, Disney 3D animation style, Pixar-style 3D animated character design. The robin freezes in terror, its claws loosening on the branch as its body tilts backward in reflex. Its beak remains tightly closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（灰紋死定了！快往反方向飛！）\" Shaking camera angle, dim dusk lighting, 35mm animated cinematic look, no subtitles.",
       "duration": 3,
       "dialog": "（灰紋死定了！快往反方向飛！）",
       "audio_prompt": {
@@ -1323,7 +1324,7 @@
     },
     {
       "id": "SC01_CH05_SHOT08",
-      "prompt": "High-speed tracking shot of a massive crow diving from the sky, Disney 3D animation style, action 3D rendering. The crow tucks its wings tight, diving like a black missile while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy beak opening wide (lip_sync_state: speaking), releasing a harsh battle roar: \"「嘎——！」\" Cutting directly into the owl's left blind spot. Rapid tracking camera, dynamic motion blur, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "High-speed tracking shot of a massive crow diving from the sky, Disney 3D animation style, Pixar-style 3D animated character design. The crow tucks its wings tight, diving like a black missile while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy beak opening wide (lip_sync_state: speaking), releasing a harsh battle roar: \"「嘎——！」\" Cutting directly into the owl's left blind spot. Rapid tracking camera, dynamic motion blur, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 2,
       "dialog": "「嘎——！」",
       "audio_prompt": {
@@ -1338,7 +1339,7 @@
     },
     {
       "id": "SC01_CH05_SHOT09",
-      "prompt": "Medium close-up shot of the robin springing out of the juniper bush, Disney 3D animation style, vibrant 3D action rendering. Overcoming his fear, the robin speaks with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening in a sharp screech (lip_sync_state: speaking), shouting in Mandarin: \"「啾——！！」\" He launches into the sky with wings beating furiously. Dynamic tilt up tracking camera, warm red chest popping against blue twilight, 35mm Pixar animated look, no subtitles.",
+      "prompt": "Medium close-up shot of the robin springing out of the juniper bush, Disney 3D animation style, Pixar-style 3D animated character design. Overcoming his fear, the robin speaks with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening in a sharp screech (lip_sync_state: speaking), shouting in Mandarin: \"「啾——！！」\" He launches into the sky with wings beating furiously. Dynamic tilt up tracking camera, warm red chest popping against blue twilight, 35mm Pixar animated look, no subtitles.",
       "duration": 2,
       "dialog": "「啾——！！」",
       "audio_prompt": {
@@ -1353,7 +1354,7 @@
     },
     {
       "id": "SC01_CH05_SHOT10",
-      "prompt": "Wide dynamic shot of birds erupting from every corner of the forest, Disney 3D animation style, epic 3D action sequence. Blue jays, nuthatches, sparrows, and chickadees rocket out of foliage, taking flight simultaneously into the dusk sky. High-angle sweeping camera movement, atmospheric mist shimmers with chaotic bird silhouettes, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Wide dynamic shot of birds erupting from every corner of the forest, Disney 3D animation style, Pixar-style 3D animated character design. Blue jays, nuthatches, sparrows, and chickadees rocket out of foliage, taking flight simultaneously into the dusk sky. High-angle sweeping camera movement, atmospheric mist shimmers with chaotic bird silhouettes, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1368,7 +1369,7 @@
     },
     {
       "id": "SC01_CH05_SHOT11",
-      "prompt": "Close-up action shot of the owl's talons extending half a meter from the chickadee, Disney 3D animation style, intense 3D cinematic rendering. At the split second before impact, the chickadee kicks off the bark, executing a sharp 90-degree turn to slide along the trunk. Extreme close-up tracking camera, sharp focus on razor talons missing by inches, 35mm Pixar action look, no subtitles.",
+      "prompt": "Close-up action shot of the owl's talons extending half a meter from the chickadee, Disney 3D animation style, Pixar-style 3D animated character design. At the split second before impact, the chickadee kicks off the bark, executing a sharp 90-degree turn to slide along the trunk. Extreme close-up tracking camera, sharp focus on razor talons missing by inches, 35mm Pixar action look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1384,7 +1385,7 @@
     },
     {
       "id": "SC01_CH05_SHOT12",
-      "prompt": "Grand medium shot of over thirty birds surrounding the owl in mid-air, Disney 3D animation style, stylized 3D action scene. Thirty bird beaks open wide simultaneously within two meters of the owl's head, generating a sonic avalanche of screeching and turbulence. Circular orbiting camera movement, dramatic dusk backlighting, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Grand medium shot of over thirty birds surrounding the owl in mid-air, Disney 3D animation style, Pixar-style 3D animated character design. Thirty bird beaks open wide simultaneously within two meters of the owl's head, generating a sonic avalanche of screeching and turbulence. Circular orbiting camera movement, dramatic dusk backlighting, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1400,7 +1401,7 @@
     },
     {
       "id": "SC01_CH05_SHOT13",
-      "prompt": "Close-up shot of the owl's golden pupils dilating in shock, Disney 3D animation style, dramatic 3D animation. The owl's asymmetric hearing system is overloaded by soundwaves from all directions. Its wings wobble erratically, losing aerodynamic balance in mid-air as its beak opens in a disoriented screech (lip_sync_state: speaking). Handheld camera micro-shake, intense motion blur, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Close-up shot of the owl's golden pupils dilating in shock, Disney 3D animation style, Pixar-style 3D animated character design. The owl's asymmetric hearing system is overloaded by soundwaves from all directions. Its wings wobble erratically, losing aerodynamic balance in mid-air as its beak opens in a disoriented screech (lip_sync_state: speaking). Handheld camera micro-shake, intense motion blur, 35mm Disney-Pixar look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1415,7 +1416,7 @@
     },
     {
       "id": "SC01_CH05_SHOT14",
-      "prompt": "Medium shot of the chickadee darting between branches, Disney 3D animation style, high-speed 3D rendering. The chickadee calibrates the formation rhythm while speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with rapid short calls (lip_sync_state: speaking), shouting in Mandarin: \"「保持距離！兩公尺！絕不靠近利爪半徑！」\" Fast tracking camera following the bird's acrobatic flight, 35mm Pixar animated look, no subtitles.",
+      "prompt": "Medium shot of the chickadee darting between branches, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee calibrates the formation rhythm while speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with rapid short calls (lip_sync_state: speaking), shouting in Mandarin: \"「保持距離！兩公尺！絕不靠近利爪半徑！」\" Fast tracking camera following the bird's acrobatic flight, 35mm Pixar animated look, no subtitles.",
       "duration": 4,
       "dialog": "「保持距離！兩公尺！絕不靠近利爪半徑！」",
       "audio_prompt": {
@@ -1430,7 +1431,7 @@
     },
     {
       "id": "SC01_CH05_SHOT15",
-      "prompt": "Action shot of the owl swiping its massive right claw at the air, Disney 3D animation style, cinematic 3D animation. The claw grabs only cold empty air, causing the owl's heavy body to tilt awkwardly in mid-air and nearly hit a thick pine trunk. Fear flashes in its golden eyes. Low-angle tilt up camera, dynamic motion blur, 35mm Pixar rendering, no subtitles.",
+      "prompt": "Action shot of the owl swiping its massive right claw at the air, Disney 3D animation style, Pixar-style 3D animated character design. The claw grabs only cold empty air, causing the owl's heavy body to tilt awkwardly in mid-air and nearly hit a thick pine trunk. Fear flashes in its golden eyes. Low-angle tilt up camera, dynamic motion blur, 35mm Pixar rendering, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1445,7 +1446,7 @@
     },
     {
       "id": "SC01_CH05_SHOT16",
-      "prompt": "Wide shot of the owl giving up and fleeing, Disney 3D animation style, high-end 3D rendering. The massive predator beats its wings heavily with loud air thuds, abandoning the hunt and retreating hastily towards the open land beyond the forest edge. Tracking camera following the owl's flight into distant dusk horizon, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Wide shot of the owl giving up and fleeing, Disney 3D animation style, Pixar-style 3D animated character design. The massive predator beats its wings heavily with loud air thuds, abandoning the hunt and retreating hastily towards the open land beyond the forest edge. Tracking camera following the owl's flight into distant dusk horizon, 35mm Disney-Pixar look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1461,7 +1462,7 @@
     },
     {
       "id": "SC01_CH05_SHOT17",
-      "prompt": "Medium close-up shot of the crow perched at the highest treetops, Disney 3D animation style, dramatic 3D character animation. The crow watches the owl flee, takes a deep breath, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy black beak opening wide (lip_sync_state: speaking), uttering a long resonating call in Mandarin: \"「嘎——嗚——！」\" Low sunset light highlighting obsidian purple feathers, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of the crow perched at the highest treetops, Disney 3D animation style, Pixar-style 3D animated character design. The crow watches the owl flee, takes a deep breath, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy black beak opening wide (lip_sync_state: speaking), uttering a long resonating call in Mandarin: \"「嘎——嗚——！」\" Low sunset light highlighting obsidian purple feathers, static camera, 35mm Pixar look, no subtitles.",
       "duration": 2,
       "dialog": "「嘎——嗚——！」",
       "audio_prompt": {
@@ -1476,7 +1477,7 @@
     },
     {
       "id": "SC01_CH05_SHOT18",
-      "prompt": "Wide high-angle shot of thirty birds halting their noise instantly, Disney 3D animation style, cinematic 3D rendering. At the retreat call, all birds fold their wings simultaneously and drop vertically like turned-off machines into low bushes and canopy shadows. Dramatic camera tilt down following the birds dropping, dusk light fading into night, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Wide high-angle shot of thirty birds halting their noise instantly, Disney 3D animation style, Pixar-style 3D animated character design. At the retreat call, all birds fold their wings simultaneously and drop vertically like turned-off machines into low bushes and canopy shadows. Dramatic camera tilt down following the birds dropping, dusk light fading into night, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1492,7 +1493,7 @@
     },
     {
       "id": "SC01_CH05_SHOT19",
-      "prompt": "Medium close-up shot of the chickadee tucked inside a quiet tree hollow, Disney 3D animation style, warm peaceful 3D rendering. The chickadee rests on a dry leaf, its chest heartbeat slowing down to normal rhythm. Its dark eyes shine calmly under dark blue night light, beak tightly closed (lip_sync_state: listening). Static shot with soft macro depth of field, 35mm Pixar animated cinematic rendering, no subtitles.",
+      "prompt": "Medium close-up shot of the chickadee tucked inside a quiet tree hollow, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee rests on a dry leaf, its chest heartbeat slowing down to normal rhythm. Its dark eyes shine calmly under dark blue night light, beak tightly closed (lip_sync_state: listening). Static shot with soft macro depth of field, 35mm Pixar animated cinematic rendering, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1507,7 +1508,7 @@
     },
     {
       "id": "SC01_CH06_SHOT01",
-      "prompt": "Wide establishing shot of the dark winter forest at night, Disney 3D animation style, high-end stylized 3D rendering. Deep navy blue night atmosphere with sparkling distant stars through the high canopy. Temperature drops as mist settles softly on mossy tree bark. Static shot with macro shallow depth of field, 35mm Disney-Pixar animated film look, no subtitles.",
+      "prompt": "Wide establishing shot of the dark winter forest at night, Disney 3D animation style, Pixar-style 3D animated character design. Deep navy blue night atmosphere with sparkling distant stars through the high canopy. Temperature drops as mist settles softly on mossy tree bark. Static shot with macro shallow depth of field, 35mm Disney-Pixar animated film look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1522,7 +1523,7 @@
     },
     {
       "id": "SC01_CH06_SHOT02",
-      "prompt": "Medium shot of Redbreast hopping out from the juniper shadow, Disney 3D animation style, stylized 3D animal character animation. The robin hops onto damp leaf litter, his chest feathers puffed up from heavy breathing. He flips a piece of decayed wood bark with his beak, snatching a plump worm and tilting his head back to swallow it. Dim moonlight highlighting dark wet leaves, slow tilt camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium shot of Redbreast hopping out from the juniper shadow, Disney 3D animation style, Pixar-style 3D animated character design. The robin hops onto damp leaf litter, his chest feathers puffed up from heavy breathing. He flips a piece of decayed wood bark with his beak, snatching a plump worm and tilting his head back to swallow it. Dim moonlight highlighting dark wet leaves, slow tilt camera movement, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
@@ -1537,7 +1538,7 @@
     },
     {
       "id": "SC01_CH06_SHOT03",
-      "prompt": "Close-up shot of Redbreast turning his head toward Graymark, Disney 3D animation style, cinematic stylized 3D rendering. Redbreast swallows another worm, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with raspy out-of-breath articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才最後那一煞，你距離牠的左爪不到三十公分。」\" Low raspy night voice, cool ambient side light, static camera with shallow focus, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of Redbreast turning his head toward Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast swallows another worm, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with raspy out-of-breath articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才最後那一煞，你距離牠的左爪不到三十公分。」\" Low raspy night voice, cool ambient side light, static camera with shallow focus, 35mm Pixar look, no subtitles.",
       "duration": 5,
       "dialog": "「剛才最後那一煞，你距離牠的左爪不到三十公分。」",
       "audio_prompt": {
@@ -1552,7 +1553,7 @@
     },
     {
       "id": "SC01_CH06_SHOT04",
-      "prompt": "Medium close-up shot of Redbreast, Disney 3D animation style, high-end 3D rendering. Redbreast continues speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with trembling breathy cadence (lip_sync_state: speaking), saying in Mandarin: \"「如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」\" Moonlight reflecting off his rust-red chest, subtle handheld micro-shake, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Medium close-up shot of Redbreast, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast continues speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with trembling breathy cadence (lip_sync_state: speaking), saying in Mandarin: \"「如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」\" Moonlight reflecting off his rust-red chest, subtle handheld micro-shake, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 5,
       "dialog": "「如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」",
       "audio_prompt": {
@@ -1567,7 +1568,7 @@
     },
     {
       "id": "SC01_CH06_SHOT05",
-      "prompt": "Medium shot of Graymark hanging upside down on a slender twig, Disney 3D animation style, rapid stylized 3D character animation. The chickadee pecks furiously at insect eggs inside tree bark crevices with mechanical precision like a sewing machine. Cold starry night backlight, static camera with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of Graymark hanging upside down on a slender twig, Disney 3D animation style, Pixar-style 3D animated character design. The chickadee pecks furiously at insect eggs inside tree bark crevices with mechanical precision like a sewing machine. Cold starry night backlight, static camera with macro shallow depth of field, 35mm Pixar look, no subtitles.",
       "duration": 3,
       "dialog": "",
       "audio_prompt": {
@@ -1582,7 +1583,7 @@
     },
     {
       "id": "SC01_CH06_SHOT06",
-      "prompt": "Close-up shot of Graymark continuing to peck upside down, Disney 3D animation style, high-end 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its tiny beak opening with precise, muffled articulation between pecks (lip_sync_state: speaking), saying in Mandarin: \"「你不會晚半秒的，紅胸。」\" Calm, razor-sharp voice without stopping its meal. Cold blue moonlight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Close-up shot of Graymark continuing to peck upside down, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its tiny beak opening with precise, muffled articulation between pecks (lip_sync_state: speaking), saying in Mandarin: \"「你不會晚半秒的，紅胸。」\" Calm, razor-sharp voice without stopping its meal. Cold blue moonlight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
       "duration": 3,
       "dialog": "「你不會晚半秒的，紅胸。」",
       "audio_prompt": {
@@ -1597,7 +1598,7 @@
     },
     {
       "id": "SC01_CH06_SHOT07",
-      "prompt": "Extreme close-up on Graymark's sharp black eyes, Disney 3D animation style, dramatic 3D lighting. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「因為在那一刻，你的大腦已經算清楚了——」\" Starry reflection in black pupil, static macro lens focus, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Extreme close-up on Graymark's sharp black eyes, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「因為在那一刻，你的大腦已經算清楚了——」\" Starry reflection in black pupil, static macro lens focus, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 5,
       "dialog": "「因為在那一刻，你的大腦已經算清楚了——」",
       "audio_prompt": {
@@ -1612,7 +1613,7 @@
     },
     {
       "id": "SC01_CH06_SHOT08",
-      "prompt": "Over-the-shoulder close-up shot from Graymark toward Redbreast below, Disney 3D animation style, stylized 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm logic (lip_sync_state: speaking), saying in Mandarin: \"「如果我死了，下一秒你胸口那片紅羽毛就是最顯眼的座標。」\" Soft night shadows, slow dolly-in, 35mm Pixar animated look, no subtitles.",
+      "prompt": "Over-the-shoulder close-up shot from Graymark toward Redbreast below, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm logic (lip_sync_state: speaking), saying in Mandarin: \"「如果我死了，下一秒你胸口那片紅羽毛就是最顯眼的座標。」\" Soft night shadows, slow dolly-in, 35mm Pixar animated look, no subtitles.",
       "duration": 6,
       "dialog": "「如果我死了，下一秒你胸口那片紅羽毛就是最顯眼的座標。」",
       "audio_prompt": {
@@ -1628,7 +1629,7 @@
     },
     {
       "id": "SC01_CH06_SHOT09",
-      "prompt": "Medium close-up shot of Graymark, Disney 3D animation style, high-end 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「你衝出去不是為了救我，而是不讓自己變成排隊第一個。」\" Cool night moonlight, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of Graymark, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「你衝出去不是為了救我，而是不讓自己變成排隊第一個。」\" Cool night moonlight, static camera, 35mm Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「你衝出去不是為了救我，而是不讓自己變成排隊第一個。」",
       "audio_prompt": {
@@ -1643,7 +1644,7 @@
     },
     {
       "id": "SC01_CH06_SHOT10",
-      "prompt": "Medium close-up shot of Redbreast on the leaf litter, Disney 3D animation style, stylized 3D character animation. Redbreast freezes, letting out a very faint throat grunt, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening slightly (lip_sync_state: speaking), saying in Mandarin: \"「這聽起來真夠冷血的。」\" Redbreast then lowers his head to continue digging in the dirt. Soft night lighting, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of Redbreast on the leaf litter, Disney 3D animation style, Pixar-style 3D animated character design. Redbreast freezes, letting out a very faint throat grunt, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening slightly (lip_sync_state: speaking), saying in Mandarin: \"「這聽起來真夠冷血的。」\" Redbreast then lowers his head to continue digging in the dirt. Soft night lighting, static camera, 35mm Pixar look, no subtitles.",
       "duration": 3,
       "dialog": "「這聽起來真夠冷血的。」",
       "audio_prompt": {
@@ -1658,7 +1659,7 @@
     },
     {
       "id": "SC01_CH06_SHOT11",
-      "prompt": "Medium shot of Graymark flipping upright onto the branch, Disney 3D animation style, high-end 3D animation. Graymark fluffs its feathers to trap insulating air against the cold night, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with crisp articulation (lip_sync_state: speaking), saying in Mandarin: \"「這叫穩定。」\" Starlight catching on sleek gray back feathers, static shot, 35mm Pixar cinematic look, no subtitles.",
+      "prompt": "Medium shot of Graymark flipping upright onto the branch, Disney 3D animation style, Pixar-style 3D animated character design. Graymark fluffs its feathers to trap insulating air against the cold night, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with crisp articulation (lip_sync_state: speaking), saying in Mandarin: \"「這叫穩定。」\" Starlight catching on sleek gray back feathers, static shot, 35mm Pixar cinematic look, no subtitles.",
       "duration": 2,
       "dialog": "「這叫穩定。」",
       "audio_prompt": {
@@ -1673,7 +1674,7 @@
     },
     {
       "id": "SC01_CH06_SHOT12",
-      "prompt": "Close-up shot of Graymark perched solidly on the frosty twig, Disney 3D animation style, stylized 3D character animation. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with clear cadence (lip_sync_state: speaking), saying in Mandarin: \"「靠『義氣』維持的同盟，下次遇到更兇猛的獵手就會瓦解；」\" Soft blue night illumination, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "prompt": "Close-up shot of Graymark perched solidly on the frosty twig, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with clear cadence (lip_sync_state: speaking), saying in Mandarin: \"「靠『義氣』維持的同盟，下次遇到更兇猛的獵手就會瓦解；」\" Soft blue night illumination, static camera, 35mm Disney-Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「靠『義氣』維持的同盟，下次遇到更兇猛的獵手就會瓦解；」",
       "audio_prompt": {
@@ -1688,7 +1689,7 @@
     },
     {
       "id": "SC01_CH06_SHOT13",
-      "prompt": "Medium close-up shot of Graymark looking forward across the night forest, Disney 3D animation style, cinematic 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm resonance (lip_sync_state: speaking), saying in Mandarin: \"「但靠『生存算術』綁在一起的規則，只要森林在，它就永遠有效。」\" Cold starry night background, gentle camera slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium close-up shot of Graymark looking forward across the night forest, Disney 3D animation style, Pixar-style 3D animated character design. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm resonance (lip_sync_state: speaking), saying in Mandarin: \"「但靠『生存算術』綁在一起的規則，只要森林在，它就永遠有效。」\" Cold starry night background, gentle camera slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「但靠『生存算術』綁在一起的規則，只要森林在，它就永遠有效。」",
       "audio_prompt": {
@@ -1703,7 +1704,7 @@
     },
     {
       "id": "SC01_CH06_SHOT14",
-      "prompt": "Medium shot of Ironbeak the massive crow perched on a cold fir branch, Disney 3D animation style, high-end 3D animal rendering. Ironbeak presses a hard acorn under his heavy claw, pecking open the shell leisurely while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his thick beak opening with raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才那場噪音，消耗了我大約四十卡路里的熱量。」\" Starlight gleaming off obsidian black feathers, static shot, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of Ironbeak the massive crow perched on a cold fir branch, Disney 3D animation style, Pixar-style 3D animated character design. Ironbeak presses a hard acorn under his heavy claw, pecking open the shell leisurely while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his thick beak opening with raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才那場噪音，消耗了我大約四十卡路里的熱量。」\" Starlight gleaming off obsidian black feathers, static shot, 35mm Pixar look, no subtitles.",
       "duration": 5,
       "dialog": "「剛才那場噪音，消耗了我大約四十卡路里的熱量。」",
       "audio_prompt": {
@@ -1718,7 +1719,7 @@
     },
     {
       "id": "SC01_CH06_SHOT15",
-      "prompt": "Close-up shot of Ironbeak's dark brown eye flashing with shrewd intelligence, Disney 3D animation style, stylized 3D rendering. Ironbeak continues speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his beak opening with deep raspy resonance (lip_sync_state: speaking), saying in Mandarin: \"「但根據我的估算，這筆投資的回報率相當不錯。至少兩週內雕鴞不會再靠近。」\" Deep night contrast lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Close-up shot of Ironbeak's dark brown eye flashing with shrewd intelligence, Disney 3D animation style, Pixar-style 3D animated character design. Ironbeak continues speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his beak opening with deep raspy resonance (lip_sync_state: speaking), saying in Mandarin: \"「但根據我的估算，這筆投資的回報率相當不錯。至少兩週內雕鴞不會再靠近。」\" Deep night contrast lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 8,
       "dialog": "「但根據我的估算，這筆投資的回報率相當不錯。至少兩週內雕鴞不會再靠近。」",
       "audio_prompt": {
@@ -1733,7 +1734,7 @@
     },
     {
       "id": "SC01_CH06_SHOT16",
-      "prompt": "Medium close-up shot of the Blue Jay crouched inside the dark pine canopy, Disney 3D animation style, stylized 3D animation. The Blue Jay lowers his voice, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), his sharp beak opening with hushed raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」\" Cold blue ambient backlight, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium close-up shot of the Blue Jay crouched inside the dark pine canopy, Disney 3D animation style, Pixar-style 3D animated character design. The Blue Jay lowers his voice, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), his sharp beak opening with hushed raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」\" Cold blue ambient backlight, static camera, 35mm Pixar look, no subtitles.",
       "duration": 6,
       "dialog": "「兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」",
       "audio_prompt": {
@@ -1748,7 +1749,7 @@
     },
     {
       "id": "SC01_CH06_SHOT17",
-      "prompt": "Medium shot of Graymark looking up at the vast starry sky, Disney 3D animation style, high-end 3D rendering. Cold night wind howls over distant mountain ridges. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with profound calm authority (lip_sync_state: speaking), saying in Mandarin: \"「如果牠回來，或者換成任何掠食者，全林物種的耳蝸都記住了這組頻率。」\" Soft starlight particles drifting, slow dolly-in camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "prompt": "Medium shot of Graymark looking up at the vast starry sky, Disney 3D animation style, Pixar-style 3D animated character design. Cold night wind howls over distant mountain ridges. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with profound calm authority (lip_sync_state: speaking), saying in Mandarin: \"「如果牠回來，或者換成任何掠食者，全林物種的耳蝸都記住了這組頻率。」\" Soft starlight particles drifting, slow dolly-in camera movement, 35mm Pixar cinematic rendering, no subtitles.",
       "duration": 7,
       "dialog": "「如果牠回來，或者換成任何掠食者，全林物種的耳蝸都記住了這組頻率。」",
       "audio_prompt": {
@@ -1763,7 +1764,7 @@
     },
     {
       "id": "SC01_CH06_SHOT18",
-      "prompt": "Medium shot of Graymark hopping to the entrance of its cozy tree-hole nest, Disney 3D animation style, stylized 3D character animation. Graymark turns back to look at the robin, crow, blue jay in the night woods, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with peaceful finality (lip_sync_state: speaking), saying in Mandarin: \"「只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」\" Warm glow inside the tree hole contrasting cold outer night light, static camera, 35mm Pixar look, no subtitles.",
+      "prompt": "Medium shot of Graymark hopping to the entrance of its cozy tree-hole nest, Disney 3D animation style, Pixar-style 3D animated character design. Graymark turns back to look at the robin, crow, blue jay in the night woods, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with peaceful finality (lip_sync_state: speaking), saying in Mandarin: \"「只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」\" Warm glow inside the tree hole contrasting cold outer night light, static camera, 35mm Pixar look, no subtitles.",
       "duration": 9,
       "dialog": "「只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」",
       "audio_prompt": {
@@ -1778,7 +1779,7 @@
     },
     {
       "id": "SC01_CH06_SHOT19",
-      "prompt": "Wide closing shot of the dark forest tree hole, Disney 3D animation style, peaceful cinematic 3D rendering. Graymark slips completely inside the dark tree hole nest, leaving only a pair of small bright eyes glittering out from the dark. The entrance fades into shadow as the silent starry night sky fills the frame. Slow fade to dark blue night, 35mm Disney-Pixar film look, no subtitles.",
+      "prompt": "Wide closing shot of the dark forest tree hole, Disney 3D animation style, Pixar-style 3D animated character design. Graymark slips completely inside the dark tree hole nest, leaving only a pair of small bright eyes glittering out from the dark. The entrance fades into shadow as the silent starry night sky fills the frame. Slow fade to dark blue night, 35mm Disney-Pixar film look, no subtitles.",
       "duration": 4,
       "dialog": "",
       "audio_prompt": {
