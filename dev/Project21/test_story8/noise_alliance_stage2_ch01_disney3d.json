@@ -3,7 +3,8 @@
     "title": "噪音同盟 (Noise Alliance)",
     "chapter": "第一章〈無聲的獵手與計算機〉",
     "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
-    "schema_version": "v2.0_prompt_json"
+    "schema_version": "v2.0_prompt_json",
+    "voice_strategy": "Strategy 2: Voice Anchor Prompting (Human Physical Voice Anchors)"
   },
   "references": [
     {
@@ -30,12 +31,18 @@
   "shots": [
     {
       "id": "SC01_CH01_SHOT01",
-      "prompt": "Extreme close-up macro shot, Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. Focus on a small black-capped chickadee bird perched on a frost-dusted barren branch. Its chest feathers micro-tremble rapidly at a high frequency due to intense physiological tension. Its black pin-point pupils contract sharply into tiny needles. It keeps its beak tightly closed, mouth closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）\" Surrounded by cold metallic dawn air and glowing frost mist. Static shot with macro shallow depth of field, 35mm Disney-Pixar 3D animated film look, no subtitles.",
-      "duration": 7,
+      "prompt": "Extreme close-up macro shot, Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. Focus on a small black-capped chickadee bird perched on a frost-dusted barren branch. Its chest feathers micro-tremble rapidly at a high frequency due to intense physiological tension. Its black pin-point pupils contract sharply into tiny needles. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）\" Surrounded by cold metallic dawn air and glowing frost mist. Static shot with macro shallow depth of field, 35mm Disney-Pixar 3D animated film look, no subtitles.",
+      "duration": 4,
       "dialog": "（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）",
       "ref_ids": [
         "ref_graymark_barren_branch"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Cold analytical whisper, tense inner monologue]",
+        "speaking_speed": 1.0
+      }
     },
     {
       "id": "SC01_CH01_SHOT02",
@@ -44,7 +51,13 @@
       "dialog": "",
       "ref_ids": [
         "ref_silent_one_oak_top"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "環境",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest white noise, silent tension]",
+        "speaking_speed": 1.0
+      }
     },
     {
       "id": "SC01_CH01_SHOT03",
@@ -53,7 +66,13 @@
       "dialog": "",
       "ref_ids": [
         "ref_woodpecker_bark"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "環境",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest white noise, silent tension]",
+        "speaking_speed": 1.0
+      }
     },
     {
       "id": "SC01_CH01_SHOT04",
@@ -63,7 +82,13 @@
       "ref_ids": [
         "ref_silent_one_oak_top",
         "ref_woodpecker_bark"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "環境",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest white noise, silent tension]",
+        "speaking_speed": 1.0
+      }
     },
     {
       "id": "SC01_CH01_SHOT05",
@@ -72,16 +97,28 @@
       "dialog": "",
       "ref_ids": [
         "ref_canopy_shadows_birds"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "環境",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest white noise, silent tension]",
+        "speaking_speed": 1.0
+      }
     },
     {
       "id": "SC01_CH01_SHOT06",
-      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D cinematic rendering. The small black-capped chickadee remains perched on the frosty branch, staring quietly at the empty dark sky where the predator disappeared. Its black pupils remain sharp and steady with a cold, analytical intelligence. It keeps its beak tightly closed, mouth closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）\" Cold dawn daylight illumination, gentle atmospheric particle drift, subtle slow dolly-in camera movement, 35mm animated cinematic film look, no subtitles.",
-      "duration": 12,
+      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D cinematic rendering. The small black-capped chickadee remains perched on the frosty branch, staring quietly at the empty dark sky where the predator disappeared. Its black pupils remain sharp and steady with a cold, analytical intelligence. It keeps its beak tightly closed, mouth closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）\" Cold dawn daylight illumination, gentle atmospheric particle drift, subtle slow dolly-in camera movement, 35mm animated cinematic film look, no subtitles.",
+      "duration": 5,
       "dialog": "（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）",
       "ref_ids": [
         "ref_graymark_barren_branch"
-      ]
+      ],
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Cold analytical intelligence, quiet whisper monologue]",
+        "speaking_speed": 1.0
+      }
     }
   ]
 }
