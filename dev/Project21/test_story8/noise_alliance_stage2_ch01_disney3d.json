@@ -1,0 +1,87 @@
+{
+  "project_meta": {
+    "title": "噪音同盟 (Noise Alliance)",
+    "chapter": "第一章〈無聲的獵手與計算機〉",
+    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "schema_version": "v2.0_prompt_json"
+  },
+  "references": [
+    {
+      "id": "ref_graymark_barren_branch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small, cute black-capped chickadee bird with dense gray, white, and black feathers sitting on a frost-covered barren oak branch. The dark forest background is bathed in cold twilight daylight with misty dawn atmosphere."
+    },
+    {
+      "id": "ref_silent_one_oak_top",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering. A massive adult great horned owl perched at the top of a 50-meter-tall old oak tree in a dimly lit dark winter forest. The owl has glowing golden-yellow eyes, sharp facial disc feathers, and soft serrated wing edges."
+    },
+    {
+      "id": "ref_woodpecker_bark",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, stylized 3D animal rendering. A bright red-capped woodpecker clinging vertically to a textured oak tree trunk, tapping its beak into the wood bark under cool morning twilight lighting."
+    },
+    {
+      "id": "ref_canopy_shadows_birds",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, dramatic dark forest canopy background. Multiple small stylized songbirds crouched low inside dark foliage and pine needle shadows, with wide glittering eyes reflecting dim moonlight and dawn mist."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC01_CH01_SHOT01",
+      "prompt": "Extreme close-up macro shot, Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. Focus on a small black-capped chickadee bird perched on a frost-dusted barren branch. Its chest feathers micro-tremble rapidly at a high frequency due to intense physiological tension. Its black pin-point pupils contract sharply into tiny needles. It keeps its beak tightly closed, mouth closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）\" Surrounded by cold metallic dawn air and glowing frost mist. Static shot with macro shallow depth of field, 35mm Disney-Pixar 3D animated film look, no subtitles.",
+      "duration": 7,
+      "dialog": "（能量正在流失，停下來就會凍死或餓死，但動得太顯眼，就會死得更快。）",
+      "ref_ids": [
+        "ref_graymark_barren_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH01_SHOT02",
+      "prompt": "Low-angle wide establishing shot looking up at a 50-meter-tall ancient oak tree top, Disney 3D animation style, dark stylized 3D cinematic rendering. At the apex of the tree, a massive adult great horned owl slowly opens a pair of giant, glowing golden-yellow eyes. It unfolds its broad wings smoothly, stepping off the branch into a completely silent glide downward through cold blue-gray morning mist. Soft atmospheric wind particles, shallow depth of field, slow dramatic tilt camera movement, 35mm animation rendering, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_silent_one_oak_top"
+      ]
+    },
+    {
+      "id": "SC01_CH01_SHOT03",
+      "prompt": "Medium shot, Disney 3D animation style, stylized 3D animal character animation. On a textured vertical oak tree trunk, a red-capped woodpecker is dedicatedly tapping its beak in a rhythmic, mechanical pattern to find larvae inside the wood fiber. It is completely oblivious to any danger, maintaining a relaxed posture. Soft ambient wood-pecking sound, cool twilight side-lighting, static camera with sharp focus on the wood chips flaking off, 35mm Pixar-style look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_woodpecker_bark"
+      ]
+    },
+    {
+      "id": "SC01_CH01_SHOT04",
+      "prompt": "Dynamic high-speed tracking shot, Disney 3D animation style, action-packed cinematic 3D rendering. The massive predator owl sweeps into frame from the dark upper canopy, its sharp talons clamping precisely onto the woodpecker's back with a soft thud impact. Its massive wings beat down once, generating a cold gust of air that sweeps the captured prey into the deep twilight gloom. A few small gray-white feathers float softly down in slow motion through the icy air. Rapid whip-pan camera tracking the falling feathers, dramatic dark volumetric lighting, no gore, 35mm animated cinematic look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_silent_one_oak_top",
+        "ref_woodpecker_bark"
+      ]
+    },
+    {
+      "id": "SC01_CH01_SHOT05",
+      "prompt": "Medium wide shot inside the dense dark canopy shadows, Disney 3D animation style, dramatic dark forest atmosphere. Several small stylized songbirds in the shadows have their eyes flash brightly in sudden terror, then instantly duck their bodies flat against the pine branches, maintaining complete immobility and absolute silence. Cold blue-gray ambient backlight, subtle mist drifting between branches, static camera, shallow depth of field, 35mm Pixar animation look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_canopy_shadows_birds"
+      ]
+    },
+    {
+      "id": "SC01_CH01_SHOT06",
+      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D cinematic rendering. The small black-capped chickadee remains perched on the frosty branch, staring quietly at the empty dark sky where the predator disappeared. Its black pupils remain sharp and steady with a cold, analytical intelligence. It keeps its beak tightly closed, mouth closed, accompanied by its inner monologue voiceover (in Mandarin, mouth closed): \"（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）\" Cold dawn daylight illumination, gentle atmospheric particle drift, subtle slow dolly-in camera movement, 35mm animated cinematic film look, no subtitles.",
+      "duration": 12,
+      "dialog": "（少了一隻啄木鳥，靜默者今晚的胃袋還沒填滿；留下來的獵物少了一個分擔風險的目標。這不是運氣問題，而是機率問題。）",
+      "ref_ids": [
+        "ref_graymark_barren_branch"
+      ]
+    }
+  ]
+}

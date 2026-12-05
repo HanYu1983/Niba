@@ -1,0 +1,104 @@
+{
+  "references": [
+    {
+      "id": "REF_RED_BREAST_JUNIPER",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated wild bird creature design. Strictly 100% avian bird anatomy, small winged robin songbird with tiny avian claws, sharp beak, feathered body, strictly no human face, no human body features. A small songbird with a vivid reddish-orange breast patch and slender dark legs, crouching deep inside a thick, thorny green juniper bush under dim morning shadows. Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy."
+    },
+    {
+      "id": "REF_GRAY_STRIPE_JUNIPER",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, Pixar-style 3D animated wild bird creature design. Strictly 100% avian bird anatomy, small winged songbird with tiny bird claws, sharp beak, feathered body, strictly no human face, no human body features. A tiny songbird weighing around 10 grams with dark stripes and a grayish-white chest patch, hidden amongst dry vines and dense thorny juniper branches under dim morning forest light. Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SEG_CH2_001",
+      "prompt": "Close-up shot deep inside a dense, thorny green juniper bush bathed in dim morning shadows, Disney 3D animation style, Pixar 3D animated feature rendering. A small songbird with a vivid reddish-orange breast patch and slender dark legs crouches rigid and motionless. Its rapid heartbeat causes subtle chest tremors while its round eyes stare into the dark foliage. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy, in Mandarin, mouth closed): \"別動。只要別動，光線就不會在羽毛上產生位移。\" Sharp juniper needles frame its trembling silhouette, quiet forest atmospheric hum filling the background audio. Static macro framing, shallow depth of field, ultra-crisp focus, 4k, 60fps, no subtitles on screen.",
+      "duration": 5,
+      "dialog": "別動。只要別動，光線就不會在羽毛上產生位移。",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_002",
+      "prompt": "Macro close-up shot inside the shadowed juniper bush, Disney 3D animation style, Pixar 3D animated feature rendering. Only the small songbird with a vivid reddish-orange breast is in frame, its slender legs gripping a thorny stem as cold moisture glimmers on its feathers. Keeping its beak tightly closed, accompanied by its inner monologue voiceover (Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy, in Mandarin, mouth closed): \"「戰」的勝率是零。我的喙連甲蟲硬殼都啄不穿，更別提雕鴞那身厚羽毛。那麼「逃」呢？\" It glances toward the outside foliage gap nervously, ambient soft breeze rustling needles filling the background audio. Subtle handheld micro-shake, high contrast lighting, shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 8,
+      "dialog": "「戰」的勝率是零。我的喙連甲蟲硬殼都啄不穿，更別提雕鴞那身厚羽毛。那麼「逃」呢？",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_003",
+      "prompt": "Two-person shot across a three-meter gap between withered vines and thorny juniper branches, Disney 3D animation style, Pixar 3D animated feature rendering. A tiny songbird with a grayish-white chest patch perches calmly on a vine, looking toward the small songbird with an orange-red breast whose tail feathers twitch uncontrollably every two seconds. The tiny songbird speaks calmly with subtle beak movement (Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy, speaking aloud in Mandarin): \"你在發抖，紅胸。你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。\" Meanwhile, the orange-breasted songbird keeps its beak tightly closed in fear. Soft light filters through tangled vines, faint wind noise filling the background audio. Over-the-shoulder shot panning slightly, Disney 3D animation visual look, 4k, 60fps, no subtitles on screen.",
+      "duration": 9,
+      "dialog": "你在發抖，紅胸。你的尾羽每兩秒就會抽搐一次。在三十公尺外，那看起來就像一隻受傷的蛾子。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_004",
+      "prompt": "Medium shot in the tangled juniper bush and surrounding dead vines, Disney 3D animation style, Pixar 3D animated feature rendering. The small songbird with the bright orange-red breast twitches nervously and speaks in a rapid, panic-stricken voice with active beak movement (Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy, speaking aloud in Mandarin): \"我得離開這片林子，往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——\" Nearby on the vine, the tiny grayish-white songbird keeps its beak tightly closed, watching attentively. Dust particles float in pale light rays, nervous rustling sounds filling the background audio. Shallow depth of field, 4k, 60fps, no subtitles on screen.",
+      "duration": 11,
+      "dialog": "我得離開這片林子，往南飛兩公里，跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老，視力沒那麼好——",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_005",
+      "prompt": "Medium close-up shot on the withered vine, looking toward the distant western old oak tree in the background, Disney 3D animation style, Pixar 3D animated feature rendering. The tiny grayish-white songbird speaks with sharp, cold precision, its beak moving naturally (Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy, speaking aloud in Mandarin): \"然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。\" In the background gap, the orange-breasted songbird keeps its mouth closed, stiffening in horror. Pale sunlight cuts through foggy branches, ambient cold breeze filling the background audio. Steady camera framing with rack focus between birds, 4k, 60fps, no subtitles on screen.",
+      "duration": 23,
+      "dialog": "然後你就會在跨過溪流的那片開闊地上空，變成一個沒有任何遮蔽物的移動靶。靜默者現在就躲在西側那棵老橡樹的樹洞裡。牠白天視力差，但不代表牠瞎了。只要有一個高速移動的紅色光點衝出樹冠層，牠不需要精準定位，只需要順著風向俯衝一次。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_006",
+      "prompt": "Close-up shot inside the juniper shadow, Disney 3D animation style, Pixar 3D animated feature rendering. The small orange-breasted songbird tilts its head desperately, speaking aloud with trembling beak movements (Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy, speaking aloud in Mandarin): \"你為什麼不逃？你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。\" On the nearby branch, the tiny songbird remains composed with its beak tightly closed. Cold foliage shadows sway, forest ambient white noise filling the background audio. Subtle camera pan, sharp focus on the bird's emotive eye, 4k, 60fps, no subtitles on screen.",
+      "duration": 7,
+      "dialog": "你為什麼不逃？你這麼小，飛得又快，鑽進灌木叢裡連松鼠都抓不到你。",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_007",
+      "prompt": "Medium shot on the branch ahead of the juniper bush, Disney 3D animation style, Pixar 3D animated feature rendering. The tiny songbird with the grayish-white chest patch delivers a clear, rational explanation with steady beak movements (Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy, speaking aloud in Mandarin): \"因為算術不允許。我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。\" Beside it, the orange-breasted songbird keeps its beak tightly closed in silent shock. Soft morning sunbeam highlighting floating frost dust, gentle wind hum filling background audio. Slow smooth camera tracking, 4k, 60fps, no subtitles on screen.",
+      "duration": 38,
+      "dialog": "因為算術不允許。我每天需要吃掉相當於體重百分之六十的食物才能維持體溫。如果我躲在灌木叢裡不敢出來覓食，到今天下午四點，我的血糖就會跌破臨界值，肌肉會開始痙攣。到時候不用雕鴞動手，今晚的寒流就會把我凍成一塊硬邦邦的標本。你也是一樣，紅胸。你今天早上還沒進食吧？你體內的肝醣最多只能支撐到中午。等飢餓感壓過恐懼感的時候，你還是得飛到地面上去翻找蚯蚓。而那時候，樹林裡只剩下我們幾個。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_008",
+      "prompt": "Close-up shot on the juniper branch, Disney 3D animation style, Pixar 3D animated feature rendering. The orange-breasted songbird leans forward incredulously, speaking with an anxious, questioning tone as its beak moves (Voice anchor: young slightly high-pitched male voice, breathy and nervous timbre, quick anxious delivery, close-up intimacy, speaking aloud in Mandarin): \"那你打算怎麼辦？難道你要去跟那頭怪物談判？\" The tiny songbird stands firm with its beak tightly closed, staring back with sharp intelligence. Cold foliage shadows sway, forest ambient white noise filling the background audio. Quick push-in camera move, 4k, 60fps, no subtitles on screen.",
+      "duration": 5,
+      "dialog": "那你打算怎麼辦？難道你要去跟那頭怪物談判？",
+      "ref_ids": [
+        "REF_RED_BREAST_JUNIPER",
+        "REF_GRAY_STRIPE_JUNIPER"
+      ]
+    },
+    {
+      "id": "SEG_CH2_009",
+      "prompt": "Medium shot looking up from the juniper branch toward a high shadow corridor above, Disney 3D animation style, Pixar 3D animated feature rendering. The tiny songbird with dark stripes and a grayish-white chest patch turns its gaze toward the high northern canopy, speaking with firm, resolute conviction with active lip movement (Voice anchor: young crisp male voice, clear and analytical timbre, calm measured pace, subtle close-up intimacy, speaking aloud in Mandarin): \"不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。\" The orange-breasted songbird behind keeps its beak tightly closed in awe. High canopy shadows looming above, breeze whistling through upper boughs filling the background audio. Slow tilt-up camera movement, Disney 3D animation style visual quality, vibrant stylized 3D lighting, 4k, 60fps, no subtitles on screen.",
+      "duration": 33,
+      "dialog": "不，牠聽不懂我們的語言，牠的大腦裡只有捕食與消化的迴路。但這片林子裡，還有三十多張嘴、六十多隻翅膀，以及三十多個跟你一樣正在發抖的心臟。單獨一隻鳥是獵物。但如果把三十隻鳥的警報聲疊加在同一個頻率上，對一隻靠聽覺定位的貓頭鷹來說，那就是一場足以震聾牠的雪崩。不過在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算一筆帳。",
+      "ref_ids": [
+        "REF_GRAY_STRIPE_JUNIPER",
+        "REF_RED_BREAST_JUNIPER"
+      ]
+    }
+  ]
+}
