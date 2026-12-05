@@ -278,7 +278,8 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story5\story.json --du
 node workspace/tools/build_subtitles_from_json.mjs .\test_story5\story.json --film .\test_story5\output\video\merged.mp4
 ```
 
-`scale = 實際片長 / sum(shot.duration)`；對白依標點切 cue、依每秒字數分配的時間再整體縮放。
+每個 shot 的完整 dialog 直接做成一個 cue，從該 shot 開始佔滿整個 `shot.duration`，
+不再逐句猜測對白時間；最後才用 `scale = 實際片長 / sum(shot.duration)` 整體縮放。
 給 `--film` 時 SRT/VTT 寫在影片旁邊，否則寫在 story.json 旁邊；也可 `--out` 指定。
 內部獨白會自動用 `<i>` 標示。
 
