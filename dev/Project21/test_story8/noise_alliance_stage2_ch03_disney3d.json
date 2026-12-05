@@ -1,0 +1,330 @@
+{
+  "project_meta": {
+    "title": "噪音同盟 (Noise Alliance)",
+    "chapter": "第三章〈烏鴉的卡路里帳本〉",
+    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "schema_version": "v2.1_prompt_json",
+    "voice_strategy": "Strategy 2: Integrated Voice Anchor Prompting (Voice Anchor prepended to Speaking Subject in Prompt)"
+  },
+  "references": [
+    {
+      "id": "ref_ironbeak_pine_branch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering with soft subsurface scattering. A massive adult crow bird, thirty times larger than a chickadee, with glossy obsidian black-violet iridescent plumage, a thick heavy curved black iron-like beak, and sharp dark brown eyes. Perched on a frost-covered thick pine branch in the high tree canopy under bright cold morning sunlight."
+    },
+    {
+      "id": "ref_graymark_slender_twig",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, high-end stylized 3D rendering. A small black-capped chickadee bird with dense gray, white, and black feathers standing alert on a slender frost-covered pine twig in a high-altitude winter forest bathed in crisp cold daylight."
+    },
+    {
+      "id": "ref_crow_chickadee_confrontation",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, dramatic dual-character composition. A tiny gray chickadee bird facing a massive obsidian-black crow bird on snow-dusted pine tree branches. High canopy setting with crisp cold morning daylight and soft floating mist."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC01_CH03_SHOT01",
+      "prompt": "Medium close-up shot, Disney 3D animation style, cinematic stylized 3D rendering. A massive adult crow bird with glossy obsidian black-violet iridescent feathers perches on a thick pine branch. Its dark brown eyes adjust focal length calmly as a translucent nictitating membrane flashes swiftly across its eye once. Its heavy black beak remains tightly closed, mouth closed. Surrounding high-canopy atmosphere with cold wind blowing gently through pine needles and subtle ambient wind white noise. Static shot, shallow depth of field, 35mm Pixar animated film look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "無",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient cold wind]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT02",
+      "prompt": "Medium shot, Disney 3D animation style, stylized 3D character animation. A small black-capped chickadee bird lands silently on a slender pine twig two meters away from the massive crow. The small bird folds its wings tightly and heaves its chest rapidly twice to catch its breath from flying up to the high tree layer. Its beak remains tightly closed, mouth closed. Cold morning sunlight illuminating snow particles in the air, static camera, 35mm Pixar film look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "無",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Silent landing and breath heaving]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT03",
+      "prompt": "Over-the-shoulder close-up shot focusing on the massive crow's profile, Disney 3D animation style, high-end 3D rendering. The crow turns its head slightly, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy curved black beak opening with slow calculating articulation (lip_sync_state: speaking), speaking in Mandarin: \"「別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。」\" Crisp side lighting from morning sky, slow pan camera movement, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 5,
+      "dialog": "「別靠近，小傢伙。我的晨間覓食預算只剩四十分鐘。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Low raspy voice, dry, calculating, warning]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch",
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT04",
+      "prompt": "Close-up shot of the massive crow, Disney 3D animation style, stylized 3D character animation. The crow speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), continues speaking with deliberate, heavy beak movements (lip_sync_state: speaking), saying in Mandarin: \"「如果你是來討橡實的，建議你現在就飛走，免得浪費基礎代謝率。」\" Cold, sharp dark brown eyes looking down at the small bird. Bright morning sunlight reflecting on black-purple feathers, static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「如果你是來討橡實的，建議你現在就飛走，免得浪費基礎代謝率。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Cold dismissal, analytical, raspy baritone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch",
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT05",
+      "prompt": "Close-up shot of the small chickadee bird, Disney 3D animation style, cinematic stylized 3D rendering. The small bird stands firm on the thin twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「我不是來討食物的，鐵喙。我是來幫你止損的。」\" Cold morning daylight highlighting soft white cheek feathers, subtle slow tilt up, 35mm Pixar cinematic look, no subtitles.",
+      "duration": 5,
+      "dialog": "「我不是來討食物的，鐵喙。我是來幫你止損的。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Crisp, calm, resolute, logical negotiation]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT06",
+      "prompt": "Medium close-up shot of the massive crow, Disney 3D animation style, dramatic 3D animation. The crow tilts its head slightly, letting out a short dry raspy throat sound, its beak moving with sarcastic cadence speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「止損？昨晚死的是啄木鳥，少了一張搶蟲子的嘴，對我是淨收益。」\" Calculating eyes narrowing coldness. Cold blue-gray ambient lighting, static camera, 35mm animated cinematic look, no subtitles.",
+      "duration": 7,
+      "dialog": "「止損？昨晚死的是啄木鳥，少了一張搶蟲子的嘴，對我是淨收益。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Dry cold laugh, sarcastic, calculating baritone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT07",
+      "prompt": "Medium close-up shot, Disney 3D animation style, stylized 3D rendering. The small chickadee hops half a step forward on the twig, stopping precisely at the edge of the crow's visual focal point. Its beak opens smoothly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking), speaking in Mandarin: \"「那只是短期帳面盈利。靜默者今晚的胃袋還有整整一百克的缺口。」\" Cold analytical tone, steady body posture. Sunlight filtering through needle foliage, static camera with shallow focus, 35mm Pixar rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「那只是短期帳面盈利。靜默者今晚的胃袋還有整整一百克的缺口。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Sharp, precise, computer-like calculation]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT08",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, high-end stylized character rendering. The feathers on the crow's back ruffle slightly in reflex then flatten under force. Its black speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cold indifference (lip_sync_state: speaking): \"「林子裡還有十幾隻知更鳥。我只要待在高樹區緊貼樹幹，牠分不出我和樹皮。」\" Dark brown eyes staring steadily. Cold directional sunlight, static shot, 35mm animated film look, no subtitles.",
+      "duration": 8,
+      "dialog": "「林子裡還有十幾隻知更鳥。我只要待在高樹區緊貼樹幹，牠分不出我和樹皮。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Stiff, defensive, raspy cold arrogance]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT09",
+      "prompt": "Close-up shot of the chickadee's eyes and beak, Disney 3D animation style, macro 3D character detail. The small bird's black pin-point pupils fixate on the crow, beak moving with sharp conviction speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「五天後呢？當小體型獵物被清空，只剩下你這隻體重五百克的肥美目標。」\" Intense analytical gaze, soft chest feather motion. Macro shallow depth of field, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「五天後呢？當小體型獵物被清空，只剩下你這隻體重五百克的肥美目標。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Penetrating logic, calm pressure, crisp tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT10",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, dramatic character animation. The crow's neck muscles tense up instantly, its beak lowering and opening slightly with a deep raspy voice speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone) (lip_sync_state: speaking): \"「即使到那時候，我也可以選擇棄巢遷徙，飛過北邊的山脊。」\" Sub-tone of suppressed insecurity. Cold morning rim lighting, subtle slow dolly-in, 35mm animated cinematic look, no subtitles.",
+      "duration": 6,
+      "dialog": "「即使到那時候，我也可以選擇棄巢遷徙，飛過北邊的山脊。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Deep raspy growl, defensive bluff]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT11",
+      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, stylized 3D rendering. The chickadee utters a sharp short call, beak moving rapidly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「棄巢？你每天往返溪邊七趟銜泥築巢，伴侶四天內就要產卵了。」\" Direct sharp eye gaze piercing through the crow's bluff. Cold winter daylight, static shot, 35mm Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「棄巢？你每天往返溪邊七趟銜泥築巢，伴侶四天內就要產卵了。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Exposing the vulnerability, sharp, rapid crisp delivery]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT12",
+      "prompt": "Extreme close-up shot on the crow's head, Disney 3D animation style, dramatic rendering. The crow's dark pupils contract violently, its black iron-like beak slightly agape with a low suppressed threat hiss, listening as the chickadee's voice continues in Mandarin (mouth closed, lip_sync_state: listening): \"「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」\" High contrast side light, tense atmosphere, static shot, 35mm animated cinematic look, no subtitles.",
+      "duration": 7,
+      "dialog": "「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Devastating reality check, icy calm, crisp tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT13",
+      "prompt": "Medium shot with dynamic low-angle composition, Disney 3D animation style, action-tension 3D animation. The massive crow leans half of its body forward, its huge black shadow completely shrouding the tiny chickadee below. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with menacing gravelly resonance (lip_sync_state: speaking): \"「第一個飛進雕鴞視野裡的傢伙會承受百分百注意力。誰當第一個？」\" Cold shadowy lighting, slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「第一個飛進雕鴞視野裡的傢伙會承受百分百注意力。誰當第一個？」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Intimidating threat, low gravelly baritone, powerful shadow]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_crow_chickadee_confrontation"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT14",
+      "prompt": "Medium close-up shot, Disney 3D animation style, high-end stylized 3D character animation. Standing steadily inside the dark shadow, the small chickadee raises its head, beak opening calmly speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「我沒打算讓你當第一個。雕鴞的聲學雷達只能處理單一聲源。」\" Eyes glittering with intelligence and unyielding composure. Soft shadow fill light, static shot, 35mm Pixar animated look, no subtitles.",
+      "duration": 6,
+      "dialog": "「我沒打算讓你當第一個。雕鴞的聲學雷達只能處理單一聲源。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Fearless, confident, cool technical explanation]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT15",
+      "prompt": "Close-up shot of the chickadee bird, Disney 3D animation style, stylized rendering. The bird's eyes illuminate with a brilliant analytical spark. Its beak moves articulate speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「如果三十張嘴同時發出高頻雜音，牠的聽覺神經會瞬間過載，座標計算會徹底崩潰。」\" Cold morning daylight rimming its silhouette, slow pan camera, 35mm animated cinematic film look, no subtitles.",
+      "duration": 8,
+      "dialog": "「如果三十張嘴同時發出高頻雜音，牠的聽覺神經會瞬間過載，座標計算會徹底崩潰。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[System flaw reveal, passionate logic, crisp tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT16",
+      "prompt": "Medium shot of the crow, Disney 3D animation style, stylized character animation. The crow narrows its dark brown eyes, simulating the strategic scenario in its mind. Its speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with cynicism (lip_sync_state: speaking): \"「聽起來很美妙，但只要有人恐懼逃跑，剩下的一半就會變成晚餐。我憑什麼相信牠們？」\" Cold ambient backlight, static shot, 35mm Pixar film render, no subtitles.",
+      "duration": 8,
+      "dialog": "「聽起來很美妙，但只要有人恐懼逃跑，剩下的一半就會變成晚餐。我憑什麼相信牠們？」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Skeptical, harsh prisoner dilemma inquiry, raspy tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT17",
+      "prompt": "Close-up shot on the chickadee, Disney 3D animation style, high-end 3D rendering. The small bird's claws grip the frosty twig solidly. Its beak opens with unwavering, solemn determination speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: speaking): \"「因為最靠近雕鴞利爪的那個位置，由我來飛。」\" Crisp young voice carrying supreme sacrifice resolve. Dramatic sunlight break through mist, static camera with shallow focus, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 5,
+      "dialog": "「因為最靠近雕鴞利爪的那個位置，由我來飛。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Absolute commitment, solemn, powerful crisp delivery]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT18",
+      "prompt": "Medium close-up shot of the crow, Disney 3D animation style, character animation. The crow gazes intensely at the chickadee for five seconds, then slowly retracts its imposing posture. Its heavy speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), beak moves with merchant-like coldness (lip_sync_state: speaking): \"「成交。這只是兩筆壞帳之間的對沖交易。信號失靈我第一個飛走。」\" Cold daylight illuminating its black-purple iridescent feathers, slow dolly-back camera, 35mm animated cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「成交。這只是兩筆壞帳之間的對沖交易。信號失靈我第一個飛走。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Deal closed, cold merchant detachment, deep baritone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT19",
+      "prompt": "Medium shot of the chickadee bird launching into flight, Disney 3D animation style, action rendering. The small bird leaps into the air with a swift flap of gray wings, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening briefly in mid-flight (lip_sync_state: speaking): \"「這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。」\" It transforms into a gray streak diving into the canopy shadows. Rapid tracking camera movement, cold morning light ray, 35mm Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「這正是我想要的。準備好你的喉嚨吧，鐵喙。黃昏見。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Confident departure, energetic, crisp voice]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_graymark_slender_twig"
+      ]
+    },
+    {
+      "id": "SC01_CH03_SHOT20",
+      "prompt": "Wide establishing shot of the north high tree canopy, Disney 3D animation style, cinematic environment rendering. The massive crow stands alone on the high pine branch, turning its gaze quietly toward the distant forest horizon. Cold wind rustles the pine needles, accompanied by gentle ambient wind white noise. Subtle daylight atmosphere, static camera with deep focus, 35mm Disney-Pixar 3D animated film look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "無",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Wind blowing through pine needles, high canopy silence]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_pine_branch"
+      ]
+    }
+  ]
+}

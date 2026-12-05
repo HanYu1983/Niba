@@ -35,7 +35,7 @@
     {
       "id": "SC01_CH02_SHOT02",
       "prompt": "Extreme macro close-up on Redbreast's bright rust-red chest feathers, Disney 3D animation style, stylized 3D rendering. The vivid red feathers micro-rise and fall rapidly with his thundering heart rate. He keeps his beak tightly closed, mouth closed, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"（別動。只要別動，光線就不會在羽毛上產生位移。）\" Cold morning air and glowing mist, shallow depth of field, static camera, 35mm animated cinematic look, no subtitles.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "（別動。只要別動，光線就不會在羽毛上產生位移。）",
       "ref_ids": [
         "ref_redbreast_juniper"
@@ -62,7 +62,7 @@
     {
       "id": "SC01_CH02_SHOT05",
       "prompt": "Medium close-up shot on Graymark, Disney 3D animation style, stylized 3D rendering. Graymark continues looking forward without turning, beak moving with calm speech (lip_sync_state: speaking): \"「你的尾羽每兩秒就會抽搐一次，看起來就像一隻受傷的蛾子。」\" Crisp morning daylight illumination, gentle atmospheric breeze, static camera with shallow focus, 35mm Disney-Pixar look, no subtitles.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "「你的尾羽每兩秒就會抽搐一次，看起來就像一隻受傷的蛾子。」",
       "ref_ids": [
         "ref_graymark_withered_vine"
@@ -71,7 +71,7 @@
     {
       "id": "SC01_CH02_SHOT06",
       "prompt": "Close-up shot on Redbreast inside the juniper bush, Disney 3D animation style, expressive 3D character animation. Redbreast's throat constricts, beak moving nervously with high-pitched trembling audio (lip_sync_state: speaking): \"「我得離開這片林子，往南飛兩公里！」\" Eyes wide with growing panic, rust-red chest feathers fluffed up. Warm golden sunbeam highlights his face, static camera, 35mm animated film look, no subtitles.",
-      "duration": 4,
+      "duration": 3,
       "dialog": "「我得離開這片林子，往南飛兩公里！」",
       "ref_ids": [
         "ref_redbreast_juniper"
@@ -80,7 +80,7 @@
     {
       "id": "SC01_CH02_SHOT07",
       "prompt": "Medium shot on Redbreast, Disney 3D animation style, cinematic 3D rendering. Redbreast turns his head frantically toward the open canopy gap, beak moving anxiously (lip_sync_state: speaking): \"「跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老——」\" High-contrast morning forest lighting, subtle slow zoom-in camera movement, shallow depth of field, 35mm Pixar animation aesthetic, no subtitles.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "「跨過那條溪流，那是另一隻貓頭鷹的領地，也許那隻比較老——」",
       "ref_ids": [
         "ref_redbreast_juniper"
@@ -89,7 +89,7 @@
     {
       "id": "SC01_CH02_SHOT08",
       "prompt": "Close-up shot on Graymark interrupting firmly, Disney 3D animation style, stylized 3D character animation. Graymark taps his claws twice on the vine bark with a sharp sound, beak moving calmly (lip_sync_state: speaking): \"「然後你就會在開闊地上空，變成一個移動靶。」\" Icy cold gaze piercing through mist, static camera shot, 35mm animated cinematic style, no subtitles.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "「然後你就會在開闊地上空，變成一個移動靶。」",
       "ref_ids": [
         "ref_graymark_withered_vine"
@@ -98,7 +98,7 @@
     {
       "id": "SC01_CH02_SHOT09",
       "prompt": "Medium close-up on Graymark, Disney 3D animation style, cinematic stylized rendering. Graymark gestures with his beak toward the distant western oak tree, speaking with icy precision (lip_sync_state: speaking): \"「靜默者正躲在西側老橡樹的樹洞裡，牠只需要順著風向俯衝一次。」\" Cool morning lighting with misty background depth, slow camera track right, 35mm Pixar-style look, no subtitles.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "「靜默者正躲在西側老橡樹的樹洞裡，牠只需要順著風向俯衝一次。」",
       "ref_ids": [
         "ref_graymark_withered_vine"
@@ -116,7 +116,7 @@
     {
       "id": "SC01_CH02_SHOT11",
       "prompt": "Medium close-up shot over Redbreast's shoulder looking at Graymark, Disney 3D animation style. Redbreast asks with desperate longing, beak moving with rapid agitation (lip_sync_state: speaking): \"「你為什麼不逃？你飛得這麼快，鑽進灌木叢連松鼠都抓不到你。」\" Morning sunbeam glinting on foliage, gentle camera push-in, 35mm Pixar animated look, no subtitles.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "「你為什麼不逃？你飛得這麼快，鑽進灌木叢連松鼠都抓不到你。」",
       "ref_ids": [
         "ref_redbreast_juniper",
@@ -129,13 +129,14 @@
       "duration": 2,
       "dialog": "「因為算術不允許。」",
       "ref_ids": [
+        "ref_redbreast_juniper",
         "ref_graymark_withered_vine"
       ]
     },
     {
       "id": "SC01_CH02_SHOT13",
       "prompt": "Medium close-up on Graymark, Disney 3D animation style, high-end stylized 3D rendering. Graymark details his metabolic breakdown, beak articulating each word with calm logic (lip_sync_state: speaking): \"「到今天下午四點，我的血糖跌破臨界值，肌肉會開始痙攣。」\" Subsurface scattering on soft gray chest feathers, subtle panning camera movement, 35mm animated film look, no subtitles.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "「到今天下午四點，我的血糖跌破臨界值，肌肉會開始痙攣。」",
       "ref_ids": [
         "ref_graymark_withered_vine"
@@ -144,7 +145,7 @@
     {
       "id": "SC01_CH02_SHOT14",
       "prompt": "Medium shot on Graymark hopping one step closer on the vine into Redbreast's field of view, Disney 3D animation style. Graymark speaks with intense focus (lip_sync_state: speaking): \"「你體內的肝醣最多支撐到中午，恐懼壓不住飢餓時，你還是得去地面找蚯蚓。」\" Bright dawn sunlight spot illuminating both birds, static camera shot, 35mm Pixar animation look, no subtitles.",
-      "duration": 8,
+      "duration": 4,
       "dialog": "「你體內的肝醣最多支撐到中午，恐懼壓不住飢餓時，你還是得去地面找蚯蚓。」",
       "ref_ids": [
         "ref_graymark_withered_vine",
@@ -163,7 +164,7 @@
     {
       "id": "SC01_CH02_SHOT16",
       "prompt": "Close-up on Redbreast looking up dryly, Disney 3D animation style, stylized 3D rendering. Redbreast's voice is dry like rubbing dry leaves, beak moving with desperate inquiry (lip_sync_state: speaking): \"「那你打算怎麼辦？難道你要去跟那頭怪物談判？」\" Cold green foliage background, gentle slow tilt up camera movement, 35mm Pixar look, no subtitles.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "「那你打算怎麼辦？難道你要去跟那頭怪物談判？」",
       "ref_ids": [
         "ref_redbreast_juniper"
@@ -172,7 +173,7 @@
     {
       "id": "SC01_CH02_SHOT17",
       "prompt": "Low-angle tilt-up shot from Graymark looking up at the high pine canopy, Disney 3D animation style, cinematic stylized rendering. Dozens of hidden blue jays and sparrows sit frozen in dark branches. Graymark speaks clearly (lip_sync_state: speaking): \"「單獨一隻鳥是獵物，但把三十隻鳥的警報聲疊加在一起——那就是雪崩。」\" Atmospheric sunbeams filtering through tall pines, slow vertical tilt camera movement, 35mm animated cinematic look, no subtitles.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "「單獨一隻鳥是獵物，但把三十隻鳥的警報聲疊加在一起——那就是雪崩。」",
       "ref_ids": [
         "ref_graymark_withered_vine",
@@ -182,7 +183,7 @@
     {
       "id": "SC01_CH02_SHOT18",
       "prompt": "Close-up on Graymark turning his gaze toward the dark northern forest trees, Disney 3D animation style, high-end stylized 3D rendering. Graymark delivers his final resolution, beak moving sharply (lip_sync_state: speaking): \"「在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算帳。」\" Cold blue dawn backlight highlighting sharp feather silhouette, static shot, 35mm Pixar animation aesthetic, no subtitles.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "「在此之前，我得先去找這片林子裡最精明、也最貪婪的傢伙算帳。」",
       "ref_ids": [
         "ref_graymark_withered_vine"
