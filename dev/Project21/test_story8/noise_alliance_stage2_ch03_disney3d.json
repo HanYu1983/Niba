@@ -193,7 +193,7 @@
     },
     {
       "id": "SC01_CH03_SHOT12",
-      "prompt": "Extreme close-up shot on the crow's head, Disney 3D animation style, dramatic rendering. The crow's dark pupils contract violently, its black iron-like beak slightly agape with a low suppressed threat hiss, listening as the chickadee's voice continues in Mandarin (mouth closed, lip_sync_state: listening): \"「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」\" High contrast side light, tense atmosphere, static shot, 35mm animated cinematic look, no subtitles.",
+      "prompt": "Extreme close-up shot on the crow's head, Disney 3D animation style, dramatic rendering. The crow's dark pupils contract violently, its black iron-like beak slightly agape with a low suppressed threat hiss, listening as the chickadee's voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) continues in Mandarin (mouth closed, lip_sync_state: listening): \"「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」\" High contrast side light, tense atmosphere, static shot, 35mm animated cinematic look, no subtitles.",
       "duration": 7,
       "dialog": "「一旦產卵就無法遷徙。五天後，你今年的基因延續率就是百分之零。」",
       "audio_prompt": {

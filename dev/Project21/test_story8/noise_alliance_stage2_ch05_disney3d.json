@@ -1,0 +1,333 @@
+{
+  "project_meta": {
+    "title": "噪音同盟 (Noise Alliance)",
+    "chapter": "第五章〈聲波風暴〉",
+    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "schema_version": "v2.0_prompt_json",
+    "voice_strategy": "Strategy 2: Voice Anchor Prompting (Human Physical Voice Anchors)"
+  },
+  "references": [
+    {
+      "id": "ref_twilight_forest_oak",
+      "type": "environment",
+      "prompt": "Disney 3D animation style, dark twilight ink-blue forest atmosphere. An ancient giant oak tree standing tall against fading orange sunset twilight on the horizon, cold misty air drifting through canopy branches."
+    },
+    {
+      "id": "ref_silent_one_predator",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, high-end 3D character animation. A massive adult great horned owl emerging from a dark tree hollow, with huge glowing golden-yellow eyes, dark brown mottled feathers, and razor-sharp talons under twilight ink-blue lighting."
+    },
+    {
+      "id": "ref_graymark_withered_branch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, cinematic 3D animal rendering. A small black-capped chickadee bird perched tightly on a withered branch 15 meters from an oak tree, chest vibrating violently with high-frequency heartbeat under twilight blue light."
+    },
+    {
+      "id": "ref_ironbeak_dive",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, dynamic action 3D rendering. A massive black crow with glossy obsidian black-purple feathers diving vertically downward like a missile from high canopy twilight sky."
+    },
+    {
+      "id": "ref_redbreast_juniper_launch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A small robin bird with a vibrant rust-red chest leaping outward from dark green juniper foliage with wings spread wide."
+    },
+    {
+      "id": "ref_sonic_storm_flock",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, grand cinematic action shot. Over thirty small colorful songbirds (blue jays, robins, sparrows, nuthatches) flying in a tight chaotic formation around a disoriented great horned owl in dusk canopy."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC01_CH05_SHOT01",
+      "prompt": "Wide establishing shot of the forest at twilight, Disney 3D animation style, high-end stylized 3D cinematic rendering. The last orange ray of sunset sinks below the western mountain ridge, plunging the canopy into deep ink-blue twilight. In an ancient oak tree, a massive dark brown shadow glides silently out of a hollow and alights on a thick branch. Static shot, cold volumetric mist, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "環境 (Environment)",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest twilight wind, subtle rustling]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_twilight_forest_oak",
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT02",
+      "prompt": "Close-up shot of the massive owl's head, Disney 3D animation style, dramatic 3D character animation. The owl opens two giant golden-yellow eyes glowing brightly like searchlights in the gloom. It slowly rotates its head 180 degrees, its asymmetric ear openings expanding to filter every leaf noise in the forest, beak tightly closed (lip_sync_state: listening). Low-angle camera, macro shallow depth of field, 35mm Pixar animation look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "靜默者 (Silent One)",
+        "voice_anchor": "Deep guttural owl hiss, low intimidating predator rumble, non-verbal monster threat",
+        "emotion_tag": "[Silent predator scanning, ominous breathing]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT03",
+      "prompt": "Extreme close-up macro shot of the small chickadee bird on a withered branch 15 meters away, Disney 3D animation style, high-end 3D rendering. Its chest feathers vibrate at extreme speed from a 900 bpm heart rate. It keeps its beak tightly closed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence) (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（逃！現在就鑽進樹皮縫隙裡！牠只要振翅兩次就能把我撕成碎片！）\" Cold twilight backlight, static macro shot, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 7,
+      "dialog": "（逃！現在就鑽進樹皮縫隙裡！牠只要振翅兩次就能把我撕成碎片！）",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Extreme inner panic suppressed, tense rapid whisper monologue]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT04",
+      "prompt": "Close-up shot of the chickadee's eyes contracting into sharp points, Disney 3D animation style, stylized 3D rendering. The small bird suppresses its fleeing reflex, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), keeping its beak closed (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（就是現在。）\" Its chest muscles swell as it expands its lungs to the limit. Subtle dolly-in camera movement, cold twilight light glow, 35mm Pixar cinematic look, no subtitles.",
+      "duration": 2,
+      "dialog": "（就是現在。）",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Razor-sharp focus, decisive quiet countdown]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT05",
+      "prompt": "Medium close-up shot of the chickadee, Disney 3D animation style, explosive 3D action rendering. The chickadee opens its beak wide, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating rapidly (lip_sync_state: speaking), unleashing a piercing high-pitched alarm signal into dusk Mandarin syllables: \"「Chick-a-dee-dee-dee-dee-dee——！」\" Cold light mist shivering around soundwaves, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「Chick-a-dee-dee-dee-dee-dee——！」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Maximum vocal power, sharp piercing alarm shout]",
+        "speaking_speed": 1.2
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT06",
+      "prompt": "Quick reaction shot of the owl on the oak branch, Disney 3D animation style, dramatic 3D animation. The owl snaps its head around instantly, its golden eyes narrowing into thin slitted needles locked onto the chickadee's position. It launches off the branch with zero sound, wings unfolding like a massive dark net, beak tightly closed (lip_sync_state: listening). Fast whip-pan camera tracking the owl launching into dive, 35mm Pixar cinematic look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "靜默者 (Silent One)",
+        "voice_anchor": "Deep guttural owl hiss, low intimidating predator rumble, non-verbal monster threat",
+        "emotion_tag": "[Predator lethal dive, air slicing sound]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT07",
+      "prompt": "Close-up shot of the robin bird inside the juniper bush, Disney 3D animation style, high-end 3D rendering. The robin freezes in terror, its claws loosening on the branch as its body tilts backward in reflex. It keeps its beak tightly closed, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice) (lip_sync_state: closed_mouth_narration), accompanied by inner monologue voiceover (in Mandarin, mouth closed): \"（灰紋死定了！快往反方向飛！）\" Shaking camera angle, dim dusk lighting, 35mm animated cinematic look, no subtitles.",
+      "duration": 3,
+      "dialog": "（灰紋死定了！快往反方向飛！）",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Panicked inner screaming, trembling fear]",
+        "speaking_speed": 1.2
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_launch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT08",
+      "prompt": "High-speed tracking shot of a massive crow diving from the sky, Disney 3D animation style, action 3D rendering. The crow tucks its wings tight, diving like a black missile while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy beak opening wide (lip_sync_state: speaking), releasing a harsh battle roar: \"「嘎——！」\" Cutting directly into the owl's left blind spot. Rapid tracking camera, dynamic motion blur, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 2,
+      "dialog": "「嘎——！」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Thunderous harsh battle cry, authoritative roar]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_dive"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT09",
+      "prompt": "Medium close-up shot of the robin springing out of the juniper bush, Disney 3D animation style, vibrant 3D action rendering. Overcoming his fear, the robin speaks with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening in a sharp screech (lip_sync_state: speaking), shouting in Mandarin: \"「啾——！！」\" He launches into the sky with wings beating furiously. Dynamic tilt up tracking camera, warm red chest popping against blue twilight, 35mm Pixar animated look, no subtitles.",
+      "duration": 2,
+      "dialog": "「啾——！！」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[High-pitched desperate battle scream, adrenaline rush]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_launch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT10",
+      "prompt": "Wide dynamic shot of birds erupting from every corner of the forest, Disney 3D animation style, epic 3D action sequence. Blue jays, nuthatches, sparrows, and chickadees rocket out of foliage, taking flight simultaneously into the dusk sky. High-angle sweeping camera movement, atmospheric mist shimmers with chaotic bird silhouettes, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "群鳥 (Flock)",
+        "voice_anchor": "Overlapping chorus of high-pitched bird screeches, cacophonous avian storm, multi-tonal panic noise",
+        "emotion_tag": "[Explosive flock eruption sound, chaotic wing flaps]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_sonic_storm_flock"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT11",
+      "prompt": "Close-up action shot of the owl's talons extending half a meter from the chickadee, Disney 3D animation style, intense 3D cinematic rendering. At the split second before impact, the chickadee kicks off the bark, executing a sharp 90-degree turn to slide along the trunk. Extreme close-up tracking camera, sharp focus on razor talons missing by inches, 35mm Pixar action look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Sharp wind swooshing, sudden evasion thrill]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch",
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT12",
+      "prompt": "Grand medium shot of over thirty birds surrounding the owl in mid-air, Disney 3D animation style, stylized 3D action scene. Thirty bird beaks open wide simultaneously within two meters of the owl's head, generating a sonic avalanche of screeching and turbulence. Circular orbiting camera movement, dramatic dusk backlighting, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "群鳥 (Flock)",
+        "voice_anchor": "Overlapping chorus of high-pitched bird screeches, cacophonous avian storm, multi-tonal panic noise",
+        "emotion_tag": "[Sonic storm avalanche, deafening bird screeches and air turbulence]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_sonic_storm_flock",
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT13",
+      "prompt": "Close-up shot of the owl's golden pupils dilating in shock, Disney 3D animation style, dramatic 3D animation. The owl's asymmetric hearing system is overloaded by soundwaves from all directions. Its wings wobble erratically, losing aerodynamic balance in mid-air as its beak opens in a disoriented screech (lip_sync_state: speaking). Handheld camera micro-shake, intense motion blur, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "靜默者 (Silent One)",
+        "voice_anchor": "Deep guttural owl hiss, low intimidating predator rumble, non-verbal monster threat",
+        "emotion_tag": "[Panicked disoriented owl screech, wing fluttering chaos]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT14",
+      "prompt": "Medium shot of the chickadee darting between branches, Disney 3D animation style, high-speed 3D rendering. The chickadee calibrates the formation rhythm while speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with rapid short calls (lip_sync_state: speaking), shouting in Mandarin: \"「保持距離！兩公尺！絕不靠近利爪半徑！」\" Fast tracking camera following the bird's acrobatic flight, 35mm Pixar animated look, no subtitles.",
+      "duration": 4,
+      "dialog": "「保持距離！兩公尺！絕不靠近利爪半徑！」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[High-frequency rapid tactical command, intense leadership voice]",
+        "speaking_speed": 1.2
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT15",
+      "prompt": "Action shot of the owl swiping its massive right claw at the air, Disney 3D animation style, cinematic 3D animation. The claw grabs only cold empty air, causing the owl's heavy body to tilt awkwardly in mid-air and nearly hit a thick pine trunk. Fear flashes in its golden eyes. Low-angle tilt up camera, dynamic motion blur, 35mm Pixar rendering, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "靜默者 (Silent One)",
+        "voice_anchor": "Deep guttural owl hiss, low intimidating predator rumble, non-verbal monster threat",
+        "emotion_tag": "[Frustrated heavy claw swipe, clumsy wing flap]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_silent_one_predator"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT16",
+      "prompt": "Wide shot of the owl giving up and fleeing, Disney 3D animation style, high-end 3D rendering. The massive predator beats its wings heavily with loud air thuds, abandoning the hunt and retreating hastily towards the open land beyond the forest edge. Tracking camera following the owl's flight into distant dusk horizon, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "靜默者 (Silent One)",
+        "voice_anchor": "Deep guttural owl hiss, low intimidating predator rumble, non-verbal monster threat",
+        "emotion_tag": "[Heavy frantic wing beats fleeing, retreating wind blast]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_silent_one_predator",
+        "ref_twilight_forest_oak"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT17",
+      "prompt": "Medium close-up shot of the crow perched at the highest treetops, Disney 3D animation style, dramatic 3D character animation. The crow watches the owl flee, takes a deep breath, speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), its heavy black beak opening wide (lip_sync_state: speaking), uttering a long resonating call in Mandarin: \"「嘎——嗚——！」\" Low sunset light highlighting obsidian purple feathers, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 2,
+      "dialog": "「嘎——嗚——！」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Deep long echoing retreat call, commanding victory tone]",
+        "speaking_speed": 0.9
+      },
+      "ref_ids": [
+        "ref_ironbeak_dive"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT18",
+      "prompt": "Wide high-angle shot of thirty birds halting their noise instantly, Disney 3D animation style, cinematic 3D rendering. At the retreat call, all birds fold their wings simultaneously and drop vertically like turned-off machines into low bushes and canopy shadows. Dramatic camera tilt down following the birds dropping, dusk light fading into night, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "群鳥 (Flock)",
+        "voice_anchor": "Overlapping chorus of high-pitched bird screeches, cacophonous avian storm, multi-tonal panic noise",
+        "emotion_tag": "[Instant silence, quiet rustle of leaves]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_sonic_storm_flock",
+        "ref_twilight_forest_oak"
+      ]
+    },
+    {
+      "id": "SC01_CH05_SHOT19",
+      "prompt": "Medium close-up shot of the chickadee tucked inside a quiet tree hollow, Disney 3D animation style, warm peaceful 3D rendering. The chickadee rests on a dry leaf, its chest heartbeat slowing down to normal rhythm. Its dark eyes shine calmly under dark blue night light, beak tightly closed (lip_sync_state: listening). Static shot with soft macro depth of field, 35mm Pixar animated cinematic rendering, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Peaceful calm breathing, quiet night atmosphere]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_withered_branch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "project_meta": {
+    "title": "噪音同盟 (Noise Alliance)",
+    "chapter": "第四章〈同步信號的秘密〉",
+    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "schema_version": "v2.0_prompt_json",
+    "voice_strategy": "Strategy 2: Preposed Voice Anchor Prompting (Embedded before articulation subject)"
+  },
+  "references": [
+    {
+      "id": "ref_graymark_birch_branch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small black-capped chickadee bird perched on a slanting white birch tree branch, surrounded by dappled high-noon sunlight filtering through green leaves."
+    },
+    {
+      "id": "ref_bluejay_birch_canopy",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A vibrant blue jay bird with a sharp erect blue crest perched defensively on a birch branch under bright dapple daylight illumination."
+    },
+    {
+      "id": "ref_redbreast_juniper_low",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, cinematic stylized 3D rendering. A bright red-capped robin bird crouching low on a pine branch, its vibrant rust-red chest feathers trembling under dapple sunlight shadows."
+    },
+    {
+      "id": "ref_ironbeak_high_pine",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, dramatic stylized 3D environment. A massive crow bird with glossy obsidian black-purple iridescent feathers perched silently on the highest fir tree branch, overlooking the forest."
+    },
+    {
+      "id": "ref_flock_birch_assembly",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, wide shot environment rendering. Over twenty stylized forest songbirds of various species perched tensely in birch branches, surrounded by bright noon sunlight and deep shadow patches."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC01_CH04_SHOT01",
+      "prompt": "Wide establishing shot of a sunlit birch forest at high noon, Disney 3D animation style, high-end stylized 3D rendering. Dappled yellow sunlight filters through the dense leafy canopy, illuminating over twenty small stylized songbirds perched tensely across birch branches. Their feathers are pressed tight, bodies crouched low in extreme alertness. Static shot with soft atmospheric light beams, 35mm Disney-Pixar 3D film look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "環境 / 群鳥",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Ambient forest white noise, tense silence]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_flock_birch_assembly"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT02",
+      "prompt": "Medium shot of a blue jay bird, Disney 3D animation style, stylized 3D character animation. The blue jay's tall head crest erects fully in panic, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its sharp beak opening with rapid, raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫鑽灌木叢。」\" Bright dappled sunlight on blue feathers, static camera, 35mm Pixar animated cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「這根本是自殺。我是藍松鴉，我的職責是在發現老鷹時大叫鑽灌木叢。」",
+      "audio_prompt": {
+        "character": "藍松鴉 (Blue Jay)",
+        "voice_anchor": "30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice",
+        "emotion_tag": "[Panicked, raspy warning, anxious crest fully erect]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_bluejay_birch_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT03",
+      "prompt": "Medium close-up shot of the blue jay, Disney 3D animation style, cinematic 3D rendering. The blue jay leans forward on the birch twig, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak continuing to articulate rapidly (lip_sync_state: speaking), saying in Mandarin: \"「你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許！」\" Sharp side-lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 6,
+      "dialog": "「你現在要我主動飛向一隻大雕鴞的臉？我的神經系統不允許！」",
+      "audio_prompt": {
+        "character": "藍松鴉 (Blue Jay)",
+        "voice_anchor": "30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice",
+        "emotion_tag": "[Intense husky voice, aggressive defense]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_bluejay_birch_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT04",
+      "prompt": "Medium shot of a robin bird with a bright red chest crouching on a lower branch, Disney 3D animation style, high-end 3D rendering. The robin hyperventilates rapidly, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling articulation (lip_sync_state: speaking), saying in Mandarin: \"「沒錯，昨晚啄木鳥死的時候我們都看到了。只要一隻鳥衝出去，一爪就能捏碎胸骨。」\" Soft sun dappling on rust-red chest, subtle handheld micro-shake camera movement, 35mm Pixar look, no subtitles.",
+      "duration": 8,
+      "dialog": "「沒錯，昨晚啄木鳥死的時候我們都看到了。只要一隻鳥衝出去，一爪就能捏碎胸骨。」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Trembling high-pitched voice, hyperventilating fear]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_low"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT05",
+      "prompt": "Close-up shot on the robin's trembling face, Disney 3D animation style, stylized 3D character animation. The robin stares frantically up at the central branch, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with high-pitched cadence (lip_sync_state: speaking), saying in Mandarin: \"「灰紋，你憑什麼保證我們衝出去時，旁邊的傢伙不會最後一秒煞車逃跑？」\" Macro depth of field, static camera, 35mm animated cinematic look, no subtitles.",
+      "duration": 7,
+      "dialog": "「灰紋，你憑什麼保證我們衝出去時，旁邊的傢伙不會最後一秒煞車逃跑？」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Desperate accusation, trembling panicked pitch]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_low"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT06",
+      "prompt": "Medium wide shot of various songbirds perched across birch branches, Disney 3D animation style, dramatic lighting. A low murmur of rustling feathers and tense murmurs spreads through the crowd. Sunlight cuts through mist between leaves. Static shot with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "群鳥",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Low murmur, rustling leaves, tense silence]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_flock_birch_assembly"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT07",
+      "prompt": "Close-up shot of a small black-capped chickadee bird perched on a slanting birch branch, Disney 3D animation style, cinematic 3D rendering. The chickadee bird stands calm and unperturbed, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with precise, ice-cool articulation (lip_sync_state: speaking), saying in Mandarin: \"「你們說得都對。如果靠勇氣去衝鋒，今晚我們全都會死在靜默者胃袋裡。」\" Cold daylight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「你們說得都對。如果靠勇氣去衝鋒，今晚我們全都會死在靜默者胃袋裡。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Calm, ice-cool tone, razor-sharp analytical delivery]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT08",
+      "prompt": "Medium close-up shot of the chickadee stepping forward on the birch branch, Disney 3D animation style, stylized 3D rendering. The chickadee takes one step forward, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「因為恐懼是寫在基因裡的底層代碼，死亡面前沒有鳥能戰勝本能。」\" Soft dappled sunlight, subtle slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「因為恐懼是寫在基因裡的底層代碼，死亡面前沒有鳥能戰勝本能。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Dry analytical cadence, firm, objective statement]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT09",
+      "prompt": "Close-up shot of the chickadee scanning the surrounding bird crowd with sharp black eyes, Disney 3D animation style, high-end 3D character animation. The chickadee raises its head slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with deliberate clarity (lip_sync_state: speaking), saying in Mandarin: \"「所以，我們不對抗本能。我們要利用本能。」\" Macro focus, static shot, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 5,
+      "dialog": "「所以，我們不對抗本能。我們要利用本能。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Key strategic pivot, confident, razor-sharp delivery]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT10",
+      "prompt": "Medium shot looking towards the blue jay, Disney 3D animation style, cinematic 3D rendering. The chickadee turns its gaze toward the blue jay, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating smoothly (lip_sync_state: speaking), saying in Mandarin: \"「藍松鴉有一種天生模仿能力，能發出跟紅尾鵟一模一樣的尖嘯嚇跑搶食者，對吧？」\" Bright green canopy background, subtle slow pan camera movement, 35mm Pixar look, no subtitles.",
+      "duration": 8,
+      "dialog": "「藍松鴉有一種天生模仿能力，能發出跟紅尾鵟一模一樣的尖嘯嚇跑搶食者，對吧？」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Inquiring, sharp analytical tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch",
+        "ref_bluejay_birch_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT11",
+      "prompt": "Close-up shot of the blue jay nodding guardedly, Disney 3D animation style, stylized 3D animal animation. The blue jay lowers its head crest slightly, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening with sharp raspy brevity (lip_sync_state: speaking), saying in Mandarin: \"「那是我的生存工具。」\" Dappled sun spots on blue feathers, static camera, 35mm animated cinematic look, no subtitles.",
+      "duration": 3,
+      "dialog": "「那是我的生存工具。」",
+      "audio_prompt": {
+        "character": "藍松鴉 (Blue Jay)",
+        "voice_anchor": "30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice",
+        "emotion_tag": "[Guarded, short raspy confirmation]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_bluejay_birch_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT12",
+      "prompt": "Close-up shot of the chickadee puffing its white-and-gray chest feathers, Disney 3D animation style, cinematic 3D rendering. The chickadee swells its chest slightly, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening precisely with rhythmic cadence (lip_sync_state: speaking), saying in Mandarin: \"「而我們山雀，發出 Chick-a-dee 加上五個急促的 dee，全林聽覺皮層零點一秒內強制警報。」\" Soft rim light on feathers, static macro shot, 35mm Pixar look, no subtitles.",
+      "duration": 10,
+      "dialog": "「而我們山雀，發出 Chick-a-dee 加上五個急促的 dee，全林聽覺皮層零點一秒內強制警報。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Authoritative acoustic explanation, precise cadence]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT13",
+      "prompt": "Medium close-up shot of the robin with the red chest jumping upward slightly, Disney 3D animation style, high-end 3D rendering. The robin interjects frantically, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening with trembling rapid articulation (lip_sync_state: speaking), saying in Mandarin: \"「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」\" Dappled daylight illumination, handheld micro-shake camera, 35mm Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「就算我們聽到了警報，第一反應也是逃跑，而不是衝過去！」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[High-pitched panic, rapid breathless objection]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_low"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT14",
+      "prompt": "Close-up shot of the chickadee's eyes contracting sharply into needle points, Disney 3D animation style, stylized 3D character animation. The chickadee's expression turns razor-sharp, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「但今天黃昏我們要修改參數。不需要去碰觸羽毛，我們要『同步聲波過載』。」\" High contrast side light, slow dolly-in camera movement, 35mm Disney-Pixar cinematic rendering, no subtitles.",
+      "duration": 8,
+      "dialog": "「但今天黃昏我們要修改參數。不需要去碰觸羽毛，我們要『同步聲波過載』。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Surgical precision, intense low whisper focus]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT15",
+      "prompt": "Dynamic medium shot of the chickadee fluttering into a half-second aggressive swoop in mid-air then landing back gracefully, Disney 3D animation style, action 3D animation. The chickadee lands back on the twig, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with swift articulation (lip_sync_state: speaking), saying in Mandarin: \"「靜默者的耳朵左高右低，面對三十個高頻聲源時，會產生嚴重的音頻混疊。」\" Dynamic atmospheric light rays, quick tracking camera movement, 35mm Pixar film look, no subtitles.",
+      "duration": 7,
+      "dialog": "「靜默者的耳朵左高右低，面對三十個高頻聲源時，會產生嚴重的音頻混疊。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Energetic physical explanation, confident acoustic physics]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT16",
+      "prompt": "Close-up shot of the chickadee addressing all surrounding bird species, Disney 3D animation style, cinematic 3D rendering. The chickadee speaks with authority, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening deliberately (lip_sync_state: speaking), saying in Mandarin: \"「黃昏太陽沉山脊時，我會飛到離牠最近的枯枝，發出五個音節的集結信號。」\" Soft rim lighting from canopy sunlight, static shot with macro depth of field, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「黃昏太陽沉山脊時，我會飛到離牠最近的枯枝，發出五個音節的集結信號。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Clear tactical rule declaration, steady tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT17",
+      "prompt": "Extreme close-up shot of the robin's eyes widening in complete shock, Disney 3D animation style, dramatic 3D animation. The robin stares in disbelief, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak opening wide in trembling shock (lip_sync_state: speaking), saying in Mandarin: \"「你飛在最前面？牠只要一撲就能抓到你！」\" Bright highlight reflection in dark eyes, static camera, 35mm animated cinematic look, no subtitles.",
+      "duration": 4,
+      "dialog": "「你飛在最前面？牠只要一撲就能抓到你！」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Stunned shock, high-pitched disbelief]",
+        "speaking_speed": 1.1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_low"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT18",
+      "prompt": "Close-up shot of the chickadee remaining entirely calm, Disney 3D animation style, high-end 3D rendering. The chickadee stands resolute, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with steady, unbothered tone (lip_sync_state: speaking), saying in Mandarin: \"「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。」\" Crisp daylight lighting, static shot, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「只要我飛在最前面，牠的雙耳和注意力就會百分之百鎖定在我身上。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Unbothered calm, discussing life and death logically]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT19",
+      "prompt": "Medium close-up shot of the chickadee's tone turning ice-cold, Disney 3D animation style, dramatic stylized 3D animation. The chickadee speaks with cold intensity, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with sharp emphasis (lip_sync_state: speaking), saying in Mandarin: \"「最初的三秒鐘裡你們絕對安全。但三秒內沒同時俯衝尖叫，我就會被抓走。」\" Dramatic shadow falling over eyes, slow tilt down camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「最初的三秒鐘裡你們絕對安全。但三秒內沒同時俯衝尖叫，我就會被抓走。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Cold grave warning, intense low resonance]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT20",
+      "prompt": "Close-up shot on the chickadee looking directly at the robin then the blue jay, Disney 3D animation style, dramatic 3D rendering. The chickadee points out the harsh consequence, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating coldly (lip_sync_state: speaking), saying in Mandarin: \"「一旦我死了就是一對一獵殺——紅胸你是第二個，藍松鴉你是第三個。」\" Dark shadow cast across birch branch, static camera with sharp focus, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「一旦我死了就是一對一獵殺——紅胸你是第二個，藍松鴉你是第三個。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Chilling cold reality check, uncompromising tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT21",
+      "prompt": "Medium shot of the bird crowd freezing in intense realization, Disney 3D animation style, cinematic 3D rendering. The chickadee continues, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak moving cleanly (lip_sync_state: speaking), saying in Mandarin: \"「反過來，三十張嘴同時尖叫，靜默者聽覺神經會像強光直射眼睛般瞬間致盲。」\" Sunbeam filtering through leafy background, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 8,
+      "dialog": "「反過來，三十張嘴同時尖叫，靜默者聽覺神經會像強光直射眼睛般瞬間致盲。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Describing mathematical victory condition, crisp delivery]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch",
+        "ref_flock_birch_assembly"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT22",
+      "prompt": "Medium shot of the blue jay crouching lower on the birch branch, Disney 3D animation style, stylized 3D animal animation. The blue jay asks cautiously, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), its beak opening in low raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「我們怎麼知道什麼時候該撤退？萬一牠被逼急了盲目亂抓怎麼辦？」\" Dappled sun shadow on blue feathers, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 7,
+      "dialog": "「我們怎麼知道什麼時候該撤退？萬一牠被逼急了盲目亂抓怎麼辦？」",
+      "audio_prompt": {
+        "character": "藍松鴉 (Blue Jay)",
+        "voice_anchor": "30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice",
+        "emotion_tag": "[Subdued raspy query, cautious query]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_bluejay_birch_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT23",
+      "prompt": "Low angle shot looking up toward the massive crow perched on the highest fir tree branch, Disney 3D animation style, high-end 3D rendering. The chickadee points toward the crow, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating clearly (lip_sync_state: speaking), saying in Mandarin: \"「看鐵喙。當靜默者試圖拉高離林，鐵喙發出長鳴，所有人立刻垂直鑽入灌木叢。」\" Deep blue sky background behind black-purple crow feathers, slow tilt up camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 8,
+      "dialog": "「看鐵喙。當靜默者試圖拉高離林，鐵喙發出長鳴，所有人立刻垂直鑽入灌木叢。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Clear chain of command instruction, decisive tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_high_pine"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT24",
+      "prompt": "Close-up shot of the robin with the red chest taking a deep breath, Disney 3D animation style, stylized 3D character animation. The robin lowers its voice, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), its beak moving with quiet focus (lip_sync_state: speaking), saying in Mandarin: \"「五個 dee 音。一秒都不能晚。」\" Soft side lighting on chest feathers, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 4,
+      "dialog": "「五個 dee 音。一秒都不能晚。」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Calibrated determination, quiet focused tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_redbreast_juniper_low"
+      ]
+    },
+    {
+      "id": "SC01_CH04_SHOT25",
+      "prompt": "Wide static closing shot of the chickadee looking toward the western sky where dark red clouds gather around the setting sun, Disney 3D animation style, dramatic atmospheric 3D cinematic rendering. The chickadee speaks with finality, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating firmly (lip_sync_state: speaking), saying in Mandarin: \"「一秒都不能晚。」\" Sunset twilight red lighting filling the sky, static shot, slow fade out, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 2,
+      "dialog": "「一秒都不能晚。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Finality, resolute closure, quiet intensity]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_birch_branch"
+      ]
+    }
+  ]
+}

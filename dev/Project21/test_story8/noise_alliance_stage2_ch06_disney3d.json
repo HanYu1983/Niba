@@ -1,0 +1,319 @@
+{
+  "project_meta": {
+    "title": "噪音同盟 (Noise Alliance)",
+    "chapter": "第六章〈掠食者退場後的進食時間〉",
+    "art_style": "Disney 3D Animation Style (Pixar/Disney stylized 3D cinematic rendering)",
+    "schema_version": "v2.0_prompt_json",
+    "voice_strategy": "Strategy 2: Voice Anchor Prompting (Human Physical Voice Anchors Preposed)"
+  },
+  "references": [
+    {
+      "id": "ref_graymark_tree_hole",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, high-end stylized 3D cinematic rendering with soft subsurface scattering. A small cute black-capped chickadee bird hanging on a frosty tree branch next to a cozy dark tree-hole nest. Night lighting with starry sky atmosphere."
+    },
+    {
+      "id": "ref_redbreast_leaf_litter",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, stylized 3D animal character animation. A small robin bird with a vibrant rust-red chest hopping on dark damp autumn leaf litter in a night forest, swallowing a worm under dim moonlight."
+    },
+    {
+      "id": "ref_ironbeak_fir_branch",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, cinematic 3D animal rendering. A massive adult crow with glossy obsidian black-purple feathers perched on a cold fir tree branch, holding a hard acorn under its claw under starlight."
+    },
+    {
+      "id": "ref_bluejay_night_canopy",
+      "type": "character_with_env",
+      "prompt": "Disney 3D animation style, stylized 3D animation. A blue jay with a sleek head crest perched among dark night foliage and pine needles under cold blue starry ambient light."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC01_CH06_SHOT01",
+      "prompt": "Wide establishing shot of the dark winter forest at night, Disney 3D animation style, high-end stylized 3D rendering. Deep navy blue night atmosphere with sparkling distant stars through the high canopy. Temperature drops as mist settles softly on mossy tree bark. Static shot with macro shallow depth of field, 35mm Disney-Pixar animated film look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "環境 (Environment)",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Cold night wind white noise, quiet forest ambient]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT02",
+      "prompt": "Medium shot of Redbreast hopping out from the juniper shadow, Disney 3D animation style, stylized 3D animal character animation. The robin hops onto damp leaf litter, his chest feathers puffed up from heavy breathing. He flips a piece of decayed wood bark with his beak, snatching a plump worm and tilting his head back to swallow it. Dim moonlight highlighting dark wet leaves, slow tilt camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Heavy breathing, worm swallowing sound]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_redbreast_leaf_litter"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT03",
+      "prompt": "Close-up shot of Redbreast turning his head toward Graymark, Disney 3D animation style, cinematic stylized 3D rendering. Redbreast swallows another worm, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with raspy out-of-breath articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才最後那一煞，你距離牠的左爪不到三十公分。」\" Low raspy night voice, cool ambient side light, static camera with shallow focus, 35mm Pixar look, no subtitles.",
+      "duration": 5,
+      "dialog": "「剛才最後那一煞，你距離牠的左爪不到三十公分。」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Out of breath, low raspy exhaustion, post-action relief]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_redbreast_leaf_litter"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT04",
+      "prompt": "Medium close-up shot of Redbreast, Disney 3D animation style, high-end 3D rendering. Redbreast continues speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening with trembling breathy cadence (lip_sync_state: speaking), saying in Mandarin: \"「如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」\" Moonlight reflecting off his rust-red chest, subtle handheld micro-shake, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 5,
+      "dialog": "「如果我晚了半秒衝出去，你現在已經在牠的胃裡了。」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Breathy, low trembling tone, serious realization]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_redbreast_leaf_litter"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT05",
+      "prompt": "Medium shot of Graymark hanging upside down on a slender twig, Disney 3D animation style, rapid stylized 3D character animation. The chickadee pecks furiously at insect eggs inside tree bark crevices with mechanical precision like a sewing machine. Cold starry night backlight, static camera with macro shallow depth of field, 35mm Pixar look, no subtitles.",
+      "duration": 3,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Rapid pecking sound, silent focus]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT06",
+      "prompt": "Close-up shot of Graymark continuing to peck upside down, Disney 3D animation style, high-end 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its tiny beak opening with precise, muffled articulation between pecks (lip_sync_state: speaking), saying in Mandarin: \"「你不會晚半秒的，紅胸。」\" Calm, razor-sharp voice without stopping its meal. Cold blue moonlight highlighting white cheek feathers, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 3,
+      "dialog": "「你不會晚半秒的，紅胸。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Calm, muffled analytical tone while eating]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT07",
+      "prompt": "Extreme close-up on Graymark's sharp black eyes, Disney 3D animation style, dramatic 3D lighting. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with surgical precision (lip_sync_state: speaking), saying in Mandarin: \"「因為在那一刻，你的大腦已經算清楚了——」\" Starry reflection in black pupil, static macro lens focus, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 5,
+      "dialog": "「因為在那一刻，你的大腦已經算清楚了——」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Intense analytical whisper, razor-sharp focus]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT08",
+      "prompt": "Over-the-shoulder close-up shot from Graymark toward Redbreast below, Disney 3D animation style, stylized 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm logic (lip_sync_state: speaking), saying in Mandarin: \"「如果我死了，下一秒你胸口那片紅羽毛就是最顯眼的座標。」\" Soft night shadows, slow dolly-in, 35mm Pixar animated look, no subtitles.",
+      "duration": 6,
+      "dialog": "「如果我死了，下一秒你胸口那片紅羽毛就是最顯眼的座標。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Cold analytical logic, firm and calm]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole",
+        "ref_redbreast_leaf_litter"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT09",
+      "prompt": "Medium close-up shot of Graymark, Disney 3D animation style, high-end 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak articulating precisely (lip_sync_state: speaking), saying in Mandarin: \"「你衝出去不是為了救我，而是不讓自己變成排隊第一個。」\" Cool night moonlight, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「你衝出去不是為了救我，而是不讓自己變成排隊第一個。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Direct analytical truth, quiet authority]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT10",
+      "prompt": "Medium close-up shot of Redbreast on the leaf litter, Disney 3D animation style, stylized 3D character animation. Redbreast freezes, letting out a very faint throat grunt, speaking with voice (voice_anchor: Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice), his beak opening slightly (lip_sync_state: speaking), saying in Mandarin: \"「這聽起來真夠冷血的。」\" Redbreast then lowers his head to continue digging in the dirt. Soft night lighting, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 3,
+      "dialog": "「這聽起來真夠冷血的。」",
+      "audio_prompt": {
+        "character": "紅胸 (Redbreast)",
+        "voice_anchor": "Teenage male voice, slightly high-pitched, fast breathless cadence, anxious and trembling tone, youthful panicked voice",
+        "emotion_tag": "[Low quiet murmur, subtle wry acceptance]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_redbreast_leaf_litter"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT11",
+      "prompt": "Medium shot of Graymark flipping upright onto the branch, Disney 3D animation style, high-end 3D animation. Graymark fluffs its feathers to trap insulating air against the cold night, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with crisp articulation (lip_sync_state: speaking), saying in Mandarin: \"「這叫穩定。」\" Starlight catching on sleek gray back feathers, static shot, 35mm Pixar cinematic look, no subtitles.",
+      "duration": 2,
+      "dialog": "「這叫穩定。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Crisp short statement, self-assured]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT12",
+      "prompt": "Close-up shot of Graymark perched solidly on the frosty twig, Disney 3D animation style, stylized 3D character animation. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with clear cadence (lip_sync_state: speaking), saying in Mandarin: \"「靠『義氣』維持的同盟，下次遇到更兇猛的獵手就會瓦解；」\" Soft blue night illumination, static camera, 35mm Disney-Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「靠『義氣』維持的同盟，下次遇到更兇猛的獵手就會瓦解；」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Philosophical analytical delivery, calm and firm]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT13",
+      "prompt": "Medium close-up shot of Graymark looking forward across the night forest, Disney 3D animation style, cinematic 3D rendering. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with calm resonance (lip_sync_state: speaking), saying in Mandarin: \"「但靠『生存算術』綁在一起的規則，只要森林在，它就永遠有效。」\" Cold starry night background, gentle camera slow tilt up, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「但靠『生存算術』綁在一起的規則，只要森林在，它就永遠有效。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Profound calm statement, strategic conviction]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT14",
+      "prompt": "Medium shot of Ironbeak the massive crow perched on a cold fir branch, Disney 3D animation style, high-end 3D animal rendering. Ironbeak presses a hard acorn under his heavy claw, pecking open the shell leisurely while speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his thick beak opening with raspy articulation (lip_sync_state: speaking), saying in Mandarin: \"「剛才那場噪音，消耗了我大約四十卡路里的熱量。」\" Starlight gleaming off obsidian black feathers, static shot, 35mm Pixar look, no subtitles.",
+      "duration": 5,
+      "dialog": "「剛才那場噪音，消耗了我大約四十卡路里的熱量。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Gravelly baritone, slow calculating merchant tone]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_fir_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT15",
+      "prompt": "Close-up shot of Ironbeak's dark brown eye flashing with shrewd intelligence, Disney 3D animation style, stylized 3D rendering. Ironbeak continues speaking with voice (voice_anchor: 40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone), his beak opening with deep raspy resonance (lip_sync_state: speaking), saying in Mandarin: \"「但根據我的估算，這筆投資的回報率相當不錯。至少兩週內雕鴞不會再靠近。」\" Deep night contrast lighting, macro shallow depth of field, static camera, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 8,
+      "dialog": "「但根據我的估算，這筆投資的回報率相當不錯。至少兩週內雕鴞不會再靠近。」",
+      "audio_prompt": {
+        "character": "鐵喙 (Ironbeak)",
+        "voice_anchor": "40s male voice, gravelly baritone, deep raspy texture, slow calculating cadence, authoritative and cynical tone",
+        "emotion_tag": "[Satisfied raspy baritone, calculating ROI]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_ironbeak_fir_branch"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT16",
+      "prompt": "Medium close-up shot of the Blue Jay crouched inside the dark pine canopy, Disney 3D animation style, stylized 3D animation. The Blue Jay lowers his voice, speaking with voice (voice_anchor: 30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice), his sharp beak opening with hushed raspy tone (lip_sync_state: speaking), saying in Mandarin: \"「兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」\" Cold blue ambient backlight, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 6,
+      "dialog": "「兩週後呢？如果牠餓極了又飛回來，或者換成另一隻紅尾鵟？」",
+      "audio_prompt": {
+        "character": "藍松鴉 (Blue Jay)",
+        "voice_anchor": "30s male voice, raspy brassy timbre, sharp loud projection, defensive aggressive cadence, intense husky voice",
+        "emotion_tag": "[Hushed anxious raspy tone, cautious inquiry]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_bluejay_night_canopy"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT17",
+      "prompt": "Medium shot of Graymark looking up at the vast starry sky, Disney 3D animation style, high-end 3D rendering. Cold night wind howls over distant mountain ridges. Graymark speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with profound calm authority (lip_sync_state: speaking), saying in Mandarin: \"「如果牠回來，或者換成任何掠食者，全林物種的耳蝸都記住了這組頻率。」\" Soft starlight particles drifting, slow dolly-in camera movement, 35mm Pixar cinematic rendering, no subtitles.",
+      "duration": 7,
+      "dialog": "「如果牠回來，或者換成任何掠食者，全林物種的耳蝸都記住了這組頻率。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Profound calm, timeless strategic truth]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT18",
+      "prompt": "Medium shot of Graymark hopping to the entrance of its cozy tree-hole nest, Disney 3D animation style, stylized 3D character animation. Graymark turns back to look at the robin, crow, blue jay in the night woods, speaking with voice (voice_anchor: 20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence), its beak opening with peaceful finality (lip_sync_state: speaking), saying in Mandarin: \"「只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」\" Warm glow inside the tree hole contrasting cold outer night light, static camera, 35mm Pixar look, no subtitles.",
+      "duration": 9,
+      "dialog": "「只要『Chick-a-dee』後面跟著五個『dee』音，規則就會自動啟動。晚安，各位。」",
+      "audio_prompt": {
+        "character": "灰紋 (Graymark)",
+        "voice_anchor": "20s male voice, crisp calm tone, low whisper resonance, dry analytical cadence",
+        "emotion_tag": "[Peaceful, calm conclusion, warm night whisper]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    },
+    {
+      "id": "SC01_CH06_SHOT19",
+      "prompt": "Wide closing shot of the dark forest tree hole, Disney 3D animation style, peaceful cinematic 3D rendering. Graymark slips completely inside the dark tree hole nest, leaving only a pair of small bright eyes glittering out from the dark. The entrance fades into shadow as the silent starry night sky fills the frame. Slow fade to dark blue night, 35mm Disney-Pixar film look, no subtitles.",
+      "duration": 4,
+      "dialog": "",
+      "audio_prompt": {
+        "character": "環境 (Environment)",
+        "voice_anchor": "N/A",
+        "emotion_tag": "[Silent starry night, peaceful forest breathing]",
+        "speaking_speed": 1
+      },
+      "ref_ids": [
+        "ref_graymark_tree_hole"
+      ]
+    }
+  ]
+}
