@@ -38,7 +38,8 @@
             "dialog": "我的同胞們，我們站在歷史的十字路口。長期以來，我們的光榮被竊取，我們的勤奮被浪費。現在，是時候站起來，奪回屬於我們的正義，讓我們的人民再次感受到尊嚴的重量！",
             "ref_ids": [
                 "ref_leo_hall"
-            ]
+            ],
+            "_seed": 101
         },
         {
             "id": "CUT03",
@@ -142,7 +143,7 @@
         {
             "id": "CUT14",
             "prompt": "Medium profile two-shot on the quiet campus tree-lined walkway with pale concrete buildings. On the left, a short-haired male student in dark clothes stands still, keeping his mouth tightly closed as he stares at the woman in quiet contemplation; on the right, the female student in a vivid silk dress stands facing him with a lingering radiant smile, keeping her mouth closed. Leaves sway overhead in the gentle breeze, casting flickering shadows across the pale concrete walkway between them. Static wide profile hold shot, deep depth of field, 35mm cinematic look, 4k, 24fps, ambient wind rustling through trees, no on-screen subtitles.",
-            "duration": 4,
+            "duration": 2,
             "dialog": "",
             "ref_ids": [
                 "ref_leo_walkway",
