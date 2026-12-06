@@ -1,386 +1,505 @@
 {
   "references": [
     {
-      "id": "ref_lin_mo_editing_room",
+      "id": "ref_director_01",
       "type": "character_with_env",
-      "prompt": "A 22-year-old East Asian young man with short messy dark hair, wearing a dark gray minimalist sweater, sitting in a dimly lit home studio room illuminated by the cool blue glow of dual monitor displays."
+      "prompt": "A 28-year-old exhausted East Asian male director with messy short dark hair, wearing a dark minimalist casual sweatshirt, sitting in a dimly lit studio room illuminated by the blue radiance of a computer monitor."
     },
     {
-      "id": "ref_lin_mo_library",
+      "id": "ref_friend_01",
       "type": "character_with_env",
-      "prompt": "A 22-year-old East Asian young man with short dark hair, wearing a casual navy blue jacket over a white t-shirt, sitting at a polished wooden table in a quiet library filled with tall bookshelves and warm afternoon sunlight."
+      "prompt": "A 30-year-old East Asian man with short neat hair in casual clothes, holding a drink cup, standing in a dimly lit room with cool morning daylight."
     },
     {
-      "id": "ref_lin_mo_dark_bedroom",
+      "id": "ref_suwan_01",
       "type": "character_with_env",
-      "prompt": "A 22-year-old East Asian young man with short dark hair in casual dark clothes, resting on a bed in a dark bedroom late at night, his face illuminated solely by the soft white-blue screen glow of a smartphone."
+      "prompt": "A 25-year-old elegant East Asian woman with straight long dark hair, wearing a clean light-colored cozy knit sweater, sitting in a quiet sunlit library or warm apartment room."
     },
     {
-      "id": "ref_su_wan_library",
+      "id": "ref_young_linmo_01",
       "type": "character_with_env",
-      "prompt": "A 21-year-old East Asian young woman with neat shoulder-length dark hair and gentle facial features, wearing a cream-colored knitted cardigan, sitting by a library window with soft natural sunlight filtering through high glass panes."
+      "prompt": "A 7-year-old East Asian boy with short dark hair and wide observant dark eyes, wearing a vintage 1990s child shirt in a retro dimly lit kitchen or storage room."
     },
     {
-      "id": "ref_su_wan_dark_room",
+      "id": "ref_mother_01",
       "type": "character_with_env",
-      "prompt": "A 21-year-old East Asian young woman with shoulder-length dark hair, wearing comfortable dark loungewear, sitting in a quiet dark room late at night, her face softly lit by the glowing screen of a laptop and smartphone."
-    },
-    {
-      "id": "ref_young_boy_kitchen",
-      "type": "character_with_env",
-      "prompt": "A 7-year-old East Asian boy with short neat hair in a simple vintage yellow t-shirt, standing silently near the doorway of an old dusk-lit kitchen."
-    },
-    {
-      "id": "ref_mother_kitchen",
-      "type": "character_with_env",
-      "prompt": "A 40-year-old East Asian mother with hair tied back in a low bun and wearing a faded linen apron, standing by a kitchen counter under warm tungsten lamp light."
-    },
-    {
-      "id": "ref_fantasy_man_seaside",
-      "type": "character_with_env",
-      "prompt": "A handsome 22-year-old East Asian young man with clean short haircut, wearing a crisp relaxed white linen shirt, sitting at an outdoor wooden table overlooking a sunny seaside town with sparkling ocean waves."
-    },
-    {
-      "id": "ref_fantasy_woman_seaside",
-      "type": "character_with_env",
-      "prompt": "A beautiful 21-year-old East Asian young woman with dark hair tied in a loose ponytail, wearing a light yellow summer dress, sitting across an outdoor cafe table in bright seaside golden sunlight."
+      "prompt": "A 30-something East Asian mother with tied back dark hair wearing a faded vintage apron in a retro warm-toned kitchen."
     }
   ],
   "shots": [
     {
-      "id": "shot_01_01",
-      "prompt": "Medium close-up shot inside a dimly lit editing studio illuminated by cool blue-white light from dual computer monitors, anime-style 3D cinematic rendering. Only one person is in frame: a 22-year-old East Asian young man with short messy dark hair, wearing a dark gray sweater. He stares intently at video editing software timeline tracks, adjusting micro-sliders on screen. He keeps his mouth tightly closed in silent concentration, listening as a male friend's voice asks from off-screen: \"你這樣跟以前那些手工剪膠卷的人有什麼區別？\" Subtle dust motes drift in the monitor backlight, quiet computer fan hum in background, shallow depth of field, 35mm cinematic film look.",
+      "id": "SC01_87MIN_001_SHOT01",
+      "prompt": "Close-up shot of a glowing futuristic video platform interface on a computer monitor in a dimly lit studio room, 35mm cinematic film rendering. The screen UI explicitly displays text reading 'Daily Uploads: 4,000x Civilization History' and 'Audience: 0' over endless scrolling generated movie thumbnails. Ambient white noise and faint computer fan hum fill the quiet space. Cold blue radiance from the screen casts sharp reflections onto the dark desk. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_001_SHOT02",
+      "prompt": "Close-up shot of a computer monitor screen displaying user profile details, 35mm cinematic film rendering. The UI explicitly displays text: 'User: Anonymous_Director', 'Total Uploads: 37,000', and view counts under individual videos showing '0' or '1'. Faint reflection of a young man's tired face is visible on the dark glass surface. Cool blue screen glow illuminates the quiet room. Ambient white noise present. Shallow depth of field, slow pan, 35mm cinematic look.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_001_SHOT03",
+      "prompt": "Medium close-up shot in a narrow, dimly lit studio room, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with messy short dark hair in a dark sweatshirt. Leaning forward at his workstation, his left fingers frantically delete and retype prompt text on screen reading 'female character eyes: add slight hesitation, 0.15s delay', while multiple empty coffee cups pile beside his keyboard. Through the window in the background, dark blue night subtly transitions into cool gray early morning light. Blue screen light illuminates his tired, obsessed face. Shallow depth of field, subtle camera drift, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_001_SHOT04",
+      "prompt": "Close-up shot of a brainwave sampling software interface on a computer monitor screen, 35mm cinematic film rendering. The screen UI shows active wave graphs labeled 'Memory_Humidity_Sample_Summer_1998.dat' with a slider parameter being delicately adjusted by a cursor. A soft green light from a head-mounted sampling sensor flickers near the frame edge. Cold blue light fills the workspace. Ambient white noise present. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_001_SHOT05",
+      "prompt": "Medium shot in a dimly lit studio room during early dawn, 35mm cinematic film rendering. Only one person is in frame: a 30-year-old East Asian man in casual clothes holding a drink cup. Standing about 1.5 meters behind the workstation, he looks down toward the off-camera director with an amused, curious expression, his lips moving naturally as he speaks aloud in Mandarin: \"你這樣跟以前那些手工剪膠卷的人有什麼區別？\" Soft blue monitor light mixes with faint gray morning daylight streaming from a side window. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 5,
       "dialog": "你這樣跟以前那些手工剪膠卷的人有什麼區別？",
       "ref_ids": [
-        "ref_lin_mo_editing_room"
+        "ref_friend_01"
       ]
     },
     {
-      "id": "shot_01_02",
-      "prompt": "Close-up shot of the 22-year-old East Asian young man in the dimly lit editing studio, blue screen light reflecting subtly in his dark pupils. He turns his head slightly toward the side monitor, speaking aloud with a quiet, grounded conviction, his lips moving naturally as he says in Mandarin: \"區別是他們有觀眾，我沒有。\" Right after speaking, he closes his lips softly and turns his gaze back to the glowing screen, soft ambient studio glow, 35mm cinematic look.",
+      "id": "SC01_87MIN_001_SHOT06",
+      "prompt": "Medium close-up shot at a dimly lit workstation, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with dark short hair in a dark sweatshirt. Sitting at his desk, his typing fingers pause over the keyboard. He turns his head slightly toward the off-camera friend, a subtle self-deprecating smile touching his lips as he speaks aloud with a calm, low tone in Mandarin: \"區別是他們有觀眾，我沒有。\" High-contrast lighting with blue screen radiance illuminating his face against dark shadows. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 3,
       "dialog": "區別是他們有觀眾，我沒有。",
       "ref_ids": [
-        "ref_lin_mo_editing_room"
+        "ref_director_01"
       ]
     },
     {
-      "id": "shot_02_01",
-      "prompt": "Medium shot inside a peaceful university library with high windows and tall wooden bookshelves, warm afternoon sun slant lighting. Only one person is in frame: a 22-year-old East Asian young man in a casual navy jacket sitting by a wooden desk, rapidly typing text prompts on his laptop keyboard. He keeps his mouth tightly closed, focused on refining generative video parameters. Dust specks float in golden light beams, quiet paper rustling in background, subtle camera pan, 35mm cinematic render.",
+      "id": "SC01_87MIN_001_SHOT07",
+      "prompt": "Close-up shot of a 28-year-old exhausted male director in a quiet studio room, 35mm cinematic film rendering. Only one person is in frame. Having stopped speaking, his lips remain tightly closed. His eyes stare intently at the computer screen where the mouse cursor hovers over a private video project folder named 'For_Su_Wan.proj'. His eyes reflect quiet, deep romantic longing. Accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"他其實只想給一個人看。那個人叫蘇晚。\" Soft cool gray dawn light blends with screen radiance across his face. Shallow depth of field, slow push-in camera, 35mm cinematic look.",
       "duration": 4,
-      "dialog": "",
+      "dialog": "他其實只想給一個人看。那個人叫蘇晚。",
       "ref_ids": [
-        "ref_lin_mo_library"
+        "ref_director_01"
       ]
     },
     {
-      "id": "shot_02_02",
-      "prompt": "Medium close-up shot across a library table, warm afternoon light softly illuminating a 21-year-old East Asian young woman with neat shoulder-length dark hair and a cream cardigan. She gently closes a physical hardcover book on the table, speaking aloud into the quiet room with a tender, contemplative voice, her lips moving naturally as she says in Mandarin: \"電子版沒有味道。\" She then stops speaking, closing her lips with a subtle nostalgic smile, shallow depth of field, 35mm cinematic look.",
+      "id": "SC01_87MIN_002_SHOT01",
+      "prompt": "Medium shot in a quiet, sunlit library reading room during golden afternoon, 35mm cinematic film rendering. Only one person is in frame: a 25-year-old elegant East Asian woman with straight long dark hair wearing a light sweater. Sitting at a wooden table in the corner, she gently turns the yellowed paper page of an old book, looking up slightly and speaking aloud with a soft, quiet tone in Mandarin: \"電子版沒有味道。\" Warm golden afternoon sunlight streams through high windows, casting soft beams across dusty wooden bookshelves. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 2,
       "dialog": "電子版沒有味道。",
       "ref_ids": [
-        "ref_su_wan_library"
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_03_01",
-      "prompt": "Close-up shot of a 22-year-old East Asian young man lying in a dark bedroom late at night, his face lit by the pale blue screen glow of a smartphone. He keeps his mouth tightly closed with an anxious, vulnerable expression, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。\" He taps the send button on screen, screen glow dims slightly, ambient room silence, 35mm cinematic look.",
-      "duration": 11,
-      "dialog": "我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。",
+      "id": "SC01_87MIN_002_SHOT02",
+      "prompt": "Medium close-up shot in a dimly lit studio workstation at night, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with dark short hair in a dark sweatshirt. Sitting at his desk, he stares quietly at a candid profile photo of Su Wan pinned beside his computer monitor. His lips remain firmly closed without movement. Accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"他決定拍一部電影。不是為平台，不是為流量。是為她一個人。\" Intense blue radiance from the screen illuminates his quiet, focused face against room shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "他決定拍一部電影。不是為平台，不是為流量。是為她一個人。",
       "ref_ids": [
-        "ref_lin_mo_dark_bedroom"
+        "ref_director_01"
       ]
     },
     {
-      "id": "shot_03_02",
-      "prompt": "Medium close-up shot of a 21-year-old East Asian young woman sitting up in a dark room past 1:00 AM, holding a smartphone that illuminates her surprised, quiet face. She keeps her mouth closed while reading the message on screen. A soft electronic notification tone plays, and her voice reads the text aloud via device voiceover: \"好。\" Her finger taps the reply button, blue light reflecting softly in her eyes, static camera framing, 35mm film aesthetic.",
-      "duration": 2,
-      "dialog": "好。",
-      "ref_ids": [
-        "ref_su_wan_dark_room"
-      ]
-    },
-    {
-      "id": "shot_04_01",
-      "prompt": "Wide shot inside a dark, quiet bedroom late at night. A laptop screen on a desk displays a minimalist video player playing a completely dark scene with rhythmic audio breathing sounds. A 21-year-old East Asian young woman sits in front of the screen in silhouette, watching intently with her mouth closed. Cool blue light spills softly over her shoulders, atmospheric room tone, steady static shot, 35mm cinematic rendering.",
+      "id": "SC01_87MIN_002_SHOT03",
+      "prompt": "Close-up shot of a computer monitor interface in a dark editing suite, 35mm cinematic film rendering. The screen explicitly displays AI prompting text lines: 'Prompt Month 1: 1998 Kitchen, Mother slicing vegetables rapidly, blood drips on wooden cutting board, 6-year-old boy watching from doorway'. A male hand with tired fingers types rapidly on a mechanical keyboard, fine-tuning parameter numbers. Cold blue screen radiance casts crisp light onto dark desk accessories and empty coffee cups. Ambient white noise present. Shallow depth of field, slow pan, 35mm cinematic look.",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
-        "ref_su_wan_dark_room"
+        "ref_director_01"
       ]
     },
     {
-      "id": "shot_04_02",
-      "prompt": "Medium close-up shot inside a nostalgic dusk-lit kitchen in a generated film scene. A 40-year-old East Asian mother with a linen apron wraps a clean white cloth around her cut finger at the counter, turned slightly toward a young 7-year-old boy standing at the doorway. She speaks aloud with a calm, comforting tone, her lips moving naturally as she says in Mandarin: \"沒事，去洗手吃飯。\" Soft warm tungsten light overhead, steam rising from a kettle, gentle kitchen ambiance, 35mm vintage film look.",
+      "id": "SC01_87MIN_002_SHOT04",
+      "prompt": "Close-up shot of a dark computer monitor screen displaying AI prompt parameters, 35mm cinematic film rendering. The UI UI explicitly displays text lines: 'Prompt: Storage Room Darkness, 10-year-old boy locked inside, heartbeat pounding like a small drum, frequency 120bpm'. Faint reflection of a 28-year-old male director's eyes is visible on the screen glass, reflecting heavy traumatic memories. Cold blue light fills the quiet workspace. Ambient white noise present. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_002_SHOT05",
+      "prompt": "Medium close-up shot at a studio workstation, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair. He gazes intensely at his computer screen preview showing a sunlit library scene with a long-haired woman in profile. His lips remain tightly closed. Accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"那些不可對人言的創傷與深情，全都寫成了程式碼般的提示詞。\" Intense blue screen radiance mixes with soft warm highlights on his cheek. Shallow depth of field, slow forward camera push, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "那些不可對人言的創傷與深情，全都寫成了程式碼般的提示詞。",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_002_SHOT06",
+      "prompt": "Close-up shot of a monitor screen showing an AI video preview of a seaside town bakery, 35mm cinematic film rendering. The preview video shows a man gently wiping breadcrumbs off a smiling woman's cheek in front of a sunny ocean backdrop, labeled 'Future_Seaside_Town_Bakery.proj'. A male hand holds a computer mouse, pausing over the play button. Warm golden light from the screen preview illuminates the dark desk surface. Soft ocean wave sound effects play faintly. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_002_SHOT07",
+      "prompt": "Medium close-up shot in a studio room at early dawn, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair. On his monitor screen, a green progress bar reaches completion with text reading 'Render Complete: 100% (87 Min) - For_Su_Wan.proj'. Seeing the completed bar, he lets out a long, deep breath and leans back softly in his chair, his eyes showing a mixture of exhaustion and profound emotional release. Cold gray dawn light from a side window blends with screen radiance across his peaceful face. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT01",
+      "prompt": "Medium close-up shot in a dimly lit apartment living room at 10:00 PM, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair in a dark sweatshirt. Sitting on a dark sofa, his trembling finger taps 'Send' on his smartphone displaying a long message text ending with: '...只有你。' Immediately after sending, he tosses the phone onto the couch cushion and stands up hastily. Dim yellow standing lamp light casts long anxious shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 11,
+      "dialog": "我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT02",
+      "prompt": "Medium shot in a dark quiet apartment kitchen, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair. Under a cold white overhead fluorescent lamp, he pours water into a glass tumbler, takes one tiny sip, and sets the glass down abruptly on the counter without finishing. His hands tremble with inner anxiety. Ambient white noise and faint water dripping sound. Cold fluorescent lighting contrasting with dark room shadows. Shallow depth of field, slow panning camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT03",
+      "prompt": "Close-up shot of a smartphone screen held in a man's nervous hand in a dark room, 35mm cinematic film rendering. The messaging app interface shows scrolled-up chat history from 3 weeks ago with text lines reading: '圖書館系統顯示這本書在你那裡...' and '對，我明天拿去還'. Intense blue radiance from the screen illuminates his anxious thumb scrolling gently over the glass surface. Ambient white noise present. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT04",
+      "prompt": "Medium close-up shot of a 28-year-old male director sitting on the edge of a bed in a dark bedroom, 35mm cinematic film rendering. Only one person is in frame. His thumb repeatedly presses the smartphone side button to lock and unlock the glowing screen over 20 anxious minutes. The phone UI displays timestamp '10:20 PM' and a small text indicator reading 'Read' beside his sent video link without a reply. His eyes reflect deep vulnerability and panic under harsh blue screen light. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT05",
+      "prompt": "Wide shot in a dark bedroom at night, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old male director lying flat on his back on a bed, staring silently at the ceiling. Through the window, moving light streaks from an outside elevated train pass across the dark ceiling surface, casting fleeting light stripes. Ambient white noise and faint distant train rumble sound. Low-key dramatic darkness with faint ambient city window light. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT06",
+      "prompt": "Close-up shot of a smartphone lying on a bedside table in a pitch-black bedroom at 01:00 AM, 35mm cinematic film rendering. The phone screen suddenly lights up bright white with a sharp incoming notification chime sound effect. The screen UI explicitly displays a new message notification from Su Wan showing a single character: '好'. High contrast bright screen radiance illuminating dark wooden tabletop surfaces. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 2,
+      "dialog": "好。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_003_SHOT07",
+      "prompt": "Close-up shot of a 28-year-old exhausted male director lying on his bed in a dark room, 35mm cinematic film rendering. Only one person is in frame. As the bright phone screen light illuminates his face at 01:00 AM, his eyes widen with trembling emotional shock. Seeing the word '好', a long deep breath escapes his chest and his tense facial muscles slowly relax into a soft, emotional relief. Intense white screen radiance across his expressive face. Shallow depth of field, slow camera push-in, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_004_SHOT01",
+      "prompt": "Medium close-up shot in a cozy dark apartment bedroom at night, 35mm cinematic film rendering. Only one person is in frame: a 25-year-old elegant East Asian woman with long dark hair wearing a cozy knit sweater. Sitting on her bed illuminated by a soft warm bedside lamp, she puts on over-ear headphones, dims her phone screen, and taps play. The phone screen displays pure black with delicate audio breathing sound of a sleeping child coming through headphones. Soft warm side lighting highlighting her attentive face. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_004_SHOT02",
+      "prompt": "Medium shot of a movie scene within the video frame, 35mm cinematic film rendering. In a retro 1990s kitchen with warm orange sunset light streaming through a small window, dust motes float slowly in golden light beams. A 30-something mother wearing a faded apron stands with her back to the camera, rapidly chopping vegetables on a wooden cutting board with a steady rhythmic sound. Cinematic slow-paced composition. Warm high-contrast golden lighting with dramatic shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mother_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_004_SHOT03",
+      "prompt": "Close-up shot of a wooden cutting board in a retro sunset kitchen within the movie frame, 35mm cinematic film rendering. In minute 2, a kitchen knife slips and vibrant red blood drips onto the wooden board. The mother's hand freezes without bandaging it, remaining motionless while she gazes quietly out the window. High-contrast warm golden sunlight with deep kitchen shadows. Shallow depth of field, static hold camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mother_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_004_SHOT04",
+      "prompt": "Medium close-up shot of a movie scene within the video frame in minute 3, 35mm cinematic film rendering. A 7-year-old East Asian boy in a vintage shirt stands at the kitchen doorway, gripping the wooden frame. His wide observant dark eyes show a complex, specific gaze blending fear, helplessness, and quiet understanding as he watches his mother's bleeding hand. Dusty golden sunset light casting long shadows across the doorway. Shallow depth of field, slow push-in camera on the boy's eyes, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_young_linmo_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_004_SHOT05",
+      "prompt": "Medium shot of a movie scene within the video frame, 35mm cinematic film rendering. The 30-something mother turns her head slowly toward the boy at the doorway, a bittersweet, gentle smile touching her pale lips as she speaks aloud with a calm, suppressed tone in Mandarin: \"沒事，去洗手吃飯。\" Warm orange sunset light illuminates her face while shadows fall across the kitchen counter. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 2,
       "dialog": "沒事，去洗手吃飯。",
       "ref_ids": [
-        "ref_mother_kitchen",
-        "ref_young_boy_kitchen"
+        "ref_mother_01"
       ]
     },
     {
-      "id": "shot_05_01",
-      "prompt": "Medium shot at a bright seaside cafe terrace in a generated movie scene, golden afternoon sunlight sparkling over turquoise ocean waves in background. A handsome 22-year-old East Asian young man in a white linen shirt holds a loaf of artisanal European bread at an outdoor wooden table. He speaks aloud with a curious, casual tone, his lips moving naturally as he says in Mandarin: \"你覺得這個麵包會不會太硬\" Warm coastal breeze moving his hair, sunny atmosphere, 35mm cinematic film rendering.",
-      "duration": 3,
-      "dialog": "你覺得這個麵包會不會太硬",
-      "ref_ids": [
-        "ref_fantasy_man_seaside"
-      ]
-    },
-    {
-      "id": "shot_05_02",
-      "prompt": "Medium close-up shot across the outdoor seaside table, golden sunlight illuminating a charming 21-year-old East Asian young woman in a yellow summer dress. She wipes breadcrumbs off the wooden table with a gentle, playful smile, speaking aloud with an affectionate tone, her lips moving naturally as she says in Mandarin: \"不會啦你每次都問這個\" Bright high-key lighting, ocean background bokeh, 35mm cinematic look.",
+      "id": "SC01_87MIN_004_SHOT06",
+      "prompt": "Close-up shot of a 25-year-old woman sitting on her bed in a dark room wearing headphones, 35mm cinematic film rendering. Only one person is in frame. As she watches the movie screen, her chest rise and fall slows down in sync with the scene. Her eyes widen in shock as a university memory flashes through her mind. Accompanied by Lin Mo's flashback voiceover (in Mandarin, flashback audio): \"她切菜很快。\" Orange screen light glows softly across her expressive face. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 2,
-      "dialog": "不會啦你每次都問這個",
+      "dialog": "她切菜很快。",
       "ref_ids": [
-        "ref_fantasy_woman_seaside"
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_05_03",
-      "prompt": "Close-up shot of the 21-year-old East Asian young woman in yellow summer dress on the seaside terrace, turning her head with a bright, playful laugh, her lips moving naturally as she says in Mandarin: \"你很煩\" Golden sunlight glinting off her hair, sea breeze blowing softly, 35mm film aesthetic.",
+      "id": "SC01_87MIN_004_SHOT07",
+      "prompt": "Close-up shot of a 25-year-old woman in a dark bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. Staring intently at the glowing screen, her lips tremble slightly as tears glisten in her eyes, suddenly understanding the profound childhood pain hidden behind Lin Mo's words. Warm screen glow illuminates her stunned, deeply moved expression. Shallow depth of field, slow push-in camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT01",
+      "prompt": "Medium shot of a movie sequence within the video frame at minute 20, 35mm cinematic film rendering. Inside a dark storage room, a thin ray of golden sunlight passes through a door crack, illuminating floating dust motes. A single worn blue child sneaker lies abandoned on a dark wooden floor. Cinematic quiet memory composition. Low-key dramatic lighting with a single strong dust-beam light. Shallow depth of field, tilt up camera movement, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT02",
+      "prompt": "Medium shot of a movie sequence within the video frame at minute 35, 35mm cinematic film rendering. In a quiet sunlit library reading room filled with golden afternoon dust motes, a 25-year-old long-haired woman sits in profile by a large window, quietly turning yellowed pages of a book. Bright warm golden key light illuminating her silhouette and book pages. Shallow depth of field, slow panning camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT03",
+      "prompt": "Medium shot of a movie sequence within the video frame at minute 40, 35mm cinematic film rendering. A 28-year-old male director walks quietly into the sunlit library reading room, taking a seat a few wooden tables away from the long-haired woman. He doesn't look at her directly, but the camera perspective subtly frames her in his field of view. Soft golden afternoon sunlight streaming across wooden desks. Shallow depth of field, subtle camera drift, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01",
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT04",
+      "prompt": "Close-up shot of a 25-year-old woman sitting on her bed in a dark bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. As she watches the library scene on her screen, her hand touches her chest feeling her rapid heartbeat, realizing Lin Mo's silent presence from years ago. Orange screen radiance illuminating her expressive, stunned eyes under soft lamp light. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT05",
+      "prompt": "Medium shot of a movie sequence within the video frame at minute 60, 35mm cinematic film rendering. In a picturesque seaside town bathed in bright golden afternoon sunlight, a 28-year-old male director and a 25-year-old long-haired woman stand outside a sunlit bakery by the blue ocean. Holding a paper bread bag, the man speaks aloud with a gentle, playful tone in Mandarin: \"你覺得這個麵包會不會太硬？\" The woman smiles naturally and responds in Mandarin: \"不會啦你每次都問這個。\" High-key bright golden sunlight with sparkling ocean reflections. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "你覺得這個麵包會不會太硬？ / 不會啦你每次都問這個。",
+      "ref_ids": [
+        "ref_director_01",
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_005_SHOT06",
+      "prompt": "Close-up detail shot of a film sequence within the movie frame, 35mm cinematic film rendering. Bathed in warm golden seaside sunlight, the man reaches out his hand to gently wipe away a breadcrumb from the woman's cheek. She looks up at him with pure happiness and soft affection, laughing softly as she speaks aloud in Mandarin: \"你很煩。\" Radiant golden hour sunlight outlining their intimate faces. Shallow depth of field, slow push-in camera, 35mm cinematic look.",
       "duration": 2,
-      "dialog": "你很煩",
+      "dialog": "你很煩。",
       "ref_ids": [
-        "ref_fantasy_woman_seaside"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_06_01",
-      "prompt": "Wide cinematic shot of a lonely beach at golden sunset hour, rolling ocean waves washing over wet sand under a dramatic sky. A silhouette of a young man stands near the water's edge looking out toward the horizon. He does not move his mouth; his deep, honest male voiceover speaks from the audio track in Mandarin: \"我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。\" Ocean waves crashing, warm orange and purple sunset light, slow dolly camera push, 35mm cinematic look.",
+      "id": "SC01_87MIN_005_SHOT07",
+      "prompt": "Close-up shot of a 25-year-old woman sitting in her bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. Staring intently at the glowing screen, her eyes brim with tears as a teardrop glisten and rolls down her cheek. Her lips remain closed as a subtle, heart-touched smile touches her mouth. Accompanied by her inner monologue voiceover (in Mandarin, mouth closed): \"這不是一部電影，這是一份毫無保留的赤裸地圖。\" Soft warm lamp light blending with tear reflections across her expressive face. Shallow depth of field, slow camera push-in, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "這不是一部電影，這是一份毫無保留的赤裸地圖。",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_006_SHOT01",
+      "prompt": "Wide shot of a movie sequence within the video frame at minute 80, 35mm cinematic film rendering. Overcast blue hour twilight sky over a dark rocky coastline with roaring ocean waves. A single man with dark short hair sits quietly on an ocean rock facing away from the camera, staring at the distant horizon. No background music, only realistic ocean wave sound effects. Low-key cool blue-gray twilight lighting. Shallow depth of field, static camera hold, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_director_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_006_SHOT02",
+      "prompt": "Close-up shot of a 25-year-old elegant East Asian woman sitting on her bed in a dark apartment bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. She stares at her smartphone screen, holding her breath in the stillness of the ocean wave sounds coming through headphones. Soft warm bedside lamp light highlighting her attentive face against room shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_006_SHOT03",
+      "prompt": "Medium wide shot of a film sequence within the movie frame, 35mm cinematic film rendering. On a dark rocky shore under cool blue-gray twilight light, a man sitting on rocks slightly tilts his head toward the sea. He speaks aloud with a low, self-deprecating, intermittent tone in Mandarin: \"我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。\" Ocean waves crash softly in the background. Cool low-key lighting with ambient twilight radiance outlining his silhouette. Shallow depth of field, slow panning camera, 35mm cinematic look.",
       "duration": 11,
       "dialog": "我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。",
       "ref_ids": [
-        "ref_fantasy_man_seaside"
+        "ref_director_01"
       ]
     },
     {
-      "id": "shot_06_02",
-      "prompt": "Close-up shot of a 21-year-old East Asian young woman watching the video in her dark bedroom, screen glow lighting her face. She keeps her mouth tightly closed in silent emotion, a clear tear slowly trickling down her cheek. Male voiceover continues from the laptop speaker in Mandarin (mouth closed): \"但我想不到別的方式了。我沒辦法直接跟妳說這些話。我試過，每次話到嘴邊就變成別的東西。所以我把這些東西放進電影裡。如果妳看了，妳就知道了。如果妳不看，那也沒關係。至少我拍完了。\" Soft blue monitor light, emotional 35mm cinematic look.",
+      "id": "SC01_87MIN_006_SHOT04",
+      "prompt": "First-person point-of-view (POV) cinematic wide shot of a movie sequence looking out toward the vast ocean twilight, 35mm cinematic film rendering. Roaring waves sweep across dark beach sand under an overcast blue sky. The director's voiceover speaks aloud with deep, honest vulnerability in Mandarin: \"但我想不到別的方式了。我沒辦法直接跟妳說這些話。我試過，每次話到嘴邊就變成別的東西。所以我把這些東西放進電影裡。如果妳看了，妳就知道了。如果妳不看，那也沒關係。至少我拍完了。\" Atmospheric cool blue twilight illumination. Shallow depth of field, slow forward camera drift, 35mm cinematic look.",
       "duration": 18,
       "dialog": "但我想不到別的方式了。我沒辦法直接跟妳說這些話。我試過，每次話到嘴邊就變成別的東西。所以我把這些東西放進電影裡。如果妳看了，妳就知道了。如果妳不看，那也沒關係。至少我拍完了。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_006_SHOT05",
+      "prompt": "Close-up shot of a 25-year-old woman sitting on her bed wearing headphones in a dark bedroom, 35mm cinematic film rendering. Only one person is in frame. As she listens to the self-confession voiceover over headphone audio, large tears brim in her eyes and spill down her cheeks. Her chest heaves with quiet emotion while her lips remain tightly closed. Warm orange screen light and lamp light reflecting in her glistening tears. Shallow depth of field, slow camera push-in, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
       "ref_ids": [
-        "ref_su_wan_dark_room"
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_07_01",
-      "prompt": "Extreme close-up shot of a smartphone screen in a dark room. The video player reaches 87:00, screen fades to black with white text appearing: \"[File Self-Destructed]\". A 21-year-old East Asian young woman's thumb types a message into the chat app. Her voice reads the sent text via device audio: \"我看完了。\" Soft screen backlight, steady focus, 35mm film render.",
+      "id": "SC01_87MIN_006_SHOT06",
+      "prompt": "Close-up shot of a 25-year-old woman sitting in her bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. Watching the ocean screen transition, her eyes reflect profound revelation and deep respect. Her pale lips move slightly as she whispers softly to herself in Mandarin: \"87分鐘...不多不少，剛好是你陪伴我、觀察我的所有時間。\" Tears streak down her cheeks in the warm glowing lamp light. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "87分鐘...不多不少，剛好是你陪伴我、觀察我的所有時間。",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_007_SHOT01",
+      "prompt": "Close-up shot of a glowing mobile screen in a dark room as the movie reaches minute 87, 35mm cinematic film rendering. The final video frame fades out to pure black, followed by glowing white text reading: '這部片不會被保存。播放完畢後自動銷毀。' (This video will not be saved. Auto-destructed upon completion). Stark high-contrast white screen glow reflecting sharply in a woman's wide, stunned eyes off-camera. Ambient quiet white noise. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 4,
+      "dialog": "這部片不會被保存。播放完畢後自動銷毀。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC01_87MIN_007_SHOT02",
+      "prompt": "Medium close-up shot of a 25-year-old elegant East Asian woman sitting on her bed in a dark apartment bedroom, 35mm cinematic film rendering. Only one person is in frame. Over-ear headphones rest around her neck. She sits motionless in the quiet room as if having just witnessed a long secret letter burn away, her chest heaving softly with heavy emotion. Soft warm bedside lamp light casting gentle side shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_007_SHOT03",
+      "prompt": "Close-up detail shot of a smartphone held in a woman's hands in a dark room, 35mm cinematic film rendering. Her right thumb rapidly types words into the chat input box, hesitates nervously, and then presses backspace repeatedly to delete the typed message, repeating the anxious process. Cold bright phone glow illuminating her trembling fingers. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_007_SHOT04",
+      "prompt": "Close-up shot of a smartphone screen interface in a dark bedroom, 35mm cinematic film rendering. Su Wan's message is sent successfully, displaying text in Mandarin: \"我看完了。\" (I've finished watching). Soft screen glow illuminating the late-night messaging window against dark background. Ambient white noise present. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 2,
       "dialog": "我看完了。",
-      "ref_ids": [
-        "ref_su_wan_dark_room"
-      ]
+      "ref_ids": []
     },
     {
-      "id": "shot_07_02",
-      "prompt": "Close-up shot of a smartphone in a dimly lit room displaying the incoming chat message. A 22-year-old East Asian young man holds the phone, his face illuminated by screen light. He keeps his mouth closed, replying with a quick text tap as his audio voice reads the message: \"嗯。\" Minimalist framing, quiet room atmosphere, 35mm cinematic look.",
+      "id": "SC01_87MIN_007_SHOT05",
+      "prompt": "Close-up shot of a smartphone screen interface displaying incoming chat messages in a dark room, 35mm cinematic film rendering. After a brief delay, Lin Mo's reply appears showing a short message: \"嗯。\" followed by a second message: \"謝謝。\" (Thank you.). Bright white screen light casting crisp reflections onto dark tabletop. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 2,
-      "dialog": "嗯。",
-      "ref_ids": [
-        "ref_lin_mo_dark_bedroom"
-      ]
+      "dialog": "嗯。 / 謝謝。",
+      "ref_ids": []
     },
     {
-      "id": "shot_07_03",
-      "prompt": "Close-up shot of the young man's hands typing on the glowing smartphone interface in the dark bedroom. He sends a second text bubble. Device audio reads his message aloud: \"謝謝。\" Blue light accentuating his fingers, soft ambient noise, shallow depth of field, 35mm render.",
-      "duration": 2,
-      "dialog": "謝謝。",
-      "ref_ids": [
-        "ref_lin_mo_dark_bedroom"
-      ]
-    },
-    {
-      "id": "shot_07_04",
-      "prompt": "Close-up shot of the 21-year-old young woman in her dark room, looking at her glowing phone screen with a subtle, resolute expression. She keeps her mouth closed as she sends a message, her voice reading the text via device audio: \"明天中午，圖書館見。\" Screen glow flickering softly in her eyes, 35mm cinematic look.",
-      "duration": 2,
-      "dialog": "明天中午，圖書館見。",
-      "ref_ids": [
-        "ref_su_wan_dark_room"
-      ]
-    },
-    {
-      "id": "shot_07_05",
-      "prompt": "Medium close-up shot of the 22-year-old young man sitting up on his bed in the dark room, holding his phone against his chest. He lets out a long, quiet breath of relief, keeping his mouth closed after sending a reply, device audio reading: \"好。\" Soft ambient room tone, gradual camera pull-back, 35mm cinematic film look.",
-      "duration": 2,
-      "dialog": "好。",
-      "ref_ids": [
-        "ref_lin_mo_dark_bedroom"
-      ]
-    },
-    {
-      "id": "shot_08_01",
-      "prompt": "Medium shot across a wooden library table illuminated by bright noon sunlight coming through high glass windows. A 21-year-old East Asian young woman in a cream cardigan sits opposite a 22-year-old young man in a navy jacket. She leans forward slightly, speaking aloud with a gentle curious tone, her lips moving naturally as she says in Mandarin: \"那個儲藏室，是真的嗎？\" Dust motes in sunbeams, quiet library atmosphere, 35mm cinematic look.",
-      "duration": 3,
-      "dialog": "那個儲藏室，是真的嗎？",
-      "ref_ids": [
-        "ref_su_wan_library",
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_02",
-      "prompt": "Medium close-up shot of the 22-year-old young man at the library table, sunbeams touching his shoulders. He looks directly at her, speaking aloud with an honest, calm voice, his lips moving naturally as he says in Mandarin: \"真的。\" Shallow depth of field, warm natural lighting, 35mm film look.",
-      "duration": 2,
-      "dialog": "真的。",
-      "ref_ids": [
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_03",
-      "prompt": "Medium close-up shot of the 21-year-old young woman at the library table, looking at him attentively. She speaks aloud softly, her lips moving naturally as she says in Mandarin: \"你媽後來怎麼了？\" Soft natural daylight, quiet background, 35mm cinematic look.",
-      "duration": 2,
-      "dialog": "你媽後來怎麼了？",
-      "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_04",
-      "prompt": "Medium close-up shot of the 22-year-old young man at the library desk. He speaks aloud calmly, explaining with a reflective tone, his lips moving naturally as he says in Mandarin: \"她沒事。手指包紮一下就好了。但我一直記得那個畫面。\" After speaking, he closes his lips with a faint nod, warm afternoon sun, 35mm cinematic rendering.",
+      "id": "SC01_87MIN_007_SHOT06",
+      "prompt": "Close-up shot of a 25-year-old woman sitting on her bed holding her smartphone, 35mm cinematic film rendering. Only one person is in frame. Seeing the word '謝謝' on her screen, tear marks still glisten on her cheeks, but a genuine, warm smile breaks across her pale lips. Her eyes sparkle with deep emotional relief and affectionate joy. Soft warm bedside lamp light highlighting her expressive smile. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 5,
-      "dialog": "她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
+      "dialog": "",
       "ref_ids": [
-        "ref_lin_mo_library"
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_05",
-      "prompt": "Medium close-up shot of the 21-year-old young woman leaning over the wooden table slightly closer. She speaks aloud softly with deep understanding, her lips moving naturally as she says in Mandarin: \"我也記得。我記得那個畫面，雖然我沒有看過。\" Soft warm light on her face, 35mm film aesthetic.",
+      "id": "SC01_87MIN_007_SHOT07",
+      "prompt": "Close-up shot of a 25-year-old woman's hands typing with confident resolve on her smartphone screen, 35mm cinematic film rendering. She types and sends a message in Mandarin: \"明天中午，圖書館見。\" (Tomorrow at noon, see you in the library). Immediately, Lin Mo's reply pops up: \"好。\" (Okay). Bright glowing phone light illuminates her radiant, hopeful smile in the quiet dark room. Shallow depth of field, slow push-in camera, 35mm cinematic look.",
+      "duration": 3,
+      "dialog": "明天中午，圖書館見。 / 好。",
+      "ref_ids": [
+        "ref_suwan_01"
+      ]
+    },
+    {
+      "id": "SC01_87MIN_008_SHOT01",
+      "prompt": "Medium shot in a quiet, bright sunlit library reading room at noon, 35mm cinematic film rendering. A 28-year-old male director and a 25-year-old long-haired woman sit opposite each other at a wooden table in the quiet corner. A stack of yellowed old books rests between them. Bright golden noon sunlight streams through tall glass windows, casting warm glowing sunbeams across the room. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 5,
-      "dialog": "我也記得。我記得那個畫面，雖然我沒有看過。",
+      "dialog": "",
       "ref_ids": [
-        "ref_su_wan_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_06",
-      "prompt": "Medium shot of the young woman asking the next question, her eyes fixed on his. She speaks aloud with a gentle inquiry, her lips moving naturally as she says in Mandarin: \"那個靠海的小鎮，你想去嗎？\" Sunlit library background, 35mm cinematic look.",
-      "duration": 3,
-      "dialog": "那個靠海的小鎮，你想去嗎？",
+      "id": "SC01_87MIN_008_SHOT02",
+      "prompt": "Medium close-up shot across a sunlit wooden library table, 35mm cinematic film rendering. A 25-year-old woman looks across the table with soft, understanding eyes as she speaks aloud in Mandarin: \"那個儲藏室，是真的嗎？\" Sitting opposite her, a 28-year-old male director nods honestly and replies in Mandarin: \"真的...她沒事。手指包紮一下就好了。但我一直記得那個畫面。\" She nods softly in response. Bright warm golden sunlight illuminating both faces. Shallow depth of field, gentle over-the-shoulder camera movement, 35mm cinematic look.",
+      "duration": 9,
+      "dialog": "那個儲藏室，是真的嗎？ / 真的...她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
       "ref_ids": [
-        "ref_su_wan_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_07",
-      "prompt": "Medium close-up shot of the young man sitting at the table. He speaks aloud quietly, his lips moving naturally as he says in Mandarin: \"想。但一個人去沒有意義。\" He closes his lips softly, looking down at his hands resting on the table, warm natural light, 35mm render.",
-      "duration": 3,
-      "dialog": "想。但一個人去沒有意義。",
+      "id": "SC01_87MIN_008_SHOT03",
+      "prompt": "Medium close-up shot in a sunlit library reading room, 35mm cinematic film rendering. A 25-year-old long-haired woman tilts her head slightly and speaks aloud in a soft tone in Mandarin: \"那個靠海的小鎮，你想去嗎？\" The 28-year-old male director gazes intently at her, his eyes reflecting quiet vulnerability as he answers in Mandarin: \"想。但一個人去沒有意義。\" Radiant golden noon sunlight bathing their expressive faces. Shallow depth of field, static camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "那個靠海的小鎮，你想去嗎？ / 想。但一個人去沒有意義。",
       "ref_ids": [
-        "ref_lin_mo_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_08",
-      "prompt": "Medium close-up shot of the young woman asking softly, her lips moving naturally as she says in Mandarin: \"那部片銷毀了？\" Quiet library atmosphere, 35mm film look.",
-      "duration": 2,
-      "dialog": "那部片銷毀了？",
+      "id": "SC01_87MIN_008_SHOT04",
+      "prompt": "Medium close-up shot across a wooden table in a sunlit library, 35mm cinematic film rendering. A 25-year-old woman smiles gently as she speaks aloud in Mandarin: \"那如果我說，我想再看一次呢？\" The 28-year-old male director freezes for a moment, then breaks into a warm, genuinely relaxed laughter, speaking aloud in Mandarin: \"好，但這次可能要九十分鐘。因為這次，我想拍我們兩個人。\" Warm high-key sunshine lighting up his joyful face. Shallow depth of field, slow forward camera push, 35mm cinematic look.",
+      "duration": 9,
+      "dialog": "那如果我說，我想再看一次呢？ / 好，但這次可能要九十分鐘。因為這次，我想拍我們兩個人。",
       "ref_ids": [
-        "ref_su_wan_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_09",
-      "prompt": "Close-up shot of the young man nodding once, speaking aloud softly, his lips moving naturally as he says in Mandarin: \"對。\" Warm natural daylight, 35mm cinematic rendering.",
-      "duration": 2,
-      "dialog": "對。",
+      "id": "SC01_87MIN_008_SHOT05",
+      "prompt": "Detail close-up shot of hands on a wooden desk surface under bright golden afternoon sunlight, 35mm cinematic film rendering. A woman's gentle hand pushes an old yellowed book to the side and extends across the wooden table surface to rest beside a man's hand. Looking down, the man softly moves his fingers across the wood to gently touch the back of her hand. Golden dust motes float in warm sunbeams illuminating their touching hands. Shallow depth of field, slow push-in camera, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
       "ref_ids": [
-        "ref_lin_mo_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     },
     {
-      "id": "shot_08_10",
-      "prompt": "Medium close-up shot of the young woman, leaning slightly on her hand, speaking aloud in a quiet tone, her lips moving naturally as she says in Mandarin: \"你會再拍一部嗎？\" Warm sunbeams filtering through library window, 35mm cinematic look.",
-      "duration": 2,
-      "dialog": "你會再拍一部嗎？",
+      "id": "SC01_87MIN_008_SHOT06",
+      "prompt": "Wide shot in a peaceful, sunlit library reading room during bright noon, 35mm cinematic film rendering. Two people sit closely together at a wooden table in the sunny corner, bathed in radiant golden sunlight streaming through window glass. Ambient quiet library white noise with faint page turning sounds. Bright golden high-key lighting filling the tranquil space. Shallow depth of field, slow zoom out camera movement, 35mm cinematic look.",
+      "duration": 6,
+      "dialog": "",
       "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_11",
-      "prompt": "Medium close-up shot of the young man hesitating slightly, then speaking aloud with honest uncertainty, his lips moving naturally as he says in Mandarin: \"不知道。也許會，也許不會。\" Shallow depth of field, 35mm film aesthetic.",
-      "duration": 3,
-      "dialog": "不知道。也許會，也許不會。",
-      "ref_ids": [
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_12",
-      "prompt": "Close-up shot of the young woman tilting her head slightly, speaking aloud concisely: \"為什麼？\" Quiet library ambiance, 35mm render.",
-      "duration": 2,
-      "dialog": "為什麼？",
-      "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_13",
-      "prompt": "Medium close-up shot of the young man explaining calmly, his lips moving naturally as he says in Mandarin: \"因為我想說的，都說完了。\" He closes his lips and looks into her eyes, steady natural light, 35mm cinematic look.",
-      "duration": 3,
-      "dialog": "因為我想說的，都說完了。",
-      "ref_ids": [
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_14",
-      "prompt": "Medium close-up shot of the young woman with a warm, subtle smile appearing on her face. She speaks aloud softly, her lips moving naturally as she says in Mandarin: \"那如果我說，我想再看一次呢？\" Soft daylight highlight on her face, 35mm film look.",
-      "duration": 3,
-      "dialog": "那如果我說，我想再看一次呢？",
-      "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_15",
-      "prompt": "Close-up shot of the young man looking at her with slight surprise, speaking aloud quietly: \"它已經銷毀了。\" Warm natural sunlight, 35mm cinematic look.",
-      "duration": 2,
-      "dialog": "它已經銷毀了。",
-      "ref_ids": [
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_16",
-      "prompt": "Medium close-up shot of the young woman replying with a warm smile, speaking aloud: \"我知道，所以我才問你會不會再拍一部。\" Quiet library ambience, 35mm render.",
-      "duration": 4,
-      "dialog": "我知道，所以我才問你會不會再拍一部。",
-      "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_17",
-      "prompt": "Medium close-up shot of the young man looking into her eyes. A bright, genuine smile slowly spreads across his face for the first time. He speaks aloud with warmth, his lips moving naturally as he says in Mandarin: \"好，但這次可能要九十分鐘。\" Warm afternoon sun, 35mm cinematic rendering.",
-      "duration": 3,
-      "dialog": "好，但這次可能要九十分鐘。",
-      "ref_ids": [
-        "ref_lin_mo_library"
-      ]
-    },
-    {
-      "id": "shot_08_18",
-      "prompt": "Close-up shot of the young woman smiling gently, speaking aloud softly: \"為什麼？\" Sunlit library atmosphere, 35mm film look.",
-      "duration": 2,
-      "dialog": "為什麼？",
-      "ref_ids": [
-        "ref_su_wan_library"
-      ]
-    },
-    {
-      "id": "shot_08_19",
-      "prompt": "Insert shot / close-up of two hands on the wooden table under golden afternoon sunlight. The young woman slowly extends her right hand across the table, resting her fingers gently beside the young man's hand. In the background, he speaks aloud with tender emotion, his lips moving naturally as he says in Mandarin: \"因為這次，我想拍我們兩個人。\" Dust motes dancing in warm sunbeams, gentle camera hold, shallow depth of field, 35mm cinematic film look.",
-      "duration": 3,
-      "dialog": "因為這次，我想拍我們兩個人。",
-      "ref_ids": [
-        "ref_lin_mo_library",
-        "ref_su_wan_library"
+        "ref_director_01",
+        "ref_suwan_01"
       ]
     }
   ]
