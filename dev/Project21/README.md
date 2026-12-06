@@ -143,7 +143,7 @@ node workspace/tools/generate_videos_from_json.mjs --json .\test_story7\story_st
 
 node workspace/tools/download_videos_from_json.mjs --jobs .\test_story7\output\story_stage2\video\render_jobs.json --output .\test_story7\output\story_stage2\video
 
-node workspace/tools/concat_videos_from_report.mjs .\test_story7\output\story_stage2\video\download_report.json
+node workspace/tools/concat_videos_from_report.mjs .\test_story7\output\story_stage2\video\render_jobs.json
 
 node workspace/tools/build_subtitles_from_json.mjs .\test_story7\story_stage2.json --film .\test_story7\output\story_stage2\video\merged.mp4
 ```
