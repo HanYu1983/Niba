@@ -1,0 +1,175 @@
+{
+  "references": [
+    {
+      "id": "ref_su_room",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a loose cream knit cardigan over a white t-shirt, sitting on the edge of a bed in a small dim bedroom at night. A small warm bedside lamp is the only room light, the corners of the room sink into shadow, a smartphone in her hands and in-ear earphones in her ears. Cinematic realistic style, low-key lighting."
+    },
+    {
+      "id": "ref_su_college",
+      "type": "character_with_env",
+      "prompt": "A young woman in her early 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a light denim jacket over a white t-shirt, sitting at a large round table in a lively, noisy casual Chinese restaurant in the evening, with plates of food, warm hanging lights and a group of students around the table. Cinematic realistic style, slightly faded warm memory color grade."
+    },
+    {
+      "id": "ref_linmo_college",
+      "type": "character_with_env",
+      "prompt": "A thin young man in his early 20s with messy short black hair, a quiet reserved face, wearing a loose dark gray hoodie, sitting at a large round table in a lively, noisy casual Chinese restaurant in the evening, with plates of food, warm hanging lights and a group of students around the table. Cinematic realistic style, slightly faded warm memory color grade."
+    },
+    {
+      "id": "ref_classmate_college",
+      "type": "character_with_env",
+      "prompt": "A cheerful young man in his early 20s with round glasses and short neat brown hair, wearing an olive green jacket, sitting at a large round table in a lively, noisy casual Chinese restaurant in the evening, with plates of food, warm hanging lights and a group of students around the table. Cinematic realistic style, slightly faded warm memory color grade."
+    },
+    {
+      "id": "ref_mother_dusk",
+      "type": "character_with_env",
+      "prompt": "A thin woman in her early 30s with shoulder-length black hair tied low, pale tired face, wearing a light-gray cardigan, standing at the counter of a small old apartment kitchen with a wooden cutting board, a kitchen knife and fresh vegetables, a window beside her filled with deep orange dusk light, dust motes floating in the warm air. Cinematic realistic style, slow and still, nostalgic warm orange color grade."
+    },
+    {
+      "id": "ref_boy_kitchen",
+      "type": "character_with_env",
+      "prompt": "A small boy about six years old with messy short black hair and big dark eyes, wearing a faded blue striped pajama top, standing in the doorway of a small old apartment kitchen, deep orange dusk light filling the kitchen behind him, dust motes floating in the warm air. Cinematic realistic style, nostalgic warm orange color grade."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Medium shot in a small dim bedroom at night, a small warm bedside lamp the only light, corners of the room in deep shadow. A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face and a loose cream knit cardigan sits on the edge of the bed holding a smartphone with both hands. She lowers the screen brightness with her thumb, so the room becomes even darker, puts in a pair of earphones, takes a small breath, and presses the play button. Her expression is calm with a slight, casual curiosity. No subtitles, no captions. Audio: the faint tap of her thumb, soft cloth rustling, steady white-noise room tone, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night with a small warm bedside lamp glowing softly at the edge of the frame. The phone she holds shows only a pure black screen. She waits motionless, eyes fixed on the black. Visual effect: on the black screen a very faint, slow pulsing soft-white waveform rises and falls like gentle breathing, to show a child's light shallow breathing is the only thing playing. No subtitles, no captions. Audio: a very light, shallow child's breathing as if in sleep, over steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Film footage shown full frame, the picture slowly brightening from black. A small old apartment kitchen in deep orange dusk light, dust motes floating visibly in the warm air. A thin woman in her early 30s with shoulder-length black hair tied low and a light-gray cardigan stands at the counter with her back to the camera, chopping vegetables on a wooden cutting board with steady, even strokes. The camera is static and slow, in no hurry to cut. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: rhythmic soft knife strokes on a wooden board over steady white-noise room tone, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mother_dusk"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear, pale gentle face, earphones in her ears, in a dim bedroom at night. Warm orange light from the phone screen falls on her face from slightly below. She watches with a faint, mildly skeptical look, her brow slightly furrowed and her eyes steady. An off-screen inner-monologue voice-over, quiet and thoughtful with her lips not moving, speaks in Mandarin: \"這畫面好慢。現在的電影不會這麼慢。\". No subtitles, no captions. Audio: the quiet voice-over over faint muffled knife strokes from the earphones and steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "這畫面好慢。現在的電影不會這麼慢。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Film footage shown full frame, in a small old apartment kitchen in deep orange dusk light with dust motes floating in the warm air. Extreme close-up of the hand of a thin woman in a light-gray cardigan holding a kitchen knife over a wooden cutting board; the knife slips and cuts her finger. Bright red blood drops fall onto the wood grain, one drop at a time. She does not wrap the wound; the camera holds on her hand without moving at all, the blood still dripping, then slowly tilts up to her pale face, which turns toward the window and gazes at the orange sky, motionless. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: the knife strokes stop abruptly, a soft drip of blood on wood, steady white-noise room tone, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mother_dusk"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Medium close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, orange screen light on her face, a small warm bedside lamp at the frame edge. Her body leans slightly forward, both hands gripping the sides of the phone tighter, her lips slightly parted, her eyes no longer blinking. Her chest rises and falls slowly, slower with every breath, and her pupils tremble faintly in time with each drip. Visual effect: the orange glow on her face pulses softly in the same slow rhythm as her breathing, a gentle pull as if the film's pace is leading her. No subtitles, no captions. Audio: the faint drip from the earphones, her slow breath, steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Film footage shown full frame, in a small old apartment kitchen in deep orange dusk light, dust motes floating. A small boy about six years old with messy short black hair, big dark eyes and a faded blue striped pajama top appears in the kitchen doorway, one hand gripping the door frame. His eyes drop to the hand of a thin woman in a light-gray cardigan standing at the counter in the background, her finger bleeding onto a wooden cutting board. His lips part as if to speak, then close again, saying nothing. The camera stays still. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a faint breath from the boy, a soft drip, steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_boy_kitchen",
+        "ref_mother_dusk"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Film footage shown full frame, medium close-up in a small old apartment kitchen in deep orange dusk light, dust motes floating. A thin woman in her early 30s with shoulder-length black hair tied low and a light-gray cardigan slowly turns her head toward the doorway and gives a small gentle smile, the smile a little stiff, the bitterness held down behind her eyes, her bleeding hand kept low and out of the child's sight. She says softly and calmly in Mandarin: \"沒事，去洗手吃飯。\". Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: her soft calm voice over steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "沒事，去洗手吃飯。",
+      "ref_ids": [
+        "ref_mother_dusk"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Film footage shown full frame, extreme close-up of the eyes of a small boy about six years old with messy short black hair and big dark eyes in a kitchen doorway in deep orange dusk light. His gaze is fixed on his mother's hand, mixing fear and understanding; he knows he must not ask, and he knows he has already memorized this scene. His pupils are trembling slightly, and in them the reflection of a small red stain glows. Visual effect: the image briefly freezes and sharpens, a soft white flash at the edges as if the moment is being burned into memory like a photograph. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a single held breath, then near silence over steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_boy_kitchen"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm orange screen light on her face. Her pupils dilate, her breath stops completely, and she does not blink. Visual effect: a faint ghost of a flawless, doe-eyed, perfectly calculated AI-style child's face flickers over the screen, then crumbles into pixel dust and fades, and the boy's specific, trembling gaze takes its place in the reflection of her eyes. She holds perfectly still, stunned. No subtitles, no captions. Audio: a held breath, near silence, steady white-noise room tone, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Close-up of a bright red blood drop landing on a wooden cutting board in deep orange dusk light, a thin hand in a light-gray cardigan sleeve at the frame edge. The drop spreads and sends a soft ripple across the wood grain; the ripple widens and dissolves into the surface of a glass of water on a restaurant table, the warm orange light turning into warm hanging restaurant lights, a faded memory color grade taking over. Visual effect: a smooth ripple dissolve from the cutting board into a noisy restaurant table. No subtitles, no captions. Audio: a soft drip, then the muffled hum of a crowded restaurant fading in over steady white-noise room tone, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mother_dusk"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Memory scene with a slightly faded warm color grade, medium shot of a large round table in a lively, noisy casual Chinese restaurant in the evening, plates of food and warm hanging lights. A cheerful young man with round glasses, short neat brown hair and an olive green jacket leans forward with a grin toward a thin young man with messy short black hair and a loose dark gray hoodie, and asks casually in Mandarin: \"你媽是什麼樣的人？\". At the edge of the frame, a young woman with straight shoulder-length black hair tucked behind one ear and a light denim jacket glances up from her bowl, curious. The other students at the table keep chatting and laughing. No subtitles, no captions. Audio: his easy voice over restaurant chatter, clinking dishes, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "你媽是什麼樣的人？",
+      "ref_ids": [
+        "ref_classmate_college",
+        "ref_linmo_college",
+        "ref_su_college"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Memory scene with a slightly faded warm color grade, medium close-up of a thin young man with messy short black hair and a loose dark gray hoodie at a large round table in a noisy casual Chinese restaurant in the evening, warm hanging lights. He pauses a beat, chopsticks stopped in the air, his eyes lowered for a moment, and then says in a flat, light tone in Mandarin: \"她切菜很快。\". The table bursts into laughter, finding it a strange answer; a young woman with straight shoulder-length black hair tucked behind one ear and a light denim jacket laughs along at the edge of the frame, while he looks down at his bowl without laughing. No subtitles, no captions. Audio: his flat voice, then the table's laughter and restaurant chatter over steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "她切菜很快。",
+      "ref_ids": [
+        "ref_linmo_college",
+        "ref_su_college"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, orange screen light on her face. The faint echo of laughter fades from her expression, her smile gone, her eyes slowly turning from puzzlement to sudden understanding and a trembling depth. Her fingers tighten around the phone. An off-screen inner-monologue voice-over, soft and slow with her lips not moving, speaks in Mandarin: \"那個『切菜很快』裡面，藏著什麼。\". Visual effect: a faint ghost of a bleeding hand over a cutting board and a young man's lowered face flickers briefly over her reflection and fades. No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, a faint muffled film sound from the earphones, no music.",
+      "duration": 8,
+      "dialog": "那個「切菜很快」裡面，藏著什麼。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Wide shot of a small dim bedroom at night, a small warm bedside lamp the only room light, deep shadows in the corners. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits motionless on the edge of the bed with the phone in both hands, earphones in her ears, stunned, her body frozen, her face washed in the phone's warm orange glow while the film keeps playing. The room is silent around her. No subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, a very faint muffled film sound from the earphones, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    }
+  ]
+}
