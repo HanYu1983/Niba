@@ -372,7 +372,7 @@ if (dryRun) {
         fps,
         turbo,
         ...(seed === undefined ? {} : { seed }),
-        filename_prefix: prefix,
+        filename_prefix: `${prefix}_${shot.id}`,
         ...(shotMode === "r2v" ? { reference_images: refs, ref_image_size: refSize } : {})
       };
       const label = { project: "story_videos", json: jsonFile, shot_id: shot.id, mode: shotMode, model: "minimax_h3" };

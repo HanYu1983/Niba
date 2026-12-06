@@ -1,0 +1,251 @@
+{
+    "references": [
+        {
+            "id": "ref_linmo_studio",
+            "type": "character_with_env",
+            "prompt": "A tired young East Asian man in his mid-20s with messy black hair, dark circles under his eyes, wearing a loose dark gray hoodie and a thin neural-sampling headband with small temple sensors. Environment: A cramped, dimly lit editing studio at night, illuminated by cold blue light from a multi-monitor computer setup, scattered empty coffee cups on the desk, and a window in the dark background."
+        },
+        {
+            "id": "ref_friend_studio",
+            "type": "character_with_env",
+            "prompt": "A casual young East Asian man in his mid-20s with short neat hair, wearing a relaxed flannel shirt over a t-shirt and holding a canned drink. Environment: Standing inside a cramped, dimly lit editing studio at night, bathed in cold blue monitor glow with dark shadows in the background."
+        },
+        {
+            "id": "ref_suwan_library",
+            "type": "character_with_env",
+            "prompt": "A quiet, delicate young East Asian woman in her early 20s with straight shoulder-length black hair, pale skin, and calm eyes, wearing a simple beige knit cardigan. Environment: A secluded corner of a quiet university library reading room during late afternoon, surrounded by tall wooden bookshelves and warm golden sunlight streaming through high windows."
+        },
+        {
+            "id": "ref_linmo_library",
+            "type": "character_with_env",
+            "prompt": "A quiet young East Asian man in his early 20s with neat black hair and a shy, observant expression, wearing a plain dark cotton shirt. Environment: Standing two tables away in a quiet university library reading room during late afternoon, surrounded by wooden bookshelves and warm golden sunlight."
+        },
+        {
+            "id": "ref_mother_kitchen",
+            "type": "character_with_env",
+            "prompt": "A frail East Asian woman in her 30s with tied-back hair and a numb, distant expression, wearing a faded apron over simple home clothes. Environment: An old, dimly lit residential kitchen in the late 1990s with tiled walls, a wooden cutting board on the counter, and pale daylight coming through a small window."
+        },
+        {
+            "id": "ref_young_linmo_school",
+            "type": "character_with_env",
+            "prompt": "A thin 15-year-old East Asian teenage boy with a short school haircut, wearing a white button-up school uniform shirt and carrying a worn backpack. Environment: Standing alone at an old high school gate at dusk, with a narrow residential alleyway and warm streetlights in the background."
+        },
+        {
+            "id": "ref_teen_girl_alley",
+            "type": "character_with_env",
+            "prompt": "A 15-year-old East Asian teenage girl with a neat ponytail, wearing a white and navy school uniform skirt and carrying a shoulder bag. Environment: Walking away into a narrow residential alleyway near a high school gate at dusk under warm fading sunlight."
+        },
+        {
+            "id": "ref_suwan_seaside",
+            "type": "character_with_env",
+            "prompt": "A gentle young East Asian woman in her early 20s with straight shoulder-length black hair and a warm, natural smile, wearing a light linen blouse. Environment: A bright, breezy coastal town street in the morning, outside a cozy artisanal bakery with pastel walls and shimmering blue ocean visible at the end of the road."
+        },
+        {
+            "id": "ref_linmo_seaside",
+            "type": "character_with_env",
+            "prompt": "A relaxed, smiling young East Asian man in his mid-20s with clean black hair and bright eyes, wearing a light casual shirt. Environment: Standing on a sunny, breezy coastal town street in the morning outside a warm bakery, with blue ocean water sparkling in the background."
+        }
+    ],
+    "shots": [
+        {
+            "id": "SC01_01_SH01",
+            "prompt": "Wide shot slowly pushing in toward a computer desk inside a cramped, dimly lit studio at night bathed in cold blue monitor glow. On the main screen, a Hollywood-grade sci-fi romance film plays smoothly, overlaid with floating holographic UI graphics rapidly counting up platform uploads to 37,000 while individual video view counters flash 0 and 1 next to the default username Anonymous_User. The tired young East Asian man in a dark gray hoodie and neural-sampling headband sits hunched before the screens. Audio: Low-frequency computer fan hum, faint keyboard clicks, and ambient white noise.",
+            "duration": 8,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH02",
+            "prompt": "Macro close-up of the glowing computer monitor inside the dark cold-blue studio. On the left window, an AI-generated woman's eyes micro-blink with subtle hesitation as prompt parameters tweak in real time; on the right window, neural-sampling brainwave lines oscillate beside a glowing UI slider labeled Memory_Humidity_Sample.dat adjusting frame moisture. Audio: Subtle digital interface ticks, soft mouse clicks, and steady computer fan white noise.",
+            "duration": 7,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_01_SH03",
+            "prompt": "Extreme close-up of the tired young East Asian man's hands on a backlit mechanical keyboard and mouse inside the dimly lit cold-blue studio, surrounded by several empty takeaway coffee cups on the dark desk. His left fingers repeatedly delete and retype English prompt words while his right index finger clicks a glowing Re-render button on screen. Audio: Crisp rhythmic keyboard typing, a sharp mouse click, and continuous low computer fan white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH04",
+            "prompt": "Static wide shot of the cramped editing studio window from inside the dark room, where cold blue monitor light illuminates only the foreground desk at a stark low-key contrast. Outside the window, the deep midnight blue sky smoothly time-lapses into pale cool gray dawn light as a gentle morning breeze stirs the curtain. Audio: Soft morning breeze outside the glass blended with steady indoor computer fan white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_01_SH05",
+            "prompt": "Over-the-shoulder medium shot inside the dimly lit studio at dawn, cold blue monitor light contrasting with faint gray window light. Standing 1.5 meters behind the seated man in the dark gray hoodie, the casual young East Asian man in a flannel shirt leans casually against the desk edge holding a canned drink, chuckling lightly and shaking his head as he looks down at the repetitive prompt edits on screen and speaks in a teasing, half-joking tone: 你這樣跟以前那些手工剪膠卷的人有什麼區別？",
+            "duration": 6,
+            "dialog": "你這樣跟以前那些手工剪膠卷的人有什麼區別？",
+            "ref_ids": [
+                "ref_linmo_studio",
+                "ref_friend_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH06",
+            "prompt": "Medium close-up side profile of the tired young East Asian man in the dark gray hoodie and neural headband seated before the glowing cold-blue monitor inside the dark studio. His hands freeze over the keyboard; he tilts his head slightly without taking his eyes off the screen, a faint self-deprecating smile touching his lips as he speaks in a calm, low whisper: 區別是他們有觀眾，我沒有。",
+            "duration": 5,
+            "dialog": "區別是他們有觀眾，我沒有。",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH07",
+            "prompt": "Medium close-up of the casual young East Asian man in the flannel shirt standing in the dimly lit cold-blue studio, holding his drink. His playful grin fades into a quiet, understanding look; he gives a slight shrug and steps back into the shadows without asking further. Audio: Faint fabric rustle, distant morning breeze, and low computer fan white noise.",
+            "duration": 4,
+            "dialog": "",
+            "ref_ids": [
+                "ref_friend_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH08",
+            "prompt": "Tight close-up on the face of the tired young East Asian man in the dark gray hoodie, cold blue monitor light reflecting in his focused, exhausted eyes inside the dark studio. His lips press tightly shut in silence as his gaze shifts toward the corner of the screen, accompanied by a quiet, deep, intimate voice-over inner monologue: 他沒有說出口的是：他其實只想給一個人看。那個人叫蘇晚。",
+            "duration": 7,
+            "dialog": "他沒有說出口的是：他其實只想給一個人看。那個人叫蘇晚。",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_01_SH09",
+            "prompt": "Extreme macro close-up of the glowing computer screen inside the dark cold-blue studio, showing the export settings UI with a subtle light-flare highlight around a private encrypted folder labeled For_Su_Wan.proj as the mouse cursor hovers motionless over it. Audio: Steady low-frequency computer fan hum and soft ambient white noise.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_02_SH01",
+            "prompt": "Medium shot slowly pushing in through tall wooden bookshelves inside a quiet university library reading room bathed in warm golden afternoon sunlight. In the far corner, the quiet young East Asian woman in a beige knit cardigan sits alone during lunch break, engrossed in reading a yellowed, aged hardcover book. Audio: Gentle rustle of dry paper pages, soft ceiling fan hum, and quiet library white noise.",
+            "duration": 7,
+            "dialog": "",
+            "ref_ids": [
+                "ref_suwan_library"
+            ]
+        },
+        {
+            "id": "SC01_02_SH02",
+            "prompt": "Intimate macro close-up transitioning to a tight close-up with 85mm shallow depth of field and soft nostalgic halation glow inside the sunlit library corner. The delicate fingertips of the young East Asian woman in a beige knit cardigan stroke the rough yellowed paper edge as golden dust motes float in sunbeams; she lifts her head slightly, a faint pure light catching in her calm eyes as she softly whispers: 電子版沒有味道。",
+            "duration": 6,
+            "dialog": "電子版沒有味道。",
+            "ref_ids": [
+                "ref_suwan_library"
+            ]
+        },
+        {
+            "id": "SC01_02_SH03",
+            "prompt": "Medium shot inside the sunlit university library reading room showing the quiet young East Asian man in a dark cotton shirt standing two tables away, silently watching the woman in the corner; a smooth visual dissolve transitions to a calendar and pinned screenshot of her library profile on his dark studio desk, accompanied by a calm, resolute inner monologue voice-over: 他決定拍一部電影。不是為平台，不是為流量。是為她一個人。",
+            "duration": 8,
+            "dialog": "他決定拍一部電影。不是為平台，不是為流量。是為她一個人。",
+            "ref_ids": [
+                "ref_linmo_library",
+                "ref_suwan_library"
+            ]
+        },
+        {
+            "id": "SC01_02_SH04",
+            "prompt": "Close-up of the computer screen inside the dark cold-blue studio displaying Month 1 prompt text labeled Mother_Bleeding_1998.dat, flashing into a somber 1990s kitchen scene where the frail East Asian woman in a faded apron stands frozen by a counter, a drop of red blood falling from her cut finger onto a wooden cutting board while she stares blankly out the window. Audio: Sharp single water-drop sound, faint kitchen clock tick, and low ambient white noise.",
+            "duration": 7,
+            "dialog": "",
+            "ref_ids": [
+                "ref_mother_kitchen"
+            ]
+        },
+        {
+            "id": "SC01_02_SH05",
+            "prompt": "Extreme close-up subjective point-of-view inside a pitch-black school storage room with only a razor-thin sliver of light under the locked door, subtle handheld trembling, and a glowing digital waveform overlay pulsing like a small drumbeat before cutting briefly to the prompt file Storage_Room_Darkness.dat on the studio screen. Audio: Deep amplified rhythmic heartbeat echoing in a small dark space over low white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_02_SH06",
+            "prompt": "Medium long shot at an old high school gate at dusk under warm fading streetlights, where the 15-year-old East Asian teenage boy in a white school shirt stands motionless watching the 15-year-old teenage girl in a navy school uniform walk away and vanish into a narrow alleyway, dissolving into a close-up of hands typing an unseen diary into the AI prompt editor. Audio: Distant evening cicadas, fading footsteps, and soft keyboard clicks.",
+            "duration": 7,
+            "dialog": "",
+            "ref_ids": [
+                "ref_young_linmo_school",
+                "ref_teen_girl_alley"
+            ]
+        },
+        {
+            "id": "SC01_02_SH07",
+            "prompt": "Close-up of the Month 2 AI prompt editor inside the dark cold-blue studio as descriptive lines about her library side profile and faint eye light scroll upward, blended with a translucent overlay of the young East Asian woman reading in the golden sunlit library corner while the tired man's chest rises with a tense, submerged breath. Audio: Muffled underwater-like ambient pressure, soft page turn, and steady white noise.",
+            "duration": 8,
+            "dialog": "",
+            "ref_ids": [
+                "ref_suwan_library",
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_02_SH08",
+            "prompt": "Macro close-up of the computer screen UI inside the dark cold-blue studio showing short recorded dialogue snippets placed along a video timeline; each text block triggers a glowing visual ripple effect spreading across audio waveforms like stones dropped into still water. Audio: Delicate crystalline water-drop resonance and subtle ambient white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_02_SH09",
+            "prompt": "Medium close-up of the tired young East Asian man in the dark gray hoodie seated at his desk inside the studio over a three-month time-lapse; light outside the background window shifts rapidly across days and seasons while deeper dark circles form under his eyes, yet his expression softens from tense concentration to gentle devotion as he types. Audio: Accelerated subtle wind whooshes, rhythmic typing, and low computer fan white noise.",
+            "duration": 7,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_02_SH10",
+            "prompt": "Medium shot bathed in warm golden morning sunlight on a breezy coastal town street outside a cozy bakery, rendered with soft dreamy film glow as Month 3 prompt Sea_Town_Future.proj generates. The smiling young East Asian man in a light casual shirt gently wipes a tiny breadcrumb from the corner of the young East Asian woman's lips, and she laughs softly in a playful, affectionate tone: 你很煩。",
+            "duration": 8,
+            "dialog": "你很煩。",
+            "ref_ids": [
+                "ref_linmo_seaside",
+                "ref_suwan_seaside"
+            ]
+        },
+        {
+            "id": "SC01_02_SH11",
+            "prompt": "Close-up of the glowing AI generation console inside the dark cold-blue studio as three categorized prompt modules—childhood memories, library love notes, and the coastal town future—merge into a single master sequence displaying a total runtime badge of 87 MIN. Audio: Clean electronic lock-in chime and steady computer fan white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": []
+        },
+        {
+            "id": "SC01_02_SH12",
+            "prompt": "Extreme close-up of the right hand of the young East Asian man in a dark gray sleeve poised over the keyboard inside the dark cold-blue studio; after a slow, steady exhale, his index finger presses firmly down on the illuminated Enter key to trigger the 87-minute generation. Audio: Soft exhaled breath, tactile mechanical key press, and ambient white noise.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_02_SH13",
+            "prompt": "Extreme macro close-up of the tired young East Asian man's eye inside the dark studio, with cold blue light from the rendering progress bar reflecting across his slightly trembling pupil as his breathing slows into quiet anticipation. Audio: Subtle high-tech rendering hum, slow steady breathing, and low white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        },
+        {
+            "id": "SC01_02_SH14",
+            "prompt": "Medium close-up of the tired young East Asian man in the dark gray hoodie leaning back slightly in the dimly lit cold-blue studio as the monitor progress bar reaches 100% (87:00) with a soft celebratory glow; his exhausted eyes settle into peaceful, quiet relief as he gazes at the finished film. Audio: Soft completion chime and calm computer fan white noise.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": [
+                "ref_linmo_studio"
+            ]
+        }
+    ]
+}

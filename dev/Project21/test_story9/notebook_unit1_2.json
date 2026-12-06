@@ -1,0 +1,121 @@
+{
+    "references": [
+        {
+            "id": "ref_director_01",
+            "type": "character_with_env",
+            "prompt": "A 28-year-old exhausted East Asian male director with short messy black hair, subtle dark circles under his eyes, wearing a dark casual hoodie, seated in a workstation within a dimly lit studio illuminated by computer screen radiance."
+        },
+        {
+            "id": "ref_friend_01",
+            "type": "character_with_env",
+            "prompt": "A 28-year-old casual East Asian male friend with a neat haircut, wearing dark minimalist casual clothes, standing in a dimly lit studio workspace."
+        },
+        {
+            "id": "ref_suwan_01",
+            "type": "character_with_env",
+            "prompt": "A 26-year-old serene East Asian woman with shoulder-length straight black hair, clear calm eyes, wearing a simple beige sweater, seated in a quiet sunlit library reading room."
+        }
+    ],
+    "shots": [
+        {
+            "id": "SC01_87MIN_001_SHOT01",
+            "prompt": "Close-up shot of a glowing computer monitor UI in a dimly lit room, showing 'Total Uploads: 37,000' and view counts under twenty. A 28-year-old exhausted East Asian male director sits in front of the screen, illuminated by cold blue monitor glow. He maintains a quiet, serious expression with his mouth tightly closed, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"這個世界不缺電影。根據統計，全球影音平台每天新增的影片數量，大約是整個人類文明史總和的四千倍。林默是這個世界裡一個標準的「無名導演」——他有三萬七千部作品，觀看次數加起來不到兩百次。\" Ambient low computer fan hum and subtle room white noise fill the background. Cinematic 35mm film rendering, shallow depth of field, static camera.",
+            "duration": 5,
+            "dialog": "這個世界不缺電影。根據統計，全球影音平台每天新增的影片數量，大約是整個人類文明史總和的四千倍。林默是這個世界裡一個標準的「無名導演」——他有三萬七千部作品，觀看次數加起來不到兩百次。",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_001_SHOT02",
+            "prompt": "Extreme close-up shot of male hands constantly modifying text prompts on a backlit mechanical keyboard and adjusting brainwave sampling sliders on a screen interface. Stacked empty coffee cups sit beside the desk. Outside the window, dark blue night light gradually transitions to soft early morning twilight, reflecting time lapse. The male director maintains an obsessed gaze with his mouth tightly closed. Constant room ambient white noise and subtle mechanical keyboard click sound fill the audio environment. Cinematic film look, macro focus, subtle camera drift.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_001_SHOT03",
+            "prompt": "Over-the-shoulder medium close-up shot in a dimly lit studio. Only one person is active in speaking: a 28-year-old East Asian male friend standing behind the chair looks down at the monitor with a half-amused, curious expression, his lips moving naturally as he speaks aloud: \"你這樣跟以前那些手工剪膠卷的人有什麼區別？\" Cold screen light casts onto his face. Soft ambient studio fan noise in background. 35mm cinematic film rendering, subtle handheld camera shake.",
+            "duration": 4,
+            "dialog": "你這樣跟以前那些手工剪膠卷的人有什麼區別？",
+            "ref_ids": [
+                "ref_friend_01",
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_001_SHOT04",
+            "prompt": "Close-up shot of the 28-year-old East Asian male director sitting in his workstation. Facing slightly toward camera with a calm, self-deprecating yet stubborn gaze, his lips move naturally as he speaks aloud: \"區別是他們有觀眾，我沒有。\" Cold screen blue radiance highlights his tired eyes and subtle facial tension. Soft room ambient hum and white noise fill the audio track. Shallow depth of field, 35mm cinematic rendering, static camera.",
+            "duration": 4,
+            "dialog": "區別是他們有觀眾，我沒有。",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_001_SHOT05",
+            "prompt": "Medium close-up shot over the director's shoulder in the dark studio. The computer mouse cursor glides across the screen and hovers over a private folder labeled 'For_Su_Wan.proj'. The 28-year-old director stares at the screen label with a deep, silent gaze, keeping his mouth tightly closed, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"他沒有說出口的是：他其實只想給一個人看。那個人叫蘇晚。\" Soft computer fan white noise fills the atmosphere. Cinematic lighting, shallow depth of field, slow push-in.",
+            "duration": 5,
+            "dialog": "他沒有說出口的是：他其實只想給一個人看。那個人叫蘇晚。",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT01",
+            "prompt": "Medium close-up shot in a quiet, sunlit library reading room corner. Afternoon golden daylight streams through high windows. Only one person in focus: a 26-year-old East Asian woman with a serene expression, gently turning yellowed paper pages of a physical book. She lifts her head slightly with pure, faint light in her eyes, her lips moving naturally as she speaks aloud: \"電子版沒有味道。\" Warm dust motes float in the air, soft paper rustle and quiet library ambient white noise in background. 35mm cinematic film look, shallow depth of field, static camera.",
+            "duration": 5,
+            "dialog": "電子版沒有味道。",
+            "ref_ids": [
+                "ref_suwan_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT02",
+            "prompt": "Close-up shot of a dimly lit desk corner in the studio. A printed photo of the woman reading in the library is pinned beside the monitor, next to a desk calendar marked 'Su Wan Project'. The 28-year-old male director sits quietly in front of the glowing screen, keeping his mouth tightly closed with an unswerving expression, accompanied by his inner monologue voiceover (in Mandarin, mouth closed): \"他決定拍一部電影。不是為平台，不是為流量。是為她一個人。\" Soft computer fan white noise and low room hum fill the background. Cinematic 35mm rendering, slow push-in camera movement.",
+            "duration": 5,
+            "dialog": "他決定拍一部電影。不是為平台，不是為流量。是為她一個人。",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT03",
+            "prompt": "Extreme close-up shot of the monitor UI displaying text prompts scrolling: Mother_Bleeding_1998.dat, Storage_Room_Darkness.dat, and School_Gate_1995.dat. In the AI video preview window, rapid cinematic visual flashes appear: blood dripping on a kitchen cutting board under orange twilight, a sliver of light from a dark locked storage room door, and a young girl's silhouette disappearing into an alley. The director's hands rest on the keyboard with his mouth tightly closed. Constant low ambient fan white noise and faint heartbeat audio in background. High-tech UI glow, 35mm cinematic rendering, static camera.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT04",
+            "prompt": "Close-up shot of the video editor screen showing prompt file SuWan_Library_Profile.proj. Audio editing waveforms ripple across the timeline corresponding to short conversation logs. The 28-year-old director types on the keyboard, cool screen blue light reflecting in his focused, gentle eyes. He maintains a calm expression with his mouth tightly closed. Ambient room white noise and mechanical keyboard tapping sounds fill the background. Shallow depth of field, 35mm cinematic look, subtle camera shift.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT05",
+            "prompt": "Medium close-up shot of the male director in his dimly lit workstation. On the monitor, the prompt reads Sea_Town_Future.proj with a preview snippet of a sunlit seaside bakery. The 28-year-old director exhales deeply, his right finger pressing the Enter key on the keyboard to trigger 'Generate (87 Min)'. Cool blue monitor radiance flashes brightly, reflecting in his slightly trembling pupils. He keeps his mouth tightly closed in silent relief. Background filled with steady computer fan white noise. Cinematic 35mm rendering, dramatic lighting shift, static camera.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        },
+        {
+            "id": "SC01_87MIN_002_SHOT06",
+            "prompt": "Medium shot of the studio workspace. Time-lapse lighting effect shows window light rapidly cycling through multiple day and night transitions, while stacked empty coffee cups accumulate on the desk. The 28-year-old director sits steadily in his chair. The main screen finally flashes glowing text: 'Generation Complete: 87:00 Ready'. Steady ambient computer fan white noise and low room hum fill the quiet atmosphere. 35mm cinematic film rendering, wide depth of field, static camera.",
+            "duration": 6,
+            "dialog": "",
+            "ref_ids": [
+                "ref_director_01"
+            ]
+        }
+    ]
+}

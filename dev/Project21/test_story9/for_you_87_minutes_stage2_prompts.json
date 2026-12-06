@@ -147,7 +147,7 @@
     },
     {
       "id": "SC01_87MIN_003_SHOT01",
-      "prompt": "Medium close-up shot in a dimly lit apartment living room at 10:00 PM, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair in a dark sweatshirt. Sitting on a dark sofa, his trembling finger taps 'Send' on his smartphone displaying a long message text ending with: '...只有你。' Immediately after sending, he tosses the phone onto the couch cushion and stands up hastily. Dim yellow standing lamp light casts long anxious shadows. Shallow depth of field, static camera, 35mm cinematic look.",
+      "prompt": "Medium close-up shot in a dimly lit apartment living room at 10:00 PM, 35mm cinematic film rendering. Only one person is in frame: a 28-year-old exhausted male director with short dark hair in a dark sweatshirt. Sitting on a dark sofa, his trembling finger taps 'Send' on his smartphone displaying a long message text ending with: '我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。' Immediately after sending, he tosses the phone onto the couch cushion and stands up hastily. Dim yellow standing lamp light casts long anxious shadows. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 11,
       "dialog": "我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。",
       "ref_ids": [
@@ -378,7 +378,7 @@
     },
     {
       "id": "SC01_87MIN_006_SHOT06",
-      "prompt": "Close-up shot of a 25-year-old woman sitting in her bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. Watching the ocean screen transition, her eyes reflect profound revelation and deep respect. Her pale lips move slightly as she whispers softly to herself in Mandarin: \"87分鐘...不多不少，剛好是你陪伴我、觀察我的所有時間。\" Tears streak down her cheeks in the warm glowing lamp light. Shallow depth of field, static camera, 35mm cinematic look.",
+      "prompt": "Close-up shot of a 25-year-old woman sitting in her bedroom wearing headphones, 35mm cinematic film rendering. Only one person is in frame. Watching the ocean screen transition, her eyes reflect profound revelation and deep respect. Her pale lips move slightly as she whispers softly to herself in Mandarin: \"八十七分鐘...不多不少，剛好是你陪伴我、觀察我的所有時間。\" Tears streak down her cheeks in the warm glowing lamp light. Shallow depth of field, static camera, 35mm cinematic look.",
       "duration": 6,
       "dialog": "87分鐘...不多不少，剛好是你陪伴我、觀察我的所有時間。",
       "ref_ids": [
