@@ -43,8 +43,8 @@
     {
       "id": "shot_04",
       "prompt": "Medium over-the-shoulder two-shot at a wooden table in a bright noon library corner, golden sunlight from tall windows. A quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan asks softly in Mandarin, with a gentle exploring tone: \"那個儲藏室，是真的嗎？\". The thin man across from her, messy short black hair, dark gray hoodie, freezes for a beat, surprised, then gives a small nod and answers in an honest, unguarded voice in Mandarin: \"真的。\". Visual effect: a thin line of pale light under a locked door flickers faintly in the dust motes between them for a moment, then fades. No subtitles, no captions. Audio: her soft voice, his low voice, steady white-noise room tone, no music.",
-      "duration": 8,
-      "dialog": "蘇晚：那個儲藏室，是真的嗎？ 林默：真的。",
+      "duration": 3,
+      "dialog": "那個儲藏室，是真的嗎？ 真的。",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -53,8 +53,8 @@
     {
       "id": "shot_05",
       "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks in a concerned low murmur in Mandarin: \"你媽後來怎麼了？\". The thin man across from her with messy short black hair and a dark gray hoodie looks down at the table for a moment, then lifts his eyes and answers calmly, in a steady voice of someone who has accepted a memory, in Mandarin: \"她沒事。手指包紮一下就好了。但我一直記得那個畫面。\". Visual effect: for a split second a single faint red drop glints on the wood grain of the table between them and dissolves into the sunlight. No subtitles, no captions. Audio: her low voice, his calm voice, steady white-noise room tone, no music.",
-      "duration": 10,
-      "dialog": "蘇晚：你媽後來怎麼了？ 林默：她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
+      "duration": 7,
+      "dialog": "你媽後來怎麼了？ 她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -63,7 +63,7 @@
     {
       "id": "shot_06",
       "prompt": "Close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, bright golden noon sunlight on one side of her face in a library corner, the thin man across from her blurred in the foreground edge. She nods slowly, her eyes warm with deep empathy and acceptance, and says in a tender voice in Mandarin: \"我也記得。我記得那個畫面，雖然我沒有看過。\". The blurred man does not speak; his shoulders drop slightly. Visual effect: a soft warm halo of light grows around her as she speaks. No subtitles, no captions. Audio: her gentle voice, steady white-noise room tone, no music.",
-      "duration": 8,
+      "duration": 5,
       "dialog": "我也記得。我記得那個畫面，雖然我沒有看過。",
       "ref_ids": [
         "ref_su_noon",
@@ -73,7 +73,7 @@
     {
       "id": "shot_07",
       "prompt": "Medium close-up two-shot at a wooden table in a bright noon library corner. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks with a small, tentative probing tone in Mandarin: \"那個靠海的小鎮，你想去嗎？\". The thin man across from her with messy short black hair and a dark gray hoodie looks at her for a very long time without answering, his eyes unwavering and sincere, the question hanging in the air. Visual effect: faint cold-blue pixel shimmer along the edges of the sunlit window light, as if a memory of a seaside town glimmers briefly behind him. No subtitles, no captions. Audio: her soft question, then a long quiet pause over steady white-noise room tone, no music.",
-      "duration": 7,
+      "duration": 3,
       "dialog": "那個靠海的小鎮，你想去嗎？",
       "ref_ids": [
         "ref_su_noon",
@@ -83,7 +83,7 @@
     {
       "id": "shot_08",
       "prompt": "Close-up of the face of a thin man with messy short black hair and light dark circles in a bright noon library corner, golden sunlight on his face, looking straight ahead at the person across from him with extreme sincerity. He says slowly and truthfully in Mandarin: \"想。但一個人去沒有意義。\". His lips tremble slightly on the last word, his eyes steady. Visual effect: the warm sunlight on his face brightens slightly as he finishes. No subtitles, no captions. Audio: his low sincere voice, steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "想。但一個人去沒有意義。",
       "ref_ids": [
         "ref_linmo_noon"
@@ -102,8 +102,8 @@
     {
       "id": "shot_10",
       "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan lifts her head and asks softly in Mandarin: \"那部片銷毀了？\". The thin man with messy short black hair and dark gray hoodie answers simply, in Mandarin: \"對。\". She considers him for a moment and asks, in a curious, careful voice in Mandarin: \"你會再拍一部嗎？\". No subtitles, no captions. Audio: their soft quiet voices, steady white-noise room tone, no music.",
-      "duration": 8,
-      "dialog": "蘇晚：那部片銷毀了？ 林默：對。 蘇晚：你會再拍一部嗎？",
+      "duration": 4,
+      "dialog": "那部片銷毀了？ 對。 你會再拍一部嗎？",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -112,7 +112,7 @@
     {
       "id": "shot_11",
       "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face. He tilts his head and thinks, his gaze drifting briefly toward the tall sunlit window, then comes back with an easy, honest look. He says in Mandarin in a relaxed, uncertain tone: \"不知道。也許會，也許不會。\". No subtitles, no captions. Audio: his quiet voice, steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "不知道。也許會，也許不會。",
       "ref_ids": [
         "ref_linmo_noon"
@@ -121,8 +121,8 @@
     {
       "id": "shot_12",
       "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks gently in Mandarin: \"為什麼？\". The thin man across from her with messy short black hair and a dark gray hoodie smiles faintly and answers with a settled, peaceful voice in Mandarin: \"因為我想說的，都說完了。\". Visual effect: a soft glow of warm light settles over his shoulders, as if a weight has just been lifted. No subtitles, no captions. Audio: her soft voice, his peaceful voice, steady white-noise room tone, no music.",
-      "duration": 6,
-      "dialog": "蘇晚：為什麼？ 林默：因為我想說的，都說完了。",
+      "duration": 4,
+      "dialog": "為什麼？ 因為我想說的，都說完了。",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -131,7 +131,7 @@
     {
       "id": "shot_13",
       "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear in a bright noon library corner, golden sunlight on her face, looking at the man across from her with quiet wonder. Visual effect: a faint translucent ghost image of the same man from earlier, hunched, tense, shoulders raised, poised as if ready to bolt from the chair, overlays his current relaxed posture and slowly dissolves, leaving only the calm man in warm sunlight. An off-screen inner-monologue voice-over, soft and observing with her lips not moving, speaks in Mandarin: \"他跟以前不一樣了。還是緊張，但多了一種，我已經把該給的都給了的坦然。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, no music.",
-      "duration": 9,
+      "duration": 7,
       "dialog": "他跟以前不一樣了。還是緊張，但多了一種，我已經把該給的都給了的坦然。",
       "ref_ids": [
         "ref_su_noon",
@@ -141,8 +141,8 @@
     {
       "id": "shot_14",
       "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan tilts her head with a small encouraging smile and asks in Mandarin: \"那如果我說，我想再看一次呢？\". The thin man across from her with messy short black hair and a dark gray hoodie is stunned, his eyes widening, and says in a half-disbelieving voice in Mandarin: \"它已經銷毀了。\". No subtitles, no captions. Audio: her warm voice, his startled voice, steady white-noise room tone, no music.",
-      "duration": 8,
-      "dialog": "蘇晚：那如果我說，我想再看一次呢？ 林默：它已經銷毀了。",
+      "duration": 5,
+      "dialog": "那如果我說，我想再看一次呢？ 它已經銷毀了。",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -151,7 +151,7 @@
     {
       "id": "shot_15",
       "prompt": "Close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan in a bright noon library corner, golden sunlight, a knowing, warm smile on her face. She says gently in Mandarin: \"我知道，所以我才問你會不會再拍一部。\". The blurred man across from her in the foreground edge begins to understand, the corner of his mouth starting to lift. No subtitles, no captions. Audio: her warm voice, steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "我知道，所以我才問你會不會再拍一部。",
       "ref_ids": [
         "ref_su_noon",
@@ -161,8 +161,8 @@
     {
       "id": "shot_16",
       "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face. All the tension in his face melts, and he breaks into a wide, relaxed, warm laugh for the first time, his eyes crinkled and full of tenderness and hope. He says in a light, warm voice in Mandarin: \"好，但這次可能要九十分鐘。\". The woman across from him, partly in frame, tilts her head and asks softly in Mandarin: \"為什麼？\". Visual effect: the golden light around him brightens and softens into a gentle bloom. No subtitles, no captions. Audio: his warm laugh and voice, her soft voice, steady white-noise room tone, no music.",
-      "duration": 8,
-      "dialog": "林默：好，但這次可能要九十分鐘。 蘇晚：為什麼？",
+      "duration": 4,
+      "dialog": "好，但這次可能要九十分鐘。 為什麼？",
       "ref_ids": [
         "ref_linmo_noon",
         "ref_su_noon"
@@ -171,7 +171,7 @@
     {
       "id": "shot_17",
       "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face, looking straight at the woman across from him with a loving, steady expression. He says in a warm, certain voice in Mandarin: \"因為這次，我想拍我們兩個人。\". Visual effect: golden dust motes gather and shimmer around him like sun on sea water, a faint reflection of a sunlit seaside street glimmering in the light. No subtitles, no captions. Audio: his warm voice, steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "因為這次，我想拍我們兩個人。",
       "ref_ids": [
         "ref_linmo_noon"
