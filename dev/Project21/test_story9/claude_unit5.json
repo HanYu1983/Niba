@@ -1,0 +1,172 @@
+{
+  "references": [
+    {
+      "id": "ref_su_room",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a loose cream knit cardigan over a white t-shirt, sitting on the edge of a bed in a small dim bedroom at night. A small warm bedside lamp is the only room light, the corners of the room sink into shadow, a smartphone in her hands and in-ear earphones in her ears. Cinematic realistic style, low-key lighting."
+    },
+    {
+      "id": "ref_su_library",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a sage-green cardigan over a white blouse and a staff lanyard. She sits alone at the farthest corner table of a hushed old library reading room with tall wooden bookshelves, golden afternoon sunlight from high windows, floating dust motes, a worn yellowed old book open in front of her. Cinematic realistic style, soft warm lighting."
+    },
+    {
+      "id": "ref_linmo_library",
+      "type": "character_with_env",
+      "prompt": "A tired man in his late 20s with messy short black hair, dark circles under his eyes, wearing a loose dark gray hoodie, standing in a hushed old library reading room with tall wooden bookshelves and long reading tables, golden afternoon sunlight from high windows, floating dust motes. Cinematic realistic style, soft warm lighting."
+    },
+    {
+      "id": "ref_linmo_seaside",
+      "type": "character_with_env",
+      "prompt": "A man in his late 20s with messy short black hair, gentle relaxed face with light dark circles under his eyes, wearing a loose dark gray hoodie, standing on a sunlit cobblestone street of a small seaside town in the morning, pastel-colored houses, the blue sea in the background, soft golden sunlight, slightly dreamlike glow. Cinematic realistic style."
+    },
+    {
+      "id": "ref_su_seaside",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a sage-green cardigan over a white blouse, standing on a sunlit cobblestone street of a small seaside town in the morning, pastel-colored houses, the blue sea in the background, soft golden sunlight, slightly dreamlike glow. Cinematic realistic style."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Medium close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear, pale gentle face and a loose cream knit cardigan, sitting on the edge of a bed in a small dim bedroom at night, earphones in her ears, a small warm bedside lamp glowing at the frame edge. She holds a smartphone in both hands, leaning slightly forward, her eyes steady and unblinking, her posture no longer that of someone watching a film but of someone reading something very personal. Warm flickering screen light plays on her face. Visual effect: the black bezel of the phone slowly fades out of focus until the screen's glowing picture seems to float in the air like an open diary page. An off-screen inner-monologue voice-over, quiet and absorbed with her lips not moving, speaks in Mandarin: \"我忘了這是電影。像在看一個人的日記。\". No subtitles, no captions. Audio: the quiet voice-over over faint muffled film sound from the earphones and steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "我忘了這是電影。像在看一個人的日記。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Film footage shown full frame. Extreme close-up of the narrow gap beneath a locked wooden door of a cramped school storage room, seen from inside the dark: a single thin line of pale light lies across a dusty concrete floor, dust motes drifting slowly in the beam, a faint pair of shadows of shoes passing outside and then gone. The camera is perfectly still and silent, with no plot movement, simply holding the object like a piece of evidence. Visual effect: a very faint soft glow pulses in the light line, like a slow heartbeat. Slight soft vignette at the frame edges like a screen. No people, no subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Film footage shown full frame. A single worn white sneaker lying alone on an empty school playground at dusk, laces untied, one side scuffed, long soft shadow stretching across faded track lines, the deep orange sun low behind a distant fence. The camera holds still at ground level with no movement, a faint breeze moving a few dry leaves past the shoe. The scene simply exists, like evidence. Slight soft vignette at the frame edges like a screen. No people, no subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Film footage shown full frame. Close-up of an old paperback lying open on a wooden desk in soft gray window light, the pages stopped at one single page, a faded bookmark ribbon lying across the gutter, a few lines on the page faintly underlined in pencil (too small to read). The camera is perfectly still, dust motes drifting above the paper. The book looks as if someone stopped reading in the middle of a sentence and never came back. Slight soft vignette at the frame edges like a screen. No people, no subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Film footage shown full frame, in a hushed old library reading room with tall wooden bookshelves and golden afternoon light from high windows, dust motes floating. In the far corner, a woman's slender hand with a staff lanyard at the wrist slowly turns a yellowed page of an old book; then the camera drifts to her side silhouette against the window, straight black hair tucked behind one ear, a sage-green cardigan, her face kept out of frame and in shadow, then back to her hand turning the page. Calm, patient, intimate. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a soft page-turn, steady white-noise room tone filling the background, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_library"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm screen light on her face. Her eyes widen slightly in recognition, and one hand rises and presses against her chest as her breathing quickens. Visual effect: the warm glow on her face pulses faster and faster in time with a heartbeat, and the edge of the frame trembles slightly with each beat. No subtitles, no captions. Audio: a clearly audible quickening heartbeat over steady white-noise room tone, her quicker breath, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Film footage shown full frame, a slow first-person point-of-view shot in a hushed old library reading room with golden afternoon light and tall wooden bookshelves. The viewer's own hands, in a dark gray hoodie sleeve, rest on a reading table with a closed book. In the far corner, several tables away, a woman with straight black hair and a sage-green cardigan sits reading, softly out of focus. The point of view never looks directly at her; yet the camera drifts a little closer, then back, again and again, as if every part of it is aware of her. Visual effect: the frame edges gently breathe in and out with a soft warm halo, as if the image itself is holding its breath. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a faint heartbeat, soft page-turn, steady white-noise room tone, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_library"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm screen light on her face. Her lips part slightly, her eyes shift as if she has just been caught, a faint flush of shyness rising in her cheeks. An off-screen inner-monologue voice-over, soft and unsteady with her lips not moving, speaks in Mandarin: \"我忽然覺得，自己也被看穿了。\". Visual effect: a faint translucent ripple of warm light passes over her face from left to right, as if a gaze has swept across her. No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, a faint muffled film sound from the earphones, no music.",
+      "duration": 6,
+      "dialog": "我忽然覺得，自己也被看穿了。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Memory scene with a slightly faded warm color grade, in a hushed old library reading room with golden afternoon light, tall wooden bookshelves and long reading tables. A tired man with messy short black hair and a dark gray hoodie sits at a table a few seats away from a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan, who sits with a yellowed old book. He holds a book up but his eyes never move toward her. She notices him from the corner of her eye, then stands, picks up a small cup, and walks away toward a water dispenser at the far wall. He stays where he is, very still. No subtitles, no captions. Audio: soft footsteps, page-turn, steady white-noise room tone, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linmo_library",
+        "ref_su_library"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Memory scene with a slightly faded warm color grade, in a hushed old library reading room with golden afternoon light and tall wooden bookshelves. A quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan, holding a cup of water, walks back to her corner table and stops. The chair a few seats away is empty; on its table lies a single closed book left behind. She looks at it, picks it up, glances toward the doorway where nobody stands, and her brow lifts slightly in mild puzzlement. Visual effect: a soft glow lingers around the abandoned book. An off-screen inner-monologue voice-over, calm with her lips not moving, speaks in Mandarin: \"我當時以為他是忘了。\". No subtitles, no captions. Audio: the quiet voice-over over soft footsteps, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "我當時以為他是忘了。",
+      "ref_ids": [
+        "ref_su_library"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm screen light on her face. Her eyes slowly shift from puzzlement to a tender realization, her lips pressed together, a very small trembling at the corner of her mouth. An off-screen inner-monologue voice-over, soft and slow with her lips not moving, speaks in Mandarin: \"現在我想，也許他是故意的。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, a faint muffled film sound from the earphones, no music.",
+      "duration": 6,
+      "dialog": "現在我想，也許他是故意的。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves, slender fingers) in a dim bedroom at night, a small warm bedside lamp blurred behind. The video player's progress bar and counter slowly tick up from 59:58 to 1:00:00, a small red playhead gliding along a long thin bar that is already two-thirds filled. As it reaches 1:00:00, the dark library picture on the screen suddenly washes into bright golden sunlight. Visual effect: a soft flash of warm golden light spills out of the screen over her hands. No people's faces, no subtitles, no captions, no overlaid text beyond the player interface. Audio: faint muffled film sound, a soft low swell of ocean-like white noise rising over steady white-noise room tone, no voices, no music.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Film footage shown full frame, a bright, dreamlike wide shot on a sunlit cobblestone street of a small seaside town in the morning, pastel-colored houses, the blue sea sparkling in the background, gulls in the sky, warm golden light, high-key and slightly overexposed. In front of a small bakery with a wooden sign, a man in his late 20s with messy short black hair and a dark gray hoodie and a slender woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan stand half a step apart, holding a paper bag of fresh bread. He holds up a roll with a shy, teasing smile and says warmly in Mandarin: \"你覺得這個麵包會不會太硬？\". She laughs easily without looking up and answers in a relaxed, intimate tone in Mandarin: \"不會啦，你每次都問這個。\". Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his gentle voice, her light laughing voice, soft sea breeze and distant waves as white noise over steady background, no music.",
+      "duration": 9,
+      "dialog": "男人：你覺得這個麵包會不會太硬？ 女人：不會啦，你每次都問這個。",
+      "ref_ids": [
+        "ref_linmo_seaside",
+        "ref_su_seaside"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Film footage shown full frame, dreamlike extreme close-up two-shot on a sunlit seaside street in the morning, the blue sea softly blurred behind them, warm golden light haloing their hair. A man's right hand with a dark gray hoodie sleeve gently lifts and wipes a bread crumb from the corner of the mouth of a slender woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan, who holds a paper bag of bread. Close on his fingertip touching her skin, then up to her face as she laughs with her eyes crinkled, a glow of happiness in her eyes, and says playfully in a shy, sweet tone in Mandarin: \"你很煩。\". Visual effect: very faint cold-blue pixel shimmer at the frame edges, as if this picture is something hoped for but not real. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: her light laughing voice, soft sea breeze and distant waves as white noise, no music.",
+      "duration": 8,
+      "dialog": "你很煩。",
+      "ref_ids": [
+        "ref_linmo_seaside",
+        "ref_su_seaside"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Extreme close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm golden screen light on her face. Her eyes turn red and glossy, and a single tear slides from the corner of her eye down her cheek and reaches the trembling corner of her mouth, which curls into a small, helpless, tender smile. In the surface of the tear and in her pupil, the sunlit seaside bakery flickers, its edges unstable and pixelating, as a picture that may never exist. An off-screen inner-monologue voice-over, soft and breaking with her lips not moving, speaks in Mandarin: \"我知道這是幻想。這個畫面不存在，可能永遠不會存在。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, a soft ocean-like swell from the earphones, no music.",
+      "duration": 8,
+      "dialog": "我知道這是幻想。這個畫面不存在，可能永遠不會存在。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Wide shot of a small dim bedroom at night, a small warm bedside lamp the only room light, deep shadows in the corners. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits on the edge of the bed, phone in both hands, earphones in, tears wet on her cheeks, completely still, wrapped in the warm golden glow of the screen. Visual effect: faint translucent glowing threads of light drift from the screen toward her, each carrying a tiny glimmer of the film's earlier images (a line of light under a door, a worn sneaker, a library corner, a seaside bakery), gathering softly around her like a map being drawn on her. A soft, low, sincere male off-screen voice-over (as if the film itself is speaking to her, lips not moving) says in Mandarin: \"這是我想要的。這是我想要的生活。這是我想要跟妳一起過的生活。\". No subtitles, no captions. Audio: the quiet male voice-over over steady white-noise room tone, a very faint ocean-like swell, no music.",
+      "duration": 9,
+      "dialog": "這是我想要的。這是我想要的生活。這是我想要跟妳一起過的生活。",
+      "ref_ids": [
+        "ref_su_room"
+      ]
+    }
+  ]
+}
