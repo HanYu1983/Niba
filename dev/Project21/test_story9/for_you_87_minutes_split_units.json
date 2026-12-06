@@ -1,0 +1,1221 @@
+[
+  {
+    "unit_meta": {
+      "unit_id": "SC01_87MIN_001",
+      "source_range": "《為你上映的八十七分鐘》 第一章：兆億分之一的觀眾",
+      "raw_excerpt": "這個世界不缺電影... 林默是這個世界裡一個標準的「無名導演」——他沒有作品，或者說，他有三萬七千部作品，散落在平台的某個角落... 他會花一整個晚上修改提示詞，只為了讓某個角色的眼神多一點猶豫... 他其實只想給一個人看。那個人叫蘇晚。"
+    },
+    "read_boundary": {
+      "what_changed": "揭示林默在極度飽和的 AI 生成影片時代中，堅持精細微調提示詞的真實動機——只為拍給蘇晚一人看（情緒與動機轉變）。",
+      "information_gap": {
+        "audience_knows": "林默擁有三萬七千部無人觀看的作品，且耗費巨量時間調教腦波與提示詞的真正對象是蘇晚。",
+        "character_knows": {
+          "林默": "清楚自己所有情感投入皆源於對蘇晚的沉默執念。",
+          "蘇晚": "此時完全不知情，僅生活在自己的常態中。",
+          "朋友": "僅以為林默有手工剪膠卷般的古怪堅持。"
+        },
+        "reveal_window": "懸念"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "從全景數化時代的冷調介面，收窄至林默個人工作室的微觀操作細節。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "林默",
+          "receiver": "AI影片生成平台/腦波取樣儀",
+          "action": "在深夜反复調整提示詞參數與腦波波動數據",
+          "result": "微調角色眼神與場景濕度細節",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "朋友",
+          "receiver": "林默",
+          "action": "對林默的手工調校行為進行調侃發問",
+          "result": "林默給出關於觀眾的回答",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "朋友",
+          "quote": "你這樣跟以前那些手工剪膠卷的人有什麼區別？",
+          "voice_source": "畫外",
+          "speech_tone": "調侃、不解、輕鬆"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "林默",
+          "quote": "區別是他們有觀眾，我沒有。",
+          "voice_source": "畫內",
+          "speech_tone": "平淡中帶有自嘲與微小落寞"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "螢幕發出的幽藍微光映照在林默臉上",
+        "手指在控制台/鍵盤上反復微調參數滑軌",
+        "點擊腦波取樣頻率線條"
+      ],
+      "hand_objects": [
+        "腦波取樣感應貼片",
+        "參數調整控制介面"
+      ],
+      "environment_and_sound": [
+        "昏暗的工作室環境",
+        "散發冷光的數個懸浮顯示屏",
+        "主機低沉的微弱散熱運轉聲"
+      ],
+      "site_conditions": {
+        "distance": "林默與螢幕保持近距離注視，朋友位於畫外斜後方",
+        "posture_height": "林默前傾坐姿，重心集中於雙手與眼神",
+        "hand_tasks": "一手操作介面，一手懸空微調參數",
+        "ambient_sound": "電子低鳴與極輕微的鍵盤觸控聲"
+      },
+      "metaphor_conversion": [
+        "「眨兩次眼生成一部電影」轉化為背景螢幕上快速閃爍刷新的多軌影片生成進度條",
+        "「像某種慢性的、無法根治的病」轉化為林默眼神中持續停滯的焦距與微弱呼吸起伏"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "特寫介面上「角色眼神猶豫度：+0.05%」與「夏夜濕度腦波值」的細微參數游標滑動",
+        "landing_point": "特寫"
+      },
+      {
+        "method": "視點轉移",
+        "execution": "林默答完台詞後，視線從介面游離，落向一旁未點亮的另一塊空白螢幕",
+        "landing_point": "中景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "觀察重心句",
+      "climax_target": "「他沒有說出口的是：他其實只想給一個人看。那個人叫蘇晚。」",
+      "observation_window": "林默眼神停頓、螢幕藍光在其瞳孔中微弱閃爍的特寫停留3秒"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL01",
+        "literal": "質問林默耗費時間做微調與舊時代剪膠卷勞動有何異同",
+        "intent": "勸解林默不必在無人關注的細節上浪費精力",
+        "relationship": "熟絡朋友間的隨意玩笑與關切"
+      },
+      {
+        "dialogue_id": "DL02",
+        "literal": "說明舊時代手藝人擁有觀眾，而自己沒有",
+        "intent": "防禦並終結話題，隱藏自己只追求一位特定觀眾的秘密",
+        "relationship": "保持距離感的坦白與自我封閉"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "林默",
+        "current_task": "精確完成提示詞與腦波參數微調，並掩飾心底真實對象",
+        "starting_state": "專注且微前傾的微調狀態",
+        "trigger": "聽到朋友的調侃問句",
+        "visible_change": "手指在介面上稍作停頓，眼神未移開螢幕，雙唇輕啟壓低聲線回答",
+        "end_state": "回答完畢後重新閉合雙唇，繼續凝視游標"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜，室內",
+      "named_light_sources": "工作室主顯示屏冷藍色光源",
+      "key_light_side": "正前側面冷藍受光",
+      "key_to_fill_ratio": "强烈（低調 low-key，光比約 1:8）",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC02_87MIN_002",
+      "source_range": "《為你上映的八十七分鐘》 第二章：提示詞裡的童年",
+      "raw_excerpt": "蘇晚是林默的大學同學... 喜歡在午休時間一個人坐在閱覽室最角落的位置，看那些早就被數位化、紙頁發黃的舊書... 「電子版沒有味道。」... 他決定拍一部電影... 第一個月的提示詞，寫滿了他的童年... 第二個月，他寫愛情... 第三個月，他寫未來... 生成了八十七分鐘。"
+    },
+    "read_boundary": {
+      "what_changed": "林默將個人不可言說的童年創傷、對蘇晚的壓抑愛意與妄想未來完全轉化為提示詞文字，完成了87分鐘專屬影片的生成（資訊與決定轉變）。",
+      "information_gap": {
+        "audience_knows": "林默將一生最私密的記憶與妄想合成了87分鐘影片；蘇晚一句「電子版沒有味道」被林默記了多年。",
+        "character_knows": {
+          "林默": "清楚影片每一幀背後對應的真實血痕與妄想渴望。",
+          "蘇晚": "僅記得自己說過舊書的味道，不知林默正為她進行這場私密創作。"
+        },
+        "reveal_window": "代入"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "圖書館暖黃紙頁質感與林默文字輸入介面的交互切換。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "蘇晚",
+          "receiver": "舊書籍",
+          "action": "在圖書館閱覽室角落翻閱發黃紙質書",
+          "result": "向林默吐露對紙質書味道的偏好",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "林默",
+          "receiver": "文字輸入軟體",
+          "action": "歷時三個月連續敲入童年創傷、蘇晚側影及海邊小鎮的文字描繪",
+          "result": "完成87分鐘生成影片資料封包",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL03",
+          "speaker": "蘇晚",
+          "quote": "電子版沒有味道。",
+          "voice_source": "畫內",
+          "speech_tone": "淡然、專注、隨意"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "發黃紙頁翻動時微小的揚塵",
+        "陽光穿過閱覽室窗戶落在木桌上的光斑",
+        "林默鍵盤上不斷湧現的長段中文提示詞文字流"
+      ],
+      "hand_objects": [
+        "發黃的紙質舊書",
+        "林默記錄文字的電子筆記頁面"
+      ],
+      "environment_and_sound": [
+        "圖書館安靜的翻書聲與遠處鐘擺聲",
+        "林默打字時清脆急促的鍵盤敲擊聲"
+      ],
+      "site_conditions": {
+        "distance": "蘇晚獨自坐在閱覽室角落，林默遠距離旁觀視角",
+        "posture_height": "蘇晚微微低頭專注閱讀，姿態安靜收攏",
+        "hand_tasks": "雙手輕撫紙頁邊緣翻頁",
+        "ambient_sound": "閱覽室環境白噪聲與極輕微呼吸聲"
+      },
+      "metaphor_conversion": [
+        "「像某種慢性的、無法根治的病」轉化為林默屏幕邊緣積壓的無數未發送草稿檔",
+        "「石頭投進水裡每一個漣漪」轉化為提示詞文字輸入時游標的頻繁閃爍"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "特寫蘇晚指尖指腹撫過發黃紙張紋理的瞬間",
+        "landing_point": "特寫"
+      },
+      {
+        "method": "動作替代",
+        "execution": "林默打字時手腕懸空、指尖在鍵盤上停頓後快速敲擊的節奏變化",
+        "landing_point": "手部特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "「生成了八十七分鐘。」",
+      "observation_window": "畫面從繁忙滾動的提示詞文字瞬間停格於「生成完成：87:00」進度條"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "說明數位化電子書缺乏紙張物理氣味",
+        "intent": "表達對傳統、真實、可觸碰物件的天然偏好與獨立審美",
+        "relationship": "向偶爾交談的大學同學分享私密感受"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇晚",
+        "current_task": "沉浸於舊書閱讀，淡然回答林默問話",
+        "starting_state": "低頭閱讀的側影起態",
+        "trigger": "林默詢問為何不看電子版",
+        "visible_change": "目光短暫從書頁抬起，視線掠過林默，平靜吐出台詞後重新垂下眼簾",
+        "end_state": "指尖輕翻下一頁"
+      },
+      {
+        "character_name": "林默",
+        "current_task": "傾聽並銘記蘇晚的話語，隨後投入極致的創作打字",
+        "starting_state": "站立旁觀起態",
+        "trigger": "聽到「電子版沒有味道」",
+        "visible_change": "喉結微小滾動，目光定格在蘇晚手邊舊書上，雙唇緊閉",
+        "end_state": "轉身離開並開始長時間打字"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "午後，晴天",
+      "named_light_sources": "閱覽室高窗斜射自然光",
+      "key_light_side": "蘇晚側臉柔和暖黃受光",
+      "key_to_fill_ratio": "明確（中間調，光比約 1:4）",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC03_87MIN_003",
+      "source_range": "《為你上映的八十七分鐘》 第三章：按下播放鍵之前",
+      "raw_excerpt": "林默把影片連結傳給蘇晚的那天，是個星期三的晚上... 傳完之後，立刻把手機丟到沙發另一頭... 倒了一杯水，喝了一口... 打開對話紀錄... 寫著：「我拍了一部片。八十七分鐘... 只有你。」... 凌晨一點，手機響了。蘇晚回了一個字：「好。」"
+    },
+    "read_boundary": {
+      "what_changed": "林默克服了被拒絕與暴露私密的巨大恐懼發送影片連結，蘇晚深夜回復「好」，雙方建立起觀影契約（關係與決定轉變）。",
+      "information_gap": {
+        "audience_knows": "林默等待回復時的極度焦慮與內心煎熬，以及這部片對他的孤注一擲性質。",
+        "character_knows": {
+          "林默": "知曉自己發送的訊息包含最赤裸的情感告白。",
+          "蘇晚": "收到連結與附言，尚不知影片具體內容，但決定點開觀看。"
+        },
+        "reveal_window": "懸念"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "手機螢幕開鎖/鎖屏的強烈亮暗切換，與林默焦躁走動的動線。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "林默",
+          "receiver": "手機/蘇晚對話方塊",
+          "action": "按下發送鈕將87分鐘影片連結與附言傳出，隨後將手機丟至沙發",
+          "result": "訊息狀態顯示為「已讀」",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "蘇晚",
+          "receiver": "手機/林默對話方塊",
+          "action": "於凌晨一點鍵入並發送單字「好。」",
+          "result": "林默手機震動響起通知",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL04",
+          "speaker": "林默",
+          "quote": "我拍了一部片。八十七分鐘。我知道這個要求很過分，你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。",
+          "voice_source": "旁白",
+          "speech_tone": "忐忑、低沉、卑微而誠懇的文字獨白"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "蘇晚",
+          "quote": "好。",
+          "voice_source": "設備發聲",
+          "speech_tone": "簡短、清晰、堅定"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "手機被拋落在沙發軟墊上的沉悶撞擊聲",
+        "玻璃杯注入涼水與林默喝下一口的喉結起伏",
+        "手機螢幕頻繁被點亮、顯示「已讀」字樣"
+      ],
+      "hand_objects": [
+        "智慧型手機",
+        "透明水杯"
+      ],
+      "environment_and_sound": [
+        "深夜客廳昏暗的環境",
+        "廚房水龍頭出水聲",
+        "凌晨一點突然打破寂靜的手機單音震動"
+      ],
+      "site_conditions": {
+        "distance": "林默在客廳沙發與廚房之間來回踱步",
+        "posture_height": "從立姿踱步到無力躺倒於床上",
+        "hand_tasks": "反復鎖屏、解鎖、捏緊手機邊框",
+        "ambient_sound": "深夜房間白噪聲與鐘表滴答聲"
+      },
+      "metaphor_conversion": [
+        "「站在月台上看著列車開走」轉化為林默雙眼平躺凝視天花板時，窗外路燈光影在牆面如列車般滑過"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "動作替代",
+        "execution": "林默走向廚房倒水喝了一口後，隨即將水杯原封不動放回桌面",
+        "landing_point": "中景"
+      },
+      {
+        "method": "反射與隔斷",
+        "execution": "黑屏手機螢幕反光中映出林默焦慮眨眼與緊繃的下颌",
+        "landing_point": "特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "阻力最大處",
+      "climax_target": "「他想撤回，但訊息已經顯示「已讀」。」",
+      "observation_window": "特寫對話介面上「已讀」二字亮起，林默手指僵在撤回按鈕上方的瞬間"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL04",
+        "literal": "說明影片長度並邀請對方觀看，同時給予拒絕空間",
+        "intent": "渴望對方了解自己最真實的內心，同時極力降低對方的負擔感",
+        "relationship": "小心翼翼試探、試圖跨越普通朋友界線"
+      },
+      {
+        "dialogue_id": "DL05",
+        "literal": "答應觀看影片",
+        "intent": "接納林默的請求，給予專注的承諾",
+        "relationship": "給予信任與回應"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "林默",
+        "current_task": "煎熬等待蘇晚回復，試圖壓抑焦慮",
+        "starting_state": "將手機拋出後的喘息起態",
+        "trigger": "看見對話框出現「已讀」及凌晨手錶震動",
+        "visible_change": "原本緊閉的雙眼瞬間睜開，身體快速坐起，雙手抓過手機",
+        "end_state": "凝視螢幕上「好」字，長吐一口氣，肩膀沉下來"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "星期三深夜，晴",
+      "named_light_sources": "客廳角落落地燈微光與手機螢幕螢光",
+      "key_light_side": "正前方手機螢幕冷藍受光",
+      "key_to_fill_ratio": "强烈（低調 low-key，光比約 1:8）",
+      "light_change_node": "凌晨一點手機螢幕亮起瞬間"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC04_87MIN_004",
+      "source_range": "《為力上映的八十七分鐘》 第四章：第一分鐘",
+      "raw_excerpt": "蘇晚點開連結的時候，房間裡只開了一盞小燈... 第一分鐘，畫面是黑的。只有聲音：一個小孩的呼吸聲... 然後畫面慢慢亮起來，是一個廚房... 第二分鐘，女人切到手指。血滴在砧板上... 第三分鐘，一個小男孩出現在廚房門口... 蘇晚想起大學時林默說「她切菜很快」..."
+    },
+    "read_boundary": {
+      "what_changed": "蘇晚透過影片第一分鐘的極慢鏡頭與切菜創傷畫面，破譯了林默大學時「她切菜很快」背後隱藏的童年記憶（資訊與情緒轉變）。",
+      "information_gap": {
+        "audience_knows": "影片中的廚房與切菜創傷是林默六歲時的真實記憶重現。",
+        "character_knows": {
+          "蘇晚": "從最初覺得「畫面好慢」轉為震驚理解林默童年眼神的意涵。",
+          "林默": "（在遠處）等待蘇晚觀看後的心理理解。"
+        },
+        "reveal_window": "揭秘"
+      },
+      "narrative_perspective": {
+        "type": "多視角輪換",
+        "visual_marker": "蘇晚戴耳機觀影特寫與影片畫面（黑屏、黃昏廚房、切菜手部）的交叉剪輯。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "蘇晚",
+          "receiver": "手機/耳機",
+          "action": "在暗房點開播放連結並戴上耳機",
+          "result": "影片開場黑屏音軌與黃昏畫面播放",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "影片中的母親",
+          "receiver": "菜刀/砧板/小男孩",
+          "action": "切菜時切傷手指，血滴砧板，凝視窗外後對小男孩笑著說話",
+          "result": "小男孩默默注視，血跡留在砧板上",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL06",
+          "speaker": "母親（影片角色）",
+          "quote": "沒事，去洗手吃飯。",
+          "voice_source": "設備發聲",
+          "speech_tone": "溫和、平靜中帶著隱忍與麻木"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "蘇晚房間小檯燈的暖色微光",
+        "影片中黃昏光線穿過廚房懸浮的空氣灰塵",
+        "菜刀落在木砧板上的沉悶切擊聲",
+        "一滴鮮血落在木質砧板紋理上慢速擴散"
+      ],
+      "hand_objects": [
+        "頭戴式耳機",
+        "影片中母親手中的切菜刀與木砧板"
+      ],
+      "environment_and_sound": [
+        "耳機裡傳出的小孩輕微呼吸聲",
+        "切菜聲與突然中斷的安靜",
+        "窗外黃昏的橘黃光影"
+      ],
+      "site_conditions": {
+        "distance": "蘇晚近距離凝視手機螢幕；影片中鏡頭固定於廚房門口及手部特寫",
+        "posture_height": "蘇晚抱膝靠在床頭，呼吸隨鏡頭放慢",
+        "hand_tasks": "手按在耳機罩外側",
+        "ambient_sound": "耳機音軌中的呼吸聲與切菜聲"
+      },
+      "metaphor_conversion": [
+        "「切菜很快裡面藏著什麼」轉化為蘇晚瞳孔中映出的鮮血滴落砧板特寫畫面"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "聲音先行",
+        "execution": "畫面全黑10秒，僅有耳機中傳出的小孩極輕呼吸聲",
+        "landing_point": "空鏡/黑屏"
+      },
+      {
+        "method": "表演微表情",
+        "execution": "蘇晚看到血滴砧板時，眼睫毛微抖，呼吸節奏明顯放慢",
+        "landing_point": "特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "信息落差最大處",
+      "climax_target": "「那個小男孩的眼神太具體了... 摻雜著恐懼和理解的注視。」",
+      "observation_window": "影片中小男孩定格注視母親手部血跡與眼神交會的3秒特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL06",
+        "literal": "安慰孩子自己沒事，催促洗手準備用餐",
+        "intent": "掩飾內心巨大悲痛與婚姻破裂的麻木，維系表面的母子秩序",
+        "relationship": "保護並疏離著年幼的兒子"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇晚",
+        "current_task": "專注觀看影片，從好奇轉為震撼共情",
+        "starting_state": "靠在床頭微弱檯燈下的放鬆起態",
+        "trigger": "聽到耳機呼吸聲與看到切菜切傷手指",
+        "visible_change": "身體前傾，雙唇微張，目光鎖定螢幕不眨眼",
+        "end_state": "怔住，眼神中流露恍然大悟的波瀾"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜房間 / 影片中為黃昏廚房",
+      "named_light_sources": "蘇晚房內小檯燈與影片中橘黃落日夕陽光",
+      "key_light_side": "蘇晚正面螢幕光與右側檯燈暖光",
+      "key_to_fill_ratio": "明確（中間調，光比約 1:4）",
+      "light_change_node": "影片從黑屏漸亮為橘黃廚房"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC05_87MIN_005",
+      "source_range": "《為你上映的八十七分鐘》 第五章：赤裸的地圖",
+      "raw_excerpt": "電影進行到第二十分鐘的時候... 第三十五分鐘，電影忽然切到一個圖書館... 第四十分鐘，林默...走進閱覽室，在離那個女生幾張桌子的地方坐下來... 第六十分鐘，畫面忽然變得非常私密... 靠海的小鎮... 擦掉嘴角的麵包屑... 蘇晚的眼眶忽然熱了。"
+    },
+    "read_boundary": {
+      "what_changed": "蘇晚在第35-60分鐘的鏡頭中，明確識別出林默對自己的默默注視與對未來海邊小鎮生活的渴望，內心防線徹底失守（關係與情緒轉變）。",
+      "information_gap": {
+        "audience_knows": "林默將自己對蘇晚的偷看、遺留書籍的藉口及海邊小鎮的妄想全盤托出。",
+        "character_knows": {
+          "蘇晚": "完全讀懂林默赤裸的告白，眼眶發熱落淚。",
+          "林默": "（在影片中）呈現自己最赤裸的視角。"
+        },
+        "reveal_window": "揭秘"
+      },
+      "narrative_perspective": {
+        "type": "第一人稱",
+        "visual_marker": "鏡頭模擬林默的主觀視點（POV），凝視蘇晚在圖書館的側影與海邊幻想。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "影片中的林默視角",
+          "receiver": "圖書館中的蘇晚角色",
+          "action": "在隔著數張桌子的位置坐下，鏡頭默默記錄蘇晚翻頁與側影",
+          "result": "蘇晚在螢幕前認出自己的工作場景與過往細節",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "幻想畫面中的男主角（林默）",
+          "receiver": "幻想畫面中的女主角（蘇晚）",
+          "action": "在海邊小鎮麵包店前伸指擦拭對方嘴角的麵包屑",
+          "result": "女主角笑著回應「你很煩」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL07",
+          "speaker": "幻想男主角（林默）",
+          "quote": "你覺得這個麵包會不會太硬",
+          "voice_source": "設備發聲",
+          "speech_tone": "日常、溫柔、微小的碎碎念"
+        },
+        {
+          "dialogue_id": "DL08",
+          "speaker": "幻想女主角（蘇晚）",
+          "quote": "不會啦你每次都問這個",
+          "voice_source": "設備發聲",
+          "speech_tone": "親暱、無奈、帶笑意的嗔怪"
+        },
+        {
+          "dialogue_id": "DL09",
+          "speaker": "幻想女主角（蘇晚）",
+          "quote": "你很煩",
+          "voice_source": "設備發聲",
+          "speech_tone": "甜蜜、放鬆的笑罵"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "閱覽室桌上遺留的舊書",
+        "海邊小鎮明亮的陽光與烘焙麵包的金色光澤",
+        "指尖輕輕拭過嘴角的物理動作",
+        "蘇晚眼角滑落的一滴眼淚"
+      ],
+      "hand_objects": [
+        "紙包麵包",
+        "閱覽室木桌上的舊書"
+      ],
+      "environment_and_sound": [
+        "海浪拍打沙灘的清脆背景音",
+        "海邊小鎮微風吹過木窗的聲音",
+        "蘇晚房間內極度安靜的呼吸起伏"
+      ],
+      "site_conditions": {
+        "distance": "圖書館鏡頭保持中遠景距離注視；海邊麵包店鏡頭為親密的雙人中近景",
+        "posture_height": "海邊兩人並肩而立，男主角微微俯身擦拭",
+        "hand_tasks": "伸指擦拭嘴角麵包屑",
+        "ambient_sound": "溫暖的海浪聲與環境輕柔聲響"
+      },
+      "metaphor_conversion": [
+        "「赤裸的地圖」轉化為鏡頭中相繼出現的舊書、鎖住的門縫、手部特寫等痕跡物件"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "視點轉移",
+        "execution": "主觀視點鏡頭長時間停留在蘇晚看書的側影、手腕與髮絲上",
+        "landing_point": "特寫/主觀POV"
+      },
+      {
+        "method": "環境投影",
+        "execution": "第六十分鐘海邊小鎮過過飽和的金黃陽光與清亮海浪，投影林默內心極致的溫暖渴望",
+        "landing_point": "全景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "「男人幫女人擦掉嘴角的麵包屑，女人笑著說「你很煩」。蘇晚的眼眶忽然熱了。」",
+      "observation_window": "指尖擦過嘴角的特寫與蘇晚在螢幕前眼眶發熱落淚的雙向觀察"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL07",
+        "literal": "詢問麵包口感是否過硬",
+        "intent": "藉由瑣碎廢話確認彼此的存在與生活連結",
+        "relationship": "極度親密、老夫老妻般的安心關係"
+      },
+      {
+        "dialogue_id": "DL08",
+        "literal": "指出對方每次都問同一個問題",
+        "intent": "包容並享受這種重複的日常互動",
+        "relationship": "深厚默契與習慣"
+      },
+      {
+        "dialogue_id": "DL09",
+        "literal": "笑罵對方煩人",
+        "intent": "表達幸福與被寵溺的撒嬌",
+        "relationship": "毫無防備的親密愛情"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇晚",
+        "current_task": "承受林默影片中的情感衝擊，無法壓抑感動",
+        "starting_state": "凝視螢幕的平靜態",
+        "trigger": "看到擦麵包屑與海邊幻想畫面",
+        "visible_change": "眼睫毛抖動，眼眶瞬間充血發紅，一滴眼淚劃過臉頰",
+        "end_state": "抬手用手指抹去淚水，嘴角微微上揚"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "影片中為晴朗海邊黃昏/上午",
+      "named_light_sources": "海邊高溫暖陽光與清澈海面反射光",
+      "key_light_side": "兩主角正面金黃受光",
+      "key_to_fill_ratio": "柔和（高調 high-key，光比約 1:2）",
+      "light_change_node": "切入海邊小鎮時畫面明度大幅提升"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC06_87MIN_006",
+      "source_range": "《為你上映的八十七分鐘》 第六章：無法口述的那一段",
+      "raw_excerpt": "第八十分鐘，電影進入最後一段。畫面忽然安靜下來... 只有海浪的聲音。鏡頭拍一個男人坐在岸邊... 男人開口了：「我知道這很自私... 我憑什麼佔用妳八十七分鐘... 我把這些東西放進電影裡。如果妳看了，妳就知道了... 至少我拍完了。」蘇晚的眼淚掉了下來。"
+    },
+    "read_boundary": {
+      "what_changed": "林默在影片第八十分鐘進行最終聲音告白，蘇晚徹底理解87分鐘影片的真諦與無臉鏡頭的深情，眼淚流下（情緒與資訊轉變）。",
+      "information_gap": {
+        "audience_knows": "影片87分鐘是林默將心臟剝開的唯一表達方式；影片完結即銷毀。",
+        "character_knows": {
+          "蘇晚": "完全接收林默的告白，明白自己正是那個被深切注視的人。",
+          "林默": "（聲源中）完成自己所有想說的告白。"
+        },
+        "reveal_window": "揭秘"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "海浪岸邊男人背影全景與蘇晚在暗房流淚特寫的交錯。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "影片中的男人（林默配音）",
+          "receiver": "海岸/蘇晚",
+          "action": "坐在海岸邊看著遠方，以微小斷續的聲音進行自言自語告白",
+          "result": "聲音透過耳機精確傳達至蘇晚耳中",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "蘇晚",
+          "receiver": "自我",
+          "action": "聽著獨白，眼淚持續流下",
+          "result": "心靈被完全擊中與洗滌",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL10",
+          "speaker": "林默（影片配音/獨白）",
+          "quote": "我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。",
+          "voice_source": "設備發聲",
+          "speech_tone": "低微、自嘲、斷斷續續、沙啞"
+        },
+        {
+          "dialogue_id": "DL11",
+          "speaker": "林默（影片配音/獨白）",
+          "quote": "但我想不到別的方式了。我沒辦法直接跟妳說這些話。我試過，每次話到嘴邊就變成別的東西。所以我把這些東西放進電影裡。如果妳看了，妳就知道了。如果妳不看，那也沒關係。至少我拍完了。",
+          "voice_source": "設備發聲",
+          "speech_tone": "坦然、平靜、釋懷、帶著壓抑的深情"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "海浪一次次拍打海岸礁石湧起白沫",
+        "海岸邊男人孤單的背影與微微低垂的頭部",
+        "蘇晚臉頰上連續滑落的淚痕"
+      ],
+      "hand_objects": [
+        "蘇晚緊握在胸前的耳機線/手機"
+      ],
+      "environment_and_sound": [
+        "無配樂，僅有沉重規律的海浪自然聲響",
+        "低微沙啞的人聲獨白"
+      ],
+      "site_conditions": {
+        "distance": "海岸鏡頭為大全景背影；蘇晚鏡頭為極近特寫",
+        "posture_height": "男人孤單屈膝坐在岸邊礁石上",
+        "hand_tasks": "手自然搭在膝蓋上",
+        "ambient_sound": "純粹的海浪潮汐聲"
+      },
+      "metaphor_conversion": [
+        "「把心臟剝開放進電影裡」轉化為海岸邊男人的背影在無邊海浪聲中的孤獨站立"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "環境投影",
+        "execution": "遼闊孤寂的海岸與重複拍打的海浪，完全承載林默無法口述的沉重情感",
+        "landing_point": "大全景"
+      },
+      {
+        "method": "表演微表情",
+        "execution": "蘇晚抿緊雙唇不發出一絲聲音，任由眼淚不斷溢出眼眶",
+        "landing_point": "特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "戲眼",
+      "climax_target": "「如果妳看了，妳就知道了。如果妳不看，那也沒關係。至少我拍完了。」",
+      "observation_window": "海浪聲中男人背影微動與蘇晚眼淚大顆滴落的雙重凝視5秒"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL10",
+        "literal": "承認要求對方觀看87分鐘作品是自私的行為",
+        "intent": "表達對蘇晚時間與生命價值的極度尊重與不安",
+        "relationship": "卑微而珍視的傾慕"
+      },
+      {
+        "dialogue_id": "DL11",
+        "literal": "說明自己無法言語溝通，故將心意託付給電影，看完與否皆已滿足",
+        "intent": "完成最赤裸的情感告白與自我交付，不施加道德勒索",
+        "relationship": "無條件的奉獻與告白"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇晚",
+        "current_task": "傾聽林默最後的獨白，任由情感崩潰流露",
+        "starting_state": "眼眶發紅起態",
+        "trigger": "聽到「至少我拍完了」",
+        "visible_change": "胸口劇烈起伏一下，雙眼閉上數秒，淚水大顆無聲滑落",
+        "end_state": "睜開眼，瞳孔清亮透明，帶著決心"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "影片中為陰天/黃昏海岸",
+      "named_light_sources": "海面漫反射冷灰天光",
+      "key_light_side": "男人背影輪廓受光",
+      "key_to_fill_ratio": "明確（中間調，光比約 1:4）",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC07_87MIN_007",
+      "source_range": "《為你上映的八十七分鐘》 第七章：第八十七分鐘",
+      "raw_excerpt": "電影結束了... 螢幕上出現一行字：「這部片不會被保存。播放完畢後自動銷毀。」... 蘇晚拿起手機，打開跟林默的對話... 只傳了一句：「我看完了。」過了很久，林默回：「嗯。」又補了一句：「謝謝。」... 蘇晚最後只回：「明天中午，圖書館見。」林默回：「好。」"
+    },
+    "read_boundary": {
+      "what_changed": "影片完成自動銷毀，蘇晚傳送「我看完了」，林默道謝，雙方約定次日中午圖書館見面（決定與關係轉變）。",
+      "information_gap": {
+        "audience_knows": "影片已消失，但「我看完了」四個字的重量超越一切情話。",
+        "character_knows": {
+          "蘇晚": "決定主動發出見面邀請，跨出雙方關係的關鍵一步。",
+          "林默": "收到四個字後內心獲得巨大的釋懷與震動。"
+        },
+        "reveal_window": "代入"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "黑屏螢幕上的自動銷毀文字與手機對話框的簡短文字互動。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "影片系統",
+          "receiver": "蘇晚螢幕",
+          "action": "顯示「這部片不會被保存。播放完畢後自動銷毀。」並淡出黑屏",
+          "result": "影片檔案完全銷毀",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "蘇晚",
+          "receiver": "林默手機對話框",
+          "action": "打字並發送「我看完了。」與「明天中午，圖書館見。」",
+          "result": "林默回覆「嗯。」「謝謝。」與「好。」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL12",
+          "speaker": "蘇晚",
+          "quote": "我看完了。",
+          "voice_source": "設備發聲",
+          "speech_tone": "鄭重、簡短、極具重量"
+        },
+        {
+          "dialogue_id": "DL13",
+          "speaker": "林默",
+          "quote": "嗯。",
+          "voice_source": "設備發聲",
+          "speech_tone": "克制、震動"
+        },
+        {
+          "dialogue_id": "DL14",
+          "speaker": "林默",
+          "quote": "謝謝。",
+          "voice_source": "設備發聲",
+          "speech_tone": "誠摯、釋懷"
+        },
+        {
+          "dialogue_id": "DL15",
+          "speaker": "蘇晚",
+          "quote": "明天中午，圖書館見。",
+          "voice_source": "設備發聲",
+          "speech_tone": "主動、期待、溫柔"
+        },
+        {
+          "dialogue_id": "DL16",
+          "speaker": "林默",
+          "quote": "好。",
+          "voice_source": "設備發聲",
+          "speech_tone": "毫不猶豫、肯定"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "黑色螢幕上漸隐的白字「播放完畢後自動銷毀」",
+        "蘇晚打字時手指在鍵盤上的幾度刪改",
+        "綠色對話氣泡送出與螢幕亮光的微弱震動"
+      ],
+      "hand_objects": [
+        "智慧型手機"
+      ],
+      "environment_and_sound": [
+        "房間檯燈下安靜的氛圍",
+        "手機打字音效與傳送成功提示聲"
+      ],
+      "site_conditions": {
+        "distance": "特寫蘇晚手中的手機螢幕與臉部光影",
+        "posture_height": "蘇晚直起腰坐在椅子上",
+        "hand_tasks": "雙手大拇指打字",
+        "ambient_sound": "深夜安靜的房間氣息"
+      },
+      "metaphor_conversion": [
+        "「一封讀完就燒掉的信」轉化為螢幕白字淡出後徹底漆黑的螢幕反光"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "特寫對話框中「我看完了。」四個字，旁邊顯示「送達/已讀」",
+        "landing_point": "特寫"
+      },
+      {
+        "method": "表演微表情",
+        "execution": "蘇晚看著「謝謝」二字時，嘴角微微笑開，眼中帶著濕潤的光",
+        "landing_point": "特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "「明天中午，圖書館見。」「好。」",
+      "observation_window": "對話框中這兩行字定格出現，象徵雙方現實交集的開始"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL12",
+        "literal": "告知對方自己已將87分鐘影片完全看完",
+        "intent": "宣告自己完整接收並珍惜對方獻出的87分鐘生命與心意",
+        "relationship": "深刻的理解與接納"
+      },
+      {
+        "dialogue_id": "DL13",
+        "literal": "應答知曉",
+        "intent": "緊繃神經瞬間鬆弛的深呼吸",
+        "relationship": "無聲的震動"
+      },
+      {
+        "dialogue_id": "DL14",
+        "literal": "表達感謝",
+        "intent": "感謝對方給予珍貴的注意力與生命時間",
+        "relationship": "真摯的感恩"
+      },
+      {
+        "dialogue_id": "DL15",
+        "literal": "約定次日中午在圖書館見面",
+        "intent": "將虛擬影片中的情感轉化為現實線下的面對面接觸",
+        "relationship": "主動推進關係"
+      },
+      {
+        "dialogue_id": "DL16",
+        "literal": "答應見面",
+        "intent": "欣然接受並期待見面",
+        "relationship": "雙向奔赴的確定"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇晚",
+        "current_task": "打字傳送回應，主動發起現實見面約定",
+        "starting_state": "看著黑屏失神的起態",
+        "trigger": "螢幕出現自動銷毀提示",
+        "visible_change": "拿起手機，手指快速打字又刪除，最終定格輸入並按下傳送，看完林默回覆後露出釋懷微笑",
+        "end_state": "將手機貼在胸前，看向窗外"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜，室內",
+      "named_light_sources": "小檯燈與手機螢幕白光",
+      "key_light_side": "正面螢幕光",
+      "key_to_fill_ratio": "明確（中間調，光比約 1:4）",
+      "light_change_node": "影片銷毀後螢幕黑屏，僅留檯燈暖光"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC08_87MIN_008",
+      "source_range": "《為力上映的八十七分鐘》 第八章：尾聲——銷毀之後",
+      "raw_excerpt": "第二天中午，蘇晚坐在閱覽室最角落的位置... 林默走進來... 蘇晚先開口：「那個儲藏室，是真的嗎？」... 「那個靠海的小鎮，你想去嗎？」林默看著她，很久才說：「想。但一個人去沒有意義。」... 「因為這次，我想拍我們兩個人。」蘇晚把手伸過去，放在林默的手旁邊。沒有握住，只是放著。"
+    },
+    "read_boundary": {
+      "what_changed": "林默與蘇晚在圖書館角落坦白對話，林默承諾下一部90分鐘影片將拍攝二人，蘇晚主動將手伸至林默手邊，兩人關係正式建立（關係、位置與決定轉變）。",
+      "information_gap": {
+        "audience_knows": "這部銷毀的影片成為兩人關係的新起點；未來將是兩人的共同上映。",
+        "character_knows": {
+          "林默": "卸下原本緊繃防備的狀態，獲得坦然與放鬆的微笑。",
+          "蘇晚": "明確表達希望再次觀看，並用肢體動作給予回應。"
+        },
+        "reveal_window": "揭秘"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知",
+        "visual_marker": "圖書館閱覽室角落陽光灑落木桌，雙人中景與手部觸碰特寫。"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "林默",
+          "receiver": "閱覽室/蘇晚",
+          "action": "走入閱覽室角落，在蘇晚對面坐下",
+          "result": "兩人面對面坐定",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "蘇晚",
+          "receiver": "桌上的書/林默的手",
+          "action": "將桌上的書推到一邊，把手伸過去放在林默手旁邊",
+          "result": "林默將自己的手移過去輕輕碰觸",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL17",
+          "speaker": "蘇晚",
+          "quote": "那個儲藏室，是真的嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "柔和、確認、探尋"
+        },
+        {
+          "dialogue_id": "DL18",
+          "speaker": "林默",
+          "quote": "真的。",
+          "voice_source": "畫內",
+          "speech_tone": "坦然、點頭"
+        },
+        {
+          "dialogue_id": "DL19",
+          "speaker": "蘇晚",
+          "quote": "你媽後來怎麼了？",
+          "voice_source": "畫內",
+          "speech_tone": "關切"
+        },
+        {
+          "dialogue_id": "DL20",
+          "speaker": "林默",
+          "quote": "她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
+          "voice_source": "畫內",
+          "speech_tone": "平靜述說回憶"
+        },
+        {
+          "dialogue_id": "DL21",
+          "speaker": "蘇晚",
+          "quote": "我也記得。我記得那個畫面，雖然我沒有看過。",
+          "voice_source": "畫內",
+          "speech_tone": "共情、深刻"
+        },
+        {
+          "dialogue_id": "DL22",
+          "speaker": "蘇晚",
+          "quote": "那個靠海的小鎮，你想去嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "試探、期待"
+        },
+        {
+          "dialogue_id": "DL23",
+          "speaker": "林默",
+          "quote": "想。但一個人去沒有意義。",
+          "voice_source": "畫內",
+          "speech_tone": "深情、真摯"
+        },
+        {
+          "dialogue_id": "DL24",
+          "speaker": "蘇晚",
+          "quote": "那部片銷毀了？",
+          "voice_source": "畫內",
+          "speech_tone": "輕聲追問"
+        },
+        {
+          "dialogue_id": "DL25",
+          "speaker": "林默",
+          "quote": "對。",
+          "voice_source": "畫內",
+          "speech_tone": "肯定"
+        },
+        {
+          "dialogue_id": "DL26",
+          "speaker": "蘇晚",
+          "quote": "你會再拍一部嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "期待"
+        },
+        {
+          "dialogue_id": "DL27",
+          "speaker": "林默",
+          "quote": "不知道。也許會，也許不會。",
+          "voice_source": "畫內",
+          "speech_tone": "思考"
+        },
+        {
+          "dialogue_id": "DL28",
+          "speaker": "蘇晚",
+          "quote": "為什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "好奇"
+        },
+        {
+          "dialogue_id": "DL29",
+          "speaker": "林默",
+          "quote": "因為我想說的，都說完了。",
+          "voice_source": "畫內",
+          "speech_tone": "坦然、放鬆"
+        },
+        {
+          "dialogue_id": "DL30",
+          "speaker": "蘇晚",
+          "quote": "那如果我說，我想再看一次呢？",
+          "voice_source": "畫內",
+          "speech_tone": "微笑、引導"
+        },
+        {
+          "dialogue_id": "DL31",
+          "speaker": "林默",
+          "quote": "它已經銷毀了。",
+          "voice_source": "畫內",
+          "speech_tone": "愣住"
+        },
+        {
+          "dialogue_id": "DL32",
+          "speaker": "蘇晚",
+          "quote": "我知道，所以我才問你會不會再拍一部。",
+          "voice_source": "畫內",
+          "speech_tone": "笑意明朗"
+        },
+        {
+          "dialogue_id": "DL33",
+          "speaker": "林默",
+          "quote": "好，但這次可能要九十分鐘。",
+          "voice_source": "畫內",
+          "speech_tone": "放鬆微笑"
+        },
+        {
+          "dialogue_id": "DL34",
+          "speaker": "蘇晚",
+          "quote": "為什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "追問"
+        },
+        {
+          "dialogue_id": "DL35",
+          "speaker": "林默",
+          "quote": "因為這次，我想拍我們兩個人。",
+          "voice_source": "畫內",
+          "speech_tone": "無比確定、溫柔"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "閱覽室木桌上被推開的書籍",
+        "窗外陽光傾瀉在木質桌面上的黃金光斑",
+        "蘇晚的手伸向林默手邊，林默的手微微移過輕輕碰觸"
+      ],
+      "hand_objects": [
+        "木桌上的書籍"
+      ],
+      "environment_and_sound": [
+        "閱覽室內極度安靜，偶有遠處翻書聲",
+        "窗外明亮如海邊小鎮的溫暖陽光"
+      ],
+      "site_conditions": {
+        "distance": "兩人對坐在木桌兩側，距離極近",
+        "posture_height": "雙雙坐姿，身軀前傾靠近",
+        "hand_tasks": "手在桌面上延伸並碰觸",
+        "ambient_sound": "閱覽室寧靜白噪聲"
+      },
+      "metaphor_conversion": [
+        "「像電影裡那個靠海的小鎮」轉化為窗外漫進閱覽室的燦爛金色陽光"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "蘇晚將桌上的書推開，騰出兩人手部接觸的空間",
+        "landing_point": "特寫"
+      },
+      {
+        "method": "表演微表情",
+        "execution": "林默第一次露出放鬆燦爛的微笑，眼神不再緊繃防備",
+        "landing_point": "近景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "「因為這次，我想拍我們兩個人。」「把手伸過去，放在林默的手旁邊。沒有握住，只是放著。」",
+      "observation_window": "林默說出台詞時放鬆微笑的特寫與桌面上兩隻手輕輕碰觸的3秒特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL17",
+        "literal": "詢問童年被鎖儲藏室是否為真實事件",
+        "intent": "確認並關切林默過往的創傷細節",
+        "relationship": "走入對方內心深處"
+      },
+      {
+        "dialogue_id": "DL23",
+        "literal": "表達想去海邊小鎮但一人去無意義",
+        "intent": "邀請蘇晚未來一同前往",
+        "relationship": "坦白渴望共度未來的意願"
+      },
+      {
+        "dialogue_id": "DL30",
+        "literal": "表達還想再看一次電影",
+        "intent": "暗示希望兩人關係有延續與新的可能",
+        "relationship": "主動伸出橄欖枝"
+      },
+      {
+        "dialogue_id": "DL35",
+        "literal": "承諾新電影將拍攝兩人",
+        "intent": "正式宣告兩人雙向奔赴的愛意與未來計畫",
+        "relationship": "確定戀人關係"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "林默",
+        "current_task": "回答蘇晚的提問，坦然表達對未來的渴望並答應拍攝新片",
+        "starting_state": "入座時帶有微微緊張的起態",
+        "trigger": "聽到蘇晚說「我想再看一次」",
+        "visible_change": "愣了一下後，嘴角與眼中同時浮現放鬆燦爛的笑意，肩膀徹底放鬆，將手移過去輕碰蘇晚的手",
+        "end_state": "凝視蘇晚，手部與對方的手輕輕相抵"
+      },
+      {
+        "character_name": "蘇晚",
+        "current_task": "引導林默坦白，主動推書伸出手建立接觸",
+        "starting_state": "角落座位等待起態",
+        "trigger": "聽到林默說「想拍我們兩個人」",
+        "visible_change": "把桌上的書推到一邊，伸出右手放在林默手旁，目光溫柔注視對方",
+        "end_state": "嘴角帶笑，手與林默的手靜靜相抵"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "第二天中午，晴天",
+      "named_light_sources": "閱覽室大窗傾瀉的金色陽光",
+      "key_light_side": "兩人正面與手部暖金受光",
+      "key_to_fill_ratio": "柔和（高調 high-key，光比約 1:2）",
+      "light_change_node": "全場維持溫暖金黃光線"
+    }
+  }
+]

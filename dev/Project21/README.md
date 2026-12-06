@@ -206,14 +206,14 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story8\noise_alliance_
 ```
 
 ```
-node workspace/tools/set_durations_from_dialog.mjs .\test_story8\noise_alliance_stage2_full_disney3d.json
+node workspace/tools/set_durations_from_dialog.mjs .\test_story9\for_you_87_minutes_stage2_prompts.json
 
-node workspace/tools/generate_refs_from_json.mjs --json .\test_story8\noise_alliance_stage2_full_disney3d.json --output .\test_story8\output\noise_alliance_stage2_full_disney3d\refs
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\for_you_87_minutes_stage2_prompts.json --output .\test_story9\output\for_you_87_minutes_stage2_prompts\refs
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story8\noise_alliance_stage2_full_disney3d.json --output .\test_story8\output\noise_alliance_stage2_full_disney3d\video --mode r2v --seed 100 --seed 100 --width 416 --height 736 --no-turbo --force
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\for_you_87_minutes_stage2_prompts.json --output .\test_story9\output\for_you_87_minutes_stage2_prompts\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
 
-node workspace/tools/download_videos_from_json.mjs --jobs .\test_story8\output\noise_alliance_stage2_full_disney3d\video\render_jobs.json --output .\test_story8\output\noise_alliance_stage2_full_disney3d\video
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\for_you_87_minutes_stage2_prompts\video\render_jobs.json --output .\test_story9\output\for_you_87_minutes_stage2_prompts\video
 
-node workspace/tools/concat_videos_from_report.mjs .\test_story8\output\noise_alliance_stage2_full_disney3d\video\render_jobs.json
+node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\for_you_87_minutes_stage2_prompts\video\render_jobs.json
 
 ```
