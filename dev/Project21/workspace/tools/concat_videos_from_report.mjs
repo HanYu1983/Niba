@@ -9,13 +9,20 @@
  * creation time (`<id>` or `<id>_...` / `<id>-...`), then takes the newest video file inside it.
  * Order comes from the jobs' shots[] array (the order the jobs were submitted).
  * Stream copy is the default; --reencode forces H.264/AAC when a join drifts.
+ *
+ * Every selected clip is probed for its real duration. Dialog timing is built from those
+ * durations, so each shot's subtitle starts and ends exactly on its clip. A simple YouTube
+ * SRT (`<out>.<lang>.srt`) is written next to the merged video by default; --srt <file>
+ * changes the path, --lang changes the tag, --max-line sets wrap width, and --no-srt
+ * disables it. Skipped clips never consume subtitle time.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
 
-import { boolArg, parseArgs, usage } from "../lib/args.mjs";
+import { boolArg, numArg, parseArgs, usage } from "../lib/args.mjs";
 import { created, newestOwnedFolder } from "../lib/folders.mjs";
-import { concat } from "../lib/media.mjs";
+import { concat, probe } from "../lib/media.mjs";
+import { toSrt } from "../lib/subtitle.mjs";
 
 const VIDEO_RE = /\.(mp4|webm|mov|mkv)$/i;
 const args = parseArgs();
@@ -23,7 +30,7 @@ const args = parseArgs();
 const jobsArg = args.jobs ?? args.json ?? args.report ?? args._[0];
 if (!jobsArg || jobsArg === true) {
   usage("missing --jobs <render_jobs.json>", [
-    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode]"
+    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode] [--srt <file>|--no-srt]"
   ]);
 }
 
@@ -46,6 +53,41 @@ const outputRoot = rootArg && rootArg !== true ? resolve(String(rootArg)) : reso
 const out = resolve(String(args.out ?? resolve(outputRoot, "merged.mp4")));
 const reencode = boolArg(args, "reencode", false);
 const dryRun = boolArg(args, "dry-run", false);
+
+const lang = String(args.lang ?? "zh-Hant");
+const writeSrt = boolArg(args, "srt", true);
+const maxLine = numArg(args, "max-line", 20);
+const srtArg = args.srt && args.srt !== true && !["false", "0", "no", "off"].includes(String(args.srt).toLowerCase())
+  ? resolve(String(args.srt))
+  : null;
+let srtFile = srtArg ?? resolve(dirname(out), `${basename(out, extname(out))}.${lang}.srt`);
+if (!/\.srt$/i.test(srtFile)) srtFile += ".srt";
+
+// Jobs only carry prompts; the authored dialog lives in the story JSON recorded by
+// generate_videos_from_json.mjs. Fall back to per-shot dialog if a newer jobs file has it.
+const storyShots = new Map();
+let storyFile = null;
+if (jobs.json && jobs.json !== true) {
+  const candidate = resolve(dirname(jobsFile), String(jobs.json));
+  if (existsSync(candidate)) {
+    try {
+      const story = JSON.parse(readFileSync(candidate, "utf8"));
+      for (const s of story?.shots ?? []) if (s?.id) storyShots.set(String(s.id), s);
+      storyFile = candidate;
+    } catch (e) {
+      console.error(`warning: cannot read story ${candidate}: ${e.message}`);
+    }
+  } else {
+    console.error(`warning: story file not found: ${candidate}`);
+  }
+}
+
+function dialogFor(shot) {
+  const own = shot?.dialog;
+  if (own !== undefined && own !== null && String(own).trim()) return String(own).trim();
+  const s = storyShots.get(String(shot?.id));
+  return s?.dialog !== undefined && s?.dialog !== null ? String(s.dialog).trim() : "";
+}
 
 let shots = jobs.shots;
 if (args.from && args.from !== true) {
@@ -102,8 +144,43 @@ for (const shot of shots) {
     skipped.push({ id, reason: "no video file in newest folder", dir });
     continue;
   }
-  clips.push({ id, dir, file });
+  clips.push({ id, dir, file, shot });
 }
+
+/* ------------------------------------------- real durations -> subtitle timeline */
+
+let actualTotal = 0;
+let probeFallbacks = 0;
+for (const clip of clips) {
+  const info = probe(clip.file);
+  const actual = Number(info.duration_sec);
+  if (Number.isFinite(actual) && actual > 0) {
+    clip.duration = actual;
+    clip.duration_source = "actual";
+  } else {
+    const planned = Number(clip.shot?.duration_sec ?? clip.shot?.duration);
+    clip.duration = Number.isFinite(planned) && planned > 0 ? planned : 0;
+    clip.duration_source = clip.duration ? "planned-fallback" : "unknown";
+    probeFallbacks++;
+    console.error(
+      `warning: cannot probe ${clip.file}; ` +
+        (clip.duration ? `using planned ${clip.duration}s` : "subtitle timing may be wrong")
+    );
+  }
+  actualTotal += clip.duration;
+}
+
+const cues = [];
+let cueAt = 0;
+for (const clip of clips) {
+  const start = cueAt;
+  cueAt += clip.duration;
+  const text = dialogFor(clip.shot);
+  if (!text) continue;
+  cues.push({ seg: clip.id, start, end: start + clip.duration, text });
+}
+
+const srt = writeSrt && cues.length ? toSrt(cues, { maxLine }) : null;
 
 console.log(
   JSON.stringify(
@@ -115,9 +192,13 @@ console.log(
       skipped: skipped.length,
       mode: reencode ? "reencode" : "copy",
       total_mb: Number((clips.reduce((n, c) => n + statSync(c.file).size, 0) / 1048576).toFixed(1)),
+      actual_duration_sec: Number(actualTotal.toFixed(3)),
+      cues: cues.length,
+      probe_fallbacks: probeFallbacks,
+      story: storyFile,
       first: clips[0]?.id ?? null,
       last: clips.at(-1)?.id ?? null,
-      ...(dryRun ? { dry_run: true } : {})
+      ...(dryRun ? { dry_run: true, srt: null } : { srt: srt ? srtFile : null })
     },
     null,
     2
@@ -129,16 +210,24 @@ if (!clips.length) {
   process.exitCode = 2;
 } else if (dryRun) {
   for (const c of clips) console.log(`${c.id} -> ${c.dir} -> ${c.file}`);
-  process.exitCode = skipped.length ? 1 : 0;
+  process.exitCode = skipped.length || probeFallbacks ? 1 : 0;
 } else {
   const list = resolve(dirname(out), `${basename(out, extname(out))}_concat.txt`);
   const info = concat({ files: clips.map((c) => c.file), out, listFile: list, reencode });
+
+  if (srt) {
+    mkdirSync(dirname(srtFile), { recursive: true });
+    writeFileSync(srtFile, srt, "utf8");
+  }
 
   console.log(
     JSON.stringify(
       {
         output: out,
         list,
+        srt: srt ? srtFile : null,
+        cues: cues.length,
+        clips_duration_sec: Number(actualTotal.toFixed(3)),
         mb: Number((info.bytes / 1048576).toFixed(2)),
         duration_sec: info.duration_sec,
         resolution: `${info.width}x${info.height}`,
@@ -151,5 +240,5 @@ if (!clips.length) {
       2
     )
   );
-  process.exitCode = skipped.length ? 1 : 0;
+  process.exitCode = skipped.length || probeFallbacks ? 1 : 0;
 }

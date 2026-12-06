@@ -271,6 +271,11 @@ node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\v
 預設輸出 `<jobs.output>/merged.mp4`，用 ffmpeg concat demuxer 做 stream copy；
 接縫有問題時加 `--reencode`（H.264 CRF 18 + AAC 192k）。
 
+合併前會逐段 probe 實際影片長度，再用這串累計時間把 `story.json.shots[].dialog`
+寫成一個 shot 一個 cue 的 YouTube SRT（跳過的 shot 不佔時間軸）。預設寫在
+`<輸出檔名>.<lang>.srt`，`--lang` 改語言標籤（預設 `zh-Hant`）、`--srt <file>`
+指定檔名、`--no-srt` 關閉；`--max-line` 控制每行字數（預設 20）。
+
 字幕（由 `story.json.shots[].dialog` 產生，用實際片長縮放時間軸）：
 
 ```bat
