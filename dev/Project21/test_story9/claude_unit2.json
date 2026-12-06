@@ -65,7 +65,7 @@
     {
       "id": "shot_01",
       "prompt": "Slow dolly-in through a hushed old library reading room at lunch break, golden afternoon sunlight pouring from high windows, dust motes floating, tall wooden bookshelves, other staff quietly leaving for lunch, a rolling book cart in the aisle, a wall clock showing around noon. The camera glides past empty tables toward the farthest corner, where a quiet slender woman with straight shoulder-length black hair tucked behind one ear, pale gentle face, sage-green cardigan over a white blouse and a staff lanyard sits completely alone. She says nothing; her fingertips gently stroke the edge of a worn, yellowed old book, her eyes moving slowly over the faded text. Soft warm lighting, calm and still mood. No subtitles, no captions. Audio: soft turning of a page, steady white-noise room tone filling the background, no music, no voices.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_su_library"
@@ -74,7 +74,7 @@
     {
       "id": "shot_02",
       "prompt": "Memory scene, medium two-shot with a slightly faded warm color grade, in a hushed old library reading room with tall wooden bookshelves and golden afternoon light from high windows. A tired man with messy short black hair and a dark gray hoodie stands two tables away from a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan, who sits at a corner table with a yellowed old book. He holds a sleek tablet showing a digital book and gestures toward it with a hesitant, questioning tilt of his head, without speaking. She lifts her head slightly, a faint pale light in her eyes, and says softly in Mandarin: \"電子版沒有味道。\". Then she lowers her head and returns to her book, her breath calm. He stays still for a moment, as if the sentence has been carved into him. Visual effect: a faint soft glow lingers around her face as she speaks, to mark the line as a memory he will keep for years. No subtitles, no captions. Audio: her soft low voice, quiet page-turn, steady white-noise room tone.",
-      "duration": 2,
+      "duration": 6,
       "dialog": "電子版沒有味道。",
       "ref_ids": [
         "ref_linmo_library",
@@ -84,7 +84,7 @@
     {
       "id": "shot_03",
       "prompt": "Close-up of a monitor in a cramped, dim home studio at night with a small warm desk lamp at the edge of the desk, the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples half visible in the foreground, his face lit by cold blue screen light, gazing at the screen with a quiet ache. On the left of the screen is a grainy still of a quiet woman with straight shoulder-length black hair, sage-green cardigan, in side profile reading a book in a library corner. On the right a calendar app flips through months: in each month only two or three dates glow softly white, each with a tiny clock ring filled to less than a quarter to show very short contact, while every other single day carries a small red dot that pulses gently in rhythm like a heartbeat, with a faint ripple spreading from each dot, as if a slow, incurable ache. Visual effect: the pulsing red dots gradually fill the whole calendar. No subtitles, no captions. Audio: steady white-noise room tone with a very faint low heartbeat-like pulse, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night",
@@ -103,7 +103,7 @@
     {
       "id": "shot_05",
       "prompt": "Medium close-up over the shoulder of the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples, typing fast in a cramped home studio. Cold blue monitor glow and a small warm desk lamp; through the window behind him a late-summer sky time-lapses from dusk to night. The monitor shows a project file tree with files named Mother_Bleeding_1998.dat, Storage_Room_Darkness.dat and Alley_Goodbye.dat; as each file appears a small padlock icon clicks shut on it, to show these memories have never been told to anyone. Lines of dense prompt text scroll upward. His jaw is tight, his brow slightly furrowed as he recalls painful memories. At the bottom of the software a timeline bar with three segments appears, and the first segment fills slowly with warm amber light. Dark circles are visible under his eyes. No subtitles, no captions. Audio: rapid keystrokes, steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -112,7 +112,7 @@
     {
       "id": "shot_06",
       "prompt": "Memory scene in nostalgic muted colors, in the dim narrow hallway of an old apartment. A small boy about six years old with messy short black hair, big dark eyes and a faded blue striped pajama top stands holding a small toy car, warm kitchen light spilling from a doorway behind him. At the front door, a tall man in a long dark coat, seen only from behind, picks up a brown leather suitcase, opens the door to cold gray daylight, steps out without turning around, and the door closes with a heavy click. The strip of light from the door narrows and vanishes, leaving the hallway darker. The boy does not cry; the toy car slowly slips from his fingers onto the floor. Visual effect: a faint cold blue screen-flicker at the frame edges to signal this is a memory being typed into a prompt. No subtitles, no captions. Audio: the door click, the toy car dropping, steady white-noise room tone filling the background, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_child6_hall",
@@ -122,7 +122,7 @@
     {
       "id": "shot_07",
       "prompt": "Memory scene in nostalgic muted colors, close-up then medium shot in a small old apartment kitchen under a gray overcast window. A thin woman in her early 30s with shoulder-length black hair tied low and a light-gray cardigan chops vegetables on a wooden cutting board. The knife slips; she cuts her finger, and a few drops of blood fall onto the wooden board in slow motion. She does not flinch or look down; she only turns her face to the window and stares at the gray sky, completely motionless, the blood still dripping, the half-chopped vegetables beside her. Faint cold blue screen-flicker at the frame edges to mark a memory. No subtitles, no captions. Audio: a soft knife-on-board sound that stops, a quiet drip, steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_mother_kitchen"
@@ -131,7 +131,7 @@
     {
       "id": "shot_08",
       "prompt": "Memory scene in desaturated colors inside a cramped school storage room with stacked chairs, folded gym mats and dusty shelves. A thin boy about ten years old with messy short black hair, a white school shirt and navy shorts is pushed in; the door slams shut, the silhouettes of classmates' hands turn a key, a lock clicks, and laughter fades away outside. The room goes almost black, with only a thin line of light under the door. He sits down on the floor hugging his knees in the dark, breathing shallowly. Visual effect: his heartbeat is shown as a slow pulsing dark vignette closing in and releasing, and each beat makes dust in the thin line of light tremble, like someone tapping a very small drum. No subtitles, no captions. Audio: lock click and fading laughter at the start, then a low, steady, small-drum-like heartbeat over steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_child10_storage"
@@ -140,7 +140,7 @@
     {
       "id": "shot_09",
       "prompt": "Memory scene in nostalgic muted colors with warm low golden sunlight. Wide shot at a school gate in late afternoon: a thin teenage boy about fifteen with messy short black hair, white school shirt and navy trousers stands alone at the gate; across the street a teenage girl with a high ponytail, white school shirt, navy skirt and a red backpack walks away toward a narrow alley, and her back disappears around the corner. He stands motionless, hands hanging at his sides, looking at the empty alley entrance for a long moment. Cut to a bedroom at night lit by a single warm desk lamp: the same boy in a gray home t-shirt writes in a diary with a pen, then closes it and slides it into a drawer, the drawer shutting quietly as if no one will ever read it. Faint cold blue screen-flicker at the frame edges to mark a memory. No subtitles, no captions. Audio: distant school-gate ambience fading, pen scratching on paper, steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_teen15_gate",
@@ -151,7 +151,7 @@
     {
       "id": "shot_10",
       "prompt": "Medium close-up over the shoulder of the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples, typing gently in a cramped home studio at night, cold blue monitor glow and a small warm desk lamp. Through the window behind him, autumn leaves drift in the dark, with a quick time-lapse of light changing from dusk to night; his dark circles are slightly deeper. At the bottom of the software, the timeline bar's second segment fills with warm amber light. On the monitor an AI-generated preview plays: a quiet woman with straight shoulder-length black hair and a sage-green cardigan in side profile at a library corner reading a book; she looks up now and then, and a faint, pale, pure light flickers in her eyes. His expression softens, a tender and slightly aching look. No subtitles, no captions. Audio: slow soft keystrokes, steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night",
@@ -161,7 +161,7 @@
     {
       "id": "shot_11",
       "prompt": "Wide shot from behind, in a hushed old library reading room with tall wooden bookshelves and golden afternoon sunlight. A tired man with messy short black hair and a dark gray hoodie stops in the doorway, one hand pressing against his chest, his breathing tight and held. In the far corner, a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan sits reading; she lifts her head slightly, a faint pale light in her eyes, then looks down again. Visual effect: the air seems to turn into water, with rippling caustic light drifting slowly across the walls and floor, a few faint bubbles rising near him, the frame edges softly blurring, as if he is about to be drowned by his own nervousness. No subtitles, no captions. Audio: ordinary room sounds becoming muffled and underwater-like over steady white-noise room tone, a slow heartbeat, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_library",
@@ -171,7 +171,7 @@
     {
       "id": "shot_12",
       "prompt": "Close-up of a monitor in a cramped, dim home studio at night with a small warm desk lamp at the edge of the desk, the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples visible in the foreground, his lips moving silently as if reciting. On the dark screen, short chat-bubble-like text fragments appear one by one, each too small to read, and each drops like a stone into still black water, with concentric ripples slowly expanding across the screen and merging into the waveform lines of the timeline. Each ripple is distinct and lingering, to show that he remembers every single one. Outside the window, autumn rain streaks down the glass. No subtitles, no captions. Audio: soft water-drop plinks, one for each fragment, over steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -180,7 +180,7 @@
     {
       "id": "shot_13",
       "prompt": "Dreamlike wide shot on a sunlit cobblestone street of a small seaside town in the morning, pastel-colored houses, the blue sea sparkling in the background, gulls in the sky, a small bakery with a wooden sign and warm light at its door. A man in his late 20s with messy short black hair and a dark gray hoodie and a slender woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan walk out of the bakery side by side, carrying a paper bag of fresh bread, walking slowly toward the sea. The scene is bright, soft and slightly overexposed, like a daydream. Visual effect: faint cold-blue pixel shimmer at the frame edges, as if seen through a screen, and at the corner a third timeline segment glowing warm amber. No subtitles, no captions. Audio: soft ocean-like white noise filling the background, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_seaside",
@@ -200,7 +200,7 @@
     {
       "id": "shot_15",
       "prompt": "Wide shot of a cramped, dim home studio at night, winter rain streaking the window. The tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples sits alone at the desk, the warm glow of a seaside preview on the monitor falling on his face: a man and a woman walking with bread in a sunlit seaside town, the edges of the picture flickering unstably. In the software's reference panel, every reference slot is an empty dashed square, showing this future has no basis. Next to him an empty chair, a small warm desk lamp lit. His slight smile slowly fades into quiet solitude as he watches. Cold blue screen light mixed with warm amber from the preview, the rest of the room dark. No subtitles, no captions. Audio: faint soft ocean-like white noise from the preview mixed into steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night",
@@ -211,7 +211,7 @@
     {
       "id": "shot_16",
       "prompt": "Medium close-up over the shoulder of the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples in a cramped home studio at night, cold blue monitor light and a small warm desk lamp. He drags every prompt file into one master prompt box, and a very long wall of text scrolls upward. All three segments of the timeline bar are lit amber. The cursor hovers over a button labeled Generate (87 Min). He exhales slowly, calm mixed with a slight nervousness, and his right index finger presses Enter. Cut to an extreme close-up of his eyes: the cold blue screen glow reflected in his slightly trembling pupils. No subtitles, no captions. Audio: a soft click of the Enter key, steady white-noise room tone gradually quieting to near silence, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -220,7 +220,7 @@
     {
       "id": "shot_17",
       "prompt": "Medium close-up of the tired man with messy short black hair, dark gray hoodie and brainwave patches on his temples, watching a progress bar fill slowly on the monitor in a cramped home studio, the window behind him showing the first faint gray at its edge, cold blue monitor light on his face. The bar reaches 100% and the counter reads 87:00. His shoulders drop, his eyes soften with a relieved calm, a faint tired smile, as if he has given everything. Visual effect: when the bar completes, a gentle wave of soft light sweeps from the monitor across his face and the room, and tiny glimmers of the library, the childhood hallway and the seaside street flicker briefly inside the bar before fading. No subtitles, no captions. Audio: a single soft completion chime over steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
