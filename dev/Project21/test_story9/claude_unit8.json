@@ -1,0 +1,211 @@
+{
+  "references": [
+    {
+      "id": "ref_su_noon",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face, wearing a sage-green cardigan over a white blouse and a staff lanyard. She sits at the farthest corner wooden table of a hushed old library reading room at midday, bright golden noon sunlight pouring from tall high windows, floating dust motes, tall wooden bookshelves, a worn yellowed old book on the table. High-key warm lighting, cinematic realistic style."
+    },
+    {
+      "id": "ref_linmo_noon",
+      "type": "character_with_env",
+      "prompt": "A thin man in his late 20s with messy short black hair, light dark circles under his eyes, a gentle slightly nervous face, wearing a loose dark gray hoodie, in a hushed old library reading room at midday, bright golden noon sunlight pouring from tall high windows, floating dust motes, tall wooden bookshelves and long wooden reading tables. High-key warm lighting, cinematic realistic style."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Wide shot of a hushed old library reading room at midday, bright golden noon sunlight pouring from tall high windows across wooden tables, dust motes floating in the beams. In the farthest corner, a quiet slender woman with straight shoulder-length black hair tucked behind one ear, a sage-green cardigan over a white blouse and a staff lanyard sits upright at a wooden table, hands resting calmly beside a worn yellowed old book, waiting. The wooden chair across from her is empty. Her gaze is gentle and steady, turned toward the doorway. High-key warm lighting, calm and bright mood. No subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, one soft page-turn far away, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Medium shot following a thin man with messy short black hair, light dark circles and a loose dark gray hoodie as he steps through the doorway of a hushed old library reading room at midday, bright golden noon sunlight from tall high windows, dust motes floating. He pauses at the threshold, one hand tightening on the strap of his bag, his breath held, his lips pressed. He takes a breath and walks slowly between the long reading tables toward the far corner, where a woman in a sage-green cardigan sits waiting, softly out of focus ahead of him. His tension is visible but he keeps walking. High-key warm lighting. No subtitles, no captions. Audio: slow soft footsteps, steady white-noise room tone, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Medium two-shot at the farthest corner wooden table of a hushed old library reading room at midday, bright golden noon sunlight from tall high windows. A thin man with messy short black hair and a loose dark gray hoodie sits down across from a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan. Neither speaks. His hands rest stiffly on the table, his eyes lowered; she watches him gently, patient. The silence stretches between them. Visual effect: golden dust motes drift slowly in the beam of light between their faces, so slowly that the silence itself seems visible. No subtitles, no captions. Audio: a faint far-off page-turn, steady white-noise room tone, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Medium over-the-shoulder two-shot at a wooden table in a bright noon library corner, golden sunlight from tall windows. A quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan asks softly in Mandarin, with a gentle exploring tone: \"那個儲藏室，是真的嗎？\". The thin man across from her, messy short black hair, dark gray hoodie, freezes for a beat, surprised, then gives a small nod and answers in an honest, unguarded voice in Mandarin: \"真的。\". Visual effect: a thin line of pale light under a locked door flickers faintly in the dust motes between them for a moment, then fades. No subtitles, no captions. Audio: her soft voice, his low voice, steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "蘇晚：那個儲藏室，是真的嗎？ 林默：真的。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks in a concerned low murmur in Mandarin: \"你媽後來怎麼了？\". The thin man across from her with messy short black hair and a dark gray hoodie looks down at the table for a moment, then lifts his eyes and answers calmly, in a steady voice of someone who has accepted a memory, in Mandarin: \"她沒事。手指包紮一下就好了。但我一直記得那個畫面。\". Visual effect: for a split second a single faint red drop glints on the wood grain of the table between them and dissolves into the sunlight. No subtitles, no captions. Audio: her low voice, his calm voice, steady white-noise room tone, no music.",
+      "duration": 10,
+      "dialog": "蘇晚：你媽後來怎麼了？ 林默：她沒事。手指包紮一下就好了。但我一直記得那個畫面。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, bright golden noon sunlight on one side of her face in a library corner, the thin man across from her blurred in the foreground edge. She nods slowly, her eyes warm with deep empathy and acceptance, and says in a tender voice in Mandarin: \"我也記得。我記得那個畫面，雖然我沒有看過。\". The blurred man does not speak; his shoulders drop slightly. Visual effect: a soft warm halo of light grows around her as she speaks. No subtitles, no captions. Audio: her gentle voice, steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "我也記得。我記得那個畫面，雖然我沒有看過。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Medium close-up two-shot at a wooden table in a bright noon library corner. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks with a small, tentative probing tone in Mandarin: \"那個靠海的小鎮，你想去嗎？\". The thin man across from her with messy short black hair and a dark gray hoodie looks at her for a very long time without answering, his eyes unwavering and sincere, the question hanging in the air. Visual effect: faint cold-blue pixel shimmer along the edges of the sunlit window light, as if a memory of a seaside town glimmers briefly behind him. No subtitles, no captions. Audio: her soft question, then a long quiet pause over steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "那個靠海的小鎮，你想去嗎？",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Close-up of the face of a thin man with messy short black hair and light dark circles in a bright noon library corner, golden sunlight on his face, looking straight ahead at the person across from him with extreme sincerity. He says slowly and truthfully in Mandarin: \"想。但一個人去沒有意義。\". His lips tremble slightly on the last word, his eyes steady. Visual effect: the warm sunlight on his face brightens slightly as he finishes. No subtitles, no captions. Audio: his low sincere voice, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "想。但一個人去沒有意義。",
+      "ref_ids": [
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Medium close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear, sage-green cardigan, lowering her eyes to look at the wooden tabletop in a bright noon library corner. Her cheeks flush slightly, her fingers curl on the table. Visual effect: her heartbeat is shown as the wood grain of the table rippling softly outward in rhythm with a loud, slow thump, and tiny dust motes in the sunbeam jump with each beat, as if the beat were loud enough for the man across from her to hear. The thin man, out of focus in the foreground edge, shifts slightly but does not speak. No subtitles, no captions. Audio: a clearly audible, loud heartbeat over steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan lifts her head and asks softly in Mandarin: \"那部片銷毀了？\". The thin man with messy short black hair and dark gray hoodie answers simply, in Mandarin: \"對。\". She considers him for a moment and asks, in a curious, careful voice in Mandarin: \"你會再拍一部嗎？\". No subtitles, no captions. Audio: their soft quiet voices, steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "蘇晚：那部片銷毀了？ 林默：對。 蘇晚：你會再拍一部嗎？",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face. He tilts his head and thinks, his gaze drifting briefly toward the tall sunlit window, then comes back with an easy, honest look. He says in Mandarin in a relaxed, uncertain tone: \"不知道。也許會，也許不會。\". No subtitles, no captions. Audio: his quiet voice, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "不知道。也許會，也許不會。",
+      "ref_ids": [
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan asks gently in Mandarin: \"為什麼？\". The thin man across from her with messy short black hair and a dark gray hoodie smiles faintly and answers with a settled, peaceful voice in Mandarin: \"因為我想說的，都說完了。\". Visual effect: a soft glow of warm light settles over his shoulders, as if a weight has just been lifted. No subtitles, no captions. Audio: her soft voice, his peaceful voice, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "蘇晚：為什麼？ 林默：因為我想說的，都說完了。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear in a bright noon library corner, golden sunlight on her face, looking at the man across from her with quiet wonder. Visual effect: a faint translucent ghost image of the same man from earlier, hunched, tense, shoulders raised, poised as if ready to bolt from the chair, overlays his current relaxed posture and slowly dissolves, leaving only the calm man in warm sunlight. An off-screen inner-monologue voice-over, soft and observing with her lips not moving, speaks in Mandarin: \"他跟以前不一樣了。還是緊張，但多了一種，我已經把該給的都給了的坦然。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, no music.",
+      "duration": 9,
+      "dialog": "他跟以前不一樣了。還是緊張，但多了一種，我已經把該給的都給了的坦然。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan tilts her head with a small encouraging smile and asks in Mandarin: \"那如果我說，我想再看一次呢？\". The thin man across from her with messy short black hair and a dark gray hoodie is stunned, his eyes widening, and says in a half-disbelieving voice in Mandarin: \"它已經銷毀了。\". No subtitles, no captions. Audio: her warm voice, his startled voice, steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "蘇晚：那如果我說，我想再看一次呢？ 林默：它已經銷毀了。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan in a bright noon library corner, golden sunlight, a knowing, warm smile on her face. She says gently in Mandarin: \"我知道，所以我才問你會不會再拍一部。\". The blurred man across from her in the foreground edge begins to understand, the corner of his mouth starting to lift. No subtitles, no captions. Audio: her warm voice, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "我知道，所以我才問你會不會再拍一部。",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face. All the tension in his face melts, and he breaks into a wide, relaxed, warm laugh for the first time, his eyes crinkled and full of tenderness and hope. He says in a light, warm voice in Mandarin: \"好，但這次可能要九十分鐘。\". The woman across from him, partly in frame, tilts her head and asks softly in Mandarin: \"為什麼？\". Visual effect: the golden light around him brightens and softens into a gentle bloom. No subtitles, no captions. Audio: his warm laugh and voice, her soft voice, steady white-noise room tone, no music.",
+      "duration": 8,
+      "dialog": "林默：好，但這次可能要九十分鐘。 蘇晚：為什麼？",
+      "ref_ids": [
+        "ref_linmo_noon",
+        "ref_su_noon"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face, looking straight at the woman across from him with a loving, steady expression. He says in a warm, certain voice in Mandarin: \"因為這次，我想拍我們兩個人。\". Visual effect: golden dust motes gather and shimmer around him like sun on sea water, a faint reflection of a sunlit seaside street glimmering in the light. No subtitles, no captions. Audio: his warm voice, steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "因為這次，我想拍我們兩個人。",
+      "ref_ids": [
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "Medium shot of a wooden table in a bright noon library corner, golden sunlight from tall high windows. A quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan smiles sweetly, without hesitation. She pushes the worn yellowed old book on the table to one side, then slides her right hand across the wood and rests it flat beside the man's hand, not holding it, only resting. The thin man in a dark gray hoodie looks down at the hand beside his, his breath catching, his eyes softening. Warm high-key lighting. No subtitles, no captions. Audio: the soft scrape of the book on wood, steady white-noise room tone, no voices, no music.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_19",
+      "prompt": "Extreme close-up on a wooden library table, golden noon sunlight falling across two hands. A man's hand in a dark gray hoodie sleeve slowly moves across the wood and gently touches the back of a woman's hand, cardigan-green sleeve at the frame edge, fingertip to skin, just a light touch. Sunlight glows on their hands, dust motes drifting. Visual effect: a soft ripple of warm light spreads outward from the point of contact across the wood grain. No faces, no subtitles, no captions. Audio: a faint quiet page-turn, continuous steady white-noise room tone, no voices, no music.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    },
+    {
+      "id": "shot_20",
+      "prompt": "Wide final shot of a hushed old library reading room at midday, from across the room toward the far corner: a woman in a sage-green cardigan and a man in a dark gray hoodie sit across from each other at a wooden table, their hands resting close, tiny in the frame, flooded in brilliant golden sunlight from the tall high windows. Dust motes sparkle like sun on sea water, and the light on the floor ripples as if it were the sunlit seaside town from the film. Quiet, peaceful, complete. The camera slowly holds, then pulls back slightly. High-key warm lighting. No subtitles, no captions, no end credits text. Audio: soft page-turns and quiet library ambience over continuous steady white-noise room tone, a faint swell of waves very low in the background, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_noon",
+        "ref_linmo_noon"
+      ]
+    }
+  ]
+}

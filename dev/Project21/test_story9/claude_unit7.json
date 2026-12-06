@@ -1,0 +1,160 @@
+{
+  "references": [
+    {
+      "id": "ref_su_desk",
+      "type": "character_with_env",
+      "prompt": "A quiet slender woman in her late 20s with straight shoulder-length black hair tucked behind one ear, pale gentle face with faint tear marks, wearing a loose cream knit cardigan over a white t-shirt, sitting on a wooden chair at a small desk in a small dim bedroom at night. A small warm desk lamp is the only room light, the corners of the room sink into deep shadow, a smartphone in her hands, an empty second chair across the desk. Cinematic realistic style, low-key lighting."
+    },
+    {
+      "id": "ref_linmo_shore",
+      "type": "character_with_env",
+      "prompt": "A thin man in his late 20s with messy short black hair, wearing a loose dark gray hoodie, seen from behind, sitting alone on a rocky shore with his arms loosely wrapped around his knees, facing a vast calm sea at blue hour. The last faint orange glow of sunset on the horizon, cold blue-gray sky, small waves breaking on dark rocks. Cinematic realistic style, low-key lighting, near-silhouette."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Film footage shown full frame, a very wide static shot at deep blue hour on a rocky shore: a thin man in a dark gray hoodie with messy short black hair, seen only from behind, sits tiny before the vast dark sea. The picture slowly fades out to pure black. There are no end credits and no list of names, only the image dissolving into darkness. Slight soft vignette at the frame edges like a screen. No people other than the distant figure, no subtitles, no captions. Audio: natural ocean waves and light wind slowly fading out into steady white-noise room tone, no music, no voices.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves, slender fingers) in a dim bedroom at night, a small warm desk lamp blurred behind. The screen is pure black. A single line of plain white interface text fades in at the center of the screen: the system notice that this film will not be saved and will be destroyed automatically after playback (interface text only, not a subtitle). Visual effect: the white characters slowly crumble from the edges like burning paper, turning into drifting grey ash and fading until the screen is completely black. An off-screen inner-monologue voice-over, low and heavy with her lips not moving, reads the notice in Mandarin: \"這部片不會被保存。播放完畢後自動銷毀。\". No subtitles, no captions, no overlaid text beyond the player interface. Audio: the quiet voice-over over steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "這部片不會被保存。播放完畢後自動銷毀。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face with faint tear marks, in a dim bedroom at night, a small warm desk lamp glowing at the frame edge, the phone in her hands now dark. One hand rises and presses against her chest, her breath shallow and heavy, her brow slightly drawn as if she cannot get enough air. Visual effect: in the reflection on the dark phone glass, a faint ghost of a folded paper letter burns slowly from the corner to ash. An off-screen inner-monologue voice-over, quiet and slow with her lips not moving, speaks in Mandarin: \"就像一封讀完就燒掉的信。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, no music.",
+      "duration": 6,
+      "dialog": "就像一封讀完就燒掉的信。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Extreme close-up of a dark smartphone screen held by a woman's hands in a dim bedroom at night. In the black glass, a faint ghost image appears: an endless waterfall of glowing video thumbnails from countless AI-generated films pours down and scrolls past, each with a view count of 0, too many to count. Among them a single thumbnail marked 87:00 floats alone, then dims and crumbles into grey ash while the waterfall keeps pouring on, indifferent. Visual effect: cascading light trails fade as the lone thumbnail disappears. An off-screen inner-monologue voice-over, flat and certain with her lips not moving, speaks in Mandarin: \"沒有人會保存一部只有一個觀眾的電影。\". No subtitles, no captions, no overlaid text beyond the interface numbers. Audio: the quiet voice-over over steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "沒有人會保存一部只有一個觀眾的電影。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Wide shot of a small dim bedroom at night, a small warm desk lamp the only light, deep shadows in the corners. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits motionless on a wooden chair at the desk, the phone dark in her hands on her lap, tear marks on her cheeks. The empty chair across the desk faces her, a faint warm glow resting on its seat as if someone has just left. The screen is black and the room is silent. An off-screen inner-monologue voice-over, soft and wondering with her lips not moving, speaks in Mandarin: \"好像剛剛經歷了一場很長很長的對話，但對話的另一個人，不在現場。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone and a very faint fan hum, no music.",
+      "duration": 9,
+      "dialog": "好像剛剛經歷了一場很長很長的對話，但對話的另一個人，不在現場。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves) in a dim bedroom at night, a small warm desk lamp blurred behind. A chat window with the contact of the man who sent the film link is open. Her thumbs type a few characters into the input box, pause, then press backspace and the characters vanish one by one; she types a different few characters, pauses, and deletes them again. A blinking cursor waits in the empty box each time (interface text only, not a subtitle). Visual effect: each deleted character dissolves into a tiny puff of light dust. No subtitles, no captions, no overlaid text beyond the chat interface. Audio: soft thumb taps and backspace clicks over steady white-noise room tone, no voices, no music.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Medium close-up of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face with faint tear marks, in a dim bedroom at night, cold white phone light on her face and a small warm desk lamp at the frame edge. She types a short message, hesitates for a breath, then presses send. She murmurs the words softly in Mandarin as she types, her voice small and heavy: \"我看完了。\". Visual effect: a soft whoosh of light carries the message bubble up the screen, and it settles with a small delivered mark. No subtitles, no captions. Audio: her soft murmur, a soft send whoosh, steady white-noise room tone, no music.",
+      "duration": 5,
+      "dialog": "我看完了。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Wide shot of a small dim bedroom at night, a small warm desk lamp the only light, a round wall clock on the wall behind the desk. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits on a wooden chair, the phone held in both hands, her eyes fixed on the screen, waiting. The clock hands creep forward slowly in a gentle time-lapse, the shadows of the room barely shifting, her posture slowly curling a little smaller. Visual effect: smooth slow dissolves between her still figure, the clock face and the dark phone glass. No subtitles, no captions. Audio: slow clock ticking over steady white-noise room tone, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Close-up of a smartphone screen in a woman's hands in a dim bedroom at night, a small warm desk lamp blurred behind. After a long wait, a reply bubble from the man appears under her message: a single short word with a period (interface text only, not a subtitle). Visual effect: the bubble glows softly white and a small ripple of light spreads out from it. In the corner of the frame, her eyes glisten as she reads. A soft, low, restrained male off-screen voice-over (as if heard in her mind, lips not moving) reads the message in Mandarin: \"嗯。\". No subtitles, no captions, no overlaid text beyond the chat interface. Audio: his short restrained voice, then near silence over steady white-noise room tone, no music.",
+      "duration": 5,
+      "dialog": "嗯。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Close-up of a smartphone screen in a woman's hands in a dim bedroom at night, a small warm desk lamp blurred behind. A moment after the first reply, a second bubble appears beneath it with a two-character word of thanks (interface text only, not a subtitle). Visual effect: the new bubble glows a gentle warm gold against the cold white interface, with a small ripple of light spreading from it. A soft, low, grateful and relieved male off-screen voice-over (as if heard in her mind, lips not moving) reads the message in Mandarin: \"謝謝。\". No subtitles, no captions, no overlaid text beyond the chat interface. Audio: his sincere voice, then near silence over steady white-noise room tone, no music.",
+      "duration": 5,
+      "dialog": "謝謝。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face with wet tear marks, in a dim bedroom at night, cold white phone light on her face. Her glossy eyes stay on the two short replies, and then, unexpectedly, she bursts into a small helpless laugh through her tears, her eyes crinkling, her shoulders loosening, a hand rising to cover her mouth for a moment. Visual effect: the cold white light on her face warms slightly with her smile. An off-screen inner-monologue voice-over, light and a little flustered with her lips not moving, speaks in Mandarin: \"想說的東西太多了，多到不知道從哪裡開始。\". No subtitles, no captions. Audio: a soft breath of laughter, the quiet voice-over over steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "想說的東西太多了，多到不知道從哪裡開始。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Medium close-up of a woman's face (straight black hair tucked behind one ear, tear marks, cream cardigan) in a dim bedroom at night, the phone's glow on her cheeks. Visual effect: from the phone in her hands, soft translucent glowing fragments rise like bubbles and drift around her head: a thin line of light under a locked door, then a thin woman in a kitchen with a bleeding finger, each fragment wobbling and then popping into specks of light. Her lips remain closed and her eyes follow the bubbles with tender curiosity. An off-screen inner-monologue voice-over, soft and eager with her lips not moving, speaks in Mandarin: \"我想問他，那個儲藏室是不是真的。想問他，母親後來怎麼了。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone and soft bubble-pop sounds, no music.",
+      "duration": 8,
+      "dialog": "我想問他，那個儲藏室是不是真的。想問他，母親後來怎麼了。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Medium close-up of a woman's face (straight black hair tucked behind one ear, tear marks, cream cardigan) in a dim bedroom at night, the phone's glow on her cheeks, a small warm desk lamp at the frame edge. Visual effect: one more glowing bubble drifts up from the phone and grows larger than the rest, showing a tiny sunlit seaside town with pastel houses and a small bakery, its edges shimmering faintly with cold-blue pixels; she watches it with a soft, shy smile, her fingertip almost touching it before it gently pops into warm golden dust. An off-screen inner-monologue voice-over, soft and curious with her lips not moving, speaks in Mandarin: \"想問他，那個靠海的小鎮，是不是真的想過要住在那裡。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone and a faint ocean-like swell, no music.",
+      "duration": 8,
+      "dialog": "想問他，那個靠海的小鎮，是不是真的想過要住在那裡。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves) in a dim bedroom at night, a small warm desk lamp blurred behind. All of the earlier long attempts are gone; the input box is empty, and her thumbs now move quickly and without any hesitation, typing a short message of invitation (interface text only, not a subtitle). In the corner of the frame, her face smiles with her eyes still wet, bright and decisive. She presses send. She murmurs the words softly in Mandarin: \"明天中午，圖書館見。\". Visual effect: the sent bubble glows warm gold and a soft ring of light spreads outward from it across the screen. No subtitles, no captions, no overlaid text beyond the chat interface. Audio: fast confident thumb taps, her soft murmur, a soft send whoosh over steady white-noise room tone, no music.",
+      "duration": 7,
+      "dialog": "明天中午，圖書館見。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Close-up of a smartphone screen held in a woman's hands in a dim bedroom at night, a small warm desk lamp blurred behind. A reply bubble from the man appears almost at once beneath her message: a single short word of agreement (interface text only, not a subtitle). In the corner of the frame, her smile widens, her eyes bright. Visual effect: the bubble glows warm gold, and a soft golden light spreads from the screen over her fingers. A soft, gentle, certain male off-screen voice-over (as if heard in her mind, lips not moving) reads the message in Mandarin: \"好。\". No subtitles, no captions, no overlaid text beyond the chat interface. Audio: his short gentle voice, then near silence over steady white-noise room tone, no music.",
+      "duration": 5,
+      "dialog": "好。",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Wide shot of a small dim bedroom at night, a small warm desk lamp the only light. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits on a wooden chair at the desk, tear marks drying on her cheeks, a gentle smile on her face. She locks the phone and sets it face down on the desk, rests her hand on it for a moment, then reaches out and clicks off the small desk lamp; the room falls into soft darkness with only a faint pale light from the window on her smiling face. The empty chair across the desk stays in shadow. No subtitles, no captions. Audio: a soft click of the lamp, continuous steady white-noise room tone filling the whole background, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_su_desk"
+      ]
+    }
+  ]
+}

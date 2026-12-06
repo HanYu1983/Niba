@@ -27,112 +27,147 @@
       "prompt": "Film footage shown full frame, a very wide static shot at blue hour on a rocky shore. A thin man in a dark gray hoodie with messy short black hair, seen only from behind, sits alone on the rocks with his arms around his knees, looking at the distant horizon, tiny against the vast sea. A last faint strip of orange sunset glows on the horizon, the sky and water cold blue-gray, near-silhouette lighting. The picture suddenly goes quiet: no music, no dialogue, only waves. The camera holds a very long time without cutting. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: clear, natural, rhythmic ocean waves breaking on rocks and a light wind as the whole background, no music, no voices.",
       "duration": 8,
       "dialog": "",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_02",
       "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, cool blue-gray screen light on her face with a small warm bedside lamp at the frame edge. She holds her breath and watches without blinking, her lips closed. An off-screen inner-monologue voice-over, quiet and slow with her lips not moving, speaks in Mandarin: \"他在等。等一個人，走過來坐到他旁邊。\". Visual effect: the screen light on her face slowly breathes in and out in time with the waves. No subtitles, no captions. Audio: the quiet voice-over over faint muffled ocean waves from the earphones and steady white-noise room tone, no music.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "他在等。等一個人，走過來坐到他旁邊。",
-      "ref_ids": ["ref_su_room"]
+      "ref_ids": [
+        "ref_su_room"
+      ]
     },
     {
       "id": "shot_03",
       "prompt": "Film footage shown full frame, a long still shot at blue hour. On a rocky shore, the empty flat rock beside a thin man in a dark gray hoodie (seen only from behind, messy short black hair) stays empty; a thin line of foam slides up and recedes at the edge of the rock, and the wind moves a few strands of his hair. Nobody comes. He does not turn his head. The empty space beside him fills the frame like a held question. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: ocean waves breaking on rocks and a light wind as the whole background, no music, no voices.",
       "duration": 7,
       "dialog": "",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_04",
       "prompt": "Film footage shown full frame, a medium shot from behind and slightly above at blue hour on a rocky shore. A thin man in a dark gray hoodie with messy short black hair sits with his arms around his knees; his head lowers slowly, his shoulders rise with a small breath as if about to speak, his face never visible. The sky is cold blue-gray with only a faint orange line on the horizon. Slight handheld tremble in the camera, like a viewpoint that is itself nervous. He speaks in a very small, halting, self-mocking murmur in Mandarin, a voice coming from the picture but with no lips ever seen: \"我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。\". Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his low halting murmur over natural ocean waves and a light wind, no music.",
-      "duration": 10,
+      "duration": 6,
       "dialog": "我知道這很自私。在這個時代，要求別人看你的東西，是很自私的。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_05",
       "prompt": "Film footage shown full frame, a very wide shot at blue hour on a rocky shore: the thin man in a dark gray hoodie with messy short black hair (seen only from behind) sits very small in front of the vast darkening sea, the sky slowly dimming from blue to blue-gray. Waves roll in slowly. He continues in a small, halting voice in Mandarin, as if talking to himself, no lips ever seen: \"每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。\". Visual effect: very faint cold-blue pixel shimmer at the frame edges, as if this is a screen showing a person laid bare. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his low halting voice over natural ocean waves and wind, no music.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "每個人都有那麼多選擇，我憑什麼佔用妳八十七分鐘。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_06",
       "prompt": "Extreme close-up of a quiet woman's eyes and cheek, straight black hair tucked behind one ear, earphones in her ears, in a dim bedroom at night, cool blue screen light on her face. Her eyes are already glossy, her lips pressed closed, and both of her trembling hands (cream knit cardigan sleeves) come up to press the earphones closer to her ears, as if afraid of missing a single word. Visual effect: a tiny reflection of the dark blue sea shivers in her glossy eyes. No subtitles, no captions. Audio: faint muffled ocean waves from the earphones, her held breath, steady white-noise room tone, no voices, no music.",
       "duration": 4,
       "dialog": "",
-      "ref_ids": ["ref_su_room"]
+      "ref_ids": [
+        "ref_su_room"
+      ]
     },
     {
       "id": "shot_07",
       "prompt": "Film footage shown full frame, a medium shot from behind at blue hour on a rocky shore. A thin man in a dark gray hoodie with messy short black hair sits with his arms around his knees, his shoulders slightly hunched, the sea beyond him darkening. He speaks in a small, halting voice in Mandarin, a short pause after each sentence, no lips ever seen: \"但我想不到別的方式了。我沒辦法直接跟妳說這些話。\". Slight handheld tremble in the camera. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his low halting voice over natural ocean waves and wind, no music.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "但我想不到別的方式了。我沒辦法直接跟妳說這些話。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_08",
       "prompt": "Film footage shown full frame, a close-up from behind and to the side: the back of a thin man's head and shoulders in a dark gray hoodie, messy short black hair moving in the sea wind, the blurred dark blue sea beyond. His hand grips a fold of his sleeve tightly and lets go. He says in a low, halting voice in Mandarin, as if confessing, no lips ever seen: \"我試過，每次話到嘴邊就變成別的東西。\". Visual effect: faint ghost images of unspoken words dissolve into drifting sea mist near his shoulder, shapeless and unreadable. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his low voice over natural ocean waves and wind, no music.",
-      "duration": 7,
+      "duration": 4,
       "dialog": "我試過，每次話到嘴邊就變成別的東西。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_09",
       "prompt": "Film footage shown full frame, a wide shot at blue hour on a rocky shore, the thin man in a dark gray hoodie with messy short black hair (seen only from behind) sits quietly, the light now dimmer and bluer. Visual effect: the foam of an incoming wave carries faint, drifting glimmers of earlier film images (a thin line of light under a door, a worn sneaker, a library corner, a seaside bakery), each fading as the wave recedes, as if he is placing these things into the sea. He says in a calm, low voice in Mandarin, no lips ever seen: \"所以我把這些東西放進電影裡。\". Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his low voice over natural ocean waves and wind, no music.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "所以我把這些東西放進電影裡。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_10",
       "prompt": "Film footage shown full frame, a medium wide shot from behind at deep blue hour on a rocky shore. The thin man in a dark gray hoodie with messy short black hair lifts his head a little toward the horizon, his shoulders loosening for the first time, the orange glow on the horizon almost gone. He says softly, at peace, with a pause in the middle, in Mandarin, no lips ever seen: \"如果妳看了，妳就知道了。如果妳不看，那也沒關係。\". Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: his soft low voice over natural ocean waves and wind, no music.",
-      "duration": 9,
+      "duration": 5,
       "dialog": "如果妳看了，妳就知道了。如果妳不看，那也沒關係。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_11",
       "prompt": "Crosscut sequence in one shot. First, film footage shown full frame: the thin man in a dark gray hoodie with messy short black hair, seen only from behind, a tiny near-silhouette before the dim blue-gray sea, saying quietly in Mandarin with no lips ever seen: \"至少我拍完了。\". Then cut to an extreme close-up of a quiet woman's face (straight black hair tucked behind one ear, earphones in her ears, in a dim bedroom at night, cool blue screen light): a large tear slides down her cheek, her lips pressed shut and trembling. Then back to the man's back, then back to her tear reaching her jaw. Slight soft vignette on the film footage like a screen. No subtitles, no captions. Audio: his quiet voice over ocean waves, then near silence with only her shaky breath and steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 2,
       "dialog": "至少我拍完了。",
-      "ref_ids": ["ref_linmo_shore", "ref_su_room"]
+      "ref_ids": [
+        "ref_linmo_shore",
+        "ref_su_room"
+      ]
     },
     {
       "id": "shot_12",
       "prompt": "Extreme close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear, earphones in her ears, in a dim bedroom at night. Tears roll down her cheeks, one after another, her lips tightly closed, her chest twitching slightly with each silent breath, her expression deeply moved and tender, full of respect and heartache. The cool blue screen light on her face slowly dims as the film's sky darkens. Visual effect: the blue light fades to a soft deep blue-gray, leaving only the small warm bedside lamp's glow on her wet cheeks. No subtitles, no captions. Audio: faint muffled ocean waves from the earphones fading away, her shaky breath, steady white-noise room tone, no voices, no music.",
       "duration": 6,
       "dialog": "",
-      "ref_ids": ["ref_su_room"]
+      "ref_ids": [
+        "ref_su_room"
+      ]
     },
     {
       "id": "shot_13",
       "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves) in a dim bedroom at night, the video player's progress bar and counter reading 87:00, perfectly full, the bar ending exactly at its end. Visual effect: two faint ghost markers flicker beside the bar for a moment, one at 90:00 and another at 120:00, each leaning heavy and overlong; the bar for 87:00 stays steady and perfectly balanced, like a scale that has settled exactly level, glowing warm. Her tears fall onto the back of her hand at the edge of the frame. An off-screen inner-monologue voice-over, soft with her lips not moving, speaks in Mandarin: \"八十七分鐘，剛剛好。再長一點，就太沉重了。再短一點，就說不完。\". No people's faces, no subtitles, no captions, no overlaid text beyond the player interface. Audio: the quiet voice-over over steady white-noise room tone, no music.",
-      "duration": 9,
+      "duration": 7,
       "dialog": "八十七分鐘，剛剛好。再長一點，就太沉重了。再短一點，就說不完。",
-      "ref_ids": ["ref_su_room"]
+      "ref_ids": [
+        "ref_su_room"
+      ]
     },
     {
       "id": "shot_14",
       "prompt": "Montage in a dim bedroom at night with film glimpses playing in the air in front of a woman's tearful face (straight black hair tucked behind one ear, earphones in, cream knit cardigan). The glimpses are earlier film images re-seen one by one: the corner of a library with a woman's slender hand turning a yellowed page and her side silhouette with her face always kept out of frame; a seaside street where a woman in a sage-green cardigan is always seen from behind or cropped at the shoulder as she walks with bread. In every glimpse the woman's face is never shown, and the camera itself drifts around her like a gaze. Visual effect: a faint soft halo traces the camera's drifting path through each glimpse, like the trail of a looking eye. An off-screen inner-monologue voice-over, quiet and clear with her lips not moving, speaks in Mandarin: \"電影裡沒有我的臉。因為這部片不是關於我的，是關於他看我的方式。\". No subtitles, no captions. Audio: the quiet voice-over over steady white-noise room tone, a faint swell of waves, no music.",
-      "duration": 9,
+      "duration": 7,
       "dialog": "電影裡沒有我的臉。因為這部片不是關於我的，是關於他看我的方式。",
-      "ref_ids": ["ref_su_room", "ref_su_library", "ref_su_seaside"]
+      "ref_ids": [
+        "ref_su_room",
+        "ref_su_library",
+        "ref_su_seaside"
+      ]
     },
     {
       "id": "shot_15",
       "prompt": "Film footage shown full frame, a very wide, final shot at deep blue hour: the thin man in a dark gray hoodie with messy short black hair (seen only from behind) sits tiny and real before the huge dark sea, the horizon a thin cold blue line, the camera trembling very slightly, as if the viewpoint itself is exposed. Waves roll in steady rhythm. An off-screen female inner-monologue voice-over, soft and clear, spoken as if by the viewer in her room, speaks in Mandarin: \"我只是那個被看著的人。真正赤裸的，是那個看著的人。\". Visual effect: very faint cold-blue pixel shimmer at the frame edges. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: the quiet voice-over over natural ocean waves and a light wind, no music.",
-      "duration": 8,
+      "duration": 5,
       "dialog": "我只是那個被看著的人。真正赤裸的，是那個看著的人。",
-      "ref_ids": ["ref_linmo_shore"]
+      "ref_ids": [
+        "ref_linmo_shore"
+      ]
     },
     {
       "id": "shot_16",
       "prompt": "Wide shot of a small dim bedroom at night, a small warm bedside lamp the only room light, deep shadows in the corners. A quiet woman with straight shoulder-length black hair tucked behind one ear and a loose cream knit cardigan sits on the edge of the bed with the phone in both hands, earphones in, tears wet on her cheeks, completely still. The phone screen in her hands has gone dark blue and is slowly fading, her face softly reflected in the dim glass. She does not wipe her tears. No subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, one very faint distant wave dissolving into it, no voices, no music.",
       "duration": 5,
       "dialog": "",
-      "ref_ids": ["ref_su_room"]
+      "ref_ids": [
+        "ref_su_room"
+      ]
     }
   ]
 }
