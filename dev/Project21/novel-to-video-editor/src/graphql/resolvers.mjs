@@ -1,0 +1,280 @@
+import { GraphQLError } from 'graphql';
+import { buildAssetUrl, buildOutputUrl, buildProjectAssets } from '../assetService.mjs';
+import { resolveAssetPath } from '../config.mjs';
+import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
+import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
+import { generateShotVideo as realGenerateShotVideo } from '../generators/videoGenerator.mjs';
+import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
+import {
+  autoSelectRef,
+  autoSelectShotVideo,
+  readMetadata,
+  resolveShotReferences,
+  selectRefImage,
+  selectShotVideo,
+  setShotVideoIgnored,
+  toGraphQLMetadata,
+} from '../metadataService.mjs';
+import {
+  loadProject,
+  ProjectNotFoundError,
+  projectSummary,
+  scanProjectCatalog,
+} from '../scanner.mjs';
+import { pathExists } from '../lib/fsUtils.mjs';
+
+function toGraphQLError(error) {
+  if (error instanceof GraphQLError) return error;
+  return new GraphQLError(error?.message || String(error));
+}
+
+function safe(fn) {
+  return async (...args) => {
+    try {
+      return await fn(...args);
+    } catch (error) {
+      throw toGraphQLError(error);
+    }
+  };
+}
+
+async function buildProjectDetail(config, project) {
+  const metadata = await readMetadata(project);
+  const [assets, graphqlMetadata] = await Promise.all([
+    buildProjectAssets(config, project, metadata),
+    toGraphQLMetadata(config, project, metadata),
+  ]);
+  return {
+    key: project.key,
+    data: {
+      references: project.data.references,
+      shots: project.data.shots,
+      metadata: graphqlMetadata,
+    },
+    assets,
+  };
+}
+
+function findReference(project, refId) {
+  const reference = project.data.references.find((item) => item.id === refId);
+  if (!reference) throw new GraphQLError(`專案 ${project.key} 沒有 reference：${refId}`);
+  return reference;
+}
+
+function findShot(project, shotId) {
+  const shot = project.data.shots.find((item) => item.id === shotId);
+  if (!shot) throw new GraphQLError(`專案 ${project.key} 沒有 shot：${shotId}`);
+  return shot;
+}
+
+export function createResolvers(config) {
+  return {
+    Query: {
+      projects: safe(async () => {
+        const { projects } = await scanProjectCatalog(config);
+        return [...projects.values()]
+          .map(projectSummary)
+          .sort((a, b) => a.key.localeCompare(b.key, 'zh-Hant'));
+      }),
+
+      project: safe(async (_parent, { key }) => {
+        try {
+          const project = await loadProject(config, key);
+          return await buildProjectDetail(config, project);
+        } catch (error) {
+          if (error instanceof ProjectNotFoundError) return null;
+          throw error;
+        }
+      }),
+    },
+
+    Mutation: {
+      generateRefImage: safe(async (_parent, { projectKey, refId, autoSelect = true }) => {
+        const project = await loadProject(config, projectKey);
+        const reference = findReference(project, refId);
+
+        const generated = config.useMock
+          ? await generateMockRefImage({ project, reference, config })
+          : await realGenerateRefImage({ project, reference, config });
+
+        if (autoSelect !== false) {
+          await autoSelectRef(project, refId, generated.fileName);
+        }
+
+        const detail = await buildProjectDetail(config, project);
+        const mode = config.useMock ? 'Mock ' : '';
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: refId,
+          message: `已生成${mode}參考圖：${generated.fileName}`,
+          generatedFile: generated.fileName,
+          generatedUrl: buildAssetUrl(config, project, 'refs', refId, generated.fileName),
+          assets: detail.assets,
+          metadata: detail.data.metadata,
+        };
+      }),
+
+      generateShotVideo: safe(async (_parent, { projectKey, shotId, autoSelect = true }) => {
+        const project = await loadProject(config, projectKey);
+        const shot = findShot(project, shotId);
+        const metadata = await readMetadata(project);
+        const references = await resolveShotReferences(project, shot, metadata);
+
+        if (!config.useMock) {
+          const missing = references.filter((item) => item.missing);
+          if (missing.length) {
+            const detail = missing
+              .map((item) => item.fileName
+                ? `${item.refId}（檔案不存在：${item.fileName}）`
+                : `${item.refId}（尚未選用參考圖）`)
+              .join('、');
+            throw new GraphQLError(`分鏡 ${shot.id} 缺少參考圖：${detail}。請先選用或生成參考圖。`);
+          }
+        }
+
+        const generated = config.useMock
+          ? await generateMockShotVideo({ project, shot, config })
+          : await realGenerateShotVideo({ project, shot, references, config });
+
+        if (autoSelect !== false) {
+          await autoSelectShotVideo(project, shotId, generated.fileName);
+        }
+
+        const detail = await buildProjectDetail(config, project);
+        const mode = config.useMock ? 'Mock ' : '';
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: shotId,
+          message: `已生成${mode}影片：${generated.fileName}`,
+          generatedFile: generated.fileName,
+          generatedUrl: buildAssetUrl(config, project, 'video', shotId, generated.fileName),
+          assets: detail.assets,
+          metadata: detail.data.metadata,
+        };
+      }),
+
+      selectRefImage: safe(async (_parent, { projectKey, refId, fileName }) => {
+        const project = await loadProject(config, projectKey);
+        findReference(project, refId);
+        const metadata = await selectRefImage(project, refId, fileName);
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: refId,
+          selectedFile: fileName,
+          selectedUrl: buildAssetUrl(config, project, 'refs', refId, fileName),
+          metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      selectShotVideo: safe(async (_parent, { projectKey, shotId, fileName }) => {
+        const project = await loadProject(config, projectKey);
+        findShot(project, shotId);
+        const metadata = await selectShotVideo(project, shotId, fileName);
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: shotId,
+          selectedFile: fileName,
+          selectedUrl: buildAssetUrl(config, project, 'video', shotId, fileName),
+          metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      setShotVideoIgnored: safe(async (_parent, { projectKey, shotId, ignored }) => {
+        const project = await loadProject(config, projectKey);
+        findShot(project, shotId);
+        const metadata = await setShotVideoIgnored(project, shotId, ignored);
+        return {
+          success: true,
+          projectKey: project.key,
+          shotId,
+          isIgnored: ignored,
+          metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      mergeProjectVideos: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await readMetadata(project);
+        const ignored = new Set(metadata.ignoredVideos);
+
+        const skippedShotIds = [];
+        const candidates = [];
+        const missingShotIds = [];
+        const missingFiles = [];
+
+        for (const shot of project.data.shots) {
+          if (ignored.has(shot.id)) {
+            skippedShotIds.push(shot.id);
+            continue;
+          }
+          const fileName = metadata.selectedVideos[shot.id];
+          if (!fileName) {
+            missingShotIds.push(shot.id);
+            continue;
+          }
+          let filePath;
+          try {
+            filePath = resolveAssetPath(project, 'video', shot.id, fileName);
+          } catch {
+            missingShotIds.push(shot.id);
+            continue;
+          }
+          if (!(await pathExists(filePath))) {
+            missingFiles.push(`${shot.id}（${fileName}）`);
+            continue;
+          }
+          candidates.push({ shotId: shot.id, filePath });
+        }
+
+        if (missingShotIds.length || missingFiles.length) {
+          const parts = [];
+          if (missingShotIds.length) parts.push(`未指定影片：${missingShotIds.join('、')}`);
+          if (missingFiles.length) parts.push(`選定檔案不存在：${missingFiles.join('、')}`);
+          return {
+            success: false,
+            projectKey: project.key,
+            message: `尚有未忽略的分鏡無法合併（${parts.join('；')}）`,
+            outputUrl: null,
+            mergedShotIds: [],
+            skippedShotIds,
+          };
+        }
+
+        if (candidates.length === 0) {
+          return {
+            success: false,
+            projectKey: project.key,
+            message: '沒有可合併的分鏡（所有分鏡都被忽略，或劇本沒有任何 shots）',
+            outputUrl: null,
+            mergedShotIds: [],
+            skippedShotIds,
+          };
+        }
+
+        const merged = await mergeVideos({
+          project,
+          files: candidates.map((item) => item.filePath),
+          config,
+        });
+
+        return {
+          success: true,
+          projectKey: project.key,
+          message: `已合併 ${candidates.length} 個分鏡${skippedShotIds.length ? `，跳過 ${skippedShotIds.length} 個` : ''}：${merged.fileName}`,
+          outputUrl: buildOutputUrl(config, project, merged.fileName),
+          mergedShotIds: candidates.map((item) => item.shotId),
+          skippedShotIds,
+        };
+      }),
+    },
+
+    ProjectDetail: {
+      data: (parent) => parent.data,
+      assets: (parent) => parent.assets,
+    },
+  };
+}

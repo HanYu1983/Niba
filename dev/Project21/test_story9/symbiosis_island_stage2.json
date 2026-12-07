@@ -1,0 +1,993 @@
+{
+  "references": [
+    {
+      "id": "ref_ruoxi_bridge_morning",
+      "type": "character_with_env",
+      "prompt": "A 26-year-old East Asian woman with a sleek black ponytail, wearing a crisp white windbreaker, standing at a Taipei bridge roundabout breakfast counter under bright morning sun."
+    },
+    {
+      "id": "ref_ziwei_soymilk_shop",
+      "type": "character_with_env",
+      "prompt": "A 28-year-old East Asian man with short neat black hair and rimless glasses, wearing a light blue oxford shirt, seated at a traditional soy milk breakfast shop."
+    },
+    {
+      "id": "ref_chad_studio",
+      "type": "character_with_env",
+      "prompt": "A 30-year-old Western male vlogger with a short brown beard and casual dark gray hoodie, speaking into a studio microphone with neon ambient lighting behind him."
+    },
+    {
+      "id": "ref_chad_apology",
+      "type": "character_with_env",
+      "prompt": "A 30-year-old Western male vlogger with a short brown beard, pale face, standing nervously in front of a camera in a studio with printed flags taped to the wall."
+    },
+    {
+      "id": "ref_uncle_roc",
+      "type": "character_with_env",
+      "prompt": "A 50-year-old East Asian man with short greying hair, wearing a business casual polo shirt, holding a smartphone at a night market stall with warm lanterns."
+    },
+    {
+      "id": "ref_ruoxi_subway_day",
+      "type": "character_with_env",
+      "prompt": "A 26-year-old East Asian woman with a sleek black ponytail in a white windbreaker, looking at her smartphone inside a modern subway car."
+    },
+    {
+      "id": "ref_ziwei_bright_office",
+      "type": "character_with_env",
+      "prompt": "A 28-year-old East Asian man with short neat black hair and rimless glasses, wearing a business suit, standing by a brightly lit high-rise office window."
+    },
+    {
+      "id": "ref_ruoxi_dark_office",
+      "type": "character_with_env",
+      "prompt": "A 26-year-old East Asian woman with a sleek black ponytail, sitting in a dimly lit office illuminated only by a smartphone screen displaying fifteen percent battery."
+    },
+    {
+      "id": "ref_foreman_port",
+      "type": "character_with_env",
+      "prompt": "A 45-year-old sturdy East Asian male foreman wearing a dark baseball cap, work jacket, and a small flag pin on his chest, standing at a foggy night port."
+    },
+    {
+      "id": "ref_ruoxi_port_night",
+      "type": "character_with_env",
+      "prompt": "A 26-year-old East Asian woman with a sleek black ponytail in a dark raincoat, holding a medical mask package at a dark misty dock."
+    },
+    {
+      "id": "ref_ahao_protest",
+      "type": "character_with_env",
+      "prompt": "A 22-year-old energetic East Asian male student with messy hair, wearing a casual jacket, filming with a smartphone at a crowded rally square with colorful banners."
+    },
+    {
+      "id": "ref_mrslin_academy",
+      "type": "character_with_env",
+      "prompt": "A 40-year-old elegant East Asian woman with tied hair in a cardigan, standing calmly inside a serene traditional Chinese academy courtyard."
+    },
+    {
+      "id": "ref_ahao_pub",
+      "type": "character_with_env",
+      "prompt": "A 22-year-old East Asian male student with flushed cheeks, sitting at a lively Taiwanese stir-fry restaurant table holding a draft beer glass."
+    },
+    {
+      "id": "ref_mrslin_teahouse",
+      "type": "character_with_env",
+      "prompt": "A 40-year-old elegant East Asian woman seated at a quiet traditional wooden teahouse table with a ceramic teacup."
+    },
+    {
+      "id": "ref_ruoxi_typhoon_street",
+      "type": "character_with_env",
+      "prompt": "A 26-year-old East Asian woman with a ponytail in a yellow raincoat, standing on a storm-damaged city street amidst wind and rain."
+    },
+    {
+      "id": "ref_ziwei_ruoxi_roundabout_rescue",
+      "type": "character_with_env",
+      "prompt": "A 28-year-old East Asian man in mud-splattered work clothes and a 26-year-old East Asian woman in a raincoat standing together at a muddy roundabout rescue station."
+    },
+    {
+      "id": "ref_zhou_raffles",
+      "type": "character_with_env",
+      "prompt": "A 60-year-old East Asian male professor with silver-tinged hair and thick glasses, wearing a dark suit, seated at a luxurious Singapore hotel round table."
+    },
+    {
+      "id": "ref_acheng_raffles",
+      "type": "character_with_env",
+      "prompt": "A 35-year-old sharp East Asian male diplomat with short hair in a dark tailored suit, sitting at a luxury hotel conference round table holding a coffee cup."
+    },
+    {
+      "id": "ref_ziwei_raffles",
+      "type": "character_with_env",
+      "prompt": "A 28-year-old East Asian man with rimless glasses in a formal suit, pouring tea at a round conference table."
+    },
+    {
+      "id": "ref_sujiping_airport",
+      "type": "character_with_env",
+      "prompt": "A 70-year-old veteran East Asian male writer with gray hair, deep facial lines, and glasses, holding a vintage fountain pen at a modern airport terminal roundabout."
+    },
+    {
+      "id": "ref_rot_officer",
+      "type": "character_with_env",
+      "prompt": "A 30-year-old East Asian female immigration officer with short hair and a green badge, smiling behind a sleek futuristic airport counter."
+    },
+    {
+      "id": "ref_roc_officer",
+      "type": "character_with_env",
+      "prompt": "A 60-year-old East Asian male immigration officer in a formal traditional suit, standing behind a warm marble airport counter."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SHOT_SYM_001",
+      "prompt": "High-angle extreme wide shot of a bustling bridge roundabout during morning rush hour. Scooter traffic seamlessly splits into two dedicated lanes guided by illuminated road markers under clear morning daylight. No subtitles, no captions. Audio: steady low ambient city traffic hum and wind sound filling the background.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_002",
+      "prompt": "Medium shot of a traditional Taipei soy milk shop counter. A 26-year-old East Asian woman with a sleek black ponytail in a white windbreaker stands next to a 28-year-old East Asian man with rimless glasses looking at a glowing tablet. Steam rises from hot soy milk vats. No subtitles, no captions. Audio: sizzle of fried dough and gentle background street chatter.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning",
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_003",
+      "prompt": "Medium close-up shot of a 26-year-old East Asian woman with a sleek black ponytail in a white windbreaker. The woman speaks directly in Chinese, saying: '老闆，一份燒餅油條，大冰豆。'. She orders breakfast with a relaxed smile while pulling out coins. No subtitles, no captions. Audio: clear female voice speaking Chinese followed by coins clinking.",
+      "duration": 3,
+      "dialog": "老闆，一份燒餅油條，大冰豆。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_004",
+      "prompt": "Close-up shot of a newspaper headline held by a 28-year-old East Asian man with rimless glasses. The newspaper headline displays traditional Chinese text reading '長征十號發射成功'. Interface text only, not a subtitle. No subtitles, no captions. Audio: paper rustling and low ambient diner noise.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_005",
+      "prompt": "Medium shot of a 26-year-old East Asian woman with a ponytail leaning over to glance at the newspaper. The woman speaks in Chinese with a light teasing tone, saying: '又在看太空夢啦？'. No subtitles, no captions. Audio: clear female voice speaking Chinese accompanied by diner background sounds.",
+      "duration": 2,
+      "dialog": "又在看太空夢啦？",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning",
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_006",
+      "prompt": "Medium shot of a 28-year-old East Asian man with rimless glasses taking a bite of a sesame clay oven roll. The man speaks directly in Chinese, saying: '這不是夢，是利潤。'. He lowers his newspaper with a pragmatically calm demeanor. No subtitles, no captions. Audio: clear male voice speaking Chinese with gentle crunch of pastry.",
+      "duration": 2,
+      "dialog": "這不是夢，是利潤。",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_007",
+      "prompt": "Close-up shot of a 28-year-old East Asian man with rimless glasses continuing to speak earnest in Chinese, saying: '中國那邊的衛星寬頻今年又要降價百分之二十了，我們中華民國的企業能直接對接，這對我們家那種傳產來說是救命錢啊。'. No subtitles, no captions. Audio: steady male voice speaking Chinese calmly.",
+      "duration": 11,
+      "dialog": "中國那邊的衛星寬頻今年又要降價百分之二十了，我們中華民國的企業能直接對接，這對我們家那種傳產來說是救命錢啊。",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_008",
+      "prompt": "Medium close-up shot of a 26-year-old East Asian woman showing her smartphone screen displaying a news notification. The woman speaks in Chinese, saying: '我們追求的不一樣。'. Her phone screen glows softly. No subtitles, no captions. Audio: clear female voice speaking Chinese.",
+      "duration": 2,
+      "dialog": "我們追求的不一樣。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_009",
+      "prompt": "Medium shot of a 26-year-old East Asian woman taking a sip of iced soy milk. She continues speaking in Chinese with a subtle shrug, saying: '你們追求的是『背靠大樹好乘涼』，我們追求的是『拿到世界的門票』。雖然你們那邊的電費確實便宜得讓人心動。'. No subtitles, no captions. Audio: female voice speaking Chinese followed by straw sipping sound.",
+      "duration": 11,
+      "dialog": "你們追求的是『背靠大樹好乘涼』，我們追求的是『拿到世界的門票』。雖然你們那邊的電費確實便宜得讓人心動。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_010",
+      "prompt": "Close-up shot of a digital cross-border discount coupon on a smartphone screen held by a man's hand. Interface text only, not a subtitle. No subtitles, no captions. Audio: soft digital chime and screen touch sound.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_011",
+      "prompt": "Over-the-shoulder shot looking from a 26-year-old East Asian woman toward a 28-year-old East Asian man handing over a paper voucher across the breakfast table. The man speaks warmly in Chinese, saying: '所以啊，這是我在大陸電商平台領到的跨國折價券，雖然妳是 ROT 國民，但收件地址寫我公司，我去領貨再拿給妳，這樣妳就能省下那筆『國際運費』了。'. No subtitles, no captions. Audio: male voice speaking Chinese with rustic street ambiance.",
+      "duration": 14,
+      "dialog": "所以啊，這是我在大陸電商平台領到的跨國折價券，雖然妳是 ROT 國民，但收件地址寫我公司，我去領貨再拿給妳，這樣妳就能省下那筆『國際運費』了。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning",
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_012",
+      "prompt": "Close-up shot of a 26-year-old East Asian woman smiling happily as she takes the coupon. The woman speaks cheerfully in Chinese, saying: '謝啦，這就是『一島兩命』的好處。'. No subtitles, no captions. Audio: cheerful female voice speaking Chinese.",
+      "duration": 4,
+      "dialog": "謝啦，這就是『一島兩命』的好處。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_013",
+      "prompt": "Medium shot of the breakfast shop wall television displaying conflicting international news broadcasts. No subtitles, no captions. Audio: overlapping TV broadcast news tone and restaurant hum.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_014",
+      "prompt": "Medium close-up shot of a 28-year-old East Asian man looking up at the TV screen and sighing. The man speaks casually in Chinese, saying: '主子們又在吵架了。'. No subtitles, no captions. Audio: male voice speaking Chinese with a gentle sigh.",
+      "duration": 2,
+      "dialog": "主子們又在吵架了。",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_015",
+      "prompt": "Medium shot of a 26-year-old East Asian woman looking intently at her friend. The woman speaks in Chinese, saying: '只要他們不動手，我們就能繼續在這邊吃燒餅。'. No subtitles, no captions. Audio: clear female voice speaking Chinese.",
+      "duration": 5,
+      "dialog": "只要他們不動手，我們就能繼續在這邊吃燒餅。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_016",
+      "prompt": "Close-up shot of a 26-year-old East Asian woman offering a warm sincere suggestion. She speaks in Chinese, saying: '子維，如果你們那邊哪天真的被逼著要搞『特區化』，妳記得搬來我們這。雖然稅貴了點，但妳還是可以跟我一起去參加總統大選。'. No subtitles, no captions. Audio: sincere female voice speaking Chinese.",
+      "duration": 12,
+      "dialog": "子維，如果你們那邊哪天真的被逼著要搞『特區化』，妳記得搬來我們這。雖然稅貴了點，但妳還是可以跟我一起去參加總統大選。",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_017",
+      "prompt": "Medium shot of a 28-year-old East Asian man folding his newspaper. The man speaks reassuringly in Chinese, saying: '放心吧，我們政府有底氣的。大哥想要我們這份『民主招牌』來跟國際做生意，他暫時不敢動我們。'. No subtitles, no captions. Audio: confident male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "放心吧，我們政府有底氣的。大哥想要我們這份『民主招牌』來跟國際做生意，他暫時不敢動我們。",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_018",
+      "prompt": "Medium close-up shot of a 28-year-old East Asian man offering a warm friendly smile. He continues speaking in Chinese, saying: '倒是妳們，如果美國爸爸哪天要把妳們推到最前線，記得機車騎快一點，過個圓環就是我們 ROC 的地盤，這裡永遠有妳的避風港。'. No subtitles, no captions. Audio: warm male voice speaking Chinese.",
+      "duration": 12,
+      "dialog": "倒是妳們，如果美國爸爸哪天要把妳們推到最前線，記得機車騎快一點，過個圓環就是我們 ROC 的地盤，這裡永遠有妳的避風港。",
+      "ref_ids": [
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_019",
+      "prompt": "Extreme close-up shot of two glass cups filled with soy milk clinking gently together over the wooden table. Sunlight glints off the liquid surface. No subtitles, no captions. Audio: crisp glass clinking sound followed by soft ambient morning street white noise filling the background.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ruoxi_bridge_morning",
+        "ref_ziwei_soymilk_shop"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_020",
+      "prompt": "Medium shot of a 30-year-old Western male vlogger with a short brown beard speaking arrogantly into a studio microphone. The man speaks directly in English on video, saying: 'I just finished my trip to this divided island...'. Neon studio lights glow behind him. No subtitles, no captions. Audio: male voice speaking English with studio resonance.",
+      "duration": 7,
+      "dialog": "我剛結束了這座『分裂之島』的旅程。老實說，這是我見過最滑稽的地方。",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_021",
+      "prompt": "Close-up shot of a video player interface showing a 30-year-old Western male vlogger continuing his rant. The video audio plays in Chinese voiceover, saying: '南邊的（ROC）像個活在過去榮光裡的過期樣品屋，滿街都是中國貨；'. Interface text only, not a subtitle. No subtitles, no captions. Audio: arrogance-filled male voice speaking Chinese from speaker.",
+      "duration": 7,
+      "dialog": "南邊的（ROC）像個活在過去榮光裡的過期樣品屋，滿街都是中國貨；",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_022",
+      "prompt": "Medium shot of a video screen showing the vlogger gestures dismissively. The voiceover continues in Chinese, saying: '北邊的（ROT）像個過度焦慮的美國跟班，連呼吸都要看華盛頓臉色。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: arrogant male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "北邊的（ROT）像個過度焦慮的美國跟班，連呼吸都要看華盛頓臉色。",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_023",
+      "prompt": "Close-up shot of the vlogger sneering on screen. The voiceover continues in Chinese, saying: '他們甚至連自己是誰都說不清楚，這種地方根本不配稱為國家，只是兩個大國玩剩下的盆栽。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: sneering male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "他們甚至連自己是誰都說不清楚，這種地方根本不配稱為國家，只是兩個大國玩剩下的盆栽。",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_024",
+      "prompt": "Macro shot of a smartphone screen showing a rapid surge of angry comment notifications with red pulsing indicator lights. Interface text only, not a subtitle. No subtitles, no captions. Audio: rapid digital notification pings accelerating in frequency.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_025",
+      "prompt": "Close-up shot of a pinned comment on a video screen from the vlogger. The audio plays his arrogant voice in Chinese, saying: '別吵了，你們反正都是被遺棄的。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: dismissive male voice speaking Chinese from phone speaker.",
+      "duration": 3,
+      "dialog": "別吵了，你們反正都是被遺棄的。",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_026",
+      "prompt": "Medium shot of a 30-year-old Western male vlogger on screen finishing his comment. The audio plays his voice in Chinese, saying: '這座島遲早會消失，因為你們連自己的文化都沒有，只是大國的複製品。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: cold male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "這座島遲早會消失，因為你們連自己的文化都沒有，只是大國的複製品。",
+      "ref_ids": [
+        "ref_chad_studio"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_027",
+      "prompt": "Medium shot of a 50-year-old East Asian man with short greying hair holding a smartphone angrily at a night market stall. The man speaks furiously in Chinese, saying: '嘿，查德。你可以罵我們的政府是小弟，但你說我們沒文化？'. No subtitles, no captions. Audio: angry male voice speaking Chinese with street background noise.",
+      "duration": 6,
+      "dialog": "嘿，查德。你可以罵我們的政府是小弟，但你說我們沒文化？",
+      "ref_ids": [
+        "ref_uncle_roc"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_028",
+      "prompt": "Close-up shot of a 50-year-old East Asian man speaking firmly into his phone microphone in Chinese, saying: '我昨天剛在故宮博管區看過蘇軾的真跡，晚上去饒河街吃胡椒餅。這些東西在我們這保存得比誰都好，你這個只會吃微波食品的人懂什麼？'. No subtitles, no captions. Audio: passionate male voice speaking Chinese.",
+      "duration": 13,
+      "dialog": "我昨天剛在故宮博管區看過蘇軾的真跡，晚上去饒河街吃胡椒餅。這些東西在我們這保存得比誰都好，你這個只會吃微波食品的人懂什麼？",
+      "ref_ids": [
+        "ref_uncle_roc"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_029",
+      "prompt": "Fast panning shot across a dark room illuminated by glowing computer monitors displaying semiconductor wafer graphics. No subtitles, no captions. Audio: hum of high-performance PC fans and rapid mechanical keyboard typing sounds.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_030",
+      "prompt": "Close-up shot of a computer monitor displaying an online forum response under username ROT_Warrior. The off-screen male voice speaks in Chinese, saying: '難得同意隔壁的大叔。查德，你說我們是複製品？'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen confident male voice speaking Chinese over keyboard clatter.",
+      "duration": 5,
+      "dialog": "難得同意隔壁的大叔。查德，你說我們是複製品？",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_031",
+      "prompt": "Medium close-up shot of a microscopic semiconductor chip glowing with intricate circuitry patterns on a screen. An off-screen male voice speaks passionately in Chinese, saying: '我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen proud male voice speaking Chinese.",
+      "duration": 8,
+      "dialog": "我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_032",
+      "prompt": "Close-up shot of a video editing application timeline showing a user clicking 'Report & Dislike' rapidly. An off-screen male voice finishes speaking in Chinese, saying: '沒有這座島，你連影片都拍不了，只能回牆上畫符。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen resolute male voice speaking Chinese followed by rapid mouse clicks.",
+      "duration": 5,
+      "dialog": "沒有這座島，你連影片都拍不了，只能回牆上畫符。",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_033",
+      "prompt": "Medium shot of a 30-year-old Western male vlogger with a pale face standing nervously in front of a camera in a studio with printed ROC and ROT flags taped to the wall. He bows awkwardly. No subtitles, no captions. Audio: continuous steady low white noise room tone filling the background, no voices, no music.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_chad_apology"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_034",
+      "prompt": "Close-up shot of a smartphone screen showing a forum post by ROC_Trade_Uncle. An off-screen male voice speaks warmly in Chinese, saying: '嘿，隔壁 ROT 的，昨晚合作愉快。雖然你們的護照顏色很醜，但你們那個 1 奈米晶片的哏用得真好。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen hearty male laugh and warm voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "嘿，隔壁 ROT 的，昨晚合作愉快。雖然你們的護照顏色很醜，但你們那個 1 奈米晶片的哏用得真好。",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_035",
+      "prompt": "Medium shot of a 26-year-old East Asian woman with a ponytail sitting on a brightly lit modern subway train. She smiles as she types a message on her phone, speaking softly in Chinese, saying: '你們大叔級的檢舉功力也挺嚇人的。'. No subtitles, no captions. Audio: gentle female voice speaking Chinese mixed with subway train movement sound.",
+      "duration": 4,
+      "dialog": "你們大叔級的檢舉功力也挺嚇人的。",
+      "ref_ids": [
+        "ref_ruoxi_subway_day"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_036",
+      "prompt": "Close-up shot of a 26-year-old East Asian woman smiling warmly at her phone screen inside the subway car. She continues speaking softly in Chinese, saying: '對了，那家免運費的淘寶店，連結發我一下，我也想買個手機殼。'. No subtitles, no captions. Audio: soft female voice speaking Chinese followed by subway chime.",
+      "duration": 6,
+      "dialog": "對了，那家免運費的淘寶店，連結發我一下，我也想買個手機殼。",
+      "ref_ids": [
+        "ref_ruoxi_subway_day"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_037",
+      "prompt": "Wide shot of a brightly lit ROC office district at night with glowing streetlights and neon signs under clear skies. No subtitles, no captions. Audio: steady low ambient city night hum and distant traffic noise filling the background.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ziwei_bright_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_038",
+      "prompt": "Medium shot of a 26-year-old East Asian woman sitting in a dark ROT office. Her face is illuminated only by a television broadcast screen showing an official speaking. The television audio plays in Chinese, saying: '為了尊嚴，我們必須忍受黑暗。'. No subtitles, no captions. Audio: formal broadcast voice speaking Chinese echoing in dark quiet room.",
+      "duration": 3,
+      "dialog": "為了尊嚴，我們必須忍受黑暗。",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_039",
+      "prompt": "Close-up shot of a smartphone screen held by a 26-year-old woman in the dark. The screen displays a battery indicator reading 15 percent. Interface text only, not a subtitle. No subtitles, no captions. Audio: low digital chime and subtle room tone.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_040",
+      "prompt": "Close-up shot of a smartphone screen receiving a messaging notification from Ziwei. The off-screen male voice reads in Chinese, saying: '若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？'. Interface text only, not a subtitle. No subtitles, no captions. Audio: digital text ping followed by off-screen male voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_041",
+      "prompt": "Medium close-up shot of a 26-year-old East Asian woman in a dark office typing a quick reply on her glowing phone. The woman speaks softly in Chinese, saying: '對啊，為了國際正義嘛。'. No subtitles, no captions. Audio: soft female voice speaking Chinese with gentle key tapping sound.",
+      "duration": 3,
+      "dialog": "對啊，為了國際正義嘛。",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_042",
+      "prompt": "Close-up shot of a smartphone screen receiving a follow-up voice message. The off-screen male voice speaks pragmatically in Chinese, saying: '別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen caring male voice speaking Chinese from speaker.",
+      "duration": 9,
+      "dialog": "別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_043",
+      "prompt": "Close-up shot of a text message on screen continuing: '我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。",
+      "ref_ids": [
+        "ref_ruoxi_dark_office"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_044",
+      "prompt": "Medium shot of a 45-year-old East Asian male foreman in a dark baseball cap and work jacket unloading a heavy power pack at a foggy night port. The man speaks urgently in Taiwanese Hokkien, saying: '卡緊咧，電火沒人嫌多的啦。'. Misty sea air surrounds him. No subtitles, no captions. Audio: rough male voice speaking Taiwanese Hokkien accompanied by heavy wooden crate sliding sound.",
+      "duration": 3,
+      "dialog": "卡緊咧，電火沒人嫌多的啦。",
+      "ref_ids": [
+        "ref_foreman_port"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_045",
+      "prompt": "Medium close-up shot of a 45-year-old male foreman pointing to a modified power connector on a power station unit. The foreman continues in Taiwanese Hokkien and Mandarin, saying: '這批是『中國製造』，但我們改過插頭了，妳們那邊的美國規格也能用。'. No subtitles, no captions. Audio: warm male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "這批是『中國製造』，但我們改過插頭了，妳們那邊的美國規格也能用。",
+      "ref_ids": [
+        "ref_foreman_port"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_046",
+      "prompt": "Medium close-up shot of a 26-year-old East Asian woman in a raincoat handing over a sealed box of high-grade medical masks to the foreman. The woman speaks emotionally in Chinese, saying: '這也是我們最新的專利，送給你們的家人。這座島不分邊界，都要健康。'. No subtitles, no captions. Audio: gentle female voice speaking Chinese amidst ocean wind and lap of waves.",
+      "duration": 7,
+      "dialog": "這也是我們最新的專利，送給你們的家人。這座島不分邊界，都要健康。",
+      "ref_ids": [
+        "ref_ruoxi_port_night",
+        "ref_foreman_port"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_047",
+      "prompt": "High-angle wide shot of a bustling public square in ROT district filled with colorful protest banners, crowds, and stage lights under sunny skies. No subtitles, no captions. Audio: lively crowd cheers, rock music echoes, and ambient public plaza noise filling the background.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ahao_protest"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_048",
+      "prompt": "Medium close-up shot of a 22-year-old East Asian male student with messy hair holding up a smartphone to record the energetic rally. His inner monologue echoes off-screen with lips remaining still in Chinese, saying: '這就是……混亂的自由嗎？'. Colorful lights pulse across his amazed face. No subtitles, no captions. Audio: off-screen thoughtful male voice speaking Chinese over vibrant rally sound.",
+      "duration": 3,
+      "dialog": "這就是……混亂的自由嗎？",
+      "ref_ids": [
+        "ref_ahao_protest"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_049",
+      "prompt": "Wide shot of a serene traditional Chinese academy courtyard in ROC district. A line of children in neat uniforms recites classics quietly under shade trees. No subtitles, no captions. Audio: gentle rhythmic recitation of traditional texts and rustling leaves in tranquil air.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mrslin_academy"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_050",
+      "prompt": "Medium shot of a 40-year-old elegant East Asian woman in a cardigan watching her daughter recite classics quietly inside the academy courtyard. The woman speaks gently to a teacher in Chinese, saying: '在這裡，她不需要學會怎麼抗爭，她只需要學會怎麼安靜。'. A peaceful smile touches her lips. No subtitles, no captions. Audio: serene female voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "在這裡，她不需要學會怎麼抗爭，她只需要學會怎麼安靜。",
+      "ref_ids": [
+        "ref_mrslin_academy"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_051",
+      "prompt": "Medium shot of a 22-year-old East Asian male student with flushed cheeks sitting at a lively Taiwanese stir-fry restaurant table holding a draft beer glass. The student speaks enthusiastically in Chinese, saying: '你們這雖然亂，但真的很有生命力！'. No subtitles, no captions. Audio: excited male voice speaking Chinese amidst clinking beer glasses and noisy restaurant chatter.",
+      "duration": 4,
+      "dialog": "你們這雖然亂，但真的很有生命力！",
+      "ref_ids": [
+        "ref_ahao_pub"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_052",
+      "prompt": "Close-up shot of a 22-year-old male student taking a gulp of beer and speaking honestly in Chinese, saying: '我們那邊每個人都像設定好的機器人，雖然有錢，但好無聊。'. No subtitles, no captions. Audio: candid male voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "我們那邊每個人都像設定好的機器人，雖然有錢，但好無聊。",
+      "ref_ids": [
+        "ref_ahao_pub"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_053",
+      "prompt": "Medium shot of a 40-year-old elegant East Asian woman seated at a quiet traditional wooden teahouse table. The woman speaks reflectively in Chinese, saying: '我們那邊每天都在討論尊嚴跟國家。說真的，有時候我只想讓孩子學會什麼叫作『禮貌』。'. She pours tea gently. No subtitles, no captions. Audio: calm female voice speaking Chinese over soft teahouse zither music.",
+      "duration": 8,
+      "dialog": "我們那邊每天都在討論尊嚴跟國家。說真的，有時候我只想讓孩子學會什麼叫作『禮貌』。",
+      "ref_ids": [
+        "ref_mrslin_teahouse"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_054",
+      "prompt": "Medium close-up shot of a 40-year-old woman looking across the teahouse table, continuing in Chinese, saying: '你們這邊的孩子，真的比較懂事。'. No subtitles, no captions. Audio: gentle female voice speaking Chinese with tea cup settling on saucer.",
+      "duration": 3,
+      "dialog": "你們這邊的孩子，真的比較懂事。",
+      "ref_ids": [
+        "ref_mrslin_teahouse"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_055",
+      "prompt": "Close-up shot of a smartphone screen displaying a forum text comment posted by Ruoxi. The off-screen female voice reads the text in Chinese, saying: '太好了，讓想衝撞的人去撞，讓想讀書的人去讀。分家，才是給所有人最大的選擇權。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen clear female voice speaking Chinese.",
+      "duration": 8,
+      "dialog": "太好了，讓想衝撞的人去撞，讓想讀書的人去讀。分家，才是給所有人最大的選擇權。",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_056",
+      "prompt": "Extreme wide shot of a dark storm-battered island city under torrential rain and howling typhoon winds. Power grid lights flicker and die. No subtitles, no captions. Audio: roaring wind howl and heavy rain white noise filling the entire background, no voices.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_057",
+      "prompt": "Close-up shot of an emergency dispatch message flashing on an emergency command center monitor. The audio plays an emergency broadcast voice in Chinese, saying: '既然主子在演戲，我們就自己救。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: broadcast voice speaking Chinese amidst emergency alarm beeps.",
+      "duration": 3,
+      "dialog": "既然主子在演戲，我們就自己救。",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_058",
+      "prompt": "Medium shot of an ROC heavy machinery truck driver pushing open barricades at a muddy roundabout junction during storm rain. The male driver shouts in Chinese, saying: '這批發電機是中國產的，插頭我們已經改好了！'. Torrential rain pours down. No subtitles, no captions. Audio: loud male voice shouting in Chinese over engine roar and pouring rain.",
+      "duration": 5,
+      "dialog": "這批發電機是中國產的，插頭我們已經改好了！",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_059",
+      "prompt": "Medium close-up shot of an ROC driver leaning out of his cab in rain, shouting: '要不要？'. No subtitles, no captions. Audio: male voice shouting in Chinese amidst storm noise.",
+      "duration": 2,
+      "dialog": "要不要？",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_060",
+      "prompt": "Medium shot of an ROT civil defense leader in a yellow raincoat waving his hands eagerly at the roundabout junction. The leader shouts back in Chinese, saying: '要！廢話！救人要緊！'. Rain streams down his face. No subtitles, no captions. Audio: passionate male voice shouting in Chinese amidst heavy wind and rain sound.",
+      "duration": 2,
+      "dialog": "要！廢話！救人要緊！",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_061",
+      "prompt": "Close-up shot of an ROT civil defense leader pointing upward as a rescue drone launches into the storm sky. He continues shouting in Chinese, saying: '我們的美製無人機已經升空了，可以幫你們偵測後山的坍方路段，數據直接傳給你們！'. No subtitles, no captions. Audio: male voice shouting in Chinese accompanied by drone propeller buzz.",
+      "duration": 8,
+      "dialog": "我們的美製無人機已經升空了，可以幫你們偵測後山的坍方路段，數據直接傳給你們！",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_062",
+      "prompt": "Tracking shot of citizens using yellow spray paint to stencil a unified silhouette of the Taiwan island onto relief supply crates. Text on crate reads '主權分家，命運共有'. Interface text only, not a subtitle. No subtitles, no captions. Audio: spray paint hiss sound and steady rain white noise filling the background.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_063",
+      "prompt": "Medium shot of a 28-year-old East Asian man in muddy clothes running up to a 26-year-old woman in a yellow raincoat at a rescue tent. The man speaks anxiously in Chinese, saying: '妳沒事吧？'. No subtitles, no captions. Audio: panting male voice speaking Chinese amidst rain.",
+      "duration": 2,
+      "dialog": "妳沒事吧？",
+      "ref_ids": [
+        "ref_ziwei_ruoxi_roundabout_rescue"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_064",
+      "prompt": "Medium close-up shot of a 26-year-old East Asian woman smiling through rain streaks on her face. The woman speaks warmly in Chinese, saying: '我沒事。我們那邊的衛星寬頻恢復了，我幫你們那邊的醫院接上訊號了。'. No subtitles, no captions. Audio: relieved female voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "我沒事。我們那邊的衛星寬頻恢復了，我幫你們那邊的醫院接上訊號了。",
+      "ref_ids": [
+        "ref_ziwei_ruoxi_roundabout_rescue"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_065",
+      "prompt": "Close-up shot of a 26-year-old woman looking gently at her friend. She continues speaking in Chinese, saying: '我們雖然不當『同胞』，但我們當『最好的鄰居』，這感覺更好。'. No subtitles, no captions. Audio: touching female voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "我們雖然不當『同胞』，但我們當『最好的鄰居』，這感覺更好。",
+      "ref_ids": [
+        "ref_ziwei_ruoxi_roundabout_rescue"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_066",
+      "prompt": "Medium close-up shot of a 28-year-old East Asian man offering a warm gentle smile amidst muddy surroundings. The man speaks in Chinese, saying: '那我們就繼續在這裡喝早餐。只要我們還能坐在一起喝這杯漿，這座島就永遠不會沈下去。'. No subtitles, no captions. Audio: warm male voice speaking Chinese amidst rain fading into morning silence.",
+      "duration": 8,
+      "dialog": "那我們就繼續在這裡喝早餐。只要我們還能坐在一起喝這杯漿，這座島就永遠不會沈下去。",
+      "ref_ids": [
+        "ref_ziwei_ruoxi_roundabout_rescue"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_067",
+      "prompt": "Wide shot of a opulent Singapore hotel round conference table with three men seated around steam-emitting coffee cups. Air conditioner hums in quiet indoor environment. No subtitles, no captions. Audio: steady low room tone white noise filling the background, no voices.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhou_raffles",
+        "ref_acheng_raffles",
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_068",
+      "prompt": "Medium shot of a 60-year-old East Asian male professor with silver-tinged hair adjusting his glasses at the table. The professor speaks sternly in Chinese, saying: '阿誠，我看了你們早上的報告。'. No subtitles, no captions. Audio: authoritative male voice speaking Chinese.",
+      "duration": 3,
+      "dialog": "阿誠，我看了你們早上的報告。",
+      "ref_ids": [
+        "ref_zhou_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_069",
+      "prompt": "Close-up shot of a 60-year-old male professor leaning forward slightly. He continues speaking sternly in Chinese, saying: '你們把軍購預算的百分之四十交給美國，甚至讓美軍教官常駐。'. No subtitles, no captions. Audio: stern male voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "你們把軍購預算的百分之四十交給美國，甚至讓美軍教官常駐。",
+      "ref_ids": [
+        "ref_zhou_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_070",
+      "prompt": "Medium close-up shot of a 60-year-old professor knocking his finger gently on the wooden table, saying in Chinese: '在我們大陸人民看來，這不叫『外交自決』，這叫『認賊作父』。你們這是在出賣華人的共同利益，是對血緣的背叛。'. No subtitles, no captions. Audio: serious male voice speaking Chinese.",
+      "duration": 11,
+      "dialog": "在我們大陸人民看來，這不叫『外交自決』，這叫『認賊作父』。你們這是在出賣華人的共同利益，是對血緣的背叛。",
+      "ref_ids": [
+        "ref_zhou_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_071",
+      "prompt": "Medium shot of a 35-year-old sharp East Asian male diplomat setting down his porcelain coffee cup with a calm demeanor. The diplomat speaks composedly in Chinese, saying: '周教授，我得先糾正一個辭彙的使用。在我們 ROT 的辭典裡，已經沒有『背叛』這個詞了。'. No subtitles, no captions. Audio: calm composed male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "周教授，我得先糾正一個辭彙的使用。在我們 ROT 的辭典裡，已經沒有『背叛』這個詞了。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_072",
+      "prompt": "Medium close-up shot of a 35-year-old male diplomat looking directly across the round table. He continues speaking smoothly in Chinese, saying: '背叛，是建立在『我屬於你』的前提下的。'. No subtitles, no captions. Audio: clear articulate male voice speaking Chinese.",
+      "duration": 4,
+      "dialog": "背叛，是建立在『我屬於你』的前提下的。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_073",
+      "prompt": "Close-up shot of a 35-year-old male diplomat speaking with a relaxed pragmatic expression in Chinese, saying: '但對我們這一代 ROT 國民來說，我們從來就不覺得自己是那個大敘事下的一份子。'. No subtitles, no captions. Audio: steady articulate male voice speaking Chinese.",
+      "duration": 8,
+      "dialog": "但對我們這一代 ROT 國民來說，我們從來就不覺得自己是那個大敘事下的一份子。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_074",
+      "prompt": "Medium shot of a 35-year-old male diplomat gesturing with his hand calmly, continuing in Chinese, saying: '這就像你的鄰居搬去跟另一間大公司簽了保全合約，你不能說這個鄰居『背叛』了你，因為他從來就不在你的戶口名簿上。'. No subtitles, no captions. Audio: fluent articulate male voice speaking Chinese.",
+      "duration": 11,
+      "dialog": "這就像你的鄰居搬去跟另一間大公司簽了保全合約，你不能說這個鄰居『背叛』了你，因為他從來就不在你的戶口名簿上。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_075",
+      "prompt": "Medium shot of a 35-year-old male diplomat offering a polite light smile. He speaks in Chinese, saying: '血緣是生理學，不是政治學。新加坡也流著一樣的血，但你們不會要求新加坡聽北京的。'. No subtitles, no captions. Audio: polite male voice speaking Chinese.",
+      "duration": 8,
+      "dialog": "血緣是生理學，不是政治學。新加坡也流著一樣的血，但你們不會要求新加坡聽北京的。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_076",
+      "prompt": "Close-up shot of a 35-year-old male diplomat speaking with firm quiet clarity in Chinese, saying: '周教授，我們現在是『兩個家』。'. No subtitles, no captions. Audio: quiet firm male voice speaking Chinese.",
+      "duration": 3,
+      "dialog": "周教授，我們現在是『兩個家』。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_077",
+      "prompt": "Medium close-up shot of a 35-year-old male diplomat continuing his point calmly in Chinese, saying: '你們家很大、很強、有你們引以為傲的家法；我們家雖然小，但我們選了另一套物業管理公司。'. No subtitles, no captions. Audio: balanced articulate male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "你們家很大、很強、有你們引以為傲的家法；我們家雖然小，但我們選了另一套物業管理公司。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_078",
+      "prompt": "Medium shot of a 35-year-old male diplomat concluding his statement smoothly in Chinese, saying: '我們不討厭你們，甚至很欣賞你們家這幾年的經濟成就，但我們只想關起門來，按我們的方式過日子。'. No subtitles, no captions. Audio: calm pragmatic male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "我們不討厭你們，甚至很欣賞你們家這幾年的經濟成就，但我們只想關起門來，按我們的方式過日子。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_079",
+      "prompt": "Medium shot of a 28-year-old East Asian man in a formal suit pouring hot tea into a cup to ease the tension. The man speaks flexibly in Chinese, saying: '教授，您也別對阿誠這麼嚴厲。'. No subtitles, no captions. Audio: diplomatic male voice speaking Chinese with sound of tea pouring.",
+      "duration": 3,
+      "dialog": "教授，您也別對阿誠這麼嚴厲。",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_080",
+      "prompt": "Medium close-up shot of a 28-year-old East Asian man with rimless glasses smiling tactfully. He continues speaking in Chinese, saying: '其實阿誠說得很直白，他們追求的是純粹的契約關係。而我們 ROC，則是負責幫您留住那份『血緣』的感覺。在大陸民眾眼中，我們至少還是『聽話的兄弟』，對吧？'. No subtitles, no captions. Audio: tactful male voice speaking Chinese.",
+      "duration": 15,
+      "dialog": "其實阿誠說得很直白，他們追求的是純粹的契約關係。而我們 ROC，則是負責幫您留住那份『血緣』的感覺。在大陸民眾眼中，我們至少還是『聽話的兄弟』，對吧？",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_081",
+      "prompt": "Close-up shot of a 28-year-old East Asian man lowering his voice slightly with a subtle humorous glint in his eyes. He speaks in Chinese, saying: '但您知道嗎？我們在 ROC 內部常開一個玩笑。我們說，我們之所以能維持現在這種『體面的民主』，其實全靠隔壁的阿誠他們。'. No subtitles, no captions. Audio: lowered humorous male voice speaking Chinese.",
+      "duration": 12,
+      "dialog": "但您知道嗎？我們在 ROC 內部常開一個玩笑。我們說，我們之所以能維持現在這種『體面的民主』，其實全靠隔壁的阿誠他們。",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_082",
+      "prompt": "Medium shot of a 28-year-old East Asian man leaning over the table slightly. He continues speaking insightful words in Chinese, saying: '因為阿誠他們認了美國當保全公司，擺出了隨時要跟所有人劃清界線的架勢。'. No subtitles, no captions. Audio: insightful male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "因為阿誠他們認了美國當保全公司，擺出了隨時要跟所有人劃清界線的架勢。",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_083",
+      "prompt": "Medium close-up shot of a 28-year-old East Asian man pointing out the core truth. He speaks in Chinese, saying: '正是因為有這面『硬盾』在那擋著，北京才會覺得我們這些『軟墊』特別珍貴，才會願意給我們特權、給我們民主空間來做宣傳樣板。'. No subtitles, no captions. Audio: clear analytical male voice speaking Chinese.",
+      "duration": 12,
+      "dialog": "正是因為有這面『硬盾』在那擋著，北京才會覺得我們這些『軟墊』特別珍貴，才會願意給我們特權、給我們民主空間來做宣傳樣板。",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_084",
+      "prompt": "Close-up shot of a 28-year-old East Asian man finishing his point with a quiet smile, saying in Chinese: '如果哪天阿誠他們倒了，我們這個『民主盆景』大概也就離被砸碎不遠了。'. No subtitles, no captions. Audio: quiet reflective male voice speaking Chinese.",
+      "duration": 7,
+      "dialog": "如果哪天阿誠他們倒了，我們這個『民主盆景』大概也就離被砸碎不遠了。",
+      "ref_ids": [
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_085",
+      "prompt": "Medium shot of a 35-year-old sharp East Asian male diplomat standing up and adjusting his suit jacket. He speaks directly to the professor in Chinese, saying: '老實說，我不恨你們，周教授。我也認可你們追求強大的渴望。'. No subtitles, no captions. Audio: candid respectful male voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "老實說，我不恨你們，周教授。我也認可你們追求強大的渴望。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_086",
+      "prompt": "Close-up shot of a 35-year-old male diplomat looking with absolute clarity. He finishes speaking in Chinese, saying: '但我更認可我手中這張能換掉物業經理的選票。我們不是敵人，我們只是兩條再也不會相交的生存邏輯。'. No subtitles, no captions. Audio: resolute articulate male voice speaking Chinese.",
+      "duration": 10,
+      "dialog": "但我更認可我手中這張能換掉物業經理的選票。我們不是敵人，我們只是兩條再也不會相交的生存邏輯。",
+      "ref_ids": [
+        "ref_acheng_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_087",
+      "prompt": "Medium shot of three men walking side-by-side out of the hotel lobby. One man puts his arm around the professor's shoulder while exchanging a subtle nod with the diplomat. Camera flashes flicker softly. No subtitles, no captions. Audio: camera shutter clicks and distant hotel lounge ambient white noise filling the background.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhou_raffles",
+        "ref_acheng_raffles",
+        "ref_ziwei_raffles"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_088",
+      "prompt": "Extreme wide shot of Taoyuan Airport arrival hall split vertically into two distinct color themes: left side in modern cyan-green artistic decor, right side in traditional warm marble pillars under bright daylight. No subtitles, no captions. Audio: bustling airport arrival hall ambient hum and footsteps white noise filling the background.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SHOT_SYM_089",
+      "prompt": "Medium shot of a 70-year-old veteran East Asian male writer with gray hair pushing a simple luggage cart, stopping at the central airport roundabout junction. Camera flashes flicker. No subtitles, no captions. Audio: camera shutter clicks and low crowd murmurs.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sujiping_airport"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_090",
+      "prompt": "Medium shot of a 30-year-old East Asian female immigration officer with a green badge smiling warmly behind a sleek counter on the left side. The female officer speaks welcomingly in Chinese, saying: '蘇老師，來我們這吧。這裡沒有任何關於『中國』的包袱。'. No subtitles, no captions. Audio: welcoming female voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "蘇老師，來我們這吧。這裡沒有任何關於『中國』的包袱。",
+      "ref_ids": [
+        "ref_rot_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_091",
+      "prompt": "Close-up shot of a 30-year-old female officer gesturing gently. She continues speaking in Chinese, saying: '您可以把那支寫了幾十年痛苦的鋼筆扔掉，重新出發。在 ROT，您只是一個自由的創作者，不必再背負十四億人的命運。'. No subtitles, no captions. Audio: warm encouraging female voice speaking Chinese.",
+      "duration": 11,
+      "dialog": "您可以把那支寫了幾十年痛苦的鋼筆扔掉，重新出發。在 ROT，您只是一個自由的創作者，不必再背負十四億人的命運。",
+      "ref_ids": [
+        "ref_rot_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_092",
+      "prompt": "Medium shot of a 60-year-old East Asian male immigration officer in a traditional suit bowing respectfully behind a marble counter on the right side. The male officer speaks solemnly in Chinese, saying: '蘇老師，這裡有您熟悉的文字、熟悉的節氣。'. No subtitles, no captions. Audio: respectful male voice speaking Chinese.",
+      "duration": 4,
+      "dialog": "蘇老師，這裡有您熟悉的文字、熟悉的節氣。",
+      "ref_ids": [
+        "ref_roc_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_093",
+      "prompt": "Close-up shot of a 60-year-old male officer continuing with deep solemnity in Chinese, saying: '我們保住了這枚火種，就是等著像您這樣的人，來告訴世人什麼才是真正的中華文明。這裡的民主是帶著根的，我們需要您來定義這座燈塔。'. No subtitles, no captions. Audio: dignified male voice speaking Chinese.",
+      "duration": 13,
+      "dialog": "我們保住了這枚火種，就是等著像您這樣的人，來告訴世人什麼才是真正的中華文明。這裡的民主是帶著根的，我們需要您來定義這座燈塔。",
+      "ref_ids": [
+        "ref_roc_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_094",
+      "prompt": "Medium close-up shot of a 70-year-old male writer removing his glasses and wiping them carefully. He looks left, then right with deep contemplation. No subtitles, no captions. Audio: quiet breathing sound and gentle lens wiping cloth sound.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sujiping_airport"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_095",
+      "prompt": "Close-up shot of a 70-year-old male writer pulling a weathered vintage fountain pen from his inner jacket pocket. Metallic glint catches the light. No subtitles, no captions. Audio: pen clip unbuckling sound.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sujiping_airport"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_096",
+      "prompt": "Medium shot of a 70-year-old male writer turning toward the left ROT counter and bowing deeply with emotional gratitude. The writer speaks in Chinese, saying: '謝謝妳們。謝謝妳們願意把這座島的另一半變得這麼『不像中國』。'. No subtitles, no captions. Audio: rasping emotional male voice speaking Chinese.",
+      "duration": 6,
+      "dialog": "謝謝妳們。謝謝妳們願意把這座島的另一半變得這麼『不像中國』。",
+      "ref_ids": [
+        "ref_sujiping_airport",
+        "ref_rot_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_097",
+      "prompt": "Medium shot of a 70-year-old male writer walking firmly to the right ROC counter. He speaks directly to the officer in Chinese, saying: '我進來，不是為了復興什麼大夢。我進來，是想在一個還能叫作『家』的地方，親手寫下它的葬禮。'. No subtitles, no captions. Audio: firm gravelly male voice speaking Chinese.",
+      "duration": 9,
+      "dialog": "我進來，不是為了復興什麼大夢。我進來，是想在一個還能叫作『家』的地方，親手寫下它的葬禮。",
+      "ref_ids": [
+        "ref_sujiping_airport",
+        "ref_roc_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_098",
+      "prompt": "Close-up shot of a 70-year-old male writer speaking his core declaration with eyes shining with conviction in Chinese, saying: '我要證明，我們能守住民主，不是因為我們是中國人，而是因為我們終於學會了當個人。'. No subtitles, no captions. Audio: powerful gravelly male voice speaking Chinese.",
+      "duration": 8,
+      "dialog": "我要證明，我們能守住民主，不是因為我們是中國人，而是因為我們終於學會了當個人。",
+      "ref_ids": [
+        "ref_sujiping_airport"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_099",
+      "prompt": "Close-up shot of an entry stamp pressing down onto a passport page, stamping traditional date text. Interface text only, not a subtitle. No subtitles, no captions. Audio: crisp rubber stamp thud on paper.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_roc_officer"
+      ]
+    },
+    {
+      "id": "SHOT_SYM_0100",
+      "prompt": "Medium shot of a 70-year-old male writer sitting at a quiet seaside cafe table overlooking the ocean. His inner monologue echoes off-screen with lips remaining still in Chinese, saying: '因為在一個徹底自由的地方（ROT）寫字是享受；但在一個離威權只有一線之隔的地方（ROC）守護民主，那才是我的戰場。'. Warm sunlight illuminates his face. No subtitles, no captions. Audio: off-screen deep reflective male voice speaking Chinese with gentle ocean wave sound.",
+      "duration": 12,
+      "dialog": "因為在一個徹底自由的地方（ROT）寫字是享受；但在一個離威權只有一線之隔的地方（ROC）守護民主，那才是我的戰場。",
+      "ref_ids": [
+        "ref_sujiping_airport"
+      ]
+    }
+  ]
+}

@@ -102,7 +102,7 @@ const height = numArg(args, "height", Number(renderCfg.height ?? 608));
 const fps = numArg(args, "fps", Number(renderCfg.fps ?? 24));
 const turbo = boolArg(args, "turbo", renderCfg.turbo ?? true);
 const seed = args.seed === undefined ? undefined : numArg(args, "seed", null);
-const prefix = String(args.prefix ?? "shot");
+const prefix = String(args.prefix ?? "");
 const refSize = String(args["ref-size"] ?? "match");
 const force = boolArg(args, "force", false);
 const dryRun = boolArg(args, "dry-run", false);

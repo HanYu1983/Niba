@@ -1,0 +1,21 @@
+{
+  "rootDir": "F:\\han\\Niba\\dev\\Project21",
+  "host": "127.0.0.1",
+  "port": 4000,
+  "staticPrefix": "/assets",
+  "useMock": true,
+  "outputDirName": "output",
+  "ffmpegPath": "ffmpeg",
+  "ffprobePath": "ffprobe",
+  "mock": {
+    "imageWidth": 1024,
+    "imageHeight": 1024,
+    "videoWidth": 416,
+    "videoHeight": 736
+  },
+  "merge": {
+    "width": 416,
+    "height": 736,
+    "fps": 24
+  }
+}

@@ -1,0 +1,145 @@
+export const typeDefs = /* GraphQL */ `
+  """
+  參考圖類型。文件規格以 character_with_env 為主，但為了相容現有劇本
+  （例如 type: "character"），此欄位採用 String。
+  """
+  type ReferenceItem {
+    id: ID!
+    type: String!
+    prompt: String!
+  }
+
+  type ShotItem {
+    id: ID!
+    prompt: String!
+    duration: Int!
+    dialog: String!
+    ref_ids: [String!]!
+  }
+
+  "metadata.json 中已選用的單筆資源。"
+  type SelectedAssetEntry {
+    targetId: ID!
+    fileName: String!
+    url: String!
+  }
+
+  "對應 <劇本檔名>.metadata.json 的完整狀態。"
+  type ProjectMetadata {
+    updatedAt: String
+    selectedRefs: [SelectedAssetEntry!]!
+    selectedVideos: [SelectedAssetEntry!]!
+    "勾選不參與最終合併的 shot_id 列表。"
+    ignoredVideos: [ID!]!
+  }
+
+  type ProjectData {
+    references: [ReferenceItem!]!
+    shots: [ShotItem!]!
+    metadata: ProjectMetadata!
+  }
+
+  type RefAsset {
+    refId: ID!
+    "output/refs/<refId>/ 內所有圖片檔名（新到舊）。"
+    files: [String!]!
+    urls: [String!]!
+    selectedFile: String
+    selectedUrl: String
+  }
+
+  type VideoAsset {
+    shotId: ID!
+    "output/video/<shotId>/ 內所有影片檔名（新到舊）。"
+    files: [String!]!
+    urls: [String!]!
+    selectedFile: String
+    selectedUrl: String
+    isIgnored: Boolean!
+  }
+
+  type ProjectAssets {
+    refs: [RefAsset!]!
+    videos: [VideoAsset!]!
+  }
+
+  type ProjectSummary {
+    "格式：<子資料夾名稱>/<檔名>.json，例如 test_story5/story.json"
+    key: ID!
+    folderName: String!
+    fileName: String!
+    refCount: Int!
+    shotCount: Int!
+  }
+
+  type ProjectDetail {
+    key: ID!
+    data: ProjectData!
+    assets: ProjectAssets!
+  }
+
+  type GenerationResult {
+    success: Boolean!
+    projectKey: ID!
+    targetId: ID!
+    message: String
+    generatedFile: String
+    generatedUrl: String
+    assets: ProjectAssets!
+    metadata: ProjectMetadata!
+  }
+
+  type SelectAssetResult {
+    success: Boolean!
+    projectKey: ID!
+    targetId: ID!
+    selectedFile: String!
+    selectedUrl: String!
+    metadata: ProjectMetadata!
+  }
+
+  type ToggleIgnoreResult {
+    success: Boolean!
+    projectKey: ID!
+    shotId: ID!
+    isIgnored: Boolean!
+    metadata: ProjectMetadata!
+  }
+
+  type MergeResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    outputUrl: String
+    mergedShotIds: [ID!]!
+    skippedShotIds: [ID!]!
+  }
+
+  type Query {
+    "列出所有符合 references / shots 格式的專案。"
+    projects: [ProjectSummary!]!
+
+    "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。"
+    project(key: ID!): ProjectDetail
+  }
+
+  type Mutation {
+    "生成參考圖；autoSelect 僅在尚未選用時自動設為 selected。"
+    generateRefImage(projectKey: ID!, refId: ID!, autoSelect: Boolean = true): GenerationResult!
+
+    "生成 R2V 影片（真實模式會讀取 metadata.selectedRefs）。"
+    generateShotVideo(projectKey: ID!, shotId: ID!, autoSelect: Boolean = true): GenerationResult!
+
+    "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
+    selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!
+
+    "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
+    selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!
+
+    "設定某個分鏡是否在最終合併時忽略（不刪檔、不動劇本）。"
+    setShotVideoIgnored(projectKey: ID!, shotId: ID!, ignored: Boolean!): ToggleIgnoreResult!
+
+    "依 shots 順序合併未忽略且已選定的影片，輸出 output/final_<timestamp>.mp4。"
+    mergeProjectVideos(projectKey: ID!): MergeResult!
+  }
+`;

@@ -1,0 +1,248 @@
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { startServer } from '../src/index.mjs';
+
+const STORY = {
+  references: [
+    { id: 'ref_hero', type: 'character', prompt: 'a calm detective in a rainy city' },
+    { id: 'ref_room', prompt: 'a dim apartment living room with a broken window' },
+  ],
+  shots: [
+    {
+      id: 'shot_01',
+      prompt: 'the detective walks into the rainy alley',
+      duration: 2,
+      dialog: '今晚的雨不太對勁。',
+      ref_ids: ['ref_hero'],
+    },
+    {
+      id: 'shot_02',
+      prompt: 'close-up of the detective noticing the broken window',
+      duration: 2,
+      dialog: '',
+      ref_ids: ['ref_hero', 'ref_room'],
+    },
+    {
+      id: 'shot_03',
+      prompt: 'transition shot',
+      duration: 1,
+      dialog: '',
+      ref_ids: [],
+    },
+  ],
+};
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function main() {
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'nve-smoke-'));
+  const demoDir = path.join(tempRoot, 'demo');
+  await fs.mkdir(demoDir, { recursive: true });
+  await fs.writeFile(path.join(demoDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+
+  let instance;
+  const checks = [];
+
+  try {
+    instance = await startServer({ rootDir: tempRoot, port: 0, useMock: true }, { quiet: true });
+    const base = instance.url;
+
+    const gql = async (query, variables = {}) => {
+      const response = await fetch(`${base}/graphql`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      const payload = await response.json();
+      return payload;
+    };
+    const queryOk = async (query, variables = {}) => {
+      const payload = await gql(query, variables);
+      assert(!payload.errors, `GraphQL 錯誤：${JSON.stringify(payload.errors)}`);
+      return payload.data;
+    };
+    const mutationError = async (query, variables = {}) => {
+      const payload = await gql(query, variables);
+      assert(payload.errors?.length, '預期 GraphQL 回傳錯誤，但沒有 errors');
+      return payload.errors[0].message;
+    };
+
+    const Q_PROJECTS = '{ projects { key folderName fileName refCount shotCount } }';
+    const Q_PROJECT = `query($key: ID!) {
+      project(key: $key) {
+        key
+        data {
+          references { id type prompt }
+          shots { id prompt duration dialog ref_ids }
+          metadata { updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos }
+        }
+        assets {
+          refs { refId files urls selectedFile selectedUrl }
+          videos { shotId files urls selectedFile selectedUrl isIgnored }
+        }
+      }
+    }`;
+
+    // 1. 專案列表
+    const projectsData = await queryOk(Q_PROJECTS);
+    const summary = projectsData.projects.find((item) => item.key === 'demo/story.json');
+    assert(summary, 'projects 應包含 demo/story.json');
+    assert(summary.refCount === 2, `refCount 應為 2，實際 ${summary.refCount}`);
+    assert(summary.shotCount === 3, `shotCount 應為 3，實際 ${summary.shotCount}`);
+    checks.push('projects 列表與計數');
+
+    // 2. 專案初始狀態
+    let detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.data.references[1].type === 'character_with_env', '缺少 type 時應預設 character_with_env');
+    assert(detail.assets.refs.length === 2 && detail.assets.videos.length === 3, 'assets 應依 references/shots 數量產生');
+    assert(detail.assets.refs.every((ref) => ref.files.length === 0), '初始不應有參考圖檔案');
+    assert(detail.data.metadata.ignoredVideos.length === 0, '初始 ignoredVideos 應為空');
+    checks.push('project 初始資料與 assets');
+
+    // 3. 生成參考圖 A（autoSelect 預設 true）
+    let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
+      generateRefImage(projectKey: $k, refId: $r) { success message generatedFile generatedUrl }
+    }`, { k: 'demo/story.json', r: 'ref_hero' })).generateRefImage;
+    assert(generated.success && generated.generatedFile.endsWith('.svg'), '應生成 SVG mock 參考圖');
+    const refHeroDir = path.join(demoDir, 'output', 'refs', 'ref_hero');
+    assert((await fs.readdir(refHeroDir)).includes(generated.generatedFile), '參考圖檔案應存在');
+    const refImageResponse = await fetch(`${base}${generated.generatedUrl}`);
+    assert(refImageResponse.status === 200, '參考圖靜態 URL 應可讀取');
+    assert((refImageResponse.headers.get('content-type') || '').includes('image/svg+xml'), '參考圖 content-type 應為 SVG');
+    checks.push('generateRefImage + 靜態 URL');
+
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.data.metadata.selectedRefs.some((entry) => entry.targetId === 'ref_hero'), '首次生成應自動選用');
+    const firstSelected = detail.data.metadata.selectedRefs.find((entry) => entry.targetId === 'ref_hero').fileName;
+    assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').selectedFile === firstSelected, 'assets 應標示 selectedFile');
+    checks.push('自動選用 metadata');
+
+    // 4. 再生成一次，不應覆蓋既有選擇
+    const generated2 = (await queryOk(`mutation($k: ID!, $r: ID!) {
+      generateRefImage(projectKey: $k, refId: $r) { generatedFile }
+    }`, { k: 'demo/story.json', r: 'ref_hero' })).generateRefImage;
+    assert(generated2.generatedFile !== generated.generatedFile, '第二次生成應建立新版本檔案');
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').files.length === 2, 'ref_hero 應有兩個版本');
+    assert(detail.data.metadata.selectedRefs.find((entry) => entry.targetId === 'ref_hero').fileName === firstSelected, '重新生成不應改掉既有選擇');
+    checks.push('多版本不覆蓋既有選擇');
+
+    // 5. 生成第二張參考圖
+    await queryOk(`mutation($k: ID!, $r: ID!) {
+      generateRefImage(projectKey: $k, refId: $r) { success }
+    }`, { k: 'demo/story.json', r: 'ref_room' });
+
+    // 6. 手動切換版本
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    const heroAsset = detail.assets.refs.find((ref) => ref.refId === 'ref_hero');
+    const otherFile = heroAsset.files.find((file) => file !== heroAsset.selectedFile);
+    const selectedResult = (await queryOk(`mutation($k: ID!, $r: ID!, $f: String!) {
+      selectRefImage(projectKey: $k, refId: $r, fileName: $f) { success selectedFile selectedUrl }
+    }`, { k: 'demo/story.json', r: 'ref_hero', f: otherFile })).selectRefImage;
+    assert(selectedResult.selectedFile === otherFile, '手動選用應更新 selectedFile');
+    assert(selectedResult.selectedUrl.includes(encodeURIComponent(otherFile)), 'selectedUrl 應包含檔名');
+    checks.push('selectRefImage 切換版本');
+
+    // 7. 生成影片
+    const videoResult = (await queryOk(`mutation($k: ID!, $s: ID!) {
+      generateShotVideo(projectKey: $k, shotId: $s) { success message generatedFile generatedUrl }
+    }`, { k: 'demo/story.json', s: 'shot_01' })).generateShotVideo;
+    assert(videoResult.success && videoResult.generatedFile.endsWith('.mp4'), '應生成 MP4 mock 影片');
+    const videoResponse = await fetch(`${base}${videoResult.generatedUrl}`);
+    assert(videoResponse.status === 200, '影片靜態 URL 應可讀取');
+    assert((videoResponse.headers.get('content-type') || '').includes('video/mp4'), '影片 content-type 應為 video/mp4');
+    const rangeResponse = await fetch(`${base}${videoResult.generatedUrl}`, { headers: { range: 'bytes=0-99' } });
+    assert(rangeResponse.status === 206, `Range 請求應回 206，實際 ${rangeResponse.status}`);
+    assert((await rangeResponse.arrayBuffer()).byteLength === 100, 'Range 長度應為 100');
+    checks.push('generateShotVideo + Range 串流');
+
+    // 8. 生成第二個分鏡的影片
+    await queryOk(`mutation($k: ID!, $s: ID!) {
+      generateShotVideo(projectKey: $k, shotId: $s) { success }
+    }`, { k: 'demo/story.json', s: 'shot_02' });
+
+    // 9. 尚未處理 shot_03 時合併應失敗
+    const failedMerge = (await queryOk(`mutation($k: ID!) {
+      mergeProjectVideos(projectKey: $k) { success message outputUrl mergedShotIds skippedShotIds }
+    }`, { k: 'demo/story.json' })).mergeProjectVideos;
+    assert(failedMerge.success === false, '缺少未忽略分鏡的影片時合併應失敗');
+    assert(failedMerge.message.includes('shot_03'), '錯誤訊息應指出 shot_03');
+    checks.push('合併前缺檔檢查');
+
+    // 10. 忽略 shot_03
+    const toggle = (await queryOk(`mutation($k: ID!, $s: ID!, $i: Boolean!) {
+      setShotVideoIgnored(projectKey: $k, shotId: $s, ignored: $i) { success isIgnored metadata { ignoredVideos } }
+    }`, { k: 'demo/story.json', s: 'shot_03', i: true })).setShotVideoIgnored;
+    assert(toggle.isIgnored === true && toggle.metadata.ignoredVideos.includes('shot_03'), 'ignoredVideos 應包含 shot_03');
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.assets.videos.find((video) => video.shotId === 'shot_03').isIgnored === true, 'VideoAsset.isIgnored 應為 true');
+    checks.push('setShotVideoIgnored');
+
+    // 11. 合併（跳過 shot_03）
+    const merged = (await queryOk(`mutation($k: ID!) {
+      mergeProjectVideos(projectKey: $k) { success message outputUrl mergedShotIds skippedShotIds }
+    }`, { k: 'demo/story.json' })).mergeProjectVideos;
+    assert(merged.success === true, `合併應成功：${merged.message}`);
+    assert(JSON.stringify(merged.mergedShotIds) === JSON.stringify(['shot_01', 'shot_02']), 'mergedShotIds 排序應依 shots 順序');
+    assert(JSON.stringify(merged.skippedShotIds) === JSON.stringify(['shot_03']), 'skippedShotIds 應為 shot_03');
+    const finalResponse = await fetch(`${base}${merged.outputUrl}`);
+    assert(finalResponse.status === 200, '最終影片 URL 應可讀取');
+    assert((finalResponse.headers.get('content-type') || '').includes('video/mp4'), '最終影片 content-type 應為 video/mp4');
+    const finalFile = path.join(demoDir, 'output', path.basename(new URL(merged.outputUrl, base).pathname));
+    assert((await fs.stat(finalFile)).size > 0, '最終影片檔案應存在');
+    checks.push('mergeProjectVideos + 忽略分鏡');
+
+    // 12. metadata.json 落檔位置
+    const metadataPath = path.join(demoDir, 'story.metadata.json');
+    const metadataRaw = JSON.parse(await fs.readFile(metadataPath, 'utf8'));
+    assert(metadataRaw.projectKey === 'demo/story.json', 'metadata.projectKey 應正確');
+    assert(Array.isArray(metadataRaw.ignoredVideos) && metadataRaw.ignoredVideos.includes('shot_03'), 'metadata.json 應保存 ignoredVideos');
+    checks.push('metadata.json 寫入');
+
+    // 13. 靜態資源安全限制
+    const traversal = await fetch(`${base}/assets/demo/%2e%2e/story.json`);
+    assert([403, 404].includes(traversal.status), `路徑穿越應被拒絕，實際 ${traversal.status}`);
+    const storyLeak = await fetch(`${base}/assets/demo/story.json`);
+    assert([403, 404].includes(storyLeak.status), `劇本 JSON 不應被靜態服務，實際 ${storyLeak.status}`);
+    const metadataLeak = await fetch(`${base}/assets/demo/story.metadata.json`);
+    assert([403, 404].includes(metadataLeak.status), `metadata 不應被靜態服務，實際 ${metadataLeak.status}`);
+    checks.push('靜態資源路徑限制');
+
+    // 14. 錯誤處理
+    const notFound = (await queryOk(Q_PROJECT, { key: 'demo/nope.json' })).project;
+    assert(notFound === null, '不存在的專案應回傳 null');
+    const badKeyMessage = await mutationError(`mutation($k: ID!) {
+      mergeProjectVideos(projectKey: $k) { success }
+    }`, { k: '../escape.json' });
+    assert(badKeyMessage.includes('projectKey'), `非法 key 應回錯，實際：${badKeyMessage}`);
+    const badFileMessage = await mutationError(`mutation($k: ID!, $r: ID!, $f: String!) {
+      selectRefImage(projectKey: $k, refId: $r, fileName: $f) { success }
+    }`, { k: 'demo/story.json', r: 'ref_hero', f: '../story.json' });
+    assert(badFileMessage.includes('不合法') || badFileMessage.includes('找不到'), `非法檔名應被拒絕，實際：${badFileMessage}`);
+    checks.push('錯誤處理與路徑防護');
+
+    // 15. UI 與 GraphiQL
+    const home = await fetch(`${base}/`);
+    assert(home.status === 200 && (await home.text()).includes('小說轉視頻'), '首頁應可讀取');
+    const appJs = await fetch(`${base}/app.js`);
+    assert(appJs.status === 200, 'app.js 應可讀取');
+    const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
+    assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
+    checks.push('Web UI 與 GraphiQL');
+
+    console.log('\n✅ Smoke test 全數通過：');
+    for (const check of checks) console.log(`   - ${check}`);
+  } finally {
+    if (instance) await instance.close().catch(() => {});
+    await fs.rm(tempRoot, { recursive: true, force: true });
+  }
+}
+
+main().catch((error) => {
+  console.error('\n❌ Smoke test 失敗：');
+  console.error(error.stack || error);
+  process.exitCode = 1;
+});

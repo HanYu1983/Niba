@@ -1,0 +1,214 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { resolveAssetPath } from './config.mjs';
+import { buildAssetUrl } from './assetService.mjs';
+import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
+
+const corruptWarned = new Set();
+
+export function emptyMetadata(projectKey) {
+  return {
+    projectKey,
+    updatedAt: null,
+    selectedRefs: {},
+    selectedVideos: {},
+    ignoredVideos: [],
+  };
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function normalizeMetadata(raw, projectKey) {
+  const metadata = emptyMetadata(projectKey);
+  if (!isPlainObject(raw)) return metadata;
+
+  metadata.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
+  if (isPlainObject(raw.selectedRefs)) {
+    for (const [key, value] of Object.entries(raw.selectedRefs)) {
+      if (typeof value === 'string' && value) metadata.selectedRefs[key] = value;
+    }
+  }
+  if (isPlainObject(raw.selectedVideos)) {
+    for (const [key, value] of Object.entries(raw.selectedVideos)) {
+      if (typeof value === 'string' && value) metadata.selectedVideos[key] = value;
+    }
+  }
+  if (Array.isArray(raw.ignoredVideos)) {
+    metadata.ignoredVideos = [...new Set(raw.ignoredVideos.filter((value) => typeof value === 'string' && value))];
+  }
+  return metadata;
+}
+
+/**
+ * 讀取 <檔名>.metadata.json；不存在時回傳空狀態。
+ * 若檔案損毀，會先改名為 .corrupt-*.bak 再回傳空狀態，避免覆蓋掉原內容。
+ */
+export async function readMetadata(project) {
+  let raw;
+  try {
+    raw = await fs.readFile(project.metadataPath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return emptyMetadata(project.key);
+    throw new Error(`無法讀取 metadata：${error.message}`);
+  }
+
+  try {
+    return normalizeMetadata(JSON.parse(raw), project.key);
+  } catch (error) {
+    if (!corruptWarned.has(project.metadataPath)) {
+      corruptWarned.add(project.metadataPath);
+      const backup = `${project.metadataPath}.corrupt-${Date.now()}.bak`;
+      try {
+        await fs.rename(project.metadataPath, backup);
+        console.warn(`[metadata] ${path.basename(project.metadataPath)} 解析失敗，已備份為 ${path.basename(backup)}：${error.message}`);
+      } catch {
+        console.warn(`[metadata] ${path.basename(project.metadataPath)} 解析失敗：${error.message}`);
+      }
+    }
+    return emptyMetadata(project.key);
+  }
+}
+
+export async function writeMetadata(project, metadata) {
+  const payload = {
+    projectKey: project.key,
+    updatedAt: metadata.updatedAt || new Date().toISOString(),
+    selectedRefs: metadata.selectedRefs,
+    selectedVideos: metadata.selectedVideos,
+    ignoredVideos: metadata.ignoredVideos,
+  };
+  await writeFileAtomic(project.metadataPath, `${JSON.stringify(payload, null, 2)}\n`);
+  return payload;
+}
+
+function findReference(project, refId) {
+  const reference = project.data.references.find((item) => item.id === refId);
+  if (!reference) throw new Error(`專案 ${project.key} 沒有 reference：${refId}`);
+  return reference;
+}
+
+function findShot(project, shotId) {
+  const shot = project.data.shots.find((item) => item.id === shotId);
+  if (!shot) throw new Error(`專案 ${project.key} 沒有 shot：${shotId}`);
+  return shot;
+}
+
+async function assertAssetExists(project, kind, targetId, fileName) {
+  const filePath = resolveAssetPath(project, kind, targetId, fileName);
+  if (!(await pathExists(filePath))) {
+    throw new Error(`找不到檔案：${path.relative(project.folderPath, filePath)}`);
+  }
+  return filePath;
+}
+
+export async function selectRefImage(project, refId, fileName) {
+  findReference(project, refId);
+  await assertAssetExists(project, 'refs', refId, fileName);
+  const metadata = await readMetadata(project);
+  metadata.selectedRefs[refId] = fileName;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+export async function selectShotVideo(project, shotId, fileName) {
+  findShot(project, shotId);
+  await assertAssetExists(project, 'video', shotId, fileName);
+  const metadata = await readMetadata(project);
+  metadata.selectedVideos[shotId] = fileName;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+export async function setShotVideoIgnored(project, shotId, ignored) {
+  findShot(project, shotId);
+  const metadata = await readMetadata(project);
+  const next = new Set(metadata.ignoredVideos);
+  if (ignored) next.add(shotId);
+  else next.delete(shotId);
+  metadata.ignoredVideos = [...next];
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/**
+ * 自動選用：僅在尚未指定時寫入，之後重新生成新版本不會擅自改掉使用者的選擇。
+ */
+export async function autoSelectRef(project, refId, fileName) {
+  findReference(project, refId);
+  await assertAssetExists(project, 'refs', refId, fileName);
+  const metadata = await readMetadata(project);
+  if (metadata.selectedRefs[refId]) return metadata;
+  metadata.selectedRefs[refId] = fileName;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+export async function autoSelectShotVideo(project, shotId, fileName) {
+  findShot(project, shotId);
+  await assertAssetExists(project, 'video', shotId, fileName);
+  const metadata = await readMetadata(project);
+  if (metadata.selectedVideos[shotId]) return metadata;
+  metadata.selectedVideos[shotId] = fileName;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/** 取得 shot 的 R2V 參考圖實體路徑（供真實生成器使用）。 */
+export async function resolveShotReferences(project, shot, metadata) {
+  const resolved = [];
+  for (const refId of shot.ref_ids) {
+    const fileName = metadata.selectedRefs[refId];
+    if (!fileName) {
+      resolved.push({ refId, fileName: null, filePath: null, missing: 'unselected' });
+      continue;
+    }
+    let filePath;
+    try {
+      filePath = resolveAssetPath(project, 'refs', refId, fileName);
+    } catch {
+      resolved.push({ refId, fileName, filePath: null, missing: 'invalid' });
+      continue;
+    }
+    if (!(await pathExists(filePath))) {
+      resolved.push({ refId, fileName, filePath: null, missing: 'missing-file' });
+      continue;
+    }
+    resolved.push({ refId, fileName, filePath, missing: null });
+  }
+  return resolved;
+}
+
+/** 轉成 GraphQL 的 ProjectMetadata（只列出實際存在的檔案）。 */
+export async function toGraphQLMetadata(config, project, metadata) {
+  const refIds = new Set(project.data.references.map((item) => item.id));
+  const shotIds = new Set(project.data.shots.map((item) => item.id));
+
+  const buildEntries = async (map, kind, validIds) => {
+    const entries = [];
+    for (const [targetId, fileName] of Object.entries(map)) {
+      if (!validIds.has(targetId)) continue;
+      let filePath;
+      try {
+        filePath = resolveAssetPath(project, kind, targetId, fileName);
+      } catch {
+        continue;
+      }
+      if (!(await pathExists(filePath))) continue;
+      entries.push({
+        targetId,
+        fileName,
+        url: buildAssetUrl(config, project, kind, targetId, fileName),
+      });
+    }
+    return entries;
+  };
+
+  return {
+    updatedAt: metadata.updatedAt,
+    selectedRefs: await buildEntries(metadata.selectedRefs, 'refs', refIds),
+    selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),
+    ignoredVideos: metadata.ignoredVideos.filter((shotId) => shotIds.has(shotId)),
+  };
+}

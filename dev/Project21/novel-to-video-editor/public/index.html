@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小說轉視頻編輯器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">NVE</div>
+        <div>
+          <h1>小說轉視頻</h1>
+          <p>Novel → Video Editor</p>
+        </div>
+      </div>
+
+      <div class="sidebar-tools">
+        <input id="search" type="search" placeholder="搜尋專案…" autocomplete="off">
+        <button id="refresh-projects" class="icon-btn" title="重新掃描專案" aria-label="重新掃描專案">↻</button>
+      </div>
+
+      <div id="project-list" class="project-list">
+        <div class="sidebar-hint">載入專案中…</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="mode-badge" class="mode-badge">…</span>
+        <span id="root-info" class="root-info" title=""></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="empty" class="empty">
+        <div class="empty-art">◫</div>
+        <h2>選擇一個專案</h2>
+        <p>左側會列出 <code>rootDir</code> 第一層子資料夾中，符合 <code>references</code> / <code>shots</code> 格式的劇本 JSON。</p>
+      </div>
+
+      <div id="project-view" class="project-view hidden"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

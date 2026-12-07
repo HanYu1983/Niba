@@ -1,0 +1,20 @@
+{
+  "name": "novel-to-video-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小說轉視頻編輯器：GraphQL API + 靜態資源伺服 + metadata 選用/忽略狀態 + Mock 生成與 ffmpeg 合併",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "dev": "node --watch src/index.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@graphql-tools/schema": "^11.0.0",
+    "graphql": "^16.11.0",
+    "graphql-yoga": "^6.1.1"
+  }
+}

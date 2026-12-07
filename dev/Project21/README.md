@@ -206,20 +206,20 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story8\noise_alliance_
 ```
 
 ```
-node workspace/tools/set_durations_from_dialog.mjs .\test_story9\claude_unit6.json
+node workspace/tools/set_durations_from_dialog.mjs .\test_story9\symbiosis_island_stage2.json
 
-node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\claude_unit6.json --output .\test_story9\output\claude_unit6\refs
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\refs
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit6.json --output .\test_story9\output\claude_unit6\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit6.json --output .\test_story9\output\claude_unit6\video --mode r2v --seed 101 --width 416 --height 736 --no-turbo --force --id shot_12
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\video --mode r2v --seed 101 --width 416 --height 736 --no-turbo --force --id shot_12
 
-node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\claude_unit6\video\render_jobs.json --output .\test_story9\output\claude_unit6\video
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\symbiosis_island_stage2\video\render_jobs.json --output .\test_story9\output\symbiosis_island_stage2\video
 
-node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\claude_unit6\video\render_jobs.json
+node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\symbiosis_island_stage2\video\render_jobs.json
 
 
-node workspace/tools/generate_refs_from_json_tela.mjs --json .\test_story9\claude_unit6.json --output .\test_story9\output\claude_unit6\refs
+node workspace/tools/generate_refs_from_json_tela.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\refs
 
-node workspace/tools/generate_videos_from_json_tela.mjs --json .\test_story9\claude_unit6.json --output .\test_story9\output\claude_unit6\video --mode r2v --seed 101 --id shot_12
+node workspace/tools/generate_videos_from_json_tela.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\video --mode r2v --seed 101 --id shot_12
 ```
