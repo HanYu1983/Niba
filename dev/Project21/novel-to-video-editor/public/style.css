@@ -279,7 +279,7 @@ body {
   font-size: 11px;
 }
 
-.header-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
 
 .btn {
   display: inline-flex;

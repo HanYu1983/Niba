@@ -4,11 +4,11 @@
 
 - **GraphQL API**：專案列表／詳情、生成參考圖與影片、選用版本、忽略分鏡、最終合併。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
-- **靜態資源伺服**：把 `output/refs`、`output/video`、`output/final_*` 映射成 HTTP URL。
+- **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
 - **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
 - **Mock 生成**：參考圖產生 SVG 佔位圖、影片用 ffmpeg 產生純色測試片段，讓 UI 與 API 流程可以完整跑通。
 - **真實生成預留接口**：`src/generators/refGenerator.mjs`、`src/generators/videoGenerator.mjs`。
-- **最終合併**：依 `shots` 順序串接未忽略且已選用的影片，輸出 `output/final_<timestamp>.mp4`。
+- **最終合併**：依 `shots` 順序串接未忽略且已選用的影片，輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
 - **網頁編輯器**：`public/` 提供可直接操作的介面（版本切換、生成、忽略、合併、播放）。
 
 ---
@@ -68,7 +68,7 @@ npm test
 | `host` / `port` | HTTP 服務位址。 |
 | `staticPrefix` | 靜態資源 URL 前綴，預設 `/assets`。 |
 | `useMock` | `true` 時使用 Mock 生成；`false` 時呼叫 `src/generators/*` 真實生成器。 |
-| `outputDirName` | 專案內的輸出資料夾名稱，預設 `output`。 |
+| `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `mock.*` | Mock 圖／影片尺寸。 |
 | `merge.*` | 合併失敗需重新編碼時的目標尺寸與 fps。 |
@@ -117,28 +117,29 @@ npm test
 
 ## 輸出目錄與 URL
 
-以 `test_story5/story.json` 為例：
+素材路徑固定為「與劇本同資料夾的 `output/<檔名去掉副檔名>/`」，讓同一個資料夾中的多個劇本各自擁有獨立素材。以 `test_story9/claude_unit1.json` 為例：
 
 ```text
-test_story5/
-├── story.json
-├── story.metadata.json              # 選用與忽略狀態
+test_story9/
+├── claude_unit1.json
+├── claude_unit1.metadata.json              # 選用與忽略狀態
 └── output/
-    ├── refs/
-    │   └── ref_hero/
-    │       └── plate_00001_.png
-    ├── video/
-    │   └── shot_01/
-    │       └── shot_00001_.mp4
-    └── final_20261207-150000-123.mp4
+    └── claude_unit1/
+        ├── refs/
+        │   └── ref_passerby_home/
+        │       └── plate_00499_.png
+        ├── video/
+        │   └── shot_01/
+        │       └── shot_shot_01_00005_.mp4
+        └── final_20261207-150000-123.mp4
 ```
 
 對應 URL：
 
 ```text
-/assets/test_story5/output/refs/ref_hero/plate_00001_.png
-/assets/test_story5/output/video/shot_01/shot_00001_.mp4
-/assets/test_story5/output/final_20261207-150000-123.mp4
+/assets/test_story9/output/claude_unit1/refs/ref_passerby_home/plate_00499_.png
+/assets/test_story9/output/claude_unit1/video/shot_01/shot_shot_01_00005_.mp4
+/assets/test_story9/output/claude_unit1/final_20261207-150000-123.mp4
 ```
 
 靜態服務只允許 `<子資料夾>/output/...`；劇本 JSON、`metadata.json` 不會被暴露，且有路徑穿越防護。
@@ -258,12 +259,29 @@ mutation {
 }
 ```
 
+### 一鍵補選既有素材
+
+外部流程（例如 ComfyUI 批次生成）會直接把檔案寫進 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`，
+此時 metadata 仍是空的，畫面上雖然看得到素材，但合併會回報「未指定影片」。用 `autoSelectLatest`
+可以一次把「尚未選用、但目錄裡已經有檔案」的項目補選為最新版本：
+
+```graphql
+mutation {
+  autoSelectLatest(projectKey: "test_story9/claude_unit1.json") {
+    success message selectedRefCount selectedVideoCount
+  }
+}
+```
+
+- 只補選「尚未選用」的項目，已選用的不會被改動；沒有任何檔案的分鏡維持未選用。
+- 對應 UI：專案頁右上角的「全部選用最新版」。
+
 `mergeProjectVideos` 的行為：
 
 1. 依 `shots` 順序走訪。
 2. 在 `ignoredVideos` 中的分鏡放入 `skippedShotIds`，不檢查是否有影片。
 3. 其餘分鏡必須在 `selectedVideos` 指定且檔案存在，否則回傳 `success: false` 與缺漏清單。
-4. 全部通過後以 ffmpeg 合併，輸出 `output/final_<timestamp>.mp4`。
+4. 全部通過後以 ffmpeg 合併，輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
 
 ---
 
@@ -271,13 +289,13 @@ mutation {
 
 `useMock: true`（預設）：
 
-- `generateRefImage`：在 `output/refs/<refId>/mock_<timestamp>.svg` 產生帶 prompt 的 SVG 佔位圖。
+- `generateRefImage`：在 `output/<劇本檔名>/refs/<refId>/mock_<timestamp>.svg` 產生帶 prompt 的 SVG 佔位圖。
 - `generateShotVideo`：用 ffmpeg 產生 `<duration>` 秒、帶靜音音軌的純色 MP4。
 - 目的是讓前端、metadata、靜態資源與合併流程可以完整驗證。
 
 `useMock: false`：
 
-- `src/generators/refGenerator.mjs`：接上生圖服務，將檔案寫入 `output/refs/<refId>/`，回傳 `{ fileName, filePath }`。
+- `src/generators/refGenerator.mjs`：接上生圖服務，將檔案寫入 `output/<劇本檔名>/refs/<refId>/`，回傳 `{ fileName, filePath }`。
 - `src/generators/videoGenerator.mjs`：resolver 已解析好 `references[].filePath`（缺少參考圖時會直接報錯），接上 R2V 模型後回傳 `{ fileName, filePath }`。
 - 目前兩者是明確報錯的預留接口，避免誤以為已接模型。
 
@@ -319,8 +337,10 @@ novel-to-video-editor/
 - `ReferenceItem.type` 使用 `String!` 而非只含 `character_with_env` 的 enum，以相容現有劇本的 `character` 等值（文件也提到初期保留彈性）。
 - `autoSelect` 採文件 v2 的描述：僅在尚未選用時自動指定；再次生成新版本不會自動切換。
 - metadata 檔名固定為 `<劇本檔名>.metadata.json`（例如 `story.metadata.json`），避免同資料夾多個劇本互相覆蓋。
+- 素材路徑固定為 `output/<劇本檔名>/refs` 與 `output/<劇本檔名>/video`；同一資料夾的多個劇本各自獨立。舊的扁平 `output/refs` 佈局不會自動讀取，可自行搬到對應子資料夾。
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
+- 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 
 ---
 

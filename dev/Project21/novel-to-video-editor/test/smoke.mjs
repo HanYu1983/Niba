@@ -107,8 +107,9 @@ async function main() {
       generateRefImage(projectKey: $k, refId: $r) { success message generatedFile generatedUrl }
     }`, { k: 'demo/story.json', r: 'ref_hero' })).generateRefImage;
     assert(generated.success && generated.generatedFile.endsWith('.svg'), '應生成 SVG mock 參考圖');
-    const refHeroDir = path.join(demoDir, 'output', 'refs', 'ref_hero');
+    const refHeroDir = path.join(demoDir, 'output', 'story', 'refs', 'ref_hero');
     assert((await fs.readdir(refHeroDir)).includes(generated.generatedFile), '參考圖檔案應存在');
+    assert(generated.generatedUrl.includes('/output/story/refs/ref_hero/'), `參考圖 URL 應使用 output/<劇本檔名>/refs，實際：${generated.generatedUrl}`);
     const refImageResponse = await fetch(`${base}${generated.generatedUrl}`);
     assert(refImageResponse.status === 200, '參考圖靜態 URL 應可讀取');
     assert((refImageResponse.headers.get('content-type') || '').includes('image/svg+xml'), '參考圖 content-type 應為 SVG');
@@ -151,6 +152,7 @@ async function main() {
       generateShotVideo(projectKey: $k, shotId: $s) { success message generatedFile generatedUrl }
     }`, { k: 'demo/story.json', s: 'shot_01' })).generateShotVideo;
     assert(videoResult.success && videoResult.generatedFile.endsWith('.mp4'), '應生成 MP4 mock 影片');
+    assert(videoResult.generatedUrl.includes('/output/story/video/shot_01/'), `影片 URL 應使用 output/<劇本檔名>/video，實際：${videoResult.generatedUrl}`);
     const videoResponse = await fetch(`${base}${videoResult.generatedUrl}`);
     assert(videoResponse.status === 200, '影片靜態 URL 應可讀取');
     assert((videoResponse.headers.get('content-type') || '').includes('video/mp4'), '影片 content-type 應為 video/mp4');
@@ -191,7 +193,7 @@ async function main() {
     const finalResponse = await fetch(`${base}${merged.outputUrl}`);
     assert(finalResponse.status === 200, '最終影片 URL 應可讀取');
     assert((finalResponse.headers.get('content-type') || '').includes('video/mp4'), '最終影片 content-type 應為 video/mp4');
-    const finalFile = path.join(demoDir, 'output', path.basename(new URL(merged.outputUrl, base).pathname));
+    const finalFile = path.join(demoDir, 'output', 'story', decodeURIComponent(path.basename(new URL(merged.outputUrl, base).pathname)));
     assert((await fs.stat(finalFile)).size > 0, '最終影片檔案應存在');
     checks.push('mergeProjectVideos + 忽略分鏡');
 
@@ -201,6 +203,19 @@ async function main() {
     assert(metadataRaw.projectKey === 'demo/story.json', 'metadata.projectKey 應正確');
     assert(Array.isArray(metadataRaw.ignoredVideos) && metadataRaw.ignoredVideos.includes('shot_03'), 'metadata.json 應保存 ignoredVideos');
     checks.push('metadata.json 寫入');
+
+    // 12b. 清空 metadata 後，autoSelectLatest 應把既有檔案補選為最新版本
+    await fs.rm(metadataPath, { force: true });
+    const autoSelected = (await queryOk(`mutation($k: ID!) {
+      autoSelectLatest(projectKey: $k) { success message selectedRefCount selectedVideoCount }
+    }`, { k: 'demo/story.json' })).autoSelectLatest;
+    assert(autoSelected.success === true, 'autoSelectLatest 應成功');
+    assert(autoSelected.selectedRefCount === 2, `應補選 2 張參考圖，實際 ${autoSelected.selectedRefCount}`);
+    assert(autoSelected.selectedVideoCount === 2, `應補選 2 個影片（shot_03 無檔案），實際 ${autoSelected.selectedVideoCount}`);
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.assets.refs.every((ref) => ref.selectedFile), '每個有檔案的參考圖都應被選用');
+    assert(detail.assets.videos.find((video) => video.shotId === 'shot_03').selectedFile === null, '沒有檔案的分鏡應保持未選用');
+    checks.push('autoSelectLatest 補選既有素材');
 
     // 13. 靜態資源安全限制
     const traversal = await fetch(`${base}/assets/demo/%2e%2e/story.json`);

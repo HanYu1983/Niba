@@ -7,7 +7,8 @@
  *
  * 接上模型時，在這裡：
  *   1. 使用 shot.prompt / shot.duration 與 references[].filePath 組 R2V 請求；
- *   2. 將影片寫入 <project.folderPath>/output/video/<shot.id>/<檔名>；
+ *   2. 將影片寫入 project.videoDir（即
+ *      <project.folderPath>/output/<劇本檔名>/video/<shot.id>/<檔名>）；
  *   3. 回傳 { fileName, filePath }。
  */
 export async function generateShotVideo({ project, shot, references, config }) {

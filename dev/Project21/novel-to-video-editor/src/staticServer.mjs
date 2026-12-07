@@ -112,7 +112,7 @@ export async function sendFile(req, res, filePath, { cacheControl = 'no-cache' }
 }
 
 /**
- * /assets/<folder>/output/... 的靜態資源處理。
+ * /assets/<子資料夾>/<output>/<劇本檔名>/... 的靜態資源處理。
  * 只允許 output 目錄內的檔案，劇本 JSON 與 metadata 不會被暴露。
  */
 export async function handleAssets(req, res, config) {

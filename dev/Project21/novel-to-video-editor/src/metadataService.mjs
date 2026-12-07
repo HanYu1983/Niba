@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { resolveAssetPath } from './config.mjs';
-import { buildAssetUrl } from './assetService.mjs';
+import { buildAssetUrl, listAssetFiles } from './assetService.mjs';
 import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 
 const corruptWarned = new Set();
@@ -153,6 +153,35 @@ export async function autoSelectShotVideo(project, shotId, fileName) {
   metadata.selectedVideos[shotId] = fileName;
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
+}
+
+/**
+ * 一鍵選用：把「尚未指定、但目錄裡已經有檔案」的 ref / shot 補選為最新版本。
+ * 外部流程（例如 ComfyUI 批次生成）直接寫入 output/<劇本檔名>/refs|video 時，
+ * metadata 仍是空的，這裡讓那些既有素材一次補齊；已選用的不會被改動。
+ */
+export async function autoSelectLatest(project, metadata) {
+  let changed = false;
+
+  for (const reference of project.data.references) {
+    if (metadata.selectedRefs[reference.id]) continue;
+    const files = await listAssetFiles(path.join(project.refsDir, reference.id), 'refs');
+    if (!files.length) continue;
+    metadata.selectedRefs[reference.id] = files[0].name;
+    changed = true;
+  }
+
+  for (const shot of project.data.shots) {
+    if (metadata.selectedVideos[shot.id]) continue;
+    const files = await listAssetFiles(path.join(project.videoDir, shot.id), 'video');
+    if (!files.length) continue;
+    metadata.selectedVideos[shot.id] = files[0].name;
+    changed = true;
+  }
+
+  if (!changed) return { metadata, changed: false };
+  metadata.updatedAt = new Date().toISOString();
+  return { metadata: await writeMetadata(project, metadata), changed: true };
 }
 
 /** 取得 shot 的 R2V 參考圖實體路徑（供真實生成器使用）。 */

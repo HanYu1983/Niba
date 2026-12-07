@@ -8,20 +8,20 @@ function encodePath(...segments) {
   return segments.map((segment) => encodeURIComponent(segment)).join('/');
 }
 
-/** output/refs/<refId>/<file> 對應的靜態 URL。 */
+/** output/<劇本檔名>/refs/<refId>/<file> 對應的靜態 URL。 */
 export function buildAssetUrl(config, project, kind, targetId, fileName = null) {
   const base = [
     config.staticPrefix,
-    encodePath(project.folderName, config.outputDirName, kind, targetId),
+    encodePath(project.folderName, config.outputDirName, project.outputKey, kind, targetId),
   ].join('/');
   return fileName ? `${base}/${encodeURIComponent(fileName)}` : base;
 }
 
-/** output/<file>（例如 final_xxx.mp4）對應的靜態 URL。 */
+/** output/<劇本檔名>/<file>（例如 final_xxx.mp4）對應的靜態 URL。 */
 export function buildOutputUrl(config, project, fileName) {
   return [
     config.staticPrefix,
-    encodePath(project.folderName, config.outputDirName),
+    encodePath(project.folderName, config.outputDirName, project.outputKey),
     encodeURIComponent(fileName),
   ].join('/');
 }

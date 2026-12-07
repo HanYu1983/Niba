@@ -150,7 +150,8 @@ export function assertSafeSegment(value, label = '識別碼') {
 
 /**
  * 將 project key（格式：<第一層子資料夾>/<檔名>.json）解析為實體路徑。
- * 同時回傳 output/refs、output/video、metadata.json 的位置。
+ * 輸出固定為 output/<檔名去掉副檔名>/refs 與 output/<檔名去掉副檔名>/video，
+ * 讓同一資料夾中的多個劇本各自擁有獨立素材。
  */
 export function resolveProjectKey(config, key) {
   if (typeof key !== 'string') throw new Error('projectKey 必須是字串');
@@ -169,13 +170,18 @@ export function resolveProjectKey(config, key) {
 
   const folderPath = assertInside(config.rootDir, path.join(config.rootDir, folderName), '專案資料夾');
   const filePath = assertInside(folderPath, path.join(folderPath, fileName), '專案檔');
-  const outputDir = path.join(folderPath, config.outputDirName);
   const baseName = fileName.replace(/\.json$/i, '');
+  const outputDir = assertInside(
+    folderPath,
+    path.join(folderPath, config.outputDirName, baseName),
+    '專案輸出資料夾',
+  );
 
   return {
     key: `${folderName}/${fileName}`,
     folderName,
     fileName,
+    outputKey: baseName,
     folderPath,
     filePath,
     outputDir,

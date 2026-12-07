@@ -110,6 +110,14 @@ const M_MERGE = `
   }
 `;
 
+const M_AUTO_SELECT = `
+  mutation AutoSelectLatest($projectKey: ID!) {
+    autoSelectLatest(projectKey: $projectKey) {
+      success projectKey message selectedRefCount selectedVideoCount
+    }
+  }
+`;
+
 /* ---------- Helpers ---------- */
 
 const ESCAPES = {
@@ -218,7 +226,7 @@ function mediaBlock(url, kind, alt) {
   if (!url) {
     return `
       <div class="media ${kind === 'ref' ? 'image-media' : 'video-media'}">
-        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output 目錄</span></div>
+        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output/&lt;劇本檔名&gt;/${kind === 'ref' ? 'refs' : 'video'} 目錄</span></div>
       </div>`;
   }
   if (kind === 'ref') {
@@ -366,6 +374,7 @@ function renderProject() {
   const refAssetMap = new Map(assets.refs.map((asset) => [asset.refId, asset]));
   const videoAssetMap = new Map(assets.videos.map((asset) => [asset.shotId, asset]));
   const mergeBusy = isBusy('merge');
+  const autoBusy = isBusy('auto-select');
 
   const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
   const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
@@ -385,6 +394,10 @@ function renderProject() {
       <div class="header-actions">
         <button type="button" class="btn ghost" data-action="reload">重新載入</button>
         <a class="btn ghost" href="/graphql" target="_blank" rel="noopener">GraphiQL</a>
+        <button type="button" class="btn ghost" data-action="auto-select" ${autoBusy || mergeBusy ? 'disabled' : ''}
+          title="把目錄中已有、但尚未選用的檔案補選為最新版本">
+          ${autoBusy ? '選用中…' : '全部選用最新版'}
+        </button>
         <button type="button" class="btn primary" data-action="merge" ${mergeBusy ? 'disabled' : ''}>
           ${mergeBusy ? '合併中…' : '合併最終影片'}
         </button>
@@ -517,6 +530,23 @@ async function toggleIgnore(shotId, ignored) {
   }
 }
 
+async function autoSelectAll() {
+  if (!state.project || isBusy('auto-select')) return;
+  state.busy.add('auto-select');
+  renderProject();
+
+  try {
+    const data = await gql(M_AUTO_SELECT, { projectKey: state.project.key });
+    showToast(data.autoSelectLatest.message || '已選用最新版本', 'ok');
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete('auto-select');
+    renderProject();
+  }
+}
+
 async function mergeProject() {
   if (!state.project || isBusy('merge')) return;
   state.busy.add('merge');
@@ -554,6 +584,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'select-ref') selectAsset('ref', id, button.dataset.file);
   else if (action === 'select-video') selectAsset('video', id, button.dataset.file);
   else if (action === 'merge') mergeProject();
+  else if (action === 'auto-select') autoSelectAll();
   else if (action === 'reload') refreshProject().catch((error) => showToast(error.message, 'error'));
   else if (action === 'dismiss-merge') {
     state.merge = null;

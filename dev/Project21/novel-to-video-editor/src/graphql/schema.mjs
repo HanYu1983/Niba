@@ -41,7 +41,7 @@ export const typeDefs = /* GraphQL */ `
 
   type RefAsset {
     refId: ID!
-    "output/refs/<refId>/ 內所有圖片檔名（新到舊）。"
+    "output/<劇本檔名>/refs/<refId>/ 內所有圖片檔名（新到舊）。"
     files: [String!]!
     urls: [String!]!
     selectedFile: String
@@ -50,7 +50,7 @@ export const typeDefs = /* GraphQL */ `
 
   type VideoAsset {
     shotId: ID!
-    "output/video/<shotId>/ 內所有影片檔名（新到舊）。"
+    "output/<劇本檔名>/video/<shotId>/ 內所有影片檔名（新到舊）。"
     files: [String!]!
     urls: [String!]!
     selectedFile: String
@@ -115,6 +115,18 @@ export const typeDefs = /* GraphQL */ `
     skippedShotIds: [ID!]!
   }
 
+  type AutoSelectResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    "目前總共已選用的參考圖數量。"
+    selectedRefCount: Int!
+    "目前總共已選用的影片數量。"
+    selectedVideoCount: Int!
+    assets: ProjectAssets!
+    metadata: ProjectMetadata!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案。"
     projects: [ProjectSummary!]!
@@ -139,7 +151,10 @@ export const typeDefs = /* GraphQL */ `
     "設定某個分鏡是否在最終合併時忽略（不刪檔、不動劇本）。"
     setShotVideoIgnored(projectKey: ID!, shotId: ID!, ignored: Boolean!): ToggleIgnoreResult!
 
-    "依 shots 順序合併未忽略且已選定的影片，輸出 output/final_<timestamp>.mp4。"
+    "把尚未選用但已有檔案的參考圖／影片補選為最新版本；已選用的不會被改動。"
+    autoSelectLatest(projectKey: ID!): AutoSelectResult!
+
+    "依 shots 順序合併未忽略且已選定的影片，輸出 output/<劇本檔名>/final_<timestamp>.mp4。"
     mergeProjectVideos(projectKey: ID!): MergeResult!
   }
 `;

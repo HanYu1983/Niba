@@ -6,6 +6,7 @@ import { generateRefImage as realGenerateRefImage } from '../generators/refGener
 import { generateShotVideo as realGenerateShotVideo } from '../generators/videoGenerator.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
 import {
+  autoSelectLatest as autoSelectLatestAssets,
   autoSelectRef,
   autoSelectShotVideo,
   readMetadata,
@@ -193,6 +194,29 @@ export function createResolvers(config) {
           shotId,
           isIgnored: ignored,
           metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      autoSelectLatest: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await readMetadata(project);
+        await autoSelectLatestAssets(project, metadata);
+
+        const detail = await buildProjectDetail(config, project);
+        const refCount = detail.data.metadata.selectedRefs.length;
+        const videoCount = detail.data.metadata.selectedVideos.length;
+        const message = refCount + videoCount === 0
+          ? '沒有找到可選用的檔案，請先生成或放入 output/<劇本檔名>/refs、video'
+          : `已補選最新版本：參考圖 ${refCount} 張、影片 ${videoCount} 個`;
+
+        return {
+          success: true,
+          projectKey: project.key,
+          message,
+          selectedRefCount: refCount,
+          selectedVideoCount: videoCount,
+          assets: detail.assets,
+          metadata: detail.data.metadata,
         };
       }),
 
