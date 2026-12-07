@@ -212,6 +212,8 @@ node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\claude_uni
 
 node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit4.json --output .\test_story9\output\claude_unit4\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
 
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit4.json --output .\test_story9\output\claude_unit4\video --mode r2v --seed 101 --width 416 --height 736 --no-turbo --force --id shot_12
+
 node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\claude_unit4\video\render_jobs.json --output .\test_story9\output\claude_unit4\video
 
 node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\claude_unit4\video\render_jobs.json
