@@ -105,7 +105,16 @@ const M_TOGGLE_IGNORE = `
 const M_MERGE = `
   mutation Merge($projectKey: ID!) {
     mergeProjectVideos(projectKey: $projectKey) {
-      success projectKey message outputUrl mergedShotIds skippedShotIds
+      success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile
+    }
+  }
+`;
+
+const M_SYNC_DURATIONS = `
+  mutation SyncDurations($projectKey: ID!) {
+    syncDurations(projectKey: $projectKey) {
+      success projectKey message changed totalSeconds dryRun
+      shots { id duration }
     }
   }
 `;
@@ -354,6 +363,7 @@ function renderMergeBanner(merge) {
       <div class="merge-side">
         ${merge.outputUrl ? `<video class="merge-video" src="${esc(merge.outputUrl)}" controls playsinline></video>` : ''}
         ${merge.outputUrl ? `<a class="btn ghost" href="${esc(merge.outputUrl)}" target="_blank" rel="noopener">開啟影片</a>` : ''}
+        ${merge.subtitleFile ? `<span class="muted" style="font-size:11px">字幕：${esc(merge.subtitleFile)}</span>` : ''}
         <button type="button" class="btn ghost" data-action="dismiss-merge">關閉</button>
       </div>
     </section>
@@ -375,6 +385,7 @@ function renderProject() {
   const videoAssetMap = new Map(assets.videos.map((asset) => [asset.shotId, asset]));
   const mergeBusy = isBusy('merge');
   const autoBusy = isBusy('auto-select');
+  const durationBusy = isBusy('sync-durations');
 
   const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
   const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
@@ -394,6 +405,10 @@ function renderProject() {
       <div class="header-actions">
         <button type="button" class="btn ghost" data-action="reload">重新載入</button>
         <a class="btn ghost" href="/graphql" target="_blank" rel="noopener">GraphiQL</a>
+        <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy ? 'disabled' : ''}
+          title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
+          ${durationBusy ? '校正中…' : '依台詞校正時長'}
+        </button>
         <button type="button" class="btn ghost" data-action="auto-select" ${autoBusy || mergeBusy ? 'disabled' : ''}
           title="把目錄中已有、但尚未選用的檔案補選為最新版本">
           ${autoBusy ? '選用中…' : '全部選用最新版'}
@@ -530,6 +545,28 @@ async function toggleIgnore(shotId, ignored) {
   }
 }
 
+async function syncDurations() {
+  if (!state.project || isBusy('sync-durations')) return;
+  const ok = window.confirm(
+    `會依台詞字數重算 duration 並改寫劇本 JSON：\n${state.project.key}\n\n（沒有台詞的分鏡維持原值）`,
+  );
+  if (!ok) return;
+
+  state.busy.add('sync-durations');
+  renderProject();
+
+  try {
+    const data = await gql(M_SYNC_DURATIONS, { projectKey: state.project.key });
+    showToast(data.syncDurations.message || '已校正時長', 'ok');
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete('sync-durations');
+    renderProject();
+  }
+}
+
 async function autoSelectAll() {
   if (!state.project || isBusy('auto-select')) return;
   state.busy.add('auto-select');
@@ -585,6 +622,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'select-video') selectAsset('video', id, button.dataset.file);
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
+  else if (action === 'sync-durations') syncDurations();
   else if (action === 'reload') refreshProject().catch((error) => showToast(error.message, 'error'));
   else if (action === 'dismiss-merge') {
     state.merge = null;

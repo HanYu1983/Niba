@@ -57,8 +57,18 @@ npm test
   "outputDirName": "output",
   "ffmpegPath": "ffmpeg",
   "ffprobePath": "ffprobe",
+  "tools": { "nodePath": "node", "dir": "..\\workspace\\tools" },
+  "generation": {
+    "refs": { "force": true, "width": 832, "height": 1024, "timeoutSec": 900 },
+    "video": {
+      "mode": "r2v", "seed": 100, "seedStep": 1,
+      "width": 416, "height": 736, "turbo": false, "force": true,
+      "submitTimeoutSec": 900, "downloadTimeoutSec": 3600
+    },
+    "durations": { "rate": 5, "minDuration": 2 }
+  },
   "mock": { "imageWidth": 1024, "imageHeight": 1024, "videoWidth": 416, "videoHeight": 736 },
-  "merge": { "width": 416, "height": 736, "fps": 24 }
+  "merge": { "width": 416, "height": 736, "fps": 24, "timeoutSec": 3600 }
 }
 ```
 
@@ -67,11 +77,13 @@ npm test
 | `rootDir` | 小說專案根目錄；掃描其第一層子資料夾。 |
 | `host` / `port` | HTTP 服務位址。 |
 | `staticPrefix` | 靜態資源 URL 前綴，預設 `/assets`。 |
-| `useMock` | `true` 時使用 Mock 生成；`false` 時呼叫 `src/generators/*` 真實生成器。 |
+| `useMock` | `true` 時使用 Mock 生成；`false` 時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
+| `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
+| `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
 | `mock.*` | Mock 圖／影片尺寸。 |
-| `merge.*` | 合併失敗需重新編碼時的目標尺寸與 fps。 |
+| `merge.*` | 內建合併的目標尺寸、fps 與工具合併逾時。 |
 
 可用環境變數覆寫：`NVE_ROOT_DIR`、`NVE_PORT`、`NVE_HOST`、`NVE_USE_MOCK`。
 
@@ -254,7 +266,7 @@ mutation {
 # 合併最終影片（自動跳過 ignoredVideos）
 mutation {
   mergeProjectVideos(projectKey: "test_story5/story.json") {
-    success message outputUrl mergedShotIds skippedShotIds
+    success message outputUrl mergedShotIds skippedShotIds subtitleFile
   }
 }
 ```
@@ -276,6 +288,21 @@ mutation {
 - 只補選「尚未選用」的項目，已選用的不會被改動；沒有任何檔案的分鏡維持未選用。
 - 對應 UI：專案頁右上角的「全部選用最新版」。
 
+### 依台詞校正時長
+
+```graphql
+mutation {
+  syncDurations(projectKey: "test_story9/symbiosis_island_stage2.json", rate: 5, minDuration: 2) {
+    success message changed totalSeconds
+    shots { id duration }
+  }
+}
+```
+
+- 呼叫 `set_durations_from_dialog.mjs`，`duration = max(minDuration, ceil(台詞字數 / rate))`；沒有台詞的分鏡維持原值。
+- 預設**會改寫劇本 JSON**；加 `dryRun: true` 只回報試算結果（寫到暫存檔再讀回），不動原始劇本。
+- 對應 UI：專案頁右上角的「依台詞校正時長」（會先跳出確認）。
+
 `mergeProjectVideos` 的行為：
 
 1. 依 `shots` 順序走訪。
@@ -293,11 +320,35 @@ mutation {
 - `generateShotVideo`：用 ffmpeg 產生 `<duration>` 秒、帶靜音音軌的純色 MP4。
 - 目的是讓前端、metadata、靜態資源與合併流程可以完整驗證。
 
-`useMock: false`：
+`useMock: false`（真實模式）：編輯器不自己實作模型，而是**收集參數後叫用 `workspace/tools` 的既有腳本**。
 
-- `src/generators/refGenerator.mjs`：接上生圖服務，將檔案寫入 `output/<劇本檔名>/refs/<refId>/`，回傳 `{ fileName, filePath }`。
-- `src/generators/videoGenerator.mjs`：resolver 已解析好 `references[].filePath`（缺少參考圖時會直接報錯），接上 R2V 模型後回傳 `{ fileName, filePath }`。
-- 目前兩者是明確報錯的預留接口，避免誤以為已接模型。
+| 編輯器動作 | 叫用的指令 |
+| --- | --- |
+| 生成參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --force` |
+| 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
+| 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
+| 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
+| 依台詞校正時長 | `node workspace/tools/set_durations_from_dialog.mjs --json <劇本> --rate 5 --min-duration 2` |
+
+細節：
+
+- **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器回傳新產生（或最新）的那一個並自動選用。
+- **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新的圖，會忽略 UI 上的版本選擇；因此生成前會把「本次選用」的圖複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。
+- **seed**：`generation.video.seed + 既有版本數 × seedStep`。同一分鏡第一次是 100，重生成會遞增，避免拿到一模一樣的結果；`seed: null` 表示交給工具隨機。
+- **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，同樣不知道「選用／忽略」；所以先把選定的檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含已選分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕，回傳在 `MergeResult.subtitleFile`。
+- **合併退回**：工具合併失敗（例如 `config.tools.dir` 設錯）時會自動退回內建 ffmpeg 合併，並在訊息中註明，不會讓已選好的分鏡白做。
+- **時長校正**：`syncDurations` 預設直接改寫劇本 JSON 的 `duration`；`dryRun: true` 會寫到暫存檔再讀回試算結果，不動原始劇本。
+
+`config.json` 相關設定：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `tools.nodePath` | 執行腳本的 node 執行檔，預設 `node`。 |
+| `tools.dir` | `workspace/tools` 的位置，相對 `novel-to-video-editor/`（預設 `../workspace/tools`）。 |
+| `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec`。 |
+| `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout。 |
+| `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
+| `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |
 
 ---
 
@@ -312,6 +363,7 @@ novel-to-video-editor/
 │   ├── config.mjs                # config 載入、projectKey 解析、路徑安全
 │   ├── scanner.mjs               # 掃描／驗證劇本 JSON（含解析快取）
 │   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
+│   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝
 │   ├── staticServer.mjs          # /assets 串流（支援 Range / HEAD）
 │   ├── graphql/
@@ -319,11 +371,13 @@ novel-to-video-editor/
 │   │   ├── resolvers.mjs         # Query / Mutation 實作
 │   │   └── mocks.mjs             # Mock 圖／影片生成
 │   ├── generators/
-│   │   ├── refGenerator.mjs      # 真實生圖預留
-│   │   ├── videoGenerator.mjs    # 真實 R2V 預留
-│   │   └── videoMerger.mjs       # ffmpeg 合併（無損 → 重編碼 → filter fallback）
+│   │   ├── refGenerator.mjs      # 真實生圖（叫用 generate_refs_from_json）
+│   │   ├── videoGenerator.mjs    # 真實 R2V（投稿 + 下載，含參考圖暫存）
+│   │   ├── toolMerge.mjs         # 真實合併（叫用 concat_videos_from_report + 字幕）
+│   │   └── videoMerger.mjs       # 內建 ffmpeg 合併（無損 → 重編碼 → filter fallback）
 │   └── lib/
 │       ├── ffmpeg.mjs            # 子程序與 concat 路徑跳脫
+│       ├── tools.mjs             # workspace/tools 叫用與 JSON 摘要解析
 │       └── fsUtils.mjs           # 原子寫入、唯一檔名
 ├── public/                       # 網頁編輯器
 ├── test/smoke.mjs                # 端到端測試

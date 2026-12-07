@@ -1,10 +1,12 @@
 import { GraphQLError } from 'graphql';
 import { buildAssetUrl, buildOutputUrl, buildProjectAssets } from '../assetService.mjs';
 import { resolveAssetPath } from '../config.mjs';
+import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
 import { generateShotVideo as realGenerateShotVideo } from '../generators/videoGenerator.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
+import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
   autoSelectRef,
@@ -220,6 +222,41 @@ export function createResolvers(config) {
         };
       }),
 
+      syncDurations: safe(async (_parent, { projectKey, rate, minDuration, dryRun = false }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await runSyncDurations(project, config, { rate, minDuration, dryRun });
+        const summary = result.summary ?? {};
+        const changed = Number(summary.changed ?? 0);
+
+        const asShot = (shot) => ({
+          id: String(shot.id),
+          prompt: String(shot.prompt ?? ''),
+          duration: Number(shot.duration) || 0,
+          dialog: String(shot.dialog ?? ''),
+          ref_ids: Array.isArray(shot.ref_ids) ? shot.ref_ids.map(String) : [],
+        });
+
+        // dryRun 不改原檔，用工具寫出的暫存結果回報；否則重讀劇本拿實際寫入值。
+        const shots = dryRun
+          ? (result.shots ?? project.data.shots).map(asShot)
+          : (await loadProject(config, projectKey)).data.shots;
+
+        const total = Number(summary.new_total_sec);
+        const message = dryRun
+          ? `試算完成：${changed} 個分鏡需要調整${Number.isFinite(total) ? `，總時長 ${total}s` : ''}（未寫檔）`
+          : `已依台詞校正 ${changed} 個分鏡時長${Number.isFinite(total) ? `，總時長 ${total}s` : ''}`;
+
+        return {
+          success: true,
+          projectKey: project.key,
+          message,
+          changed,
+          totalSeconds: Number.isFinite(total) ? total : null,
+          shots,
+          dryRun: Boolean(dryRun),
+        };
+      }),
+
       mergeProjectVideos: safe(async (_parent, { projectKey }) => {
         const project = await loadProject(config, projectKey);
         const metadata = await readMetadata(project);
@@ -265,6 +302,7 @@ export function createResolvers(config) {
             outputUrl: null,
             mergedShotIds: [],
             skippedShotIds,
+            subtitleFile: null,
           };
         }
 
@@ -276,22 +314,40 @@ export function createResolvers(config) {
             outputUrl: null,
             mergedShotIds: [],
             skippedShotIds,
+            subtitleFile: null,
           };
         }
 
-        const merged = await mergeVideos({
-          project,
-          files: candidates.map((item) => item.filePath),
-          config,
-        });
+        // 真實模式走 workspace/tools/concat_videos_from_report.mjs（同時產生字幕），
+        // 失敗時退回內建 ffmpeg 合併，確保使用者的選用與忽略不會白做。
+        let merged;
+        let mergeWarning = null;
+        if (config.useMock) {
+          merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
+        } else {
+          try {
+            merged = await mergeWithTool({ project, candidates, config });
+          } catch (error) {
+            mergeWarning = error.message;
+            console.warn(`[merge] 工具合併失敗，改用內建 ffmpeg 合併：${error.message}`);
+            merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
+          }
+        }
+
+        const parts = [`已合併 ${candidates.length} 個分鏡`];
+        if (skippedShotIds.length) parts.push(`跳過 ${skippedShotIds.length} 個`);
+        parts.push(merged.fileName);
+        if (merged.subtitle) parts.push(`字幕 ${merged.subtitle}`);
+        if (mergeWarning) parts.push('（工具合併失敗，已改用內建合併）');
 
         return {
           success: true,
           projectKey: project.key,
-          message: `已合併 ${candidates.length} 個分鏡${skippedShotIds.length ? `，跳過 ${skippedShotIds.length} 個` : ''}：${merged.fileName}`,
+          message: parts.join('，'),
           outputUrl: buildOutputUrl(config, project, merged.fileName),
           mergedShotIds: candidates.map((item) => item.shotId),
           skippedShotIds,
+          subtitleFile: merged.subtitle ?? null,
         };
       }),
     },

@@ -243,7 +243,8 @@
       "duration": 5,
       "dialog": "只要他們不動手，我們就能繼續在這邊吃燒餅。",
       "ref_ids": [
-        "ref_ruoxi_bridge_morning"
+        "ref_ruoxi_bridge_morning",
+        "ref_ziwei_soymilk_shop"
       ]
     },
     {
@@ -285,7 +286,7 @@
     },
     {
       "id": "SHOT_SYM_020",
-      "prompt": "Medium shot of a 30-year-old Western male vlogger with a short brown beard speaking arrogantly into a studio microphone. The man speaks directly in English on video, saying: 'I just finished my trip to this divided island...'. Neon studio lights glow behind him. No subtitles, no captions. Audio: male voice speaking English with studio resonance.",
+      "prompt": "Medium shot of a 30-year-old Western male vlogger with a short brown beard speaking arrogantly into a studio microphone. The man speaks directly in English on video, saying: '我剛結束了這座『分裂之島』的旅程。老實說，這是我見過最滑稽的地方。'. Neon studio lights glow behind him. No subtitles, no captions. Audio: male voice speaking English with studio resonance.",
       "duration": 7,
       "dialog": "我剛結束了這座『分裂之島』的旅程。老實說，這是我見過最滑稽的地方。",
       "ref_ids": [

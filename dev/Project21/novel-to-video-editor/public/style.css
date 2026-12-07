@@ -355,19 +355,38 @@ body {
     linear-gradient(135deg, rgba(109, 140, 255, 0.08), rgba(154, 123, 255, 0.04)),
     #070a11;
   display: grid;
+  /* 軌道用 minmax(0, 1fr) 撐滿容器，高度才成為確定值；再由 content 對齊把媒體放中央。 */
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center;
   place-items: center;
   overflow: hidden;
 }
 
 .image-media { aspect-ratio: 4 / 3; }
-.video-media { aspect-ratio: 9 / 13; max-height: 340px; }
+/* 固定高度＋滿寬：用 aspect-ratio 搭配 max-height 會讓容器寬度一起被壓縮，右側留白。 */
+.video-media { width: 100%; height: 360px; }
 
-.media img,
+/*
+ * 影片不寫死 width/height 百分比，改用 max-* 約束：容器軌道高度確定後，
+ * max-height: 100% 才會生效，影片完整落在容器內，底部原生控制列不會被裁掉。
+ */
 .media video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #05070c;
+}
+
+/* 參考圖維持滿版裁切（縮圖用，不需要看到完整比例）。 */
+.media img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  display: block;
+  object-fit: cover;
   background: #05070c;
 }
 

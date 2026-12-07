@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { startServer } from '../src/index.mjs';
+import { parseLastJson } from '../src/lib/tools.mjs';
 
 const STORY = {
   references: [
@@ -217,6 +218,28 @@ async function main() {
     assert(detail.assets.videos.find((video) => video.shotId === 'shot_03').selectedFile === null, '沒有檔案的分鏡應保持未選用');
     checks.push('autoSelectLatest 補選既有素材');
 
+    // 12c. syncDurations：依台詞字數重算 duration（呼叫 set_durations_from_dialog）
+    const synced = (await queryOk(`mutation($k: ID!) {
+      syncDurations(projectKey: $k, rate: 2) { success message changed totalSeconds shots { id duration } }
+    }`, { k: 'demo/story.json' })).syncDurations;
+    assert(synced.success === true, 'syncDurations 應成功');
+    assert(synced.changed === 1, `應只有 shot_01 被改寫，實際 ${synced.changed}`);
+    const syncedShot = synced.shots.find((shot) => shot.id === 'shot_01');
+    assert(syncedShot.duration === 5, `shot_01 台詞 9 字 @2 字/秒 應為 5 秒，實際 ${syncedShot.duration}`);
+    const rewritten = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(rewritten.shots.find((shot) => shot.id === 'shot_01').duration === 5, '劇本 JSON 應被改寫為新時長');
+    checks.push('syncDurations 依台詞校正時長');
+
+    // 12d. dryRun 不應改寫劇本
+    const drySynced = (await queryOk(`mutation($k: ID!) {
+      syncDurations(projectKey: $k, rate: 1, dryRun: true) { changed dryRun shots { id duration } }
+    }`, { k: 'demo/story.json' })).syncDurations;
+    assert(drySynced.dryRun === true && drySynced.changed >= 1, 'dryRun 應回報需要調整的分鏡');
+    assert(drySynced.shots.find((shot) => shot.id === 'shot_01').duration === 9, 'dryRun 應回報試算結果（9 字 @1 字/秒）');
+    const untouched = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(untouched.shots.find((shot) => shot.id === 'shot_01').duration === 5, 'dryRun 不應改寫劇本 JSON');
+    checks.push('syncDurations dryRun 不寫檔');
+
     // 13. 靜態資源安全限制
     const traversal = await fetch(`${base}/assets/demo/%2e%2e/story.json`);
     assert([403, 404].includes(traversal.status), `路徑穿越應被拒絕，實際 ${traversal.status}`);
@@ -247,6 +270,85 @@ async function main() {
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');
+
+    // 16. 真實模式合併走 workspace/tools/concat_videos_from_report.mjs（同時產生字幕）
+    const realInstance = await startServer({ rootDir: tempRoot, port: 0, useMock: false }, { quiet: true });
+    try {
+      const realGql = async (query, variables = {}) => {
+        const response = await fetch(`${realInstance.url}/graphql`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query, variables }),
+        });
+        return response.json();
+      };
+      // shot_03 沒有影片，先忽略；shot_01 / shot_02 已在 12b 由 autoSelectLatest 補選。
+      await realGql(`mutation($k: ID!, $s: ID!, $i: Boolean!) {
+        setShotVideoIgnored(projectKey: $k, shotId: $s, ignored: $i) { success }
+      }`, { k: 'demo/story.json', s: 'shot_03', i: true });
+
+      const realMerge = (await realGql(`mutation($k: ID!) {
+        mergeProjectVideos(projectKey: $k) { success message outputUrl mergedShotIds skippedShotIds subtitleFile }
+      }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+      assert(realMerge.success === true, `真實模式合併應成功：${realMerge.message}`);
+      assert(realMerge.mergedShotIds.length === 2, `應合併 2 個分鏡，實際 ${realMerge.mergedShotIds.length}`);
+      assert(
+        realMerge.subtitleFile && realMerge.subtitleFile.endsWith('.srt'),
+        `工具合併應產生字幕檔，實際 ${realMerge.subtitleFile}`,
+      );
+      const srtPath = path.join(demoDir, 'output', 'story', realMerge.subtitleFile);
+      assert((await fs.stat(srtPath)).size > 0, '字幕檔應存在且有內容');
+      const realFinalName = decodeURIComponent(path.basename(new URL(realMerge.outputUrl, realInstance.url).pathname));
+      assert((await fs.stat(path.join(demoDir, 'output', 'story', realFinalName))).size > 0, '工具合併的影片應存在');
+      checks.push('concat_videos_from_report 合併 + 字幕');
+    } finally {
+      await realInstance.close().catch(() => {});
+    }
+
+    // 17. 工具缺失時：生成要回明確錯誤，合併要退回內建 ffmpeg
+    const brokenInstance = await startServer({
+      rootDir: tempRoot,
+      port: 0,
+      useMock: false,
+      tools: { dir: path.join(tempRoot, 'no-such-tools') },
+    }, { quiet: true });
+    try {
+      const brokenGql = async (query, variables = {}) => {
+        const response = await fetch(`${brokenInstance.url}/graphql`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query, variables }),
+        });
+        return response.json();
+      };
+      const refError = await brokenGql(`mutation($k: ID!, $r: ID!) {
+        generateRefImage(projectKey: $k, refId: $r) { success }
+      }`, { k: 'demo/story.json', r: 'ref_hero' });
+      const refMessage = refError.errors?.[0]?.message ?? '';
+      assert(refMessage.includes('找不到工具腳本'), `缺少工具時應回明確錯誤，實際：${refMessage}`);
+
+      const fallbackMerge = (await brokenGql(`mutation($k: ID!) {
+        mergeProjectVideos(projectKey: $k) { success message outputUrl }
+      }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+      assert(fallbackMerge.success === true, `工具不可用時應退回內建合併，實際：${fallbackMerge.message}`);
+      assert(fallbackMerge.message.includes('內建合併'), `訊息應說明已退回內建合併，實際：${fallbackMerge.message}`);
+      checks.push('工具缺失的錯誤處理與合併退回');
+    } finally {
+      await brokenInstance.close().catch(() => {});
+    }
+
+    // 18. 工具輸出的 JSON 摘要解析（含多段 JSON 與字串內的大括號）
+    const sample = [
+      '{"queued": 1, "note": "path C:\\\\a{b}\\\\c"}',
+      'ref_x -> out/ref_x/plate',
+      '{"finished": 1, "failed": []}',
+      'some trailing log line',
+    ].join('\n');
+    const parsed = parseLastJson(sample);
+    assert(parsed && parsed.finished === 1, 'parseLastJson 應取出最後一段 JSON');
+    assert(parsed.failed.length === 0, 'parseLastJson 應正確解析陣列');
+    assert(parseLastJson('no json here') === null, 'parseLastJson 無 JSON 時應回 null');
+    checks.push('工具輸出 JSON 解析');
 
     console.log('\n✅ Smoke test 全數通過：');
     for (const check of checks) console.log(`   - ${check}`);

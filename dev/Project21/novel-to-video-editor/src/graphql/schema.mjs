@@ -113,6 +113,21 @@ export const typeDefs = /* GraphQL */ `
     outputUrl: String
     mergedShotIds: [ID!]!
     skippedShotIds: [ID!]!
+    "合併時同步產生的字幕檔名（例如 final_xxx.zh-Hant.srt），沒有則為 null。"
+    subtitleFile: String
+  }
+
+  type SyncDurationsResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    "實際被改寫的分鏡數量。"
+    changed: Int!
+    "校正後的總時長（秒）。"
+    totalSeconds: Float
+    "校正後的分鏡清單（dryRun 時為試算結果，不改寫檔案）。"
+    shots: [ShotItem!]!
+    dryRun: Boolean!
   }
 
   type AutoSelectResult {
@@ -153,6 +168,17 @@ export const typeDefs = /* GraphQL */ `
 
     "把尚未選用但已有檔案的參考圖／影片補選為最新版本；已選用的不會被改動。"
     autoSelectLatest(projectKey: ID!): AutoSelectResult!
+
+    """
+    依台詞字數重算每個分鏡的 duration（呼叫 set_durations_from_dialog）。
+    預設會改寫劇本 JSON；dryRun 只回報不寫檔。
+    """
+    syncDurations(
+      projectKey: ID!
+      rate: Float
+      minDuration: Float
+      dryRun: Boolean = false
+    ): SyncDurationsResult!
 
     "依 shots 順序合併未忽略且已選定的影片，輸出 output/<劇本檔名>/final_<timestamp>.mp4。"
     mergeProjectVideos(projectKey: ID!): MergeResult!

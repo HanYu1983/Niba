@@ -3,10 +3,37 @@
   "host": "127.0.0.1",
   "port": 4000,
   "staticPrefix": "/assets",
-  "useMock": true,
+  "useMock": false,
   "outputDirName": "output",
   "ffmpegPath": "ffmpeg",
   "ffprobePath": "ffprobe",
+  "tools": {
+    "nodePath": "node",
+    "dir": "..\\workspace\\tools"
+  },
+  "generation": {
+    "refs": {
+      "force": true,
+      "width": 832,
+      "height": 1024,
+      "timeoutSec": 900
+    },
+    "video": {
+      "mode": "r2v",
+      "seed": 100,
+      "seedStep": 1,
+      "width": 416,
+      "height": 736,
+      "turbo": false,
+      "force": true,
+      "submitTimeoutSec": 900,
+      "downloadTimeoutSec": 3600
+    },
+    "durations": {
+      "rate": 5,
+      "minDuration": 2
+    }
+  },
   "mock": {
     "imageWidth": 1024,
     "imageHeight": 1024,
@@ -16,6 +43,7 @@
   "merge": {
     "width": 416,
     "height": 736,
-    "fps": 24
+    "fps": 24,
+    "timeoutSec": 3600
   }
 }

@@ -13,6 +13,33 @@ const DEFAULTS = {
   outputDirName: 'output',
   ffmpegPath: 'ffmpeg',
   ffprobePath: 'ffprobe',
+  tools: {
+    nodePath: 'node',
+    dir: path.join('..', 'workspace', 'tools'),
+  },
+  generation: {
+    refs: {
+      force: true,
+      width: 832,
+      height: 1024,
+      timeoutSec: 900,
+    },
+    video: {
+      mode: 'r2v',
+      seed: 100,
+      seedStep: 1,
+      width: 416,
+      height: 736,
+      turbo: false,
+      force: true,
+      submitTimeoutSec: 900,
+      downloadTimeoutSec: 3600,
+    },
+    durations: {
+      rate: 5,
+      minDuration: 2,
+    },
+  },
   mock: {
     imageWidth: 1024,
     imageHeight: 1024,
@@ -23,6 +50,7 @@ const DEFAULTS = {
     width: 416,
     height: 736,
     fps: 24,
+    timeoutSec: 3600,
   },
 };
 
@@ -79,6 +107,27 @@ export async function loadConfig(overrides = {}) {
     ...DEFAULTS,
     ...fileConfig,
     ...overrides,
+    tools: { ...DEFAULTS.tools, ...(fileConfig.tools || {}), ...(overrides.tools || {}) },
+    generation: {
+      ...DEFAULTS.generation,
+      ...(fileConfig.generation || {}),
+      ...(overrides.generation || {}),
+      refs: {
+        ...DEFAULTS.generation.refs,
+        ...(fileConfig.generation?.refs || {}),
+        ...(overrides.generation?.refs || {}),
+      },
+      video: {
+        ...DEFAULTS.generation.video,
+        ...(fileConfig.generation?.video || {}),
+        ...(overrides.generation?.video || {}),
+      },
+      durations: {
+        ...DEFAULTS.generation.durations,
+        ...(fileConfig.generation?.durations || {}),
+        ...(overrides.generation?.durations || {}),
+      },
+    },
     mock: { ...DEFAULTS.mock, ...(fileConfig.mock || {}), ...(overrides.mock || {}) },
     merge: { ...DEFAULTS.merge, ...(fileConfig.merge || {}), ...(overrides.merge || {}) },
   };
@@ -98,6 +147,19 @@ export async function loadConfig(overrides = {}) {
     throw new Error(`config.outputDirName 不是合法資料夾名稱：${outputDirName}`);
   }
 
+  const toolsDir = path.resolve(packageRoot, String(merged.tools.dir || DEFAULTS.tools.dir));
+  const videoMode = String(merged.generation.video.mode || DEFAULTS.generation.video.mode).toLowerCase();
+  if (videoMode !== 'r2v' && videoMode !== 't2v') {
+    throw new Error(`config.generation.video.mode 必須是 r2v 或 t2v，收到：${merged.generation.video.mode}`);
+  }
+  const seedValue = merged.generation.video.seed;
+  const seed = seedValue === null || seedValue === undefined || seedValue === ''
+    ? null
+    : Number(seedValue);
+  if (seed !== null && !Number.isFinite(seed)) {
+    throw new Error(`config.generation.video.seed 必須是數字或 null，收到：${seedValue}`);
+  }
+
   return Object.freeze({
     rootDir,
     host,
@@ -107,6 +169,32 @@ export async function loadConfig(overrides = {}) {
     outputDirName,
     ffmpegPath: String(merged.ffmpegPath || DEFAULTS.ffmpegPath),
     ffprobePath: String(merged.ffprobePath || DEFAULTS.ffprobePath),
+    toolsDir,
+    workspaceDir: path.dirname(toolsDir),
+    nodePath: String(merged.tools.nodePath || DEFAULTS.tools.nodePath),
+    generation: Object.freeze({
+      refs: Object.freeze({
+        force: asBoolean(merged.generation.refs.force, DEFAULTS.generation.refs.force),
+        width: Number(merged.generation.refs.width) || DEFAULTS.generation.refs.width,
+        height: Number(merged.generation.refs.height) || DEFAULTS.generation.refs.height,
+        timeoutSec: Number(merged.generation.refs.timeoutSec) || DEFAULTS.generation.refs.timeoutSec,
+      }),
+      video: Object.freeze({
+        mode: videoMode,
+        seed,
+        seedStep: Number(merged.generation.video.seedStep ?? DEFAULTS.generation.video.seedStep) || 0,
+        width: Number(merged.generation.video.width) || DEFAULTS.generation.video.width,
+        height: Number(merged.generation.video.height) || DEFAULTS.generation.video.height,
+        turbo: asBoolean(merged.generation.video.turbo, DEFAULTS.generation.video.turbo),
+        force: asBoolean(merged.generation.video.force, DEFAULTS.generation.video.force),
+        submitTimeoutSec: Number(merged.generation.video.submitTimeoutSec) || DEFAULTS.generation.video.submitTimeoutSec,
+        downloadTimeoutSec: Number(merged.generation.video.downloadTimeoutSec) || DEFAULTS.generation.video.downloadTimeoutSec,
+      }),
+      durations: Object.freeze({
+        rate: Number(merged.generation.durations.rate) || DEFAULTS.generation.durations.rate,
+        minDuration: Number(merged.generation.durations.minDuration) || DEFAULTS.generation.durations.minDuration,
+      }),
+    }),
     mock: {
       imageWidth: Number(merged.mock.imageWidth) || DEFAULTS.mock.imageWidth,
       imageHeight: Number(merged.mock.imageHeight) || DEFAULTS.mock.imageHeight,
@@ -117,6 +205,7 @@ export async function loadConfig(overrides = {}) {
       width: Number(merged.merge.width) || DEFAULTS.merge.width,
       height: Number(merged.merge.height) || DEFAULTS.merge.height,
       fps: Number(merged.merge.fps) || DEFAULTS.merge.fps,
+      timeoutSec: Number(merged.merge.timeoutSec) || DEFAULTS.merge.timeoutSec,
     },
     publicDir: path.join(packageRoot, 'public'),
   });
