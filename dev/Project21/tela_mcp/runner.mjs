@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { TelaError, alive, doctor, findMediaDir, kill, resolveBin, sleep, start, version, withMediaPath } from "./tela.mjs";
 import {
+  listJobs,
   logPath,
   logsRoot,
   newJobId,
@@ -143,6 +144,51 @@ export function parseRenderLog(lines = []) {
   };
 }
 
+/* ------------------------------------------------------------------ checkpoint check */
+
+/**
+ * tela only loads weights it recognises: MiniMax-H3 (video/image) for render,
+ * SeedVR2 for restore. A ComfyUI checkpoint from another architecture is a real
+ * file with a real name, so the failure only shows up after a 20 s model load.
+ * Catch it here instead, and name what *is* loadable.
+ */
+function checkCheckpoint(rt, plan) {
+  const known = (rt.doctor?.checkpoints ?? []).map((c) => ({
+    name: c.name,
+    family: c.family,
+    format: c.format,
+    capabilities: c.capabilities
+  }));
+  const hit = known.find((c) => c.name === plan.checkpoint);
+  if (!hit) {
+    return {
+      ok: false,
+      checkpoint: plan.checkpoint,
+      reason: "tela does not report this checkpoint in any model root",
+      loadable: known.map((c) => ({ name: c.name, family: c.family, capabilities: c.capabilities })),
+      hint:
+        "tela renders MiniMax-H3 weights only. A z-image / SDXL / Flux checkpoint is a different " +
+        "architecture and cannot be loaded by it, even as a substitute — run that graph through the " +
+        "comfyui MCP instead, or render the prompt with an H3 image checkpoint."
+    };
+  }
+  const wantsVideo = plan.frames > 1;
+  const capable = wantsVideo ? hit.capabilities?.video : hit.capabilities?.image;
+  if (!capable) {
+    return {
+      ok: false,
+      checkpoint: hit.name,
+      family: hit.family,
+      capabilities: hit.capabilities,
+      reason: wantsVideo
+        ? "this checkpoint has no video capability (it is image-only)"
+        : "this checkpoint has no image capability",
+      loadable: known.map((c) => ({ name: c.name, family: c.family, capabilities: c.capabilities }))
+    };
+  }
+  return { ok: true, checkpoint: hit.name, family: hit.family, format: hit.format, capabilities: hit.capabilities };
+}
+
 /* ------------------------------------------------------------------ plan only */
 
 export async function planTool(input) {
@@ -153,6 +199,8 @@ export async function planTool(input) {
   if (needsMedia && !mediaDir) {
     plan.warnings.push("ffmpeg/ffprobe not found: tela render would abort while probing the references");
   }
+  const checkpointCheck = checkCheckpoint(rt, plan);
+  if (!checkpointCheck.ok) plan.warnings.push(`checkpoint: ${checkpointCheck.reason}`);
   const placeholder = "<job_id>.prompt.txt";
   const argv = buildArgv(plan, { promptFile: placeholder, negativeFile: "<job_id>.neg.txt" });
   return {
@@ -161,6 +209,7 @@ export async function planTool(input) {
     command: [rt.bin, ...argv].map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(" "),
     env: rt.env,
     media_dir: mediaDir,
+    checkpoint_check: checkpointCheck,
     bin: rt.bin,
     runs: false
   };
@@ -186,6 +235,11 @@ export async function runTool(input) {
         ]
       }
     );
+  }
+
+  const checkpointIssue = checkCheckpoint(rt, plan);
+  if (!checkpointIssue.ok) {
+    throw new TelaError(`tela cannot render ${checkpointIssue.checkpoint}`, checkpointIssue);
   }
 
   const id = newJobId();
@@ -445,9 +499,12 @@ export async function status({ refresh = true } = {}) {
   const names = new Set(checkpoints.map((c) => c.name));
 
   const files = CRITICAL_WEIGHTS.map(([sub, name, why]) => {
-    const full = rt.settings.models ? path.join(rt.settings.models, sub, name) : null;
-    const exists = full ? fs.existsSync(full) : false;
-    return { weight: `${sub}/${name}`, exists, why, path: full };
+    // tela resolves weights from every root it knows (TELA_MODELS, then
+    // COMFYUI_MODELS), so a file in either one is usable.
+    const roots = [rt.settings.models, rt.settings.comfyuiModels].filter(Boolean);
+    const candidates = roots.flatMap((root) => [path.join(root, sub, name), path.join(root, "models", sub, name)]);
+    const found = candidates.find((p) => fs.existsSync(p)) ?? null;
+    return { weight: `${sub}/${name}`, exists: Boolean(found), why, path: found ?? candidates[0] ?? null };
   });
 
   const perTemplate = listWorkflows().map((w) => {
