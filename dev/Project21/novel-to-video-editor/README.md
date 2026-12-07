@@ -53,7 +53,7 @@ npm test
   "host": "127.0.0.1",
   "port": 4000,
   "staticPrefix": "/assets",
-  "useMock": true,
+  "useMock": false,
   "outputDirName": "output",
   "ffmpegPath": "ffmpeg",
   "ffprobePath": "ffprobe",
@@ -77,7 +77,7 @@ npm test
 | `rootDir` | 小說專案根目錄；掃描其第一層子資料夾。 |
 | `host` / `port` | HTTP 服務位址。 |
 | `staticPrefix` | 靜態資源 URL 前綴，預設 `/assets`。 |
-| `useMock` | `true` 時使用 Mock 生成；`false` 時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
+| `useMock` | `true` 時使用 Mock 生成；`false`（目前設定）時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
@@ -177,6 +177,16 @@ test_story9/
 - 首次生成且尚未選用時，`autoSelect`（預設 `true`）會自動選用新檔案；之後再生成新版本不會擅自改掉使用者的選擇。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
 
+### 就地編輯 prompt / duration
+
+`updateReference` / `updateShot` 直接改寫**劇本 JSON**（不是 metadata）：
+
+- 只動指定欄位，其餘欄位（包含 `refs`、`render` 等工具自訂欄位）原樣保留；寫回維持 2 空白縮排與結尾換行。
+- `duration` 必須是 `0-60` 的整數（UI 也照此驗證），`prompt` 可為空字串。
+- 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
+- 對應 UI：每張參考圖／分鏡卡片標題右側的「編輯」，展開後可改 prompt（分鏡另有 duration）並儲存。
+
+
 ---
 
 ## GraphQL API
@@ -243,6 +253,25 @@ mutation {
     refId: "ref_xin_er"
     fileName: "plate_00001_.png"
   ) { success selectedFile selectedUrl }
+}
+
+# 修改參考圖的 prompt（直接寫回劇本 JSON）
+mutation {
+  updateReference(
+    projectKey: "test_story5/story.json"
+    refId: "ref_xin_er"
+    prompt: "a calm detective in a rainy city, night"
+  ) { success message targetId shots { id duration } }
+}
+
+# 修改分鏡的 prompt / duration（可只傳其中一個）
+mutation {
+  updateShot(
+    projectKey: "test_story5/story.json"
+    shotId: "shot_1_1"
+    prompt: "the detective steps into the alley"
+    duration: 6
+  ) { success message targetId shots { id prompt duration } }
 }
 
 # 切換影片版本
@@ -363,6 +392,7 @@ novel-to-video-editor/
 │   ├── config.mjs                # config 載入、projectKey 解析、路徑安全
 │   ├── scanner.mjs               # 掃描／驗證劇本 JSON（含解析快取）
 │   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
+│   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration
 │   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝
 │   ├── staticServer.mjs          # /assets 串流（支援 Range / HEAD）
@@ -395,6 +425,8 @@ novel-to-video-editor/
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
+- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
+- 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 
 ---
 

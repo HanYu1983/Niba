@@ -6,6 +6,7 @@ const state = {
   busy: new Set(),
   search: '',
   health: null,
+  editing: null,
 };
 
 const projectView = document.getElementById('project-view');
@@ -119,6 +120,22 @@ const M_SYNC_DURATIONS = `
   }
 `;
 
+const M_UPDATE_REF = `
+  mutation UpdateReference($projectKey: ID!, $refId: ID!, $prompt: String!) {
+    updateReference(projectKey: $projectKey, refId: $refId, prompt: $prompt) {
+      success projectKey targetId message
+    }
+  }
+`;
+
+const M_UPDATE_SHOT = `
+  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int) {
+    updateShot(projectKey: $projectKey, shotId: $shotId, prompt: $prompt, duration: $duration) {
+      success projectKey targetId message
+    }
+  }
+`;
+
 const M_AUTO_SELECT = `
   mutation AutoSelectLatest($projectKey: ID!) {
     autoSelectLatest(projectKey: $projectKey) {
@@ -159,6 +176,32 @@ function showToast(message, type = 'info') {
 
 function isBusy(key) {
   return state.busy.has(key);
+}
+
+function isEditing(kind, id) {
+  return Boolean(state.editing && state.editing.kind === kind && state.editing.id === id);
+}
+
+/** 卡片內的就地編輯表單（ref 只有 prompt，shot 另有 duration）。 */
+function renderEditForm(kind, id, { prompt, duration = null }) {
+  return `
+    <div class="edit-form" data-edit="${esc(`${kind}:${id}`)}">
+      <label class="edit-field">
+        <span>Prompt</span>
+        <textarea data-field="prompt" rows="${kind === 'shot' ? 5 : 6}" spellcheck="false">${esc(prompt)}</textarea>
+      </label>
+      ${kind === 'shot' ? `
+        <label class="edit-field duration-field">
+          <span>Duration（秒）</span>
+          <input type="number" data-field="duration" min="0" max="60" step="1" value="${esc(duration ?? 0)}">
+        </label>` : ''}
+      <div class="edit-actions">
+        <button type="button" class="btn primary" data-action="save-edit" data-kind="${kind}" data-id="${esc(id)}">儲存</button>
+        <button type="button" class="btn ghost" data-action="cancel-edit">取消</button>
+      </div>
+      <p class="edit-hint">儲存會直接改寫劇本 JSON。</p>
+    </div>
+  `;
 }
 
 function sortFiles(files, selected) {
@@ -270,6 +313,21 @@ function renderRefCard(reference, asset, metadata) {
   const selectedFile = asset?.selectedFile || null;
   const selectedEntry = metadata.selectedRefs.find((entry) => entry.targetId === reference.id);
   const previewUrl = selectedEntry?.url || asset?.selectedUrl || urls[0] || null;
+  const editing = isEditing('ref', reference.id);
+
+  const body = editing
+    ? renderEditForm('ref', reference.id, { prompt: reference.prompt })
+    : `
+        <p class="prompt" title="${esc(reference.prompt)}">${esc(reference.prompt)}</p>
+        <div class="versions">
+          <div class="versions-label"><span>版本</span><span>${files.length} 個檔案</span></div>
+          <div class="chips">${versionChips('ref', reference.id, files, selectedFile)}</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-action="generate-ref" data-id="${esc(reference.id)}" ${busy ? 'disabled' : ''}>
+            ${busy ? '生成中…' : '生成參考圖'}
+          </button>
+        </div>`;
 
   return `
     <article class="card ref-card">
@@ -279,15 +337,9 @@ function renderRefCard(reference, asset, metadata) {
           <h3>${esc(reference.id)}</h3>
           <span class="badge">${esc(reference.type)}</span>
           ${selectedFile ? '<span class="badge ok">已選用</span>' : ''}
+          ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="ref" data-id="${esc(reference.id)}">編輯</button>`}
         </div>
-        <p class="prompt" title="${esc(reference.prompt)}">${esc(reference.prompt)}</p>
-        <div class="versions">
-          <div class="versions-label"><span>版本</span><span>${files.length} 個檔案</span></div>
-          <div class="chips">${versionChips('ref', reference.id, files, selectedFile)}</div>
-        </div>
-        <button type="button" class="btn primary" data-action="generate-ref" data-id="${esc(reference.id)}" ${busy ? 'disabled' : ''}>
-          ${busy ? '生成中…' : '生成參考圖'}
-        </button>
+        ${body}
       </div>
     </article>
   `;
@@ -311,19 +363,11 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
     }).join('')
     : '<span class="muted">無</span>';
 
-  return `
-    <article class="card shot-card ${ignored ? 'ignored' : ''}">
-      <div class="media-wrap" style="position:relative">
-        ${mediaBlock(previewUrl, 'video', shot.id)}
-        <span class="duration-badge">${shot.duration}s</span>
-        ${ignored ? '<span class="ignored-flag">不參與合併</span>' : ''}
-      </div>
-      <div class="card-body">
-        <div class="card-title">
-          <h3>${esc(shot.id)}</h3>
-          ${selectedFile ? '<span class="badge ok">已選用</span>' : '<span class="badge warn">未選影片</span>'}
-          ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
-        </div>
+  const editing = isEditing('shot', shot.id);
+
+  const body = editing
+    ? renderEditForm('shot', shot.id, { prompt: shot.prompt, duration: shot.duration })
+    : `
         ${shot.dialog ? `<blockquote class="dialog">${esc(shot.dialog)}</blockquote>` : ''}
         <div class="ref-line"><span>參考圖</span>${refTags}</div>
         <details class="prompt-details">
@@ -342,7 +386,23 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
             <input type="checkbox" data-action="toggle-ignore" data-id="${esc(shot.id)}" ${ignored ? 'checked' : ''} ${busy ? 'disabled' : ''}>
             忽略合併
           </label>
+        </div>`;
+
+  return `
+    <article class="card shot-card ${ignored ? 'ignored' : ''}">
+      <div class="media-wrap" style="position:relative">
+        ${mediaBlock(previewUrl, 'video', shot.id)}
+        <span class="duration-badge">${shot.duration}s</span>
+        ${ignored ? '<span class="ignored-flag">不參與合併</span>' : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <h3>${esc(shot.id)}</h3>
+          ${selectedFile ? '<span class="badge ok">已選用</span>' : '<span class="badge warn">未選影片</span>'}
+          ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
+          ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>`}
         </div>
+        ${body}
       </div>
     </article>
   `;
@@ -451,6 +511,7 @@ async function openProject(key) {
   if (!key) return;
   state.key = key;
   state.merge = null;
+  state.editing = null;
   localStorage.setItem('nve.projectKey', key);
   renderProjectList();
 
@@ -567,6 +628,50 @@ async function syncDurations() {
   }
 }
 
+async function saveEdit(kind, id) {
+  if (!state.project) return;
+  const form = document.querySelector(`[data-edit="${kind}:${id}"]`);
+  if (!form) return;
+
+  const promptEl = form.querySelector('[data-field="prompt"]');
+  const durationEl = form.querySelector('[data-field="duration"]');
+  const prompt = promptEl ? promptEl.value : null;
+  const durationRaw = durationEl ? durationEl.value.trim() : null;
+
+  if (durationEl) {
+    const duration = Number(durationRaw);
+    if (!Number.isInteger(duration) || duration < 0 || duration > 60) {
+      showToast('Duration 必須是 0-60 的整數秒', 'error');
+      durationEl.focus();
+      return;
+    }
+  }
+
+  const busyKey = `edit:${kind}:${id}`;
+  if (isBusy(busyKey)) return;
+  state.busy.add(busyKey);
+
+  try {
+    const data = kind === 'ref'
+      ? await gql(M_UPDATE_REF, { projectKey: state.project.key, refId: id, prompt })
+      : await gql(M_UPDATE_SHOT, {
+        projectKey: state.project.key,
+        shotId: id,
+        prompt,
+        duration: durationEl ? Number(durationRaw) : null,
+      });
+    const payload = kind === 'ref' ? data.updateReference : data.updateShot;
+    showToast(payload.message || '已更新', 'ok');
+    state.editing = null;
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
 async function autoSelectAll() {
   if (!state.project || isBusy('auto-select')) return;
   state.busy.add('auto-select');
@@ -623,6 +728,16 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'sync-durations') syncDurations();
+  else if (action === 'edit') {
+    state.editing = { kind: button.dataset.kind, id };
+    renderProject();
+    const form = document.querySelector(`[data-edit="${button.dataset.kind}:${id}"]`);
+    form?.querySelector('[data-field="prompt"]')?.focus();
+  } else if (action === 'save-edit') saveEdit(button.dataset.kind, id);
+  else if (action === 'cancel-edit') {
+    state.editing = null;
+    renderProject();
+  }
   else if (action === 'reload') refreshProject().catch((error) => showToast(error.message, 'error'));
   else if (action === 'dismiss-merge') {
     state.merge = null;

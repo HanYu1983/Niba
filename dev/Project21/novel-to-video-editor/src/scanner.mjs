@@ -23,6 +23,12 @@ export class ProjectNotFoundError extends ProjectValidationError {
 const projectCache = new Map();
 let lastWarningSummary = '';
 
+/** 改寫劇本後主動清掉快取，避免同一毫秒內寫入時 mtime/size 判斷不到變更。 */
+export function invalidateProjectCache(filePath) {
+  if (filePath) projectCache.delete(filePath);
+  else projectCache.clear();
+}
+
 function isMetadataFile(fileName) {
   return /(^|\.)metadata\.json$/i.test(fileName);
 }

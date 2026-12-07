@@ -24,6 +24,7 @@ import {
   projectSummary,
   scanProjectCatalog,
 } from '../scanner.mjs';
+import { updateReference as writeReference, updateShot as writeShot } from '../projectEditor.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
 
 function toGraphQLError(error) {
@@ -169,6 +170,37 @@ export function createResolvers(config) {
           selectedFile: fileName,
           selectedUrl: buildAssetUrl(config, project, 'refs', refId, fileName),
           metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      updateReference: safe(async (_parent, { projectKey, refId, prompt }) => {
+        const project = await loadProject(config, projectKey);
+        await writeReference(project, refId, { prompt });
+        const refreshed = await loadProject(config, projectKey);
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: refId,
+          message: `已更新 ${refId} 的 prompt`,
+          shots: refreshed.data.shots,
+          references: refreshed.data.references,
+        };
+      }),
+
+      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await writeShot(project, shotId, { prompt, duration });
+        const refreshed = await loadProject(config, projectKey);
+        const parts = [];
+        if (prompt !== undefined && prompt !== null) parts.push('prompt');
+        if (duration !== undefined && duration !== null) parts.push(`duration=${result.duration}s`);
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: shotId,
+          message: `已更新 ${shotId} 的 ${parts.join('、') || '欄位'}`,
+          shots: refreshed.data.shots,
+          references: refreshed.data.references,
         };
       }),
 

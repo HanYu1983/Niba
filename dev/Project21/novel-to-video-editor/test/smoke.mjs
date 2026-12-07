@@ -5,6 +5,8 @@ import { startServer } from '../src/index.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 
 const STORY = {
+  // 未知欄位：改寫時必須原樣保留（不可被正規化洗掉）。
+  meta: { note: 'keep_me' },
   references: [
     { id: 'ref_hero', type: 'character', prompt: 'a calm detective in a rainy city' },
     { id: 'ref_room', prompt: 'a dim apartment living room with a broken window' },
@@ -239,6 +241,38 @@ async function main() {
     const untouched = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
     assert(untouched.shots.find((shot) => shot.id === 'shot_01').duration === 5, 'dryRun 不應改寫劇本 JSON');
     checks.push('syncDurations dryRun 不寫檔');
+
+    // 12e. updateReference / updateShot 直接改寫劇本 JSON
+    const updatedRef = (await queryOk(`mutation($k: ID!, $r: ID!, $p: String!) {
+      updateReference(projectKey: $k, refId: $r, prompt: $p) { success message targetId }
+    }`, { k: 'demo/story.json', r: 'ref_hero', p: 'a rewritten hero prompt' })).updateReference;
+    assert(updatedRef.success === true, 'updateReference 應成功');
+
+    const updatedShot = (await queryOk(`mutation($k: ID!, $s: ID!, $p: String!, $d: Int) {
+      updateShot(projectKey: $k, shotId: $s, prompt: $p, duration: $d) { success message }
+    }`, { k: 'demo/story.json', s: 'shot_02', p: 'a rewritten shot prompt', d: 4 })).updateShot;
+    assert(updatedShot.success === true, 'updateShot 應成功');
+
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(
+      detail.data.references.find((ref) => ref.id === 'ref_hero').prompt === 'a rewritten hero prompt',
+      '專案查詢應立即反映新的 reference.prompt（快取需失效）',
+    );
+    const edited = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(edited.references.find((ref) => ref.id === 'ref_hero').prompt === 'a rewritten hero prompt', '劇本 JSON 的 reference.prompt 應被改寫');
+    assert(edited.shots.find((shot) => shot.id === 'shot_02').prompt === 'a rewritten shot prompt', '劇本 JSON 的 shot.prompt 應被改寫');
+    assert(edited.shots.find((shot) => shot.id === 'shot_02').duration === 4, '劇本 JSON 的 shot.duration 應被改寫');
+    assert(edited.meta?.note === 'keep_me', '未定義欄位（meta）應原樣保留');
+
+    const badDuration = await mutationError(`mutation($k: ID!, $s: ID!) {
+      updateShot(projectKey: $k, shotId: $s, duration: -1) { success }
+    }`, { k: 'demo/story.json', s: 'shot_02' });
+    assert(badDuration.includes('duration'), `非法 duration 應被拒絕，實際：${badDuration}`);
+    const unknownShot = await mutationError(`mutation($k: ID!) {
+      updateShot(projectKey: $k, shotId: "no_such_shot", prompt: "x") { success }
+    }`, { k: 'demo/story.json' });
+    assert(unknownShot.includes('沒有 shot'), `不存在的 shot 應被拒絕，實際：${unknownShot}`);
+    checks.push('updateReference / updateShot 改寫劇本 JSON');
 
     // 13. 靜態資源安全限制
     const traversal = await fetch(`${base}/assets/demo/%2e%2e/story.json`);

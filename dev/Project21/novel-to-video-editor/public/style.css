@@ -381,12 +381,14 @@ body {
   background: #05070c;
 }
 
-/* 參考圖維持滿版裁切（縮圖用，不需要看到完整比例）。 */
+/* 參考圖比照影片：完整顯示不裁切（object-fit 沒有 content 值，等效的是 contain）。 */
 .media img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   background: #05070c;
 }
 
@@ -432,6 +434,14 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* 卡片標題列右側的小型「編輯」按鈕 */
+.btn.mini {
+  margin-left: auto;
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 11px;
 }
 
 .card-title h3 {
@@ -482,6 +492,58 @@ body {
   color: #cfd9ea;
   font-size: 12px;
   line-height: 1.6;
+}
+
+/* ---------- 就地編輯（prompt / duration） ---------- */
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.edit-field textarea,
+.edit-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(9, 12, 20, 0.85);
+  color: var(--text, #e6edf7);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  resize: vertical;
+}
+
+.edit-field textarea:focus,
+.edit-field input:focus {
+  outline: none;
+  border-color: rgba(109, 140, 255, 0.7);
+  box-shadow: 0 0 0 2px rgba(109, 140, 255, 0.18);
+}
+
+.duration-field input { width: 96px; }
+
+.edit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.edit-hint {
+  margin: 0;
+  color: var(--muted-2);
+  font-size: 10px;
 }
 
 .prompt-details summary {

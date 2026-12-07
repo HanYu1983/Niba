@@ -130,6 +130,17 @@ export const typeDefs = /* GraphQL */ `
     dryRun: Boolean!
   }
 
+  type UpdateItemResult {
+    success: Boolean!
+    projectKey: ID!
+    targetId: ID!
+    message: String
+    "改寫後的分鏡清單，方便前端就地更新。"
+    shots: [ShotItem!]!
+    "改寫後的參考圖清單。"
+    references: [ReferenceItem!]!
+  }
+
   type AutoSelectResult {
     success: Boolean!
     projectKey: ID!
@@ -159,6 +170,12 @@ export const typeDefs = /* GraphQL */ `
 
     "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
     selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!
+
+    "修改某個 reference 的 prompt，直接寫回劇本 JSON。"
+    updateReference(projectKey: ID!, refId: ID!, prompt: String!): UpdateItemResult!
+
+    "修改某個分鏡的 prompt / duration（可只傳其中一個），直接寫回劇本 JSON。"
+    updateShot(projectKey: ID!, shotId: ID!, prompt: String, duration: Int): UpdateItemResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!
