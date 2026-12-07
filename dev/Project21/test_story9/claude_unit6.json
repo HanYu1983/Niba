@@ -25,7 +25,7 @@
     {
       "id": "shot_01",
       "prompt": "Film footage shown full frame, a very wide static shot at blue hour on a rocky shore. A thin man in a dark gray hoodie with messy short black hair, seen only from behind, sits alone on the rocks with his arms around his knees, looking at the distant horizon, tiny against the vast sea. A last faint strip of orange sunset glows on the horizon, the sky and water cold blue-gray, near-silhouette lighting. The picture suddenly goes quiet: no music, no dialogue, only waves. The camera holds a very long time without cutting. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: clear, natural, rhythmic ocean waves breaking on rocks and a light wind as the whole background, no music, no voices.",
-      "duration": 8,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_shore"
@@ -43,7 +43,7 @@
     {
       "id": "shot_03",
       "prompt": "Film footage shown full frame, a long still shot at blue hour. On a rocky shore, the empty flat rock beside a thin man in a dark gray hoodie (seen only from behind, messy short black hair) stays empty; a thin line of foam slides up and recedes at the edge of the rock, and the wind moves a few strands of his hair. Nobody comes. He does not turn his head. The empty space beside him fills the frame like a held question. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: ocean waves breaking on rocks and a light wind as the whole background, no music, no voices.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_shore"
@@ -125,7 +125,7 @@
     {
       "id": "shot_12",
       "prompt": "Extreme close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear, earphones in her ears, in a dim bedroom at night. Tears roll down her cheeks, one after another, her lips tightly closed, her chest twitching slightly with each silent breath, her expression deeply moved and tender, full of respect and heartache. The cool blue screen light on her face slowly dims as the film's sky darkens. Visual effect: the blue light fades to a soft deep blue-gray, leaving only the small warm bedside lamp's glow on her wet cheeks. No subtitles, no captions. Audio: faint muffled ocean waves from the earphones fading away, her shaky breath, steady white-noise room tone, no voices, no music.",
-      "duration": 6,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_room"

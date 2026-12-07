@@ -19,7 +19,7 @@
     "tela": {
       "type": "local",
       "command": ["node", "F:\\han\\Niba\\dev\\Project21\\tela_mcp\\mcp_server_stdio.mjs"],
-      "enabled": true
+      "enabled": false
     }
   }
 }

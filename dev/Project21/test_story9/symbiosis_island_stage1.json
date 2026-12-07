@@ -1,0 +1,1416 @@
+[
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_001",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第一章：隱形的界線，共享的早餐",
+      "raw_excerpt": "清晨六點，連接板橋與萬華的橋樑上，車流如織。如果從高空俯瞰，這條車流在經過橋中央的一個圓環時，會精準地分成兩路：左側車道通往「台灣國（ROT）」的台北特區，右側則匯入「中華民國（ROC）」的行政管理區。「嗶——」沈若曦坐在白色的電動機車上，熟練地在感應卡槽刷了一下她的「綠皮身分卡」。隔壁車道的一位大叔則是刷了「紅皮感應卡」...若曦的機車停在一間開了四十年的老字號豆漿店門口...隔壁桌坐著林子維...兩人碰了碰手裡的豆漿杯。這就是這座島的新常態..."
+    },
+    "read_boundary": {
+      "what_changed": "揭示兩國（ROT 與 ROC）國民分流通勤但日常共生、物資與制度互補的雙軌新常態關係。",
+      "information_gap": {
+        "audience_knows": "觀眾獲知兩國邊界分流感應機制、兩國新聞的不同濾鏡，以及若曦與子維超越政治對立的私下情誼。",
+        "character_knows": {
+          "沈若曦": "知曉 ROT 的歐盟貿易協定與半導體優勢，了解 ROC 的電費優惠與電商好處。",
+          "林子維": "知曉 ROC 對接大陸衛星與傳產利潤，了解 ROT 的自由與民主招牌價值。"
+        },
+        "reveal_window": "代入（透過平實清晨通勤與早餐對話，展現一島兩體制生活實貌）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角平行切換）",
+        "visual_marker": "無"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "若曦 / 大叔",
+          "receiver": "圓環邊界感應閘門",
+          "action": "分別刷綠皮身分卡與紅皮感應卡通過車道分流。",
+          "result": "閘門顯示各自歡迎語，兩人相視一笑點頭。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "若曦與子維",
+          "receiver": "豆漿店桌面 / 對方",
+          "action": "在萬華老字號豆漿店吃燒餅油條冰豆漿，互相展示手機/報紙新聞（歐盟貿易協定 vs 長征十號對接）。",
+          "result": "對比兩國不同的國家發展路線與追求。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "子維",
+          "receiver": "若曦",
+          "action": "遞出大陸電商跨國折價券，提議幫忙代收包裹避開國際運費。",
+          "result": "若曦高興收下並笑稱一島兩命的好處。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "若曦與子維",
+          "receiver": "對方",
+          "action": "觀看電視播報中美南太平洋航權爭議，互相承諾若危機發生將提供對方避風港，並碰豆漿杯。",
+          "result": "確立超越主子爭吵的深厚信任。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "若曦與子維",
+          "receiver": "各自目的地",
+          "action": "若曦跨上機車往台北特區，子維前往處理上海信用狀；身後圓環雙旗飄揚。",
+          "result": "展開各自工作日。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "若曦",
+          "quote": "老闆，一份燒餅油條，大冰豆。",
+          "voice_source": "畫內",
+          "speech_tone": "熟練自然的點餐語氣"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "若曦",
+          "quote": "又在看太空夢啦？",
+          "voice_source": "畫內",
+          "speech_tone": "湊過去調侃的輕鬆語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "子維",
+          "quote": "這不是夢，是利潤。中國那邊的衛星寬頻今年又要降價 20% 了，我們中華民國的企業能直接對接，這對我們家那種傳產來說是救命錢啊。",
+          "voice_source": "畫內",
+          "speech_tone": "咬著燒餅、務實說明的語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "若曦",
+          "quote": "我們追求的不一樣。你們追求的是『背靠大樹好乘涼』，我們追求的是『拿到世界的門票』。雖然你們那邊的電費確實便宜得讓人心動。",
+          "voice_source": "畫內",
+          "speech_tone": "聳聳肩、自信但坦誠的語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "子維",
+          "quote": "所以啊，這是我在大陸電商平台領到的跨國折價券，雖然妳是 ROT 國民，但收件地址寫我公司，我去領貨再拿給妳，這樣妳就能省下那筆『國際運費』了。",
+          "voice_source": "畫內",
+          "speech_tone": "遞出折價券、帶笑熱心的語氣"
+        },
+        {
+          "dialogue_id": "DL06",
+          "speaker": "若曦",
+          "quote": "謝啦，這就是『一島兩命』的好處。",
+          "voice_source": "畫內",
+          "speech_tone": "開心收下的玩笑語氣"
+        },
+        {
+          "dialogue_id": "DL07",
+          "speaker": "子維",
+          "quote": "主子們又在吵架了。",
+          "voice_source": "畫內",
+          "speech_tone": "看著電視嘆氣的語氣"
+        },
+        {
+          "dialogue_id": "DL08",
+          "speaker": "若曦",
+          "quote": "只要他們不動手，我們就能繼續在這邊吃燒餅。子維，如果你們那邊哪天真的被逼著要搞『特區化』，妳記得搬來我們這。雖然稅貴了點，但妳還是可以跟我一起去參加總統大選。",
+          "voice_source": "畫內",
+          "speech_tone": "看著子維、認真真摯的語氣"
+        },
+        {
+          "dialogue_id": "DL09",
+          "speaker": "子維",
+          "quote": "放心吧，我們政府有底氣的。大哥想要我們這份『民主招牌』來跟國際做生意，他暫時不敢動我們。倒是妳們，如果美國爸爸哪天要把妳們推到最前線，記得機車騎快一點，過個圓環就是我們 ROC 的地盤，這裡永遠有妳的避風港。",
+          "voice_source": "畫內",
+          "speech_tone": "收起報紙、目光溫和的語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "清晨橋樑車流分流感應閘門顯示綠/紅螢幕文字",
+        "豆漿店牆上掛著「民國115年」與「台灣獨立1年」兩本日曆",
+        "子維手持《中華日報》，若曦滑智慧型手機",
+        "兩人碰豆漿杯"
+      ],
+      "hand_objects": [
+        "綠皮身分卡",
+        "紅皮感應卡",
+        "白色電動機車",
+        "燒餅油條",
+        "冰豆漿杯",
+        "《中華日報》",
+        "智慧型手機",
+        "跨國折價券紙張"
+      ],
+      "environment_and_sound": [
+        "清晨六點橋樑車流聲",
+        "感應卡刷卡「嗶——」聲",
+        "老字號豆漿店油鍋與電視新聞播報聲",
+        "風吹圓環雙旗飄揚聲"
+      ],
+      "site_conditions": {
+        "distance": "感應卡槽車道間距不到1公尺；豆漿店內兩人相隔一張小木桌（約0.8公尺）",
+        "posture_height": "刷卡時若曦騎機車、大叔騎車；豆漿店內兩人對坐",
+        "hand_tasks": "若曦一手拿豆漿杯一手滑手機；子維一手拿燒餅一手拿報紙/折價券",
+        "ambient_sound": "機車引擎聲、刷卡嗶聲、豆漿店背景電視新聞聲音"
+      },
+      "metaphor_conversion": [
+        "「一島兩命 / 生活偏好的分流」轉化為感應卡分流閘門與牆上雙日曆的物理事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "牆上並排掛著的兩本日曆（民國115年 / 台灣獨立1年），體現制度分立的日常化",
+        "landing_point": "特寫 / 靜止空鏡"
+      },
+      {
+        "method": "動作替代",
+        "execution": "子維主動遞出大陸電商折價券給若曦，若曦碰杯回應，代替口頭抒情",
+        "landing_point": "手部特寫與雙人中景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "觀察重心句 / 關係轉折",
+      "climax_target": "兩人碰了碰手裡的豆漿杯。這就是這座島的新常態...",
+      "observation_window": "豆漿杯碰撞的局部特寫拉開至兩人相視一笑的雙人中景。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL05",
+        "literal": "遞出電商折價券代領購物",
+        "intent": "以生活福利拉近距離、展現ROC實惠優勢",
+        "relationship": "跨越體制隔閡的友好互助"
+      },
+      {
+        "dialogue_id": "DL08",
+        "literal": "邀請對方在危急時搬來ROT區",
+        "intent": "表達對自由民主價值的自信與對朋友的關切",
+        "relationship": "互為後路與精神靠山"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈若曦",
+        "current_task": "與子維早餐交流，展示ROT科技與主權觀點",
+        "starting_state": "騎車刷卡自信輕鬆",
+        "trigger": "看見子維閱讀長徵十號新聞",
+        "visible_change": "湊近調侃，展示手機歐盟協定，喝豆漿聳肩，接折價券露出笑容",
+        "end_state": "認真碰杯，跨上機車往台北特區"
+      },
+      {
+        "character_name": "林子維",
+        "current_task": "吃早餐讀報，維護ROC經濟實務路線",
+        "starting_state": "打扮斯文，專注讀報",
+        "trigger": "若曦調侃太空夢",
+        "visible_change": "咬燒餅解釋利潤，拿出折價券遞出，看電視嘆氣，收報紙溫和承諾",
+        "end_state": "目光溫和碰杯，步行走向上海貿易業務點"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "清晨六點，夏日微光",
+      "named_light_sources": "豆漿店門口日光、室內黃色吊燈、電視螢幕冷光",
+      "key_light_side": "若曦左側清晨自然日光，子維右側豆漿店內暖光",
+      "key_to_fill_ratio": "明確 (約1:4)",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_002",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第二章：網路上的「認同大亂鬥」與「大和解」",
+      "raw_excerpt": "自從分家後，台灣島民最熱衷的休閒活動，莫過於在共同論壇「島嶼論壇（Island Hub）」上互相推坑與互酸。這一晚，歐美旅遊網紅「查德」發布影片稱本島為大國盆栽...引發留言區ROT戰神88與ROC經貿大叔大論戰...隨後查德加碼稱兩國無文化是大國複製品，點燃火藥。ROC網友轉發微博小紅書舉報切斷贊助，ROT網友在X與Reddit發起標籤與媒體檢討。查德訂閱數暴跌被迫長達十分鐘道歉，背景貼雙旗。若曦滑手機笑，子維留言打趣，若曦要淘寶免運連結。"
+    },
+    "read_boundary": {
+      "what_changed": "兩國網友從論壇內鬥內耗，轉變為共同反擊外人傲慢歧視的全島默契大和解。",
+      "information_gap": {
+        "audience_knows": "觀眾直擊查德影片引爆論壇戰火、兩國網友各自發揮優勢聯合出徵查德的完整經過。",
+        "character_knows": {
+          "查德": "原本高高在上嘲諷，後震驚發現訂閱暴跌贊助斷絕被迫道歉。",
+          "若曦/子維": "知曉兩國網友攜手教訓查德並從中獲得默契與認同。"
+        },
+        "reveal_window": "揭秘（看兩國網民如何用各自網路勢力聯手反擊）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱全知與論壇視角切換",
+        "visual_marker": "論壇螢幕介面與手機畫面特寫"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "查德",
+          "receiver": "島嶼論壇 / 全體島民",
+          "action": "發布影片嘲諷兩國分別為樣品屋與跟班，稱其為大國盆栽。",
+          "result": "引發島嶼論壇留言區兩國網民熱烈內鬥戰火。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "查德",
+          "receiver": "論壇留言區",
+          "action": "留言補刀稱兩國無文化、是大國複製品。",
+          "result": "點燃島民共同火藥桶，發起全島聯合行動。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "ROC網友與ROT網友",
+          "receiver": "查德及其商業贊助商 / 歐美主流媒體",
+          "action": "ROC網友轉發大陸社群切斷贊助，ROT網友在X/Reddit發起標籤與媒體檢討。",
+          "result": "查德頻道訂閱數暴跌，廣告合約全部暫停。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "查德",
+          "receiver": "全球觀眾",
+          "action": "發布10分鐘臉色蒼白道歉影片，背景貼ROC紅旗與ROT綠旗。",
+          "result": "全島網戰告捷，兩國網民在論壇打趣互動。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "若曦",
+          "receiver": "子維",
+          "action": "在捷運上觀看新聞噗哧一笑，在論壇回覆子維並索取淘寶免運店連結。",
+          "result": "展現跨體制的日常依賴與友誼。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "查德 (Chad)",
+          "quote": "我剛結束了這座『分裂之島』的旅程。老實說，這是我見過最滑稽的地方。南邊的（ROC）像個活在過去榮光裡的過期樣品屋，滿街都是中國貨；北邊的（ROT）像個過度焦慮的美國跟班，連呼吸都要看華盛頓臉色。他們甚至連自己是誰都說不清楚，這種地方根本不配稱為國家，只是兩個大國玩剩下的盆栽。",
+          "voice_source": "設備發聲",
+          "speech_tone": "輕蔑挑釁的語氣"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "查德 (Chad)",
+          "quote": "別吵了，你們反正都是被遺棄的。這座島遲早會消失，因為你們連自己的文化都沒有，只是大國的複製品。",
+          "voice_source": "設備發聲",
+          "speech_tone": "高高在上的冷嘲語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "ROC 經貿大叔",
+          "quote": "嘿，查德。你可以罵我們的政府是小弟，但你說我們沒文化？我昨天剛在故宮博管區看過蘇軾的真跡，晚上去饒河街吃胡椒餅。這些東西在我們這保存得比誰都好，你這個只會吃微波食品的人懂什麼？",
+          "voice_source": "畫外",
+          "speech_tone": "憤怒反擊的語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "ROT 戰神 88",
+          "quote": "難得同意隔壁的大叔。查德，你說我們是複製品？我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。沒有這座島，你連影片都拍不了，只能回牆上畫符。",
+          "voice_source": "畫外",
+          "speech_tone": "昂揚附和的語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "ROC 經貿大叔",
+          "quote": "嘿，隔壁 ROT 的，昨晚合作愉快。雖然你們的護照顏色很醜，但你們那個 1 奈米晶片的哏用得真好。",
+          "voice_source": "畫外",
+          "speech_tone": "打趣友善的語氣"
+        },
+        {
+          "dialogue_id": "DL06",
+          "speaker": "若曦",
+          "quote": "你們大叔級的檢舉功力也挺嚇人的。對了，那家免運費的淘寶店，連結發我一下，我也想買個手機殼。",
+          "voice_source": "畫內",
+          "speech_tone": "邊滑手機邊笑著回覆的語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "查德影片畫面與YouTube播放介面",
+        "島嶼論壇留言區滾動文字",
+        "X/Reddit趨勢標籤與媒體報導頭條",
+        "查德訂閱數暴跌數字計數器",
+        "查德道歉影片背景尷尬貼著兩張列印旗幟（ROC紅旗與ROT綠旗）",
+        "若曦在捷運車廂滑手機笑"
+      ],
+      "hand_objects": [
+        "智慧型手機",
+        "捷運手拉環",
+        "查德攝影機",
+        "列印的ROC與ROT旗幟紙張"
+      ],
+      "environment_and_sound": [
+        "論壇訊息提示音",
+        "捷運行駛運轉聲",
+        "查德影片播放語音",
+        "鍵盤快速打字聲"
+      ],
+      "site_conditions": {
+        "distance": "若曦坐在捷運座椅上，手機距眼約30公分",
+        "posture_height": "若曦坐姿低頭滑手機",
+        "hand_tasks": "若曦單手滑手機螢幕並打字",
+        "ambient_sound": "捷運車廂播報聲、風切聲"
+      },
+      "metaphor_conversion": [
+        "「認同大亂鬥與大和解」轉化為論壇留言板文字對攻到全島出徵聯手舉報的介面事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "查德道歉影片背景尷尬貼著手印的兩國旗幟紙張，替代其內心的屈服與狼狽",
+        "landing_point": "畫面特寫 / 畫面內介面"
+      },
+      {
+        "method": "物件承載",
+        "execution": "若曦向子維要淘寶免運連結，用日常購物行為承載對對方的信任與和解",
+        "landing_point": "手機螢幕對話框特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "信息落差最大處 / 變化點",
+      "climax_target": "全島聯合行動：讓查德知道誰才是盆栽",
+      "observation_window": "論壇標題爆紅特寫轉至查德訂閱數暴跌計數器。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "駁斥沒文化並舉例故宮蘇軾真跡與饒河街胡椒餅",
+        "intent": "捍衛自身文化正統與尊嚴",
+        "relationship": "跨越陣營一致對外"
+      },
+      {
+        "dialogue_id": "DL06",
+        "literal": "稱讚對方檢舉功力並索要淘寶免運連結",
+        "intent": "肯定合作並享受對方體制帶來的實惠",
+        "relationship": "默契戰友與親密鄰居"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "查德 (Chad)",
+        "current_task": "拍攝旅遊影片吸引流量，後急救挽回訂閱",
+        "starting_state": "傲慢得意，輕蔑嘲諷",
+        "trigger": "訂閱數暴跌與贊助商解約",
+        "visible_change": "臉色蒼白，眼神驚恐，背景貼雙旗拍攝道歉影片",
+        "end_state": "狼狽道歉，聲名狼藉"
+      },
+      {
+        "character_name": "沈若曦",
+        "current_task": "捷運通勤時關注網戰進展",
+        "starting_state": "看熱鬧笑意",
+        "trigger": "看見查德道歉與子維留言",
+        "visible_change": "噗哧笑出聲，快速手指回覆，要淘寶連結",
+        "end_state": "看著窗外陽光跨國大橋微笑"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "晚間網戰至次日清晨，陽光灑在跨國橋樑上",
+      "named_light_sources": "查德環形補光燈、手機螢幕冷光、捷運車廂白熾燈、清晨陽光",
+      "key_light_side": "若曦臉部受捷運車廂側光與手機螢幕光",
+      "key_to_fill_ratio": "柔和 (1:2)",
+      "light_change_node": "查德道歉影片亮光變暗"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_003",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第三章：國際事務的兩種濾鏡",
+      "raw_excerpt": "爆發極圈能源封鎖危機，全球LNG斷裂。ROC區路燈明亮，子維收到簡訊中國啟動西氣東輸支援，電價不變；ROT區台北特區實行限電，若曦公司昏暗，手機剩15%電。子維私下發訊息提供非官方交流備用電源包。凌晨兩點淡水河口舊轉乘站港口，民用快艇靠岸，工頭（別中華民國國旗胸章、講台語）搬運撕標籤「中國製造已改美規插頭」工業發電機包給ROT卡車，若曦代表接收並回贈台灣國高階醫療口罩專利。兩國報紙發布不同濾鏡新聞，論壇私密版高讚留言「管他什麼濾鏡，昨晚我隔壁兄弟送來了電，我送回了藥...」。若曦手機充電達100%。"
+    },
+    "read_boundary": {
+      "what_changed": "在天然氣能源危機中，兩國民眾突破政治主子的立場封鎖，經由暗中「互換電源與口罩」完成民間互助與存續。",
+      "information_gap": {
+        "audience_knows": "觀眾目擊淡水河口深夜秘密走私電源與口罩的港口互助，以及兩國官方新聞濾鏡背後的真相。",
+        "character_knows": {
+          "中美兩國主子": "以為兩區國民各自承受政治選擇後果。",
+          "若曦/子維/工頭": "知曉兩國民間暗中以『非官方交流』互補物資救急。"
+        },
+        "reveal_window": "懸念與代入（港口暗夜走私電源包的緊張與溫情）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知與雙視角交替",
+        "visual_marker": "暗夜港口與手機螢幕光"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "能源危機 / 兩國政府",
+          "receiver": "島民",
+          "action": "ROC獲祖國供氣維持電價，ROT參與禁運實行分區限電。",
+          "result": "子維辦公室燈火明亮，若曦辦公室十點熄燈且手機電量僅剩15%。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "子維",
+          "receiver": "若曦",
+          "action": "傳訊息告知十一點在淡水河口舊漁港轉乘站領取撕標籤備用電源包。",
+          "result": "若曦前往港口接頭。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "工頭與搬運工",
+          "receiver": "ROT卡車 / 若曦",
+          "action": "深夜快艇靠岸，胸別ROC國旗胸章的工頭將改過插頭的中國製工業電源包搬上卡車。",
+          "result": "完成電源包交接。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "若曦",
+          "receiver": "工頭",
+          "action": "遞出一疊台灣國最新專利高階醫療口罩作為謝禮。",
+          "result": "工頭感激收下並祝福全島健康。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "若曦",
+          "receiver": "手機 / 兩國論壇",
+          "action": "次日將手機插在電源包上充電至100%，閱讀論壇高讚留言「管他什麼濾鏡...」。",
+          "result": "深刻感悟兩國為彼此唯一濾鏡的共生真諦。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "台灣國總統",
+          "quote": "為了尊嚴，我們必須忍受黑暗。",
+          "voice_source": "設備發聲",
+          "speech_tone": "電視演說莊重昂揚的語氣"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "子維",
+          "quote": "若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？",
+          "voice_source": "設備發聲",
+          "speech_tone": "手機通訊軟體訊息語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "若曦",
+          "quote": "對啊，為了國際正義嘛。",
+          "voice_source": "設備發聲",
+          "speech_tone": "訊息回傳苦笑表情包語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "子維",
+          "quote": "別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。",
+          "voice_source": "設備發聲",
+          "speech_tone": "快速回覆指示密道的語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "工頭",
+          "quote": "卡緊咧，電火沒人嫌多的啦。這批是『中國製造』，但我們改過插頭了，妳們那邊的美國規格也能用。",
+          "voice_source": "畫內",
+          "speech_tone": "壓低鴨舌帽、標準台語低沉務實的語氣"
+        },
+        {
+          "dialogue_id": "DL06",
+          "speaker": "若曦",
+          "quote": "這也是我們最新的專利，送給你們的家人。這座島不分邊界，都要健康。",
+          "voice_source": "畫內",
+          "speech_tone": "眼眶熱熱的、遞出口罩的感激語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "台北特區辦公室十點後熄燈昏暗，若曦手機顯示電量15%",
+        "淡水河口港口深夜無閃光燈，工頭胸前國旗胸章",
+        "撕標籤的工業級移動電源包",
+        "台灣國醫療口罩包裝",
+        "次日若曦手機顯示100%"
+      ],
+      "hand_objects": [
+        "智慧型手機",
+        "工業級移動電源包（標籤撕除痕跡）",
+        "台灣國高階醫療口罩疊包",
+        "國旗胸章",
+        "鴨舌帽"
+      ],
+      "environment_and_sound": [
+        "限電後台北特區安靜昏暗",
+        "淡水河口浪濤聲",
+        "快艇引擎熄火聲",
+        "木箱/電源包搬運沉重碰撞聲",
+        "深夜蟋蟀與河風聲"
+      ],
+      "site_conditions": {
+        "distance": "港口邊若曦與工頭相距約1公尺，遞接物資",
+        "posture_height": "工頭彎腰搬運後壓低帽沿，若曦站立接物",
+        "hand_tasks": "工頭雙手搬電源包，若曦雙手遞口罩",
+        "ambient_sound": "浪濤聲、深夜河風、沉重搬運聲"
+      },
+      "metaphor_conversion": [
+        "「兩種濾鏡與秘密補給」轉化為撕標籤電源包配美規插頭與醫療口罩互換的物理事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "中國製造撕標籤電源包插著美國規格插頭給若曦手機充電，承載兩國體制的實用互補",
+        "landing_point": "電源包與手機螢幕100%特寫"
+      },
+      {
+        "method": "環境投影",
+        "execution": "淡水河口深夜無燈光微弱月光下的快艇悄悄靠岸，投射出法律邊緣的兄弟默契",
+        "landing_point": "全景空鏡與港口特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "阻力最大處 / 變化點",
+      "climax_target": "卡緊咧，電火沒人嫌多的啦。這批是『中國製造』，但我們改過插頭了...",
+      "observation_window": "工頭壓低帽沿遞電源包與若曦回贈口罩的交接手部特寫。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL05",
+        "literal": "告知發電機改過插頭美規可用",
+        "intent": "突破政治禁忌提供救命物資",
+        "relationship": "同島共生的實務兄弟"
+      },
+      {
+        "dialogue_id": "DL06",
+        "literal": "回贈高階專利口罩作為謝禮",
+        "intent": "以ROT技術優勢回饋，維護平等尊嚴",
+        "relationship": "互不相欠且彼此關懷的鄰居"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈若曦",
+        "current_task": "代表公司接收深夜港口秘密救急電源",
+        "starting_state": "昏暗辦公室焦慮，手機電量低",
+        "trigger": "港口接頭看見工頭的國旗胸章與台語問候",
+        "visible_change": "眼眶濕潤熱熱的，迅速遞出口罩疊包",
+        "end_state": "次日辦公桌前看手機電量100%滿意"
+      },
+      {
+        "character_name": "工頭",
+        "current_task": "冒政治風險搬運改裝電源給ROT區",
+        "starting_state": "警惕熟練搬運",
+        "trigger": "若曦接收物資",
+        "visible_change": "壓低鴨舌帽，台語親切交代，接下口罩收好",
+        "end_state": "指揮快艇迅速離去"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜十一點至凌晨兩點，月光薄霧，次日清晨",
+      "named_light_sources": "手機螢幕冷光、月光、快艇微弱舷燈、電源包指示燈微綠光",
+      "key_light_side": "港口邊人物側面冷月光與微弱綠光",
+      "key_to_fill_ratio": "强烈 (低調 1:8)",
+      "light_change_node": "電源包插上後指示燈亮起"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_004",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第四章：體制實驗的互補性",
+      "raw_excerpt": "分家進入第三年「靈魂大交換」。ROC 22歲研究生阿豪生活秩序極佳但覺無聊，持簽證過圓環到ROT自由廣場體驗數位人權大遊行，抗議聲與搖滾樂震耳，阿豪感亢奮並加入靜坐；ROT台北特區林太太因政治喧囂疲憊，送8歲女兒到ROC傳統儒家書院讀《論語》學中國式紀律。傍晚阿豪在ROT熱炒店喝生啤酒，林太太在ROC茶館喝茶，兩人交叉對話並代購交換（ROT精釀啤酒 vs 蘇州刺繡）。若曦滑新聞留言「分家才是給所有人最大的選擇權」。"
+    },
+    "read_boundary": {
+      "what_changed": "兩國人民發現對方的體制剛好是自己生活壓力的避風港與出口，形成了「靈魂大交換」與互補共存。",
+      "information_gap": {
+        "audience_knows": "觀眾同時看到阿豪在ROT尋求自由衝擊與林太太在ROC尋求安靜紀律的雙向對比。",
+        "character_knows": {
+          "阿豪": "體驗到ROT的混亂自由與參與感，同時體會到ROC的安逸治安。",
+          "林太太": "體驗到ROC的清靜禮貌與紀律，同時保持ROT獨立認同。"
+        },
+        "reveal_window": "代入與對比（以雙線平行交切展現生活選擇）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱多視角輪換",
+        "visual_marker": "遊行搖滾廣場與儒家書院茶館的色調對比"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "阿豪",
+          "receiver": "ROT自由廣場",
+          "action": "持簽證跨過圓環進入自由廣場，觀看並加入數位人權大遊行與靜坐。",
+          "result": "感受到混亂自由的精神衝擊與亢奮。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "林太太與女兒",
+          "receiver": "ROC傳統儒家書院",
+          "action": "跨過邊界將女兒送入儒家書院，聆聽讀《論語》聲。",
+          "result": "獲致遠離喧囂的清靜與禮貌紀律。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "阿豪",
+          "receiver": "ROT熱炒店朋友",
+          "action": "在熱炒店喝生啤酒抱怨ROC過於秩序無聊。",
+          "result": "宣洩熱血感悟。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "林太太",
+          "receiver": "ROC茶館家長",
+          "action": "在茶館品茶感嘆渴望孩子學習禮貌懂事。",
+          "result": "交流育兒心得。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "阿豪與林太太",
+          "receiver": "對方",
+          "action": "互換聯絡方式並互相代購（民主精釀啤酒 vs 蘇州刺繡）。",
+          "result": "實現制度互補下的物資交流與友情。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "阿豪",
+          "quote": "這就是……混亂的自由嗎？",
+          "voice_source": "內心獨白",
+          "speech_tone": "震驚轉為莫名亢奮的語氣"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "林太太",
+          "quote": "在這裡，她不需要學會怎麼抗爭，她只需要學會怎麼安靜。",
+          "voice_source": "畫內",
+          "speech_tone": "疲憊得到釋放、安詳點頭的語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "阿豪",
+          "quote": "你們這雖然亂，但真的很有生命力！我們那邊每個人都像設定好的機器人，雖然有錢，但好無聊。",
+          "voice_source": "畫內",
+          "speech_tone": "熱炒店喝生啤酒滿臉紅暈的喧鬧語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "林太太",
+          "quote": "我們那邊每天都在討論尊嚴跟國家。說真的，有時候我只想讓孩子學會什麼叫作『禮貌』。你們這邊的孩子，真的比較懂事。",
+          "voice_source": "畫內",
+          "speech_tone": "茶館裡品茶嘆氣的幽靜語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "若曦",
+          "quote": "太好了，讓想衝撞的人去撞，讓想讀書的人去讀。分家，才是給所有人最大的選擇權。",
+          "voice_source": "畫內 / 文字留言",
+          "speech_tone": "滑手機微笑認同的語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "ROT自由廣場抗議旗幟與拒馬",
+        "阿豪手機錄影",
+        "ROC儒家書院傳統木造建築與制服兒童朗讀《論語》",
+        "ROT熱炒店綠色啤酒瓶",
+        "ROC茶館蒸氣茶壺與蘇州刺繡包裝"
+      ],
+      "hand_objects": [
+        "簽證護照",
+        "智慧型手機",
+        "生啤酒杯",
+        "瓷茶杯",
+        "《論語》課本",
+        "民主精釀啤酒瓶",
+        "蘇州刺繡禮盒"
+      ],
+      "environment_and_sound": [
+        "自由廣場搖滾樂與喊口號抗議聲",
+        "儒家書院朗朗讀書聲",
+        "熱炒店炒菜聲與啤酒碰撞聲",
+        "茶館古典古箏背景音"
+      ],
+      "site_conditions": {
+        "distance": "阿豪在熱炒店與ROT朋友同桌；林太太在茶館與家長對坐",
+        "posture_height": "阿豪在廣場靜坐後在熱炒店舉杯；林太太在茶館優雅端茶",
+        "hand_tasks": "阿豪舉啤酒杯，林太太端瓷茶杯",
+        "ambient_sound": "熱炒店喧鬧聲 vs 茶館幽靜水沸聲"
+      },
+      "metaphor_conversion": [
+        "「靈魂大交換與制度互補」轉化為生啤酒配熱炒與蘇州刺繡配茶館的交叉剪輯實景"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "環境投影",
+        "execution": "自由廣場喧鬧搖滾抗議與儒家書院安靜讀書聲交切，投影兩國人民對另一方的精神渴求",
+        "landing_point": "雙線交切中景與空鏡"
+      },
+      {
+        "method": "物件承載",
+        "execution": "民主精釀啤酒與蘇州刺繡禮盒在圓環邊界的代購交接",
+        "landing_point": "特寫插入鏡頭"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點 / 信息落差最大處",
+      "climax_target": "這座島最完美的狀態，不是融合，而是『互相作為對方的出口』。",
+      "observation_window": "熱炒店舉杯歡呼與茶館靜謐品茶的對比雙畫面/交切。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "讚賞ROT混亂卻有生命力",
+        "intent": "宣洩在ROC過度秩序下的抑鬱",
+        "relationship": "在異國尋求精神解脫"
+      },
+      {
+        "dialogue_id": "DL04",
+        "literal": "讚賞ROC孩子的禮貌與安靜",
+        "intent": "尋求遠離政治喧囂的育兒環境",
+        "relationship": "跨界賞識對方的秩序價值"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "阿豪",
+        "current_task": "跨界體驗ROT的自由大遊行與夜生活",
+        "starting_state": "秩序環境下的拘謹無聊",
+        "trigger": "目擊學生衝擊拒馬與抗議聲",
+        "visible_change": "臉色亢奮，舉手機錄影，在熱炒店喝得滿臉紅暈大聲讚嘆",
+        "end_state": "滿足地感嘆並與ROT朋友互換聯絡方式"
+      },
+      {
+        "character_name": "林太太",
+        "current_task": "送女兒至ROC儒家書院並享受短暫安靜",
+        "starting_state": "按壓太陽穴，因喧囂新聞疲憊",
+        "trigger": "進入儒家書院聽到讀書聲",
+        "visible_change": "肩膀鬆下，神色安詳點頭，在茶館輕聲嘆氣品茶",
+        "end_state": "代購蘇州刺繡並滿意微笑"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "白天陽光遊行至傍晚黃昏",
+      "named_light_sources": "自由廣場戶外日光、熱炒店日光燈管、茶館暖黃竹燈",
+      "key_light_side": "阿豪處於高對比日光/熱炒明亮燈光；林太太處於柔和暖色茶燈",
+      "key_to_fill_ratio": "柔和至明確 (1:2 - 1:4)",
+      "light_change_node": "由白天遊行轉入傍晚熱炒店/茶館"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_005",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第五章：平行線上的共同願景（結局）",
+      "raw_excerpt": "超級颱風海燕直撲台灣島，全島電網崩潰，美中主子為救援主權爭執不休。島嶼論壇民間自發傳指令「自己救」。午夜圓環，ROC重機械車隊推開拒馬拖著中國發電機（工頭喊改過插頭），ROT民防隊（激進獨立支持者隊長）用美製無人機升空偵測坍方傳數據。物資箱上噴漆簡單幾何圖形：完整的台灣島輪廓，標語「主權分家，命運共有」。若曦在救援站遇全身泥濘背老奶奶的子維，遞水並幫ROC醫院接上恢復的衛星寬頻。颱風後兩國簽《天災互助永續協議》。若曦與子維在跨國豆漿店碰杯（混合豆漿與米漿），兩面旗幟海風中交疊。"
+    },
+    "read_boundary": {
+      "what_changed": "在超級颱風天災面前，兩國人民無視大國主權爭執，自發以「完整的台灣島輪廓」與「主權分家，命運共有」噴漆實現全島生死命運共生。",
+      "information_gap": {
+        "audience_knows": "觀眾目擊兩國主子政治僵持時民間自發開路、無人機與發電機聯合救災及最後豆漿店米豆漿碰杯。",
+        "character_knows": {
+          "美中大國政治家": "驚訝於兩國民間未被操弄衝突，反而結成堅固晶體。",
+          "若曦/子維/民防隊長": "深刻體會『主權分家，命運共有』的成熟分裂起點。"
+        },
+        "reveal_window": "揭秘與代入（災難高潮中的全島團結與和平起點）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱全知與雙主角高潮合流",
+        "visual_marker": "風雨殘破中的噴漆台灣島輪廓標誌"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "颱風海燕",
+          "receiver": "全島電網與民眾",
+          "action": "直撲台灣島致使全島電網崩潰，美中大國僵持救援主權。",
+          "result": "民間通訊與電力中斷，民怨沸騰。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "島嶼論壇民間自發",
+          "receiver": "圓環邊界 / 兩國民防隊",
+          "action": "傳發自救指令，ROC車隊推開拒馬拖運中國發電機，ROT升空美製無人機傳坍方數據。",
+          "result": "兩國民間力量在圓環合流自救。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "兩國救災民眾",
+          "receiver": "救援物資箱",
+          "action": "用噴漆在物資箱噴上無割裂線的「台灣島輪廓」與「主權分家，命運共有」標語。",
+          "result": "震撼世界媒體與政治家。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "若曦與子維",
+          "receiver": "救援站 / ROC醫院",
+          "action": "若曦遞水給泥濘中背老奶奶的子維，並幫ROC醫院接上ROT衛星寬頻。",
+          "result": "完成互救與通訊恢復。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "若曦與子維",
+          "receiver": "跨國豆漿店桌面",
+          "action": "災後簽署協議，兩人在豆漿店喝一半豆漿一半米漿的「混漿」碰杯，雙旗在風中交疊。",
+          "result": "確立「成熟分裂」與和平起點。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "島嶼論壇指令",
+          "quote": "既然主子在演戲，我們就自己救。",
+          "voice_source": "設備發聲",
+          "speech_tone": "螢幕文字醒目指令"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "ROC 工頭",
+          "quote": "這批發電機是中國產的，插頭我們已經改好了！要不要？",
+          "voice_source": "畫內",
+          "speech_tone": "穿著雨衣雨風中對著另一頭大喊的語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "ROT 民防隊隊長",
+          "quote": "要！廢話！救人要緊！我們的美製無人機已經升空了，可以幫你們偵測後山的坍方路段，數據直接傳給你們！",
+          "voice_source": "畫內",
+          "speech_tone": "抹去臉上雨水、揮手喊叫的決絕語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "子維",
+          "quote": "妳沒事吧？",
+          "voice_source": "畫內",
+          "speech_tone": "全身泥濘背著老奶奶、喘著氣的關切語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "若曦",
+          "quote": "我沒事。我們那邊的衛星寬頻恢復了，我幫你們那邊的醫院接上訊號了。我們雖然不當『同胞』，但我們當『最好的鄰居』，這感覺更好。",
+          "voice_source": "畫內",
+          "speech_tone": "遞水、微笑說明的溫馨語氣"
+        },
+        {
+          "dialogue_id": "DL06",
+          "speaker": "子維",
+          "quote": "那我們就繼續在這裡喝早餐。只要我們還能坐在一起喝這杯漿，這座島就永遠不會沈下去。",
+          "voice_source": "畫內",
+          "speech_tone": "看著混漿、微微一笑的篤定語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "颱風狂風暴雨與推倒的電線桿",
+        "ROC重機械推開拒馬",
+        "美製無人機夜間升空紅綠閃爍",
+        "物資箱噴漆「台灣島輪廓」與文字標語",
+        "子維身上的泥濘與老奶奶",
+        "混合豆漿與米漿的玻璃杯",
+        "雙旗海風交疊"
+      ],
+      "hand_objects": [
+        "噴漆罐",
+        "水瓶",
+        "發電機電纜線",
+        "無人機遙控器",
+        "混漿玻璃杯",
+        "新日曆"
+      ],
+      "environment_and_sound": [
+        "颱風狂風暴雨聲",
+        "重機械引擎轟鳴聲",
+        "無人機旋翼聲",
+        "雨水打在雨衣聲",
+        "救援站人群雜沓聲",
+        "豆漿店碰杯清脆聲"
+      ],
+      "site_conditions": {
+        "distance": "圓環兩側隊伍相距約5公尺喊話；救援站若曦與子維相距0.5公尺遞水",
+        "posture_height": "子維背著老奶奶彎腰喘氣，若曦遞水；豆漿店兩人對坐",
+        "hand_tasks": "若曦遞水瓶，子維背著老奶奶手抓緊",
+        "ambient_sound": "風雨聲、發電機轟鳴聲、碰杯聲"
+      },
+      "metaphor_conversion": [
+        "「主權分家，命運共有 / 平行線的永恆舞步」轉化為物資箱噴漆台灣輪廓與混漿碰杯的物理事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "物資箱上噴漆無割裂線的「台灣島輪廓」與「主權分家，命運共有」標語，承載超越政治的生存意志",
+        "landing_point": "物資箱噴漆特寫"
+      },
+      {
+        "method": "物件承載",
+        "execution": "一半豆漿一半米漿的「混漿」玻璃杯碰撞，承載兩國融合又獨立的共生哲學",
+        "landing_point": "雙手碰杯特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點 / 阻力最大處",
+      "climax_target": "主權分家，命運共有。",
+      "observation_window": "兩國隊伍合力推開拒馬、噴漆台灣輪廓特寫拉至全景。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "答應要發電機並提供無人機坍方數據",
+        "intent": "拋開政治立場拯救生命",
+        "relationship": "生死相依的生命共同體"
+      },
+      {
+        "dialogue_id": "DL05",
+        "literal": "幫對方醫院接上衛星寬頻並稱當最好的鄰居",
+        "intent": "以技術援助回饋，確立成熟的鄰居關係",
+        "relationship": "相尊相助的平等夥伴"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "ROT 民防隊隊長",
+        "current_task": "颱風夜組織救災並與ROC隊伍對接",
+        "starting_state": "雨中抹臉，嚴肅戒備",
+        "trigger": "ROC工頭喊話提供改裝發電機",
+        "visible_change": "揮手大喊要，指揮無人機升空傳數據",
+        "end_state": "與ROC隊伍共同推開拒馬清理道路"
+      },
+      {
+        "character_name": "林子維",
+        "current_task": "在災區救護老弱",
+        "starting_state": "焦慮心急，雨中救援",
+        "trigger": "背老奶奶到達救援站看到若曦",
+        "visible_change": "喘著大氣關切問候，接水飲用，露出安心笑容",
+        "end_state": "在豆漿店溫和碰杯自信笑"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "颱風狂風暴雨深夜至風過天晴清晨",
+      "named_light_sources": "無人機閃爍紅綠燈、探照燈、救援站應急燈、豆漿店晨光",
+      "key_light_side": "圓環雨中人物受強光探照燈側照，豆漿店內受明亮晨光",
+      "key_to_fill_ratio": "强烈 (低調雨夜 1:8) 至 柔和 (晨光 1:2)",
+      "light_change_node": "颱風暴雨黑夜轉為風過天晴金黃晨光"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_006",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 第六章：茶歇時間的交火——鄰居、保險與底牌",
+      "raw_excerpt": "新加坡萊佛士酒店「亞太地緣安全論壇」茶歇時間。北京智庫周教授、ROC經貿官子維、ROT數位外交官阿誠圍坐圓桌。周教授質疑ROT向美國軍購是「背叛血緣認賊作父」。阿誠平靜回應ROT字典已無背叛，搬家簽保全合約不叫背叛鄰居，血緣是生理學非政治學，兩家互不討厭但各過各的。子維添茶打圓場，指出ROC幫忙留住血緣感覺，但也坦言ROC的「民主盆景」全靠ROT這面「硬盾」擋著，北京才給ROC特權做宣傳樣板。阿誠表示非敵人而是兩條不相交的生存邏輯。三人走出茶歇區形成穩定「三角凳」。"
+    },
+    "read_boundary": {
+      "what_changed": "在國際地緣政治博弈中，揭示了周教授（大陸重力）、阿誠（ROT國際契約）、子維（ROC民主盆景）三方合打生存算盤的「三角凳」真相。",
+      "information_gap": {
+        "audience_knows": "觀眾獲知三方在茶歇區私下拆穿政治面具、坦言各自底牌與依存關係的真實論述。",
+        "character_knows": {
+          "周教授": "原本以血緣家法施壓，後被子維與阿誠拆穿『溢價支付』真相而沉默。",
+          "阿誠/子維": "深知ROT硬盾與ROC軟墊互相為用、三方合打生存算盤。"
+        },
+        "reveal_window": "揭秘（外交場合私下茶歇的底牌揭露）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（三人圓桌對話視角）",
+        "visual_marker": "新加坡萊佛士酒店高級茶歇區圓桌"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "周教授",
+          "receiver": "阿誠",
+          "action": "在新加坡茶歇區質疑ROT向美軍購是背叛華人共同利益與血緣。",
+          "result": "引發阿誠直面反駁。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "阿誠",
+          "receiver": "周教授",
+          "action": "放下咖啡杯，闡述血緣是生理學非政治學，搬家簽保全合約不叫背叛。",
+          "result": "周教授敲桌激動。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "子維",
+          "receiver": "周教授與阿誠",
+          "action": "熟練倒茶打圓場，指出ROC民主盆景全靠ROT硬盾擋著才獲得北京特權溢價。",
+          "result": "周教授沉默陷入思考。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "阿誠",
+          "receiver": "周教授",
+          "action": "起身整理西裝，表示三方非敵人而是不相交的生存邏輯。",
+          "result": "確立成熟的三角外交邏輯。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "子維、周教授、阿誠",
+          "receiver": "現場記者相機",
+          "action": "走出茶歇區，子維搭周教授肩膀、與阿誠眼神交流，被記者拍下合影。",
+          "result": "形成穩定的三角凳政治景觀。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "周教授",
+          "quote": "阿誠，我看了你們早上的報告。你們把軍購預算的 40% 交給美國，甚至讓美軍教官常駐。在我們大陸人民看來，這不叫『外交自決』，這叫『認賊作父』。你們這是在出賣華人的共同利益，是對血緣的背叛。",
+          "voice_source": "畫內",
+          "speech_tone": "敲桌子激動、語氣沉重的質問"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "阿誠",
+          "quote": "周教授，我得先糾正一個辭彙的使用。在我們 ROT 的辭典裡，已經沒有『背叛』這個詞了。背叛，是建立在『我屬於你』的前提下的。但對我們這一代 ROT 國民來說，我們從來就不覺得自己是那個大敘事下的一份子。這就像你的鄰居搬去跟另一間大公司簽了保全合約，你不能說這個鄰居『背叛』了你，因為他從來就不在你的戶口名簿上。",
+          "voice_source": "畫內",
+          "speech_tone": "放下咖啡杯、平靜輕鬆直視的語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "阿誠",
+          "quote": "血緣是生理學，不是政治學。新加坡也流著一樣的血，但你們不會要求新加坡聽北京的。周教授，我們現在是『兩個家』。你們家很大、很強、有你們引以為傲的家法；我們家雖然小，但我們選了另一套物業管理公司。我們不討厭你們，甚至很欣賞你們家這幾年的經濟成就，但我們只想關起門來，按我們的方式過日子。",
+          "voice_source": "畫內",
+          "speech_tone": "微微一笑、條理分明的語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "子維",
+          "quote": "教授，您也別對阿誠這麼嚴厲。其實阿誠說得很直白，他們追求的是純粹的契約關係。而我們 ROC，則是負責幫您留住那份『血緣』的感覺。在大陸民眾眼中，我們至少還是『聽話的兄弟』，對吧？",
+          "voice_source": "畫內",
+          "speech_tone": "熟練添茶打圓場的從容語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "子維",
+          "quote": "但您知道嗎？我們在 ROC 內部常開一個玩笑。我們說，我們之所以能維持現在這種『體面的民主』，其實全靠隔壁的阿誠他們。因為阿誠他們認了美國當保全公司，擺出了隨時要跟所有人劃清界線的架勢。正是因為有這面『硬盾』在那擋著，北京才會覺得我們這些『軟墊』特別珍貴，才會願意給我們特權、給我們民主空間來做宣傳樣板。如果哪天阿誠他們倒了，我們這個『民主盆景』大概也就離被砸碎不遠了。",
+          "voice_source": "畫內",
+          "speech_tone": "壓低聲音、顯得神祕而一針見血的語氣"
+        },
+        {
+          "dialogue_id": "DL06",
+          "speaker": "阿誠",
+          "quote": "老實說，我不恨你們，周教授。我也認可你們追求強大的渴望。但我更認可我手中這張能換掉物業經理的選票。我們不是敵人，我們只是兩條再也不會相交的生存邏輯。",
+          "voice_source": "畫內",
+          "speech_tone": "起身整理西裝、坦然獨立的語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "新加坡萊佛士酒店宴會廳冷氣白霧",
+        "圓桌與熱咖啡杯、茶壺",
+        "周教授推眼鏡敲桌子",
+        "子維倒茶",
+        "阿誠整理西裝",
+        "記者閃光燈拍照"
+      ],
+      "hand_objects": [
+        "咖啡杯",
+        "茶壺",
+        "眼鏡",
+        "西裝領帶",
+        "記者相機"
+      ],
+      "environment_and_sound": [
+        "冷氣運轉低鳴聲",
+        "瓷杯碰撞聲",
+        "倒茶水流聲",
+        "記者相機快門閃光燈聲"
+      ],
+      "site_conditions": {
+        "distance": "三人圍坐直徑1.2公尺圓桌；走出茶歇區子維搭周教授肩膀",
+        "posture_height": "三人坐姿圍桌，阿誠後起身整理西裝",
+        "hand_tasks": "子維雙手持茶壺倒茶，周教授推眼鏡，阿誠拿咖啡杯",
+        "ambient_sound": "宴會廳背景人聲、冷氣低鳴、快門聲"
+      },
+      "metaphor_conversion": [
+        "「民主盆景與硬盾軟墊」轉化為倒茶打圓場與記者拍下三人合影的物理事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "動作替代",
+        "execution": "子維熟練地幫周教授與阿誠添茶，代替口頭中立緩和氣氛",
+        "landing_point": "倒茶水流與茶杯特寫"
+      },
+      {
+        "method": "反射與隔斷",
+        "execution": "記者快門閃光燈拍下三人合影，在兩國媒體上各自解讀為不同符號",
+        "landing_point": "快門閃光燈與相機觀景窗視角"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "情報落差最大處 / 阻力最大處",
+      "climax_target": "正是因為有這面『硬盾』在那擋著，北京才會覺得我們這些『軟墊』特別珍貴...",
+      "observation_window": "子維壓低聲音倒茶特寫轉至周教授皺眉沉默表情。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "闡述血緣非政治學、各自選物業公司",
+        "intent": "劃清主權界線、拒絕大敘事框架",
+        "relationship": "獨立且尊重的鄰居"
+      },
+      {
+        "dialogue_id": "DL05",
+        "literal": "點破ROC民主盆景全靠ROT硬盾與北京溢價",
+        "intent": "拆穿政治現實，維護三方動態平衡",
+        "relationship": "精明互利的戰略共生"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "周教授",
+        "current_task": "代表北京宣示大一統血緣與家法",
+        "starting_state": "神色沉重，敲桌質問",
+        "trigger": "聽完子維說明『硬盾與軟墊』真相",
+        "visible_change": "推眼鏡手頓住，眉頭緊鎖，陷入長久沉默",
+        "end_state": "沉默認可，接受子維搭肩離場"
+      },
+      {
+        "character_name": "阿誠",
+        "current_task": "代表ROT闡述國際契約與獨立觀點",
+        "starting_state": "冷靜喝咖啡，神情輕鬆",
+        "trigger": "周教授質疑背叛血緣",
+        "visible_change": "放下杯子直視對方，條理分明反駁，最後起身整理西裝",
+        "end_state": "坦然微笑，與子維交換眼神離場"
+      },
+      {
+        "character_name": "林子維",
+        "current_task": "在兩者間發揮ROC軟墊與中間人調和作用",
+        "starting_state": "從容微笑，準備茶水",
+        "trigger": "兩方氣氛緊繃",
+        "visible_change": "熟練添茶，壓低聲音一針見血拆穿底牌，微微一笑",
+        "end_state": "一手搭周教授肩膀、一手與阿誠眼神交流"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "室內白天，冷氣強力運轉",
+      "named_light_sources": "宴會廳水晶吊燈暖黃光、玻璃窗戶外熱帶自然光",
+      "key_light_side": "人物受高處水晶吊燈光與圓桌反射光",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "記者相機閃光燈閃爍"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_SYM_007",
+      "source_range": "《小說 共生之島：海線與山線的變奏曲》 番外篇：國境線上的鋼筆",
+      "raw_excerpt": "2027年桃園國際機場垂直切開：北側ROT極簡藍綠色調國旗與藝術裝置，南側ROC傳統暖色大理石柱與國父遺教。流亡大作蘇季平（因煽動顛覆罪在陸入獄10年）推行李箱停在「命運圓環」岔路口。左側ROT年輕女官員別人權徽章邀請扔掉中國包袱，右側ROC老官員穿中山裝邀請定義民主燈塔。兩邊網紅瘋狂直播。蘇季平摘眼鏡擦拭，掏出跟隨數十年的老鋼筆，深吸一口氣走向ROC櫃檯，對ROT官員鞠躬感謝把島另一半變得不像中國，對ROC官員表示進來是想在還能叫家的的地方親手寫下葬禮（證明守住民主是因為學會當個人）。蓋民國印章。後來住淡水，每週末跨圓環去ROT獨立書店喝咖啡。"
+    },
+    "read_boundary": {
+      "what_changed": "流亡作家蘇季平在命運岔路口選擇入境 ROC，但同時向 ROT 致敬，展現了「有人在舊土當守墓人，有人在新陸當新人類」的迷人雙軌選擇。",
+      "information_gap": {
+        "audience_knows": "觀眾目擊蘇季平抉擇的心路歷程、掏出老鋼筆的動作以及對兩國官員說出的真諦。",
+        "character_knows": {
+          "兩國網紅/大眾": "原本以為是單純的『正統勝利』或『符號包袱』。",
+          "蘇季平": "深知自己在ROC守護民主是為了當人，而ROT的自由給了這座島最大的退路。"
+        },
+        "reveal_window": "懸念與揭秘（蘇季平走向ROC櫃檯前的轉身鞠躬與宣告）。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（蘇季平視角與機場圓環觀察）",
+        "visual_marker": "機場南南兩側極簡藍綠與大理石暖色的視覺對立"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01",
+          "initiator": "蘇季平",
+          "receiver": "桃園機場命運圓環岔路口",
+          "action": "推行李箱停在切開的機場圓環，面對ROT極簡藍綠櫃檯與ROC暖色大理石櫃檯。",
+          "result": "引發兩邊媒體與網紅瘋狂直播關注。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02",
+          "initiator": "ROT女官員與ROC老官員",
+          "receiver": "蘇季平",
+          "action": "分別以無中國包袱的純粹自由與守護正統中華文明燈塔發出邀請。",
+          "result": "等待蘇季平抉擇。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03",
+          "initiator": "蘇季平",
+          "receiver": "老鋼筆 / ROC櫃檯",
+          "action": "摘眼鏡擦拭，掏出老鋼筆，步向ROC櫃檯。",
+          "result": "全場響起掌聲與嘆息。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04",
+          "initiator": "蘇季平",
+          "receiver": "ROT官員與ROC官員",
+          "action": "轉身向ROT官員鞠躬致謝，對ROC官員發表「親手寫下葬禮、學會當個人」宣告。",
+          "result": "海關印章蓋下。",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05",
+          "initiator": "蘇季平",
+          "receiver": "淡水與ROT獨立書店",
+          "action": "入住淡水，每週末跨過圓環至ROT獨立書店喝咖啡寫字。",
+          "result": "成為兩國最特殊的橋樑。",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01",
+          "speaker": "ROT 入境官",
+          "quote": "蘇老師，來我們這吧。這裡沒有任何關於『中國』的包袱。您可以把那支寫了幾十年痛苦的鋼筆扔掉，重新出發。在 ROT，您只是一個自由的創作者，不必再背負十四億人的命運。",
+          "voice_source": "畫內",
+          "speech_tone": "笑容燦爛、年輕熱情的語氣"
+        },
+        {
+          "dialogue_id": "DL02",
+          "speaker": "ROC 入境官",
+          "quote": "蘇老師，這裡有您熟悉的文字、熟悉的節氣。我們保住了這枚火種，就是等著像您這樣的人，來告訴世人什麼才是真正的中華文明。這裡的民主是帶著根的，我們需要您來定義這座燈塔。",
+          "voice_source": "畫內",
+          "speech_tone": "穿中山裝莊重行禮的語氣"
+        },
+        {
+          "dialogue_id": "DL03",
+          "speaker": "蘇季平",
+          "quote": "謝謝妳們。謝謝妳們願意把這座島的另一半變得這麼『不像中國』。",
+          "voice_source": "畫內",
+          "speech_tone": "轉身對ROT官員深深鞠躬、沙啞感激的語氣"
+        },
+        {
+          "dialogue_id": "DL04",
+          "speaker": "蘇季平",
+          "quote": "我進來，不是為了復興什麼大夢。我進來，是想在一個還能叫作『家』的地方，親手寫下它的葬禮。我要證明，我們能守住民主，不是因為我們是中國人，而是因為我們終於學會了當個人。",
+          "voice_source": "畫內",
+          "speech_tone": "對ROC官員沙啞而無比堅定的語氣"
+        },
+        {
+          "dialogue_id": "DL05",
+          "speaker": "蘇季平 (旁白 / 訪談)",
+          "quote": "因為在一個徹底自由的地方（ROT）寫字是享受；但在一個離威權只有一線之隔的地方（ROC）守護民主，那才是我的戰場。",
+          "voice_source": "內心獨白",
+          "speech_tone": "坐在淡水河邊咖啡館笑著說的語氣"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "桃園機場切開的南北大廳（藍綠色極簡 vs 暖色大理石柱國父遺教）",
+        "蘇季平推簡樓行李箱",
+        "掏出舊老鋼筆",
+        "海關蓋章手勢",
+        "淡水河邊獨立書店咖啡杯"
+      ],
+      "hand_objects": [
+        "行李箱拉桿",
+        "眼鏡",
+        "舊老鋼筆",
+        "護照",
+        "海關印章",
+        "獨立書店咖啡杯"
+      ],
+      "environment_and_sound": [
+        "機場大廳廣播聲",
+        "媒體相機快門閃光燈聲",
+        "海關蓋章「摳」聲",
+        "獨立書店爵士樂與咖啡機聲"
+      ],
+      "site_conditions": {
+        "distance": "蘇季平站在岔路口圓環中心，距左右櫃檯各約3公尺",
+        "posture_height": "蘇季平站立鞠躬，官員在櫃檯後站立",
+        "hand_tasks": "蘇季平一手握老鋼筆一手遞護照",
+        "ambient_sound": "機場廣播、相機快門聲、海關蓋章聲"
+      },
+      "metaphor_conversion": [
+        "「守墓人與新人類 / 國境線上的鋼筆」轉化為舊老鋼筆、海關蓋章與淡水咖啡館寫字的物理事實"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "懷中掏出跟隨數十年的老鋼筆握在手中，承載歷史記憶與文人骨氣",
+        "landing_point": "老鋼筆與手部特寫"
+      },
+      {
+        "method": "動作替代",
+        "execution": "走向ROC櫃檯前特意轉身向ROT官員深深鞠躬，代替對新型自由體制的敬意",
+        "landing_point": "雙人/三人中景與鞠躬特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點 / 信息落差最大處",
+      "climax_target": "我要證明，我們能守住民主，不是因為我們是中國人，而是因為我們終於學會了當個人。",
+      "observation_window": "蘇季平握老鋼筆講話特寫轉至海關印章蓋下。"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03",
+        "literal": "感謝ROT把島另一半變得不像中國",
+        "intent": "肯定新型獨立體制創造的自由淨土",
+        "relationship": "敬佩與感激"
+      },
+      {
+        "dialogue_id": "DL04",
+        "literal": "宣稱入境ROC是為了寫下葬禮、證明學會當個人",
+        "intent": "拒絕大一統神話，回歸人本民主價值",
+        "relationship": "堅守舊土的文化守墓人"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇季平",
+        "current_task": "在機場岔路口做出終身居住國籍選擇",
+        "starting_state": "推行李箱，面容滄桑深沉",
+        "trigger": "聽完兩邊海關官員的邀請",
+        "visible_change": "摘眼鏡擦拭，掏出老鋼筆，步向ROC後轉身鞠躬，沙啞而堅定宣告",
+        "end_state": "蓋章入境，在淡水河邊獨立書店喝咖啡笑談"
+      },
+      {
+        "character_name": "ROT 入境官",
+        "current_task": "熱情招攬流亡文人入境",
+        "starting_state": "笑容燦爛，展示徽章",
+        "trigger": "聽到蘇季平轉身鞠躬致謝",
+        "visible_change": "笑容轉為莊重理解，回以尊敬點頭",
+        "end_state": "目送蘇季平進入ROC區"
+      },
+      {
+        "character_name": "ROC 入境官",
+        "current_task": "莊重歡迎流亡文人回歸正統中華文明",
+        "starting_state": "穿中山裝，神色莊重行禮",
+        "trigger": "聽到蘇季平「學會當個人」宣告",
+        "visible_change": "眼神微震，隨後肅然起敬，手握印章穩穩蓋下",
+        "end_state": "雙手遞還護照並行禮"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "白天機場大廳光線，次日週末淡水夕陽",
+      "named_light_sources": "ROT大廳極簡冷藍藝術燈、ROC大廳大理石柱暖黃燈、淡水河邊夕陽金光",
+      "key_light_side": "圓環中央蘇季平受左藍綠冷光與右暖黃光交界",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "桃園機場室內燈光切至淡水河邊金黃夕陽"
+    }
+  }
+]

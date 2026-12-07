@@ -60,7 +60,7 @@
     {
       "id": "shot_05",
       "prompt": "Film footage shown full frame, in a hushed old library reading room with tall wooden bookshelves and golden afternoon light from high windows, dust motes floating. In the far corner, a woman's slender hand with a staff lanyard at the wrist slowly turns a yellowed page of an old book; then the camera drifts to her side silhouette against the window, straight black hair tucked behind one ear, a sage-green cardigan, her face kept out of frame and in shadow, then back to her hand turning the page. Calm, patient, intimate. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a soft page-turn, steady white-noise room tone filling the background, no voices, no music.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_library"
@@ -69,7 +69,7 @@
     {
       "id": "shot_06",
       "prompt": "Close-up of the face of a quiet woman with straight shoulder-length black hair tucked behind one ear and a pale gentle face, earphones in her ears, in a dim bedroom at night, warm screen light on her face. Her eyes widen slightly in recognition, and one hand rises and presses against her chest as her breathing quickens. Visual effect: the warm glow on her face pulses faster and faster in time with a heartbeat, and the edge of the frame trembles slightly with each beat. No subtitles, no captions. Audio: a clearly audible quickening heartbeat over steady white-noise room tone, her quicker breath, no voices, no music.",
-      "duration": 6,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_room"
@@ -78,7 +78,7 @@
     {
       "id": "shot_07",
       "prompt": "Film footage shown full frame, a slow first-person point-of-view shot in a hushed old library reading room with golden afternoon light and tall wooden bookshelves. The viewer's own hands, in a dark gray hoodie sleeve, rest on a reading table with a closed book. In the far corner, several tables away, a woman with straight black hair and a sage-green cardigan sits reading, softly out of focus. The point of view never looks directly at her; yet the camera drifts a little closer, then back, again and again, as if every part of it is aware of her. Visual effect: the frame edges gently breathe in and out with a soft warm halo, as if the image itself is holding its breath. Slight soft vignette at the frame edges like a screen. No subtitles, no captions. Audio: a faint heartbeat, soft page-turn, steady white-noise room tone, no voices, no music.",
-      "duration": 8,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_library"
@@ -96,7 +96,7 @@
     {
       "id": "shot_09",
       "prompt": "Memory scene with a slightly faded warm color grade, in a hushed old library reading room with golden afternoon light, tall wooden bookshelves and long reading tables. A tired man with messy short black hair and a dark gray hoodie sits at a table a few seats away from a quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan, who sits with a yellowed old book. He holds a book up but his eyes never move toward her. She notices him from the corner of her eye, then stands, picks up a small cup, and walks away toward a water dispenser at the far wall. He stays where he is, very still. No subtitles, no captions. Audio: soft footsteps, page-turn, steady white-noise room tone, no voices, no music.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_library",
@@ -124,7 +124,7 @@
     {
       "id": "shot_12",
       "prompt": "Extreme close-up of a smartphone screen held in a woman's hands (cream knit cardigan sleeves, slender fingers) in a dim bedroom at night, a small warm bedside lamp blurred behind. The video player's progress bar and counter slowly tick up from 59:58 to 1:00:00, a small red playhead gliding along a long thin bar that is already two-thirds filled. As it reaches 1:00:00, the dark library picture on the screen suddenly washes into bright golden sunlight. Visual effect: a soft flash of warm golden light spills out of the screen over her hands. No people's faces, no subtitles, no captions, no overlaid text beyond the player interface. Audio: faint muffled film sound, a soft low swell of ocean-like white noise rising over steady white-noise room tone, no voices, no music.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_room"
