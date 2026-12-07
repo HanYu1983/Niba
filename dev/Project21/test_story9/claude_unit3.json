@@ -24,7 +24,7 @@
   "shots": [
     {
       "id": "shot_01",
-      "prompt": "Medium shot in a small dim apartment living room at night. A tired man in his late 20s with messy short black hair, dark circles under his eyes and a loose dark gray hoodie sits on the edge of a worn sofa, holding a smartphone with both hands, his thumb hovering above the screen. A single warm yellow floor lamp glows in the corner, the round wall clock behind him reads exactly 10:00, and the room is otherwise dark. The phone lock screen shows the weekday as Wednesday. His breathing is held, his gaze fixed on the phone. Visual effect: a subtle cold blue glow from the phone falls on his face. No subtitles, no captions. Audio: slow clock ticking over steady white-noise room tone, no voices, no music.",
+      "prompt": "Medium shot in a small dim apartment living room at night. A tired man in his late 20s with messy short black hair, dark circles under his eyes and a loose dark gray hoodie sits on the edge of a worn sofa, holding a smartphone with both hands, his thumb hovering above the screen. A single warm yellow floor lamp glows in the corner, the round wall clock behind him reads exactly 10:00, and the room is otherwise dark. The phone lock screen shows the weekday as Wednesday. His breathing is held, his gaze fixed on the phone. Visual effect: a subtle cold blue glow from the phone falls on his face. No subtitles, no captions. Audio: slow clock ticking over steady white-noise room tone.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -34,7 +34,7 @@
     {
       "id": "shot_02",
       "prompt": "Close-up over the shoulder of a tired man with messy short black hair and a dark gray hoodie in a dim apartment living room at night, lit by a warm yellow floor lamp in the corner and the cold glow of his phone. On the phone screen, a chat window with a video link card attached, its thumbnail showing a total length of 87:00. He types a message into the input box, the typed text appearing in the interface as he types (interface only, not a subtitle). While typing, he murmurs the words under his breath in a low, sincere, timid voice in Mandarin: \"我拍了一部片。八十七分鐘。我知道這個要求很過分，\". His thumbs move slowly and carefully, pausing slightly after each phrase. No subtitles, no captions. Audio: his hushed murmur, soft keyboard taps, clock ticking, steady white-noise room tone, no music.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "我拍了一部片。八十七分鐘。我知道這個要求很過分，",
       "ref_ids": [
         "ref_linmo_living"
@@ -43,7 +43,7 @@
     {
       "id": "shot_03",
       "prompt": "Close-up of the face of a tired man with messy short black hair, dark circles under his eyes, in a dim apartment living room at night, a warm yellow floor lamp blurred behind him, cold phone light on his face. Continuing to type, he murmurs in a low, humble, hopeful voice in Mandarin: \"你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。\". On the last two words his lips tremble slightly and his eyes lower. He holds still for a moment, then his thumb presses send. Visual effect: a soft whoosh of light carries the message bubble up the screen, and the bubble settles with a small glowing delivered mark. No subtitles, no captions. Audio: his hushed murmur, a soft send whoosh at the end, clock ticking, steady white-noise room tone, no music.",
-      "duration": 9,
+      "duration": 7,
       "dialog": "你不看也沒關係，我不會介意。但如果你願意，我想請你看。只有你。",
       "ref_ids": [
         "ref_linmo_living"
@@ -51,8 +51,8 @@
     },
     {
       "id": "shot_04",
-      "prompt": "Wide shot of a small dim apartment living room at night, a warm yellow floor lamp in the corner, a worn sofa with cushions, a round wall clock on the wall. A tired man with messy short black hair and a dark gray hoodie flings his smartphone onto the far end of the sofa, where it bounces off a cushion and settles. He stands up abruptly, wipes his palm on his hoodie as if it is sweating, and strides out of frame toward a dark doorway leading to the kitchen. The phone screen glows alone on the sofa. No subtitles, no captions. Audio: the thud of the phone on a cushion, hurried footsteps, clock ticking, steady white-noise room tone, no voices, no music.",
-      "duration": 6,
+      "prompt": "Wide shot of a small dim apartment living room at night, a warm yellow floor lamp in the corner, a worn sofa with cushions, a round wall clock on the wall. A tired man with messy short black hair and a dark gray hoodie flings his smartphone onto the far end of the sofa, where it bounces off a cushion and settles. He stands up abruptly, wipes his palm on his hoodie as if it is sweating, and strides out of frame toward a dark doorway leading to the kitchen. The phone screen glows alone on the sofa. No subtitles, no captions. Audio: the thud of the phone on a cushion, hurried footsteps, clock ticking, steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_living"
@@ -60,8 +60,8 @@
     },
     {
       "id": "shot_05",
-      "prompt": "Medium shot in a small narrow apartment kitchen at night, cold white overhead light, tiled wall, a dripping faucet at the sink. A tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie fills a glass with water, takes a single sip, then stops and stares into the glass with a blank, restless look, as if he does not want the water at all. He sets the glass down on the counter with a small clack and presses a hand against his chest. Through the doorway behind him, the living room is dark with a faint glow from the phone on the sofa. No subtitles, no captions. Audio: water pouring, a single sip, a slow faucet drip, glass set down, steady white-noise room tone, no voices, no music.",
-      "duration": 6,
+      "prompt": "Medium shot in a small narrow apartment kitchen at night, cold white overhead light, tiled wall, a dripping faucet at the sink. A tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie fills a glass with water, takes a single sip, then stops and stares into the glass with a blank, restless look, as if he does not want the water at all. He sets the glass down on the counter with a small clack and presses a hand against his chest. Through the doorway behind him, the living room is dark with a faint glow from the phone on the sofa. No subtitles, no captions. Audio: water pouring, a single sip, a slow faucet drip, glass set down, steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_kitchen"
@@ -69,7 +69,7 @@
     },
     {
       "id": "shot_06",
-      "prompt": "Medium close-up in a small dim apartment living room at night with a warm yellow floor lamp in the corner. A tired man with messy short black hair and a dark gray hoodie picks his smartphone up from the far end of the sofa and looks at the screen. The chat window shows his sent message with a delivered mark but nothing next to it: not read yet. His shoulders sag slightly, his Adam's apple moves as he swallows. Visual effect: the delivered mark glows faintly and pulses once, as if waiting. No subtitles, no captions. Audio: clock ticking, steady white-noise room tone, no voices, no music.",
+      "prompt": "Medium close-up in a small dim apartment living room at night with a warm yellow floor lamp in the corner. A tired man with messy short black hair and a dark gray hoodie picks his smartphone up from the far end of the sofa and looks at the screen. The chat window shows his sent message with a delivered mark but nothing next to it: not read yet. His shoulders sag slightly, his Adam's apple moves as he swallows. Visual effect: the delivered mark glows faintly and pulses once, as if waiting. No subtitles, no captions. Audio: clock ticking, steady white-noise room tone.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -78,8 +78,8 @@
     },
     {
       "id": "shot_07",
-      "prompt": "Close-up of a smartphone screen held by a man's hand in a dim apartment living room at night, a warm yellow floor lamp blurred in the background. His thumb scrolls the chat history upward, past many empty days, until two message bubbles from three weeks ago stop in the center: a question bubble from the other person about a library system showing a book is with him, and his own reply bubble saying he will return it tomorrow (interface text only, not subtitles). A small date divider reading three weeks ago sits above them. Visual effect: all other parts of the screen dim, and only these two bubbles glow softly, ripples of light faintly spreading around them. His thumb stops and rests beside the bubbles. No subtitles, no captions. Audio: slow thumb-swipe sounds, clock ticking, steady white-noise room tone, no voices, no music.",
-      "duration": 8,
+      "prompt": "Close-up of a smartphone screen held by a man's hand in a dim apartment living room at night, a warm yellow floor lamp blurred in the background. His thumb scrolls the chat history upward, past many empty days, until two message bubbles from three weeks ago stop in the center: a question bubble from the other person about a library system showing a book is with him, and his own reply bubble saying he will return it tomorrow (interface text only, not subtitles). A small date divider reading three weeks ago sits above them. Visual effect: all other parts of the screen dim, and only these two bubbles glow softly, ripples of light faintly spreading around them. His thumb stops and rests beside the bubbles. No subtitles, no captions. Audio: slow thumb-swipe sounds, clock ticking, steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_living"
@@ -87,8 +87,8 @@
     },
     {
       "id": "shot_08",
-      "prompt": "Memory scene with a slightly faded, desaturated warm grade, in a modest bedroom in the daytime with soft gray daylight from a window, a bookshelf behind a small wooden desk. A tired man with messy short black hair and a dark gray hoodie reads the last page of a paperback, a bookmark sitting at the final page, then slowly closes the book and sets it on the desk beside a paper desk calendar. He looks at the book, hesitates, and leaves it there instead of returning it. Visual effect: the calendar pages flip quickly through seven days while the closed book stays untouched in the same spot, dust motes drifting, daylight shifting softly across it, to show he deliberately kept it a week just to have a reason to talk to her. No subtitles, no captions. Audio: a page turning, a book closing, soft paper flipping, steady white-noise room tone, no voices, no music.",
-      "duration": 8,
+      "prompt": "Memory scene with a slightly faded, desaturated warm grade, in a modest bedroom in the daytime with soft gray daylight from a window, a bookshelf behind a small wooden desk. A tired man with messy short black hair and a dark gray hoodie reads the last page of a paperback, a bookmark sitting at the final page, then slowly closes the book and sets it on the desk beside a paper desk calendar. He looks at the book, hesitates, and leaves it there instead of returning it. Visual effect: the calendar pages flip quickly through seven days while the closed book stays untouched in the same spot, dust motes drifting, daylight shifting softly across it, to show he deliberately kept it a week just to have a reason to talk to her. No subtitles, no captions. Audio: a page turning, a book closing, soft paper flipping, steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_daytime"
@@ -96,7 +96,7 @@
     },
     {
       "id": "shot_09",
-      "prompt": "Medium close-up of a tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie, sitting on the edge of a worn sofa in a dim apartment living room at night, a warm yellow floor lamp glowing in the corner. He lowers the phone to his knee and looks at nothing, a small bitter, self-mocking smile appears and fades, and he rubs his face with one hand, his shoulders sinking. No subtitles, no captions. Audio: a long quiet exhale, clock ticking, steady white-noise room tone, no voices, no music.",
+      "prompt": "Medium close-up of a tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie, sitting on the edge of a worn sofa in a dim apartment living room at night, a warm yellow floor lamp glowing in the corner. He lowers the phone to his knee and looks at nothing, a small bitter, self-mocking smile appears and fades, and he rubs his face with one hand, his shoulders sinking. No subtitles, no captions. Audio: a long quiet exhale, clock ticking, steady white-noise room tone.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -105,8 +105,8 @@
     },
     {
       "id": "shot_10",
-      "prompt": "Extreme close-up of a smartphone screen in a dim apartment living room at night, a man's hand holding the phone, his tired face and a warm yellow floor lamp blurred in the background. A flood of notification banners from countless unnamed platforms pours down the screen in an endless avalanche: new movie posters, recommendation cards, trending lists, and the unread counters spinning to huge numbers, flashing in many colors. His thumb swipes across the screen and all the banners crumble into gray dust and fall away. What remains is a single chat window, glowing faintly warm gold, with the 87:00 video link card in it appearing heavy, like a solid block of gold, as if asking someone to hand over a piece of their life. No subtitles, no captions, no overlaid text beyond the interface. Audio: chaotic stacked notification pings that suddenly cut out when the dust falls, then steady white-noise room tone, no voices, no music.",
-      "duration": 9,
+      "prompt": "Extreme close-up of a smartphone screen in a dim apartment living room at night, a man's hand holding the phone, his tired face and a warm yellow floor lamp blurred in the background. A flood of notification banners from countless unnamed platforms pours down the screen in an endless avalanche: new movie posters, recommendation cards, trending lists, and the unread counters spinning to huge numbers, flashing in many colors. His thumb swipes across the screen and all the banners crumble into gray dust and fall away. What remains is a single chat window, glowing faintly warm gold, with the 87:00 video link card in it appearing heavy, like a solid block of gold, as if asking someone to hand over a piece of their life. No subtitles, no captions, no overlaid text beyond the interface. Audio: chaotic stacked notification pings that suddenly cut out when the dust falls, then steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_living"
@@ -114,8 +114,8 @@
     },
     {
       "id": "shot_11",
-      "prompt": "Close-up of a smartphone screen held in a man's hands in a dim apartment living room at night, cold glow lighting his chin and the lower half of his face, a warm yellow floor lamp blurred behind. Under his sent message, a small mark changes from delivered to read: the interface label \"已讀\" appears with a soft pulse of light. Cut to an extreme close-up of his eye: the pupil contracts, the reflection of the screen shaking slightly, and his Adam's apple moves as he swallows hard. Visual effect: the read mark glows and a faint ripple spreads across the screen. No subtitles, no captions. Audio: a faint soft ping as the mark changes, then sudden quiet, steady white-noise room tone, a slow heartbeat, no voices, no music.",
-      "duration": 6,
+      "prompt": "Close-up of a smartphone screen held in a man's hands in a dim apartment living room at night, cold glow lighting his chin and the lower half of his face, a warm yellow floor lamp blurred behind. Under his sent message, a small mark changes from delivered to read: the interface label \"已讀\" appears with a soft pulse of light. Cut to an extreme close-up of his eye: the pupil contracts, the reflection of the screen shaking slightly, and his Adam's apple moves as he swallows hard. Visual effect: the read mark glows and a faint ripple spreads across the screen. No subtitles, no captions. Audio: a faint soft ping as the mark changes, then sudden quiet, steady white-noise room tone, a slow heartbeat.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_living"
@@ -123,8 +123,8 @@
     },
     {
       "id": "shot_12",
-      "prompt": "Time-passing montage in a small dim apartment living room at night, warm yellow floor lamp in the corner, round wall clock on the wall. A tired man with messy short black hair and a dark gray hoodie sits and stands and paces, repeatedly locking the phone screen, unlocking it, locking it again, in quick rhythmic close-ups of his thumb pressing the power button. Inserted shots of the wall clock: its hands creeping from 10:12 to 10:32, then he sits down heavily on the sofa. Visual effect: smooth dissolves between the phone, his hand and the clock, the clock's second hand slowing and stuttering, the screen flashing bright and dark in rhythm with each lock and unlock. No subtitles, no captions. Audio: repeated lock and unlock clicks, clock ticking steady and loud, steady white-noise room tone, no voices, no music.",
-      "duration": 8,
+      "prompt": "Time-passing montage in a small dim apartment living room at night, warm yellow floor lamp in the corner, round wall clock on the wall. A tired man with messy short black hair and a dark gray hoodie sits and stands and paces, repeatedly locking the phone screen, unlocking it, locking it again, in quick rhythmic close-ups of his thumb pressing the power button. Inserted shots of the wall clock: its hands creeping from 10:12 to 10:32, then he sits down heavily on the sofa. Visual effect: smooth dissolves between the phone, his hand and the clock, the clock's second hand slowing and stuttering, the screen flashing bright and dark in rhythm with each lock and unlock. No subtitles, no captions. Audio: repeated lock and unlock clicks, clock ticking steady and loud, steady white-noise room tone.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_living"
@@ -132,7 +132,7 @@
     },
     {
       "id": "shot_13",
-      "prompt": "Close-up of a smartphone screen held in a man's trembling hand in a dim apartment living room at night, a warm yellow floor lamp blurred behind. His thumb long-presses his sent message bubble, and a small menu pops up with an unsend option, which flickers faintly and turns gray with a small crossing line, showing it is too late. His thumb hovers over it, then slowly retracts. The corner of his tired face is visible, eyes lowered, lips pressed. Visual effect: the grayed-out unsend option dims further and fades away. No subtitles, no captions. Audio: a long-press tap, a soft low error-like tone, steady white-noise room tone, no voices, no music.",
+      "prompt": "Close-up of a smartphone screen held in a man's trembling hand in a dim apartment living room at night, a warm yellow floor lamp blurred behind. His thumb long-presses his sent message bubble, and a small menu pops up with an unsend option, which flickers faintly and turns gray with a small crossing line, showing it is too late. His thumb hovers over it, then slowly retracts. The corner of his tired face is visible, eyes lowered, lips pressed. Visual effect: the grayed-out unsend option dims further and fades away. No subtitles, no captions. Audio: a long-press tap, a soft low error-like tone, steady white-noise room tone.",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -141,8 +141,8 @@
     },
     {
       "id": "shot_14",
-      "prompt": "Wide shot from above, a tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie lying on his back on a single bed in a dark bedroom at night, thin curtains at the window with faint city light leaking in, a bedside table with a digital clock, his eyes open and gazing at the ceiling, his Adam's apple moving as he swallows. Every so often, the light of a passing elevated train sweeps across the ceiling and wall in long pale stripes, and the rumble grows and fades. Visual effect: the pale light stripes slide across his face and the ceiling like a train leaving a platform, and each time the room falls back darker and emptier, as if he is standing on a platform, watching a train leave without knowing where it goes. No subtitles, no captions. Audio: a distant train rumble swelling and fading, steady white-noise room tone, a slow heartbeat, no voices, no music.",
-      "duration": 8,
+      "prompt": "Wide shot from above, a tired man with messy short black hair, dark circles under his eyes and a dark gray hoodie lying on his back on a single bed in a dark bedroom at night, thin curtains at the window with faint city light leaking in, a bedside table with a digital clock, his eyes open and gazing at the ceiling, his Adam's apple moving as he swallows. Every so often, the light of a passing elevated train sweeps across the ceiling and wall in long pale stripes, and the rumble grows and fades. Visual effect: the pale light stripes slide across his face and the ceiling like a train leaving a platform, and each time the room falls back darker and emptier, as if he is standing on a platform, watching a train leave without knowing where it goes. No subtitles, no captions. Audio: a distant train rumble swelling and fading, steady white-noise room tone, a slow heartbeat.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_bed"
@@ -150,7 +150,7 @@
     },
     {
       "id": "shot_15",
-      "prompt": "Close-up of a digital bedside clock on a bedside table in a dark bedroom at night, a smartphone lying face-up and dark next to it, faint city light through thin curtains. The glowing numbers change slowly and then in a fast time-lapse from 11:00 to 12:00 to 12:58, finally 1:00 in the morning, the room sinking into deeper silence with each change. Visual effect: the numbers glow cold red, softly pulsing, the rest of the frame nearly black. No people, no subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, one faint clock tick, no voices, no music.",
+      "prompt": "Close-up of a digital bedside clock on a bedside table in a dark bedroom at night, a smartphone lying face-up and dark next to it, faint city light through thin curtains. The glowing numbers change slowly and then in a fast time-lapse from 11:00 to 12:00 to 12:58, finally 1:00 in the morning, the room sinking into deeper silence with each change. Visual effect: the numbers glow cold red, softly pulsing, the rest of the frame nearly black. No people, no subtitles, no captions. Audio: continuous steady white-noise room tone filling the whole background, one faint clock tick.",
       "duration": 5,
       "dialog": "",
       "ref_ids": []
@@ -158,7 +158,7 @@
     {
       "id": "shot_16",
       "prompt": "Close-up of the face of a tired man with messy short black hair, dark circles under his eyes, lying in a dark bedroom at night, his eyes open, staring blankly into the dark, nearly invisible in the black. Suddenly the smartphone on the bedside table lights up, cold white screen light breaking the darkness and flooding his face. His body freezes, his pupils contract sharply, and his breath is held. Visual effect: the screen light flares and spreads like a shockwave over his face and the ceiling. No subtitles, no captions. Audio: near silence, then a crisp clear message notification chime, then a held breath over steady white-noise room tone, no music.",
-      "duration": 6,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_bed"
@@ -167,7 +167,7 @@
     {
       "id": "shot_17",
       "prompt": "Extreme close-up of a smartphone screen in a dark bedroom at night: a new reply bubble, a single character from the other person, the reply of one word. The bubble glows white against the dark interface, and the reflection of the screen trembles in a man's pupil in the corner of the frame. A soft, calm, gentle female voice off-screen reads the message in Mandarin as if heard in his mind: \"好。\". Visual effect: the single character bubble glows brighter and sends a soft ring of light outward across the screen. No subtitles, no captions. Audio: her short soft voice, then near silence over steady white-noise room tone, no music.",
-      "duration": 5,
+      "duration": 2,
       "dialog": "好。",
       "ref_ids": [
         "ref_linmo_bed"
@@ -175,8 +175,8 @@
     },
     {
       "id": "shot_18",
-      "prompt": "Close-up of the face of a tired man with messy short black hair, dark circles under his eyes, in a dark bedroom at night, cold white screen light on his face. He exhales heavily, his chest and shoulders dropping, and his eyes, which were fearful, slowly begin to tremble with a fragile hope, a faint smile at the corner of his lips. Visual effect: a soft warm amber glow begins to creep into the cold white light at the edge of the frame, gradually warming his face. No subtitles, no captions. Audio: a long trembling exhale, steady white-noise room tone gradually warming, no voices, no music.",
-      "duration": 6,
+      "prompt": "Close-up of the face of a tired man with messy short black hair, dark circles under his eyes, in a dark bedroom at night, cold white screen light on his face. He exhales heavily, his chest and shoulders dropping, and his eyes, which were fearful, slowly begin to tremble with a fragile hope, a faint smile at the corner of his lips. Visual effect: a soft warm amber glow begins to creep into the cold white light at the edge of the frame, gradually warming his face. No subtitles, no captions. Audio: a long trembling exhale, steady white-noise room tone gradually warming.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_bed"
