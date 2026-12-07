@@ -206,14 +206,14 @@ node workspace/tools/build_subtitles_from_json.mjs .\test_story8\noise_alliance_
 ```
 
 ```
-node workspace/tools/set_durations_from_dialog.mjs .\test_story9\claude_unit8.json
+node workspace/tools/set_durations_from_dialog.mjs .\test_story9\claude_unit1.json
 
-node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\claude_unit8.json --output .\test_story9\output\claude_unit8\refs
+node workspace/tools/generate_refs_from_json.mjs --json .\test_story9\claude_unit1.json --output .\test_story9\output\claude_unit1\refs
 
-node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit8.json --output .\test_story9\output\claude_unit8\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
+node workspace/tools/generate_videos_from_json.mjs --json .\test_story9\claude_unit1.json --output .\test_story9\output\claude_unit1\video --mode r2v --seed 100 --width 416 --height 736 --no-turbo --force
 
-node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\claude_unit8\video\render_jobs.json --output .\test_story9\output\claude_unit8\video
+node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\claude_unit1\video\render_jobs.json --output .\test_story9\output\claude_unit1\video
 
-node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\claude_unit8\video\render_jobs.json
+node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\claude_unit1\video\render_jobs.json
 
 ```

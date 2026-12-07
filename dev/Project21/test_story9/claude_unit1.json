@@ -25,7 +25,7 @@
     {
       "id": "shot_01",
       "prompt": "Extreme wide high-angle shot looking down at a huge wall made of hundreds of glowing screens in a dark space. Every screen plays a different flawless, Hollywood-quality AI-generated movie clip (sci-fi cities, romance, epic landscapes, drama close-ups). Endless video thumbnails keep pouring out and scrolling upward like a waterfall, too many to count. In the bottom right corner a digital counter of newly added videos spins at extreme speed, while the view-count numbers under almost every thumbnail stay at 0. Visual effect: cascading light trails and fast-scrolling thumbnails to convey overwhelming abundance with almost no audience. No people, no subtitles, no captions, no overlaid text other than the on-screen interface numbers. Audio: continuous steady white noise filling the whole background, no music, no voices.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": []
     },
@@ -41,7 +41,7 @@
     {
       "id": "shot_03",
       "prompt": "Medium shot slowly pushing in to a medium close-up of a tired man in his late 20s with messy short black hair, dark gray hoodie, brainwave sensor patches on both temples, sitting hunched in a cramped, dim home studio at deep night. His right hand grips a mouse, his left hand hovers over the keyboard, his eyes fixed on the monitor. Cold blue monitor light is the only key light on his face, the rest of the room sinks into near darkness (low-key, about 1:8 ratio). Several empty coffee cups on the desk. No subtitles, no captions. Audio: low computer fan hum, soft keystrokes, white-noise room tone, no voices.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -50,7 +50,7 @@
     {
       "id": "shot_04",
       "prompt": "Close-up over the shoulder of a tired man with messy short black hair and brainwave sensor patches on his temples, in a dark cramped studio at night. The monitor shows an extreme close-up of an AI-generated young woman's face. His finger deletes one word from the prompt box, his right hand clicks a Re-render button. The woman's eyes change from a straight, steady gaze to a slight tremble with a touch of hesitation, a tiny delicate blink. Cold blue screen light on his hand and cheek, the room otherwise dark. Visual effect: a subtle soft glow ripples across the eyes when the new render appears. No subtitles, no captions. Audio: mouse click, a short pause of keystrokes, low fan hum and white-noise room tone.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -59,7 +59,7 @@
     {
       "id": "shot_05",
       "prompt": "Time-passing montage in a cramped dim studio. Close-ups of a tired man's hands (messy black-haired man in a dark gray hoodie, brainwave patches on his temples visible at the frame edge) repeatedly deleting and retyping prompt words, while empty coffee cups on the desk increase one by one. The monitor shows a brainwave waveform and parameter sliders in a file named Memory_Humidity_Sample.dat, sliders being nudged back and forth. Cut to the window: the sky outside slowly shifts from deep midnight blue to pale gray-blue dawn light. Cold blue screen glow in the room, gradually mixed with soft morning light. Visual effect: smooth dissolves between hand, cups, waveform and window, with faint warm haze around the waveform to suggest a remembered summer. No subtitles, no captions. Audio: keystrokes gradually slowing, steady white-noise room tone, a single faint bird call at the end.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -68,7 +68,7 @@
     {
       "id": "shot_06",
       "prompt": "Close-up of a monitor in a cramped studio at night, showing a video platform dashboard. The interface reads Total Uploads: 37,000, a long list of videos where every Views number is 0 or 1, and the author name is Anonymous_User. A man's hand (messy black-haired man in a dark gray hoodie, sleeve visible) slowly moves the mouse; the cursor stops on a private folder at the very bottom named For_Su_Wan.proj. Visual effect: the rest of the list dims slightly while the folder icon gets a faint warm amber glow against the cold blue screen. No subtitles, no captions, no extra overlaid text beyond the interface. Audio: fan hum fading down to near-silent white-noise room tone, one soft mouse click.",
-      "duration": 4,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_linmo_night"
@@ -78,7 +78,7 @@
       "id": "shot_07",
       "prompt": "Two-shot over the shoulder in a cramped home studio at early dawn, pale gray-blue morning light from the window mixed with the cold blue monitor glow. A relaxed tall man with curly light brown hair, beige jacket, holding a paper cup, leans on the desk edge about 1.5 meters from the seated tired man (messy short black hair, dark gray hoodie, brainwave patches on temples) who faces the monitor. The curly-haired man chuckles, shakes his head and says playfully in Mandarin: \"你這樣跟以前那些手工剪膠卷的人有什麼區別？\". The seated man's typing hand freezes, he tilts his head slightly without leaving the screen, a faint self-mocking smile at the corner of his mouth, and he answers calmly in a low voice in Mandarin: \"區別是他們有觀眾，我沒有。\". Then his lips close tight. Many empty coffee cups on the desk. No subtitles, no captions. Audio: two clear dialogue lines, soft fan hum and white-noise room tone, light morning wind outside.",
       "duration": 8,
-      "dialog": "朋友：你這樣跟以前那些手工剪膠卷的人有什麼區別？ 林默：區別是他們有觀眾，我沒有。",
+      "dialog": "你這樣跟以前那些手工剪膠卷的人有什麼區別？區別是他們有觀眾，我沒有。",
       "ref_ids": [
         "ref_linmo_dawn",
         "ref_friend_dawn"
