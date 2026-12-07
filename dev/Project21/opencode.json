@@ -3,17 +3,22 @@
   "mcp": {
     "json-editor": {
       "type": "local",
-      "command": ["node", "D:\\han\\Niba\\dev\\Project21\\json_editor\\mcp_server_stdio.mjs"],
+      "command": ["node", "F:\\han\\Niba\\dev\\Project21\\json_editor\\mcp_server_stdio.mjs"],
       "enabled": true
     },
     "video-compiler": {
       "type": "local",
-      "command": ["node", "D:\\han\\Niba\\dev\\Project21\\gen_video\\mcp_server_stdio.mjs"],
+      "command": ["node", "F:\\han\\Niba\\dev\\Project21\\gen_video\\mcp_server_stdio.mjs"],
       "enabled": false
     },
     "comfyui": {
       "type": "local",
-      "command": ["node", "D:\\han\\Niba\\dev\\Project21\\comfyui_mcp\\mcp_server_stdio.mjs"],
+      "command": ["node", "F:\\han\\Niba\\dev\\Project21\\comfyui_mcp\\mcp_server_stdio.mjs"],
+      "enabled": true
+    },
+    "tela": {
+      "type": "local",
+      "command": ["node", "F:\\han\\Niba\\dev\\Project21\\tela_mcp\\mcp_server_stdio.mjs"],
       "enabled": true
     }
   }

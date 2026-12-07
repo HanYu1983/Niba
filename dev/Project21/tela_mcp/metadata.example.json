@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "tela": {
+    "bin": "",
+    "models": "C:\\Users\\final\\.tela\\models",
+    "comfyui_models": "C:\\Users\\final\\ComfyUI-Shared",
+    "output_dir": "C:\\Users\\final\\tela-output",
+    "timeout_sec": 1800,
+    "auto_window": true,
+    "extra_env": {}
+  }
+}
