@@ -142,7 +142,7 @@
       "id": "shot_14",
       "prompt": "Medium two-shot at a wooden table in a bright noon library corner, golden sunlight. A quiet woman with straight black hair tucked behind one ear and a sage-green cardigan tilts her head with a small encouraging smile and asks in Mandarin: \"那如果我說，我想再看一次呢？\". The thin man across from her with messy short black hair and a dark gray hoodie is stunned, his eyes widening, and says in a half-disbelieving voice in Mandarin: \"它已經銷毀了。\". No subtitles, no captions. Audio: her warm voice, his startled voice, steady white-noise room tone, no music.",
       "duration": 5,
-      "dialog": "那如果我說，我想再看一次呢？ 它已經銷毀了。",
+      "dialog": "那如果我說，我想再看一次呢？它已經銷毀了。",
       "ref_ids": [
         "ref_su_noon",
         "ref_linmo_noon"
@@ -162,7 +162,7 @@
       "id": "shot_16",
       "prompt": "Medium close-up of a thin man with messy short black hair and a dark gray hoodie in a bright noon library corner, golden sunlight on his face. All the tension in his face melts, and he breaks into a wide, relaxed, warm laugh for the first time, his eyes crinkled and full of tenderness and hope. He says in a light, warm voice in Mandarin: \"好，但這次可能要九十分鐘。\". The woman across from him, partly in frame, tilts her head and asks softly in Mandarin: \"為什麼？\". Visual effect: the golden light around him brightens and softens into a gentle bloom. No subtitles, no captions. Audio: his warm laugh and voice, her soft voice, steady white-noise room tone, no music.",
       "duration": 4,
-      "dialog": "好，但這次可能要九十分鐘。 為什麼？",
+      "dialog": "好，但這次可能要九十分鐘。為什麼？",
       "ref_ids": [
         "ref_linmo_noon",
         "ref_su_noon"
@@ -180,7 +180,7 @@
     {
       "id": "shot_18",
       "prompt": "Medium shot of a wooden table in a bright noon library corner, golden sunlight from tall high windows. A quiet woman with straight shoulder-length black hair tucked behind one ear and a sage-green cardigan smiles sweetly, without hesitation. She pushes the worn yellowed old book on the table to one side, then slides her right hand across the wood and rests it flat beside the man's hand, not holding it, only resting. The thin man in a dark gray hoodie looks down at the hand beside his, his breath catching, his eyes softening. Warm high-key lighting. No subtitles, no captions. Audio: the soft scrape of the book on wood, steady white-noise room tone, no voices, no music.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_su_noon",
