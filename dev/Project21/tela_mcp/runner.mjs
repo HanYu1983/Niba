@@ -312,6 +312,15 @@ export async function runTool(input) {
   settle.then(() => stream.end());
 
   if (!wait) {
+    // Nobody awaits this run, but the ledger must still settle: a job that
+    // finished while the caller was gone has to be readable as success/error.
+    settle.then((outcome) => {
+      try {
+        finalise(id, outcome, plan, handle, argv);
+      } catch {
+        /* the record already says running; nothing better to write */
+      }
+    });
     return {
       job_id: id,
       status: "running",
@@ -324,10 +333,14 @@ export async function runTool(input) {
     };
   }
 
-  const outcome = await Promise.race([
-    settle,
-    sleep(timeoutSec * 1000).then(() => null)
-  ]);
+  // A plain `sleep()` here would keep the event loop alive for the whole budget
+  // even after the render finished, so the timer is cleared as soon as it loses.
+  let budgetTimer;
+  const budget = new Promise((resolve) => {
+    budgetTimer = setTimeout(() => resolve(null), timeoutSec * 1000);
+  });
+  const outcome = await Promise.race([settle, budget]);
+  clearTimeout(budgetTimer);
 
   if (outcome === null) {
     updateJob(id, { status: "timeout", timed_out: true });

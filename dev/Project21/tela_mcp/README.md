@@ -253,6 +253,29 @@ extension, quant/extra passthrough, the job ledger, the CLI parser, and the whol
 over an in-memory transport. `TELA_MCP_JOBS` / `TELA_MCP_METADATA` point the tests at temp
 files, so the real `jobs/` and `metadata.json` are never touched.
 
+## Batch tools (workspace/tools)
+
+The story pipeline already had ComfyUI scripts; both now have a tela twin that keeps the same
+CLI (same story.json, same folders, same `render_jobs.json` idea) and swaps the engine:
+
+| script | input | output |
+|---|---|---|
+| `workspace/tools/generate_refs_from_json_tela.mjs` | `story.references[]` | `<output>/<ref.id>/plate.png` |
+| `workspace/tools/generate_videos_from_json_tela.mjs` | `story.shots[]` | `<output>/<shot.id>/<prefix>_<shot.id>.mp4` |
+
+```powershell
+node workspace/tools/generate_refs_from_json_tela.mjs --json ./s/story.json --output ./s/output/refs --dry-run
+node workspace/tools/generate_videos_from_json_tela.mjs --json ./s/story.json --output ./s/output/video --mode r2v --id shot_1_1
+```
+
+Differences from the ComfyUI versions: the checkpoint is always a MiniMax-H3 image (refs) or
+video (shots) checkpoint, `story.refs.{model,clip,vae}` are reported as ignored, one render at a
+time on the local GPU, `duration` becomes 17k+5 frames, and the seed defaults to a stable hash of
+the id so a single shot can be re-rendered without changing its neighbours. `render_jobs.json` is
+written the moment tela accepts a render, so an interrupted batch resumes by running the same
+command again (finished shots are skipped unless `--force`). A per-shot timeout stops the batch
+and leaves the render running — poll it with `tela_job` / `--job`.
+
 ## CLI
 
 ```powershell
