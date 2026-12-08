@@ -12,3 +12,8 @@ google-token.json
 google-token.json.corrupt-*.bak
 
 client_secret_36532962877-scnnag8ah7fk13j13ui19j7hngm0cqkk.apps.googleusercontent.com.json
+
+tiktok_client_secret.json
+# TikTok OAuth token	
+tiktok-token.json
+tiktok-token.json.corrupt-*.bak
