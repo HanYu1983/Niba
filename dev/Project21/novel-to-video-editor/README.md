@@ -262,6 +262,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
 - 單張卡片上的「生成影片」仍舊投稿後等待下載完成，適合只想產生一支分鏡的情況。
 - 服務重啟時 `videoJobService` 會掃描所有專案的 `render_jobs.json`，自動恢復尚未完成的背景下載；`prompt_id` 與 ComfyUI 連線資訊都在該檔中。
+- 注意：`workspace/lib/args.mjs` 的 `parseArgs` **不保留重複 flag**（後面的會覆蓋前面的）。背景下載有多個 pending id 時，必須合併成單一 `--id=id1,id2,...`（工具用 `listArg` 以逗號拆分），不能重複傳 `--id`。此限制已內建在 `downloadVideoJobs()`。
 - 分鏡區塊另有「強制下載全部影片」按鈕 → `downloadAllVideos`：對 `render_jobs.json` 內所有 job 重跑一次 `--no-wait --force`，用來處理 ComfyUI 已算完但先前被標為失敗、或檔案被誤刪的情況。若 ComfyUI 已清除 history/輸出檔，仍需重新投稿生成。
 - 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
 

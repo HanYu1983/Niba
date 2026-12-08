@@ -681,7 +681,7 @@ console.log(JSON.stringify({ submitted: 1, failed: [] }));
 import fs from 'node:fs';
 const a = process.argv.slice(2);
 fs.writeFileSync(${JSON.stringify(downloadArgsLog)}, JSON.stringify(a));
-const vals = (k) => a.reduce((r, v, i) => (v === k ? [...r, a[i + 1]] : r), []);
+const vals = (k) => a.reduce((r, v, i) => (v === k ? [...r, ...String(a[i + 1]).split(',')] : r), []);
 const out = vals('--output')[0];
 const ids = a.includes('--id') ? vals('--id') : [];
 const info = JSON.parse(fs.readFileSync(out + '/render_jobs.json', 'utf8'));
@@ -741,6 +741,10 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       assert(submitArgs.some((args) => args.includes('--refs')), '有參考圖的分鏡應帶 --refs 暫存目錄');
       const downloadArgs = JSON.parse(await fs.readFile(downloadArgsLog, 'utf8'));
       assert(downloadArgs.includes('--no-wait'), '背景下載應使用 --no-wait');
+      const idFlagCount = downloadArgs.filter((value) => value === '--id').length;
+      const idValues = String(downloadArgs[downloadArgs.indexOf('--id') + 1] || '').split(',');
+      assert(idFlagCount === 1 && idValues.length === STORY.shots.length,
+        'workspace 的 parseArgs 不接受重複 --id，必須合併成單一逗號參數');
 
       // 24b. 檔案被刪掉時，強制下載應重抓回來
       await fs.rm(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'), { force: true });

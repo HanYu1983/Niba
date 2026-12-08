@@ -122,7 +122,9 @@ export async function downloadVideoJobs({ project, config, shotIds = null, wait 
   if (!(await pathExists(jobsFile))) return { summary: null, skipped: true };
 
   const args = ['--jobs', jobsFile, '--output', project.videoDir];
-  for (const shotId of shotIds || []) args.push('--id', shotId);
+  // workspace/lib/args.mjs 的 parseArgs 不保留重複 flag，最後一個會覆蓋前一個；
+  // listArg 會用逗號拆分，所以多了 id 時必須合併成單一 --id 參數。
+  if (shotIds && shotIds.length) args.push('--id', shotIds.join(','));
   if (wait) args.push('--timeout_sec', String(cfg.downloadTimeoutSec));
   else args.push('--no-wait');
   // 目錄裡已有舊版本時工具預設會跳過，重新生成就抓不到新檔，所以一律 --force。
