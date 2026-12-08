@@ -1,0 +1,164 @@
+{
+  "references": [
+    {
+      "id": "ref_anian_dressing_mirror",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with natural features wearing a heavy twelve-jin crimson and ink-black ceremonial court robe embroidered with gold phoenixes and peonies, a tight waist sash, an ornate cat-ear gold hairpin crown, a ruby-studded choker, and a half-jade pendant at her neck, sitting before an ornate bronze vanity mirror table flanked by tall red candles and an open pearl jewelry box in a warm candlelit palace dressing chamber."
+    },
+    {
+      "id": "ref_zhaoning_dressing_mirror",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with pale composed features wearing a simpler crimson court robe and a jade-and-gold ring on her finger, standing beside an ornate bronze vanity mirror table flanked by tall red candles and an open pearl jewelry box in a warm candlelit palace dressing chamber."
+    },
+    {
+      "id": "ref_maid_dressing_mirror",
+      "type": "character_with_env",
+      "prompt": "A composed young East Asian palace maid in her twenties wearing a neat dark-cyan and muted-gold court attendant dress, standing beside a seated figure in front of an ornate bronze vanity mirror table flanked by tall red candles in a warm candlelit palace dressing chamber."
+    },
+    {
+      "id": "ref_cat_dressing_mirror",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, lying beside an open jewelry box with scattered pearls on an ornate vanity table flanked by tall red candles in a warm candlelit palace dressing chamber."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC07_S01",
+      "prompt": "Medium shot in a quiet palace dressing chamber illuminated by tall red candles flanking an ornate bronze vanity mirror table, creating a clear 1:4 warm golden contrast. A palace maid in a dark-cyan attendant dress cinches the heavy waist sash of a twelve-jin crimson-and-black gold phoenix ceremonial robe on the young woman sitting before the mirror. Standing nearby, the identical young woman in a simpler crimson robe watches while slowly turning a ring on her finger, and a fluffy white-and-cream Persian cat lies beside an open pearl jewelry box. Audio: crisp rustle of heavy silk, soft tightening of the waist sash, faint clink of gold ornaments, and quiet candle crackle, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror",
+        "ref_maid_dressing_mirror",
+        "ref_cat_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S02",
+      "prompt": "Medium close-up in the warm candlelit palace dressing chamber with tall red candles glowing behind the bronze vanity table. As the maid's hands pull the waist sash tight, the young woman in the heavy crimson-and-black gold phoenix robe draws a sharp breath and speaks with strained, heavy exertion: \"這衣裳好重。\" The camera pans slightly to the identical woman in the simpler crimson robe still turning her ring, replying in a cool, composed, low-pitched young female voice with quiet gravity: \"一件十二斤。我從十四歲穿到現在。\" Audio: clear warm-toned female voice followed by cool low-pitched female voice over fabric rustle and candle crackle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這衣裳好重。\n一件十二斤。我從十四歲穿到現在。",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror",
+        "ref_maid_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S03",
+      "prompt": "Two-shot in the warm golden candlelit palace dressing chamber before the bronze mirror. Wearing the heavy phoenix robe and ornate cat-ear gold crown, the seated woman keeps her head carefully rigid so the crown does not wobble, speaking in a clear, warm-toned female voice with sudden realization: \"難怪你走路那麼慢。\" The identical woman in the simpler crimson robe stops turning her ring and replies evenly with cool restraint: \"不是慢。是不能走快——\" Audio: two distinct female voices over quiet candlelit chamber room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "難怪你走路那麼慢。\n不是慢。是不能走快——",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S04",
+      "prompt": "Close-up on the young woman in the simpler crimson court robe standing in the warm candlelit palace dressing chamber, the ornate cat-ear gold crown of the seated woman visible in the soft-focus foreground. Warm golden candlelight highlights her side profile at a 1:4 ratio as she speaks in a cool, composed, low-pitched female voice with piercing, sobering clarity: \"走快了，頭上的東西會掉；掉了一地，撿的人比看的人多。\" Audio: cool low-pitched female voice over quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "走快了，頭上的東西會掉；掉了一地，撿的人比看的人多。",
+      "ref_ids": [
+        "ref_zhaoning_dressing_mirror",
+        "ref_anian_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S05",
+      "prompt": "Over-the-shoulder medium close-up from behind the woman in the simpler crimson robe toward the seated young woman in the heavy phoenix robe and cat-ear crown before the bronze mirror. Warm red candlelight glows across the vanity table. The seated woman inhales slightly under the tight sash and asks worriedly in a clear, warm-toned female voice: \"那我要是走快了怎麼辦？\" The woman in the crimson robe steps closer behind her, answering in a cool, commanding, fiercely protective low-pitched voice: \"你不會。我會讓所有人走在你後面。\" Audio: two female voices over faint silk rustle and candle crackle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "那我要是走快了怎麼辦？\n你不會。我會讓所有人走在你後面。",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S06",
+      "prompt": "Medium close-up in the warm candlelit palace dressing chamber. The seated young woman in the heavy crimson-and-black gold phoenix robe looks up toward the identical woman standing beside her, asking in a clear, warm-toned female voice: \"那前面呢？\" The woman in the simpler crimson robe reaches out to gently straighten the seated woman's heavy gold-embroidered collar, locking eyes with her and replying in a cool, low-pitched, unwavering voice: \"前面有我。\" Audio: two female voices over soft fabric adjustment and candle crackle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那前面呢？\n前面有我。",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S07",
+      "prompt": "Close-up framed in the bronze vanity mirror reflecting the two identical faces side by side in warm flickering candlelight, tall red candles framing the background. Standing behind the seated woman, the woman in the simpler crimson robe pins her hair and adjusts the half-jade pendant at her neck, instructing in a cool, low-pitched voice: \"這塊玉，戴好。它認人。\" Watching the mirror reflection, the seated woman asks softly in a clear, warm-toned female voice: \"它認的是玉，還是我？\" Audio: two female voices over subtle hairpin clink and candle crackle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這塊玉，戴好。它認人。\n它認的是玉，還是我？",
+      "ref_ids": [
+        "ref_zhaoning_dressing_mirror",
+        "ref_anian_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S08",
+      "prompt": "Close-up on the seated young woman's neck and shoulders from behind in the warm candlelit dressing chamber as the standing woman's pale fingers lift a ruby-studded gold choker to fasten it. As the red candle flickers, a bright crimson glint refracts across the ruby. Off-screen (lips of the seated woman not moving), the standing woman speaks in a cool, low-pitched voice softened with deep emotion: \"它認的是……我們。\" Audio: soft, tender low-pitched female voice over faint metallic click and candle crackle, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "它認的是……我們。",
+      "ref_ids": [
+        "ref_anian_dressing_mirror",
+        "ref_zhaoning_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S09",
+      "prompt": "Extreme close-up on pale fingers holding the gold clasp of the ruby-studded choker right behind the seated woman's neck under warm flickering candlelight. The fingers pause and visibly tremble, causing the delicate ruby chain to quiver and lightly tap the metal clasp. Off-screen, the clear, warm-toned young female voice speaks gently with quiet concern: \"你的手在抖。\" Audio: gentle female voice over faint metallic tremble of the clasp and quiet candle hiss, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "你的手在抖。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC07_S10",
+      "prompt": "Close-up on the bronze mirror reflecting both identical faces in the warm candlelit dressing chamber, 1:4 chiaroscuro shadows across their cheeks. The standing woman behind keeps her eyes lowered, deflecting curtly in a cool, low-pitched voice: \"天冷。\" Watching her in the mirror, the seated woman speaks gently and knowingly in a clear, warm-toned female voice: \"現在是十月。\" Audio: two female voices over quiet chamber room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "天冷。\n現在是十月。",
+      "ref_ids": [
+        "ref_zhaoning_dressing_mirror",
+        "ref_anian_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S11",
+      "prompt": "Tight close-up on the standing woman in the simpler crimson robe behind the seated woman's shoulder in warm red candlelight. She swallows quietly, her throat tightening and gaze dropping in rare vulnerability as she whispers in a low, slightly choked, cool female voice: \"……那就當我在怕。\" The seated woman turns her head slightly, asking softly in a clear, warm-toned female voice: \"怕什麼？\" Audio: hushed, vulnerable low-pitched female voice followed by soft, concerned female voice over quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "……那就當我在怕。\n怕什麼？",
+      "ref_ids": [
+        "ref_zhaoning_dressing_mirror",
+        "ref_anian_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S12",
+      "prompt": "Tight close-up on the bronze vanity mirror reflecting the two identical faces overlapping—one standing behind, one seated in front wearing the heavy phoenix robe and cat-ear gold crown under warm flickering candlelight. The standing woman rests her hands lightly on the seated woman's shoulders, her eyes glistening with restrained sorrow as she speaks in a cool, low-pitched, deeply aching voice: \"怕妳戴上這張臉以後，就再也摘不下來。\" The seated woman listens solemnly and straightens her posture with quiet courage. Audio: aching low-pitched female voice over quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "怕妳戴上這張臉以後，就再也摘不下來。",
+      "ref_ids": [
+        "ref_zhaoning_dressing_mirror",
+        "ref_anian_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S13",
+      "prompt": "Medium close-up on the fluffy white-and-cream Persian cat wearing a silk ribbon bow and gold bell, lying beside the open jewelry box with scattered pearls on the candlelit vanity table, the two women softly out of focus in the warm background. The cat's ears twitch slightly and its mouth remains completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice with crisp cadence: \"本座提醒過妳們。\" Audio: crisp inner monologue voiceover and quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "本座提醒過妳們。",
+      "ref_ids": [
+        "ref_cat_dressing_mirror"
+      ]
+    },
+    {
+      "id": "SC07_S14",
+      "prompt": "Tight close-up on the fluffy white-and-cream Persian cat's aloof, watchful eyes reflecting the warm red candlelight on the vanity table, its mouth completely closed and lips not moving. Inner monologue in the same aloof, haughty, slightly nasal aristocratic voice with cold warning cadence: \"這張臉不是面具，是戶籍。戴上就歸宮裡管了。\" Audio: cold inner monologue voiceover, a faint gold bell chime, and quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "這張臉不是面具，是戶籍。戴上就歸宮裡管了。",
+      "ref_ids": [
+        "ref_cat_dressing_mirror"
+      ]
+    }
+  ]
+}

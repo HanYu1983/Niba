@@ -1,0 +1,186 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_candle_table",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a refined dark-crimson and gold embroidered palace robe with a neat updo and subtle gold hairpins, sitting upright at a dark wooden table with a hand-drawn map and calligraphy brush in a quiet secret chamber illuminated by warm flickering candlelight."
+    },
+    {
+      "id": "ref_anian_candle_table",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, sitting across a dark wooden table with a hand-drawn map in a quiet secret chamber illuminated by warm flickering candlelight."
+    },
+    {
+      "id": "ref_cat_candle_table",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, sitting upright in the exact center of a dark wooden table behind a hand-drawn map in a quiet secret chamber illuminated by warm flickering candlelight."
+    },
+    {
+      "id": "ref_zhaoning_night_carriage",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a refined dark-crimson and gold embroidered palace robe with a neat updo and subtle gold hairpins, sitting composedly on one side of a dark wooden luxury carriage interior at night, illuminated by a warm hanging carriage lantern and streaks of passing city lights through the side window."
+    },
+    {
+      "id": "ref_anian_night_carriage",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, sitting on the opposite side of a dark wooden luxury carriage interior at night, illuminated by a warm hanging carriage lantern and streaks of passing city lights through the side window."
+    },
+    {
+      "id": "ref_cat_night_carriage",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, sitting upright on the cushioned seat between two passengers inside a dark wooden luxury carriage interior at night, illuminated by warm lantern light."
+    },
+    {
+      "id": "ref_zhaoning_dusk_boat",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a refined dark-crimson and gold embroidered palace robe with a neat updo and subtle gold hairpins, sitting beside a small wooden table inside a rustic riverboat cabin at dusk, illuminated by warm golden-orange sunset light reflecting off the river through the cabin window."
+    },
+    {
+      "id": "ref_anian_dusk_boat",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, sitting across a small wooden table with an open cloth bundle containing half a jade pendant, scissors, and a paper packet of osmanthus candies inside a rustic riverboat cabin at dusk, illuminated by warm golden-orange sunset light from the window."
+    },
+    {
+      "id": "ref_cat_dusk_boat",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, sitting calmly inside a rustic riverboat cabin at dusk beside a small wooden table, illuminated by warm golden-orange sunset light from the river window."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC06_S01",
+      "prompt": "High-angle close-up insert shot of a hand-drawn paper map spread on a dark wooden table in a quiet secret chamber, illuminated by warm flickering candlelight from the side in 1:4 contrast. The drawing shows two side-profile faces and a single ink arrow pointing toward a sketched palace city, with a calligraphy brush resting beside it. Continuous steady ambient room tone with faint candle flame crackle and distant night breeze filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC06_S02",
+      "prompt": "Medium two-shot across a dark wooden table in a candlelit secret chamber with 1:4 warm-yellow contrast. A fluffy white-and-cream Persian cat sits upright in the center behind a hand-drawn map. On the left, the woman in a dark-crimson embroidered robe holds a calligraphy brush, pointing at the palace city on the map as she speaks calmly and decisively with restrained lip movement: \"初一到初三，你在宮裡，我在市井。初四天亮，換回來。\" On the right, the identical woman in a gray-blue patchwork linen dress listens attentively. Audio: cool, composed, low-pitched young female voice over quiet candlelit room tone, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "初一到初三，你在宮裡，我在市井。初四天亮，換回來。",
+      "ref_ids": [
+        "ref_zhaoning_candle_table",
+        "ref_anian_candle_table",
+        "ref_cat_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S03",
+      "prompt": "Three-quarter angle medium two-shot across the dark wooden table in the candlelit secret chamber, warm flickering candlelight illuminating both faces in 1:4 contrast. On the right, the woman in a gray-blue patchwork linen dress gazes steadily across the map and asks calmly with natural lip movement: \"要是初四天亮，我死了呢？\" On the left, the woman in a dark-crimson embroidered robe replies coldly without flinching: \"那你就死在金床上，比死在街上體面。\" Audio: clear, warm-toned young female voice followed immediately by cool, composed, low-pitched young female voice over quiet room tone, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "要是初四天亮，我死了呢？\n那你就死在金床上，比死在街上體面。",
+      "ref_ids": [
+        "ref_anian_candle_table",
+        "ref_zhaoning_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S04",
+      "prompt": "Medium close-up leaning over the candlelit wooden table in the secret chamber. The woman in a gray-blue patchwork linen dress points her finger at the single ink arrow on the hand-drawn map, looking up at her sister across the table as she speaks with clear, probing lip movement: \"這張紙上畫了兩張臉，卻只有一個箭頭。另一個箭頭呢？\" Warm golden candlelight illuminates her face from the left. Audio: clear, warm-toned young female voice over faint candle crackle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這張紙上畫了兩張臉，卻只有一個箭頭。另一個箭頭呢？",
+      "ref_ids": [
+        "ref_anian_candle_table",
+        "ref_zhaoning_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S05",
+      "prompt": "Close-up of the woman in a dark-crimson embroidered robe at the candlelit wooden table, warm yellow candlelight casting a 1:4 shadow across her face. Her hand holding the calligraphy brush freezes abruptly mid-air above the paper, a brief flicker of hesitation crossing her eyes, her lips completely closed and not moving. Off-screen from the right, the clear, warm-toned young female voice says softly: \"你沒畫。\" Audio: off-screen female voice over quiet chamber room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "你沒畫。",
+      "ref_ids": [
+        "ref_zhaoning_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S06",
+      "prompt": "Clean close-up on the woman in a dark-crimson embroidered robe in the candlelit chamber, warm golden light illuminating her right cheek against dark shadows. She lowers the calligraphy brush slightly, gazing down at the map with quiet uncertainty as she speaks softly with restrained lip movement: \"因為我不知道，回來的那個人，還想不想回來。\" Audio: cool, composed, low-pitched young female voice tinged with rare vulnerability over quiet room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "因為我不知道，回來的那個人，還想不想回來。",
+      "ref_ids": [
+        "ref_zhaoning_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S07",
+      "prompt": "Medium close-up across the candlelit wooden table in the secret chamber, the fluffy white-and-cream Persian cat watching calmly from the center. The woman in a gray-blue patchwork linen dress reaches forward, gently taking the calligraphy brush from the dark-crimson-robed woman's hand with decisive warmth as she speaks: \"那就把另一個箭頭補上。我替你畫。\" Audio: clear, warm-toned young female voice with gentle determination over quiet room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那就把另一個箭頭補上。我替你畫。",
+      "ref_ids": [
+        "ref_anian_candle_table",
+        "ref_zhaoning_candle_table",
+        "ref_cat_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S08",
+      "prompt": "Close-up angled down at the hand-drawn map on the dark wooden table under warm flickering candlelight. A hand in a gray-blue linen sleeve sweeps the ink brush smoothly across the paper, adding a second arrow pointing in the opposite direction so two arrows point left and right, while the fluffy white-and-cream Persian cat sits upright right behind the paper in soft focus. Continuous steady sound of ink brush gliding on paper and faint candle flame crackle filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_cat_candle_table"
+      ]
+    },
+    {
+      "id": "SC06_S09",
+      "prompt": "Medium interior shot inside a dark wooden luxury carriage moving through the city at night, warm hanging lantern light inside and blurred warm city lantern lights streaking past the side window. The two identical women sit facing each other on opposite seats with the fluffy white-and-cream Persian cat perched between them. The woman in a gray-blue patchwork linen dress touches the cushioned seat, remarking lightly: \"這車好穩。\" Opposite her, the woman in a dark-crimson robe replies coolly: \"六匹馬拉的，當然穩。\" Audio: clear, warm-toned female voice then cool, composed female voice over steady rhythmic horse hooves and rolling carriage wheels, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "這車好穩。\n六匹馬拉的，當然穩。",
+      "ref_ids": [
+        "ref_anian_night_carriage",
+        "ref_zhaoning_night_carriage",
+        "ref_cat_night_carriage"
+      ]
+    },
+    {
+      "id": "SC06_S10",
+      "prompt": "Medium close-up of the woman in a gray-blue patchwork linen dress inside the gently swaying night carriage. Streaking golden city lights from the side window drift across her thoughtful face in 1:4 contrast as she looks from the window to the opposite seat, speaking softly: \"現在覺得，是因為路太顛，坐車的人不敢下來。\" Audio: clear, warm-toned young female voice with quiet insight over rhythmic carriage creaks and distant hoofbeats, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "現在覺得，是因為路太顛，坐車的人不敢下來。",
+      "ref_ids": [
+        "ref_anian_night_carriage"
+      ]
+    },
+    {
+      "id": "SC06_S11",
+      "prompt": "Medium two-shot inside the night carriage illuminated by the warm hanging lantern and passing window lights. The woman in a dark-crimson embroidered robe looks across at her sister with quiet acknowledgment, speaking softly: \"……你比我想的聰明。\" The woman in a gray-blue patchwork linen dress meets her gaze gently and replies: \"你比我想的寂寞。\" Audio: cool, low-pitched female voice followed by gentle, warm-toned female voice over steady rolling carriage wheels, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "……你比我想的聰明。\n你比我想的寂寞。",
+      "ref_ids": [
+        "ref_zhaoning_night_carriage",
+        "ref_anian_night_carriage"
+      ]
+    },
+    {
+      "id": "SC06_S12",
+      "prompt": "Medium two-shot inside a quiet wooden riverboat cabin at dusk, warm golden-orange sunset light streaming through the cabin window over distant mountains and rippling river water. On the small table between them sits an open cloth bundle holding half a jade pendant, scissors, and a paper packet of osmanthus candies. The woman in a dark-crimson robe places a piece of candy in her mouth, frowning slightly: \"太甜。\" Across the table, the woman in a gray-blue dress smiles lightly: \"大人沒吃過苦，當然嫌甜。\" Audio: cool female voice then teasing warm-toned female voice over gentle river water lapping against the hull, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "太甜。\n大人沒吃過苦，當然嫌甜。",
+      "ref_ids": [
+        "ref_zhaoning_dusk_boat",
+        "ref_anian_dusk_boat"
+      ]
+    },
+    {
+      "id": "SC06_S13",
+      "prompt": "Tight close-up on the woman in a dark-crimson embroidered robe inside the dusk riverboat cabin, warm golden-orange sunset light from the river window illuminating her right cheek in 1:4 contrast. With the osmanthus candy in her mouth, her brow softens and her eyes glisten faintly as she lowers her gaze and speaks quietly: \"……我吃過。只是沒有人給我糖。\" Audio: cool, composed, low-pitched young female voice laced with quiet loneliness over soft lapping river water, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "……我吃過。只是沒有人給我糖。",
+      "ref_ids": [
+        "ref_zhaoning_dusk_boat"
+      ]
+    },
+    {
+      "id": "SC06_S14",
+      "prompt": "Medium close-up across the small wooden table inside the riverboat cabin at dusk, warm golden-orange river light gleaming directly onto the paper-wrapped packet of osmanthus candies. The woman in a gray-blue patchwork linen dress pushes the entire paper packet of candies smoothly across the table toward the woman in a dark-crimson robe, speaking with gentle, unconditional warmth: \"那現在有了。\" The woman in dark-crimson looks at the candy packet, her eyes softening into a faint, genuine smile. Audio: clear, warm-toned young female voice with paper rustle over gentle river water lapping, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那現在有了。",
+      "ref_ids": [
+        "ref_anian_dusk_boat",
+        "ref_zhaoning_dusk_boat"
+      ]
+    }
+  ]
+}

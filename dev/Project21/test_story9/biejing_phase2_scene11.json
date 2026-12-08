@@ -1,0 +1,121 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_moongate",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a light dark-blue and moon-white everyday silk robe with faint healing wound marks on her bandaged hand and shoulder, standing calmly on the left side of a round palace moon gate courtyard covered in fallen pink cherry blossom petals on a bright sunny spring afternoon after rain, illuminated by warm golden side sunlight."
+    },
+    {
+      "id": "ref_anian_moongate",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with warm expressive features wearing an ornate red-and-gold noble princess court robe and delicate gold hairpins, standing on the right side of a round palace moon gate courtyard covered in fallen pink cherry blossom petals on a bright sunny spring afternoon after rain, illuminated by warm golden side sunlight."
+    },
+    {
+      "id": "ref_cat_moongate",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow and a small gold bell around its neck, sitting upright on a carved stone stool at the center of a round palace moon gate courtyard covered in fallen pink cherry blossom petals on a bright sunny spring afternoon after rain."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC11_S01",
+      "prompt": "Wide establishing shot framed through a round palace moon gate on a bright sunny spring afternoon after rain, soft 1:2 golden side sunlight casting a circular sunbeam onto stone flagstones covered in fallen pink cherry blossom petals. On the left stands the young woman in a light dark-blue and moon-white everyday silk robe; on the right stands the identical young woman in an ornate red-and-gold noble princess robe; sitting on a stone stool between them is a fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell. Both women extend one hand toward each other, stopping with their fingertips one inch apart. Continuous steady spring breeze and soft rustling of falling petals filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhaoning_moongate",
+        "ref_anian_moongate",
+        "ref_cat_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S02",
+      "prompt": "Medium two-shot in the sunlit palace moon gate courtyard, angled slightly to keep both extended hands suspended one inch apart in the center foreground, clearly showing faint healing wound marks on the blue-robed woman's hand. The young woman in an ornate red-and-gold noble robe looks at the injured hand with choked concern and speaks in a clear, warm-toned young female voice: \"你的手，還能繡花嗎？\" The woman in the dark-blue and moon-white everyday robe smiles calmly and replies in a cool, composed, low-pitched young female voice: \"不能。所以以後，只能你替我繡。\" Audio: tender alternating female voices over gentle spring breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "你的手，還能繡花嗎？\n不能。所以以後，只能你替我繡。",
+      "ref_ids": [
+        "ref_anian_moongate",
+        "ref_zhaoning_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S03",
+      "prompt": "Medium close-up of the young woman in an ornate red-and-gold noble princess robe standing on the right side of the cherry-blossom-strewn moon gate courtyard in warm golden side sunlight. Her gaze lowers slightly with quiet tenderness as she speaks softly in a clear, warm-toned young female voice: \"我那件嫁衣，還沒繡完。\" Audio: soft female voice over gentle spring breeze and drifting petals, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我那件嫁衣，還沒繡完。",
+      "ref_ids": [
+        "ref_anian_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S04",
+      "prompt": "Medium close-up of the young woman in a light dark-blue and moon-white everyday silk robe standing on the left side of the moon gate courtyard in warm golden side sunlight, pink cherry blossom petals drifting behind her. Her expression is calm and clear-eyed as she speaks steadily in her cool, composed, low-pitched young female voice: \"別繡了。那件衣裳，本來就不是給人穿的。\" Audio: calm, resolute female voice over gentle spring breeze, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "別繡了。那件衣裳，本來就不是給人穿的。",
+      "ref_ids": [
+        "ref_zhaoning_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S05",
+      "prompt": "Over-the-shoulder medium two-shot from behind the blue-robed woman's left shoulder, looking toward the woman in the red-and-gold noble robe across the sunlit moon gate courtyard. The noble-robed woman asks gently in her clear, warm-toned voice: \"那是給誰穿的？\" Focus shifts subtly as the blue-robed woman gives a slight, liberated, self-deprecating smile and replies in her cool, low-pitched voice: \"給一個叫沈昭寧的囚犯。\" Audio: quiet female exchange over soft spring wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那是給誰穿的？\n給一個叫沈昭寧的囚犯。",
+      "ref_ids": [
+        "ref_zhaoning_moongate",
+        "ref_anian_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S06",
+      "prompt": "Close-up two-shot in warm golden afternoon sunlight under the palace moon gate, both women facing each other across the narrow gap. The woman in the red-and-gold noble robe feels her eyes redden with unshed tears as she calls out softly with choked emotion: \"姊姊。\" The woman in the dark-blue and moon-white robe keeps her hand steady without stepping closer, smiling warmly to comfort her in her gentle low-pitched voice: \"別哭。哭了，就不像我了。\" Audio: emotional female voices over faint rustling petals, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "姊姊。\n別哭。哭了，就不像我了。",
+      "ref_ids": [
+        "ref_anian_moongate",
+        "ref_zhaoning_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S07",
+      "prompt": "Medium two-shot framed inside the circular palace moon gate, pink cherry blossoms drifting across the warm sunlit courtyard, both women's extended hands still hovering an inch apart. The woman in the red-and-gold noble robe asks hopefully in her clear, warm-toned voice: \"我們換回來吧。\" The woman in the dark-blue and moon-white robe shakes her head firmly in her cool, composed voice: \"不換。\" The noble-robed woman asks in quiet surprise: \"為什麼？\" Audio: brisk, natural alternating female voices over spring breeze, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "我們換回來吧。\n不換。\n為什麼？",
+      "ref_ids": [
+        "ref_anian_moongate",
+        "ref_zhaoning_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S08",
+      "prompt": "Tight close-up of the young woman in a light dark-blue and moon-white everyday silk robe in the sunny moon gate courtyard, warm golden side sunlight illuminating her clear, hopeful eyes and genuine, liberated smile. She gazes down toward the one-inch space between their fingertips and speaks with quiet warmth and determination in her cool, low-pitched voice: \"因為這一次，我想自己走過去。\" Audio: warm, resolute female voice over gentle spring breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "因為這一次，我想自己走過去。",
+      "ref_ids": [
+        "ref_zhaoning_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S09",
+      "prompt": "Extreme close-up of the two women's hands suspended in mid-air with their fingertips resting exactly one inch apart, a bright circular patch of golden sunlight falling directly into the one-inch gap between them over the cherry-blossom-covered flagstones. The fluffy white-and-cream Persian cat leaps down from the stone stool and passes smoothly beneath their hands, its fluffy tail brushing lightly across both sets of fingertips. Continuous steady spring breeze, a single crisp gold bell chime, and soft falling petals filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_cat_moongate",
+        "ref_zhaoning_moongate",
+        "ref_anian_moongate"
+      ]
+    },
+    {
+      "id": "SC11_S10",
+      "prompt": "Medium close-up of the fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell sitting proudly on the cherry-blossom-strewn flagstones inside the sunlit palace moon gate, looking up toward the two identical women smiling gently at each other in the soft-focus golden background. The cat's mouth is completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice with crisp satisfied cadence: \"這一寸，是本座的位子。妳們誰也別想跨過去。\" Audio: crisp aristocratic inner monologue voiceover and faint spring breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這一寸，是本座的位子。妳們誰也別想跨過去。",
+      "ref_ids": [
+        "ref_cat_moongate",
+        "ref_zhaoning_moongate",
+        "ref_anian_moongate"
+      ]
+    }
+  ]
+}

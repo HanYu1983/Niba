@@ -1,0 +1,97 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_autumn_courtyard",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a relaxed dark-blue and moon-white casual dress, holding black go stones in her hand, sitting gracefully on the left side of an antique stone-and-wood go board in a golden late-afternoon autumn courtyard with falling red maple leaves, illuminated by warm golden autumn sunlight filtering through maple branches."
+    },
+    {
+      "id": "ref_anian_autumn_courtyard",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with warm bright features wearing an exquisite silk ruqun dress, holding white go stones in her hand, sitting cheerfully on the right side of an antique stone-and-wood go board in a golden late-afternoon autumn courtyard with falling red maple leaves, illuminated by warm golden autumn sunlight filtering through maple branches."
+    },
+    {
+      "id": "ref_cat_autumn_courtyard",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow and a small gold bell around its neck, sitting upright right behind the center of an antique stone-and-wood go board facing directly toward the camera in a golden late-afternoon autumn courtyard with falling red maple leaves, illuminated by warm golden autumn sunlight."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC13_S01",
+      "prompt": "Close-up establishing shot of an antique stone-and-wood go board in a golden late-afternoon autumn courtyard, 1:2 soft warm lighting. A single crimson maple leaf drifts gently down onto the wooden grid beside scattered black and white go stones. Warm golden sunset light filters through maple foliage in the soft background. Continuous steady autumn breeze rustling maple leaves filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC13_S02",
+      "prompt": "Medium two-shot across the antique stone-and-wood go board in a golden autumn courtyard with red maple leaves drifting through warm late-afternoon sunlight. On the left, the young woman in a dark-blue and moon-white casual dress holds a black go stone with a relaxed smile and speaks in a cool, warm-toned, unhurried young female voice: \"這一局，你執白，我執黑。\" On the right, the identical young woman in an exquisite silk ruqun dress leans forward slightly with playful eyes and asks in a clear, bright, cheerful young female voice: \"輸的人呢？\" Audio: alternating relaxed and playful female voices over gentle autumn breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這一局，你執白，我執黑。\n輸的人呢？",
+      "ref_ids": [
+        "ref_zhaoning_autumn_courtyard",
+        "ref_anian_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S03",
+      "prompt": "Medium two-shot from a slight side angle across the go board in warm golden autumn sunlight, red maple leaves resting on the stone table. The young woman in a dark-blue and moon-white casual dress on the left proposes comfortably with natural lip movement: \"輸的人，去市井替對方活三天。\" The identical woman in an exquisite silk ruqun dress on the right follows up brightly: \"那贏的人呢？\" The woman on the left smiles warmly and answers: \"贏的人，在宮裡等。\" Audio: warm, lighthearted female conversation over soft rustling maple leaves, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "輸的人，去市井替對方活三天。\n那贏的人呢？\n贏的人，在宮裡等。",
+      "ref_ids": [
+        "ref_zhaoning_autumn_courtyard",
+        "ref_anian_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S04",
+      "prompt": "Medium close-up tilted slightly downward over the go board in warm golden autumn sunlight. On the right, the young woman in an exquisite silk ruqun dress crisply snaps a white go stone onto the board with a sharp clack and asks cheerfully: \"那我要是贏了呢？\" Immediately on the left, the young woman in a dark-blue and moon-white casual dress snaps a black go stone onto the board with a sharp clack and replies with a playful smirk: \"那我就去賣三天的菜。\" Audio: two crisp clacks of go stones hitting wood and alternating cheerful female voices, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "那我要是贏了呢？\n那我就去賣三天的菜。",
+      "ref_ids": [
+        "ref_anian_autumn_courtyard",
+        "ref_zhaoning_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S05",
+      "prompt": "Medium two-shot across the go board bathed in warm golden autumn sunset light as red maple leaves drift past. The young woman in an exquisite silk ruqun dress on the right teases humorously: \"你會算錯秤。\" The woman in a dark-blue and moon-white casual dress on the left counters immediately with a bright smile: \"你會算錯人心。\" Both sisters burst into joyful laughter as the woman on the right places a stone and laughs brightly: \"那正好。我們誰也別想贏。\" Audio: playful banter followed by genuine bright female laughter over gentle autumn wind, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "你會算錯秤。\n你會算錯人心。\n那正好。我們誰也別想贏。",
+      "ref_ids": [
+        "ref_anian_autumn_courtyard",
+        "ref_zhaoning_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S06",
+      "prompt": "High-angle close-up looking down at the go board in warm golden autumn sunlight, black and white go stones interlocked across the grid with a crimson maple leaf resting beside them, and the fluffy white paws of the Persian cat visible at the top edge of the board. Off-screen inner monologue in an aloof, haughty, slightly nasal aristocratic voice with philosophical cadence: \"人生如棋，一步一重生。\" Audio: crisp philosophical inner monologue over quiet autumn breeze, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "人生如棋，一步一重生。",
+      "ref_ids": [
+        "ref_cat_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S07",
+      "prompt": "Medium close-up centered on the fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell sitting upright behind the center of the go board, staring straight into the camera with proud, smug eyes, mouth completely closed and lips not moving. In the soft-focus foreground edges, the two laughing sisters sit on either side of the board under warm golden autumn sunlight. Inner monologue in the aloof, haughty, slightly nasal aristocratic voice: \"可惜這兩個傻子到現在還不知道——棋子是本座擺的。\" Audio: smug inner monologue over faint distant laughter and rustling leaves, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "可惜這兩個傻子到現在還不知道——棋子是本座擺的。",
+      "ref_ids": [
+        "ref_cat_autumn_courtyard",
+        "ref_zhaoning_autumn_courtyard",
+        "ref_anian_autumn_courtyard"
+      ]
+    },
+    {
+      "id": "SC13_S08",
+      "prompt": "Tight close-up on the fluffy white-and-cream Persian cat facing directly toward the camera in warm golden autumn sunlight behind the go board. The cat leisurely raises its left front paw and licks it once, then looks back at the camera with mouth completely closed, lips not moving, as its inner monologue speaks in an unhurried, knowing aristocratic voice: \"不過這一局，本座也還沒下完。\" At the end of the sentence, the image cuts abruptly to a solid pitch-black screen accompanied by a single crisp gold bell chime. Audio: knowing inner monologue, cut to silence with a single clear gold bell ring, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "不過這一局，本座也還沒下完。",
+      "ref_ids": [
+        "ref_cat_autumn_courtyard"
+      ]
+    }
+  ]
+}

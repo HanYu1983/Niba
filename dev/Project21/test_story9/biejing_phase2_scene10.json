@@ -1,0 +1,177 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_gauze_outside",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial court robe and an ornate cat-ear gold hairpin crown, standing just outside a semi-transparent bridal gauze curtain late at night in heavy rain, illuminated by warm flickering candlelight from inside the chamber casting her cat-ear shadow onto the gauze and cool dark blue rainy night shadows behind her."
+    },
+    {
+      "id": "ref_anian_gauze_inside",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural features wearing a red silk bridal inner robe with her hair loosely pinned, standing inside a dimly lit bridal chamber late at night, pressing her hands against a semi-transparent gauze curtain and looking up, illuminated by warm flickering candlelight and cool rainy night shadows."
+    },
+    {
+      "id": "ref_cat_gauze_floor",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a red silk ribbon bow and a small gold bell around its neck, sitting upright on the wooden floor right beneath the lower hem of a semi-transparent bridal gauze curtain late at night, illuminated by warm flickering candlelight."
+    },
+    {
+      "id": "ref_anian_gauze_dark",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman wearing a red silk bridal inner robe with her hair loosely pinned, kneeling on the dark floor inside a pitch-black bridal chamber behind a semi-transparent gauze curtain late at night during a heavy rainstorm, illuminated only by faint cold blue-gray rainy night light and brief lightning flashes."
+    },
+    {
+      "id": "ref_cat_gauze_dark",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a red silk ribbon bow and a small gold bell around its neck, sitting on the dark wooden floor beneath the lower hem of a semi-transparent gauze curtain spattered with dark red blood droplets late at night during a heavy rainstorm, illuminated by faint cold blue-gray rainy night light."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC10_S01",
+      "prompt": "Medium wide establishing shot inside a dimly lit bridal chamber late at night during a heavy rainstorm, 1:8 high contrast. A semi-transparent gauze curtain hangs across the room, separating inside and outside. Warm golden candlelight projects the sharp silhouette of a woman wearing a cat-ear gold crown onto the gauze, one hand raised near her lips; on the right, lantern light casts a side-by-side silhouette. Sitting quietly beneath the curtain hem is a fluffy white-and-cream Persian cat with a red ribbon bow and gold bell. Continuous steady heavy pouring rain outside and faint candle flame flicker filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhaoning_gauze_outside",
+        "ref_cat_gauze_floor"
+      ]
+    },
+    {
+      "id": "SC10_S02",
+      "prompt": "Medium close-up from inside the dimly lit bridal chamber facing the semi-transparent gauze curtain in warm flickering candlelight and dark rainy night shadows. From beyond the curtain, a cool, composed, low-pitched young female voice whispers softly off-screen: \"把燈吹了。他們在看影子。\" Inside the chamber, the young woman in a red silk bridal inner robe steps forward, pressing both palms gently onto the translucent gauze and looking up slightly as she speaks softly with trembling lips in a clear, warm-toned young female voice: \"姊姊。\" Audio: hushed female whisper beyond the curtain followed by soft trembling female voice over steady pouring rain, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "把燈吹了。他們在看影子。\n姊姊。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S03",
+      "prompt": "Close-up on the young woman in a heavy red-black-gold phoenix ceremonial robe and cat-ear gold crown standing just outside the semi-transparent gauze curtain in deep rainy night shadows and warm lantern rim light. Her eyes soften with a slight tremble as she whispers in her cool, low-pitched voice: \"……再叫一次。\" Inside behind the gauze, the identical woman presses her hands closer against the fabric, speaking softly with choked emotion: \"姊姊。\" The woman outside closes her eyes briefly and replies gently: \"嗯。我在。\" Audio: alternating tender female voices over steady rain outside, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "……再叫一次。\n姊姊。\n嗯。我在。",
+      "ref_ids": [
+        "ref_zhaoning_gauze_outside",
+        "ref_anian_gauze_inside"
+      ]
+    },
+    {
+      "id": "SC10_S04",
+      "prompt": "Medium close-up inside the dimly lit bridal chamber in warm candlelight and dark 1:8 shadows. The young woman in a red silk bridal inner robe looks anxiously at the silhouette on the semi-transparent gauze curtain, speaking in a hushed, worried voice: \"他們說，今晚會有人來殺郡主。\" From beyond the gauze, the cool, composed, low-pitched young female voice answers calmly and steadily off-screen: \"我知道。所以今晚，郡主不在這間房裡。\" Audio: anxious female voice followed by calm composed off-screen female voice over heavy rain, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "他們說，今晚會有人來殺郡主。\n我知道。所以今晚，郡主不在這間房裡。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S05",
+      "prompt": "Close-up looking through the semi-transparent gauze curtain at night, warm candlelight on the inside and dark rainy shadows outside. The woman inside in red silk asks softly off-screen: \"那這間房裡是誰？\" Focus shifts onto the woman outside in a heavy red-black-gold ceremonial robe and cat-ear gold crown; her gaze turns razor-sharp and fiercely protective as she speaks with lethal authority: \"是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。\" Audio: soft questioning voice followed by icy, fiercely protective female voice over pouring rain, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "那這間房裡是誰？\n是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S06",
+      "prompt": "Tight close-up on the semi-transparent gauze curtain glowing softly with warm candlelight in the dark rainy night. The woman inside asks anxiously off-screen: \"那你呢？你在哪裡？\" On the outer side of the gauze, a pale hand in a red-gold embroidered sleeve rises and presses flat against the fabric, aligning palm-to-palm with the hand pressed on the inside. The cool, composed female voice speaks steadily off-screen: \"我在這裡。隔著一層布，我什麼都看得見。\" Audio: anxious voice followed by steady reassuring off-screen voice over rain, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "那你呢？你在哪裡？\n我在這裡。隔著一層布，我什麼都看得見。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S07",
+      "prompt": "Over-the-shoulder close-up from inside the dimly lit bridal chamber, both women's palms still aligned across the semi-transparent gauze curtain in warm flickering candlelight. The woman inside whispers urgently with restrained lip movement: \"為什麼不進來？\" Beyond the gauze, the woman outside answers firmly in her cool, low-pitched voice: \"因為我進去了，他們就知道裡面有兩個。\" Audio: urgent soft female whisper followed by firm composed female voice over steady rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "為什麼不進來？\n因為我進去了，他們就知道裡面有兩個。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S08a",
+      "prompt": "Close-up on the young woman in a heavy red-black-gold ceremonial robe and cat-ear gold crown standing outside the gauze curtain in dark rainy night shadows and warm lantern rim light. Her expression is grave and commanding as she speaks in a low, urgent tone: \"阿念，聽好。等一下無論聽見什麼，\" Audio: low, commanding young female voice over heavy rain outside, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "阿念，聽好。等一下無論聽見什麼，",
+      "ref_ids": [
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S08b",
+      "prompt": "Tight close-up on the young woman in a red silk bridal inner robe inside the dimly lit chamber, pressing her trembling hands against the semi-transparent gauze curtain as she listens intently, lips closed. The stern, cool female voice continues off-screen from outside: \"都不要出聲，不要開門，不要掀這塊紗。\" Audio: stern off-screen female command over steady pouring rain, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "都不要出聲，不要開門，不要掀這塊紗。",
+      "ref_ids": [
+        "ref_anian_gauze_inside"
+      ]
+    },
+    {
+      "id": "SC10_S09",
+      "prompt": "Medium close-up inside the dimly lit bridal chamber in warm candlelight and deep 1:8 shadows. The woman in red silk trembles as she looks at the silhouette on the gauze and asks: \"要是你輸了呢？\" Beyond the translucent curtain, the woman outside gives a slight, confident smile, replying with quiet pride: \"我從十四歲開始，就沒有輸過。\" Audio: trembling female question followed by calm confident female reply over heavy rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "要是你輸了呢？\n我從十四歲開始，就沒有輸過。",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S10a",
+      "prompt": "Extreme close-up on the two palms pressed palm-to-palm against opposite sides of the semi-transparent gauze curtain in dim warm candlelight. The outer hand trembles slightly against the thin fabric. Inside, the clear warm-toned female voice asks softly off-screen: \"那你為什麼在發抖？\" Audio: quiet questioning female voice and faint heartbeat-like tension over heavy rain, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "那你為什麼在發抖？",
+      "ref_ids": [
+        "ref_anian_gauze_inside",
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S10b",
+      "prompt": "Close-up on the young woman in a heavy red-black-gold ceremonial robe and cat-ear gold crown outside the gauze curtain in deep 1:8 shadow and faint lantern rim light. Her eyes glisten with tragic resolve as she speaks quietly in her cool, low-pitched voice: \"……因為這是最後一局。輸了，就沒有人替我站在這裡了。\" Audio: quiet, deeply tragic young female voice over heavy rain outside, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "……因為這是最後一局。輸了，就沒有人替我站在這裡了。",
+      "ref_ids": [
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S11",
+      "prompt": "Medium shot of the semi-transparent gauze curtain as the candle inside is suddenly blown out, plunging the bridal chamber into pitch darkness lit only by cold blue-gray rainy night lightning flashes. Outside the curtain, dark silhouettes clash violently in sudden combat; a brief cold metallic flash of a drawn blade cuts through the dark. A distant panicked male guard voice shouts off-screen in the rain: \"有刺客\" Audio: candle blown out whoosh, sharp metallic sword unsheathing, a single quick chime of a cat's gold bell, heavy thuds of bodies collapsing, pouring rain, and a distant off-screen shout, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "有刺客",
+      "ref_ids": [
+        "ref_zhaoning_gauze_outside"
+      ]
+    },
+    {
+      "id": "SC10_S12",
+      "prompt": "Medium close-up inside the pitch-dark bridal chamber lit by brief cold blue-gray rainy night lightning flashes. Behind the semi-transparent gauze curtain, the woman in a red silk inner robe trembles violently, crying out in terror toward the curtain: \"姊姊？姊姊！\" Sitting alert beneath the curtain hem in the dark, the fluffy white-and-cream Persian cat keeps its mouth completely closed, lips not moving, inner monologue in an aloof yet urgent aristocratic voice: \"別喊。她說過，不要出聲。\" Audio: terrified female cries followed by crisp urgent inner monologue over heavy rain and distant scuffle, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "姊姊？姊姊！\n別喊。她說過，不要出聲。",
+      "ref_ids": [
+        "ref_anian_gauze_dark",
+        "ref_cat_gauze_dark"
+      ]
+    },
+    {
+      "id": "SC10_S13",
+      "prompt": "Medium close-up inside the dark rainy-night bridal chamber lit by faint cold blue-gray light. Behind the semi-transparent gauze curtain, the woman in a red silk inner robe kneels on the floor, pressing her forehead tightly against the gauze and gripping the rug in silent trembling grief, lips closed. Beneath the curtain hem, dark red blood droplets splatter onto the lower edge of the fabric and floor. Beside the blood-stained hem, the fluffy white-and-cream Persian cat sits with its mouth completely closed, lips not moving, eyes filled with heavy sorrow as its inner monologue speaks: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" Audio: somber, deeply moved aristocratic inner monologue over steady pouring rain, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "她擋住了。本座看見了。……本座不喜歡看見這個。",
+      "ref_ids": [
+        "ref_anian_gauze_dark",
+        "ref_cat_gauze_dark"
+      ]
+    }
+  ]
+}

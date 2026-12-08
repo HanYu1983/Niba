@@ -1,0 +1,159 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_rain_steps",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial court robe with rain-soaked dark hems and an ornate nine-tailed gold hairpin crown, holding an ornate crimson oiled-paper umbrella, standing on wet stone palace steps late at night in pouring October rain scattered with fallen red autumn leaves, illuminated by warm red hanging palace lantern light from the left and cool blue-gray rain light from the right."
+    },
+    {
+      "id": "ref_anian_rain_steps",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, sitting on wet lower stone palace steps holding a tattered oiled-paper umbrella and cradling a fluffy white-and-cream Persian cat in her arms, surrounded by fallen red autumn leaves and glistening puddles late at night in pouring October rain, illuminated by warm red lantern reflections from the left and cool blue-gray rain light from the right."
+    },
+    {
+      "id": "ref_cat_rain_steps",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, cradled snugly in the arms of a young woman in a gray-blue patchwork linen dress beneath a tattered oiled-paper umbrella on wet stone palace steps late at night in pouring rain."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC05_S01",
+      "prompt": "Establishing wide shot of long wet stone palace steps late at night in pouring October rain. Fallen red autumn leaves cling to the glistening stone steps, and warm red hanging palace lanterns melt into blurred crimson reflections across puddles on the ground, creating a strong 1:8 low-key contrast between warm red lantern glow and cool dark rain shadows. Continuous heavy pouring rain hitting stone steps and distant low thunder filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC05_S02",
+      "prompt": "Medium-wide shot on the wet stone palace steps late at night in pouring rain with warm red lantern light from the left and cool rain light from the right. Standing higher on the steps under an ornate crimson umbrella with her red-black-gold phoenix robe hem soaked, the noblewoman looks down and speaks coldly with restrained lip movement: \"起來。\" Seated on the lower steps under a tattered paper umbrella cradling the fluffy white-and-cream Persian cat, the identical woman in a gray-blue patchwork linen dress looks up casually and replies in a relaxed, stubborn tone: \"地上涼，坐著舒服。\" Audio: cool, composed, low-pitched noblewoman voice followed by clear, warm-toned young female voice over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "起來。\n地上涼，坐著舒服。",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps",
+        "ref_anian_rain_steps",
+        "ref_cat_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S03",
+      "prompt": "Low-angle medium close-up looking up at the noblewoman standing under the ornate crimson umbrella on the wet palace steps in pouring rain, warm red lantern light on the left side of her pale face and cool blue-gray rain shadow on the right (1:8 contrast). Her jaw tightens slightly as she repeats firmly with crisp, authoritative lip movement: \"我說，起來。\" Audio: cool, composed, low-pitched young female voice with sharp commanding weight over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我說，起來。",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S04",
+      "prompt": "Medium two-shot on the wet stone palace steps late at night in pouring rain, framing the ornate crimson umbrella above and the tattered paper umbrella below as heavy rainwater streams off both edges into one shared curtain of falling water. Beneath the tattered umbrella, the young woman in a gray-blue patchwork linen dress looks up steadily through the rain curtain and speaks calmly with natural lip movement: \"大人，你的傘很好。可你腳下的水，跟我腳下的水，是同一場雨。\" Audio: clear, warm-toned young female voice, calm and resolute, over continuous heavy rain hitting both umbrellas, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "大人，你的傘很好。可你腳下的水，跟我腳下的水，是同一場雨。",
+      "ref_ids": [
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S05",
+      "prompt": "Medium tracking shot on the wet stone palace steps in pouring rain under warm red lantern glow and cool rain shadows. Remaining silent, the noblewoman in the rain-soaked red-black-gold phoenix robe slowly descends two stone steps closer to the seated woman cradling the Persian cat, stopping just one arm's length above her. The seated woman tilts her head up warily and asks with natural lip movement: \"你來做什麼？\" Audio: wet footsteps on stone steps, followed by a clear, cautious young female voice over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你來做什麼？",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps",
+        "ref_anian_rain_steps",
+        "ref_cat_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S06",
+      "prompt": "Over-the-shoulder close-up past the tattered umbrella edge onto the noblewoman standing one step above under her crimson umbrella in pouring rain, strong 1:8 red-and-blue contrast. The noblewoman speaks low and evenly: \"我來給你一樣東西。\" From the foreground shadow, the seated woman asks softly: \"什麼？\" Suddenly the rain roars louder and a brief flash of cold lightning illuminates both identical faces as the noblewoman says heavily with minimal lip movement: \"我的臉。\" Audio: cool low-pitched female voice, quiet female question, rising heavy rain roar and distant thunder rumble, then the final three words, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "我來給你一樣東西。\n什麼？\n我的臉。",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps",
+        "ref_anian_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S07",
+      "prompt": "Close-up reverse shot on the seated woman in a gray-blue patchwork linen dress under her tattered umbrella in roaring night rain, her eyes widening slightly in disbelief as she whispers: \"……三天？\" Immediately cut or hold over-shoulder onto the noblewoman under the crimson umbrella answering with unshakeable certainty: \"三天。\" Audio: hesitant, astonished young female voice followed by decisive, cold low-pitched female voice over roaring pouring rain, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "……三天？\n三天。",
+      "ref_ids": [
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S08",
+      "prompt": "Medium close-up two-shot on the rain-slick palace steps with warm red lantern light from the left and cool rain light from the right. Looking up from beneath the tattered umbrella, the woman in gray-blue asks steadily: \"三天之後呢？\" Standing firm above her under the crimson umbrella, the noblewoman answers coldly and decisively with minimal lip movement: \"三天之後，你要嘛恨我，要嘛謝我。\" Audio: clear young female question followed by cold, resolute low-pitched female voice over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "三天之後呢？\n三天之後，你要嘛恨我，要嘛謝我。",
+      "ref_ids": [
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S09",
+      "prompt": "Close-up on the seated woman in a gray-blue patchwork linen dress under her tattered umbrella in the pouring night rain, warm red lantern light catching one cheek while the other stays in cool rain shadow. She gazes steadily upward and asks in a calm, probing tone: \"要是我既不恨，也不謝呢？\" Audio: clear, warm-toned young female voice, steady and probing, over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "要是我既不恨，也不謝呢？",
+      "ref_ids": [
+        "ref_anian_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S10",
+      "prompt": "Medium close-up on the wet palace steps in pouring rain under warm red lantern glow and cool rain shadows. The noblewoman's gaze softens with fierce resolve as she steps slightly forward and pushes the ornate crimson umbrella one inch ahead toward the woman in gray-blue, rainwater cascading off the red canopy between their locked eyes. She speaks gently yet irrevocably: \"那你就還是阿念。這一回，我替你擋。\" Audio: cool, low-pitched young female voice turning unexpectedly tender and fiercely resolute over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "那你就還是阿念。這一回，我替你擋。",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps",
+        "ref_anian_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S11",
+      "prompt": "Medium close-up on the wet stone steps in pouring rain as the woman in the gray-blue patchwork linen dress slowly rises to her feet, deeply moved, looking directly into the noblewoman's eyes and asking softly: \"大人，你這樣的人，也會替別人擋嗎？\" The noblewoman under the crimson umbrella answers candidly with quiet honesty: \"我不會。所以我得學。\" Audio: moved, earnest young female voice followed by quiet, sincere low-pitched female voice over heavy pouring rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "大人，你這樣的人，也會替別人擋嗎？\n我不會。所以我得學。",
+      "ref_ids": [
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S12",
+      "prompt": "Tight close-up on their hands in the pouring night rain under warm red lantern reflections as the woman in gray-blue reaches out and takes the wooden handle of the ornate crimson umbrella. As her fingers close around the handle, her hand briefly brushes the noblewoman's pale, visibly trembling, ice-cold fingers. Off-screen close whisper in a clear, heart-aching young female voice: \"……你的手好冰。\" Audio: quiet, tender young female voice over pouring rain and wet clothing rustle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "……你的手好冰。",
+      "ref_ids": [
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S13",
+      "prompt": "Medium close-up of the two identical women standing face-to-face at arm's length under the crimson umbrella on the wet palace steps in pouring rain, warm red lantern glow from the left and cool rain light from the right. The noblewoman pulls her cold hand back slightly and says defensively: \"天冷。\" Looking at her with gentle, knowing warmth, the woman in gray-blue replies softly: \"現在是十月。\" Audio: curt, defensive low-pitched female voice followed by soft, gentle young female voice over pouring rain, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "天冷。\n現在是十月。",
+      "ref_ids": [
+        "ref_zhaoning_rain_steps",
+        "ref_anian_rain_steps"
+      ]
+    },
+    {
+      "id": "SC05_S14",
+      "prompt": "Low-angle close-up on the fluffy white-and-cream Persian cat wearing a silk ribbon bow and gold bell, cradled snugly in the arms of the woman holding the crimson umbrella, with the two women's rain-soaked hems and fallen red autumn leaves in the soft background under red lantern reflections. The cat blinks slowly in the rain, mouth completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice: \"右邊的接了傘。左邊的輸了。本座記下了。\" Audio: crisp aristocratic inner monologue voiceover, a single faint gold bell chime, and steady pouring rain, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "右邊的接了傘。左邊的輸了。本座記下了。",
+      "ref_ids": [
+        "ref_cat_rain_steps",
+        "ref_anian_rain_steps",
+        "ref_zhaoning_rain_steps"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_lotus_dusk",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a refined white, gold, and red ceremonial court robe and delicate gold hairpins, standing at the stone edge of a tranquil lotus pond at sunset dusk illuminated by warm golden evening sunlight and soft 1:4 shadows, with glowing golden water and lotus leaves behind her."
+    },
+    {
+      "id": "ref_cat_lotus_dusk",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow and a small gold bell around its neck, sitting quietly on the stone edge of a tranquil lotus pond at sunset dusk illuminated by warm golden evening light."
+    },
+    {
+      "id": "ref_anian_water_reflection",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends and her braided hair loosely undone, appearing as a clear, surreal reflection on the mirror-like golden-lit surface of a tranquil lotus pond at sunset dusk, looking upward."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC12_S01",
+      "prompt": "Medium-wide establishing shot at the stone edge of a tranquil lotus pond at sunset dusk, warm golden evening sunlight creating a 1:4 contrast across the scene. A young woman wearing a white, gold, and red ceremonial court robe stands alone by the water's edge, gazing down silently at the still pond surface. Sitting quietly beside her feet on the stone edge is a fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell. Continuous steady evening breeze rustling lotus leaves and gentle water lapping against the stone, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhaoning_lotus_dusk",
+        "ref_cat_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S02",
+      "prompt": "High-angle over-the-shoulder shot looking down from beside the woman in a white, gold, and red ceremonial robe into the mirror-like lotus pond illuminated by warm golden sunset light. On the still water surface, the reflection is not her ceremonial robe—instead, an identical young woman wearing a worn gray-blue patchwork linen dress with loose undone braids gazes upward calmly. The standing woman speaks softly and pensively: \"大人，你說，水裡那個人，是我，還是她？\" Beside her feet, the Persian cat looks at the water with its mouth completely closed, lips not moving, as its aloof, Zen-like aristocratic inner monologue resonates: \"都是。也都不是。\" Audio: soft contemplative female voice followed by aloof aristocratic inner monologue over gentle evening breeze and water ambience, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "大人，你說，水裡那個人，是我，還是她？\n都是。也都不是。",
+      "ref_ids": [
+        "ref_zhaoning_lotus_dusk",
+        "ref_anian_water_reflection",
+        "ref_cat_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S03",
+      "prompt": "Medium close-up on the young woman in a white, gold, and red ceremonial robe standing by the lotus pond at sunset dusk, warm golden light illuminating her face with clear 1:4 contrast as she gazes down at the water and asks quietly with relaxed lip movement: \"那我是誰？\" The camera tilts slightly down to the fluffy white-and-cream Persian cat sitting at her feet, mouth completely closed, lips not moving, as its warm, approving inner monologue replies: \"妳是那個終於肯低頭看水的人。\" Audio: quiet questioning female voice followed by warm approving inner monologue over gentle lotus pond breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "那我是誰？\n妳是那個終於肯低頭看水的人。",
+      "ref_ids": [
+        "ref_zhaoning_lotus_dusk",
+        "ref_cat_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S04",
+      "prompt": "Close-up on the young woman in a white, gold, and red ceremonial robe standing beside the lotus pond at dusk, warm golden sunset light illuminating her face against the softly glowing golden pond backdrop. After a brief silent beat of quiet reflection looking down at the water, her brow relaxes into serene, open clarity as she speaks calmly and steadily: \"我從前以為，這張臉是我的。現在才知道，這張臉是借來的。\" Audio: calm, composed, low-pitched female voice with quiet enlightenment over gentle water lapping, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "我從前以為，這張臉是我的。現在才知道，這張臉是借來的。",
+      "ref_ids": [
+        "ref_zhaoning_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S05",
+      "prompt": "Close-up angled down at the mirror-like lotus pond surface glowing with golden sunset light, showing the clear reflection of the identical young woman in a worn gray-blue patchwork linen dress with loose undone braids gazing upward peacefully, while the hem of the white-gold-red robe rests at the stone edge. Off-screen, the standing woman's calm, composed, low-pitched voice continues steadily: \"我替她活了二十四年，她替我活了二十四年。\" Audio: steady, deeply peaceful female voiceover over soft water lapping and evening breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "我替她活了二十四年，她替我活了二十四年。",
+      "ref_ids": [
+        "ref_anian_water_reflection",
+        "ref_zhaoning_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S06",
+      "prompt": "Close-up on the fluffy white-and-cream Persian cat sitting on the stone pond edge under warm golden sunset light, tilting its head slightly upward toward the woman with bright attentive eyes, mouth completely closed, lips not moving. Its curious, expectant aristocratic inner monologue speaks: \"那接下來呢？\" Audio: expectant aristocratic inner monologue over gentle evening breeze and faint water ripples, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "那接下來呢？",
+      "ref_ids": [
+        "ref_cat_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S07",
+      "prompt": "Tight close-up on the calm lotus pond surface reflecting the gray-blue patchwork woman in golden sunset light. A single slender pale finger reaches down and gently touches the water. At the exact moment of contact, golden sunset light scatters across expanding concentric ripples, shattering the reflection into shimmering fragments of gold. Crisp water droplet ripple sound and gentle evening breeze filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_anian_water_reflection"
+      ]
+    },
+    {
+      "id": "SC12_S08",
+      "prompt": "Front-facing medium close-up on the young woman in a white, gold, and red ceremonial robe straightening up by the lotus pond at sunset dusk, warm golden evening light illuminating her face and hairpins with shimmering golden pond water behind her. Her eyes turn bright, clear, and resolute as a confident, open smile rises on her lips, speaking firmly with natural lip movement: \"接下來，換我們一起活。\" Audio: clear, resolute, warmly confident female voice over gentle evening breeze, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "接下來，換我們一起活。",
+      "ref_ids": [
+        "ref_zhaoning_lotus_dusk"
+      ]
+    },
+    {
+      "id": "SC12_S09",
+      "prompt": "Medium shot by the lotus pond at sunset dusk. In the soft-focus warm golden background, the young woman in a white, gold, and red ceremonial robe stands tall and proud facing the evening breeze. In the foreground on the stone edge, the fluffy white-and-cream Persian cat sits serenely, mouth completely closed, lips not moving, as its deeply relieved, wistful aristocratic inner monologue resonates: \"……本座等這句話，等了二十四年。比等妳們相認還久。\" Audio: deeply relieved inner monologue over gentle evening breeze and soft water ripples, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "……本座等這句話，等了二十四年。比等妳們相認還久。",
+      "ref_ids": [
+        "ref_cat_lotus_dusk",
+        "ref_zhaoning_lotus_dusk"
+      ]
+    }
+  ]
+}

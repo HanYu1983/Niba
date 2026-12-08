@@ -1,0 +1,226 @@
+{
+  "references": [
+    {
+      "id": "ref_anian_hou_gate",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with natural unadorned features wearing a rich red-and-gold ceremonial court robe, cradling a fluffy white-and-cream Persian cat in her arms, standing beside a grand canopy horse carriage beneath the carved stone gate and wooden plaque of a noble marquisate mansion on a snowy morning under soft diffused snow-reflected white light."
+    },
+    {
+      "id": "ref_peiyan_hou_gate",
+      "type": "character_with_env",
+      "prompt": "A tall, sharp-featured young East Asian general wearing dark ink-black iron armor over a dark cloak with his hand resting on his sword hilt, bowing respectfully beside a grand canopy horse carriage in front of the snowy stone gate and wooden plaque of a noble marquisate mansion under soft diffused snow-reflected white light."
+    },
+    {
+      "id": "ref_cat_hou_gate",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, cradled snugly in the arms of a woman in a red-and-gold ceremonial court robe beside a grand canopy carriage in front of a snowy noble mansion gate under soft diffused snow-reflected white light."
+    },
+    {
+      "id": "ref_anian_plum_snow",
+      "type": "character_with_env",
+      "prompt": "The same young East Asian woman with natural unadorned features wearing a luxurious white-and-gold fox-fur cloak over her court dress, cradling a fluffy white-and-cream Persian cat under blooming red plum blossom trees in heavy falling snow inside a quiet palace courtyard under soft diffused snow-reflected white light."
+    },
+    {
+      "id": "ref_cat_plum_snow",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, nestled warmly against a white-and-gold fox-fur cloak under blooming red plum blossom trees in heavy falling snow under soft diffused snow-reflected white light."
+    },
+    {
+      "id": "ref_anian_snowy_path",
+      "type": "character_with_env",
+      "prompt": "The same young East Asian woman with natural unadorned features wearing a worn cream-white and gray-blue old cloak over a palace skirt, with worn patched cloth boots peeking from beneath the hem, cradling a fluffy white-and-cream Persian cat as she walks along a snow-covered stone palace path lined with red palace walls under soft diffused snow-reflected white light and gentle sunlight."
+    },
+    {
+      "id": "ref_cat_snowy_path",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, cradled in the arms of a woman in a worn cream-white and gray-blue cloak along a snow-covered stone palace path under soft diffused snow-reflected white light."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC08_S01",
+      "prompt": "Medium-wide establishing shot in front of the snowy stone gate and carved wooden plaque of a noble marquisate mansion on a snowy morning, illuminated by soft 1:2 high-key diffused snow-reflected white light. The young woman in a rich red-and-gold ceremonial court robe stands beside a grand canopy horse carriage holding a fluffy white-and-cream Persian cat, looking up at the plaque. A tall sharp-featured general in dark ink-black iron armor approaches and bows respectfully, hand resting on his sword hilt. Steady ambient winter wind, snow crunching underfoot, and faint horse snort filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_anian_hou_gate",
+        "ref_peiyan_hou_gate",
+        "ref_cat_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S02",
+      "prompt": "Medium two-shot in front of the snowy mansion gate under soft diffused snow-reflected white light, the grand canopy carriage behind them. The armored general straightens from his bow, studying her with a deep, steady male voice with restrained warmth: \"郡主今日，似乎不太一樣。\" The young woman in the red-gold court robe lifts her chin slightly, mimicking haughty court cadence in her clear young female voice with gentle lip movement: \"哪裡不一樣？\" Audio: two clear voices over quiet winter wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "郡主今日，似乎不太一樣。\n哪裡不一樣？",
+      "ref_ids": [
+        "ref_peiyan_hou_gate",
+        "ref_anian_hou_gate",
+        "ref_cat_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S03a",
+      "prompt": "Medium close-up on the tall general in dark ink-black iron armor in front of the snowy mansion gate under soft diffused white light. His sharp eyes glance down toward the cat in her arms in the soft foreground edge as he speaks in his calm, measured low-pitched male voice: \"郡主從不抱貓。她說貓毛會沾在朝服上。\" Audio: calm male voice over quiet snow wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "郡主從不抱貓。她說貓毛會沾在朝服上。",
+      "ref_ids": [
+        "ref_peiyan_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S03b",
+      "prompt": "Medium shot of the young woman in the red-gold court robe cradling the fluffy Persian cat beside the grand canopy carriage in front of the snowy mansion gate under soft diffused white light. She holds the cat calmly while the general continues off-screen in his calm, measured low-pitched male voice: \"還有，郡主從不站在車下等人。她只讓人等。\" Audio: off-screen male voice over quiet winter wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "還有，郡主從不站在車下等人。她只讓人等。",
+      "ref_ids": [
+        "ref_anian_hou_gate",
+        "ref_cat_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S04",
+      "prompt": "Medium over-the-shoulder shot from behind the armored general's dark shoulder toward the young woman in the red-gold court robe at the snowy mansion gate under soft diffused white light. She hugs the fluffy Persian cat tighter and asks candidly in her clear, warm-toned young female voice: \"那侯爺覺得，這樣好嗎？\" In the foreground, his jaw softens slightly as he replies off-angle in a sincere, low male voice: \"好。比從前好。\" Audio: two clear voices over quiet snow wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那侯爺覺得，這樣好嗎？\n好。比從前好。",
+      "ref_ids": [
+        "ref_anian_hou_gate",
+        "ref_cat_hou_gate",
+        "ref_peiyan_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S05",
+      "prompt": "Medium close-up of the young woman in the red-gold court robe cradling the cat at the snowy mansion gate under soft diffused white light, slightly surprised as she asks in a quiet, startled young female voice: \"你不問我是誰？\" Off-screen, the general's deep, affectionate low male voice answers softly: \"我認得那碗水。\" Audio: female voice followed by deep off-screen male voice over quiet wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "你不問我是誰？\n我認得那碗水。",
+      "ref_ids": [
+        "ref_anian_hou_gate",
+        "ref_cat_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S06",
+      "prompt": "Tight close-up on the young woman in the red-gold court robe against the snowy mansion gate backdrop under soft diffused white light. She freezes in sudden recognition, her eyes widening softly as she whispers in a breathy, stunned young female voice with minimal lip movement: \"……城門外，那年冬天？\" Audio: soft breathy female voice over quiet snow wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "……城門外，那年冬天？",
+      "ref_ids": [
+        "ref_anian_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S07a",
+      "prompt": "Medium close-up on the armored general standing in the snow outside the mansion gate under soft 1:2 diffused white light. His stern expression melts into warm nostalgia as he speaks in a gentle, reminiscent low male voice: \"那年我打了敗仗，全城只有一個賣菜的姑娘，\" Audio: warm, nostalgic male voice over quiet winter wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "那年我打了敗仗，全城只有一個賣菜的姑娘，",
+      "ref_ids": [
+        "ref_peiyan_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S07b",
+      "prompt": "Tight close-up on the armored general's warm eyes and gentle half-smile against the snowy mansion gate under soft diffused white light, reflecting the image of the woman warmly cradling the cat. He continues in his gentle, reminiscent low male voice: \"肯給我一碗熱水，還罵我沒出息。\" Audio: warm male voice with quiet chuckle over soft snow wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "肯給我一碗熱水，還罵我沒出息。",
+      "ref_ids": [
+        "ref_peiyan_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S08",
+      "prompt": "Medium two-shot outside the snowy mansion gate under soft diffused white light. The young woman in the red-gold court robe lowers her head shyly over the cat, murmuring in a bashful young female voice: \"我那時不知道你是侯爺。\" The armored general steps slightly closer beside her, speaking with unwavering protective devotion in his deep, resolute male voice: \"我知道你不是郡主。但那碗水，是真的。\" Audio: two clear voices over quiet winter wind, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "我那時不知道你是侯爺。\n我知道你不是郡主。但那碗水，是真的。",
+      "ref_ids": [
+        "ref_anian_hou_gate",
+        "ref_cat_hou_gate",
+        "ref_peiyan_hou_gate"
+      ]
+    },
+    {
+      "id": "SC08_S09",
+      "prompt": "Medium close-up under blooming red plum blossom trees in heavy falling snow inside a quiet palace courtyard, soft 1:2 diffused white light. The young woman wears a white-and-gold fox-fur cloak, cradling the fluffy Persian cat and asking in a playful young female voice: \"大人，你冷不冷？\" The cat twitches an ear with half-closed disdainful eyes, mouth completely closed, lips not moving, inner monologue in an aloof, haughty, slightly nasal aristocratic voice: \"本座一身毛。問這問題的才是傻子。\" Audio: female voice followed by crisp inner monologue and faint falling snow sound, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "大人，你冷不冷？\n本座一身毛。問這問題的才是傻子。",
+      "ref_ids": [
+        "ref_anian_plum_snow",
+        "ref_cat_plum_snow"
+      ]
+    },
+    {
+      "id": "SC08_S10a",
+      "prompt": "Medium close-up under the snowy red plum blossom trees under soft diffused white light. The young woman pulls the white-and-gold fox-fur cloak around her shoulders over the cat, speaking with wry realization in her clear, warm-toned young female voice: \"我從前覺得，穿得少是因為窮。現在才知道，穿得少是因為要好看。\" Audio: clear female voice over soft winter wind, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "我從前覺得，穿得少是因為窮。現在才知道，穿得少是因為要好看。",
+      "ref_ids": [
+        "ref_anian_plum_snow",
+        "ref_cat_plum_snow"
+      ]
+    },
+    {
+      "id": "SC08_S10b",
+      "prompt": "Close-up on the young woman in the white-and-gold fox-fur cloak under falling snowflakes and red plum blossoms, soft diffused white light. She lets out a light, self-deprecating chuckle as she speaks in her clear young female voice: \"原來有錢人的冷，也是要花錢的。\" Audio: light female chuckle and clear voice over quiet winter wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "原來有錢人的冷，也是要花錢的。",
+      "ref_ids": [
+        "ref_anian_plum_snow"
+      ]
+    },
+    {
+      "id": "SC08_S11",
+      "prompt": "Low-angle close-up insert shot of worn patched cloth boots peeking out from beneath a palace skirt hem, stepping onto a snow-covered stone palace path and leaving footprints. As the snow and wind ease slightly, a gentle ray of warm sunlight breaks through to illuminate the worn cloth boots against the white snow. Steady crunching footsteps in fresh snow and faint winter breeze filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC08_S12a",
+      "prompt": "Medium tracking shot along a snow-covered stone palace path lined with red palace walls, soft diffused white light with gentle sunlight breaking through. Wearing a worn cream-white and gray-blue cloak and cradling the fluffy Persian cat, the young woman walks slowly with her gaze lowered, speaking softly in her clear young female voice: \"他們叫我郡主，跪我，怕我。\" Audio: clear female voice over soft footsteps in snow, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "他們叫我郡主，跪我，怕我。",
+      "ref_ids": [
+        "ref_anian_snowy_path",
+        "ref_cat_snowy_path"
+      ]
+    },
+    {
+      "id": "SC08_S12b",
+      "prompt": "Medium close-up as the young woman in the worn cream-white and gray-blue cloak slows to a near stop on the snowy palace path, hugging the cat close, longing for her mother in a gentle, wistful young female voice: \"可我走過這條路，只想知道我娘屋前的雪，有沒有人掃。\" Audio: wistful female voice over quiet snow wind, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "可我走過這條路，只想知道我娘屋前的雪，有沒有人掃。",
+      "ref_ids": [
+        "ref_anian_snowy_path",
+        "ref_cat_snowy_path"
+      ]
+    },
+    {
+      "id": "SC08_S13",
+      "prompt": "Close-up on the fluffy white-and-cream Persian cat cradled in the arms of the woman in the worn cream-white and gray-blue cloak on the snowy palace path under soft sunlight. The cat looks up calmly with mouth completely closed, lips not moving, inner monologue in an aloof, steady aristocratic voice: \"左邊的會掃。她昨天去了城南，掃了一整個下午。\" In the soft background edge, the woman stops abruptly in stunned emotion. Audio: crisp inner monologue over quiet snow wind, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "左邊的會掃。她昨天去了城南，掃了一整個下午。",
+      "ref_ids": [
+        "ref_cat_snowy_path",
+        "ref_anian_snowy_path"
+      ]
+    },
+    {
+      "id": "SC08_S14",
+      "prompt": "Medium close-up of the young woman in the worn cream-white and gray-blue cloak standing still on the snowy palace path under gentle sunlight, eyes glistening with moved tears and surprise. The fluffy Persian cat in her arms lets out a soft natural \"喵。\" as her lips curve into a tender, knowing smile and she murmurs in a soft, moved young female voice: \"……大人，你有時候，真的很像一個人。\" Audio: soft cat meow followed by tender female voice over quiet winter breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "喵。\n……大人，你有時候，真的很像一個人。",
+      "ref_ids": [
+        "ref_anian_snowy_path",
+        "ref_cat_snowy_path"
+      ]
+    },
+    {
+      "id": "SC08_S15",
+      "prompt": "Tight close-up on the fluffy white-and-cream Persian cat's deep, mysterious eyes as gentle sunlight catches the snow behind it along the palace path. The cat gazes calmly with mouth completely closed, lips not moving, inner monologue in a deep, enigmatic aristocratic voice: \"本座像很多人。本座是這座城所有祕密的總和。\" Audio: enigmatic inner monologue and a single faint gold bell chime over quiet breeze, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "本座像很多人。本座是這座城所有祕密的總和。",
+      "ref_ids": [
+        "ref_cat_snowy_path"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_palace_steps",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial court robe and an ornate nine-tailed gold hairpin crown, with half a broken jade pendant tucked at her collar, on wide white marble palace steps strewn with pink cherry blossom petals in bright soft spring morning sunlight."
+    },
+    {
+      "id": "ref_anian_palace_steps",
+      "type": "character_with_env",
+      "prompt": "An identical young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, half a broken jade pendant hanging at her neck, beside a woven bamboo basket holding fresh green vegetables and folded embroidery samples on wide white marble palace steps strewn with pink cherry blossom petals in bright soft spring morning sunlight."
+    },
+    {
+      "id": "ref_cat_palace_steps",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, sitting upright on a brocade cushion placed on the corner of wide white marble palace steps strewn with pink cherry blossom petals in bright soft spring morning sunlight."
+    },
+    {
+      "id": "ref_qinghe_palace_steps",
+      "type": "character_with_env",
+      "prompt": "A composed young East Asian palace maid in her twenties wearing a neat dark-cyan and muted-gold court attendant dress with her hair tied in a tidy low bun, holding a carved lacquer tray while standing on wide white marble palace steps strewn with pink cherry blossom petals in bright soft spring morning sunlight."
+    },
+    {
+      "id": "ref_guard_palace_steps",
+      "type": "character_with_env",
+      "prompt": "A stern East Asian imperial guard commander in his thirties wearing dark steel-and-crimson palace armor with one hand resting on the hilt of his sheathed sword, standing on wide white marble palace steps strewn with pink cherry blossom petals in bright soft spring morning sunlight."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC03_S01",
+      "prompt": "Wide high-to-low establishing shot of wide white marble palace steps strewn with pink cherry blossom petals under bright soft 1:2 spring morning sunlight filtering through blooming cherry trees. Standing on the upper steps is the regal young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown, flanked by the palace maid in a dark-cyan dress holding a lacquer tray and the stern imperial guard commander in dark steel-and-crimson armor with his hand on his sword hilt. Kneeling on the lower marble step beside a woven bamboo basket is the identical young woman in a gray-blue patchwork linen dress. Sitting on a brocade cushion on a step corner between them is the white-and-cream Persian cat. The guard commander barks down fiercely: \"跪下！見長公主，還不跪！\" Audio: stern, commanding male voice echoing slightly on stone steps over spring wind, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "跪下！見長公主，還不跪！",
+      "ref_ids": [
+        "ref_guard_palace_steps",
+        "ref_anian_palace_steps",
+        "ref_zhaoning_palace_steps",
+        "ref_qinghe_palace_steps",
+        "ref_cat_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S02",
+      "prompt": "Low-angle medium shot on the lower white marble palace steps under bright soft spring morning sunlight with pink cherry blossom petals drifting past. The young woman in a gray-blue patchwork linen dress kneels with her head slightly bowed beside her woven bamboo basket filled with fresh green vegetables and folded embroidery samples, speaking up with calm, aggrieved composure: \"大人，小女只是來送繡樣的。籃子裡是菜，不是刀。\" Audio: clear, warm-toned young female voice with steady honesty over gentle wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "大人，小女只是來送繡樣的。籃子裡是菜，不是刀。",
+      "ref_ids": [
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S03",
+      "prompt": "Low-angle medium close-up looking up the white marble palace steps at the regal young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown, with the palace maid holding a lacquer tray in soft focus behind her. Illuminated by bright soft spring sunlight from the left, she looks down coldly and speaks with detached authority: \"抬起頭來。\" Audio: cool, composed, low-pitched young female voice over faint wind, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "抬起頭來。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps",
+        "ref_qinghe_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S04",
+      "prompt": "Medium close-up of the kneeling young woman in a gray-blue patchwork linen dress on the lower white marble palace steps, keeping her gaze lowered respectfully toward the stone beneath dappled cherry blossom sunlight: \"小女不敢。怕嚇著貴人。\" Audio: clear, warm-toned young female voice, humble and cautious, over gentle wind, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "小女不敢。怕嚇著貴人。",
+      "ref_ids": [
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S05",
+      "prompt": "Tighter close-up on the regal young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown on the upper marble steps, bright spring sunlight catching her pale face from the left. Her eyes narrow slightly as she speaks with unquestionable command: \"我命你抬頭。\" Audio: cool, composed, low-pitched young female voice, firm and icy, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "我命你抬頭。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S06",
+      "prompt": "Medium-wide over-the-shoulder shot from behind the regal woman on the upper white marble steps looking down at the kneeling young woman in a gray-blue patchwork linen dress. The kneeling woman slowly lifts her face into the bright spring morning sunlight, revealing the exact same face. A long silent pause holds as a breeze blows pink cherry blossom petals swirling slowly through the space between the two identical women. Continuous steady spring wind and soft rustling of falling cherry blossom petals filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_anian_palace_steps",
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S07",
+      "prompt": "Close-up on the regal young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown on the sunlit marble steps. Her pupils dilate and her breath catches in shock, then she forces her expression back into restraint, speaking urgently without turning around: \"……青禾，退下。所有人都退下。\" Audio: cool, low-pitched young female voice with suppressed shock and tight authority, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "……青禾，退下。所有人都退下。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S08",
+      "prompt": "Medium shot on the upper white marble palace steps strewn with cherry blossom petals. The palace maid in a dark-cyan dress holding a lacquer tray steps forward hesitantly, speaking with anxious concern: \"郡主——\" The regal young woman in red-black-gold cuts her off sharply without looking back: \"我說，退下。\" Both the palace maid and the imperial guard commander in dark armor bow hastily and retreat down the steps. Audio: anxious young female maid voice cut short by sharp, commanding low-pitched female voice, followed by receding footsteps on stone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "青禾:郡主—— / 我說，退下。",
+      "ref_ids": [
+        "ref_qinghe_palace_steps",
+        "ref_zhaoning_palace_steps",
+        "ref_guard_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S09",
+      "prompt": "Medium two-shot on the cleared white marble palace steps blanketed in pink cherry blossom petals under bright soft 1:2 spring sunlight. The two identical young women now sit face-to-face at close range, one foot apart, with the white-and-cream Persian cat sitting upright on its brocade cushion directly between them. The woman in the red-black-gold ceremonial robe leans slightly on one hand, asking softly: \"你叫什麼名字？\" The woman in the gray-blue patchwork linen dress looks up and answers honestly: \"蘇念。街坊叫我阿念。\" Audio: restrained, low-pitched female voice followed by clear, warm-toned female voice over gentle wind, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "你叫什麼名字？蘇念。街坊叫我阿念。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps",
+        "ref_anian_palace_steps",
+        "ref_cat_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S10a",
+      "prompt": "Close-up on the regal young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown sitting on the marble step in soft spring morning sunlight, leaning slightly forward as she probes gently: \"念。哪個念？\" Audio: cool, low-pitched young female voice, soft and insistent over gentle wind, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "念。哪個念？",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S10b",
+      "prompt": "Medium close-up on the young woman in a gray-blue patchwork linen dress sitting on the marble step among cherry blossom petals, soft frontal spring sunlight illuminating her earnest face as she begins to explain calmly: \"懷念的念。我娘說，撿到我的那天，\" Audio: clear, warm-toned young female voice with unhurried storyteller cadence over gentle wind, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "懷念的念。我娘說，撿到我的那天，",
+      "ref_ids": [
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S10c",
+      "prompt": "Tighter close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step, her eyes softening with quiet tenderness as cherry blossom petals drift behind her and she finishes softly: \"她一直在念一個人的名字，念到忘了自己要念誰。\" Audio: clear, warm-toned young female voice with deep tenderness and quiet sorrow over gentle wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "她一直在念一個人的名字，念到忘了自己要念誰。",
+      "ref_ids": [
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S11",
+      "prompt": "Medium close-up of the two identical women sitting close together on the sunlit marble steps. The woman in the red-black-gold ceremonial robe reaches out urgently toward the half-broken jade pendant at the other's collar: \"你脖子上那塊玉，給我看看。\" The woman in the gray-blue patchwork dress instinctively clutches the jade pendant against her chest, guarding it: \"這是我娘給的。\" Audio: urgent low-pitched female voice followed by guarded warm-toned female voice, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "你脖子上那塊玉，給我看看。這是我娘給的。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps",
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S12",
+      "prompt": "Close-up on the regal young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown on the sunlit marble step. Her expression softens as her trembling fingers reach into her own collar and draw out an identical half-broken jade pendant, speaking gently: \"我不搶。我這裡，也有一塊。\" Audio: cool, low-pitched young female voice softened with gentle reassurance, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "我不搶。我這裡，也有一塊。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S13",
+      "prompt": "Extreme close-up of two pairs of hands holding two halves of a broken pale green jade pendant in mid-air above cherry-blossom-strewn marble steps, as bright spring morning sunlight focuses directly on the jade. The two jagged broken edges slide together and lock seamlessly into one complete jade pendant with zero gap. Faint crisp clink of jade meeting jade and continuous soft spring wind filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC03_S14",
+      "prompt": "Close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step. Her hand loosens from the jade, her lips part slightly, and her eyes widen in stunned awe as she whispers softly: \"……大人。\" Audio: breathless, stunned young female whisper over quiet spring wind, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "……大人。",
+      "ref_ids": [
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S15",
+      "prompt": "Close-up on the regal young woman in a red-black-gold ceremonial robe looking at the identical woman in the soft foreground right on the sunlit marble steps. She blurts out with unguarded warmth: \"別叫大人。\" The woman in gray-blue asks eagerly in return: \"那叫什麼？\" Audio: unguarded warm low-pitched female voice followed by hopeful, curious warm-toned female voice, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "別叫大人。那叫什麼？",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps",
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S16",
+      "prompt": "Close-up on the regal young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown on the sunlit marble steps. Her raised hand freezes mid-air, then slowly pulls back to her lap as her eyes soften yet force back restraint: \"叫……先叫大人。我還不習慣。\" Audio: cool, composed, low-pitched young female voice, halting then gently restrained over soft wind, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "叫……先叫大人。我還不習慣。",
+      "ref_ids": [
+        "ref_zhaoning_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S17a",
+      "prompt": "Medium close-up centered on the fluffy white-and-cream Persian cat wearing a silk ribbon bow and gold bell, sitting upright on its brocade cushion between the two identical women in soft focus on the cherry-blossom-strewn marble steps. The cat stares forward with regal exasperation, mouth completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice: \"本座等了二十四年，就等這一聲。\" Audio: crisp inner monologue voiceover over soft spring wind, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "本座等了二十四年，就等這一聲。",
+      "ref_ids": [
+        "ref_cat_palace_steps",
+        "ref_zhaoning_palace_steps",
+        "ref_anian_palace_steps"
+      ]
+    },
+    {
+      "id": "SC03_S17b",
+      "prompt": "Tighter close-up on the fluffy white-and-cream Persian cat sitting on the brocade cushion on the sunlit marble steps, flicking its tail once as pink cherry blossom petals drift past, mouth completely closed, lips not moving. Inner monologue in the same aloof, haughty, slightly nasal aristocratic voice: \"結果被妳們兩個傻子拖到現在。\" Audio: crisp inner monologue voiceover and a faint gold bell chime over soft wind, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "結果被妳們兩個傻子拖到現在。",
+      "ref_ids": [
+        "ref_cat_palace_steps"
+      ]
+    }
+  ]
+}

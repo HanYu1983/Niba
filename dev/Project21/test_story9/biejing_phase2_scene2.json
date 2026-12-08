@@ -1,0 +1,170 @@
+{
+  "references": [
+    {
+      "id": "ref_anian_market_morning",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, carrying a woven bamboo basket filled with fresh green vegetables, standing in a lively sunlit early-morning traditional street market with wooden vegetable stalls and warm golden morning light from the right."
+    },
+    {
+      "id": "ref_cat_market_morning",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a small tailored cape, a silk ribbon bow, and a small gold bell around its neck, walking proudly with its tail held high on a sunlit cobblestone early-morning traditional street market."
+    },
+    {
+      "id": "ref_vendor_market_morning",
+      "type": "character_with_env",
+      "prompt": "A weathered middle-aged East Asian male vegetable vendor wearing a plain coarse brown cotton apron over a faded tunic, standing behind a wooden market stall piled with fresh leafy greens and a traditional brass hanging scale, illuminated by warm golden early-morning sunlight from the right."
+    },
+    {
+      "id": "ref_anian_workshop_afternoon",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with natural unadorned features wearing a worn gray-blue patchwork linen dress with neat embroidered mends, standing beside a wooden worktable strewn with scissors, thread spools, a teacup, and a basket of fabric scraps in a quiet traditional embroidery workshop illuminated by slanting warm golden afternoon sunlight from a side window on the right."
+    },
+    {
+      "id": "ref_cat_workshop_afternoon",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a small tailored cape, a silk ribbon bow, and a small gold bell around its neck, sitting upright on a wooden worktable beside thread spools and fabric scraps in a quiet traditional embroidery workshop illuminated by slanting warm golden afternoon sunlight from a side window on the right."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC02_S01",
+      "prompt": "Low-angle tracking medium-wide shot in a sunlit early-morning traditional street market. The young woman in a gray-blue patchwork linen dress walks forward carrying a woven bamboo basket brimming with fresh green vegetables. Walking proudly right beside her right heel with its tail held high is a fluffy white-and-cream Persian cat wearing a small cape, silk ribbon bow, and gold bell. Wooden market stalls and warm golden morning sunlight from the right fill the background with soft 1:2 lighting. Continuous steady morning market ambient room tone with footsteps on cobblestone, distant cart wheels, and a faint gold bell chime filling the whole background, no distinct voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_anian_market_morning",
+        "ref_cat_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S02",
+      "prompt": "Medium shot across a wooden vegetable stall in a bustling early-morning street market under warm golden morning light from the right. In the foreground left, the young woman in a gray-blue patchwork linen dress holds her bamboo basket as the weathered middle-aged male vendor in a coarse brown apron behind the stall enthusiastically holds up a fresh bundle of tender green vegetables. He speaks with hearty, friendly market warmth: \"阿念，今天的菜新鮮，給妳留了最嫩的一把。\" Audio: warm, hearty middle-aged male voice with cheerful market cadence over soft morning market ambient murmur, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "阿念，今天的菜新鮮，給妳留了最嫩的一把。",
+      "ref_ids": [
+        "ref_vendor_market_morning",
+        "ref_anian_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S03",
+      "prompt": "Medium close-up three-quarter shot of the young woman in a gray-blue patchwork linen dress standing at the vegetable stall in warm golden morning light from the right, wooden stalls and soft-focus market crowd behind her. She eyes the greens knowingly and smiles warmly with relaxed, natural lip movement: \"王伯，你留的是最貴的一把。\" Audio: clear, warm-toned young female voice with playful, familiar cadence over quiet morning market room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "王伯，你留的是最貴的一把。",
+      "ref_ids": [
+        "ref_anian_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S04",
+      "prompt": "Medium close-up of the weathered middle-aged male vendor in a brown apron behind the wooden vegetable stall under warm golden morning sunlight from the right, a brass hanging scale and leafy greens in front of him. He chuckles good-naturedly, shaking his head with an indulgent grin: \"哎，妳這丫頭，眼睛比秤準。\" Audio: warm, hearty middle-aged male voice with amused, teasing tone over quiet morning market room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "哎，妳這丫頭，眼睛比秤準。",
+      "ref_ids": [
+        "ref_vendor_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S05",
+      "prompt": "Close-up tilting from the young woman's hand deftly weighing a few copper coins beside the brass hanging scale up to her calm, steady face in warm golden morning light from the right, sunlit market stalls blurred behind her. She speaks evenly with natural, unhurried lip movement: \"秤不準，日子才要準。\" Audio: clear, warm-toned young female voice, steady and grounded, with soft clink of copper coins, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "秤不準，日子才要準。",
+      "ref_ids": [
+        "ref_anian_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S06",
+      "prompt": "Medium close-up of the weathered middle-aged male vendor behind the vegetable stall in warm golden morning light from the right, leaning slightly forward as he bags the greens, his expression turning genuinely concerned: \"妳娘今天好些沒？\" Audio: warm middle-aged male voice dropping into sincere, gentle concern over quiet market ambient tone, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "妳娘今天好些沒？",
+      "ref_ids": [
+        "ref_vendor_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S07",
+      "prompt": "Medium close-up of the young woman in a gray-blue patchwork linen dress at the sunlit morning market stall, warm golden light on her right cheek. She pauses briefly, her smile freezing for a fraction of a second before she forces a light, cheerful expression and speaks smoothly: \"好些了。今天還罵我呢。\" Audio: clear young female voice with a tiny hesitation followed by forced brightness over quiet market ambient tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "好些了。今天還罵我呢。",
+      "ref_ids": [
+        "ref_anian_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S08",
+      "prompt": "Medium close-up of the weathered middle-aged male vendor behind the vegetable stall in warm golden morning light from the right, visibly relieved as he nods warmly: \"那就好。能罵人，就是能活。\" Audio: warm middle-aged male voice with comforted, reassuring tone over quiet morning market room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "那就好。能罵人，就是能活。",
+      "ref_ids": [
+        "ref_vendor_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S09",
+      "prompt": "Low-angle close-up in the sunlit morning street market focusing on the young woman's fingers tightly gripping and pinching the woven bamboo rim of her vegetable basket, while beside her hem the fluffy white-and-cream Persian cat in a small cape and silk ribbon bow looks up sharply at her hand, mouth completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice with crisp, perceptive cadence: \"右邊的，妳說謊的時候，手會捏籃子。本座都看見了。\" Audio: crisp inner monologue voiceover over quiet morning market ambient tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "右邊的，妳說謊的時候，手會捏籃子。本座都看見了。",
+      "ref_ids": [
+        "ref_anian_market_morning",
+        "ref_cat_market_morning"
+      ]
+    },
+    {
+      "id": "SC02_S10a",
+      "prompt": "Medium close-up inside a quiet traditional embroidery workshop illuminated by slanting warm golden afternoon sunlight from a side window on the right, floating dust motes visible in the light. On the wooden worktable lie scissors, thread spools, a teacup, and a basket of fabric scraps. The young woman in a gray-blue patchwork linen dress holds open an official letter with a broken crimson wax seal and reads aloud softly in puzzlement: \"……聞城南蘇氏，繡藝冠絕，特召入府，為長公主繡嫁衣。\" Audio: clear, warm-toned young female voice reading softly with quiet confusion, faint paper rustle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "……聞城南蘇氏，繡藝冠絕，特召入府，為長公主繡嫁衣。",
+      "ref_ids": [
+        "ref_anian_workshop_afternoon"
+      ]
+    },
+    {
+      "id": "SC02_S10b",
+      "prompt": "Close-up of the young woman's hands over the wooden workshop table in slanting warm golden afternoon sunlight, thread spools and scissors nearby. One hand holds the edge of the crimson-sealed letter while the other lifts a carved Imperial Medical Bureau token that came with it, her voice dropping as she finishes reading: \"三日內至。附太醫院令牌一枚。\" Audio: clear, warm-toned young female voice reading softly with growing disbelief, faint clink of the token, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "三日內至。附太醫院令牌一枚。",
+      "ref_ids": [
+        "ref_anian_workshop_afternoon"
+      ]
+    },
+    {
+      "id": "SC02_S11",
+      "prompt": "Medium shot in the quiet embroidery workshop bathed in slanting warm golden afternoon sunlight from the right. The young woman in a gray-blue patchwork linen dress looks up from the letter toward the fluffy white-and-cream Persian cat in a small cape and ribbon bow sitting upright on the wooden worktable beside thread spools. She asks with genuine bewilderment and unease: \"大人，宮裡的人，怎麼會知道我的名字？\" Audio: clear, warm-toned young female voice with anxious curiosity over quiet indoor room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "大人，宮裡的人，怎麼會知道我的名字？",
+      "ref_ids": [
+        "ref_anian_workshop_afternoon",
+        "ref_cat_workshop_afternoon"
+      ]
+    },
+    {
+      "id": "SC02_S12",
+      "prompt": "Close-up of the fluffy white-and-cream Persian cat wearing a small cape, silk ribbon bow, and gold bell sitting upright on the wooden worktable beside scissors and thread spools in slanting warm afternoon sunlight, mouth completely closed, lips not moving. Its eyes remain calm and piercing as it gazes at the young woman. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice: \"因為妳的臉，比妳的名字早二十四年就進了宮。\" Audio: crisp, composed inner monologue voiceover over quiet workshop room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "因為妳的臉，比妳的名字早二十四年就進了宮。",
+      "ref_ids": [
+        "ref_cat_workshop_afternoon"
+      ]
+    },
+    {
+      "id": "SC02_S13",
+      "prompt": "Medium close-up of the young woman in a gray-blue patchwork linen dress standing by the workshop table in slanting warm golden afternoon sunlight from the right, scissors and fabric scraps softly visible on the table. Her brow furrows in hesitation as she looks down at the letter in her hands and speaks quietly: \"我娘說，這輩子別進宮門。\" Audio: clear, warm-toned young female voice tinged with hesitation and dread over quiet workshop room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "我娘說，這輩子別進宮門。",
+      "ref_ids": [
+        "ref_anian_workshop_afternoon"
+      ]
+    },
+    {
+      "id": "SC02_S14",
+      "prompt": "Side close-up of the young woman in a gray-blue patchwork linen dress in slanting warm golden afternoon sunlight from the right, dust motes drifting softly in the quiet workshop. She takes a steady breath, neatly folds the crimson-sealed letter, tucks it firmly inside her chest lapel, and closes her palm tightly around the Imperial Medical Bureau token. Her eyes shift from sorrowful reluctance to clear, quiet determination as she speaks firmly: \"可是她的藥，只剩七天了。\" Audio: clear, warm-toned young female voice, quiet yet resolute, with crisp paper-folding sound, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "可是她的藥，只剩七天了。",
+      "ref_ids": [
+        "ref_anian_workshop_afternoon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "references": [
+    {
+      "id": "ref_anian_bridal_chamber",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with natural features wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial wedding robe and an ornate nine-tailed gold hairpin crown, sitting upright before an ornate bronze mirror table holding an embroidered red silk bridal veil in her hands, in a dim dusk bridal chamber with a large vermilion double-happiness paper-cut on the wall, scattered pearls and rubies on the table, illuminated by strong 1:8 warm red wedding candlelight."
+    },
+    {
+      "id": "ref_anian_bridal_veiled",
+      "type": "character_with_env",
+      "prompt": "The same young East Asian woman wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial wedding robe and nine-tailed gold hairpin crown, her head and face covered by a sheer embroidered red silk bridal veil, turning slightly before a candlelit bronze mirror in a dim bridal chamber illuminated by strong 1:8 warm red wedding candlelight."
+    },
+    {
+      "id": "ref_qinghe_bridal_chamber",
+      "type": "character_with_env",
+      "prompt": "A young East Asian palace maid in her twenties wearing a neat dark-cyan and muted-gold court attendant dress with a tidy low bun, standing half a step behind a seated bride beside a bronze vanity mirror in a dim bridal chamber with a large vermilion double-happiness wall decoration, illuminated by strong 1:8 warm red wedding candlelight."
+    },
+    {
+      "id": "ref_cat_bridal_chamber",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a fresh red silk ribbon bow and a small gold bell around its neck, resting on a red brocade cushion on a carved vanity table beside flickering red wedding candles and scattered pearls in a dim bridal chamber illuminated by strong 1:8 warm red candlelight."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC09_S01",
+      "prompt": "Close-up insert shot on a dark lacquered vanity table in a dim dusk bridal chamber. An open jewelry box rests beside scattered pearls and red rubies, with tall red wedding candles flickering strongly at a 1:8 contrast ratio and a large vermilion double-happiness paper-cut softly visible on the rear wall. Continuous steady ambient sound of crackling candlewicks and faint muffled distant courtyard bustle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC09_S02",
+      "prompt": "Medium shot in a dim dusk bridal chamber lit by flickering red wedding candles at 1:8 contrast, a large vermilion double-happiness decoration on the rear wall. The young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown sits before the bronze mirror holding an embroidered red silk veil, while the young palace maid in dark-cyan robes stands half a step beside her. First, the palace maid urges in an anxious, low-pitched hurried female voice: \"郡主，吉時到了。\" Then the seated bride gazes calmly into the mirror and asks in a clear, warm-toned composed female voice: \"青禾，你替我看看，鏡子裡的人，像我嗎？\" Audio: two distinct female voices in sequence over faint crackling candlelight, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "郡主，吉時到了。\n青禾，你替我看看，鏡子裡的人，像我嗎？",
+      "ref_ids": [
+        "ref_anian_bridal_chamber",
+        "ref_qinghe_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S03",
+      "prompt": "Over-the-shoulder medium close-up past the palace maid toward the seated bride and her reflection in the candlelit bronze mirror, strong 1:8 warm red candlelight illuminating their faces against deep bridal chamber shadows. First, the maid replies stiffly in a formal, evasive low female voice: \"郡主就是郡主。\" Then the seated bride keeps her eyes fixed on the reflection and presses calmly in her clear, steady female voice: \"我問的是——像不像我。\" Audio: two female voices in tight exchange over quiet candle crackle, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "郡主就是郡主。\n我問的是——像不像我。",
+      "ref_ids": [
+        "ref_anian_bridal_chamber",
+        "ref_qinghe_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S04",
+      "prompt": "Close-up of the young palace maid in a dark-cyan court dress standing beside the candlelit vanity table, the blurred red double-happiness wall behind her under strong 1:8 red candlelight. She falls silent for a beat, her eyes glistening with unshed tears, before confessing softly with minimal, restrained lip movement in a choked, tearful female voice: \"……像阿念姑娘。\" Audio: soft tearful female voice over crackling candlewicks, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "……像阿念姑娘。",
+      "ref_ids": [
+        "ref_qinghe_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S05",
+      "prompt": "Medium close-up on the seated bride in the heavy red-black-gold ceremonial robe and nine-tailed gold crown before the candlelit bronze mirror, with the palace maid in dark-cyan robes at the soft foreground edge. The bride smiles gently with quiet relief, lifting the red silk veil slightly as she speaks in a clear, warm-toned serene female voice: \"那就好。今天嫁人的是阿念，不是郡主。\" At once, the maid turns pale and clenches her hands in panic, interrupting urgently in a trembling, panicked female voice: \"姑娘，這話不能說。\" Audio: serene female voice followed by panicked female voice over candlelit room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "那就好。今天嫁人的是阿念，不是郡主。\n姑娘，這話不能說。",
+      "ref_ids": [
+        "ref_anian_bridal_chamber",
+        "ref_qinghe_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S06",
+      "prompt": "Over-the-shoulder close-up past the seated bride toward the palace maid in the dim candlelit bridal chamber with 1:8 red candlelight. First, the seated bride asks calmly from the foreground in her clear, steady female voice: \"青禾，你怕什麼？\" Then the maid wrings her hands tightly as tears spill down her pale cheeks, answering in a weeping, fearful female voice: \"我怕……我怕進去的不是郡主，出來的就也不是阿念了。\" Audio: calm female voice followed by weeping female voice and faint rustle of cloth, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "青禾，你怕什麼？\n我怕……我怕進去的不是郡主，出來的就也不是阿念了。",
+      "ref_ids": [
+        "ref_qinghe_bridal_chamber",
+        "ref_anian_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S07",
+      "prompt": "Close-up on the seated bride in the red-black-gold ceremonial robe and nine-tailed gold crown before the bronze mirror, illuminated by warm red candlelight. With calm, resolute eyes, she raises the embroidered red silk bridal veil with both hands and lowers it completely over her face, plunging her expression into deep crimson candlelit shadow as she speaks decisively with restrained lip movement: \"那就別讓我出來。\" Audio: clear, resolute young female voice and soft silk rustle over crackling candlelight, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "那就別讓我出來。",
+      "ref_ids": [
+        "ref_anian_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S08",
+      "prompt": "Medium close-up at the candlelit vanity table in deep 1:8 red candlelight. Covered by the sheer embroidered red silk bridal veil, the seated bride turns slightly toward the bronze mirror where the fluffy white-and-cream Persian cat rests on a red brocade cushion wearing a fresh red silk ribbon bow and gold bell. The bride whispers softly through the red veil: \"大人。\" The cat's ears perk up attentively, its mouth completely closed and lips not moving, as its gentle, aloof aristocratic inner monologue answers: \"本座在。\" Audio: soft female whisper through silk followed by gentle aristocratic inner monologue, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "大人。\n本座在。",
+      "ref_ids": [
+        "ref_anian_bridal_veiled",
+        "ref_cat_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S09",
+      "prompt": "Close-up past the Persian cat in the soft foreground toward the veiled bride sitting before the flickering candlelit mirror. Her slender hand lifts one corner of the red silk veil slightly, revealing one glistening eye in the warm red candlelight as she speaks like someone leaving a solemn parting wish: \"你若看見她，替我說一句話。\" The cat sits motionless with mouth completely closed, lips not moving, as its attentive inner monologue replies: \"說。\" Audio: solemn gentle female voice followed by crisp inner monologue over candle crackle, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你若看見她，替我說一句話。\n說。",
+      "ref_ids": [
+        "ref_anian_bridal_veiled",
+        "ref_cat_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S10",
+      "prompt": "Tight close-up on the veiled bride's face and lifted corner of the sheer red silk veil reflected in the candlelit bronze mirror, deep 1:8 crimson candlelight catching the moisture in her eye. She speaks softly with restrained lip movement, proud yet bittersweet: \"就說——我沒有把她的位子坐壞。\" Audio: clear, poignant young female voice slightly muffled by silk over quiet room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "就說——我沒有把她的位子坐壞。",
+      "ref_ids": [
+        "ref_anian_bridal_veiled"
+      ]
+    },
+    {
+      "id": "SC09_S11",
+      "prompt": "Close-up on the fluffy white-and-cream Persian cat sitting on the red brocade cushion beside flickering red wedding candles and scattered pearls on the vanity table, its fresh red silk ribbon bow catching the warm red light. The cat gazes steadily toward the veiled bride with compassionate eyes, mouth completely closed, lips not moving, as its inner monologue speaks with quiet pity: \"……本座會說。但本座猜，她更想聽另一句。\" Audio: compassionate aloof aristocratic inner monologue over crackling candlelight, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "……本座會說。但本座猜，她更想聽另一句。",
+      "ref_ids": [
+        "ref_cat_bridal_chamber"
+      ]
+    },
+    {
+      "id": "SC09_S12",
+      "prompt": "Extreme close-up on the lifted corner of the sheer red silk bridal veil in deep 1:8 crimson candlelight. The bride asks softly through the gauze: \"哪一句？\" Then she falls completely silent, lips not moving, as a single tear slips from the corner of her eye; she swiftly wipes it away and lets the red veil drop back into stillness like a statue while the cat's off-screen inner monologue whispers gently: \"「姊姊，我怕。」\" Audio: soft female voice followed by quiet, piercing aristocratic inner monologue over crackling candlewicks, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "哪一句？\n「姊姊，我怕。」",
+      "ref_ids": [
+        "ref_anian_bridal_veiled"
+      ]
+    }
+  ]
+}

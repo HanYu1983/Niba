@@ -45,7 +45,7 @@
     {
       "id": "SC01_S01",
       "prompt": "Medium shot in a quiet palace bedchamber illuminated by cool early morning side window light from the left, creating a strong 1:8 contrast. The young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown sits at a bronze vanity table as sheer red gauze slips slowly from her shoulder, turning her head slightly toward her reflection in the bronze mirror. Beside the mirror, the fluffy white-and-cream Persian cat sits on a soft cushion with its tail pressing down an open box of pearls. Standing respectfully behind her in the soft background, the young palace maid in a dark-cyan attendant dress speaks quietly with restrained lip movement: \"郡主，該上朝了。\" Audio: respectful, low-pitched young female voice over quiet morning chamber room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 2,
       "dialog": "郡主，該上朝了。",
       "ref_ids": [
         "ref_zhaoning_mirror_morning",
@@ -56,7 +56,7 @@
     {
       "id": "SC01_S02",
       "prompt": "Over-the-shoulder medium close-up from behind the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown at the bronze vanity mirror, cool early morning window light from the left illuminating half her face in the mirror reflection and the palace maid standing behind her. Looking into the mirror, the young woman speaks in a distant, trance-like tone: \"青禾，你看看鏡子裡這個人。\" The palace maid in the dark-cyan dress answers flatly and firmly: \"是郡主。\" Audio: first a cool, low-pitched, detached young female voice, followed by a steady, respectful young female voice over quiet room tone, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "昭寧:青禾，你看看鏡子裡這個人。\n青禾:是郡主。",
       "ref_ids": [
         "ref_zhaoning_mirror_morning",
@@ -66,7 +66,7 @@
     {
       "id": "SC01_S03",
       "prompt": "Close-up on the bronze mirror reflection of the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown, cool morning window light from the left carving sharp shadows across her pale cheek in the dark bedchamber. Her eyes remain cold and still as she speaks with quiet self-mockery and minimal lip movement: \"我認得她的臉。我不認得她的日子。\" Audio: cool, composed, low-pitched young female voice with cold self-mockery over faint room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "我認得她的臉。我不認得她的日子。",
       "ref_ids": [
         "ref_zhaoning_mirror_morning"
@@ -75,7 +75,7 @@
     {
       "id": "SC01_S04",
       "prompt": "Medium close-up on the palace maid in a dark-cyan court attendant dress standing behind the vanity table in the dim palace bedchamber, cool morning window light from the left. She tilts her head slightly with quiet concern, speaking softly with gentle lip movement: \"……郡主今日，是不是沒睡？\" Audio: gentle, concerned young female voice with slight hesitation over quiet morning room tone, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "……郡主今日，是不是沒睡？",
       "ref_ids": [
         "ref_qinghe_mirror_morning"
@@ -84,7 +84,7 @@
     {
       "id": "SC01_S05",
       "prompt": "Close-up on the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown seated at the vanity table, cool morning window light from the left against dark bedchamber shadows. Her gaze drops slightly toward the bronze mirror as she speaks softly as if recalling a dream: \"睡了。夢裡有人叫我姊姊。\" Audio: cool, low-pitched young female voice, unusually soft and reflective, over quiet room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "睡了。夢裡有人叫我姊姊。",
       "ref_ids": [
         "ref_zhaoning_mirror_morning"
@@ -93,7 +93,7 @@
     {
       "id": "SC01_S06",
       "prompt": "Medium two-shot in the dim morning bedchamber lit by cool side window light from the left. The palace maid in the dark-cyan dress stands behind the seated young woman in the red-black-gold robe and gold crown, firmly correcting her: \"郡主沒有姊妹。\" The young woman lets out a brief, cold, bitter smile, eyes unmoved, replying calmly: \"是啊。所有人都這麼說。\" Audio: firm, crisp young female maid voice followed by a cold, restrained, low-pitched young female voice with a quiet bitter laugh, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "青禾:郡主沒有姊妹。\n昭寧:是啊。所有人都這麼說。",
       "ref_ids": [
         "ref_zhaoning_mirror_morning",
@@ -103,7 +103,7 @@
     {
       "id": "SC01_S07",
       "prompt": "Wide establishing shot inside the deep golden palace hall with a carved dragon throne and red-gold folding screen, illuminated by strong side high-window daylight from the left and warm palace lanterns. The young woman in the heavy red-black-gold ceremonial robe with its twelve-pleat skirt train stands upright beside the throne holding an open gold-threaded round fan; the fluffy white-and-cream Persian cat sits on a brocade cushion on the lower step. Three paces away, the middle-aged eunuch in a dark official robe bows slightly and speaks in a smooth, pressuring tone: \"長公主，鎮北侯的婚期，太后已經定了。入冬前。\" Audio: smooth, calculating middle-aged male court voice echoing faintly in the vast hall, no music. No subtitles, no captions.",
-      "duration": 8,
+      "duration": 5,
       "dialog": "長公主，鎮北侯的婚期，太后已經定了。入冬前。",
       "ref_ids": [
         "ref_zhaoning_throne_hall",
@@ -114,7 +114,7 @@
     {
       "id": "SC01_S08",
       "prompt": "Medium two-shot from a three-quarter angle in the deep golden palace hall under strong side high-window light. The young woman in the red-black-gold robe stands straight holding her open gold round fan, probing coldly: \"這麼急。\" Opposite her, the middle-aged eunuch in the dark robe keeps his head lowered and answers briskly: \"邊關也急。\" Audio: cool, composed low-pitched female voice followed by a flat, businesslike middle-aged male voice in the quiet hall, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 4,
       "dialog": "昭寧:這麼急。\n崔內侍:邊關也急。",
       "ref_ids": [
         "ref_zhaoning_throne_hall",
@@ -124,7 +124,7 @@
     {
       "id": "SC01_S09",
       "prompt": "Medium close-up on the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown standing beside the dragon throne in the deep golden hall, strong side daylight from the left casting deep 1:8 shadows. Her eyes narrow sharply as she fixes her gaze on the eunuch off-screen and speaks with icy precision: \"崔內侍，你說，一個快要死的人，為什麼還要成親？\" Audio: cool, sharp, low-pitched young female voice cutting through the silent hall, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "崔內侍，你說，一個快要死的人，為什麼還要成親？",
       "ref_ids": [
         "ref_zhaoning_throne_hall"
@@ -133,7 +133,7 @@
     {
       "id": "SC01_S10",
       "prompt": "Close-up on the middle-aged eunuch in the dark embroidered official robe inside the deep golden palace hall, strong side high-window light highlighting a faint bead of sweat on his temple. His back stiffens as he bows slightly lower in flustered evasion, speaking with forced composure: \"……公主說笑了。\" Audio: strained, slightly startled middle-aged male court voice over quiet hall room tone, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 2,
       "dialog": "……公主說笑了。",
       "ref_ids": [
         "ref_cui_throne_hall"
@@ -142,7 +142,7 @@
     {
       "id": "SC01_S11a",
       "prompt": "Close-up starting on the young woman's hand snapping the gold-threaded round fan shut with a crisp sharp clack, then tilting up immediately to her cold composed face beside the dragon throne in the deep golden palace hall, strong side daylight from the left. She speaks with commanding authority: \"我沒說笑。我只是想知道，\" Audio: crisp sharp fan snap followed by a commanding, icy young female voice, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "我沒說笑。我只是想知道，",
       "ref_ids": [
         "ref_zhaoning_throne_hall"
@@ -151,7 +151,7 @@
     {
       "id": "SC01_S11b",
       "prompt": "Tight close-up on the eyes and face of the young woman in the red-black-gold robe and nine-tailed gold crown inside the deep golden palace hall, side window light sculpting one side of her face in sharp 1:8 contrast. Her gaze is lethal and unblinking as she finishes calmly: \"這樁婚事，是辦給活人看的，還是辦給死人看的。\" Audio: cold, razor-sharp, authoritative young female voice echoing softly in the hall, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "這樁婚事，是辦給活人看的，還是辦給死人看的。",
       "ref_ids": [
         "ref_zhaoning_throne_hall"
@@ -160,7 +160,7 @@
     {
       "id": "SC01_S12",
       "prompt": "Medium close-up on the middle-aged eunuch bowing deeply with his head lowered in the deep golden palace hall, not daring to look up. The camera angles slightly toward his wide dark sleeve cuff in the side high-window light, where a faint dark metallic glint of a concealed iron weapon peeks briefly from inside the fold as he murmurs evasively: \"公主多慮了。\" Audio: subdued, evasive middle-aged male voice over tense palace silence, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 2,
       "dialog": "公主多慮了。",
       "ref_ids": [
         "ref_cui_throne_hall"
@@ -169,7 +169,7 @@
     {
       "id": "SC01_S13a",
       "prompt": "Close-up on the fluffy white-and-cream Persian cat with its silk bow and gold bell sitting on the brocade cushion at the lower step of the dragon throne, side window light from the left. In the soft-focus background, the eunuch's wide dark sleeve is visible. The cat's pink nose twitches subtly as it sniffs the air, mouth completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice: \"本座聞到了。他袖口有鐵味，還有孝布的漿味。\" Audio: crisp, alert aristocratic inner monologue voiceover and a tiny faint gold bell tinkle, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 5,
       "dialog": "本座聞到了。他袖口有鐵味，還有孝布的漿味。",
       "ref_ids": [
         "ref_cat_throne_hall",
@@ -179,7 +179,7 @@
     {
       "id": "SC01_S13b",
       "prompt": "Tight close-up on the Persian cat's sharp eyes turning toward the red-gold hem of the young woman's ceremonial skirt on the left in the deep golden hall, mouth completely closed, lips not moving. Inner monologue in the same aloof, haughty, slightly nasal aristocratic voice, now grave and warning: \"左邊的，妳的婚禮會有人流血。\" Audio: grave aristocratic inner monologue voiceover over quiet hall room tone, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "左邊的，妳的婚禮會有人流血。",
       "ref_ids": [
         "ref_cat_throne_hall",
@@ -199,7 +199,7 @@
     {
       "id": "SC01_S15",
       "prompt": "Medium shot of the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown leaning against the carved stone balustrade late at night, cool silver moonlight from the left and a warm palace lantern glowing softly on her right. Gazing out into the dark night, she speaks quietly in the wind: \"大人，你說，這城裡有多少人，此刻也睡不著？\" Audio: lonely, weary, low-pitched young female voice over steady night wind, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "大人，你說，這城裡有多少人，此刻也睡不著？",
       "ref_ids": [
         "ref_zhaoning_balcony_night"
@@ -208,7 +208,7 @@
     {
       "id": "SC01_S16",
       "prompt": "Close-up on the fluffy white-and-cream Persian cat perched on the stone balustrade in cool silver moonlight and faint warm lantern glow at night, dark palace eaves behind it. Its tail flicks lazily once, mouth completely closed, lips not moving. Inner monologue in the aloof, sharp, slightly nasal aristocratic voice: \"很多。但只有妳，是因為床太軟。\" Audio: sharp, dry aristocratic inner monologue voiceover over steady night wind, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "很多。但只有妳，是因為床太軟。",
       "ref_ids": [
         "ref_cat_balcony_night"
@@ -217,7 +217,7 @@
     {
       "id": "SC01_S17",
       "prompt": "Medium close-up on the young woman in the red-black-gold robe leaning on the balustrade at night, cool moonlight illuminating her profile as she looks out past the dark palace walls toward the warm glowing city lights in the soft-focus distance. She speaks softly with wistful regret: \"我小的時候，以為宮牆外面是黑的。後來才知道，外面比裡面亮。\" Audio: wistful, subdued, low-pitched young female voice over gentle night wind, no music. No subtitles, no captions.",
-      "duration": 8,
+      "duration": 6,
       "dialog": "我小的時候，以為宮牆外面是黑的。後來才知道，外面比裡面亮。",
       "ref_ids": [
         "ref_zhaoning_balcony_night"
@@ -226,16 +226,17 @@
     {
       "id": "SC01_S18",
       "prompt": "Close-up on the fluffy white-and-cream Persian cat on the stone balustrade looking up toward the young woman in cool silver moonlight at night, mouth completely closed, lips not moving. Inner monologue in the calm, probing aristocratic voice: \"那妳怎麼不出去？\" Audio: calm, probing aristocratic inner monologue voiceover over quiet night wind, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 2,
       "dialog": "那妳怎麼不出去？",
       "ref_ids": [
-        "ref_cat_balcony_night"
+        "ref_cat_balcony_night",
+        "ref_zhaoning_balcony_night"
       ]
     },
     {
       "id": "SC01_S19",
       "prompt": "Static medium close-up on the young woman in the red-black-gold ceremonial robe and nine-tailed gold crown leaning against the stone balustrade under huge cool silver moonlight at night, distant warm city lights blurred behind her. She holds a long, heavy silence in the night wind, eyes fixed steadily outward, before finally speaking in a low, resigned, quiet voice: \"因為沒有人替我站在這裡。\" Audio: brief night wind silence followed by a deeply resigned, quiet low-pitched young female voice, fading into night wind, no music. No subtitles, no captions.",
-      "duration": 8,
+      "duration": 3,
       "dialog": "因為沒有人替我站在這裡。",
       "ref_ids": [
         "ref_zhaoning_balcony_night"
