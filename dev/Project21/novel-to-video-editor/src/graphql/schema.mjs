@@ -189,11 +189,11 @@ export const typeDefs = /* GraphQL */ `
   }
 
   type Mutation {
-    "生成參考圖；autoSelect 僅在尚未選用時自動設為 selected。"
-    generateRefImage(projectKey: ID!, refId: ID!, autoSelect: Boolean = true): GenerationResult!
+    "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
+    generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!
 
-    "生成 R2V 影片（真實模式會讀取 metadata.selectedRefs）。"
-    generateShotVideo(projectKey: ID!, shotId: ID!, autoSelect: Boolean = true): GenerationResult!
+    "生成 R2V 影片；沒有手動選用時會使用 refs/<refId> 內最新的圖，不會寫入 metadata。"
+    generateShotVideo(projectKey: ID!, shotId: ID!): GenerationResult!
 
     "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
     selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!

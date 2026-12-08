@@ -250,6 +250,13 @@ function batchIsRunning() {
   return Boolean(state.batch && !state.batch.finished);
 }
 
+/** 選用狀態標籤：只有手動點過版本才會顯示「已選用」，其餘由工具自動取最新。 */
+function assetSelectionBadge(asset, kind) {
+  if (asset?.selectedFile) return '<span class="badge ok">已選用</span>';
+  if (asset?.files?.length) return '<span class="badge">工具取最新</span>';
+  return kind === 'video' ? '<span class="badge warn">尚無影片</span>' : '';
+}
+
 /** 批次進度橫幅；完成後保留失敗清單，直到使用者關閉。 */
 function renderBatchBanner(batch) {
   if (!batch) return '';
@@ -267,7 +274,7 @@ function renderBatchBanner(batch) {
     ? `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`
     : batch.stopRequested
       ? `已停止，尚有 ${batch.total - batch.processed} 個未處理。`
-      : '新產生的檔案已自動選用。';
+      : '工具會自動使用最新版本；metadata 只在手動點選版本時寫入。';
 
   const failures = batch.failed.length
     ? `<ul class="batch-failures">${batch.failed.map((item) => `
@@ -453,7 +460,7 @@ function renderRefCard(reference, asset, metadata) {
         <div class="card-title">
           <h3>${esc(reference.id)}</h3>
           <span class="badge">${esc(reference.type)}</span>
-          ${selectedFile ? '<span class="badge ok">已選用</span>' : ''}
+          ${assetSelectionBadge(asset, 'ref')}
           ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="ref" data-id="${esc(reference.id)}">編輯</button>`}
         </div>
         ${body}
@@ -515,7 +522,7 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
       <div class="card-body">
         <div class="card-title">
           <h3>${esc(shot.id)}</h3>
-          ${selectedFile ? '<span class="badge ok">已選用</span>' : '<span class="badge warn">未選影片</span>'}
+          ${assetSelectionBadge(asset, 'video')}
           ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
           ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>`}
         </div>
@@ -615,7 +622,7 @@ function renderProject() {
         <button type="button" class="btn ghost mini" data-action="generate-all-refs"
           ${batchBusy || !data.references.length ? 'disabled' : ''}
           title="依 references 順序逐一生成所有參考圖">${esc(refBatchLabel)}</button>
-        <span class="hint">點擊版本可切換選用；生成新版本不會自動覆蓋既有選擇</span>
+        <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
       </div>
       <div class="card-grid ref-grid">
         ${refCards || '<div class="empty-note">這個專案沒有 references。</div>'}

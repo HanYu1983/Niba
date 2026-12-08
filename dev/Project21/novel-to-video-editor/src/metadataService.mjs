@@ -184,15 +184,35 @@ export async function autoSelectLatest(project, metadata) {
   return { metadata: await writeMetadata(project, metadata), changed: true };
 }
 
-/** 取得 shot 的 R2V 參考圖實體路徑（供真實生成器使用）。 */
+/**
+ * 取得 shot 的 R2V 參考圖實體路徑（供真實生成器使用）。
+ *
+ * metadata 只記錄「使用者手動選過的版本」；沒有手動選用時，直接取 refs/<refId>/
+ * 內最新的圖，與 workspace/tools 的挑檔規則一致。這個函式不寫任何 metadata。
+ */
 export async function resolveShotReferences(project, shot, metadata) {
   const resolved = [];
   for (const refId of shot.ref_ids) {
-    const fileName = metadata.selectedRefs[refId];
+    let fileName = metadata.selectedRefs[refId];
+    let fromDisk = false;
+
+    if (!fileName) {
+      try {
+        const dir = resolveAssetPath(project, 'refs', refId);
+        const files = await listAssetFiles(dir, 'refs');
+        fileName = files[0]?.name ?? null;
+        fromDisk = true;
+      } catch {
+        resolved.push({ refId, fileName: null, filePath: null, missing: 'invalid' });
+        continue;
+      }
+    }
+
     if (!fileName) {
       resolved.push({ refId, fileName: null, filePath: null, missing: 'unselected' });
       continue;
     }
+
     let filePath;
     try {
       filePath = resolveAssetPath(project, 'refs', refId, fileName);
@@ -201,10 +221,11 @@ export async function resolveShotReferences(project, shot, metadata) {
       continue;
     }
     if (!(await pathExists(filePath))) {
+      // 手動選的檔案被刪掉時不要偷偷改用別的圖，明確回報讓使用者重新選。
       resolved.push({ refId, fileName, filePath: null, missing: 'missing-file' });
       continue;
     }
-    resolved.push({ refId, fileName, filePath, missing: null });
+    resolved.push({ refId, fileName, filePath, missing: null, fromDisk });
   }
   return resolved;
 }

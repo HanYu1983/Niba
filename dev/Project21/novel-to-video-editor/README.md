@@ -8,7 +8,7 @@
 - **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
 - **Mock 生成**：參考圖產生 SVG 佔位圖、影片用 ffmpeg 產生純色測試片段，讓 UI 與 API 流程可以完整跑通。
 - **真實生成預留接口**：`src/generators/refGenerator.mjs`、`src/generators/videoGenerator.mjs`。
-- **最終合併**：依 `shots` 順序串接未忽略且已選用的影片，輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
+- **最終合併**：依 `shots` 順序串接未忽略的影片（手動選用版本優先，否則取資料夾最新），輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
 - **網頁編輯器**：`public/` 提供可直接操作的介面（版本切換、生成、忽略、合併、播放）。
 
 ---
@@ -174,7 +174,8 @@ test_story9/
 
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
-- 首次生成且尚未選用時，`autoSelect`（預設 `true`）會自動選用新檔案；之後再生成新版本不會擅自改掉使用者的選擇。
+- **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
+- metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
 
 ### 就地編輯 prompt / duration
@@ -193,7 +194,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - 前端**依序列**呼叫既有的 `generateRefImage` / `generateShotVideo`，每完成一筆就刷新畫面並顯示進度條，失敗的 id 與原因會列在進度橫幅。
 - 批次進行中可「停止批次」，會在目前這一筆完成後結束；已產生的版本不會回滾。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡會記為失敗，不影響其他分鏡。
-- 每筆生成仍沿用單筆的 `autoSelect` 行為：只有尚未選用時才會自動選中新版本。
+- 每筆生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
 - 真實模式會逐筆呼叫 `workspace/tools`，時間較長；API 使用者可直接對每個 id 重複呼叫單筆 mutation 達到相同效果。
 
 ### 直接編輯／下載劇本 Raw JSON
@@ -337,8 +338,8 @@ mutation {
 ### 一鍵補選既有素材
 
 外部流程（例如 ComfyUI 批次生成）會直接把檔案寫進 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`，
-此時 metadata 仍是空的，畫面上雖然看得到素材，但合併會回報「未指定影片」。用 `autoSelectLatest`
-可以一次把「尚未選用、但目錄裡已經有檔案」的項目補選為最新版本：
+此時 metadata 仍是空的，但工具會自動取最新的圖／影片，R2V 生成與合併都能正常進行。
+若想把目前的最新檔案**記錄為「已選用」**（或讓 UI 顯示勾選），可用 `autoSelectLatest` 一次補齊：
 
 ```graphql
 mutation {
@@ -349,7 +350,8 @@ mutation {
 ```
 
 - 只補選「尚未選用」的項目，已選用的不會被改動；沒有任何檔案的分鏡維持未選用。
-- 對應 UI：專案頁右上角的「全部選用最新版」。
+- 對應 UI：專案頁右上角的「全部選用最新版」（這也是手動操作，才會寫 metadata）。
+- 生成流程不會自動做這件事：沒有手動選用時，R2V 直接取 `refs/<refId>/` 內最新的圖，合併取 `video/<shotId>/` 內最新的影片；已手動選用的版本則優先。若手動選用的檔案被刪掉，會明確指出檔案不存在，請重新選用版本。
 
 ### 依台詞校正時長
 
@@ -395,10 +397,10 @@ mutation {
 
 細節：
 
-- **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器回傳新產生（或最新）的那一個並自動選用。
-- **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新的圖，會忽略 UI 上的版本選擇；因此生成前會把「本次選用」的圖複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。
+- **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器只回傳新產生（或最新）的檔名與 URL，不寫 metadata。
+- **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新的圖。解析器會優先用使用者手動選用的版本，沒有手動選用時取最新；再把這次實際要用的圖複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。
 - **seed**：`generation.video.seed + 既有版本數 × seedStep`。同一分鏡第一次是 100，重生成會遞增，避免拿到一模一樣的結果；`seed: null` 表示交給工具隨機。
-- **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，同樣不知道「選用／忽略」；所以先把選定的檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含已選分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕，回傳在 `MergeResult.subtitleFile`。
+- **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，不知道「選用／忽略」。編輯器先依 metadata 過濾忽略清單，對每個分鏡以手動選用版本優先、否則取最新影片，把檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含未忽略分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕，回傳在 `MergeResult.subtitleFile`。
 - **合併退回**：工具合併失敗（例如 `config.tools.dir` 設錯）時會自動退回內建 ffmpeg 合併，並在訊息中註明，不會讓已選好的分鏡白做。
 - **時長校正**：`syncDurations` 預設直接改寫劇本 JSON 的 `duration`；`dryRun: true` 會寫到暫存檔再讀回試算結果，不動原始劇本。
 
@@ -453,7 +455,7 @@ novel-to-video-editor/
 ## 與文件規格的差異
 
 - `ReferenceItem.type` 使用 `String!` 而非只含 `character_with_env` 的 enum，以相容現有劇本的 `character` 等值（文件也提到初期保留彈性）。
-- `autoSelect` 採文件 v2 的描述：僅在尚未選用時自動指定；再次生成新版本不會自動切換。
+- 與文件 v2/v3 不同：已移除 `autoSelect` 參數。生成不再自動寫 metadata；工具本身會取最新檔案，metadata 只由手動選用版本／忽略／「全部選用最新版」寫入。
 - metadata 檔名固定為 `<劇本檔名>.metadata.json`（例如 `story.metadata.json`），避免同資料夾多個劇本互相覆蓋。
 - 素材路徑固定為 `output/<劇本檔名>/refs` 與 `output/<劇本檔名>/video`；同一資料夾的多個劇本各自獨立。舊的扁平 `output/refs` 佈局不會自動讀取，可自行搬到對應子資料夾。
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。

@@ -1,5 +1,6 @@
+import path from 'node:path';
 import { GraphQLError } from 'graphql';
-import { buildAssetUrl, buildOutputUrl, buildProjectAssets } from '../assetService.mjs';
+import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
 import { resolveAssetPath } from '../config.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
@@ -9,8 +10,6 @@ import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
-  autoSelectRef,
-  autoSelectShotVideo,
   readMetadata,
   resolveShotReferences,
   selectRefImage,
@@ -108,7 +107,7 @@ export function createResolvers(config) {
     },
 
     Mutation: {
-      generateRefImage: safe(async (_parent, { projectKey, refId, autoSelect = true }) => {
+      generateRefImage: safe(async (_parent, { projectKey, refId }) => {
         const project = await loadProject(config, projectKey);
         const reference = findReference(project, refId);
 
@@ -116,10 +115,7 @@ export function createResolvers(config) {
           ? await generateMockRefImage({ project, reference, config })
           : await realGenerateRefImage({ project, reference, config });
 
-        if (autoSelect !== false) {
-          await autoSelectRef(project, refId, generated.fileName);
-        }
-
+        // 生成不寫 metadata：工具本來就會挑最新的圖，選用版本只由使用者手動點選記錄。
         const detail = await buildProjectDetail(config, project);
         const mode = config.useMock ? 'Mock ' : '';
         return {
@@ -134,21 +130,28 @@ export function createResolvers(config) {
         };
       }),
 
-      generateShotVideo: safe(async (_parent, { projectKey, shotId, autoSelect = true }) => {
+      generateShotVideo: safe(async (_parent, { projectKey, shotId }) => {
         const project = await loadProject(config, projectKey);
         const shot = findShot(project, shotId);
         const metadata = await readMetadata(project);
+
+        // 沒有手動選用時，resolveShotReferences 會取資料夾最新的圖（不寫 metadata）。
         const references = await resolveShotReferences(project, shot, metadata);
 
         if (!config.useMock) {
           const missing = references.filter((item) => item.missing);
           if (missing.length) {
             const detail = missing
-              .map((item) => item.fileName
-                ? `${item.refId}（檔案不存在：${item.fileName}）`
-                : `${item.refId}（尚未選用參考圖）`)
+              .map((item) => {
+                if (item.missing === 'missing-file') return `${item.refId}（選用檔案不存在：${item.fileName}）`;
+                if (item.missing === 'invalid') return `${item.refId}（選用檔名不合法：${item.fileName}）`;
+                return `${item.refId}（資料夾內沒有可用圖片）`;
+              })
               .join('、');
-            throw new GraphQLError(`分鏡 ${shot.id} 缺少參考圖：${detail}。請先選用或生成參考圖。`);
+            throw new GraphQLError(
+              `分鏡 ${shot.id} 缺少參考圖：${detail}。請先生成參考圖；`
+              + '若檔案已存在但選用路徑失效，請重新選用版本。',
+            );
           }
         }
 
@@ -156,10 +159,7 @@ export function createResolvers(config) {
           ? await generateMockShotVideo({ project, shot, config })
           : await realGenerateShotVideo({ project, shot, references, config });
 
-        if (autoSelect !== false) {
-          await autoSelectShotVideo(project, shotId, generated.fileName);
-        }
-
+        // 合併工具會抓 video/<shotId>/ 內最新的影片，所以生成後不需要寫 metadata。
         const detail = await buildProjectDetail(config, project);
         const mode = config.useMock ? 'Mock ' : '';
         return {
@@ -328,40 +328,45 @@ export function createResolvers(config) {
         const skippedShotIds = [];
         const candidates = [];
         const missingShotIds = [];
-        const missingFiles = [];
 
+        // metadata 只記錄「使用者手動選過的版本」與忽略清單；沒手動選過時取資料夾最新影片。
         for (const shot of project.data.shots) {
           if (ignored.has(shot.id)) {
             skippedShotIds.push(shot.id);
             continue;
           }
-          const fileName = metadata.selectedVideos[shot.id];
-          if (!fileName) {
-            missingShotIds.push(shot.id);
-            continue;
+
+          let filePath = null;
+          const selectedFile = metadata.selectedVideos[shot.id];
+          if (selectedFile) {
+            try {
+              const selectedPath = resolveAssetPath(project, 'video', shot.id, selectedFile);
+              if (await pathExists(selectedPath)) filePath = selectedPath;
+            } catch {
+              // 選用檔名不合法時退回取最新檔案。
+            }
           }
-          let filePath;
-          try {
-            filePath = resolveAssetPath(project, 'video', shot.id, fileName);
-          } catch {
-            missingShotIds.push(shot.id);
-            continue;
+          if (!filePath) {
+            try {
+              const dir = resolveAssetPath(project, 'video', shot.id);
+              const files = await listAssetFiles(dir, 'video');
+              if (files.length) filePath = path.join(dir, files[0].name);
+            } catch {
+              // id 不合法，視為找不到影片。
+            }
           }
-          if (!(await pathExists(filePath))) {
-            missingFiles.push(`${shot.id}（${fileName}）`);
+          if (!filePath) {
+            missingShotIds.push(shot.id);
             continue;
           }
           candidates.push({ shotId: shot.id, filePath });
         }
 
-        if (missingShotIds.length || missingFiles.length) {
-          const parts = [];
-          if (missingShotIds.length) parts.push(`未指定影片：${missingShotIds.join('、')}`);
-          if (missingFiles.length) parts.push(`選定檔案不存在：${missingFiles.join('、')}`);
+        if (missingShotIds.length) {
           return {
             success: false,
             projectKey: project.key,
-            message: `尚有未忽略的分鏡無法合併（${parts.join('；')}）`,
+            message: `尚有未忽略的分鏡找不到影片：${missingShotIds.join('、')}`,
             outputUrl: null,
             mergedShotIds: [],
             skippedShotIds,

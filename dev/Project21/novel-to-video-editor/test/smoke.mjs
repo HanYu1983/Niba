@@ -119,20 +119,20 @@ async function main() {
     checks.push('generateRefImage + 靜態 URL');
 
     detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
-    assert(detail.data.metadata.selectedRefs.some((entry) => entry.targetId === 'ref_hero'), '首次生成應自動選用');
-    const firstSelected = detail.data.metadata.selectedRefs.find((entry) => entry.targetId === 'ref_hero').fileName;
-    assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').selectedFile === firstSelected, 'assets 應標示 selectedFile');
-    checks.push('自動選用 metadata');
+    assert(detail.data.metadata.selectedRefs.length === 0, '生成參考圖不應寫入 metadata');
+    assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').selectedFile === null, '沒有手動選用時 selectedFile 應為 null');
+    assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').files.length === 1, 'generated 檔案仍應出現在 assets');
+    checks.push('生成參考圖不寫 metadata');
 
-    // 4. 再生成一次，不應覆蓋既有選擇
+    // 4. 再生成一次，新增版本但仍不寫 metadata
     const generated2 = (await queryOk(`mutation($k: ID!, $r: ID!) {
       generateRefImage(projectKey: $k, refId: $r) { generatedFile }
     }`, { k: 'demo/story.json', r: 'ref_hero' })).generateRefImage;
     assert(generated2.generatedFile !== generated.generatedFile, '第二次生成應建立新版本檔案');
     detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
     assert(detail.assets.refs.find((ref) => ref.refId === 'ref_hero').files.length === 2, 'ref_hero 應有兩個版本');
-    assert(detail.data.metadata.selectedRefs.find((entry) => entry.targetId === 'ref_hero').fileName === firstSelected, '重新生成不應改掉既有選擇');
-    checks.push('多版本不覆蓋既有選擇');
+    assert(detail.data.metadata.selectedRefs.length === 0, '重新生成仍不應寫入 metadata');
+    checks.push('多版本生成不寫 metadata');
 
     // 5. 生成第二張參考圖
     await queryOk(`mutation($k: ID!, $r: ID!) {
@@ -164,10 +164,14 @@ async function main() {
     assert((await rangeResponse.arrayBuffer()).byteLength === 100, 'Range 長度應為 100');
     checks.push('generateShotVideo + Range 串流');
 
-    // 8. 生成第二個分鏡的影片
+    // 8. 生成第二個分鏡的影片（shot_02 用到未手動選用的 ref_room，應自動取最新圖）
     await queryOk(`mutation($k: ID!, $s: ID!) {
       generateShotVideo(projectKey: $k, shotId: $s) { success }
     }`, { k: 'demo/story.json', s: 'shot_02' });
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.data.metadata.selectedVideos.length === 0, '生成影片不應寫入 metadata');
+    assert(detail.data.metadata.selectedRefs.length === 1, '只有手動點過的 ref 應留在 metadata');
+    checks.push('生成影片不寫 metadata，未選用 ref 取最新圖');
 
     // 9. 尚未處理 shot_03 時合併應失敗
     const failedMerge = (await queryOk(`mutation($k: ID!) {
@@ -420,6 +424,23 @@ async function main() {
       assert(fallbackMerge.success === true, `工具不可用時應退回內建合併，實際：${fallbackMerge.message}`);
       assert(fallbackMerge.message.includes('內建合併'), `訊息應說明已退回內建合併，實際：${fallbackMerge.message}`);
       checks.push('工具缺失的錯誤處理與合併退回');
+
+      // 17b. 磁碟有圖但沒有 metadata：直接取最新圖，不誤報缺少也不寫 metadata
+      await fs.rm(metadataPath, { force: true });
+      const shotError = await brokenGql(`mutation($k: ID!, $s: ID!) {
+        generateShotVideo(projectKey: $k, shotId: $s) { success }
+      }`, { k: 'demo/story.json', s: 'shot_01' });
+      const shotMessage = shotError.errors?.[0]?.message ?? '';
+      assert(!shotMessage.includes('缺少參考圖'), `不應再誤報缺少參考圖，實際：${shotMessage}`);
+      assert(shotMessage.includes('找不到工具腳本'), `應通過參考圖檢查後才在工具階段失敗，實際：${shotMessage}`);
+      let metadataStillAbsent = false;
+      try {
+        await fs.stat(metadataPath);
+      } catch (error) {
+        metadataStillAbsent = error.code === 'ENOENT';
+      }
+      assert(metadataStillAbsent, '生成影片即使取了最新圖，也不應建立 metadata');
+      checks.push('沒有 metadata 時取最新圖且不寫入');
     } finally {
       await brokenInstance.close().catch(() => {});
     }

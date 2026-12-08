@@ -454,7 +454,7 @@
     },
     {
       "id": "SHOT_SYM_040",
-      "prompt": "Close-up shot of a smartphone screen receiving a messaging notification from Ziwei. The off-screen male voice reads in Chinese, saying: '若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？'. Interface text only, not a subtitle. No subtitles, no captions. Audio: digital text ping followed by off-screen male voice speaking Chinese.",
+      "prompt": "Close-up shot of a smartphone screen receiving a messaging notification from Ziwei. A calm, warm, slightly raspy young-to-middle-aged Taiwanese male voice reads off-screen in Chinese, saying: '若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？'. Interface text only, not a subtitle. No subtitles, no captions. Audio: digital text ping followed by the same calm, warm, slightly raspy Taiwanese male voice speaking Chinese off-screen.",
       "duration": 6,
       "dialog": "若曦，妳那邊是不是限電了？我聽說台北特區晚上十點後要全黑？",
       "ref_ids": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "SHOT_SYM_042",
-      "prompt": "Close-up shot of a smartphone screen receiving a follow-up voice message. The off-screen male voice speaks pragmatically in Chinese, saying: '別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen caring male voice speaking Chinese from speaker.",
+      "prompt": "Close-up shot of a smartphone screen receiving a follow-up voice message. The same calm, warm, slightly raspy young-to-middle-aged Taiwanese male voice speaks pragmatically and caringly off-screen in Chinese, saying: '別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: the same calm, warm, slightly raspy Taiwanese male voice speaking Chinese off-screen through the phone speaker.",
       "duration": 9,
       "dialog": "別硬撐了。今晚十一點，去妳們北邊那個舊漁港轉乘站，那裡有一批『非官方交流』的備用電源包。",
       "ref_ids": [
@@ -481,7 +481,7 @@
     },
     {
       "id": "SHOT_SYM_043",
-      "prompt": "Close-up shot of a text message on screen continuing: '我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen male voice speaking Chinese.",
+      "prompt": "Close-up shot of a text message on screen continuing the conversation, while the same calm, warm, slightly raspy young-to-middle-aged Taiwanese male voice continues speaking in a low, steady tone off-screen in Chinese, saying: '我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: the same calm, warm, slightly raspy Taiwanese male voice speaking Chinese off-screen.",
       "duration": 7,
       "dialog": "我們這邊的商會私下弄到的，標籤都撕了，對外說是『二手報廢品』。",
       "ref_ids": [
