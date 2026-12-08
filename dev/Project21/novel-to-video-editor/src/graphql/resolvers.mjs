@@ -24,7 +24,12 @@ import {
   projectSummary,
   scanProjectCatalog,
 } from '../scanner.mjs';
-import { updateReference as writeReference, updateShot as writeShot } from '../projectEditor.mjs';
+import {
+  readRawJson,
+  updateReference as writeReference,
+  updateShot as writeShot,
+  writeRawJson,
+} from '../projectEditor.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
 
 function toGraphQLError(error) {
@@ -85,6 +90,16 @@ export function createResolvers(config) {
         try {
           const project = await loadProject(config, key);
           return await buildProjectDetail(config, project);
+        } catch (error) {
+          if (error instanceof ProjectNotFoundError) return null;
+          throw error;
+        }
+      }),
+
+      projectRawJson: safe(async (_parent, { key }) => {
+        try {
+          const project = await loadProject(config, key);
+          return await readRawJson(project);
         } catch (error) {
           if (error instanceof ProjectNotFoundError) return null;
           throw error;
@@ -201,6 +216,22 @@ export function createResolvers(config) {
           message: `已更新 ${shotId} 的 ${parts.join('、') || '欄位'}`,
           shots: refreshed.data.shots,
           references: refreshed.data.references,
+        };
+      }),
+
+      updateRawJson: safe(async (_parent, { projectKey, content }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await writeRawJson(project, content);
+        const parts = [`已覆蓋 ${project.fileName}（${result.refCount} 參考圖、${result.shotCount} 分鏡）`];
+        if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+        return {
+          success: true,
+          projectKey: project.key,
+          message: parts.join('，'),
+          byteSize: result.byteSize,
+          refCount: result.refCount,
+          shotCount: result.shotCount,
+          warnings: result.warnings,
         };
       }),
 

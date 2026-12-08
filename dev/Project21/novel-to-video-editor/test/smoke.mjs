@@ -274,6 +274,59 @@ async function main() {
     assert(unknownShot.includes('沒有 shot'), `不存在的 shot 應被拒絕，實際：${unknownShot}`);
     checks.push('updateReference / updateShot 改寫劇本 JSON');
 
+    // 12f. projectRawJson 讀原檔 / updateRawJson 整份覆蓋
+    const rawBefore = (await queryOk(`query($k: ID!) {
+      projectRawJson(key: $k) { key fileName byteSize updatedAt content }
+    }`, { k: 'demo/story.json' })).projectRawJson;
+    assert(rawBefore.fileName === 'story.json' && rawBefore.byteSize > 0, 'projectRawJson 應回傳檔名與大小');
+    assert(rawBefore.content.includes('"keep_me"'), 'raw 內容應保留未知欄位 meta');
+
+    const rawPayload = JSON.parse(rawBefore.content);
+    rawPayload.meta.rawEdited = true;
+    rawPayload.shots[2].prompt = 'raw overwritten';
+    const overwritten = (await queryOk(`mutation($k: ID!, $c: String!) {
+      updateRawJson(projectKey: $k, content: $c) { success message byteSize refCount shotCount warnings }
+    }`, { k: 'demo/story.json', c: JSON.stringify(rawPayload, null, 4) })).updateRawJson;
+    assert(overwritten.success === true && overwritten.refCount === 2 && overwritten.shotCount === 3, 'updateRawJson 應回傳寫入後的統計');
+    assert(overwritten.byteSize > 0, 'updateRawJson 應回傳寫入後的大小');
+
+    const rawAfter = (await queryOk(`query($k: ID!) {
+      projectRawJson(key: $k) { content }
+    }`, { k: 'demo/story.json' })).projectRawJson;
+    assert(rawAfter.content.includes('\n  "references": ['), '寫回應統一為 2 空白縮排');
+    const diskRaw = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(diskRaw.meta?.note === 'keep_me' && diskRaw.meta?.rawEdited === true, '整份覆蓋仍應保留自訂欄位');
+    assert(diskRaw.shots[2].prompt === 'raw overwritten', '整份覆蓋應寫入新的 shot.prompt');
+
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.data.shots[2].prompt === 'raw overwritten', '覆蓋後查詢應立即反映新內容（快取需失效）');
+
+    const badRawJson = await mutationError(`mutation($k: ID!, $c: String!) {
+      updateRawJson(projectKey: $k, content: $c) { success }
+    }`, { k: 'demo/story.json', c: '{ not json' });
+    assert(badRawJson.includes('JSON 解析失敗'), `非法 JSON 應被拒絕，實際：${badRawJson}`);
+    const badRawShape = await mutationError(`mutation($k: ID!, $c: String!) {
+      updateRawJson(projectKey: $k, content: $c) { success }
+    }`, { k: 'demo/story.json', c: '{"references": [], "meta": {}}' });
+    assert(badRawShape.includes('shots'), `缺少 shots 應被拒絕，實際：${badRawShape}`);
+    const stillRaw = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(stillRaw.meta?.rawEdited === true, '驗證失敗不應改動劇本檔');
+    const missingRaw = (await queryOk(`query($k: ID!) { projectRawJson(key: $k) { content } }`, { k: 'demo/nope.json' })).projectRawJson;
+    assert(missingRaw === null, '不存在的專案 raw 查詢應回 null');
+    checks.push('projectRawJson / updateRawJson 整份覆蓋與驗證');
+
+    // 12g. 批次生成所需的依序呼叫（逐筆 mutation 都應建立新版本並自動選用）
+    const batchRefIds = ['ref_hero', 'ref_room'];
+    for (const refId of batchRefIds) {
+      await queryOk(`mutation($k: ID!, $r: ID!) {
+        generateRefImage(projectKey: $k, refId: $r) { success }
+      }`, { k: 'demo/story.json', r: refId });
+    }
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.assets.refs.every((ref) => ref.files.length >= 2), '批次生成後每個 ref 都應有新版本');
+    assert(detail.data.metadata.selectedRefs.length === 2, '批次生成後仍應保留 2 個已選用 ref');
+    checks.push('逐筆批次生成的版本與選用狀態');
+
     // 13. 靜態資源安全限制
     const traversal = await fetch(`${base}/assets/demo/%2e%2e/story.json`);
     assert([403, 404].includes(traversal.status), `路徑穿越應被拒絕，實際 ${traversal.status}`);

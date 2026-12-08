@@ -1,0 +1,3138 @@
+[
+  {
+    "unit_meta": {
+      "unit_id": "SC00_序章_001",
+      "source_range": "_小說 別境 · 雙生換命 序章 (frame01、frame02)",
+      "raw_excerpt": "【旁白（阿念）】我娘說，撿到我的那天，天上沒下雨，地上卻全是水。我問她為什麼。她說，因為有人在宮裡哭，哭了一整夜。【旁白（昭寧）】我從十四歲開始穿這件衣裳。它教會我怎麼站、怎麼看人、怎麼在笑的時候不動眼睛。它唯一沒教我的，是怎麼把一個和自己一樣的人，從地上扶起來。【波斯貓大人（心聲）】左邊那個坐得太直，右邊那個坐得太隨意。本座坐在中間，剛好。【阿念】大人，你說，天底下真有長得一模一樣的兩個人嗎？【昭寧】（沒有回頭）有。只是其中一個，被藏起來了。"
+    },
+    "read_boundary": {
+      "what_changed": "建立故事雙生對立的背景基調，揭示長公主沈昭寧與市井繡娘阿念面貌相同但命運迥異的事實，並確立貓大人作為中立觀察者的視角。",
+      "information_gap": {
+        "audience_knows": "知曉兩人長相一模一樣且存在身世關聯，波斯貓大人具備獨立心聲與中立見證立場。",
+        "character_knows": {
+          "沈昭寧": "知曉自己有一個被藏起來的雙生姐妹，深感宮廷枷鎖與孤獨。",
+          "蘇念（阿念）": "僅知自身身世帶有宮廷哭聲的傳說，對是否存在同面孔之人感到好奇與茫然。"
+        },
+        "reveal_window": "懸念：雙生身分背後的真相與宿命連結。"
+      },
+      "narrative_perspective": {
+        "type": "多視角輪換（旁白/雙主角對白/貓心聲全知）",
+        "visual_marker": "畫面紅金（宮廷）與灰藍（市井）左右對分，波斯貓大人位於正中央"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV00_01",
+          "initiator": "昭寧與阿念",
+          "receiver": "觀眾 / 波斯貓大人",
+          "action": "背靠背與同椅並坐，波斯貓大人居中觀察並評述",
+          "result": "確立「一張臉，兩段人生」的雙生視覺鏡像與命運對比",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL00_01",
+          "speaker": "阿念",
+          "quote": "我娘說，撿到我的那天，天上沒下雨，地上卻全是水。我問她為什麼。她說，因為有人在宮裡哭，哭了一整夜。",
+          "voice_source": "旁白",
+          "speech_tone": "淡然中帶有沉思與市井敘事感"
+        },
+        {
+          "dialogue_id": "DL00_02",
+          "speaker": "昭寧",
+          "quote": "我從十四歲開始穿這件衣裳。它教會我怎麼站、怎麼看人、怎麼在笑的時候不動眼睛。它唯一沒教我的，是怎麼把一個和自己一樣的人，從地上扶起來。",
+          "voice_source": "旁白",
+          "speech_tone": "冰冷肅穆、沉重自嘲"
+        },
+        {
+          "dialogue_id": "DL00_03",
+          "speaker": "波斯貓大人",
+          "quote": "左邊那個坐得太直，右邊那個坐得太隨意。本座坐在中間，剛好。",
+          "voice_source": "內心獨白",
+          "speech_tone": "傲嬌高冷、居高臨下的評點語氣"
+        },
+        {
+          "dialogue_id": "DL00_04",
+          "speaker": "阿念",
+          "quote": "大人，你說，天底下真有長得一模一樣的兩個人嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "天真微帶疑慮"
+        },
+        {
+          "dialogue_id": "DL00_05",
+          "speaker": "昭寧",
+          "quote": "有。只是其中一個，被藏起來了。",
+          "voice_source": "畫內",
+          "speech_tone": "背對目光、平靜而深沉"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "昭寧身穿十二斤重紅黑金鳳穿牡丹禮服、戴九尾金冠，坐姿筆直；阿念身穿灰藍拼布襦裙，補丁繡花，坐在石欄上，膝放菜籃",
+        "波斯貓大人胸前掛牌「波斯貓大人」，繫緞帶蝴蝶結與金鈴，定點坐在正中間繡墩上"
+      ],
+      "hand_objects": [
+        "阿念膝上的菜籃",
+        "波斯貓大人頸上的金鈴緞帶"
+      ],
+      "environment_and_sound": [
+        "海報與宣傳背景，紅金宮廷光與灰藍市井光各半",
+        "清脆金鈴聲與風聲"
+      ],
+      "site_conditions": {
+        "distance": "兩人分坐兩側，相距約兩步，貓位於兩人正中央",
+        "posture_height": "昭寧端坐高椅，阿念偏坐石欄略低，貓居中間繡墩",
+        "hand_tasks": "阿念扶菜籃，昭寧手握金扇",
+        "ambient_sound": "寂靜風聲與遙遠的鈴音"
+      },
+      "metaphor_conversion": [
+        "「地上全是水」轉化為石板路面上雨後倒影與濕潤水光",
+        "「笑的時候不動眼睛」轉化為昭寧面部嘴角微揚但眼神凝凍的特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "反射與隔斷",
+        "execution": "左右雙人鏡頭對稱構圖，以中間波斯貓及繡墩作為中軸線視覺阻隔與連結",
+        "landing_point": "雙人全景鏡頭，中軸貓咪特寫切換"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "觀察重心句",
+      "climax_target": "DL00_05 昭寧：「有。只是其中一個，被藏起來了。」",
+      "observation_window": "昭寧不回頭的側臉近景，目光凝視鏡頭外虛空"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL00_04",
+        "literal": "詢問世上是否有長相相同的人",
+        "intent": "探尋自身身微卻神似貴人的疑惑",
+        "relationship": "市井百姓對高高在上者的試探與親近"
+      },
+      {
+        "dialogue_id": "DL00_05",
+        "literal": "證實世上有同面孔者存在",
+        "intent": "承認血脈隱秘，表達命運不公與壓抑",
+        "relationship": "上位者對宿命牽絆的冷酷認領"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "維持長公主威嚴，承載重服之苦",
+        "starting_state": "僵硬端坐，眼神無溫",
+        "trigger": "阿念發問「天底下真有長得一模一樣的兩個人嗎」",
+        "visible_change": "目光微沉，不回頭，嘴角微抿後吐字",
+        "end_state": "恢復沉寂凝視"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "隨意休息，對貓大人說心事",
+        "starting_state": "輕鬆靠坐，手搭菜籃",
+        "trigger": "提及身世傳說",
+        "visible_change": "仰頭看貓，眼神閃爍困惑",
+        "end_state": "轉向昭寧方向凝視"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "抽象概念時空 / 暖黃與冷藍對半",
+      "named_light_sources": "左側暖金宮燈，右側冷藍市井天光",
+      "key_light_side": "昭寧右側受金光，阿念左側受藍光",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC01_場一_001",
+      "source_range": "_小說 別境 · 雙生換命 場一：金籠 (frame03、frame05、frame08、frame11)",
+      "raw_excerpt": "【畫面】frame03。昭寧在鏡台前回頭，紅紗從肩上滑下，鏡子裡是另一個她。貓在軟墊上，尾巴壓著一盒珍珠。【青禾】郡主，該上朝了。【昭寧】青禾，你看看鏡子裡這個人。【青禾】是郡主。【昭寧】我認得她的臉。我不認得她的日子。【青禾】……郡主今日，是不是沒睡？【昭寧】睡了。夢裡有人叫我姊姊。【青禾】郡主沒有姊妹。【昭寧】（笑）是啊。所有人都這麼說。【畫面】frame05。金殿深處，龍椅旁，昭寧執扇而立，身後是十二折的紅金裙襬。貓坐在龍椅下首的錦墊上。【崔內侍】長公主，鎮北侯的婚期，太后已經定了。入冬前。【昭寧】這麼急。【崔內侍】邊關也急。【昭寧】崔內侍，你說，一個快要死的人，為什麼還要成親？【崔內侍】……公主說笑了。【昭寧】（闔扇）我沒說笑。我只是想知道，這樁婚事，是辦給活人看的，還是辦給死人看的。【崔內侍】（躬身）公主多慮了。【波斯貓大人（心聲）】本座聞到了。他袖口有鐵味，還有孝布的漿味。左邊的，妳的婚禮會有人流血。【畫面】frame08、frame11。深夜，昭寧倚在欄上，月亮很大。【昭寧】大人，你說，這城裡有多少人，此刻也睡不著？【波斯貓大人（心聲）】很多。但只有妳，是因為床太軟。【昭寧】我小的時候，以為宮牆外面是黑的。後來才知道，外面比裡面亮。【波斯貓大人（心聲）】那妳怎麼不出去？【昭寧】（很久）因為沒有人替我站在這裡。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧面臨太后與崔內侍逼婚刺殺危機，明確感受宮廷金籠的孤獨，並萌生尋找替身的深層動機。",
+      "information_gap": {
+        "audience_knows": "崔內侍袖有鐵味與孝布味，婚宴藏有刺殺陰謀；波斯貓大人能聞出血腥味。",
+        "character_knows": {
+          "沈昭寧": "感知到婚事背後的死局與危機，深感自身身處金籠無人替換。",
+          "崔內侍": "奉太后密旨推動婚期並籌備刺殺長公主。"
+        },
+        "reveal_window": "揭秘：崔內侍的刺殺陰謀與昭寧的夢境呼應。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（跟隨昭寧與貓心聲）",
+        "visual_marker": "鏡像倒影與深夜宮牆月光"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV01_01",
+          "initiator": "昭寧",
+          "receiver": "青禾 / 鏡中倒影",
+          "action": "昭寧在鏡台前拉下紅紗，凝視鏡中自身倒影並質問身分",
+          "result": "透露夢見「姊姊」的心理秘密",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV01_02",
+          "initiator": "崔內侍",
+          "receiver": "昭寧",
+          "action": "在金殿龍椅旁傳達太后逼婚旨意",
+          "result": "昭寧闔扇反擊質問婚事死活，崔內侍躬身迴避",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL01_01",
+          "speaker": "青禾",
+          "quote": "郡主，該上朝了。",
+          "voice_source": "畫內",
+          "speech_tone": "恭敬低沉"
+        },
+        {
+          "dialogue_id": "DL01_02",
+          "speaker": "昭寧",
+          "quote": "青禾，你看看鏡子裡這個人。",
+          "voice_source": "畫內",
+          "speech_tone": "幽幽恍惚"
+        },
+        {
+          "dialogue_id": "DL01_03",
+          "speaker": "青禾",
+          "quote": "是郡主。",
+          "voice_source": "畫內",
+          "speech_tone": "平直確定"
+        },
+        {
+          "dialogue_id": "DL01_04",
+          "speaker": "昭寧",
+          "quote": "我認得她的臉。我不認得她的日子。",
+          "voice_source": "畫內",
+          "speech_tone": "冷淡自嘲"
+        },
+        {
+          "dialogue_id": "DL01_05",
+          "speaker": "青禾",
+          "quote": "……郡主今日，是不是沒睡？",
+          "voice_source": "畫內",
+          "speech_tone": "關切疑慮"
+        },
+        {
+          "dialogue_id": "DL01_06",
+          "speaker": "昭寧",
+          "quote": "睡了。夢裡有人叫我姊姊。",
+          "voice_source": "畫內",
+          "speech_tone": "輕聲回憶"
+        },
+        {
+          "dialogue_id": "DL01_07",
+          "speaker": "青禾",
+          "quote": "郡主沒有姊妹。",
+          "voice_source": "畫內",
+          "speech_tone": "果斷糾正"
+        },
+        {
+          "dialogue_id": "DL01_08",
+          "speaker": "昭寧",
+          "quote": "（笑）是啊。所有人都這麼說。",
+          "voice_source": "畫內",
+          "speech_tone": "苦笑冷淡"
+        },
+        {
+          "dialogue_id": "DL01_09",
+          "speaker": "崔內侍",
+          "quote": "長公主，鎮北侯的婚期，太后已經定了。入冬前。",
+          "voice_source": "畫內",
+          "speech_tone": "陰柔規矩、冷硬施壓"
+        },
+        {
+          "dialogue_id": "DL01_10",
+          "speaker": "昭寧",
+          "quote": "這麼急。",
+          "voice_source": "畫內",
+          "speech_tone": "冷淡試探"
+        },
+        {
+          "dialogue_id": "DL01_11",
+          "speaker": "崔內侍",
+          "quote": "邊關也急。",
+          "voice_source": "畫內",
+          "speech_tone": "公事公辦"
+        },
+        {
+          "dialogue_id": "DL01_12",
+          "speaker": "昭寧",
+          "quote": "崔內侍，你說，一個快要死的人，為什麼還要成親？",
+          "voice_source": "畫內",
+          "speech_tone": "針鋒相對、冰冷直刺"
+        },
+        {
+          "dialogue_id": "DL01_13",
+          "speaker": "崔內侍",
+          "quote": "……公主說笑了。",
+          "voice_source": "畫內",
+          "speech_tone": "微驚退縮"
+        },
+        {
+          "dialogue_id": "DL01_14",
+          "speaker": "昭寧",
+          "quote": "（闔扇）我沒說笑。我只是想知道，這樁婚事，是辦給活人看的，還是辦給死人看的。",
+          "voice_source": "畫內",
+          "speech_tone": "啪一聲闔扇，威嚴霸氣"
+        },
+        {
+          "dialogue_id": "DL01_15",
+          "speaker": "崔內侍",
+          "quote": "（躬身）公主多慮了。",
+          "voice_source": "畫內",
+          "speech_tone": "低頭敷衍"
+        },
+        {
+          "dialogue_id": "DL01_16",
+          "speaker": "波斯貓大人",
+          "quote": "本座聞到了。他袖口有鐵味，還有孝布的漿味。左邊的，妳的婚禮會有人流血。",
+          "voice_source": "內心獨白",
+          "speech_tone": "警示警告、冷眼旁觀"
+        },
+        {
+          "dialogue_id": "DL01_17",
+          "speaker": "昭寧",
+          "quote": "大人，你說，這城裡有多少人，此刻也睡不著？",
+          "voice_source": "畫內",
+          "speech_tone": "夜風中的孤寂質問"
+        },
+        {
+          "dialogue_id": "DL01_18",
+          "speaker": "波斯貓大人",
+          "quote": "很多。但只有妳，是因為床太軟。",
+          "voice_source": "內心獨白",
+          "speech_tone": "銳利犀利"
+        },
+        {
+          "dialogue_id": "DL01_19",
+          "speaker": "昭寧",
+          "quote": "我小的時候，以為宮牆外面是黑的。後來才知道，外面比裡面亮。",
+          "voice_source": "畫內",
+          "speech_tone": "唏噓悵然"
+        },
+        {
+          "dialogue_id": "DL01_20",
+          "speaker": "波斯貓大人",
+          "quote": "那妳怎麼不出去？",
+          "voice_source": "內心獨白",
+          "speech_tone": "冷靜質問"
+        },
+        {
+          "dialogue_id": "DL01_21",
+          "speaker": "昭寧",
+          "quote": "（很久）因為沒有人替我站在這裡。",
+          "voice_source": "畫內",
+          "speech_tone": "長久的沉默後，低沉無奈"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "紅紗從昭寧肩上滑落，鏡台前銅鏡映出面容",
+        "昭寧手持金線團扇，話畢「啪」一聲清脆闔上",
+        "崔內侍躬身，袖口微微露出暗黑鐵器陰影",
+        "深夜欄杆，月光巨大，昭寧倚欄而立，貓趴在欄杆上"
+      ],
+      "hand_objects": [
+        "金線團扇",
+        "珍珠首飾盒",
+        "宮廷燈籠"
+      ],
+      "environment_and_sound": [
+        "金殿紅金屏風與龍椅",
+        "深夜宮檐、燈籠火光與陣陣夜風聲",
+        "清脆的闔扇聲與貓鈴聲"
+      ],
+      "site_conditions": {
+        "distance": "昭寧與崔內侍相距三步，高低俯視；深夜欄杆處昭寧與貓並排",
+        "posture_height": "昭寧執扇站立，崔內侍躬身低頭",
+        "hand_tasks": "昭寧握扇、闔扇，手扶欄杆",
+        "ambient_sound": "殿內肅殺空靈聲，深夜風吹燈籠呼響"
+      },
+      "metaphor_conversion": [
+        "「床太軟」轉化為精緻雕花大床與沉重華服的視覺對比",
+        "「宮牆外面比裡面亮」轉化為遠處市井燈火輝煌與深宮冷暗大殿的色調反差"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "動作替代",
+        "execution": "昭寧說出死活質問時，重重「闔扇」動作切斷談話",
+        "landing_point": "金扇闔上的手部特寫與崔內侍躬身顫抖"
+      },
+      {
+        "method": "環境投影",
+        "execution": "深夜倚欄，背後是巨大冷月與深邃宮牆，突顯孤立無援",
+        "landing_point": "高角度俯拍昭寧倚欄的孤獨全景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "阻力最大處",
+      "climax_target": "DL01_14 昭寧：「我沒說笑。我只是想知道，這樁婚事，是辦給活人看的，還是辦給死人看的。」",
+      "observation_window": "昭寧闔扇瞬間的面部近景，眼中閃爍冷銳殺氣"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL01_14",
+        "literal": "詢問婚事目的",
+        "intent": "直接點破崔內侍與太后的刺殺陰謀，施加權力威壓",
+        "relationship": "攝政長公主對暗藏殺意的內侍之權力宣示"
+      },
+      {
+        "dialogue_id": "DL01_21",
+        "literal": "說明無法離開宮廷的原因",
+        "intent": "點出自身被困金籠的本質是缺乏「另一個自己」頂替",
+        "relationship": "對唯一見證者（貓）吐露內心極度孤獨"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "應對逼婚施壓，試探崔內侍殺意",
+        "starting_state": "冷漠端立，執扇微搖",
+        "trigger": "崔內侍以邊關為由逼婚",
+        "visible_change": "眼神陡然收緊，手起扇落，啪一聲闔扇，身姿挺拔逼視",
+        "end_state": "崔內侍躬身後，冷笑恢復平靜"
+      },
+      {
+        "character_name": "崔內侍",
+        "current_task": "傳旨逼婚並掩飾刺殺企圖",
+        "starting_state": "躬身低頭，語氣恭順陰柔",
+        "trigger": "昭寧問「辦給活人看還是死人看」",
+        "visible_change": "額角微汗，背部僵硬，連忙再躬身",
+        "end_state": "保持低頭不敢直視"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "清晨宮殿上朝 / 深夜大月亮",
+      "named_light_sources": "金殿側向高窗自然光、深夜冷月光與宮燈暖光",
+      "key_light_side": "昭寧左側受月光與窗光",
+      "key_to_fill_ratio": "強烈 (1:8)",
+      "light_change_node": "深夜倚欄時月光由雲層拉開，將昭寧影子拉長"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC02_場二_001",
+      "source_range": "_小說 別境 · 雙生換命 場二：市井 (frame04、frame10)",
+      "raw_excerpt": "【畫面】frame04。清晨的市集，阿念提著滿籃青菜走來，貓穿著小披風、繫著蝴蝶結，走在她右腳邊，尾巴翹得很高。【菜販】阿念，今天的菜新鮮，給妳留了最嫩的一把。【阿念】王伯，你留的是最貴的一把。【菜販】哎，妳這丫頭，眼睛比秤準。【阿念】秤不準，日子才要準。【菜販】妳娘今天好些沒？【阿念】（停了一下）好些了。今天還罵我呢。【菜販】那就好。能罵人，就是能活。【波斯貓大人（心聲）】右邊的，妳說謊的時候，手會捏籃子。本座都看見了。【畫面】frame10。繡坊內，午後斜光。阿念讀一封朱紅火漆信。【阿念】（讀）「……聞城南蘇氏，繡藝冠絕，特召入府，為長公主繡嫁衣。三日內至。附太醫院令牌一枚。」【阿念】（抬頭）大人，宮裡的人，怎麼會知道我的名字？【波斯貓大人（心聲）】因為妳的臉，比妳的名字早二十四年就進了宮。【阿念】我娘說，這輩子別進宮門。【阿念】（把信折好，放進懷裡）可是她的藥，只剩七天了。"
+    },
+    "read_boundary": {
+      "what_changed": "阿念為了養母周嬤的急病藥資，決定打破「不進宮門」的家訓，接受宮廷召集入府繡嫁衣。",
+      "information_gap": {
+        "audience_knows": "宮廷召集阿念是因為其面貌與長公主相同，且附有太醫院令牌作為誘餌；貓大人知曉阿念身世內幕。",
+        "character_knows": {
+          "蘇念（阿念）": "養母重病藥資只剩七天，不得不進宮，完全不知宮內正等著與她同面孔的長公主。",
+          "菜販王伯": "僅知阿念孝順、日子清苦。"
+        },
+        "reveal_window": "懸念：宮廷召信背後的深層目的。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（跟隨阿念與貓心聲）",
+        "visual_marker": "清晨溫暖市集煙火氣與繡坊午後斜光"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV02_01",
+          "initiator": "菜販王伯",
+          "receiver": "阿念",
+          "action": "在市集賣菜問候周嬤病情，阿念捏籃子隱瞞病情惡化",
+          "result": "貓大人心聲揭穿阿念說謊捏籃子的微動作",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV02_02",
+          "initiator": "宮廷召信（昭寧/崔內侍）",
+          "receiver": "阿念",
+          "action": "阿念在繡坊拆讀帶火漆的宮廷信函，取得太醫院令牌",
+          "result": "阿念折信入懷，下定決心進宮求藥",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL02_01",
+          "speaker": "菜販",
+          "quote": "阿念，今天的菜新鮮，給妳留了最嫩的一把。",
+          "voice_source": "畫內",
+          "speech_tone": "熱情吆喝、市井親切"
+        },
+        {
+          "dialogue_id": "DL02_02",
+          "speaker": "阿念",
+          "quote": "王伯，你留的是最貴的一把。",
+          "voice_source": "畫內",
+          "speech_tone": "精明熟絡、帶著笑意"
+        },
+        {
+          "dialogue_id": "DL02_03",
+          "speaker": "菜販",
+          "quote": "哎，妳這丫頭，眼睛比秤準。",
+          "voice_source": "畫內",
+          "speech_tone": "笑罵討好"
+        },
+        {
+          "dialogue_id": "DL02_04",
+          "speaker": "阿念",
+          "quote": "秤不準，日子才要準。",
+          "voice_source": "畫內",
+          "speech_tone": "堅韌平實"
+        },
+        {
+          "dialogue_id": "DL02_05",
+          "speaker": "菜販",
+          "quote": "妳娘今天好些沒？",
+          "voice_source": "畫內",
+          "speech_tone": "關切詢問"
+        },
+        {
+          "dialogue_id": "DL02_06",
+          "speaker": "阿念",
+          "quote": "（停了一下）好些了。今天還罵我呢。",
+          "voice_source": "畫內",
+          "speech_tone": "微停頓，強作輕鬆"
+        },
+        {
+          "dialogue_id": "DL02_07",
+          "speaker": "菜販",
+          "quote": "那就好。能罵人，就是能活。",
+          "voice_source": "畫內",
+          "speech_tone": "欣慰安慰"
+        },
+        {
+          "dialogue_id": "DL02_08",
+          "speaker": "波斯貓大人",
+          "quote": "右邊的，妳說謊的時候，手會捏籃子。本座都看見了。",
+          "voice_source": "內心獨白",
+          "speech_tone": "敏銳洞察"
+        },
+        {
+          "dialogue_id": "DL02_09",
+          "speaker": "阿念",
+          "quote": "……聞城南蘇氏，繡藝冠絕，特召入府，為長公主繡嫁衣。三日內至。附太醫院令牌一枚。",
+          "voice_source": "畫內（讀信）",
+          "speech_tone": "低聲朗讀、疑惑重重"
+        },
+        {
+          "dialogue_id": "DL02_10",
+          "speaker": "阿念",
+          "quote": "大人，宮裡的人，怎麼會知道我的名字？",
+          "voice_source": "畫內",
+          "speech_tone": "困惑不安"
+        },
+        {
+          "dialogue_id": "DL02_11",
+          "speaker": "波斯貓大人",
+          "quote": "因為妳的臉，比妳的名字早二十四年就進了宮。",
+          "voice_source": "內心獨白",
+          "speech_tone": "冷靜揭示真相"
+        },
+        {
+          "dialogue_id": "DL02_12",
+          "speaker": "阿念",
+          "quote": "我娘說，這輩子別進宮門。",
+          "voice_source": "畫內",
+          "speech_tone": "猶豫忌憚"
+        },
+        {
+          "dialogue_id": "DL02_13",
+          "speaker": "阿念",
+          "quote": "可是她的藥，只剩七天了。",
+          "voice_source": "畫內",
+          "speech_tone": "將信折好放入懷中，堅定而無奈"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "阿念手提青菜籃，說話時手指緊捏竹籃邊緣",
+        "貓穿小披風、繫蝴蝶結，昂首走在阿念右腳邊",
+        "繡坊桌上擺剪刀、線軸、茶杯、布頭籃，阿念手持帶朱紅火漆與太醫院令牌的信函"
+      ],
+      "hand_objects": [
+        "青菜籃",
+        "帶火漆的宮廷召信",
+        "太醫院令牌"
+      ],
+      "environment_and_sound": [
+        "清晨市集煙火喧囂聲、蔬菜秤重聲",
+        "繡坊內斜陽塵埃、剪刀與線軸靜謐質感"
+      ],
+      "site_conditions": {
+        "distance": "市集菜攤前近距離互動；繡坊桌前阿念與桌上波斯貓正對",
+        "posture_height": "阿念站立提籃，王伯在攤後；繡坊中阿念站立讀信，貓坐在桌上",
+        "hand_tasks": "阿念捏籃、拆信、折信放懷",
+        "ambient_sound": "市集嚷嚷吆喝聲，繡坊內紙張折疊聲"
+      },
+      "metaphor_conversion": [
+        "「眼睛比秤準」轉化為阿念一眼看穿菜價並掂量銅板的手部特寫",
+        "「藥只剩七天」轉化為阿念將太醫院令牌緊緊握在掌心的實體動作"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "動作替代",
+        "execution": "阿念隱瞞母病時手緊捏菜籃竹編；讀信後將信紙仔細折好、重重壓入懷中",
+        "landing_point": "手捏籃邊特寫、折信入懷特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "DL02_13 阿念：「可是她的藥，只剩七天了。」",
+      "observation_window": "阿念收信入懷的側面特寫，眼中無奈轉為堅定"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL02_06",
+        "literal": "說明母親今天狀態不錯還能罵人",
+        "intent": "掩飾母親病情危急，不讓街坊擔心與看輕",
+        "relationship": "市井女子對熱心街坊的體面防禦"
+      },
+      {
+        "dialogue_id": "DL02_13",
+        "literal": "說明養母藥量僅夠七日",
+        "intent": "說明自己違背家訓進宮的唯一正當理由——孝道與救命",
+        "relationship": "對貓大人（自身內心）的抉擇宣示"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "精打細算過日子，為養母求藥",
+        "starting_state": "市集挑菜笑臉迎人",
+        "trigger": "被問及母親病情與收到宮廷召信",
+        "visible_change": "笑容凝固，手捏籃邊；讀信後眉頭緊鎖，隨後深呼吸折信入懷",
+        "end_state": "眼神清亮堅毅，準備赴宮"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "清晨晴朗市集 / 午後斜陽繡坊",
+      "named_light_sources": "晨光暖黃，繡坊窗外斜射金黃色暖光",
+      "key_light_side": "阿念右側受斜陽照射",
+      "key_to_fill_ratio": "柔和 (1:2)",
+      "light_change_node": "無"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC03_場三_001",
+      "source_range": "_小說 別境 · 雙生換命 場三：金階之下 (frame06、frame07)",
+      "raw_excerpt": "【畫面】frame06。宮階，櫻花與花瓣。昭寧站在高處，侍女捧盤、禁軍按刀；阿念跪在低處的石階上，仰著頭。貓坐在兩人之間的錦墊上。【禁軍統領】跪下！見長公主，還不跪！【阿念】（已經跪著）大人，小女只是來送繡樣的。籃子裡是菜，不是刀。【昭寧】（自階上）抬起頭來。【阿念】小女不敢。怕嚇著貴人。【昭寧】我命你抬頭。【阿念】（抬頭）（很長的沉默。風把花瓣吹到兩個人的中間。）【昭寧】……青禾，退下。所有人都退下。【青禾】郡主——【昭寧】我說，退下。【畫面】frame07。兩人近距離對坐，昭寧單手支頤，阿念仰著臉。貓坐在兩人正中間。【昭寧】你叫什麼名字？【阿念】蘇念。街坊叫我阿念。【昭寧】念。哪個念？【阿念】懷念的念。我娘說，撿到我的那天，她一直在念一個人的名字，念到忘了自己要念誰。【昭寧】（伸手）你脖子上那塊玉，給我看看。【阿念】（護住）這是我娘給的。【昭寧】我不搶。我這裡，也有一塊。（昭寧取出自己頸上的半塊玉。兩塊玉併在一起，斷口對得上。）【阿念】……大人。【昭寧】別叫大人。【阿念】那叫什麼？【昭寧】叫……（收回手）先叫大人。我還不習慣。【波斯貓大人（心聲）】本座等了二十四年，就等這一聲。結果被妳們兩個傻子拖到現在。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧與阿念在宮階下正式相遇並驗證半塊殘玉，確認彼此雙生姐妹身分，命運正式交織。",
+      "information_gap": {
+        "audience_knows": "兩人是二十四年前分開的親雙生姐妹，玉佩斷口完美吻合。",
+        "character_knows": {
+          "沈昭寧": "親眼見證阿念與自己完全相同的臉與合攏的玉佩，確定對方是妹妹。",
+          "蘇念（阿念）": "震驚於貴人與自己長相無二，且對方的半塊玉與自己的斷口合縫。"
+        },
+        "reveal_window": "揭秘：雙生玉佩合攏，確認身分。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角視點）",
+        "visual_marker": "櫻花雨落，紅金與灰藍色調近距離對撞"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV03_01",
+          "initiator": "昭寧",
+          "receiver": "阿念 / 禁軍 / 青禾",
+          "action": "昭寧在宮階上命阿念抬頭，看清其面貌後喝退所有侍衛青禾",
+          "result": "清場形成兩人獨立對話空間",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV03_02",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧拿出自身半塊玉與阿念頸上半塊玉併在一起",
+          "result": "兩塊玉斷口完全吻合，確認雙生血緣",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL03_01",
+          "speaker": "禁軍統領",
+          "quote": "跪下！見長公主，還不跪！",
+          "voice_source": "畫內",
+          "speech_tone": "嚴厲呵斥、威嚴拔刀"
+        },
+        {
+          "dialogue_id": "DL03_02",
+          "speaker": "阿念",
+          "quote": "大人，小女只是來送繡樣的。籃子裡是菜，不是刀。",
+          "voice_source": "畫內",
+          "speech_tone": "委屈鎮定、坦蕩回應"
+        },
+        {
+          "dialogue_id": "DL03_03",
+          "speaker": "昭寧",
+          "quote": "抬起頭來。",
+          "voice_source": "畫內",
+          "speech_tone": "高高在上、冷靜居高"
+        },
+        {
+          "dialogue_id": "DL03_04",
+          "speaker": "阿念",
+          "quote": "小女不敢。怕嚇著貴人。",
+          "voice_source": "畫內",
+          "speech_tone": "卑微謹慎"
+        },
+        {
+          "dialogue_id": "DL03_05",
+          "speaker": "昭寧",
+          "quote": "我命你抬頭。",
+          "voice_source": "畫內",
+          "speech_tone": "不可置疑的命令"
+        },
+        {
+          "dialogue_id": "DL03_06",
+          "speaker": "昭寧",
+          "quote": "……青禾，退下。所有人都退下。",
+          "voice_source": "畫內",
+          "speech_tone": "震驚過後的壓抑命令"
+        },
+        {
+          "dialogue_id": "DL03_07",
+          "speaker": "青禾",
+          "quote": "郡主——",
+          "voice_source": "畫內",
+          "speech_tone": "阻攔擔憂"
+        },
+        {
+          "dialogue_id": "DL03_08",
+          "speaker": "昭寧",
+          "quote": "我說，退下。",
+          "voice_source": "畫內",
+          "speech_tone": "威嚴斷然"
+        },
+        {
+          "dialogue_id": "DL03_09",
+          "speaker": "昭寧",
+          "quote": "你叫什麼名字？",
+          "voice_source": "畫內",
+          "speech_tone": "低聲克制詢問"
+        },
+        {
+          "dialogue_id": "DL03_10",
+          "speaker": "阿念",
+          "quote": "蘇念。街坊叫我阿念。",
+          "voice_source": "畫內",
+          "speech_tone": "誠實回答"
+        },
+        {
+          "dialogue_id": "DL03_11",
+          "speaker": "昭寧",
+          "quote": "念。哪個念？",
+          "voice_source": "畫內",
+          "speech_tone": "細致追問"
+        },
+        {
+          "dialogue_id": "DL03_12",
+          "speaker": "阿念",
+          "quote": "懷念的念。我娘說，撿到我的那天，她一直在念一個人的名字，念到忘了自己要念誰。",
+          "voice_source": "畫內",
+          "speech_tone": "徐徐道來、深情悲憫"
+        },
+        {
+          "dialogue_id": "DL03_13",
+          "speaker": "昭寧",
+          "quote": "你脖子上那塊玉，給我看看。",
+          "voice_source": "畫內",
+          "speech_tone": "急切伸手"
+        },
+        {
+          "dialogue_id": "DL03_14",
+          "speaker": "阿念",
+          "quote": "這是我娘給的。",
+          "voice_source": "畫內",
+          "speech_tone": "本能警惕護胸"
+        },
+        {
+          "dialogue_id": "DL03_15",
+          "speaker": "昭寧",
+          "quote": "我不搶。我這裡，也有一塊。",
+          "voice_source": "畫內",
+          "speech_tone": "溫柔安撫，取出自己玉佩"
+        },
+        {
+          "dialogue_id": "DL03_16",
+          "speaker": "阿念",
+          "quote": "……大人。",
+          "voice_source": "畫內",
+          "speech_tone": "震驚失聲"
+        },
+        {
+          "dialogue_id": "DL03_17",
+          "speaker": "昭寧",
+          "quote": "別叫大人。",
+          "voice_source": "畫內",
+          "speech_tone": "脫口而出、真情流露"
+        },
+        {
+          "dialogue_id": "DL03_18",
+          "speaker": "阿念",
+          "quote": "那叫什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "試探期待"
+        },
+        {
+          "dialogue_id": "DL03_19",
+          "speaker": "昭寧",
+          "quote": "叫……（收回手）先叫大人。我還不習慣。",
+          "voice_source": "畫內",
+          "speech_tone": "收回手，克制壓抑"
+        },
+        {
+          "dialogue_id": "DL03_20",
+          "speaker": "波斯貓大人",
+          "quote": "本座等了二十四年，就等這一聲。結果被妳們兩個傻子拖到現在。",
+          "voice_source": "內心獨白",
+          "speech_tone": "感嘆唏噓"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "宮階滿地櫻花飄落",
+        "阿念跪在階下，手護胸前玉佩；昭寧單手支頤，另一手取玉",
+        "兩塊半玉在空中拼合，斷口縫隙完美契合",
+        "貓坐在兩人中間階梯轉角錦墊上"
+      ],
+      "hand_objects": [
+        "阿念的半塊殘玉",
+        "昭寧的半塊殘玉",
+        "菜籃與繡樣"
+      ],
+      "environment_and_sound": [
+        "風吹過漢白玉宮階、櫻花花瓣漫天飛舞",
+        "肅殺禁軍退下腳步聲，花瓣飄落寂靜聲"
+      ],
+      "site_conditions": {
+        "distance": "初始高低階梯相距五步，後近距離對坐相距一尺",
+        "posture_height": "昭寧高階俯視後平坐，阿念仰頭後對坐",
+        "hand_tasks": "阿念護玉，昭寧拼玉收手",
+        "ambient_sound": "風聲、花瓣簌簌聲、玉佩輕微碰撞聲"
+      },
+      "metaphor_conversion": [
+        "「風把花瓣吹到兩人中間」轉化為櫻花花瓣飄落於兩人對視空間的特寫",
+        "「斷口對得上」轉化為兩塊玉佩拼接縫隙無縫合攏的大特写"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "兩半殘玉合攏，玉佩成為雙生身分與二十四年分離的物理證據",
+        "landing_point": "兩半玉佩在空中拼合的大特寫"
+      },
+      {
+        "method": "視點轉移",
+        "execution": "阿念抬頭瞬間，鏡頭從昭寧視角直擊與自身完全相同的臉",
+        "landing_point": "阿念仰頭正臉特寫切換昭寧震驚眼神"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "信息落差最大處",
+      "climax_target": "DL03_15 昭寧取出自己頸上的半塊玉，兩塊玉併在一起，斷口對得上。",
+      "observation_window": "玉佩拼合的大特寫，轉至兩人近距離對視震撼神情"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL03_15",
+        "literal": "展示自己的半塊玉佩",
+        "intent": "向阿念證明自己與她同源同宗，揭開雙生真相",
+        "relationship": "姐妹血脈認領的關鍵轉折"
+      },
+      {
+        "dialogue_id": "DL03_19",
+        "literal": "讓阿念暫時繼續叫自己大人",
+        "intent": "內心極度渴望認妹妹，但理智知道宮廷環境險惡不能失控",
+        "relationship": "深沉克制的姐姐對妹妹的保護與隔閡"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "確認阿念身分，克制親情爆發",
+        "starting_state": "高冷傲慢，俯視階下",
+        "trigger": "阿念抬頭露出完全相同的臉與胸前玉佩",
+        "visible_change": "瞳孔驟縮，呼吸停頓，急促喝退眾人；掏玉時手指微抖，拼玉後想認又硬生生收手",
+        "end_state": "眼神極度溫柔但面色恢復克制"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "自保送繡樣，應對貴人處罰",
+        "starting_state": "卑微下跪，護住菜籃",
+        "trigger": "抬頭看見昭寧的臉，以及對手拿出對得上的玉佩",
+        "visible_change": "嘴唇張開，忘記呼吸，護玉的手鬆開，眼神從驚恐轉為茫然震撼",
+        "end_state": "呆呆看著昭寧，輕喚大人"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "春日清晨晴空 / 櫻花漫天",
+      "named_light_sources": "陽光穿透櫻花樹枝，光斑灑落宮階",
+      "key_light_side": "昭寧左側受頂側光，阿念面部受正面柔光",
+      "key_to_fill_ratio": "明亮柔和 (1:2)",
+      "light_change_node": "風吹過花瓣散開，光線聚焦於兩半合攏的玉佩上"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC04_場四_001",
+      "source_range": "_小說 別境 · 雙生換命 場四：暗訪 (frame19、frame21)",
+      "raw_excerpt": "【畫面】frame19。上元夜，長街燈火。阿念拉小木車，貓坐在竹籃裡；身後跟著披黑斗篷的昭寧。【阿念】（不回頭）跟了兩條街了。【昭寧】（在斗篷裡）……【阿念】貴人走路沒有聲音，可你身上的香，比燈籠還亮。【昭寧】……我只是路過。【阿念】路過的人不會跟著一輛菜車走兩條街。【阿念】要買菜嗎？今晚的蘿蔔很甜。不買就別擋著人家的道。【昭寧】你這籃子裡，裝的是貓，還是主意？【阿念】都裝。大人要哪一樣？【昭寧】……我要那個不說話的。【阿念】（笑）那你要失望了。牠話最多。【畫面】frame21。繡坊內斜光。阿念在繡架上繡並蒂蓮；昭寧換淡紫常服看，手拿繡貓團扇。貓趴在布料堆上。【昭寧】這是什麼花？【阿念】並蒂蓮。一根線劈成十六股，兩朵花才繡得一樣。【昭寧】為什麼要一樣？不一樣，才分得出哪朵是真的。【阿念】（針停了一下）分得出，就有一朵要被剪掉。【昭寧】……【阿念】大人站遠些，線會勾到你的袖子。這件衣裳，是給一位貴人做的。【昭寧】給誰？【阿念】給一個……和我長得一樣的人。（昭寧的手停在扇面上。）【阿念】（低頭繼續繡）我從第一眼就看出來了。大人不必裝。【昭寧】那你為什麼不揭穿我？【阿念】因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧私下暗訪市井繡坊，阿念當面點破昭寧身分與並蒂蓮隱喻，姊妹間建立起深刻的情感理解與默契。",
+      "information_gap": {
+        "audience_knows": "昭寧渴望民間溫情，阿念早已看穿昭寧身分卻選擇溫柔包容。",
+        "character_knows": {
+          "沈昭寧": "驚訝於阿念早已識破自己，被阿念「從未被人縫過衣服」的看穿所觸動。",
+          "蘇念（阿念）": "早已認出昭寧，用繡並蒂蓮喻雙生，流露對姐姐孤單處境的疼惜。"
+        },
+        "reveal_window": "揭秘：阿念早就看穿昭寧身分。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角互動視角）",
+        "visual_marker": "上元夜燈籠暖光與繡坊斜陽並蒂蓮刺繡"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV04_01",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧披黑斗篷在上元夜暗中跟隨阿念菜車，被阿念憑香氣與腳步揭穿",
+          "result": "阿念打趣回應，引昭寧進入繡坊",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV04_02",
+          "initiator": "阿念",
+          "receiver": "昭寧",
+          "action": "阿念繡並蒂蓮時停針，點破「不一樣就會有一朵被剪掉」，並直言早已看穿昭寧",
+          "result": "昭寧手停扇面，姐妹坦誠相照",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL04_01",
+          "speaker": "阿念",
+          "quote": "跟了兩條街了。",
+          "voice_source": "畫內",
+          "speech_tone": "頭也不回、輕鬆調侃"
+        },
+        {
+          "dialogue_id": "DL04_02",
+          "speaker": "昭寧",
+          "quote": "……我只是路過。",
+          "voice_source": "畫內",
+          "speech_tone": "斗篷內傳出，略顯窘迫"
+        },
+        {
+          "dialogue_id": "DL04_03",
+          "speaker": "阿念",
+          "quote": "要買菜嗎？今晚的蘿蔔很甜。不買就別擋著人家的道。",
+          "voice_source": "畫內",
+          "speech_tone": "市井幽默"
+        },
+        {
+          "dialogue_id": "DL04_04",
+          "speaker": "昭寧",
+          "quote": "你這籃子裡，裝的是貓，還是主意？",
+          "voice_source": "畫內",
+          "speech_tone": "反客為主試探"
+        },
+        {
+          "dialogue_id": "DL04_05",
+          "speaker": "阿念",
+          "quote": "都裝。大人要哪一樣？",
+          "voice_source": "畫內",
+          "speech_tone": "對答如流"
+        },
+        {
+          "dialogue_id": "DL04_06",
+          "speaker": "昭寧",
+          "quote": "……我要那個不說話的。",
+          "voice_source": "畫內",
+          "speech_tone": "指貓微笑"
+        },
+        {
+          "dialogue_id": "DL04_07",
+          "speaker": "阿念",
+          "quote": "並蒂蓮。一根線劈成十六股，兩朵花才繡得一樣。",
+          "voice_source": "畫內",
+          "speech_tone": "專注穿針引線"
+        },
+        {
+          "dialogue_id": "DL04_08",
+          "speaker": "昭寧",
+          "quote": "為什麼要一樣？不一樣，才分得出哪朵是真的。",
+          "voice_source": "畫內",
+          "speech_tone": "冷靜理智、帶著帝王家殘酷"
+        },
+        {
+          "dialogue_id": "DL04_09",
+          "speaker": "阿念",
+          "quote": "分得出，就有一朵要被剪掉。",
+          "voice_source": "畫內",
+          "speech_tone": "針尖停住，沉重悲憫"
+        },
+        {
+          "dialogue_id": "DL04_10",
+          "speaker": "阿念",
+          "quote": "給一個……和我長得一樣的人。",
+          "voice_source": "畫內",
+          "speech_tone": "平靜敘述"
+        },
+        {
+          "dialogue_id": "DL04_11",
+          "speaker": "阿念",
+          "quote": "我從第一眼就看出來了。大人不必裝。",
+          "voice_source": "畫內",
+          "speech_tone": "低頭穿針，溫柔坦白"
+        },
+        {
+          "dialogue_id": "DL04_12",
+          "speaker": "昭寧",
+          "quote": "那你為什麼不揭穿我？",
+          "voice_source": "畫內",
+          "speech_tone": "手停扇面，錯愕動容"
+        },
+        {
+          "dialogue_id": "DL04_13",
+          "speaker": "阿念",
+          "quote": "因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。",
+          "voice_source": "畫內",
+          "speech_tone": "極致溫柔、直擊人心"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "上元長街燈火通明，阿念拉木車，昭寧披黑斗篷兜帽掩面",
+        "繡坊內，阿念手持繡針將線劈成十六股繡並蒂蓮；昭寧手轉繡貓團扇",
+        "阿念說「剪掉」時，手中刺繡針停在布面上方半寸"
+      ],
+      "hand_objects": [
+        "小木菜車",
+        "繡貓團扇",
+        "刺繡針線與並蒂蓮布樣"
+      ],
+      "environment_and_sound": [
+        "上元夜喧鬧燈市聲、花燈光影",
+        "繡坊內斜陽靜謐、穿針引線微細摩擦聲"
+      ],
+      "site_conditions": {
+        "distance": "長街前後相距三步；繡坊內阿念坐繡架前，昭寧立於身後一尺",
+        "posture_height": "長街均步行；繡坊內阿念坐姿低頭，昭寧站立俯視",
+        "hand_tasks": "阿念刺繡、停針，昭寧轉扇、手停",
+        "ambient_sound": "長街遠處歡騰聲，繡坊內空氣凝結寂靜"
+      },
+      "metaphor_conversion": [
+        "「並蒂蓮一朵要被剪掉」轉化為刺繡剪刀放在繡架旁的特寫鏡頭",
+        "「像沒被人縫過衣服的人」轉化為昭寧華美但冰冷的衣袖與阿念溫暖手縫補丁的對比"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "繡架上雙生並蒂蓮刺繡承載姊妹命運，針停頓象徵內心震撼",
+        "landing_point": "並蒂蓮刺繡針尖停頓大特寫"
+      },
+      {
+        "method": "動作替代",
+        "execution": "昭寧手裡轉動的團扇在被看穿瞬間驟然停住",
+        "landing_point": "昭寧團扇停轉的手部特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "情感高點",
+      "climax_target": "DL04_13 阿念：「因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。」",
+      "observation_window": "昭寧眼神震動與阿念溫柔低頭刺繡的雙人特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL04_09",
+        "literal": "說明花若分出真假就會剪掉一朵",
+        "intent": "警告並惋惜宮廷殘酷淘汰法則，表達對姊妹相殘的抗拒",
+        "relationship": "市井妹妹對權謀姐姐的善意提醒"
+      },
+      {
+        "dialogue_id": "DL04_13",
+        "literal": "說明昭寧看人繡花的神情像沒穿過手縫衣的人",
+        "intent": "洞穿長公主尊貴外表下極度缺乏溫情與關愛的孤獨本質",
+        "relationship": "妹妹對姐姐無微不至的包容與疼惜"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "隱姓埋名接近阿念，觀察妹妹生活",
+        "starting_state": "斗篷掩面，高冷戒備",
+        "trigger": "阿念說「像一個從來沒被人縫過衣服的人」",
+        "visible_change": "團扇轉動驟停，眼眶微濕，面部冰冷防線瞬間崩解",
+        "end_state": "沉默凝視阿念，眼神溫柔動容"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "刺繡嫁衣，溫柔撫慰姐姐",
+        "starting_state": "低頭刺繡，神態自若",
+        "trigger": "昭寧問「為什麼不揭穿我」",
+        "visible_change": "針線勻速穿梭，嘴角微揚，語氣輕柔如水",
+        "end_state": "繼續低頭繡花，態度包容坦蕩"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "上元夜暖燈 / 午後繡坊斜陽",
+      "named_light_sources": "長街紅色花燈光，繡坊木窗透入的金色斜光",
+      "key_light_side": "昭寧背後側逆光，阿念面部受金黃斜光",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "被看穿時斜陽正好照在繡架上的並蒂蓮花瓣上"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC05_場五_001",
+      "source_range": "_小說 別境 · 雙生換命 場五：雨夜之約 (frame12)",
+      "raw_excerpt": "【畫面】frame12。雨夜長階，燈籠化開，地上全是紅葉與水光。昭寧撐紅傘拾級而下，黑紅裙襬濕透；阿念坐在階下撐破紙傘抱貓。【昭寧】起來。【阿念】地上涼，坐著舒服。【昭寧】我說，起來。【阿念】大人，你的傘很好。可你腳下的水，跟我腳下的水，是同一場雨。【昭寧】（沉默，往下走了兩階）【阿念】你來做什麼？【昭寧】我來給你一樣東西。【阿念】什麼？【昭寧】我的臉。（雨聲變大）【阿念】……三天？【昭寧】三天。【阿念】三天之後呢？【昭寧】三天之後，你要嘛恨我，要嘛謝我。【阿念】要是我既不恨，也不謝呢？【昭寧】（把傘往前遞了一寸）那你就還是阿念。這一回，我替你擋。【阿念】（看著她）大人，你這樣的人，也會替別人擋嗎？【昭寧】我不會。所以我得學。【阿念】（接過傘）……你的手好冰。【昭寧】天冷。【阿念】現在是十月。【波斯貓大人（心聲）】右邊的接了傘。左邊的輸了。本座記下了。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧正式向阿念提出身份互換三天的盟約，阿念接過紅傘，雙生換命計畫啟動。",
+      "information_gap": {
+        "audience_knows": "昭寧提出換身是為了引出大婚上的刺客替妹妹擋劫，阿念以為只是體驗彼此人生。",
+        "character_knows": {
+          "沈昭寧": "決意獨自承擔大婚刺殺危險，替阿念擋刀，同時讓妹妹體驗尊貴。",
+          "蘇念（阿念）": "感知到昭寧手冰與深意，出於信任接過紅傘承擔交換。"
+        },
+        "reveal_window": "懸念：三天換命背後的生死危局。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雨夜雙主角視角）",
+        "visual_marker": "雨夜紅葉水光，紅傘與破紙傘的交接"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV05_01",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧雨夜撐紅傘走下長階，提出「給妳我的臉，交換三天」",
+          "result": "阿念質問三天之後的命運",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV05_02",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧把紅傘往前遞出一寸，承諾「這一回我替妳擋」，阿念伸手接過紅傘",
+          "result": "阿念接傘，交換協議達成",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL05_01",
+          "speaker": "昭寧",
+          "quote": "起來。",
+          "voice_source": "畫內",
+          "speech_tone": "命令口吻"
+        },
+        {
+          "dialogue_id": "DL05_02",
+          "speaker": "阿念",
+          "quote": "地上涼，坐著舒服。",
+          "voice_source": "畫內",
+          "speech_tone": "市井倔強、隨性"
+        },
+        {
+          "dialogue_id": "DL05_03",
+          "speaker": "昭寧",
+          "quote": "我說，起來。",
+          "voice_source": "畫內",
+          "speech_tone": "加重語氣"
+        },
+        {
+          "dialogue_id": "DL05_04",
+          "speaker": "阿念",
+          "quote": "大人，你的傘很好。可你腳下的水，跟我腳下的水，是同一場雨。",
+          "voice_source": "畫內",
+          "speech_tone": "透徹平等"
+        },
+        {
+          "dialogue_id": "DL05_05",
+          "speaker": "昭寧",
+          "quote": "我來給你一樣東西。",
+          "voice_source": "畫內",
+          "speech_tone": "低沉宣告"
+        },
+        {
+          "dialogue_id": "DL05_06",
+          "speaker": "昭寧",
+          "quote": "我的臉。",
+          "voice_source": "畫內",
+          "speech_tone": "雨聲變大，定格重音"
+        },
+        {
+          "dialogue_id": "DL05_07",
+          "speaker": "阿念",
+          "quote": "……三天？",
+          "voice_source": "畫內",
+          "speech_tone": "震驚疑慮"
+        },
+        {
+          "dialogue_id": "DL05_08",
+          "speaker": "昭寧",
+          "quote": "三天。",
+          "voice_source": "畫內",
+          "speech_tone": "斬釘截鐵"
+        },
+        {
+          "dialogue_id": "DL05_09",
+          "speaker": "昭寧",
+          "quote": "三天之後，你要嘛恨我，要嘛謝我。",
+          "voice_source": "畫內",
+          "speech_tone": "冷酷果決"
+        },
+        {
+          "dialogue_id": "DL05_10",
+          "speaker": "阿念",
+          "quote": "要是我既不恨，也不謝呢？",
+          "voice_source": "畫內",
+          "speech_tone": "反問試探"
+        },
+        {
+          "dialogue_id": "DL05_11",
+          "speaker": "昭寧",
+          "quote": "那你就還是阿念。這一回，我替你擋。",
+          "voice_source": "畫內",
+          "speech_tone": "傘遞出一寸，溫柔決絕"
+        },
+        {
+          "dialogue_id": "DL05_12",
+          "speaker": "阿念",
+          "quote": "大人，你這樣的人，也會替別人擋嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "仰頭動容"
+        },
+        {
+          "dialogue_id": "DL05_13",
+          "speaker": "昭寧",
+          "quote": "我不會。所以我得學。",
+          "voice_source": "畫內",
+          "speech_tone": "坦白真摯"
+        },
+        {
+          "dialogue_id": "DL05_14",
+          "speaker": "阿念",
+          "quote": "……你的手好冰。",
+          "voice_source": "畫內",
+          "speech_tone": "接傘觸碰，心疼低語"
+        },
+        {
+          "dialogue_id": "DL05_15",
+          "speaker": "昭寧",
+          "quote": "天冷。",
+          "voice_source": "畫內",
+          "speech_tone": "嘴硬防禦"
+        },
+        {
+          "dialogue_id": "DL05_16",
+          "speaker": "阿念",
+          "quote": "現在是十月。",
+          "voice_source": "畫內",
+          "speech_tone": "溫柔揭穿"
+        },
+        {
+          "dialogue_id": "DL05_17",
+          "speaker": "波斯貓大人",
+          "quote": "右邊的接了傘。左邊的輸了。本座記下了。",
+          "voice_source": "內心獨白",
+          "speech_tone": "見證契約"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "雨夜長階，滿地紅葉與水光，雨水打濕昭寧黑紅裙襬",
+        "昭寧撐華麗紅傘，阿念坐在階下撐破紙傘懷抱波斯貓",
+        "昭寧將紅傘往前遞出一寸，阿念伸手接過，兩手手指在雨中短暫觸碰"
+      ],
+      "hand_objects": [
+        "華麗紅傘",
+        "破紙傘",
+        "波斯貓大人"
+      ],
+      "environment_and_sound": [
+        "滂沱大雨聲、燈籠在水光中融化暈開",
+        "雨水打在傘面與石階上的急促聲"
+      ],
+      "site_conditions": {
+        "distance": "昭寧走下兩階，兩人相距一臂遞傘距離",
+        "posture_height": "昭寧站立撐傘，阿念坐在石階上仰頭",
+        "hand_tasks": "昭寧遞傘、放手，阿念接傘、撫觸冰冷手背",
+        "ambient_sound": "嘩嘩大雨聲、雷鳴微響"
+      },
+      "metaphor_conversion": [
+        "「同一場雨」轉化為雨水同時順著紅傘與破紙傘邊緣滴落連成水簾",
+        "「手好冰」轉化為接傘瞬間昭寧蒼白冰冷的手指微顫特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "紅傘的遞交象徵權力、身分與替死責任的移交",
+        "landing_point": "紅傘在雨中遞交的手部大特寫"
+      },
+      {
+        "method": "環境投射",
+        "execution": "滂沱雨夜與滿地紅葉，映襯換命計畫的悲壯與不可逆轉",
+        "landing_point": "雨夜長階紅葉水光的遠景全景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "DL05_11 昭寧把傘往前遞了一寸：「那你就還是阿念。這一回，我替你擋。」",
+      "observation_window": "雨水落於紅傘，昭寧與阿念接傘時眼神交匯特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL05_04",
+        "literal": "說明兩人淋著同一場雨",
+        "intent": "破除貴賤身分隔閡，強調命運同舟",
+        "relationship": "市井妹對貴族姐的命運平等宣告"
+      },
+      {
+        "dialogue_id": "DL05_11",
+        "literal": "承諾替阿念擋下危險",
+        "intent": "坦白換身核心目的——以姐姐之身替妹妹擋死",
+        "relationship": "血濃於水的犧牲與保護"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "說服阿念交換身分，承擔刺殺風險",
+        "starting_state": "冷酷嚴肅，撐傘拾級而下",
+        "trigger": "阿念問「既不恨也不謝」",
+        "visible_change": "目光柔和，向前邁步把傘遞出，眼神決絕",
+        "end_state": "手被阿念觸碰後微微一收，嘴硬說天冷"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "理解姐姐意圖，做出人生豪賭",
+        "starting_state": "坐在涼階，懷抱貓咪",
+        "trigger": "昭寧說「這一回我替你擋」",
+        "visible_change": "眼神震動，慢慢站起接傘，感受姐姐手冰",
+        "end_state": "接過紅傘，眼神無懼"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜滂沱大雨 / 十月秋雨",
+      "named_light_sources": "宮牆掛燈融化的暖紅光與地面雨水倒影",
+      "key_light_side": "昭寧左側受燈籠暖紅光，右側受冷雨光",
+      "key_to_fill_ratio": "強烈 (1:8)",
+      "light_change_node": "雨聲變大時雷光短暫照亮兩人完全相同的臉"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC06_場六_001",
+      "source_range": "_小說 別境 · 雙生換命 場六：一盤棋 (frame23、frame09、frame13)",
+      "raw_excerpt": "【畫面】frame23。燭光桌案手繪圖，畫兩張側臉與單向箭頭；昭寧執筆指向宮城，阿念聽著。貓坐在正中間。【昭寧】初一到初三，你在宮裡，我在市井。初四天亮，換回來。【阿念】要是初四天亮，我死了呢？【昭寧】那你就死在金床上，比死在街上體面。【阿念】（指著圖）這張紙上畫了兩張臉，卻只有一個箭頭。另一個箭頭呢？【昭寧】（停筆）……【阿念】你沒畫。【昭寧】因為我不知道，回來的那個人，還想不想回來。【阿念】那就把另一個箭頭補上。我替你畫。（阿念拿筆補了一個箭頭。兩個箭頭一左一右，中間是貓。）【畫面】frame09。夜行車廂城燈。昭寧與阿念分坐兩側，貓在中間。【阿念】這車好穩。【昭寧】六匹馬拉的，當然穩。【阿念】現在覺得，是因為路太顛，坐車的人不敢下來。【昭寧】……你比我想的聰明。【阿念】你比我想的寂寞。【畫面】frame13。黃昏船艙水與遠山。阿念抱布包（半塊玉、剪刀、桂花糖）。【昭寧】（拿糖放嘴裡）太甜。【阿念】大人沒吃過苦，當然嫌甜。【昭寧】……我吃過。只是沒有人給我糖。（阿念把整包糖推到面前）【阿念】那現在有了。"
+    },
+    "read_boundary": {
+      "what_changed": "阿念主動補上回程箭頭，兩人細化換身細節並分享桂花糖，建立了超越階級的深厚情感與共同退路。",
+      "information_gap": {
+        "audience_knows": "阿念補上的雙向箭頭預示著兩人未來的命運交錯與再也回不去的雙生局。",
+        "character_knows": {
+          "沈昭寧": "驚訝於阿念補上雙向箭頭的勇氣，第一次品嚐阿念遞來的桂花糖。",
+          "蘇念（阿念）": "看穿昭寧的孤寂，主動給姐姐遞甜糖，並為姐妹倆預留雙向退路。"
+        },
+        "reveal_window": "揭秘：雙向箭頭地圖與桂花糖的象徵。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角互動視角）",
+        "visual_marker": "燭光手繪圖、夜行馬車燈影、黃昏船艙水光"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV06_01",
+          "initiator": "阿念",
+          "receiver": "昭寧",
+          "action": "阿念接過昭寧手中的筆，在只有單向箭頭的地圖上補畫另一個指向市井的箭頭",
+          "result": "地圖呈現雙向箭頭，貓咪位於中央",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV06_02",
+          "initiator": "阿念",
+          "receiver": "昭寧",
+          "action": "在黃昏船艙中，阿念打開布包拿出桂花糖推到昭寧面前，昭寧吃下一顆",
+          "result": "昭寧坦承「沒人給我糖」，阿念把整包糖推給她",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL06_01",
+          "speaker": "昭寧",
+          "quote": "初一到初三，你在宮裡，我在市井。初四天亮，換回來。",
+          "voice_source": "畫內",
+          "speech_tone": "嚴密佈局、冷靜叮囑"
+        },
+        {
+          "dialogue_id": "DL06_02",
+          "speaker": "阿念",
+          "quote": "要是初四天亮，我死了呢？",
+          "voice_source": "畫內",
+          "speech_tone": "平淡反問生死"
+        },
+        {
+          "dialogue_id": "DL06_03",
+          "speaker": "昭寧",
+          "quote": "那你就死在金床上，比死在街上體面。",
+          "voice_source": "畫內",
+          "speech_tone": "嘴硬冷酷"
+        },
+        {
+          "dialogue_id": "DL06_04",
+          "speaker": "阿念",
+          "quote": "這張紙上畫了兩張臉，卻只有一個箭頭。另一個箭頭呢？",
+          "voice_source": "畫內",
+          "speech_tone": "指著圖指出漏洞"
+        },
+        {
+          "dialogue_id": "DL06_05",
+          "speaker": "昭寧",
+          "quote": "因為我不知道，回來的那個人，還想不想回來。",
+          "voice_source": "畫內",
+          "speech_tone": "停筆迷茫"
+        },
+        {
+          "dialogue_id": "DL06_06",
+          "speaker": "阿念",
+          "quote": "那就把另一個箭頭補上。我替你畫。",
+          "voice_source": "畫內",
+          "speech_tone": "接筆添畫，果斷溫柔"
+        },
+        {
+          "dialogue_id": "DL06_07",
+          "speaker": "阿念",
+          "quote": "現在覺得，是因為路太顛，坐車的人不敢下來。",
+          "voice_source": "畫內",
+          "speech_tone": "車廂深思"
+        },
+        {
+          "dialogue_id": "DL06_08",
+          "speaker": "昭寧",
+          "quote": "你比我想的聰明。",
+          "voice_source": "畫內",
+          "speech_tone": "感嘆認同"
+        },
+        {
+          "dialogue_id": "DL06_09",
+          "speaker": "阿念",
+          "quote": "你比我想的寂寞。",
+          "voice_source": "畫內",
+          "speech_tone": "直擊心靈"
+        },
+        {
+          "dialogue_id": "DL06_10",
+          "speaker": "昭寧",
+          "quote": "太甜。",
+          "voice_source": "畫內",
+          "speech_tone": "吃糖皺眉"
+        },
+        {
+          "dialogue_id": "DL06_11",
+          "speaker": "阿念",
+          "quote": "大人沒吃過苦，當然嫌甜。",
+          "voice_source": "畫內",
+          "speech_tone": "市井打趣"
+        },
+        {
+          "dialogue_id": "DL06_12",
+          "speaker": "昭寧",
+          "quote": "……我吃過。只是沒有人給我糖。",
+          "voice_source": "畫內",
+          "speech_tone": "低頭含糖，委屈落寞"
+        },
+        {
+          "dialogue_id": "DL06_13",
+          "speaker": "阿念",
+          "quote": "那現在有了。",
+          "voice_source": "畫內",
+          "speech_tone": "推糖包，極致寵溺溫柔"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "燭光下桌案攤開手繪圖，阿念拿筆在圖上劃出反向箭頭",
+        "夜行車廂內六匹馬拉車，窗外城燈閃爍流動",
+        "黃昏船艙內，阿念膝上布包攤開（半塊玉、剪刀、一包紙裹桂花糖），昭寧撚糖入嘴"
+      ],
+      "hand_objects": [
+        "雙向箭頭手繪地圖",
+        "毛筆",
+        "桂花糖包",
+        "剪刀與半塊玉"
+      ],
+      "environment_and_sound": [
+        "燭光搖曳、車廂馬蹄隆隆聲與車輪滾動聲",
+        "黃昏船艙水波盪漾聲、桂花糖紙揉動聲"
+      ],
+      "site_conditions": {
+        "distance": "桌案前隔桌對坐；車廂內分坐兩側隔一尺；船艙內對坐於小桌兩旁",
+        "posture_height": "均為對坐姿勢，貓居正中",
+        "hand_tasks": "昭寧執筆/吃糖，阿念補畫箭頭/推糖包",
+        "ambient_sound": "馬車搖晃吱呀聲、江水拍打船舷聲"
+      },
+      "metaphor_conversion": [
+        "「路太顛不敢下來」轉化為車廂窗外流光溢彩與昭寧落寞側臉的對比",
+        "「沒有人給我糖」轉化為昭寧口含桂花糖、眼神微動的大特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "紙裹桂花糖承載市井的甜與溫情，彌補宮廷二十四年的苦",
+        "landing_point": "桂花糖包在木桌上推給昭寧特寫"
+      },
+      {
+        "method": "動作替代",
+        "execution": "阿念主動奪筆補畫箭頭，展現其主動重塑命運的韌性",
+        "landing_point": "毛筆在手繪圖上畫出雙向箭頭特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "情感落差最大處",
+      "climax_target": "DL06_12 昭寧：「……我吃過。只是沒有人給我糖。」阿念把整包糖推到她面前：「那現在有了。」",
+      "observation_window": "昭寧吃糖動容眼神與阿念推糖包手部的雙人中景"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL06_09",
+        "literal": "指出昭寧性格寂寞",
+        "intent": "道破長公主金衣之下無人陪伴的孤獨真相",
+        "relationship": "妹妹對姐姐靈魂深處的看穿"
+      },
+      {
+        "dialogue_id": "DL06_13",
+        "literal": "將糖果全數贈予昭寧",
+        "intent": "承諾給姐姐一生缺乏的甜與關愛",
+        "relationship": "姐妹血親間無條件的給予與溫暖"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "規劃換身步驟，維持高冷威嚴",
+        "starting_state": "執筆畫圖，冷靜佈局",
+        "trigger": "阿念補箭頭與推桂花糖",
+        "visible_change": "停筆愣住；吃糖時眉頭微蹙，聽聞「現在有了」眼眶微濕",
+        "end_state": "把糖緊握掌心，嘴角微揚"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "配合換身，關懷姐姐情緒",
+        "starting_state": "安靜聆聽，眼神敏銳",
+        "trigger": "發現圖上只有單向箭頭與昭寧嫌糖太甜",
+        "visible_change": "自然拿筆補畫，眼神坦蕩；聽聞姐姐沒吃過糖，毫不猶豫推包",
+        "end_state": "微笑看著昭寧吃糖"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "密室燭光 / 夜行車廂 / 黃昏船艙斜陽",
+      "named_light_sources": "暖黃燭光、車廂外流動燈火、黃昏江面金色橘光",
+      "key_light_side": "昭寧右側受暖黃燭光/江光",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "黃昏江光透過船窗，正好照在兩包桂花糖與雙向地圖上"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC07_場七_001",
+      "source_range": "_小說 別境 · 雙生換命 場七：換衣 (frame15、frame17)",
+      "raw_excerpt": "【畫面】frame15。鏡台前，侍女替阿念換紅金禮服，腰帶收緊；昭寧穿另一襲紅衣站在旁邊看，手轉戒指。貓趴在首飾盒旁。【阿念】這衣裳好重。【昭寧】一件十二斤。我從十四歲穿到現在。【阿念】難怪你走路那麼慢。【昭寧】不是慢。是不能走快——走快了，頭上的東西會掉；掉了一地，撿的人比看的人多。【阿念】（被腰帶勒得吸氣）那我要是走快了怎麼辦？【昭寧】你不會。我會讓所有人走在你後面。【阿念】那前面呢？【昭寧】（替她理領口）前面有我。【畫面】frame17。昭寧站在阿念身後，替她盤髮扣上紅寶石項圈。鏡子映出兩張一樣的臉。【昭寧】這塊玉，戴好。它認人。【阿念】它認的是玉，還是我？【昭寧】它認的是……我們。（昭寧的手在她頸後停了一瞬）【阿念】你的手在抖。【昭寧】天冷。【阿念】現在是十月。【昭寧】（低聲）……那就當我在怕。【阿念】怕什麼？【昭寧】怕妳戴上這張臉以後，就再也摘不下來。【波斯貓大人（心聲）】本座提醒過妳們。這張臉不是面具，是戶籍。戴上就歸宮裡管了。"
+    },
+    "read_boundary": {
+      "what_changed": "阿念穿上十二斤長公主禮服戴上貓耳冠完成華麗蛻變，昭寧親自梳頭扣項圈，展現對妹妹命運被困的極度擔憂與保護。",
+      "information_gap": {
+        "audience_knows": "戴上禮服與貓耳冠即意味著捲入宮廷權力漩渦與刺殺死局；貓大人心聲警示「這是戶籍不是面具」。",
+        "character_knows": {
+          "沈昭寧": "極度害怕阿念戴上這張臉後陷入宮廷無法解脫，手在抖露恐懼。",
+          "蘇念（阿念）": "感受禮服之重與姐姐手抖，體會到長公主二十四年生活的枷鎖。"
+        },
+        "reveal_window": "懸念：換裝完成後的身分危機。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角鏡像視角）",
+        "visual_marker": "鏡台銅鏡雙重倒影，十二斤紅金禮服與紅寶石項圈"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV07_01",
+          "initiator": "昭寧與侍女",
+          "receiver": "阿念",
+          "action": "侍女收緊腰帶，昭寧親自替阿念整理領口並宣誓「前面有我」",
+          "result": "阿念完成長公主禮服穿戴",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV07_02",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧站在阿念身後盤髮、扣紅寶石項圈，手在阿念頸後發抖被阿念揭穿",
+          "result": "昭寧坦承「怕妳戴上這張臉再也摘不下來」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL07_01",
+          "speaker": "阿念",
+          "quote": "這衣裳好重。",
+          "voice_source": "畫內",
+          "speech_tone": "被勒得吸氣、沉重感慨"
+        },
+        {
+          "dialogue_id": "DL07_02",
+          "speaker": "昭寧",
+          "quote": "一件十二斤。我從十四歲穿到現在。",
+          "voice_source": "畫內",
+          "speech_tone": "淡然沉重"
+        },
+        {
+          "dialogue_id": "DL07_03",
+          "speaker": "阿念",
+          "quote": "難怪你走路那麼慢。",
+          "voice_source": "畫內",
+          "speech_tone": "恍然大悟"
+        },
+        {
+          "dialogue_id": "DL07_04",
+          "speaker": "昭寧",
+          "quote": "不是慢。是不能走快——走快了，頭上的東西會掉；掉了一地，撿的人比看的人多。",
+          "voice_source": "畫內",
+          "speech_tone": "透徹警示"
+        },
+        {
+          "dialogue_id": "DL07_05",
+          "speaker": "阿念",
+          "quote": "那我要是走快了怎麼辦？",
+          "voice_source": "畫內",
+          "speech_tone": "擔憂詢問"
+        },
+        {
+          "dialogue_id": "DL07_06",
+          "speaker": "昭寧",
+          "quote": "你不會。我會讓所有人走在你後面。",
+          "voice_source": "畫內",
+          "speech_tone": "霸氣維護"
+        },
+        {
+          "dialogue_id": "DL07_07",
+          "speaker": "阿念",
+          "quote": "那前面呢？",
+          "voice_source": "畫內",
+          "speech_tone": "追問"
+        },
+        {
+          "dialogue_id": "DL07_08",
+          "speaker": "昭寧",
+          "quote": "前面有我。",
+          "voice_source": "畫內",
+          "speech_tone": "整理領口，堅定無比"
+        },
+        {
+          "dialogue_id": "DL07_09",
+          "speaker": "昭寧",
+          "quote": "這塊玉，戴好。它認人。",
+          "voice_source": "畫內",
+          "speech_tone": "叮囑"
+        },
+        {
+          "dialogue_id": "DL07_10",
+          "speaker": "阿念",
+          "quote": "它認的是玉，還是我？",
+          "voice_source": "畫內",
+          "speech_tone": "看鏡子詢問"
+        },
+        {
+          "dialogue_id": "DL07_11",
+          "speaker": "昭寧",
+          "quote": "它認的是……我們。",
+          "voice_source": "畫內",
+          "speech_tone": "深情修正"
+        },
+        {
+          "dialogue_id": "DL07_12",
+          "speaker": "阿念",
+          "quote": "你的手在抖。",
+          "voice_source": "畫內",
+          "speech_tone": "感受頸後手抖，溫柔揭穿"
+        },
+        {
+          "dialogue_id": "DL07_13",
+          "speaker": "昭寧",
+          "quote": "天冷。",
+          "voice_source": "畫內",
+          "speech_tone": "再次嘴硬"
+        },
+        {
+          "dialogue_id": "DL07_14",
+          "speaker": "阿念",
+          "quote": "現在是十月。",
+          "voice_source": "畫內",
+          "speech_tone": "再次戳破"
+        },
+        {
+          "dialogue_id": "DL07_15",
+          "speaker": "昭寧",
+          "quote": "（低聲）……那就當我在怕。",
+          "voice_source": "畫內",
+          "speech_tone": "極罕見地承認恐懼、低沉哽咽"
+        },
+        {
+          "dialogue_id": "DL07_16",
+          "speaker": "阿念",
+          "quote": "怕什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "輕聲問"
+        },
+        {
+          "dialogue_id": "DL07_17",
+          "speaker": "昭寧",
+          "quote": "怕妳戴上這張臉以後，就再也摘不下來。",
+          "voice_source": "畫內",
+          "speech_tone": "看鏡中雙生臉，無比悲傷"
+        },
+        {
+          "dialogue_id": "DL07_18",
+          "speaker": "波斯貓大人",
+          "quote": "本座提醒過妳們。這張臉不是面具，是戶籍。戴上就歸宮裡管了。",
+          "voice_source": "內心獨白",
+          "speech_tone": "冷酷警告"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "阿念身穿正紅與墨黑底金線鳳穿牡丹重型禮服，腰帶勒緊，頭戴貓耳金冠",
+        "昭寧站在身後，手持玉佩與紅寶石項圈，手指在阿念頸後明顯抖動",
+        "鏡子裡清晰映照出兩張完全一模一樣的面孔重疊"
+      ],
+      "hand_objects": [
+        "十二斤長公主禮服",
+        "紅寶石項圈",
+        "貓耳金冠",
+        "戒指與合攏玉佩"
+      ],
+      "environment_and_sound": [
+        "宮廷奢華鏡台、燭光閃爍、首飾盒珍珠散落",
+        "衣料摩擦聲、金飾碰撞聲、腰帶勒緊吸氣聲"
+      ],
+      "site_conditions": {
+        "distance": "昭寧貼身站在阿念身後，手觸其頸後",
+        "posture_height": "阿念端坐鏡台前，昭寧站立於其背後俯身",
+        "hand_tasks": "昭寧理領口、盤髮、扣項圈，阿念吸氣理衣",
+        "ambient_sound": "燭火嘶嘶聲、極輕微的手抖項圈金屬扣碰撞聲"
+      },
+      "metaphor_conversion": [
+        "「走快了頭上東西會掉」轉化為阿念戴貓耳金冠時頭不敢隨意晃動的僵硬動作",
+        "「手在抖」轉化為昭寧扣項圈時紅寶石鏈子在指尖微顫的大特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "反射與隔斷",
+        "execution": "銅鏡映照出昭寧與阿念一前一後完全相同的兩張臉，突顯身分重疊與枷鎖",
+        "landing_point": "鏡面雙重倒影大特寫"
+      },
+      {
+        "method": "表演微表情",
+        "execution": "昭寧在阿念頸後扣項圈時，手指顫抖、咽喉滾動、低頭承認恐懼",
+        "landing_point": "昭寧手部顫抖與眼神悲傷的特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "情感高點",
+      "climax_target": "DL07_17 昭寧：「怕妳戴上這張臉以後，就再也摘不下來。」",
+      "observation_window": "鏡中兩張一模一樣的臉，昭寧眼框濕潤與阿念動容的鏡面特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL07_08",
+        "literal": "承諾自己會走在前面",
+        "intent": "誓言為妹妹擋下前面的所有風雨與殺機",
+        "relationship": "霸氣姐姐對妹妹的絕對庇護"
+      },
+      {
+        "dialogue_id": "DL07_17",
+        "literal": "擔憂阿念戴上面具後無法摘下",
+        "intent": "深恐妹妹重蹈自己被囚金籠二十四年的悲劇宿命",
+        "relationship": "血親深情中的痛惜與悔意"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "幫阿念梳妝打扮，克制內心恐懼",
+        "starting_state": "站立旁觀，手轉戒指",
+        "trigger": "阿念問「前面呢」與「你的手在抖」",
+        "visible_change": "上前理領口，扣項圈時手抖失控，低頭承認「怕妳摘不下來」",
+        "end_state": "手扶阿念肩頭，眼神悲憫"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "穿上禮服，適應郡主身分",
+        "starting_state": "被腰帶勒得吸氣，體會衣裳之重",
+        "trigger": "感受昭寧手冰與手抖",
+        "visible_change": "從打趣變得肅穆，看著鏡中姐姐，眼中流露體貼與勇敢",
+        "end_state": "端坐鏡前，挺直腰板"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "大婚前夕深夜 / 宮廷鏡房",
+      "named_light_sources": "鏡台兩側高腳紅燭火光、室內金黃暖光",
+      "key_light_side": "鏡中倒影受暖黃燭光照射，亮部在金冠與紅寶石上",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "扣上項圈時燭光閃爍，紅寶石折射出璀璨紅光"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC08_場八_001",
+      "source_range": "_小說 別境 · 雙生換命 場八：新身分 (frame16、frame14、frame20)",
+      "raw_excerpt": "【畫面】frame16。鎮北侯府門前。阿念以郡主身分抱貓立於車旁看匾。【裴硯】（行禮）郡主今日，似乎不太一樣。【阿念】（學昭寧語氣）哪裡不一樣？【裴硯】郡主從不抱貓。她說貓毛會沾在朝服上。還有，郡主從不站在車下等人。她只讓人等。【阿念】（抱緊貓）那侯爺覺得，這樣好嗎？【裴硯】（看她）好。比從前好。【阿念】你不問我是誰？【裴硯】我認得那碗水。【阿念】（怔住）……城門外，那年冬天？【裴硯】那年我打了敗仗，全城只有一個賣菜的姑娘，肯給我一碗熱水，還罵我沒出息。【阿念】（低頭）我那時不知道你是侯爺。【裴硯】我知道你不是郡主。但那碗水，是真的。【畫面】frame14。雪中宮廷梅樹下。阿念穿白金狐裘抱貓。【阿念】大人，你冷不冷？【波斯貓大人（心聲）】本座一身毛。問這問題的才是傻子。【阿念】我從前覺得，穿得少是因為窮。現在才知道，穿得少是因為要好看。（笑）原來有錢人的冷，也是要花錢的。【畫面】frame20。雪後宮道。阿念穿米白灰藍舊披風、舊布靴抱貓走。【阿念】（對貓）他們叫我郡主，跪我，怕我。可我走過這條路，只想知道我娘屋前的雪，有沒有人掃。【波斯貓大人（心聲）】左邊的會掃。她昨天去了城南，掃了一整個下午。【阿念】你說什麼？【波斯貓大人】喵。【阿念】……大人，你有時候，真的很像一個人。【波斯貓大人（心聲）】本座像很多人。本座是這座城所有祕密的總和。"
+    },
+    "read_boundary": {
+      "what_changed": "阿念以郡主身分體驗宮廷尊榮，裴硯憑「城門外一碗熱水」認出阿念本尊並選擇守護默契；阿念獲悉昭寧親自去城南幫母親掃雪，雙生心意互通。",
+      "information_gap": {
+        "audience_knows": "裴硯早已看破阿念身分卻情願守護；昭寧在市井替阿念照顧病母掃雪；貓大人是全知見證者。",
+        "character_knows": {
+          "蘇念（阿念）": "震驚於裴硯認出自己是當年給熱水的賣菜姑娘；得知昭寧在城南幫養母掃雪，極度感動。",
+          "裴硯": "認出眼前善良抱貓的人是當年賣菜姑娘阿念，而非冷酷長公主。"
+        },
+        "reveal_window": "揭秘：裴硯與阿念的舊恩，以及昭寧在市井的默默付出。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（阿念視角）",
+        "visual_marker": "侯府匾額、宮廷白雪紅梅與市井舊布靴"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV08_01",
+          "initiator": "裴硯",
+          "receiver": "阿念",
+          "action": "裴硯在侯府門前指阿念抱貓與車下等人不符郡主習慣，並憑「城門那一碗水」認出阿念",
+          "result": "裴硯表明「我知道你不是郡主，但那碗水是真的」，達成默契",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV08_02",
+          "initiator": "波斯貓大人",
+          "receiver": "阿念",
+          "action": "貓心聲透露昭寧昨天去城南替阿念掃了一下午雪",
+          "result": "阿念停下腳步，深受震撼",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL08_01",
+          "speaker": "裴硯",
+          "quote": "郡主今日，似乎不太一樣。",
+          "voice_source": "畫內",
+          "speech_tone": "端詳試探、冷硬中帶溫情"
+        },
+        {
+          "dialogue_id": "DL08_02",
+          "speaker": "阿念",
+          "quote": "哪裡不一樣？",
+          "voice_source": "畫內",
+          "speech_tone": "模仿昭寧傲慢語氣"
+        },
+        {
+          "dialogue_id": "DL08_03",
+          "speaker": "裴硯",
+          "quote": "郡主從不抱貓。她說貓毛會沾在朝服上。還有，郡主從不站在車下等人。她只讓人等。",
+          "voice_source": "畫內",
+          "speech_tone": "條分縷析揭穿微動作"
+        },
+        {
+          "dialogue_id": "DL08_04",
+          "speaker": "阿念",
+          "quote": "那侯爺覺得，這樣好嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "抱緊貓、坦然詢問"
+        },
+        {
+          "dialogue_id": "DL08_05",
+          "speaker": "裴硯",
+          "quote": "好。比從前好。",
+          "voice_source": "畫內",
+          "speech_tone": "真誠認同"
+        },
+        {
+          "dialogue_id": "DL08_06",
+          "speaker": "阿念",
+          "quote": "你不問我是誰？",
+          "voice_source": "畫內",
+          "speech_tone": "微驚"
+        },
+        {
+          "dialogue_id": "DL08_07",
+          "speaker": "裴硯",
+          "quote": "我認得那碗水。",
+          "voice_source": "畫內",
+          "speech_tone": "深情低沉"
+        },
+        {
+          "dialogue_id": "DL08_08",
+          "speaker": "阿念",
+          "quote": "……城門外，那年冬天？",
+          "voice_source": "畫內",
+          "speech_tone": "恍然大悟恍惚"
+        },
+        {
+          "dialogue_id": "DL08_09",
+          "speaker": "裴硯",
+          "quote": "那年我打了敗仗，全城只有一個賣菜的姑娘，肯給我一碗熱水，還罵我沒出息。",
+          "voice_source": "畫內",
+          "speech_tone": "回憶溫暖"
+        },
+        {
+          "dialogue_id": "DL08_10",
+          "speaker": "阿念",
+          "quote": "我那時不知道你是侯爺。",
+          "voice_source": "畫內",
+          "speech_tone": "低頭靦腆"
+        },
+        {
+          "dialogue_id": "DL08_11",
+          "speaker": "裴硯",
+          "quote": "我知道你不是郡主。但那碗水，是真的。",
+          "voice_source": "畫內",
+          "speech_tone": "極致肯定與守護"
+        },
+        {
+          "dialogue_id": "DL08_12",
+          "speaker": "阿念",
+          "quote": "大人，你冷不冷？",
+          "voice_source": "畫內",
+          "speech_tone": "雪中對貓問"
+        },
+        {
+          "dialogue_id": "DL08_13",
+          "speaker": "波斯貓大人",
+          "quote": "本座一身毛。問這問題的才是傻子。",
+          "voice_source": "內心獨白",
+          "speech_tone": "傲嬌吐槽"
+        },
+        {
+          "dialogue_id": "DL08_14",
+          "speaker": "阿念",
+          "quote": "我從前覺得，穿得少是因為窮。現在才知道，穿得少是因為要好看。（笑）原來有錢人的冷，也是要花錢的。",
+          "voice_source": "畫內",
+          "speech_tone": "自嘲輕笑"
+        },
+        {
+          "dialogue_id": "DL08_15",
+          "speaker": "阿念",
+          "quote": "他們叫我郡主，跪我，怕我。可我走過這條路，只想知道我娘屋前的雪，有沒有人掃。",
+          "voice_source": "畫內",
+          "speech_tone": "雪中抱貓獨白，思念慈母"
+        },
+        {
+          "dialogue_id": "DL08_16",
+          "speaker": "波斯貓大人",
+          "quote": "左邊的會掃。她昨天去了城南，掃了一整個下午。",
+          "voice_source": "內心獨白",
+          "speech_tone": "平靜陳述事實"
+        },
+        {
+          "dialogue_id": "DL08_17",
+          "speaker": "波斯貓大人",
+          "quote": "喵。",
+          "voice_source": "畫內",
+          "speech_tone": "貓叫一聲"
+        },
+        {
+          "dialogue_id": "DL08_18",
+          "speaker": "阿念",
+          "quote": "……大人，你有時候，真的很像一個人。",
+          "voice_source": "畫內",
+          "speech_tone": "停步驚喜震撼"
+        },
+        {
+          "dialogue_id": "DL08_19",
+          "speaker": "波斯貓大人",
+          "quote": "本座像很多人。本座是這座城所有祕密的總和。",
+          "voice_source": "內心獨白",
+          "speech_tone": "深邃神祕"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "鎮北侯府匾額下，阿念穿郡主華服卻緊抱貓咪站在車旁，裴硯一身墨黑鐵甲躬身行禮",
+        "宮廷梅樹下大雪紛飛，阿念身穿白金狐裘、懷抱波斯貓",
+        "雪後宮道，阿念裙襬下露出一雙舊布靴，在雪地留下印痕"
+      ],
+      "hand_objects": [
+        "波斯貓大人",
+        "鎮北侯府華蓋馬車",
+        "舊布靴"
+      ],
+      "environment_and_sound": [
+        "風雪呼嘯聲、雪地踏雪嘎吱聲",
+        "梅花香氣與清冽寒風"
+      ],
+      "site_conditions": {
+        "distance": "侯府門前裴硯與阿念相距三步；宮道雪地阿念獨自抱貓前行",
+        "posture_height": "裴硯躬身後平視阿念；阿念在雪地停步",
+        "hand_tasks": "阿念抱緊貓咪，裴硯按刀行禮",
+        "ambient_sound": "風雪呼嘯聲、貓「喵」叫聲"
+      },
+      "metaphor_conversion": [
+        "「一碗熱水」轉化為裴硯眼中倒映阿念懷抱貓咪溫暖微笑的特寫",
+        "「舊布靴」轉化為華麗郡主裙襬下露出帶補丁舊靴踩雪的大特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "華服下的「舊布靴」承載阿念未曾被宮廷污染的市井本真",
+        "landing_point": "雪地踩雪的舊布靴特寫"
+      },
+      {
+        "method": "環境投射",
+        "execution": "深宮大雪與紅梅，映襯阿念對市井親情的思念與昭寧掃雪的無聲溫情",
+        "landing_point": "雪中宮道獨行全景"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "信息落差最大處",
+      "climax_target": "DL08_11 裴硯：「我知道你不是郡主。但那碗水，是真的。」與 DL08_16 貓心聲：「左邊的會掃。她昨天去了城南，掃了一整個下午。」",
+      "observation_window": "阿念在雪地停步動容特寫，與裴硯溫柔凝視特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL08_11",
+        "literal": "說明認出她不是郡主但承認熱水真實",
+        "intent": "表達自己不在乎權位身分，只認可阿念善良本心，決定挺身保護",
+        "relationship": "權臣裴硯對市井阿念的知恩與深情宣示"
+      },
+      {
+        "dialogue_id": "DL08_16",
+        "literal": "說明昭寧昨日幫阿念養母掃雪",
+        "intent": "揭示長公主在市井默默替妹妹盡孝的深情",
+        "relationship": "姐妹間雙向奔赴的無聲關愛"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "扮演郡主，牽掛養母",
+        "starting_state": "僵硬模仿昭寧架子",
+        "trigger": "被裴硯認出熱水與得知昭寧掃雪",
+        "visible_change": "抱緊貓咪，眼神從戒備模仿轉為動容與熱淚盈眶",
+        "end_state": "雪地停步，嘴角微笑"
+      },
+      {
+        "character_name": "裴硯",
+        "current_task": "迎接郡主，確認愛人身分",
+        "starting_state": "冷硬行禮，神色銳利",
+        "trigger": "看見阿念抱貓與等人的自然動作",
+        "visible_change": "目光由冷轉溫，嘴角微揚，語氣無比溫柔",
+        "end_state": "直立護衛於阿念身旁"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "清晨雪景 / 漫天大雪",
+      "named_light_sources": "大雪反射的漫射白光、梅花紅景",
+      "key_light_side": "阿念受大雪全方位漫射白光",
+      "key_to_fill_ratio": "柔和高調 (1:2)",
+      "light_change_node": "風雪微停，一縷日光照亮阿念腳下的舊布靴"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC09_場九_001",
+      "source_range": "_小說 別境 · 雙生換命 場九：大婚 (frame18、frame24)",
+      "raw_excerpt": "【畫面】frame18。喜房「囍」字。阿念坐鏡前手拿紅蓋頭，首飾散落。貓趴在紅錦墊上繫新紅蝴蝶結。【青禾】郡主，吉時到了。【阿念】（看鏡子）青禾，你替我看看，鏡子裡的人，像我嗎？【青禾】郡主就是郡主。【阿念】我問的是——像不像我。【青禾】（沉默）……像阿念姑娘。【阿念】（笑）那就好。今天嫁人的是阿念，不是郡主。【青禾】（急）姑娘，這話不能說。【阿念】青禾，你怕什麼？【青禾】我怕……我怕進去的不是郡主，出來的就也不是阿念了。【阿念】（把蓋頭蓋上）那就別讓我出來。【畫面】frame24。燭火與鏡。阿念蓋紅紗在鏡前回頭，挑起一角露眼。貓在鏡台邊。【阿念】（隔紗）大人。【波斯貓大人（心聲）】本座在。【阿念】你若看見她，替我說一句話。【波斯貓大人（心聲）】說。【阿念】就說——我沒有把她的位子坐壞。【波斯貓大人（心聲）】……本座會說。但本座猜，她更想聽另一句。【阿念】哪一句？【波斯貓大人（心聲）】「姊姊，我怕。」"
+    },
+    "read_boundary": {
+      "what_changed": "大婚吉時已到，阿念蓋上紅蓋頭代姐出嫁，青禾道破真相，阿念托貓傳話「沒有把位子坐壞」，展現義無反顧的犧牲。",
+      "information_gap": {
+        "audience_knows": "刺客即將在喜房動手，門外昭寧與門內阿念生死懸於一線；貓大人看穿阿念內心真實恐懼「姊姊我怕」。",
+        "character_knows": {
+          "蘇念（阿念）": "深知大婚充滿危險，但甘願以「阿念」身分替姐姐坐穩郡主位子。",
+          "青禾": "發現眼前人是阿念姑娘，深恐阿念遭遇不測再也出不來。"
+        },
+        "reveal_window": "懸念：喜房刺殺降至，阿念的生死抉擇。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（喜房阿念視角）",
+        "visual_marker": "喜房大紅囍字、紅蓋頭與燭光紅紗倒影"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV09_01",
+          "initiator": "青禾",
+          "receiver": "阿念",
+          "action": "青禾催促吉時到了，阿念問鏡中像不像自己，青禾承認「像阿念姑娘」",
+          "result": "阿念將蓋頭蓋上，決意以阿念之名代嫁",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV09_02",
+          "initiator": "阿念",
+          "receiver": "波斯貓大人",
+          "action": "阿念挑起紅紗一角托貓大人給昭寧帶話「沒有把位子坐壞」",
+          "result": "貓大人心聲點破阿念其實想說「姊姊我怕」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL09_01",
+          "speaker": "青禾",
+          "quote": "郡主，吉時到了。",
+          "voice_source": "畫內",
+          "speech_tone": "催促焦慮"
+        },
+        {
+          "dialogue_id": "DL09_02",
+          "speaker": "阿念",
+          "quote": "青禾，你替我看看，鏡子裡的人，像我嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "端詳鏡子，平靜詢問"
+        },
+        {
+          "dialogue_id": "DL09_03",
+          "speaker": "青禾",
+          "quote": "郡主就是郡主。",
+          "voice_source": "畫內",
+          "speech_tone": "規矩敷衍"
+        },
+        {
+          "dialogue_id": "DL09_04",
+          "speaker": "阿念",
+          "quote": "我問的是——像不像我。",
+          "voice_source": "畫內",
+          "speech_tone": "追問核心"
+        },
+        {
+          "dialogue_id": "DL09_05",
+          "speaker": "青禾",
+          "quote": "……像阿念姑娘。",
+          "voice_source": "畫內",
+          "speech_tone": "沉默許久，眼眶濕潤坦白"
+        },
+        {
+          "dialogue_id": "DL09_06",
+          "speaker": "阿念",
+          "quote": "那就好。今天嫁人的是阿念，不是郡主。",
+          "voice_source": "畫內",
+          "speech_tone": "微笑釋懷"
+        },
+        {
+          "dialogue_id": "DL09_07",
+          "speaker": "青禾",
+          "quote": "姑娘，這話不能說。",
+          "voice_source": "畫內",
+          "speech_tone": "驚慌急切"
+        },
+        {
+          "dialogue_id": "DL09_08",
+          "speaker": "阿念",
+          "quote": "青禾，你怕什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "反問"
+        },
+        {
+          "dialogue_id": "DL09_09",
+          "speaker": "青禾",
+          "quote": "我怕……我怕進去的不是郡主，出來的就也不是阿念了。",
+          "voice_source": "畫內",
+          "speech_tone": "落淚膽怯"
+        },
+        {
+          "dialogue_id": "DL09_10",
+          "speaker": "阿念",
+          "quote": "那就別讓我出來。",
+          "voice_source": "畫內",
+          "speech_tone": "蓋上蓋頭，決絕悲壯"
+        },
+        {
+          "dialogue_id": "DL09_11",
+          "speaker": "阿念",
+          "quote": "大人。",
+          "voice_source": "畫內",
+          "speech_tone": "隔紗輕喚"
+        },
+        {
+          "dialogue_id": "DL09_12",
+          "speaker": "波斯貓大人",
+          "quote": "本座在。",
+          "voice_source": "內心獨白",
+          "speech_tone": "溫柔回應"
+        },
+        {
+          "dialogue_id": "DL09_13",
+          "speaker": "阿念",
+          "quote": "你若看見她，替我說一句話。",
+          "voice_source": "畫內",
+          "speech_tone": "托付遺言般叮嚀"
+        },
+        {
+          "dialogue_id": "DL09_14",
+          "speaker": "波斯貓大人",
+          "quote": "說。",
+          "voice_source": "內心獨白",
+          "speech_tone": "認真聽"
+        },
+        {
+          "dialogue_id": "DL09_15",
+          "speaker": "阿念",
+          "quote": "就說——我沒有把她的位子坐壞。",
+          "voice_source": "畫內",
+          "speech_tone": "自豪又辛酸"
+        },
+        {
+          "dialogue_id": "DL09_16",
+          "speaker": "波斯貓大人",
+          "quote": "……本座會說。但本座猜，她更想聽另一句。",
+          "voice_source": "內心獨白",
+          "speech_tone": "悲憫點破"
+        },
+        {
+          "dialogue_id": "DL09_17",
+          "speaker": "阿念",
+          "quote": "哪一句？",
+          "voice_source": "畫內",
+          "speech_tone": "隔紗問"
+        },
+        {
+          "dialogue_id": "DL09_18",
+          "speaker": "波斯貓大人",
+          "quote": "「姊姊，我怕。」",
+          "voice_source": "內心獨白",
+          "speech_tone": "直擊心靈最軟處"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "喜房牆上巨大朱紅「囍」字，首飾盒敞開，珍珠與紅寶石散落一桌",
+        "阿念端坐鏡前，雙手提起紅蓋頭緩緩覆蓋面容",
+        "阿念隔著紅紗伸手挑起一角，露出濕潤眼眶，貓趴在鏡台邊紅蝴蝶結發亮"
+      ],
+      "hand_objects": [
+        "紅蓋頭",
+        "散落的珍珠紅寶石",
+        "波斯貓大人"
+      ],
+      "environment_and_sound": [
+        "喜房大紅燭火爆花聲、外頭隱約喜樂奏響聲",
+        "蓋頭落下微風聲、青禾低泣聲"
+      ],
+      "site_conditions": {
+        "distance": "青禾站在阿念身側半步；貓坐在鏡台前寸許",
+        "posture_height": "阿念坐姿，青禾站立俯身",
+        "hand_tasks": "阿念蓋蓋頭、挑紗角，青禾絞手落淚",
+        "ambient_sound": "喜樂與燭火爆花交織聲"
+      },
+      "metaphor_conversion": [
+        "「那就別讓我出來」轉化為紅蓋頭徹底落下遮蓋阿念全臉的特寫",
+        "「姊姊我怕」轉化為紅紗下阿念眼角一滴眼淚滑落的微觀特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "紅蓋頭與紅紗成為身分封印與赴死決心的符號",
+        "landing_point": "紅蓋頭落下與挑起紗角眼淚大特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "阻力最大處",
+      "climax_target": "DL09_18 波斯貓大人（心聲）：「『姊姊，我怕。』」",
+      "observation_window": "隔紗挑角眼淚滑落特寫，與貓咪凝視特寫"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL09_10",
+        "literal": "回答青禾別讓自己出來",
+        "intent": "誓死守護長公主身分，做好犧牲準備",
+        "relationship": "市井女子對忠誠侍女的終極交代"
+      },
+      {
+        "dialogue_id": "DL09_15",
+        "literal": "托貓轉告昭寧自己沒把位子坐壞",
+        "intent": "向姐姐證明自己稱職地頂替了她的責任與尊嚴",
+        "relationship": "妹妹對姐姐最深沉的奉獻與驕傲"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "蓋上蓋頭，代姐出嫁",
+        "starting_state": "端坐鏡前，神色冷靜",
+        "trigger": "青禾落淚與貓心聲「姊姊我怕」",
+        "visible_change": "嘴角微笑，蓋頭落下；挑紗角時眼角滑下一滴淚，迅速抹去",
+        "end_state": "蓋頭垂落，端坐如雕像"
+      },
+      {
+        "character_name": "青禾",
+        "current_task": "伺候大婚，擔憂阿念安危",
+        "starting_state": "規矩催促吉時",
+        "trigger": "阿念說「今天嫁人的是阿念」",
+        "visible_change": "面色慘白，絞緊雙手，眼眶落淚",
+        "end_state": "退後低頭抽泣"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "大婚吉時黃昏昏暗 / 喜房燭光",
+      "named_light_sources": "喜房雙喜大紅燭火、紅色燈籠反光",
+      "key_light_side": "阿念面部受正面大紅燭光照射",
+      "key_to_fill_ratio": "強烈 (1:8)",
+      "light_change_node": "蓋頭蓋下瞬間，視線轉為深紅燭光暗影"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC10_場十_001",
+      "source_range": "_小說 別境 · 雙生換命 場十：一紗之隔 (frame26)",
+      "raw_excerpt": "【畫面】frame26。深夜喜房外。半透明紗幕隔開內外。阿念在裡側貼紗仰頭；昭寧在紗外紅金禮服貓耳金冠微側臉笑。燭光把昭寧影投在紗上，影子頭上有貓耳手抬唇邊。貓坐在紗下。右側燈籠映並肩剪影。【昭寧】（很輕）把燈吹了。他們在看影子。【阿念】（手貼紗）姊姊。【昭寧】……再叫一次。【阿念】姊姊。【昭寧】嗯。我在。【阿念】他們說，今晚會有人來殺郡主。【昭寧】我知道。所以今晚，郡主不在這間房裡。【阿念】那這間房裡是誰？【昭寧】是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。【阿念】那你呢？你在哪裡？【昭寧】（把手貼上紗另一面）我在這裡。隔著一層布，我什麼都看得見。【阿念】為什麼不進來？【昭寧】因為我進去了，他們就知道裡面有兩個。【昭寧】阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。【阿念】要是你輸了呢？【昭寧】（笑）我從十四歲開始，就沒有輸過。【阿念】那你為什麼在發抖？【昭寧】……因為這是最後一局。輸了，就沒有人替我站在這裡了。（燈滅。紗上影動。金屬出鞘。貓鈴響短聲。重物倒地聲、雨聲、「有刺客」喊聲）【阿念】（隔紗發抖）姊姊？姊姊！【波斯貓大人（心聲）】別喊。她說過，不要出聲。【阿念】（跪坐在紗後，額頭抵紗）【波斯貓大人（心聲）】她擋住了。本座看見了。……本座不喜歡看見這個。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧隔著紗幕阻擊崔內侍刺客，肩上一刀換得阿念平安；阿念在紗後第一次喊出「姊姊」，兩人心手隔紗相貼。",
+      "information_gap": {
+        "audience_knows": "昭寧獨自一人在紗外迎戰所有刺客並身負重傷，貓大人目擊昭寧血染紗幕擋下殺局。",
+        "character_knows": {
+          "沈昭寧": "誓死守在紗外，寧可自身受傷也絕不讓刺客驚擾紗內的妹妹阿念。",
+          "蘇念（阿念）": "在紗內極度恐懼焦慮，隔紗貼手喊「姊姊」，遵循叮囑未敢掀紗。"
+        },
+        "reveal_window": "高潮揭秘：一紗之隔的生死阻擊與姐妹深情。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（喜房一紗之隔雙視角）",
+        "visual_marker": "半透明紗幕剪影、滅燈後的刀光劍影與血色雨聲"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV10_01",
+          "initiator": "昭寧",
+          "receiver": "阿念",
+          "action": "昭寧隔著紗幕將手貼在紗另一面與阿念掌心相對，嚴令阿念無論如何不可掀紗",
+          "result": "阿念叫出「姊姊」，昭寧霸氣誓言保護妹妹",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV10_02",
+          "initiator": "崔內侍刺客",
+          "receiver": "昭寧",
+          "action": "燈滅，刺客襲來，昭寧拔刀血戰，重物倒地，昭寧肩上一刀擋住刺客",
+          "result": "刺客被擊退，昭寧受傷擋住殺局，貓大人感嘆「她擋住了」",
+          "visibility": "可由後果推知（紗幕剪影與聲音）"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL10_01",
+          "speaker": "昭寧",
+          "quote": "把燈吹了。他們在看影子。",
+          "voice_source": "畫外/紗外",
+          "speech_tone": "極輕密語"
+        },
+        {
+          "dialogue_id": "DL10_02",
+          "speaker": "阿念",
+          "quote": "姊姊。",
+          "voice_source": "畫內/紗內",
+          "speech_tone": "手貼紗幕，真情呼喚"
+        },
+        {
+          "dialogue_id": "DL10_03",
+          "speaker": "昭寧",
+          "quote": "……再叫一次。",
+          "voice_source": "畫外",
+          "speech_tone": "微顫動容"
+        },
+        {
+          "dialogue_id": "DL10_04",
+          "speaker": "阿念",
+          "quote": "姊姊。",
+          "voice_source": "畫內",
+          "speech_tone": "哽咽深情"
+        },
+        {
+          "dialogue_id": "DL10_05",
+          "speaker": "昭寧",
+          "quote": "嗯。我在。",
+          "voice_source": "畫外",
+          "speech_tone": "溫柔回應"
+        },
+        {
+          "dialogue_id": "DL10_06",
+          "speaker": "昭寧",
+          "quote": "是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。",
+          "voice_source": "畫外",
+          "speech_tone": "殺氣騰騰、極致霸氣"
+        },
+        {
+          "dialogue_id": "DL10_07",
+          "speaker": "昭寧",
+          "quote": "阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。",
+          "voice_source": "畫外",
+          "speech_tone": "嚴厲叮囑"
+        },
+        {
+          "dialogue_id": "DL10_08",
+          "speaker": "阿念",
+          "quote": "要是你輸了呢？",
+          "voice_source": "畫內",
+          "speech_tone": "發抖問"
+        },
+        {
+          "dialogue_id": "DL010_09",
+          "speaker": "昭寧",
+          "quote": "我從十四歲開始，就沒有輸過。",
+          "voice_source": "畫外",
+          "speech_tone": "自信輕笑"
+        },
+        {
+          "dialogue_id": "DL10_10",
+          "speaker": "阿念",
+          "quote": "那你為什麼在發抖？",
+          "voice_source": "畫內",
+          "speech_tone": "直擊真相"
+        },
+        {
+          "dialogue_id": "DL10_11",
+          "speaker": "昭寧",
+          "quote": "……因為這是最後一局。輸了，就沒有人替我站在這裡了。",
+          "voice_source": "畫外",
+          "speech_tone": "悲壯低沉"
+        },
+        {
+          "dialogue_id": "DL10_12",
+          "speaker": "阿念",
+          "quote": "姊姊？姊姊！",
+          "voice_source": "畫內",
+          "speech_tone": "燈滅後極度驚恐哭喊"
+        },
+        {
+          "dialogue_id": "DL10_13",
+          "speaker": "波斯貓大人",
+          "quote": "別喊。她說過，不要出聲。",
+          "voice_source": "內心獨白",
+          "speech_tone": "嚴肅制止"
+        },
+        {
+          "dialogue_id": "DL10_14",
+          "speaker": "波斯貓大人",
+          "quote": "她擋住了。本座看見了。……本座不喜歡看見這個。",
+          "voice_source": "內心獨白",
+          "speech_tone": "沉痛動容"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "半透明紗幕垂落喜房，燭光將昭寧戴貓耳金冠的影子投在紗幕上",
+        "阿念在紗內將雙手貼在紗上，昭寧在紗外將手重合貼上，兩掌隔紗對齊",
+        "燈滅，紗幕上影子交錯，金屬拔刀出鞘閃光，重物沉悶倒地，血滴濺在紗幕下沿"
+      ],
+      "hand_objects": [
+        "半透明紗幕",
+        "昭寧佩刀",
+        "貓耳金冠剪影"
+      ],
+      "environment_and_sound": [
+        "燭光熄滅風聲、金屬出鞘聲、急促清脆貓鈴一響",
+        "重物倒地聲、外頭大雨聲與遠處「有刺客」呼喊聲"
+      ],
+      "site_conditions": {
+        "distance": "隔著一層半透明薄紗，兩掌僅一紗之隔",
+        "posture_height": "阿念在紗內仰頭/跪坐額頭抵紗，昭寧在紗外立姿",
+        "hand_tasks": "阿念貼紗，昭寧貼紗/拔刀迎敵",
+        "ambient_sound": "雨聲、殺伐聲、貓鈴聲、心跳聲"
+      },
+      "metaphor_conversion": [
+        "「一紗之隔」轉化為兩隻手隔著薄紗手心相對的大特寫",
+        "「本座不喜歡看見這個」轉化為血水滲入紗幕下沿與貓大人沉痛眼神的特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "反射與隔斷",
+        "execution": "半透明紗幕作為物理與命運隔斷，手貼紗幕表現極致深情與無法擁抱的遺憾",
+        "landing_point": "隔紗掌心相對大特寫"
+      },
+      {
+        "method": "聲音先行",
+        "execution": "燈滅後以金屬出鞘、貓鈴短響與重物倒地聲表現紗外慘烈搏殺",
+        "landing_point": "黑屏下刀光閃爍與聲音特效"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "戲眼 / 全片最高潮",
+      "climax_target": "DL10_11 昭寧：「因為這是最後一局。輸了，就沒有人替我站在這裡了。」與燈滅搏殺瞬間",
+      "observation_window": "隔紗掌心相對特寫，切至燈滅後紗幕血影"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL10_06",
+        "literal": "宣稱動妹妹者株連九族",
+        "intent": "誓死護妹，向所有潛在敵對勢力發出終極威脅",
+        "relationship": "姐姐對妹妹絕對霸道的保護"
+      },
+      {
+        "dialogue_id": "DL10_11",
+        "literal": "說明發抖是因為這是最後一局",
+        "intent": "坦白自身恐懼不是怕死，而是怕死後無人再能保護妹妹",
+        "relationship": "姐妹血親間最至高無上的生死託付"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "守在紗外，殲滅刺客保護妹妹",
+        "starting_state": "立於紗外，側笑鎮定",
+        "trigger": "阿念問「為什麼發抖」與刺客襲來",
+        "visible_change": "坦承恐懼，手貼紗幕；燈滅瞬間拔刀出鞘，眼神化為修羅死神",
+        "end_state": "肩部中刀，屹立不倒擋在紗前"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "遵循叮囑，躲在紗內",
+        "starting_state": "手貼紗幕，淚流滿面喊姊姊",
+        "trigger": "燈滅與打鬥重物倒地聲",
+        "visible_change": "驚恐尖叫，想掀紗又強行忍住，跪坐在地以額頭抵紗低泣",
+        "end_state": "額抵薄紗，手緊扣地毯"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "深夜大雨 / 喜房慘烈殺局",
+      "named_light_sources": "初始燭光透過紗幕形成黃色剪影，燈滅後為暗藍雨夜閃電光",
+      "key_light_side": "昭寧受背後燭光投影，阿念受正面透紗弱光",
+      "key_to_fill_ratio": "剪影與極度強烈 (1:8)",
+      "light_change_node": "燈吹滅瞬間，畫面陷入驟暗，僅有雷光短射"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC11_場十一_001",
+      "source_range": "_小說 別境 · 雙生換命 場十一：重逢 (frame25)",
+      "raw_excerpt": "【畫面】frame25。三日後宮中月洞門，櫻花落滿地。昭寧與阿念分立兩側伸手。指尖差一寸，誰也沒往前。貓坐在中間石墩。【阿念】你的手，還能繡花嗎？【昭寧】不能。所以以後，只能你替我繡。【阿念】我那件嫁衣，還沒繡完。【昭寧】別繡了。那件衣裳，本來就不是給人穿的。【阿念】那是給誰穿的？【昭寧】給一個叫沈昭寧的囚犯。【阿念】（眼眶紅了）姊姊。【昭寧】別哭。哭了，就不像我了。【阿念】我們換回來吧。【昭寧】不換。【阿念】為什麼？【昭寧】（看著一寸距離）因為這一次，我想自己走過去。（兩人的手停在半空。貓站起跳下，從兩隻手下穿過，尾巴掃過兩人指尖。）【波斯貓大人（心聲）】這一寸，是本座的位子。妳們誰也別想跨過去。"
+    },
+    "read_boundary": {
+      "what_changed": "大婚危機過後，昭寧決定不將身分換回，阿念以郡主身分掌管宮廷繡坊接濟市井，昭寧以「別境主人」身分自主生活，姐妹倆各自走出一寸距離。",
+      "information_gap": {
+        "audience_knows": "指尖差一寸是貓的位置，也是她們各自獨立站立、不再依附體制的尊嚴一寸。",
+        "character_knows": {
+          "沈昭寧": "手受傷無法再繡花，決意擺脫「沈昭寧囚犯」枷鎖，讓妹妹以郡主名義活出新人生。",
+          "蘇念（阿念）": "心疼姐姐受傷，理解並接受不換回身分的決定。"
+        },
+        "reveal_window": "揭秘：不換回身分的終極抉擇與「一寸」的含義。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱限知（雙主角月洞門重逢視角）",
+        "visual_marker": "月洞門櫻花落雪，指尖差一寸與貓尾穿過"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV11_01",
+          "initiator": "阿念與昭寧",
+          "receiver": "彼此",
+          "action": "三日後月洞門下，兩人同時伸出手，指尖相距一寸停住不前",
+          "result": "昭寧拒絕換回身分，表示「這一次我想自己走過去」",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV11_02",
+          "initiator": "波斯貓大人",
+          "receiver": "昭寧與阿念",
+          "action": "貓從石墩跳下，從兩隻手之間穿過，尾巴掃過兩人指尖",
+          "result": "貓心聲宣告「這一寸是本座的位子，誰也別想跨過去」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL11_01",
+          "speaker": "阿念",
+          "quote": "你的手，還能繡花嗎？",
+          "voice_source": "畫內",
+          "speech_tone": "看昭寧傷手，心疼哽咽"
+        },
+        {
+          "dialogue_id": "DL11_02",
+          "speaker": "昭寧",
+          "quote": "不能。所以以後，只能你替我繡。",
+          "voice_source": "畫內",
+          "speech_tone": "坦然微笑"
+        },
+        {
+          "dialogue_id": "DL11_03",
+          "speaker": "阿念",
+          "quote": "我那件嫁衣，還沒繡完。",
+          "voice_source": "畫內",
+          "speech_tone": "輕聲說"
+        },
+        {
+          "dialogue_id": "DL11_04",
+          "speaker": "昭寧",
+          "quote": "別繡了。那件衣裳，本來就不是給人穿的。",
+          "voice_source": "畫內",
+          "speech_tone": "冷靜看透"
+        },
+        {
+          "dialogue_id": "DL11_05",
+          "speaker": "阿念",
+          "quote": "那是給誰穿的？",
+          "voice_source": "畫內",
+          "speech_tone": "詢問"
+        },
+        {
+          "dialogue_id": "DL11_06",
+          "speaker": "昭寧",
+          "quote": "給一個叫沈昭寧的囚犯。",
+          "voice_source": "畫內",
+          "speech_tone": "自嘲解脫"
+        },
+        {
+          "dialogue_id": "DL11_07",
+          "speaker": "阿念",
+          "quote": "姊姊。",
+          "voice_source": "畫內",
+          "speech_tone": "眼眶紅了"
+        },
+        {
+          "dialogue_id": "DL11_08",
+          "speaker": "昭寧",
+          "quote": "別哭。哭了，就不像我了。",
+          "voice_source": "畫內",
+          "speech_tone": "溫柔揩淚安慰"
+        },
+        {
+          "dialogue_id": "DL11_09",
+          "speaker": "阿念",
+          "quote": "我們換回來吧。",
+          "voice_source": "畫內",
+          "speech_tone": "提議"
+        },
+        {
+          "dialogue_id": "DL11_10",
+          "speaker": "昭寧",
+          "quote": "不換。",
+          "voice_source": "畫內",
+          "speech_tone": "堅決"
+        },
+        {
+          "dialogue_id": "DL11_11",
+          "speaker": "阿念",
+          "quote": "為什麼？",
+          "voice_source": "畫內",
+          "speech_tone": "困惑"
+        },
+        {
+          "dialogue_id": "DL11_12",
+          "speaker": "昭寧",
+          "quote": "因為這一次，我想自己走過去。",
+          "voice_source": "畫內",
+          "speech_tone": "凝視那一寸距離，眼神充滿希望與自由"
+        },
+        {
+          "dialogue_id": "DL11_13",
+          "speaker": "波斯貓大人",
+          "quote": "這一寸，是本座的位子。妳們誰也別想跨過去。",
+          "voice_source": "內心獨白",
+          "speech_tone": "傲嬌宣告、完美結尾"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "宮中月洞門，櫻花飄落鋪滿石板路",
+        "昭寧身穿深藍月白常服，肩手微帶傷痕；阿念身穿華美郡主服",
+        "兩隻手伸向對方，指尖相距正好一寸；波斯貓大人跳下石墩從兩手下方穿過，貓尾掃過指尖"
+      ],
+      "hand_objects": [
+        "帶傷痕的手",
+        "波斯貓大人"
+      ],
+      "environment_and_sound": [
+        "微風吹過月洞門、櫻花落葉飄零聲",
+        "貓咪清脆金鈴一響"
+      ],
+      "site_conditions": {
+        "distance": "分立月洞門兩側，相距兩步，伸出之手指尖相距一寸",
+        "posture_height": "兩人均挺拔站立，貓居中間石墩後跳下",
+        "hand_tasks": "兩手懸空伸出，指尖一寸留白",
+        "ambient_sound": "風聲、花瓣飄落聲、貓鈴聲"
+      },
+      "metaphor_conversion": [
+        "「指尖差一寸」轉化為兩隻手在空中相對、中間一寸空隙被貓尾輕輕划過的大特寫",
+        "「沈昭寧的囚犯」轉化為昭寧脫去十二斤重鳳冠禮服、換上輕盈常服的視覺對比"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "反射與隔斷",
+        "execution": "月洞門圓框作為視覺框架，一寸距離成為兩人自主獨立的心理邊界",
+        "landing_point": "月洞門內兩隻手相距一寸的特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "DL11_12 昭寧看著那一寸的距離：「因為這一次，我想自己走過去。」",
+      "observation_window": "指尖一寸留白與貓尾划過的特寫，切至昭寧與阿念相視而笑的正臉"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL11_06",
+        "literal": "說明嫁衣是給名為沈昭寧的囚犯穿的",
+        "intent": "徹底否定過往困於禮教權謀的僵化身分，迎向新生",
+        "relationship": "自我靈魂的解脫宣告"
+      },
+      {
+        "dialogue_id": "DL11_12",
+        "literal": "表示想自己走過去那一步",
+        "intent": "不再接受命運安排與身分互換，而是坦然以真實自我活在世上",
+        "relationship": "姐妹間獨立尊重、並肩同行的終極共識"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "告別過去身分，擁抱新生活",
+        "starting_state": "站立月洞門下，姿態放鬆",
+        "trigger": "阿念提議「我們換回來吧」",
+        "visible_change": "眼神堅決搖頭，看著指尖一寸距離，嘴角露出發自內心的微笑",
+        "end_state": "眼神清澈自由"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "心疼姐姐，接受新使命",
+        "starting_state": "眼眶紅潤，伸手欲握",
+        "trigger": "聽聞姐姐說「自己走過去」",
+        "visible_change": "眼淚收住，破涕為笑，手定在一寸處",
+        "end_state": "微笑點頭認同"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "雨過天晴春日午後 / 月洞門櫻花",
+      "named_light_sources": "陽光穿過月洞門投射出圓形金色光斑",
+      "key_light_side": "兩人都受側向金色陽光照射",
+      "key_to_fill_ratio": "柔和明亮 (1:2)",
+      "light_change_node": "貓咪跳下瞬間，光斑正好落在大指尖一寸的縫隙中"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC12_場十二_001",
+      "source_range": "_小說 別境 · 雙生換命 場十二：水鏡 (frame22)",
+      "raw_excerpt": "【畫面】frame22。黃昏荷池。昭寧穿白金紅禮服立池邊，貓在身旁。水面倒影不是她——是穿灰藍補丁辮子散開的阿念仰頭看她。【昭寧】（看水面）大人，你說，水裡那個人，是我，還是她？【波斯貓大人（心聲）】都是。也都不是。【昭寧】那我是誰？【波斯貓大人（心聲）】妳是那個終於肯低頭看水的人。【昭寧】……【昭寧】我從前以為，這張臉是我的。現在才知道，這張臉是借來的。我替她活了二十四年，她替我活了二十四年。【波斯貓大人（心聲）】那接下來呢？【昭寧】（伸手碰水面，倒影碎開）接下來，換我們一起活。【波斯貓大人（心聲）】……本座等這句話，等了二十四年。比等妳們相認還久。"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧在荷池邊低頭看水，接受了自身與阿念身分互為倒影的哲學真諦，宣告「換我們一起活」，完成精神昇華。",
+      "information_gap": {
+        "audience_knows": "水面倒影給出真話，昭寧與阿念早已靈肉合一，不再受單一身分束縛；貓大人等待此悟等待了二十四年。",
+        "character_knows": {
+          "沈昭寧": "徹底悟透這張臉是姐妹互相借活二十四年的紐帶，決意「一起活」。"
+        },
+        "reveal_window": "哲理揭秘：水鏡倒影與一起活的終極主題。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱全知/限知（昭寧水鏡獨白視角）",
+        "visual_marker": "黃昏荷池水面，水裡倒影與手指水波"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV12_01",
+          "initiator": "昭寧",
+          "receiver": "水面倒影 / 波斯貓大人",
+          "action": "昭寧立於黃昏荷池邊低頭看水，水面倒影顯示出阿念的模樣，昭寧伸手碰擊水面使倒影碎開",
+          "result": "昭寧宣告「接下來，換我們一起活」",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL12_01",
+          "speaker": "昭寧",
+          "quote": "大人，你說，水裡那個人，是我，還是她？",
+          "voice_source": "畫內",
+          "speech_tone": "低頭看水，沉思哲學"
+        },
+        {
+          "dialogue_id": "DL12_02",
+          "speaker": "波斯貓大人",
+          "quote": "都是。也都不是。",
+          "voice_source": "內心獨白",
+          "speech_tone": "禪意深邃"
+        },
+        {
+          "dialogue_id": "DL12_03",
+          "speaker": "昭寧",
+          "quote": "那我是誰？",
+          "voice_source": "畫內",
+          "speech_tone": "追問自我"
+        },
+        {
+          "dialogue_id": "DL12_04",
+          "speaker": "波斯貓大人",
+          "quote": "妳是那個終於肯低頭看水的人。",
+          "voice_source": "內心獨白",
+          "speech_tone": "欣慰讚許"
+        },
+        {
+          "dialogue_id": "DL12_05",
+          "speaker": "昭寧",
+          "quote": "我從前以為，這張臉是我的。現在才知道，這張臉是借來的。我替她活了二十四年，她替我活了二十四年。",
+          "voice_source": "畫內",
+          "speech_tone": "豁然開朗、平靜大度"
+        },
+        {
+          "dialogue_id": "DL12_06",
+          "speaker": "波斯貓大人",
+          "quote": "那接下來呢？",
+          "voice_source": "內心獨白",
+          "speech_tone": "期待詢問"
+        },
+        {
+          "dialogue_id": "DL12_07",
+          "speaker": "昭寧",
+          "quote": "接下來，換我們一起活。",
+          "voice_source": "畫內",
+          "speech_tone": "伸手碰水倒影碎開，堅毅無比"
+        },
+        {
+          "dialogue_id": "DL12_08",
+          "speaker": "波斯貓大人",
+          "quote": "……本座等這句話，等了二十四年。比等妳們相認還久。",
+          "voice_source": "內心獨白",
+          "speech_tone": "極度欣慰與感嘆"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "黃昏荷池水面平靜如鏡，昭寧穿白金紅禮服立於池邊",
+        "水倒影出的不是昭寧，而是身穿灰藍補丁襦裙、辮子散開的阿念仰面看她",
+        "昭寧伸出一根手指輕輕點擊水面，水波盪漾開來，倒影碎成一片金光"
+      ],
+      "hand_objects": [
+        "波斯貓大人",
+        "水面倒影"
+      ],
+      "environment_and_sound": [
+        "黃昏晚霞、荷池微風聲、水滴落水與水波漣漪聲"
+      ],
+      "site_conditions": {
+        "distance": "昭寧立於池邊俯視水面，貓蹲在腳邊",
+        "posture_height": "昭寧低頭俯視，水倒影仰視",
+        "hand_tasks": "昭寧指尖點水，破開倒影",
+        "ambient_sound": "水波咕嘟聲、晚風吹拂荷葉聲"
+      },
+      "metaphor_conversion": [
+        "「水倒影給真話」轉化為池水中倒映阿念笑臉的特效畫面",
+        "「倒影碎開」轉化為昭寧指尖碰水水波激盪碎開金色倒影的大特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "反射與隔斷",
+        "execution": "荷池水面作為心理面鏡，倒影與實體產生身分錯位與最終融合",
+        "landing_point": "水倒影與指尖點水波紋大特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "變化點",
+      "climax_target": "DL12_07 昭寧伸手碰了一下水面，倒影碎開：「接下來，換我們一起活。」",
+      "observation_window": "水面倒影碎開波紋特寫，切至昭寧自信微笑正面"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL12_05",
+        "literal": "說明這張臉是相互借活二十四年的憑證",
+        "intent": "徹底放下獨佔尊榮或抱怨不幸的執念，接納雙生共存",
+        "relationship": "對自身命運與姐妹關係的最高和解"
+      },
+      {
+        "dialogue_id": "DL12_07",
+        "literal": "宣示接下來換兩人一起活",
+        "intent": "宣告打破單一身分枷鎖，開啟兩人共享自由與尊嚴的新篇章",
+        "relationship": "雙生命運共同體的終極立誓"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "水鏡參悟，完成精神解脫",
+        "starting_state": "孤身立於池邊，神色迷茫",
+        "trigger": "點擊水面倒影碎開",
+        "visible_change": "眼神從沉思轉為清亮通透，嘴角揚起自信坦蕩的笑",
+        "end_state": "挺胸立於晚霞下，迎風而立"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "黃昏落日晚霞 / 荷池平靜",
+      "named_light_sources": "天邊金色夕陽餘暉、水面反射的金光",
+      "key_light_side": "昭寧正面受金色夕陽斜照，背景荷池泛金光",
+      "key_to_fill_ratio": "明確 (1:4)",
+      "light_change_node": "手指點水瞬間，水面金光激散開來"
+    }
+  },
+  {
+    "unit_meta": {
+      "unit_id": "SC13_片尾_001",
+      "source_range": "_小說 別境 · 雙生換命 片尾：人生如棋 (frame27)",
+      "raw_excerpt": "【畫面】frame27。秋日庭院楓葉落棋盤。昭寧與阿念隔棋盤對坐，一執黑一執白。貓在棋盤正後方正對鏡頭。海報片名「別境」、標語「人生如棋・一步一重生」。【昭寧】這一局，你執白，我執黑。【阿念】輸的人呢？【昭寧】輸的人，去市井替對方活三天。【阿念】那贏的人呢？【昭寧】贏的人，在宮裡等。【阿念】（落子）那我要是贏了呢？【昭寧】（落子）那我就去賣三天的菜。【阿念】你會算錯秤。【昭寧】你會算錯人心。【阿念】（笑）那正好。我們誰也別想贏。【波斯貓大人（心聲）】人生如棋，一步一重生。【波斯貓大人（心聲）】可惜這兩個傻子到現在還不知道——棋子是本座擺的。【波斯貓大人（心聲）】（舔爪）不過這一局，本座也還沒下完。（黑幕。鈴聲一響。）"
+    },
+    "read_boundary": {
+      "what_changed": "昭寧與阿念對弈秋日庭院，約定輪流替對方活三天，波斯貓大人舔爪總結「人生如棋一步一重生」，全片在清脆鈴聲中完美落幕。",
+      "information_gap": {
+        "audience_knows": "貓大人才是背後擺盤布棋的大師，且這一局雙生互換遊戲仍在繼續；兩人已找到最完美的平衡。",
+        "character_knows": {
+          "沈昭寧": "享受與妹妹對弈並約定去賣菜的輕鬆生活。",
+          "蘇念（阿念）": "享受與姐姐對弈並笑稱「誰也別想贏」的平等幸福。"
+        },
+        "reveal_window": "終極揭秘：人生如棋，雙生自由結局。"
+      },
+      "narrative_perspective": {
+        "type": "第三人稱全知（貓大人總結尾聲視角）",
+        "visual_marker": "楓葉落棋盤，黑白子落，貓正對鏡頭舔爪黑幕"
+      }
+    },
+    "truth_registration": {
+      "events": [
+        {
+          "event_id": "EV13_01",
+          "initiator": "昭寧與阿念",
+          "receiver": "彼此",
+          "action": "秋日庭院中昭寧執黑子、阿念執白子對弈落子，立下「輸者去市井活三天」的歡樂賭約",
+          "result": "阿念笑言「誰也別想贏」，雙方相視大笑",
+          "visibility": "必須看見"
+        },
+        {
+          "event_id": "EV13_02",
+          "initiator": "波斯貓大人",
+          "receiver": "觀眾",
+          "action": "貓咪正對鏡頭舔爪，心聲吐露「棋子是本座擺的，這一局本座也還沒下完」，隨後黑幕鈴響",
+          "result": "全劇終",
+          "visibility": "必須看見"
+        }
+      ],
+      "dialogue_log": [
+        {
+          "dialogue_id": "DL13_01",
+          "speaker": "昭寧",
+          "quote": "這一局，你執白，我執黑。",
+          "voice_source": "畫內",
+          "speech_tone": "輕鬆對弈語氣"
+        },
+        {
+          "dialogue_id": "DL13_02",
+          "speaker": "阿念",
+          "quote": "輸的人呢？",
+          "voice_source": "畫內",
+          "speech_tone": "笑問"
+        },
+        {
+          "dialogue_id": "DL13_03",
+          "speaker": "昭寧",
+          "quote": "輸的人，去市井替對方活三天。",
+          "voice_source": "畫內",
+          "speech_tone": "愜意提議"
+        },
+        {
+          "dialogue_id": "DL13_04",
+          "speaker": "阿念",
+          "quote": "那贏的人呢？",
+          "voice_source": "畫內",
+          "speech_tone": "追問"
+        },
+        {
+          "dialogue_id": "DL13_05",
+          "speaker": "昭寧",
+          "quote": "贏的人，在宮裡等。",
+          "voice_source": "畫內",
+          "speech_tone": "溫暖回應"
+        },
+        {
+          "dialogue_id": "DL13_06",
+          "speaker": "阿念",
+          "quote": "那我要是贏了呢？",
+          "voice_source": "畫內（落子）",
+          "speech_tone": "啪一聲落子"
+        },
+        {
+          "dialogue_id": "DL13_07",
+          "speaker": "昭寧",
+          "quote": "那我就去賣三天的菜。",
+          "voice_source": "畫內（落子）",
+          "speech_tone": "啪一聲落子"
+        },
+        {
+          "dialogue_id": "DL13_08",
+          "speaker": "阿念",
+          "quote": "你會算錯秤。",
+          "voice_source": "畫內",
+          "speech_tone": "幽默調侃"
+        },
+        {
+          "dialogue_id": "DL13_09",
+          "speaker": "昭寧",
+          "quote": "你會算錯人心。",
+          "voice_source": "畫內",
+          "speech_tone": "默契反擊"
+        },
+        {
+          "dialogue_id": "DL13_10",
+          "speaker": "阿念",
+          "quote": "那正好。我們誰也別想贏。",
+          "voice_source": "畫內",
+          "speech_tone": "燦爛大笑"
+        },
+        {
+          "dialogue_id": "DL13_11",
+          "speaker": "波斯貓大人",
+          "quote": "人生如棋，一步一重生。",
+          "voice_source": "內心獨白",
+          "speech_tone": "哲理總結"
+        },
+        {
+          "dialogue_id": "DL13_12",
+          "speaker": "波斯貓大人",
+          "quote": "可惜這兩個傻子到現在還不知道——棋子是本座擺的。",
+          "voice_source": "內心獨白",
+          "speech_tone": "傲嬌得意"
+        },
+        {
+          "dialogue_id": "DL13_13",
+          "speaker": "波斯貓大人",
+          "quote": "（舔爪）不過這一局，本座也還沒下完。",
+          "voice_source": "內心獨白",
+          "speech_tone": "舔爪意猶未盡"
+        }
+      ]
+    },
+    "visual_evidence": {
+      "physical_facts": [
+        "秋日庭院，紅楓葉飄落在一古樸石木棋盤上",
+        "昭寧穿深藍月白常服，手執黑子；阿念穿精緻襦裙，手執白子；兩人對坐落子",
+        "波斯貓大人坐在棋盤正後方正對鏡頭，正起左爪舔舐，眼神傲然"
+      ],
+      "hand_objects": [
+        "棋盤與黑白棋子",
+        "落下的紅楓葉",
+        "波斯貓大人"
+      ],
+      "environment_and_sound": [
+        "秋風微拂楓葉聲、棋子清脆敲擊棋盤「啪」聲",
+        "黑幕降臨瞬間清脆鈴聲一響"
+      ],
+      "site_conditions": {
+        "distance": "隔棋盤對坐相距兩尺，貓居棋盤後正中",
+        "posture_height": "兩主角優雅對坐，貓正對鏡頭",
+        "hand_tasks": "昭寧落黑子，阿念落白子，貓舔爪",
+        "ambient_sound": "落子啪啪聲、爽朗笑聲、終場鈴聲"
+      },
+      "metaphor_conversion": [
+        "「人生如棋一步一重生」轉化為紅楓葉落在黑白棋盤上的詩意特寫",
+        "「棋子是本座擺的」轉化為波斯貓大人正對鏡頭舔爪的趣味大特寫"
+      ]
+    },
+    "psychological_externalization": [
+      {
+        "method": "物件承載",
+        "execution": "黑白棋盤與楓葉成為兩人平起平坐、人生自由交換的象徵",
+        "landing_point": "黑白子交錯落下的棋盤特寫"
+      }
+    ],
+    "climax_anchor": {
+      "climax_type": "全劇總結尾聲",
+      "climax_target": "DL13_13 波斯貓大人（心聲）：「不過這一局，本座也還沒下完。」（黑幕。鈴聲一響。）",
+      "observation_window": "貓咪舔爪正對鏡頭特寫，快速切黑幕與鈴音"
+    },
+    "dialogue_layers": [
+      {
+        "dialogue_id": "DL13_10",
+        "literal": "笑稱誰也別想贏",
+        "intent": "表達姐妹倆不再爭輸贏高下，而是和諧共生、共享人生的圓滿狀態",
+        "relationship": "雙生姐妹最完美平等的終極關係"
+      },
+      {
+        "dialogue_id": "DL13_13",
+        "literal": "貓表示這一局還沒下完",
+        "intent": "給予故事無限延展的餘韻，生命充滿希望與重生",
+        "relationship": "全知引路人對兩主角美好未來的祝福"
+      }
+    ],
+    "character_performances": [
+      {
+        "character_name": "沈昭寧",
+        "current_task": "與阿念對弈，享受悠閒人生",
+        "starting_state": "優雅執黑子，嘴角掛笑",
+        "trigger": "阿念笑說「你會算錯秤」",
+        "visible_change": "啪一聲落子，反擊「你會算錯人心」，隨後放聲大笑",
+        "end_state": "眼神明亮，神態灑脫"
+      },
+      {
+        "character_name": "蘇念（阿念）",
+        "current_task": "與昭寧對弈，歡聲笑語",
+        "starting_state": "手捏白子，眼神俏皮",
+        "trigger": "昭寧反擊「你會算錯人心」",
+        "visible_change": "落子笑答「誰也別想贏」，笑顏如花",
+        "end_state": "笑容燦爛"
+      }
+    ],
+    "lighting_and_color": {
+      "time_weather": "秋日金秋黃昏 / 庭院落葉",
+      "named_light_sources": "金秋夕陽穿過楓樹，將紅黃色溫光灑滿棋盤",
+      "key_light_side": "兩主角側面受秋日溫暖金光",
+      "key_to_fill_ratio": "明亮柔和 (1:2)",
+      "light_change_node": "最後一聲鈴響，畫面快速入黑"
+    }
+  }
+]

@@ -153,12 +153,39 @@ export const typeDefs = /* GraphQL */ `
     metadata: ProjectMetadata!
   }
 
+  "劇本檔的原始文字內容，供 UI 直接編輯／下載。"
+  type RawJsonPayload {
+    key: ID!
+    fileName: String!
+    "檔案位元組大小（UTF-8）。"
+    byteSize: Int!
+    "檔案最後修改時間（ISO 8601）。"
+    updatedAt: String
+    "磁碟上的原樣內容（未經正規化、未重新縮排）。"
+    content: String!
+  }
+
+  type UpdateRawJsonResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    "寫入後的檔案位元組大小。"
+    byteSize: Int!
+    refCount: Int!
+    shotCount: Int!
+    "寫入成功但仍需注意的資料提醒（例如 shot 引用不存在的 ref）。"
+    warnings: [String!]!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案。"
     projects: [ProjectSummary!]!
 
     "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。"
     project(key: ID!): ProjectDetail
+
+    "讀取劇本檔的原始 JSON 文字（給 raw 編輯器與下載使用）。"
+    projectRawJson(key: ID!): RawJsonPayload
   }
 
   type Mutation {
@@ -176,6 +203,12 @@ export const typeDefs = /* GraphQL */ `
 
     "修改某個分鏡的 prompt / duration（可只傳其中一個），直接寫回劇本 JSON。"
     updateShot(projectKey: ID!, shotId: ID!, prompt: String, duration: Int): UpdateItemResult!
+
+    """
+    以整份 raw JSON 覆蓋劇本檔（會先驗證 JSON 語法與 references / shots 格式）。
+    寫回時統一為 2 空白縮排＋結尾換行。
+    """
+    updateRawJson(projectKey: ID!, content: String!): UpdateRawJsonResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

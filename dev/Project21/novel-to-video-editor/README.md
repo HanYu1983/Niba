@@ -2,7 +2,7 @@
 
 依照 `doc/v1.md`、`doc/v2.md`、`doc/v3.md` 的最終架構實作：
 
-- **GraphQL API**：專案列表／詳情、生成參考圖與影片、選用版本、忽略分鏡、最終合併。
+- **GraphQL API**：專案列表／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
 - **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
@@ -186,6 +186,26 @@ test_story9/
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
 - 對應 UI：每張參考圖／分鏡卡片標題右側的「編輯」，展開後可改 prompt（分鏡另有 duration）並儲存。
 
+### 批次生成全部參考圖／分鏡
+
+UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
+
+- 前端**依序列**呼叫既有的 `generateRefImage` / `generateShotVideo`，每完成一筆就刷新畫面並顯示進度條，失敗的 id 與原因會列在進度橫幅。
+- 批次進行中可「停止批次」，會在目前這一筆完成後結束；已產生的版本不會回滾。
+- 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡會記為失敗，不影響其他分鏡。
+- 每筆生成仍沿用單筆的 `autoSelect` 行為：只有尚未選用時才會自動選中新版本。
+- 真實模式會逐筆呼叫 `workspace/tools`，時間較長；API 使用者可直接對每個 id 重複呼叫單筆 mutation 達到相同效果。
+
+### 直接編輯／下載劇本 Raw JSON
+
+UI 右上角的「Raw JSON」會展開編輯器，讀取的是**磁碟上的原始文字**（未經 scanner 正規化）：
+
+- 「下載 JSON」下載的是目前編輯區的內容（檔名為劇本檔名）。
+- 「從檔案重新載入」會捨棄未儲存修改，重新讀回磁碟內容。
+- 「儲存並覆蓋」呼叫 `updateRawJson`，先驗證 JSON 語法與 `references` / `shots` 格式，再用原子寫入覆蓋後台劇本 JSON；寫回統一為 2 空白縮排＋結尾換行，並清除解析快取。
+- 未知欄位（例如 `meta`、`refs`、`render`）會原樣保留。
+- 編輯時會即時檢查 JSON 有效性；格式不符時儲存按鈕會停用並顯示原因。
+
 
 ---
 
@@ -225,9 +245,16 @@ query {
     }
   }
 }
+
+# 讀取劇本原始 JSON 文字（供 raw 編輯器／下載用）
+query {
+  projectRawJson(key: "test_story5/story.json") {
+    key fileName byteSize updatedAt content
+  }
+}
 ```
 
-`project(key)` 找不到專案時回傳 `null`。
+`project(key)` / `projectRawJson(key)` 找不到專案時回傳 `null`。
 
 ### Mutation
 
@@ -272,6 +299,13 @@ mutation {
     prompt: "the detective steps into the alley"
     duration: 6
   ) { success message targetId shots { id prompt duration } }
+}
+
+# 以整份 raw JSON 覆蓋劇本（會先驗證格式，寫回統一 2 空白縮排）
+mutation UpdateRawJson($content: String!) {
+  updateRawJson(projectKey: "test_story5/story.json", content: $content) {
+    success message byteSize refCount shotCount warnings
+  }
 }
 
 # 切換影片版本
@@ -426,6 +460,8 @@ novel-to-video-editor/
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
+- 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
+- 「生成全部」是前端依序呼叫單筆 mutation（不是新的 batch API），因此可以即時看到進度、逐筆失敗原因，也能隨時停止。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 
 ---

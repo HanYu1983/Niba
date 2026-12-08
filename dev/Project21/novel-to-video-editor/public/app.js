@@ -7,6 +7,10 @@ const state = {
   search: '',
   health: null,
   editing: null,
+  /** 批次生成進度：{ kind, total, processed, ok, failed[], currentId, stopRequested, finished } */
+  batch: null,
+  /** raw JSON 編輯器：null = 關閉；開啟時 { content, byteSize, updatedAt, dirty, error, saving, loading } */
+  raw: null,
 };
 
 const projectView = document.getElementById('project-view');
@@ -144,6 +148,22 @@ const M_AUTO_SELECT = `
   }
 `;
 
+const Q_PROJECT_RAW = `
+  query ProjectRaw($key: ID!) {
+    projectRawJson(key: $key) {
+      key fileName byteSize updatedAt content
+    }
+  }
+`;
+
+const M_UPDATE_RAW = `
+  mutation UpdateRawJson($projectKey: ID!, $content: String!) {
+    updateRawJson(projectKey: $projectKey, content: $content) {
+      success projectKey message byteSize refCount shotCount warnings
+    }
+  }
+`;
+
 /* ---------- Helpers ---------- */
 
 const ESCAPES = {
@@ -210,6 +230,103 @@ function sortFiles(files, selected) {
     if (b === selected) return 1;
     return 0;
   });
+}
+
+const BATCH_LABELS = { ref: '參考圖', shot: '分鏡' };
+
+/** 批次生成的目標 id；分鏡會跳過已勾選「忽略合併」的項目。 */
+function batchTargets(kind) {
+  if (!state.project) return [];
+  if (kind === 'ref') return state.project.data.references.map((item) => item.id);
+  const ignored = new Set(
+    state.project.assets.videos.filter((asset) => asset.isIgnored).map((asset) => asset.shotId),
+  );
+  return state.project.data.shots
+    .filter((shot) => !ignored.has(shot.id))
+    .map((shot) => shot.id);
+}
+
+function batchIsRunning() {
+  return Boolean(state.batch && !state.batch.finished);
+}
+
+/** 批次進度橫幅；完成後保留失敗清單，直到使用者關閉。 */
+function renderBatchBanner(batch) {
+  if (!batch) return '';
+  const label = BATCH_LABELS[batch.kind] || '項目';
+  const percent = batch.total ? Math.round((batch.processed / batch.total) * 100) : 100;
+  const running = !batch.finished;
+
+  const title = running
+    ? `正在生成${label}：${batch.processed + 1} / ${batch.total}`
+    : batch.failed.length
+      ? `批次結束：成功 ${batch.ok} 個，失敗 ${batch.failed.length} 個`
+      : `批次完成：${batch.ok} 個${label}已生成`;
+
+  const detail = running
+    ? `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`
+    : batch.stopRequested
+      ? `已停止，尚有 ${batch.total - batch.processed} 個未處理。`
+      : '新產生的檔案已自動選用。';
+
+  const failures = batch.failed.length
+    ? `<ul class="batch-failures">${batch.failed.map((item) => `
+        <li title="${esc(item.message)}"><b>${esc(item.id)}</b>：${esc(item.message.split('\n')[0])}</li>
+      `).join('')}</ul>`
+    : '';
+
+  return `
+    <section class="batch-banner ${running ? '' : batch.failed.length ? 'warn' : 'ok'}">
+      <div class="batch-main">
+        <h3>${esc(title)}</h3>
+        <p>${esc(detail)}</p>
+        <div class="progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width:${percent}%"></div>
+        </div>
+        ${failures}
+      </div>
+      <div class="batch-side">
+        ${running
+          ? `<button type="button" class="btn ghost" data-action="stop-batch" ${batch.stopRequested ? 'disabled' : ''}>${batch.stopRequested ? '停止中…' : '停止批次'}</button>`
+          : '<button type="button" class="btn ghost" data-action="dismiss-batch">關閉</button>'}
+      </div>
+    </section>
+  `;
+}
+
+/** Raw JSON 編輯面板。文字內容由 state.raw 提供，input 時不整頁重繪以免游標跳動。 */
+function renderRawPanel() {
+  const raw = state.raw;
+  if (!raw) return '';
+
+  const statusClass = raw.error ? 'bad' : raw.dirty ? 'warn' : 'ok';
+  const statusText = raw.error
+    ? raw.error
+    : raw.dirty
+      ? (raw.preview ? `尚未儲存 · ${raw.preview}` : '尚未儲存 · 檢查中…')
+      : (raw.preview || '與檔案一致');
+
+  return `
+    <section class="raw-panel">
+      <div class="raw-head">
+        <h3>Raw JSON</h3>
+        <span class="raw-file">${esc(state.project?.key || '')}</span>
+        <span class="raw-status ${statusClass}">${esc(statusText)}</span>
+        <span class="raw-meta">${raw.loading ? '讀取中…' : `${raw.byteSize} bytes${raw.updatedAt ? ` · ${esc(formatDate(raw.updatedAt))}` : ''}`}</span>
+        <div class="raw-actions">
+          <button type="button" class="btn ghost" data-action="raw-download" ${raw.loading ? 'disabled' : ''}>下載 JSON</button>
+          <button type="button" class="btn ghost" data-action="raw-reload" ${raw.loading || raw.saving ? 'disabled' : ''}>從檔案重新載入</button>
+          <button type="button" class="btn primary" data-action="raw-save" ${raw.loading || raw.saving || !raw.dirty || raw.error ? 'disabled' : ''}>
+            ${raw.saving ? '儲存中…' : '儲存並覆蓋'}
+          </button>
+          <button type="button" class="btn ghost" data-action="raw-close">關閉</button>
+        </div>
+      </div>
+      <textarea class="raw-editor" data-role="raw-editor" spellcheck="false" wrap="off"
+        aria-label="劇本 raw JSON">${esc(raw.content)}</textarea>
+      <p class="raw-hint">儲存會直接覆蓋後台劇本 JSON（寫回時統一為 2 空白縮排）。必須是合法 JSON，且保留 references / shots 陣列；下載的是目前編輯區的內容。</p>
+    </section>
+  `;
 }
 
 /* ---------- Sidebar ---------- */
@@ -446,6 +563,11 @@ function renderProject() {
   const mergeBusy = isBusy('merge');
   const autoBusy = isBusy('auto-select');
   const durationBusy = isBusy('sync-durations');
+  const batchBusy = batchIsRunning();
+  const refBatch = state.batch?.kind === 'ref' ? state.batch : null;
+  const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
+  const refBatchLabel = refBatch && !refBatch.finished ? `生成中 ${refBatch.processed + 1}/${refBatch.total}` : '生成全部';
+  const shotBatchLabel = shotBatch && !shotBatch.finished ? `生成中 ${shotBatch.processed + 1}/${shotBatch.total}` : '生成全部';
 
   const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
   const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
@@ -465,26 +587,34 @@ function renderProject() {
       <div class="header-actions">
         <button type="button" class="btn ghost" data-action="reload">重新載入</button>
         <a class="btn ghost" href="/graphql" target="_blank" rel="noopener">GraphiQL</a>
-        <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy ? 'disabled' : ''}
+        <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy || batchBusy ? 'disabled' : ''}
           title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
           ${durationBusy ? '校正中…' : '依台詞校正時長'}
         </button>
-        <button type="button" class="btn ghost" data-action="auto-select" ${autoBusy || mergeBusy ? 'disabled' : ''}
+        <button type="button" class="btn ghost" data-action="auto-select" ${autoBusy || mergeBusy || batchBusy ? 'disabled' : ''}
           title="把目錄中已有、但尚未選用的檔案補選為最新版本">
           ${autoBusy ? '選用中…' : '全部選用最新版'}
         </button>
-        <button type="button" class="btn primary" data-action="merge" ${mergeBusy ? 'disabled' : ''}>
+        <button type="button" class="btn ghost" data-action="toggle-raw" title="直接編輯／下載後台劇本 JSON">
+          ${state.raw ? '關閉 Raw JSON' : 'Raw JSON'}
+        </button>
+        <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
           ${mergeBusy ? '合併中…' : '合併最終影片'}
         </button>
       </div>
     </header>
 
+    ${renderBatchBanner(state.batch)}
     ${renderMergeBanner(state.merge)}
+    ${renderRawPanel()}
 
     <section class="section">
       <div class="section-head">
         <h3>參考圖</h3>
         <span class="count">${data.references.length}</span>
+        <button type="button" class="btn ghost mini" data-action="generate-all-refs"
+          ${batchBusy || !data.references.length ? 'disabled' : ''}
+          title="依 references 順序逐一生成所有參考圖">${esc(refBatchLabel)}</button>
         <span class="hint">點擊版本可切換選用；生成新版本不會自動覆蓋既有選擇</span>
       </div>
       <div class="card-grid ref-grid">
@@ -496,7 +626,10 @@ function renderProject() {
       <div class="section-head">
         <h3>分鏡</h3>
         <span class="count">${data.shots.length}</span>
-        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片</span>
+        <button type="button" class="btn ghost mini" data-action="generate-all-shots"
+          ${batchBusy || !data.shots.length ? 'disabled' : ''}
+          title="依 shots 順序逐一生成所有未忽略分鏡的影片">${esc(shotBatchLabel)}</button>
+        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
       </div>
       <div class="card-grid">
         ${shotCards || '<div class="empty-note">這個專案沒有 shots。</div>'}
@@ -512,6 +645,8 @@ async function openProject(key) {
   state.key = key;
   state.merge = null;
   state.editing = null;
+  state.batch = null;
+  state.raw = null;
   localStorage.setItem('nve.projectKey', key);
   renderProjectList();
 
@@ -707,6 +842,253 @@ async function mergeProject() {
   }
 }
 
+/* ---------- 批次生成 ---------- */
+
+async function startBatch(kind) {
+  if (!state.project || batchIsRunning()) return;
+  const ids = batchTargets(kind);
+  if (!ids.length) {
+    showToast(kind === 'ref' ? '這個專案沒有參考圖' : '沒有可生成的分鏡（可能全部都被忽略）', 'error');
+    return;
+  }
+
+  const label = BATCH_LABELS[kind];
+  const skipped = kind === 'shot' ? state.project.data.shots.length - ids.length : 0;
+  const note = skipped ? `\n另有 ${skipped} 個分鏡已勾選「忽略合併」，這次會跳過。` : '';
+  const confirmed = window.confirm(
+    `要依序生成全部 ${ids.length} 個${label}嗎？\n\n${state.project.key}${note}\n\n`
+    + '真實模式會逐一呼叫 workspace/tools，可能花費較長時間；每完成一筆就會更新畫面。',
+  );
+  if (!confirmed) return;
+
+  const batch = {
+    kind,
+    total: ids.length,
+    processed: 0,
+    ok: 0,
+    currentId: null,
+    failed: [],
+    stopRequested: false,
+    finished: false,
+  };
+  state.batch = batch;
+
+  const mutation = kind === 'ref' ? M_GENERATE_REF : M_GENERATE_VIDEO;
+  const variableKey = kind === 'ref' ? 'refId' : 'shotId';
+  const resultKey = kind === 'ref' ? 'generateRefImage' : 'generateShotVideo';
+  const busyPrefix = kind === 'ref' ? 'ref' : 'video';
+
+  renderProject();
+
+  for (const id of ids) {
+    if (batch.stopRequested) break;
+    batch.currentId = id;
+    state.busy.add(`${busyPrefix}:${id}`);
+    renderProject();
+
+    try {
+      const data = await gql(mutation, { projectKey: state.project.key, [variableKey]: id });
+      const result = data?.[resultKey];
+      if (!result?.success) throw new Error(result?.message || '生成器回報失敗');
+      batch.ok += 1;
+    } catch (error) {
+      batch.failed.push({ id, message: error.message || String(error) });
+    } finally {
+      batch.processed += 1;
+      state.busy.delete(`${busyPrefix}:${id}`);
+    }
+
+    // 逐筆重載，讓新版本與自動選用結果即時反映在卡片上。
+    try {
+      await refreshProject();
+    } catch {
+      // 單筆刷新失敗不中斷後續生成。
+    }
+  }
+
+  batch.currentId = null;
+  batch.finished = true;
+  renderProject();
+
+  const remaining = batch.total - batch.processed;
+  const parts = [`成功 ${batch.ok} 個`];
+  if (batch.failed.length) parts.push(`失敗 ${batch.failed.length} 個`);
+  if (remaining) parts.push(`未處理 ${remaining} 個`);
+  showToast(`${label}批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+}
+
+function stopBatch() {
+  if (!state.batch || state.batch.finished) return;
+  state.batch.stopRequested = true;
+  renderProject();
+}
+
+/* ---------- Raw JSON 編輯器 ---------- */
+
+async function loadRawJson() {
+  const data = await gql(Q_PROJECT_RAW, { key: state.key });
+  if (!data?.projectRawJson) throw new Error('找不到專案的 raw JSON');
+  const payload = data.projectRawJson;
+  let preview = null;
+  try {
+    const parsed = JSON.parse(payload.content);
+    preview = `JSON 有效 · ${parsed.references?.length ?? 0} 參考圖 · ${parsed.shots?.length ?? 0} 分鏡`;
+  } catch {
+    // 檔案在磁碟上就不可解析時，後端 loadProject 應已攔下；這裡保守留空。
+  }
+  state.raw = {
+    content: payload.content,
+    byteSize: payload.byteSize,
+    updatedAt: payload.updatedAt,
+    preview,
+    dirty: false,
+    error: null,
+    saving: false,
+    loading: false,
+  };
+}
+
+async function openRawJson() {
+  if (!state.key) return;
+  state.raw = {
+    content: '', byteSize: 0, updatedAt: null, preview: null,
+    dirty: false, error: null, saving: false, loading: true,
+  };
+  renderProject();
+  try {
+    await loadRawJson();
+    renderProject();
+  } catch (error) {
+    state.raw = null;
+    renderProject();
+    showToast(error.message, 'error');
+  }
+}
+
+function closeRawJson() {
+  if (!state.raw) return;
+  if (state.raw.dirty && !window.confirm('有尚未儲存的修改，確定要關閉嗎？')) return;
+  state.raw = null;
+  renderProject();
+}
+
+async function reloadRawJson() {
+  if (!state.raw) return;
+  if (state.raw.dirty && !window.confirm('重新載入會捨棄目前編輯內容，確定繼續嗎？')) return;
+  state.raw.loading = true;
+  renderProject();
+  try {
+    await loadRawJson();
+    showToast('已從檔案重新載入', 'ok');
+  } catch (error) {
+    state.raw.loading = false;
+    showToast(error.message, 'error');
+  } finally {
+    renderProject();
+  }
+}
+
+function syncRawStatusDom() {
+  const raw = state.raw;
+  if (!raw) return;
+
+  const statusEl = projectView.querySelector('.raw-status');
+  if (statusEl) {
+    statusEl.className = `raw-status ${raw.error ? 'bad' : raw.dirty ? 'warn' : 'ok'}`;
+    statusEl.textContent = raw.error
+      || (raw.dirty ? `尚未儲存${raw.preview ? ` · ${raw.preview}` : ' · 檢查中…'}` : (raw.preview || '與檔案一致'));
+  }
+
+  const metaEl = projectView.querySelector('.raw-meta');
+  if (metaEl) {
+    metaEl.textContent = raw.loading ? '讀取中…' : `${raw.byteSize} bytes${raw.updatedAt ? ` · ${formatDate(raw.updatedAt)}` : ''}`;
+  }
+
+  const saveBtn = projectView.querySelector('[data-action="raw-save"]');
+  if (saveBtn) {
+    saveBtn.disabled = Boolean(raw.saving) || !raw.dirty || Boolean(raw.error);
+    saveBtn.textContent = raw.saving ? '儲存中…' : '儲存並覆蓋';
+  }
+}
+
+let rawValidateTimer = null;
+
+function scheduleRawValidate() {
+  if (rawValidateTimer) clearTimeout(rawValidateTimer);
+  rawValidateTimer = setTimeout(() => {
+    rawValidateTimer = null;
+    if (!state.raw) return;
+    const raw = state.raw;
+    raw.byteSize = new TextEncoder().encode(raw.content).length;
+    try {
+      const parsed = JSON.parse(raw.content);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('最外層必須是 JSON 物件');
+      }
+      if (!Array.isArray(parsed.references) || !Array.isArray(parsed.shots)) {
+        throw new Error('必須包含 references 與 shots 陣列');
+      }
+      raw.error = null;
+      raw.preview = `JSON 有效 · ${parsed.references.length} 參考圖 · ${parsed.shots.length} 分鏡`;
+    } catch (error) {
+      raw.error = `JSON 錯誤：${error.message}`;
+      raw.preview = null;
+    }
+    syncRawStatusDom();
+  }, 180);
+}
+
+function onRawInput(event) {
+  if (!state.raw || !event.target.matches('[data-role="raw-editor"]')) return;
+  state.raw.content = event.target.value;
+  state.raw.dirty = true;
+  scheduleRawValidate();
+  syncRawStatusDom();
+}
+
+function downloadRawJson() {
+  if (!state.raw || !state.project) return;
+  const blob = new Blob([state.raw.content], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = state.project.key.split('/').pop() || 'project.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`已下載 ${link.download}`, 'ok');
+}
+
+async function saveRawJson() {
+  const raw = state.raw;
+  if (!raw || raw.saving || !state.project) return;
+  if (raw.error) {
+    showToast(raw.error, 'error');
+    return;
+  }
+  const confirmed = window.confirm(
+    `會直接覆蓋後台劇本 JSON：\n${state.project.key}\n\n`
+    + '寫入前會驗證格式，寫回後統一為 2 空白縮排。確定要覆蓋嗎？',
+  );
+  if (!confirmed) return;
+
+  raw.saving = true;
+  syncRawStatusDom();
+  try {
+    const data = await gql(M_UPDATE_RAW, { projectKey: state.project.key, content: raw.content });
+    showToast(data.updateRawJson.message || '已覆蓋劇本 JSON', 'ok');
+    await loadRawJson();       // 取回實際落檔內容（縮排會被統一）。
+    await refreshProject();
+    await loadProjects();
+  } catch (error) {
+    raw.saving = false;
+    showToast(error.message, 'error');
+  } finally {
+    syncRawStatusDom();
+  }
+}
+
 /* ---------- Events ---------- */
 
 projectList.addEventListener('click', (event) => {
@@ -723,11 +1105,26 @@ projectView.addEventListener('click', (event) => {
 
   if (action === 'generate-ref') generateAsset('ref', id);
   else if (action === 'generate-video') generateAsset('video', id);
+  else if (action === 'generate-all-refs') startBatch('ref');
+  else if (action === 'generate-all-shots') startBatch('shot');
+  else if (action === 'stop-batch') stopBatch();
+  else if (action === 'dismiss-batch') {
+    state.batch = null;
+    renderProject();
+  }
   else if (action === 'select-ref') selectAsset('ref', id, button.dataset.file);
   else if (action === 'select-video') selectAsset('video', id, button.dataset.file);
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'sync-durations') syncDurations();
+  else if (action === 'toggle-raw') {
+    if (state.raw) closeRawJson();
+    else openRawJson();
+  }
+  else if (action === 'raw-download') downloadRawJson();
+  else if (action === 'raw-reload') reloadRawJson();
+  else if (action === 'raw-save') saveRawJson();
+  else if (action === 'raw-close') closeRawJson();
   else if (action === 'edit') {
     state.editing = { kind: button.dataset.kind, id };
     renderProject();
@@ -749,6 +1146,10 @@ projectView.addEventListener('change', (event) => {
   const input = event.target;
   if (!input.matches('[data-action="toggle-ignore"]')) return;
   toggleIgnore(input.dataset.id, input.checked);
+});
+
+projectView.addEventListener('input', (event) => {
+  if (event.target.matches('[data-role="raw-editor"]')) onRawInput(event);
 });
 
 searchInput.addEventListener('input', () => {

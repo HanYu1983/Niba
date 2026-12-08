@@ -47,6 +47,17 @@ query Project($key: ID!) {
     }
   }
 }
+
+# 讀取／覆蓋劇本原始 JSON
+query ProjectRaw($key: ID!) {
+  projectRawJson(key: $key) { key fileName byteSize updatedAt content }
+}
+
+mutation UpdateRawJson($projectKey: ID!, $content: String!) {
+  updateRawJson(projectKey: $projectKey, content: $content) {
+    success message byteSize refCount shotCount warnings
+  }
+}
 `;
 
 function jsonResponse(res, status, payload) {

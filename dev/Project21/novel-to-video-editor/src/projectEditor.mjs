@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { invalidateProjectCache } from './scanner.mjs';
+import { invalidateProjectCache, normalizeProjectData } from './scanner.mjs';
 import { writeFileAtomic } from './lib/fsUtils.mjs';
 
 /**
@@ -58,6 +58,65 @@ function normalizeDuration(duration) {
     throw new Error(`duration 必須是 >= 0 的整數，收到：${duration}`);
   }
   return duration;
+}
+
+/**
+ * 讀回劇本原始文字（給 UI 的 raw JSON 編輯器／下載用）。
+ * 這裡回傳磁碟上的原樣內容，不做任何正規化或重新縮排。
+ */
+export async function readRawJson(project) {
+  let text;
+  let stat;
+  try {
+    [text, stat] = await Promise.all([
+      fs.readFile(project.filePath, 'utf8'),
+      fs.stat(project.filePath),
+    ]);
+  } catch (error) {
+    throw new Error(`無法讀取劇本 ${project.fileName}：${error.message}`);
+  }
+  return {
+    key: project.key,
+    fileName: project.fileName,
+    byteSize: Buffer.byteLength(text, 'utf8'),
+    updatedAt: stat.mtime.toISOString(),
+    content: text,
+  };
+}
+
+/**
+ * 以整份 raw JSON 覆蓋劇本檔。
+ *
+ * 寫入前先跑 normalizeProjectData：JSON 語法正確但不符劇本格式（缺 references /
+ * shots、id 重複、duration 非整數…）一律拒絕，避免把專案改成 UI 讀不動的樣子。
+ */
+export async function writeRawJson(project, content) {
+  if (typeof content !== 'string') throw new Error('content 必須是字串');
+  if (content.trim() === '') throw new Error('內容是空的，已取消儲存');
+
+  let raw;
+  try {
+    raw = JSON.parse(content);
+  } catch (error) {
+    throw new Error(`JSON 解析失敗：${error.message}`);
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error(`劇本 ${project.fileName} 最外層必須是 JSON 物件`);
+  }
+
+  // 格式驗證失敗會丟 ProjectValidationError，訊息已包含是哪個欄位出錯。
+  const normalized = normalizeProjectData(raw, project.fileName);
+
+  const text = `${JSON.stringify(raw, null, 2)}\n`;
+  await writeFileAtomic(project.filePath, text);
+  invalidateProjectCache(project.filePath);
+
+  return {
+    byteSize: Buffer.byteLength(text, 'utf8'),
+    refCount: normalized.data.references.length,
+    shotCount: normalized.data.shots.length,
+    warnings: normalized.warnings,
+  };
 }
 
 /** 修改某個 reference 的 prompt。 */

@@ -436,13 +436,15 @@ body {
   flex-wrap: wrap;
 }
 
-/* 卡片標題列右側的小型「編輯」按鈕 */
+/* 小型按鈕：卡片標題列的那顆要靠右，區塊標題的則緊跟在數量後面。 */
 .btn.mini {
-  margin-left: auto;
   min-height: 24px;
   padding: 2px 9px;
   font-size: 11px;
 }
+
+.card-title .btn.mini { margin-left: auto; }
+.section-head .btn.mini { flex-shrink: 0; }
 
 .card-title h3 {
   margin: 0;
@@ -732,6 +734,142 @@ body {
 
 .merge-side { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 
+/* ---------- 批次生成進度 ---------- */
+
+.batch-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(109, 140, 255, 0.45);
+  background: linear-gradient(135deg, rgba(109, 140, 255, 0.12), rgba(154, 123, 255, 0.05));
+}
+
+.batch-banner.ok { border-color: rgba(52, 211, 153, 0.45); }
+.batch-banner.warn { border-color: rgba(251, 191, 36, 0.45); }
+
+.batch-main h3 { margin: 0 0 4px; font-size: 13px; }
+.batch-main p { margin: 0 0 10px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.progress {
+  height: 6px;
+  width: 100%;
+  min-width: 160px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7f9bff, #9a7bff);
+  transition: width 0.2s ease;
+}
+
+.batch-banner.ok .progress-bar { background: var(--good); }
+.batch-banner.warn .progress-bar { background: var(--warn); }
+
+.batch-failures {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--warn);
+  font-size: 11px;
+  line-height: 1.7;
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+.batch-side { display: flex; align-items: center; }
+
+/* ---------- Raw JSON 編輯器 ---------- */
+
+.raw-panel {
+  margin-bottom: 26px;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(21, 30, 46, 0.92), rgba(15, 22, 34, 0.92));
+  box-shadow: var(--shadow);
+}
+
+.raw-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.raw-head h3 { margin: 0; font-size: 14px; }
+
+.raw-file {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.raw-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(7, 10, 17, 0.5);
+  font-size: 11px;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.raw-status.ok { color: var(--good); border-color: rgba(52, 211, 153, 0.4); }
+.raw-status.warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
+.raw-status.bad { color: var(--bad); border-color: rgba(248, 113, 113, 0.45); }
+
+.raw-meta { color: var(--muted-2); font-size: 11px; }
+
+.raw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.raw-editor {
+  display: block;
+  width: 100%;
+  height: min(52vh, 520px);
+  min-height: 280px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #070a11;
+  color: #d7e3f6;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft JhengHei", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 2;
+  resize: vertical;
+  outline: none;
+  white-space: pre;
+}
+
+.raw-editor:focus {
+  border-color: rgba(109, 140, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(109, 140, 255, 0.14);
+}
+
+.raw-hint {
+  margin: 8px 0 0;
+  color: var(--muted-2);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
 /* ---------- Toast ---------- */
 
 .toast {
@@ -786,4 +924,7 @@ body {
   .project-header { flex-direction: column; }
   .merge-banner { grid-template-columns: 1fr; }
   .merge-side { align-items: flex-start; }
+  .batch-banner { grid-template-columns: 1fr; }
+  .raw-actions { margin-left: 0; }
+  .raw-status { max-width: 100%; }
 }
