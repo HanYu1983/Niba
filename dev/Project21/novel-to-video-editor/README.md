@@ -3,6 +3,7 @@
 依照 `doc/v1.md`、`doc/v2.md`、`doc/v3.md` 的最終架構實作：
 
 - **GraphQL API**：專案列表（我的最愛優先）／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
+- **Google / YouTube**：本機 OAuth 登入狀態、一點登入、合併成果物挑檔與字幕、標題簡介編輯、直接上傳 YouTube（見「Google 登入與 YouTube 上傳」）。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
 - **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
@@ -80,6 +81,7 @@ npm test
 | `useMock` | `true` 時使用 Mock 生成；`false`（目前設定）時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `editorStatePath` | 選填。編輯器全域狀態（我的最愛）檔案路徑，預設 `editor-state.json`（相對於 editor 套件目錄）。 |
+| `auth.*` | 選填。`clientSecretPath`（預設讀取專案內的 `client_secret_*.json`）、`tokenPath`（預設 `google-token.json`）、`redirectUri`（OAuth callback）、`scopes`（YouTube 權限範圍）。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
 | `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
@@ -196,6 +198,46 @@ test_story9/
 - 寫入使用原子寫入；檔案不存在視為空狀態，內容損毀會先備份成 `.corrupt-*.bak`。失效的 key 不會被自動清除，專案搬回來後仍保留收藏。
 - `setProjectFavorite(projectKey, favorite)` 會驗證 `projectKey` 格式（但不要求專案檔目前存在），重複設定同一狀態不會改檔。
 
+### Google 登入與 YouTube 上傳
+
+**後台要先登錄的 OAuth callback URL（請完全相符）：**
+
+```
+http://localhost:4000/auth/google/callback
+```
+
+若你改了 `port` 或 `host`，可用 `config.auth.redirectUri` 覆寫；重新啟動後以 `/auth/google/status` 回傳的 `redirectUri` 為準。OAuth 用戶端設定直接讀取專案內的 `client_secret_36532962877-....apps.googleusercontent.com.json`（`web.client_id` / `client_secret` / `token_uri`）。
+
+要求的 scope：
+
+- `openid` / `email` / `profile`：識別登入帳號。
+- `https://www.googleapis.com/auth/youtube.upload`：上傳影片。
+- `https://www.googleapis.com/auth/youtube`：建立／管理播放清單、修改影片標題與簡介。
+- `https://www.googleapis.com/auth/youtube.readonly`：查詢播放清單。
+
+授權流程用 `access_type=offline` + `prompt=consent`，換到的 token 會以原子寫入存到 `google-token.json`（已在 `.gitignore`）。每次登入前會檢查 access token 是否存在與是否過期（提前 60 秒視為過期）：
+
+- 未登入或已過期 → 按「登入 Google」會產生新的授權 URL 並開啟視窗；callback 完成後自動更新畫面。
+- 已登入 → 顯示到期時間、隱藏登入並出現「登出」與專案頁的「上傳 YT」按鈕。
+- **不過期自動續期**：過期就重新走 OAuth（仍會保存 refresh token 以備未來使用）。
+
+HTTP 端點：
+
+| 端點 | 說明 |
+| --- | --- |
+| `GET /auth/google/start` | 回傳 OAuth 授權 URL，並設定一次性 CSRF state cookie。 |
+| `GET /auth/google/callback` | 驗證 state、用授權碼換 token，顯示結果並通知開啟它的編輯器視窗。 |
+| `GET /auth/google/status` | 回傳 `{ authenticated, expired, expiresAt, scope, redirectUri }`。 |
+| `POST /auth/google/logout` | 刪除本機 token。 |
+| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description }`。 |
+
+UI 流程：
+
+- 左下角顯示 Google 登入狀態與登入／登出按鈕。
+- 登入後，每個專案頁面的「合併成果物／YouTube 上傳」區塊會列出 `output/<劇本檔名>/final_*.mp4` 與 `final_*.zh-Hant.srt`（也可用 GraphQL `projectArtifacts` 查詢）。
+- 可挑選一支影片、選配字幕、編輯 YouTube 標題與簡介後上傳。影片以 **private** 權限上傳，字幕會從 SRT 轉為 TimedText XML 後以 `captions.insert` 一併上傳；成功後顯示影片連結。
+- 檔案路徑僅限該專案的 `output/<劇本檔名>/`，上傳前會再次檢查登入狀態；過期會要求重新登入。
+
 ### 就地編輯 prompt / duration
 
 `updateReference` / `updateShot` 直接改寫**劇本 JSON**（不是 metadata）：
@@ -270,6 +312,16 @@ query {
 query {
   projectRawJson(key: "test_story5/story.json") {
     key fileName byteSize updatedAt content
+  }
+}
+```
+
+```graphql
+# 合併成果物（供 YouTube 上傳頁勾選）
+query {
+  projectArtifacts(projectKey: "test_story5/story.json") {
+    videos { name url size updatedAt }
+    subtitles { name url size updatedAt }
   }
 }
 ```
@@ -456,6 +508,9 @@ novel-to-video-editor/
 │   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
 │   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration / raw
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
+│   ├── googleAuth.mjs            # Google OAuth URL、token 讀寫與效期檢查
+│   ├── youtubeService.mjs        # videos.insert 上傳與 SRT → TimedText XML
+│   ├── artifactService.mjs       # 合併成果物（final_* 影片／字幕）列表
 │   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝
 │   ├── staticServer.mjs          # /assets 串流（支援 Range / HEAD）
