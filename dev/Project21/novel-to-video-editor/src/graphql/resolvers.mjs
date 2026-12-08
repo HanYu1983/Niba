@@ -8,7 +8,12 @@ import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
 import { generateAllRefImages } from '../generators/refBatchGenerator.mjs';
-import { generateShotVideo as realGenerateShotVideo } from '../generators/videoGenerator.mjs';
+import {
+  generateShotVideo as realGenerateShotVideo,
+  submitShotVideo,
+  downloadVideoJobs,
+} from '../generators/videoGenerator.mjs';
+import { readVideoStatus } from '../videoJobService.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
@@ -78,7 +83,7 @@ function findShot(project, shotId) {
   return shot;
 }
 
-export function createResolvers(config) {
+export function createResolvers(config, videoJobs = null) {
   return {
     Query: {
       projects: safe(async () => {
@@ -122,6 +127,8 @@ export function createResolvers(config) {
         const project = await loadProject(config, projectKey);
         return listMergedArtifacts(config, project);
       }),
+
+      videoBatchStatus: safe(async (_parent, { projectKey }) => readVideoStatus(config, projectKey)),
     },
 
     Mutation: {
@@ -239,6 +246,100 @@ export function createResolvers(config) {
           generatedUrl: buildAssetUrl(config, project, 'video', shotId, generated.fileName),
           assets: detail.assets,
           metadata: detail.data.metadata,
+        };
+      }),
+
+      submitVideoBatch: safe(async (_parent, { projectKey, shotIds }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await readMetadata(project);
+        const ignored = new Set(metadata.ignoredVideos || []);
+        const requested = Array.isArray(shotIds) ? new Set(shotIds.map(String)) : null;
+        const targets = project.data.shots.filter((shot) => (
+          !ignored.has(shot.id) && (!requested || requested.has(shot.id))
+        ));
+
+        const items = [];
+        for (const shot of targets) {
+          try {
+            if (config.useMock) {
+              await generateMockShotVideo({ project, shot, config });
+              items.push({ shotId: shot.id, promptId: null, seed: null, status: 'ready', error: null });
+              continue;
+            }
+
+            const references = config.generation.video.mode === 'r2v'
+              ? await resolveShotReferences(project, shot, metadata)
+              : [];
+            const missing = references.filter((item) => item.missing);
+            if (missing.length) {
+              const detail = missing.map((item) => `${item.refId}（資料夾內沒有可用圖片）`).join('、');
+              throw new Error(`分鏡 ${shot.id} 缺少參考圖：${detail}`);
+            }
+            const submitted = await submitShotVideo({ project, shot, references, config });
+            items.push({
+              shotId: shot.id,
+              promptId: submitted.promptId,
+              seed: submitted.seed,
+              status: submitted.promptId ? 'queued' : 'failed',
+              error: submitted.promptId ? null : (submitted.job?.error || 'ComfyUI 未接受工作'),
+            });
+          } catch (error) {
+            items.push({ shotId: shot.id, promptId: null, seed: null, status: 'failed', error: error.message || String(error) });
+          }
+        }
+
+        if (videoJobs && !config.useMock && items.some((item) => item.status === 'queued')) {
+          await videoJobs.markActive(project.key);
+        }
+        const submitted = items.filter((item) => item.status === 'queued' || item.status === 'ready').length;
+        const failed = items.length - submitted;
+        return {
+          success: items.length > 0 && failed === 0,
+          projectKey: project.key,
+          message: failed
+            ? `已投稿 ${submitted} 個分鏡，${failed} 個失敗`
+            : `已投稿 ${submitted} 個分鏡，背景將自動下載結果`,
+          submitted,
+          failed,
+          items,
+        };
+      }),
+
+      downloadAllVideos: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        if (config.useMock) {
+          for (const shot of project.data.shots) {
+            await generateMockShotVideo({ project, shot, config });
+          }
+          return {
+            success: true,
+            projectKey: project.key,
+            message: `已強制產生 ${project.data.shots.length} 個 Mock 影片`,
+            downloaded: project.data.shots.length,
+            pending: 0,
+            failed: 0,
+          };
+        }
+
+        const jobsFile = path.join(project.videoDir, 'render_jobs.json');
+        if (!(await pathExists(jobsFile))) {
+          throw new GraphQLError('尚無 render_jobs.json，請先投稿分鏡');
+        }
+        const result = await downloadVideoJobs({ project, config, wait: false, allowNonZero: true });
+        if (videoJobs) await videoJobs.markActive(project.key);
+        const summary = result.summary || {};
+        const downloaded = Number(summary.downloaded) || 0;
+        const pending = Array.isArray(summary.pending) ? summary.pending.length : 0;
+        const failed = Array.isArray(summary.failed) ? summary.failed.length : 0;
+        return {
+          success: failed === 0,
+          projectKey: project.key,
+          message: failed
+            ? `強制下載完成：${downloaded} 個成功，${pending} 個待處理，${failed} 個失敗`
+            : `強制下載完成：${downloaded} 個成功，${pending} 個待處理`,
+          downloaded,
+          pending,
+          failed,
         };
       }),
 

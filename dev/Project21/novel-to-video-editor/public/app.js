@@ -91,6 +91,32 @@ const M_GENERATE_REF = `
   }
 `;
 
+const M_SUBMIT_VIDEO_BATCH = `
+  mutation SubmitVideoBatch($projectKey: ID!) {
+    submitVideoBatch(projectKey: $projectKey) {
+      success projectKey message submitted failed
+      items { shotId promptId seed status error }
+    }
+  }
+`;
+
+const M_DOWNLOAD_ALL_VIDEOS = `
+  mutation DownloadAllVideos($projectKey: ID!) {
+    downloadAllVideos(projectKey: $projectKey) {
+      success projectKey message downloaded pending failed
+    }
+  }
+`;
+
+const Q_VIDEO_STATUS = `
+  query VideoBatchStatus($projectKey: ID!) {
+    videoBatchStatus(projectKey: $projectKey) {
+      projectKey readyCount pendingCount failedCount jobsUpdatedAt
+      shots { shotId status promptId fileName error }
+    }
+  }
+`;
+
 const M_GENERATE_ALL_REFS = `
   mutation GenerateAllRefs($projectKey: ID!) {
     generateAllRefs(projectKey: $projectKey) {
@@ -390,15 +416,21 @@ function renderBatchBanner(batch) {
   const title = running
     ? (batch.toolMode
       ? `正在透過工具批次生成全部${label}（1 次呼叫）`
-      : `正在生成${label}：${batch.processed + 1} / ${batch.total}`)
+      : batch.asyncMode
+        ? `背景下載分鏡：${batch.processed} / ${batch.total}`
+        : `正在生成${label}：${batch.processed + 1} / ${batch.total}`)
     : batch.failed.length
       ? `批次結束：成功 ${batch.ok} 個，失敗 ${batch.failed.length} 個`
-      : `批次完成：${batch.ok} 個${label}已生成`;
+      : batch.asyncMode
+        ? `背景下載完成：${batch.ok} 個分鏡已生成`
+        : `批次完成：${batch.ok} 個${label}已生成`;
 
   const detail = running
     ? (batch.toolMode
       ? `一次呼叫 workspace/tools/generate_refs_from_json.mjs 處理 ${batch.total} 個 ref，完成前請勿關閉頁面。`
-      : `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`)
+      : batch.asyncMode
+        ? `已投稿至 ComfyUI，背景服務會自動下載；可關閉或重整頁面，回來會自動恢復進度。${batch.message ? ` ${batch.message}` : ''}`
+        : `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`)
     : batch.stopRequested
       ? `已停止，尚有 ${batch.total - batch.processed} 個未處理。`
       : '工具會自動使用最新版本；metadata 只在手動點選版本時寫入。';
@@ -423,7 +455,9 @@ function renderBatchBanner(batch) {
         ${running
           ? (batch.toolMode
             ? '<span class="batch-note">工具批次無法中斷</span>'
-            : `<button type="button" class="btn ghost" data-action="stop-batch" ${batch.stopRequested ? 'disabled' : ''}>${batch.stopRequested ? '停止中…' : '停止批次'}</button>`)
+            : batch.asyncMode
+              ? '<button type="button" class="btn ghost" data-action="stop-batch">停止追蹤</button>'
+              : `<button type="button" class="btn ghost" data-action="stop-batch" ${batch.stopRequested ? 'disabled' : ''}>${batch.stopRequested ? '停止中…' : '停止批次'}</button>`)
           : '<button type="button" class="btn ghost" data-action="dismiss-batch">關閉</button>'}
       </div>
     </section>
@@ -784,7 +818,7 @@ function renderProject() {
   const refBatch = state.batch?.kind === 'ref' ? state.batch : null;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
   const refBatchLabel = refBatch && !refBatch.finished ? '工具批次生成中…' : '生成全部';
-  const shotBatchLabel = shotBatch && !shotBatch.finished ? `生成中 ${shotBatch.processed + 1}/${shotBatch.total}` : '生成全部';
+  const shotBatchLabel = shotBatch && !shotBatch.finished ? `下載中 ${shotBatch.processed}/${shotBatch.total}` : '生成全部';
 
   const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
   const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
@@ -849,7 +883,12 @@ function renderProject() {
         <span class="count">${data.shots.length}</span>
         <button type="button" class="btn ghost mini" data-action="generate-all-shots"
           ${batchBusy || !data.shots.length ? 'disabled' : ''}
-          title="依 shots 順序逐一生成所有未忽略分鏡的影片">${esc(shotBatchLabel)}</button>
+          title="投稿所有未忽略分鏡，背景服務自動下載結果">${esc(shotBatchLabel)}</button>
+        <button type="button" class="btn ghost mini" data-action="download-all-videos"
+          ${batchBusy || isBusy('video:download-all') || !data.shots.length ? 'disabled' : ''}
+          title="對 render_jobs.json 內所有分鏡重跑一次下載，忽略既有檔案與先前失敗紀錄">
+          ${isBusy('video:download-all') ? '下載中…' : '強制下載全部影片'}
+        </button>
         <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
       </div>
       <div class="card-grid">
@@ -900,6 +939,7 @@ async function openProject(key) {
     state.project = data.project;
     state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
     renderProject();
+    await maybeResumeVideoBatch();
   } catch (error) {
     state.project = null;
     renderEmptyState('載入失敗', error.message);
@@ -1099,20 +1139,23 @@ async function startBatch(kind) {
 
   const label = BATCH_LABELS[kind];
   const toolMode = kind === 'ref';
+  const asyncMode = kind === 'shot';
   const skipped = kind === 'shot' ? state.project.data.shots.length - ids.length : 0;
   const note = skipped ? `\n另有 ${skipped} 個分鏡已勾選「忽略合併」，這次會跳過。` : '';
   const confirmed = window.confirm(
     toolMode
       ? `要一次呼叫 workspace 工具生成全部 ${ids.length} 個參考圖嗎？\n\n${state.project.key}\n\n`
         + '工具會不分批次一次處理所有 references，完成前請勿關閉頁面。'
-      : `要依序生成全部 ${ids.length} 個${label}嗎？\n\n${state.project.key}${note}\n\n`
-        + '真實模式會逐一呼叫 workspace/tools，可能花費較長時間；每完成一筆就會更新畫面。',
+      : `要投稿全部 ${ids.length} 個分鏡嗎？\n\n${state.project.key}${note}\n\n`
+        + '投稿後立即返回，背景服務會自動下載結果；期間可以關閉或重整頁面，回到本頁會自動繼續顯示進度。',
   );
   if (!confirmed) return;
 
   const batch = {
     kind,
     toolMode,
+    asyncMode,
+    targetIds: ids,
     total: ids.length,
     processed: 0,
     ok: 0,
@@ -1120,57 +1163,146 @@ async function startBatch(kind) {
     failed: [],
     stopRequested: false,
     finished: false,
+    pollTimer: null,
   };
   state.batch = batch;
 
   renderProject();
 
-  // 參考圖走工具原生批次（一次呼叫，不帶 --id）；分鏡仍逐筆呼叫。
+  // 參考圖走工具原生批次；分鏡先快速投稿，再由背景下載 + 狀態輪詢。
   if (toolMode) {
     await runRefToolBatch(batch);
     return;
   }
+  await runVideoSubmitBatch(batch);
+}
 
-  const mutation = M_GENERATE_VIDEO;
-  const variableKey = 'shotId';
-  const resultKey = 'generateShotVideo';
-  const busyPrefix = 'video';
-
-  for (const id of ids) {
-    if (batch.stopRequested) break;
-    batch.currentId = id;
-    state.busy.add(`${busyPrefix}:${id}`);
+/** 分鏡：先投稿（不等待），再進入狀態輪詢。 */
+async function runVideoSubmitBatch(batch) {
+  state.busy.add('video:submit');
+  renderProject();
+  try {
+    const data = await gql(M_SUBMIT_VIDEO_BATCH, {
+      projectKey: state.project.key,
+      shotIds: batch.targetIds,
+    });
+    const result = data?.submitVideoBatch;
+    if (!result) throw new Error('投稿沒有回傳結果');
+    batch.failed = (result.items || [])
+      .filter((item) => item.status === 'failed')
+      .map((item) => ({ id: item.shotId, message: item.error || '投稿失敗' }));
+    batch.ok = 0;
+    batch.processed = batch.failed.length;
+    if (result.message) batch.message = result.message;
+    if (!batch.failed.length) showToast(result.message || `已投稿 ${result.submitted} 個分鏡`, 'ok');
+    else showToast(result.message || `投稿失敗 ${result.failed} 個`, 'error');
+  } catch (error) {
+    batch.failed = [{ id: state.project.key, message: error.message || String(error) }];
+    batch.processed = batch.total;
+  } finally {
+    state.busy.delete('video:submit');
     renderProject();
-
-    try {
-      const data = await gql(mutation, { projectKey: state.project.key, [variableKey]: id });
-      const result = data?.[resultKey];
-      if (!result?.success) throw new Error(result?.message || '生成器回報失敗');
-      batch.ok += 1;
-    } catch (error) {
-      batch.failed.push({ id, message: error.message || String(error) });
-    } finally {
-      batch.processed += 1;
-      state.busy.delete(`${busyPrefix}:${id}`);
-    }
-
-    // 逐筆重載，讓新版本與自動選用結果即時反映在卡片上。
-    try {
-      await refreshProject();
-    } catch {
-      // 單筆刷新失敗不中斷後續生成。
-    }
   }
+  await pollVideoStatus(batch);
+}
 
+/** 每 5 秒查一次背景下載狀態；完成或失敗數到達總數就收尾。 */
+async function pollVideoStatus(batch) {
+  if (!state.key || batch.finished || batch.stopRequested) return;
+  try {
+    const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key });
+    const status = data?.videoBatchStatus;
+    if (!status) throw new Error('查不到影片批次狀態');
+    const byId = new Map(status.shots.map((item) => [item.shotId, item]));
+    const ready = batch.targetIds.filter((id) => byId.get(id)?.status === 'ready').length;
+    const failures = batch.targetIds
+      .filter((id) => byId.get(id)?.status === 'failed')
+      .map((id) => ({ id, message: byId.get(id)?.error || '背景下載失敗' }));
+    const changed = ready !== batch.ok || failures.length !== batch.failed.length;
+    batch.ok = ready;
+    batch.failed = failures;
+    batch.processed = ready + failures.length;
+    if (changed) {
+      try {
+        await refreshProject({ keepMerge: true });
+      } catch {
+        // 狀態已更新，刷新失敗不中斷輪詢。
+      }
+    }
+    if (batch.processed >= batch.total) {
+      finishVideoBatch(batch);
+      return;
+    }
+  } catch (error) {
+    batch.lastError = error.message || String(error);
+  }
+  if (!batch.finished) {
+    batch.pollTimer = setTimeout(() => pollVideoStatus(batch), 5000);
+  }
+}
+
+/** 強制重抓所有已投稿分鏡；用于背景漏抓或先前回報失敗的情況。 */
+async function forceDownloadAllVideos() {
+  if (!state.project || isBusy('video:download-all')) return;
+  state.busy.add('video:download-all');
+  renderProject();
+  try {
+    const data = await gql(M_DOWNLOAD_ALL_VIDEOS, { projectKey: state.project.key });
+    const result = data?.downloadAllVideos;
+    if (!result) throw new Error('強制下載沒有回傳結果');
+    showToast(result.message || '強制下載完成', result.failed ? 'error' : 'ok');
+    await refreshProject({ keepMerge: true });
+    await maybeResumeVideoBatch();
+  } catch (error) {
+    showToast(error.message || String(error), 'error');
+  } finally {
+    state.busy.delete('video:download-all');
+    renderProject();
+  }
+}
+
+function finishVideoBatch(batch) {
+  clearTimeout(batch.pollTimer);
+  batch.pollTimer = null;
   batch.currentId = null;
   batch.finished = true;
   renderProject();
-
-  const remaining = batch.total - batch.processed;
-  const parts = [`成功 ${batch.ok} 個`];
+  const parts = [`完成 ${batch.ok} 個`];
   if (batch.failed.length) parts.push(`失敗 ${batch.failed.length} 個`);
-  if (remaining) parts.push(`未處理 ${remaining} 個`);
-  showToast(`${label}批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+  showToast(`分鏡批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+}
+
+/** 頁面載入／切換專案時，若還有 pending 的投稿就恢復追蹤。 */
+async function maybeResumeVideoBatch() {
+  if (!state.key) return;
+  try {
+    const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key });
+    const status = data?.videoBatchStatus;
+    const ids = (status?.shots || [])
+      .filter((item) => item.status === 'queued' || item.status === 'running')
+      .map((item) => item.shotId);
+    if (!ids.length) return;
+    const batch = {
+      kind: 'shot',
+      toolMode: false,
+      asyncMode: true,
+      targetIds: ids,
+      total: ids.length,
+      processed: 0,
+      ok: 0,
+      failed: [],
+      stopRequested: false,
+      finished: false,
+      pollTimer: null,
+      resumed: true,
+      message: '已從服務端恢復投稿進度',
+    };
+    state.batch = batch;
+    renderProject();
+    await pollVideoStatus(batch);
+  } catch {
+    // 恢復失敗不影響一般操作。
+  }
 }
 
 /** 參考圖：一次呼叫 generateAllRefs mutation，由 workspace 工具批次處理全部 refs。 */
@@ -1207,6 +1339,15 @@ async function runRefToolBatch(batch) {
 
 function stopBatch() {
   if (!state.batch || state.batch.finished) return;
+  if (state.batch.asyncMode) {
+    clearTimeout(state.batch.pollTimer);
+    state.batch.pollTimer = null;
+    state.batch.stopRequested = true;
+    state.batch.finished = true;
+    renderProject();
+    showToast('已停止追蹤；背景下載仍會繼續，稍後按「重新載入」即可看到結果。');
+    return;
+  }
   state.batch.stopRequested = true;
   renderProject();
 }
@@ -1466,8 +1607,10 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'generate-video') generateAsset('video', id);
   else if (action === 'generate-all-refs') startBatch('ref');
   else if (action === 'generate-all-shots') startBatch('shot');
+  else if (action === 'download-all-videos') forceDownloadAllVideos();
   else if (action === 'stop-batch') stopBatch();
   else if (action === 'dismiss-batch') {
+    if (state.batch?.pollTimer) clearTimeout(state.batch.pollTimer);
     state.batch = null;
     renderProject();
   }

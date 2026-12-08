@@ -64,7 +64,7 @@ npm test
     "video": {
       "mode": "r2v", "seed": 100, "seedStep": 1,
       "width": 416, "height": 736, "turbo": false, "force": true,
-      "submitTimeoutSec": 900, "downloadTimeoutSec": 3600
+      "submitTimeoutSec": 900, "downloadTimeoutSec": 3600, "downloadPollSec": 15
     },
     "durations": { "rate": 5, "minDuration": 2 }
   },
@@ -257,9 +257,12 @@ UI 流程：
 UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
 
 - **參考圖**：改为**一次呼叫** `generateAllRefs` mutation → `workspace/tools/generate_refs_from_json.mjs` **不帶 `--id`**，由工具一次走完整個 `references[]`（少量 process/queue 往返）。完成後一次刷新畫面；失敗的 ref 與原因列在進度橫幅。工具批次無法中斷，完成前請勿關閉頁面。
-- **分鏡**：前端**依序列**呼叫既有的 `generateShotVideo`，每完成一筆就刷新畫面並顯示進度條；可「停止批次」，會在目前這一筆完成後結束。
-- 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡會記為失敗，不影響其他分鏡。
+- **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
+- 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
+- 單張卡片上的「生成影片」仍舊投稿後等待下載完成，適合只想產生一支分鏡的情況。
+- 服務重啟時 `videoJobService` 會掃描所有專案的 `render_jobs.json`，自動恢復尚未完成的背景下載；`prompt_id` 與 ComfyUI 連線資訊都在該檔中。
+- 分鏡區塊另有「強制下載全部影片」按鈕 → `downloadAllVideos`：對 `render_jobs.json` 內所有 job 重跑一次 `--no-wait --force`，用來處理 ComfyUI 已算完但先前被標為失敗、或檔案被誤刪的情況。若 ComfyUI 已清除 history/輸出檔，仍需重新投稿生成。
 - 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
 
 ### 直接編輯／下載劇本 Raw JSON
@@ -355,6 +358,29 @@ mutation {
   generateAllRefs(projectKey: "test_story5/story.json") {
     success message generatedCount failedCount
     items { id fileName error }
+  }
+}
+
+# 批次投稿分鏡（不等待生成完成）
+mutation SubmitVideoBatch($projectKey: ID!) {
+  submitVideoBatch(projectKey: $projectKey) {
+    success projectKey message submitted failed
+    items { shotId promptId seed status error }
+  }
+}
+
+# 強制重抓所有已投稿影片（忽略既有檔案與先前失敗紀錄）
+mutation DownloadAllVideos($projectKey: ID!) {
+  downloadAllVideos(projectKey: $projectKey) {
+    success projectKey message downloaded pending failed
+  }
+}
+
+# 查詢背景下載狀態（前端每 5 秒輪詢）
+query VideoBatchStatus($projectKey: ID!) {
+  videoBatchStatus(projectKey: $projectKey) {
+    projectKey readyCount pendingCount failedCount jobsUpdatedAt
+    shots { shotId status promptId fileName error }
   }
 }
 
@@ -484,6 +510,7 @@ mutation {
 | 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --force`（**不帶 `--id`**） |
 | 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
+| 背景下載（批次） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> [--id <shotId>...] --no-wait --force` |
 | 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
 | 依台詞校正時長 | `node workspace/tools/set_durations_from_dialog.mjs --json <劇本> --rate 5 --min-duration 2` |
 
@@ -503,7 +530,7 @@ mutation {
 | `tools.nodePath` | 執行腳本的 node 執行檔，預設 `node`。 |
 | `tools.dir` | `workspace/tools` 的位置，相對 `novel-to-video-editor/`（預設 `../workspace/tools`）。 |
 | `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec`。 |
-| `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout。 |
+| `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout，以及背景下載輪詢間隔 `downloadPollSec`（秒，下限 5）。 |
 | `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
 | `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |
 
@@ -535,7 +562,8 @@ novel-to-video-editor/
 │   ├── generators/
 │   │   ├── refGenerator.mjs      # 真實生圖單張（generate_refs_from_json --id）
 │   │   ├── refBatchGenerator.mjs # 真實生圖全部（一次呼叫，不帶 --id）
-│   │   ├── videoGenerator.mjs    # 真實 R2V（投稿 + 下載，含參考圖暫存）
+│   │   ├── videoGenerator.mjs    # 投稿 / 下載拆分，含參考圖暫存
+│   ├── videoJobService.mjs       # 背景下載服務 + videoBatchStatus 狀態組合
 │   │   ├── toolMerge.mjs         # 真實合併（叫用 concat_videos_from_report + 字幕）
 │   │   └── videoMerger.mjs       # 內建 ffmpeg 合併（無損 → 重編碼 → filter fallback）
 │   └── lib/
@@ -560,7 +588,7 @@ novel-to-video-editor/
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
-- 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」仍是前端依序呼叫單筆 mutation，可逐筆停止。兩者都不寫 metadata。
+- 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 
 ---

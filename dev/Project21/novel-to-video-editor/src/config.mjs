@@ -51,6 +51,8 @@ const DEFAULTS = {
       force: true,
       submitTimeoutSec: 900,
       downloadTimeoutSec: 3600,
+      // 背景輪詢：每隔幾秒用 --no-wait 抓一次已完成的影片。
+      downloadPollSec: 15,
     },
     durations: {
       rate: 5,

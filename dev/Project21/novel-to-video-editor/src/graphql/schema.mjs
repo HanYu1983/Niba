@@ -118,6 +118,50 @@ export const typeDefs = /* GraphQL */ `
     error: String
   }
 
+  type VideoSubmitItem {
+    shotId: ID!
+    promptId: String
+    seed: Int
+    status: String
+    error: String
+  }
+
+  type SubmitVideoBatchResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    submitted: Int!
+    failed: Int!
+    items: [VideoSubmitItem!]!
+  }
+
+  type VideoStatusItem {
+    shotId: ID!
+    "idle / queued / running / ready / failed"
+    status: String!
+    promptId: String
+    fileName: String
+    error: String
+  }
+
+  type DownloadVideosResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String!
+    downloaded: Int!
+    pending: Int!
+    failed: Int!
+  }
+
+  type VideoBatchStatus {
+    projectKey: ID!
+    shots: [VideoStatusItem!]!
+    readyCount: Int!
+    pendingCount: Int!
+    failedCount: Int!
+    jobsUpdatedAt: String
+  }
+
   type GenerateAllRefsResult {
     success: Boolean!
     projectKey: ID!
@@ -228,6 +272,9 @@ export const typeDefs = /* GraphQL */ `
 
     "列出合併後的 final_* 影片與字幕，供 YouTube 上傳頁勾選。"
     projectArtifacts(projectKey: ID!): MergedArtifacts!
+
+    "查詢批次投稿後各分鏡的下載狀態；可供前端輪詢。"
+    videoBatchStatus(projectKey: ID!): VideoBatchStatus!
   }
 
   type Mutation {
@@ -242,6 +289,12 @@ export const typeDefs = /* GraphQL */ `
 
     "生成 R2V 影片；沒有手動選用時會使用 refs/<refId> 內最新的圖，不會寫入 metadata。"
     generateShotVideo(projectKey: ID!, shotId: ID!): GenerationResult!
+
+    "批次投稿分鏡到 ComfyUI（不等待生成完成）；shotIds 省略時為全部未忽略分鏡。"
+    submitVideoBatch(projectKey: ID!, shotIds: [ID!]): SubmitVideoBatchResult!
+
+    "強制重抓 render_jobs.json 內所有影片（忽略既有檔案與先前的失敗紀錄）。"
+    downloadAllVideos(projectKey: ID!): DownloadVideosResult!
 
     "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
     selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!

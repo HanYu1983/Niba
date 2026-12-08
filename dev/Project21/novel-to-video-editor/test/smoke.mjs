@@ -625,6 +625,136 @@ async function main() {
     assert(batchDetail.data.metadata.selectedRefs.length === 0, '批次生成也不應寫入 metadata');
     checks.push('generateAllRefs 一次生成全部參考圖');
 
+    // 23. Mock 模式：批次投稿立即完成，狀態查詢反映已下載
+    const mockSubmit = (await queryOk(`mutation($k: ID!, $ids: [ID!]) {
+      submitVideoBatch(projectKey: $k, shotIds: $ids) {
+        success projectKey message submitted failed items { shotId status error }
+      }
+    }`, { k: 'demo/story.json', ids: ['shot_01', 'shot_02'] })).submitVideoBatch;
+    assert(mockSubmit.success && mockSubmit.submitted === 2 && mockSubmit.failed === 0,
+      `Mock 投稿應立即完成，實際：${mockSubmit.message}`);
+    assert(mockSubmit.items.every((item) => item.status === 'ready'), 'Mock 投稿結果應為 ready');
+    const mockStatus = (await queryOk(`query($k: ID!) {
+      videoBatchStatus(projectKey: $k) {
+        projectKey readyCount pendingCount failedCount
+        shots { shotId status fileName }
+      }
+    }`, { k: 'demo/story.json' })).videoBatchStatus;
+    assert(mockStatus.readyCount >= 2 && mockStatus.pendingCount === 0, 'Mock 狀態查詢應顯示已 ready 且無 pending');
+    checks.push('submitVideoBatch / videoBatchStatus（Mock）');
+
+    // 24. 真實模式：投稿快速回傳、背景下載後狀態轉為 ready（假工具，不碰 ComfyUI）
+    const asyncDir = path.join(tempRoot, 'async');
+    const asyncTools = path.join(tempRoot, 'async-tools');
+    await fs.mkdir(asyncDir, { recursive: true });
+    await fs.mkdir(asyncTools, { recursive: true });
+    await fs.writeFile(path.join(asyncDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+    for (const reference of STORY.references) {
+      const refDir = path.join(asyncDir, 'output', 'story', 'refs', reference.id);
+      await fs.mkdir(refDir, { recursive: true });
+      await fs.writeFile(path.join(refDir, 'plate.png'), 'fake-image');
+    }
+    const submitArgsLog = path.join(tempRoot, 'submit-args.json');
+    const downloadArgsLog = path.join(tempRoot, 'download-args.json');
+    await fs.writeFile(path.join(asyncTools, 'generate_videos_from_json.mjs'), `
+import fs from 'node:fs';
+const a = process.argv.slice(2);
+const log = ${JSON.stringify(submitArgsLog)};
+const all = fs.existsSync(log) ? JSON.parse(fs.readFileSync(log, 'utf8')) : [];
+all.push(a);
+fs.writeFileSync(log, JSON.stringify(all));
+const get = (k) => a[a.indexOf(k) + 1];
+const out = get('--output');
+const id = get('--id');
+const file = out + '/render_jobs.json';
+fs.mkdirSync(out, { recursive: true });
+let info = { version: 1, shots: [] };
+if (fs.existsSync(file)) info = JSON.parse(fs.readFileSync(file, 'utf8'));
+info.submitted_at = new Date().toISOString();
+const at = info.shots.findIndex((s) => s.id === id);
+const entry = { id, status: 'queued', prompt_id: 'prompt_' + id };
+if (at >= 0) info.shots[at] = entry; else info.shots.push(entry);
+fs.writeFileSync(file, JSON.stringify(info, null, 2));
+console.log(JSON.stringify({ submitted: 1, failed: [] }));
+`);
+    await fs.writeFile(path.join(asyncTools, 'download_videos_from_json.mjs'), `
+import fs from 'node:fs';
+const a = process.argv.slice(2);
+fs.writeFileSync(${JSON.stringify(downloadArgsLog)}, JSON.stringify(a));
+const vals = (k) => a.reduce((r, v, i) => (v === k ? [...r, a[i + 1]] : r), []);
+const out = vals('--output')[0];
+const ids = a.includes('--id') ? vals('--id') : [];
+const info = JSON.parse(fs.readFileSync(out + '/render_jobs.json', 'utf8'));
+const targets = ids.length ? ids : info.shots.map((s) => s.id);
+const rows = [];
+for (const id of targets) {
+  const dir = out + '/' + id;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(dir + '/clip.mp4', 'fake');
+  rows.push({ id, status: 'success', files: [dir + '/clip.mp4'] });
+}
+fs.writeFileSync(out + '/download_report.json', JSON.stringify({ shots: rows, pending: [], failed: [] }, null, 2));
+console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] }));
+`);
+    let asyncInstance;
+    try {
+      asyncInstance = await startServer({
+        rootDir: tempRoot, port: 0, useMock: false,
+        tools: { dir: asyncTools },
+        generation: { video: { downloadPollSec: 5 } },
+        editorStatePath: path.join(tempRoot, 'async-state.json'),
+        auth: { tokenPath: path.join(tempRoot, 'async-token.json') },
+      }, { quiet: true });
+      const asyncGql = async (query, variables = {}) => {
+        const response = await fetch(`${asyncInstance.url}/graphql`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query, variables }),
+        });
+        const payload = await response.json();
+        if (payload.errors) throw new Error(payload.errors.map((e) => e.message).join('\n'));
+        return payload.data;
+      };
+      const submitted = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) {
+          success submitted failed items { shotId promptId status error }
+        }
+      }`, { k: 'async/story.json' })).submitVideoBatch;
+      assert(submitted.success && submitted.submitted === STORY.shots.length,
+        `投稿應快速完成，實際：${JSON.stringify(submitted)}`);
+      assert(submitted.items.every((item) => item.promptId && item.status === 'queued'),
+        '投稿結果應為 queued 且帶 promptId');
+      const before = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount readyCount shots { shotId status } }
+      }`, { k: 'async/story.json' })).videoBatchStatus;
+      assert(before.pendingCount === STORY.shots.length && before.readyCount === 0, '下載前應全部 pending');
+
+      await asyncInstance.videoJobs.sweep();
+      const after = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount readyCount failedCount shots { shotId status fileName } }
+      }`, { k: 'async/story.json' })).videoBatchStatus;
+      assert(after.readyCount === STORY.shots.length && after.pendingCount === 0 && after.failedCount === 0,
+        `背景下載後應全部 ready，實際：${JSON.stringify(after)}`);
+      const submitArgs = JSON.parse(await fs.readFile(submitArgsLog, 'utf8'));
+      assert(submitArgs.length === STORY.shots.length, '每個分鏡都應有一次投稿指令');
+      assert(submitArgs.every((args) => args.includes('--id') && args.includes('--seed')),
+        '投稿指令應帶 --id / --seed');
+      assert(submitArgs.some((args) => args.includes('--refs')), '有參考圖的分鏡應帶 --refs 暫存目錄');
+      const downloadArgs = JSON.parse(await fs.readFile(downloadArgsLog, 'utf8'));
+      assert(downloadArgs.includes('--no-wait'), '背景下載應使用 --no-wait');
+
+      // 24b. 檔案被刪掉時，強制下載應重抓回來
+      await fs.rm(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'), { force: true });
+      const forced = (await asyncGql(`mutation($k: ID!) {
+        downloadAllVideos(projectKey: $k) { success message downloaded pending failed }
+      }`, { k: 'async/story.json' })).downloadAllVideos;
+      assert(forced.success && forced.downloaded === STORY.shots.length, `強制下載應重抓全部，實際：${forced.message}`);
+      assert((await fs.stat(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'))).isFile(),
+        '被刪掉的影片應被強制下載回來');
+      checks.push('分鏡投稿 + 背景下載 + 狀態輪詢');
+    } finally {
+      if (asyncInstance) await asyncInstance.close().catch(() => {});
+    }
+
     console.log('\n✅ Smoke test 全數通過：');
     for (const check of checks) console.log(`   - ${check}`);
   } finally {

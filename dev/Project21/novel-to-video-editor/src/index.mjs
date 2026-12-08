@@ -17,6 +17,7 @@ import {
 } from './googleAuth.mjs';
 import { listCaptionTracks, uploadToYouTube } from './youtubeService.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
+import { createVideoJobService } from './videoJobService.mjs';
 import { typeDefs } from './graphql/schema.mjs';
 import { scanProjectCatalog } from './scanner.mjs';
 import { handleAssets, sendFile } from './staticServer.mjs';
@@ -82,6 +83,27 @@ mutation GenerateAllRefs($projectKey: ID!) {
   generateAllRefs(projectKey: $projectKey) {
     success projectKey message generatedCount failedCount
     items { id fileName error }
+  }
+}
+
+# 批次投稿分鏡（不等待生成），再查狀態
+mutation SubmitVideoBatch($projectKey: ID!) {
+  submitVideoBatch(projectKey: $projectKey) {
+    success projectKey message submitted failed
+    items { shotId promptId seed status error }
+  }
+}
+
+mutation DownloadAllVideos($projectKey: ID!) {
+  downloadAllVideos(projectKey: $projectKey) {
+    success projectKey message downloaded pending failed
+  }
+}
+
+query VideoBatchStatus($projectKey: ID!) {
+  videoBatchStatus(projectKey: $projectKey) {
+    projectKey readyCount pendingCount failedCount jobsUpdatedAt
+    shots { shotId status promptId fileName error }
   }
 }
 
@@ -384,7 +406,8 @@ async function handleRequest(req, res, config, yoga) {
  */
 export async function startServer(overrides = {}, { quiet = false } = {}) {
   const config = await loadConfig(overrides);
-  const resolvers = createResolvers(config);
+  const videoJobs = createVideoJobService(config, { quiet });
+  const resolvers = createResolvers(config, videoJobs);
   const schema = makeExecutableSchema({ typeDefs, resolvers });
 
   const yoga = createYoga({
@@ -421,6 +444,8 @@ export async function startServer(overrides = {}, { quiet = false } = {}) {
   const displayHost = config.host === '0.0.0.0' || config.host === '::' ? '127.0.0.1' : config.host;
   const url = `http://${displayHost}:${actualPort}`;
 
+  await videoJobs.start();
+
   if (!quiet) {
     let projectCount = 0;
     try {
@@ -440,9 +465,13 @@ export async function startServer(overrides = {}, { quiet = false } = {}) {
     server,
     config,
     url,
-    close: () => new Promise((resolve, reject) => {
-      server.close((error) => (error ? reject(error) : resolve()));
-    }),
+    videoJobs,
+    close: async () => {
+      videoJobs.stop();
+      await new Promise((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    },
   };
 }
 
