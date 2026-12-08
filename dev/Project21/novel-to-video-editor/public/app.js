@@ -73,7 +73,7 @@ const Q_PROJECT = `
           selectedRefs { targetId fileName url }
           selectedVideos { targetId fileName url }
           ignoredVideos
-          youtube { title description playlist }
+          youtube { title description playlist privacy }
         }
       }
       assets {
@@ -217,10 +217,10 @@ const M_UPDATE_RAW = `
 `;
 
 const M_UPDATE_YOUTUBE_META = `
-  mutation UpdateYoutubeMeta($projectKey: ID!, $title: String, $description: String, $playlist: String) {
-    updateYoutubeMeta(projectKey: $projectKey, title: $title, description: $description, playlist: $playlist) {
+  mutation UpdateYoutubeMeta($projectKey: ID!, $title: String, $description: String, $playlist: String, $privacy: String) {
+    updateYoutubeMeta(projectKey: $projectKey, title: $title, description: $description, playlist: $playlist, privacy: $privacy) {
       success projectKey message
-      youtube { title description playlist }
+      youtube { title description playlist privacy }
     }
   }
 `;
@@ -512,10 +512,12 @@ function renderRawPanel() {
 function youtubeFormForProject(project) {
   const yt = project?.data?.metadata?.youtube || {};
   const fallbackTitle = ((project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
+  const privacy = ['private', 'unlisted', 'public'].includes(yt.privacy) ? yt.privacy : 'private';
   return {
     title: typeof yt.title === 'string' && yt.title.trim() ? yt.title : fallbackTitle,
     description: typeof yt.description === 'string' ? yt.description : '',
     playlist: typeof yt.playlist === 'string' ? yt.playlist : '',
+    privacy,
   };
 }
 
@@ -573,12 +575,19 @@ function renderUploadPanel() {
         <label class="edit-field"><span>YouTube 標題</span><input type="text" data-role="yt-title" value="${esc(defaultTitle)}"></label>
         <label class="edit-field"><span>YouTube 簡介</span><textarea data-role="yt-description" rows="4" spellcheck="false">${esc(form.description || '')}</textarea></label>
         <label class="edit-field"><span>播放清單名稱</span><input type="text" data-role="yt-playlist" value="${esc(form.playlist || '')}" placeholder="留空則不上傳到播放清單"></label>
+        <label class="edit-field"><span>公開狀態</span>
+          <select data-role="yt-privacy">
+            <option value="private" ${form.privacy === 'private' ? 'selected' : ''}>私人（private）</option>
+            <option value="unlisted" ${form.privacy === 'unlisted' ? 'selected' : ''}>不公開（unlisted）</option>
+            <option value="public" ${form.privacy === 'public' ? 'selected' : ''}>公開（public）</option>
+          </select>
+        </label>
       </div>
       <div class="upload-actions">
         <button type="button" class="btn primary" data-action="upload-youtube" ${state.uploadBusy || !artifacts.videos.length ? 'disabled' : ''}>
           ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
         </button>
-        <span class="hint">影片以「私人」權限上傳；若填寫播放清單名稱，找不到同名清單會自動新建。標題／簡介／播放清單名稱會存入專案 metadata。</span>
+        <span class="hint">可選擇私人/不公開/公開；若填播放清單名稱，找不到同名清單會自動新建。標題／簡介／播放清單／公開狀態會存入專案 metadata。</span>
       </div>
       ${result}
     </div>

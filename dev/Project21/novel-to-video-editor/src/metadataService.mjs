@@ -6,6 +6,12 @@ import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 
 const corruptWarned = new Set();
 
+const YT_PRIVACY = new Set(['private', 'unlisted', 'public']);
+
+function normalizeYoutubePrivacy(value) {
+  return YT_PRIVACY.has(value) ? value : 'private';
+}
+
 export function emptyMetadata(projectKey) {
   return {
     projectKey,
@@ -17,6 +23,7 @@ export function emptyMetadata(projectKey) {
       title: '',
       description: '',
       playlist: '',
+      privacy: 'private',
     },
   };
 }
@@ -47,6 +54,7 @@ function normalizeMetadata(raw, projectKey) {
     if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
     if (typeof raw.youtube.description === 'string') metadata.youtube.description = raw.youtube.description;
     if (typeof raw.youtube.playlist === 'string') metadata.youtube.playlist = raw.youtube.playlist;
+    if (typeof raw.youtube.privacy === 'string') metadata.youtube.privacy = normalizeYoutubePrivacy(raw.youtube.privacy);
   }
   return metadata;
 }
@@ -93,6 +101,7 @@ export async function writeMetadata(project, metadata) {
       title: typeof youtube.title === 'string' ? youtube.title : '',
       description: typeof youtube.description === 'string' ? youtube.description : '',
       playlist: typeof youtube.playlist === 'string' ? youtube.playlist : '',
+      privacy: normalizeYoutubePrivacy(youtube.privacy),
     },
   };
   await writeFileAtomic(project.metadataPath, `${JSON.stringify(payload, null, 2)}\n`);
@@ -161,12 +170,13 @@ export async function setShotVideoIgnored(project, shotId, ignored) {
   return writeMetadata(project, metadata);
 }
 
-export async function updateYoutubeMeta(project, { title, description, playlist }) {
+export async function updateYoutubeMeta(project, { title, description, playlist, privacy }) {
   const metadata = await readMetadata(project);
   metadata.youtube = {
     title: typeof title === 'string' ? title : (metadata.youtube?.title || ''),
     description: typeof description === 'string' ? description : (metadata.youtube?.description || ''),
     playlist: typeof playlist === 'string' ? playlist : (metadata.youtube?.playlist || ''),
+    privacy: typeof privacy === 'string' ? normalizeYoutubePrivacy(privacy) : normalizeYoutubePrivacy(metadata.youtube?.privacy),
   };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
@@ -304,6 +314,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       title: metadata.youtube?.title || '',
       description: metadata.youtube?.description || '',
       playlist: metadata.youtube?.playlist || '',
+      privacy: normalizeYoutubePrivacy(metadata.youtube?.privacy),
     },
   };
 }

@@ -50,11 +50,20 @@ export function srtToTimedTextXml(srt) {
 
 /**
  * 上傳影片（含標題／簡介）與選配字幕。
- * 影片文章内容為 private，避免意外公開；上傳後可在 YouTube 後台改為公開。
+ * privacyStatus: private | unlisted | public（預設 private）。
  */
-export async function uploadToYouTube({ token, filePath, subtitlePath = null, title, description = '' }) {
+export async function uploadToYouTube({
+  token,
+  filePath,
+  subtitlePath = null,
+  title,
+  description = '',
+  privacyStatus = 'private',
+}) {
   const videoBytes = await fs.readFile(filePath);
   const videoName = path.basename(filePath);
+  const allowedPrivacy = new Set(['private', 'unlisted', 'public']);
+  const safePrivacy = allowedPrivacy.has(privacyStatus) ? privacyStatus : 'private';
   const metadata = {
     snippet: {
       title: String(title || videoName).trim() || videoName,
@@ -62,7 +71,7 @@ export async function uploadToYouTube({ token, filePath, subtitlePath = null, ti
       categoryId: '22',
     },
     status: {
-      privacyStatus: 'private',
+      privacyStatus: safePrivacy,
       selfDeclaredMadeForKids: false,
     },
   };
@@ -126,6 +135,7 @@ export async function uploadToYouTube({ token, filePath, subtitlePath = null, ti
     videoId,
     captionId,
     captionStatus,
+    privacyStatus: safePrivacy,
     url: `https://www.youtube.com/watch?v=${videoId}`,
   };
 }

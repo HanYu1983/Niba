@@ -415,9 +415,9 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateYoutubeMeta: safe(async (_parent, { projectKey, title, description, playlist }) => {
+      updateYoutubeMeta: safe(async (_parent, { projectKey, title, description, playlist, privacy }) => {
         const project = await loadProject(config, projectKey);
-        const metadata = await updateYoutubeMeta(project, { title, description, playlist });
+        const metadata = await updateYoutubeMeta(project, { title, description, playlist, privacy });
         const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         return {
           success: true,

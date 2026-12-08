@@ -29,6 +29,8 @@ export const typeDefs = /* GraphQL */ `
     title: String!
     description: String!
     playlist: String!
+    "private / unlisted / public"
+    privacy: String!
   }
 
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
@@ -328,7 +330,7 @@ export const typeDefs = /* GraphQL */ `
     updateRawJson(projectKey: ID!, content: String!): UpdateRawJsonResult!
 
     "更新專案的 YouTube 上傳預設資訊（寫入 metadata.json）。"
-    updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String): YoutubeMetaResult!
+    updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String, privacy: String): YoutubeMetaResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

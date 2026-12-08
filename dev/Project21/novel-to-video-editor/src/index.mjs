@@ -348,9 +348,11 @@ async function handleGoogleEndpoints(req, res, config, url) {
       const title = String(body.title || '').trim();
       const description = typeof body.description === 'string' ? body.description : String(body.description || '');
       const playlist = String(body.playlist || '').trim();
+      const allowedPrivacy = new Set(['private', 'unlisted', 'public']);
+      const privacy = allowedPrivacy.has(String(body.privacy || '')) ? String(body.privacy) : 'private';
 
       // 使用者要求：標題/簡介/播放清單名稱放入專案 metadata 管理（上傳時一併保存）
-      await updateYoutubeMeta(project, { title, description, playlist });
+      await updateYoutubeMeta(project, { title, description, playlist, privacy });
 
       const token = await requireValidToken(config);
       const result = await uploadToYouTube({
@@ -359,6 +361,7 @@ async function handleGoogleEndpoints(req, res, config, url) {
         subtitlePath,
         title,
         description,
+        privacyStatus: privacy,
       });
 
       let playlistResult = null;
