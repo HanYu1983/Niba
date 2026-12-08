@@ -212,14 +212,16 @@ http://localhost:4000/auth/google/callback
 
 - `openid` / `email` / `profile`：識別登入帳號。
 - `https://www.googleapis.com/auth/youtube.upload`：上傳影片。
+- `https://www.googleapis.com/auth/youtube.force-ssl`：上傳與查詢字幕軌（`captions.insert` / `captions.list` 只接受此 scope 或 `youtubepartner`）。**缺少它時影片會上傳成功，但字幕會失敗**。
 - `https://www.googleapis.com/auth/youtube`：建立／管理播放清單、修改影片標題與簡介。
 - `https://www.googleapis.com/auth/youtube.readonly`：查詢播放清單。
 
 授權流程用 `access_type=offline` + `prompt=consent`，換到的 token 會以原子寫入存到 `google-token.json`（已在 `.gitignore`）。每次登入前會檢查 access token 是否存在與是否過期（提前 60 秒視為過期）：
 
 - 未登入或已過期 → 按「登入 Google」會產生新的授權 URL 並開啟視窗；callback 完成後自動更新畫面。
-- 已登入 → 顯示到期時間、隱藏登入並出現「登出」與專案頁的「上傳 YT」按鈕。
-- **不過期自動續期**：過期就重新走 OAuth（仍會保存 refresh token 以備未來使用）。
+- 已登入但缺少上述任一 scope（例如早期 token 沒有 `youtube.force-ssl`）→ 狀態顯示「需重新授權（缺字幕權限）」，「上傳 YT」會隱藏，必須按「重新登入 Google」重新同意。
+- 已登入且 scope 完整 → 顯示到期時間、隱藏登入並出現「登出」與專案頁的「上傳 YT」按鈕。
+- **不過期自動續期**：過期就重新走 OAuth（仍會保存 refresh token 以備未來使用）。更新 scope 也必須重新走 OAuth。
 
 HTTP 端點：
 
@@ -227,16 +229,19 @@ HTTP 端點：
 | --- | --- |
 | `GET /auth/google/start` | 回傳 OAuth 授權 URL，並設定一次性 CSRF state cookie。 |
 | `GET /auth/google/callback` | 驗證 state、用授權碼換 token，顯示結果並通知開啟它的編輯器視窗。 |
-| `GET /auth/google/status` | 回傳 `{ authenticated, expired, expiresAt, scope, redirectUri }`。 |
+| `GET /auth/google/status` | 回傳 `{ authenticated, expired, scopeOk, missingScopes, expiresAt, scope, redirectUri }`。 |
 | `POST /auth/google/logout` | 刪除本機 token。 |
-| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description }`。 |
+| `GET /api/youtube/captions?videoId=...` | 查詢指定影片的字幕軌與處理狀態（`serving` / `syncing` / `failed`）。 |
+| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description }`；回傳 `captionStatus`。 |
 
 UI 流程：
 
 - 左下角顯示 Google 登入狀態與登入／登出按鈕。
 - 登入後，每個專案頁面的「合併成果物／YouTube 上傳」區塊會列出 `output/<劇本檔名>/final_*.mp4` 與 `final_*.zh-Hant.srt`（也可用 GraphQL `projectArtifacts` 查詢）。
-- 可挑選一支影片、選配字幕、編輯 YouTube 標題與簡介後上傳。影片以 **private** 權限上傳，字幕會從 SRT 轉為 TimedText XML 後以 `captions.insert` 一併上傳；成功後顯示影片連結。
-- 檔案路徑僅限該專案的 `output/<劇本檔名>/`，上傳前會再次檢查登入狀態；過期會要求重新登入。
+- 可挑選一支影片、選配字幕、編輯 YouTube 標題與簡介後上傳。影片以 **private** 權限上傳，字幕會從 SRT 轉為 TimedText XML（MIME `text/xml`）後以 `captions.insert` 一併上傳；成功後顯示影片連結與字幕處理狀態（`serving` / `syncing` / `failed`）。
+- `captions.insert` 的 `snippet` 只允許 `videoId` / `language` / `name` / `isDraft`；多傳 `type` 會被 API 以 `400 invalidMetadata` 拒絕，這也是早期字幕上傳失敗的原因之一。
+- 字幕上傳後不一定立刻可供服務，可用 `GET /api/youtube/captions?videoId=...` 查看軌道狀態與 `failureReason`；`videos.list` 的 `contentDetails.caption` 只有在字幕可用時才會變成 `true`。
+- 檔案路徑僅限該專案的 `output/<劇本檔名>/`，上傳前會再次檢查登入狀態與 scope；過期或權限不足會要求重新登入。
 
 ### 就地編輯 prompt / duration
 

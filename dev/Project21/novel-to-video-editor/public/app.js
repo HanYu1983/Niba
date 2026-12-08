@@ -241,12 +241,15 @@ function syncGoogleUi() {
   const logoutBtn = document.getElementById('google-logout');
   const google = state.google;
   if (!statusEl || !loginBtn || !logoutBtn) return;
-  statusEl.textContent = google.authenticated
-    ? `Google：已登入${google.expiresAt ? `（${shortDate(google.expiresAt)} 到期）` : ''}`
-    : (google.expired ? 'Google：已過期' : 'Google：未登入');
-  statusEl.className = `google-status ${google.authenticated ? 'ok' : google.expired ? 'warn' : ''}`;
-  loginBtn.classList.toggle('hidden', google.authenticated);
-  loginBtn.textContent = google.expired ? '重新登入 Google' : '登入 Google';
+  const needRelogin = google.authenticated && google.scopeOk === false;
+  statusEl.textContent = needRelogin
+    ? 'Google：需重新授權（缺字幕權限）'
+    : google.authenticated
+      ? `Google：已登入${google.expiresAt ? `（${shortDate(google.expiresAt)} 到期）` : ''}`
+      : (google.expired ? 'Google：已過期' : 'Google：未登入');
+  statusEl.className = `google-status ${google.authenticated ? (google.scopeOk === false ? 'warn' : 'ok') : (google.expired ? 'warn' : '')}`;
+  loginBtn.classList.toggle('hidden', google.authenticated && !needRelogin);
+  loginBtn.textContent = google.expired || needRelogin ? '重新登入 Google' : '登入 Google';
   logoutBtn.classList.toggle('hidden', !google.authenticated);
 }
 
@@ -302,6 +305,11 @@ window.addEventListener('message', async (event) => {
 
 function isBusy(key) {
   return state.busy.has(key);
+}
+
+/** 上傳按鈕的權限判斷：除了已登入，還必須具備字幕上傳所需的 scope。 */
+function googleUploadReady() {
+  return Boolean(state.google.authenticated && state.google.scopeOk !== false);
 }
 
 function isEditing(kind, id) {
@@ -444,8 +452,10 @@ function renderRawPanel() {
 
 function renderUploadPanel() {
   const artifacts = state.artifacts || { videos: [], subtitles: [] };
-  if (!state.google.authenticated) {
-    return '<div class="empty-note">請先於左下角登入 Google，才能上傳至 YouTube。</div>';
+  if (!googleUploadReady()) {
+    return `<div class="empty-note">${state.google.authenticated
+      ? 'Google 已登入但缺少 YouTube 字幕權限（youtube.force-ssl），請按左下角「重新登入 Google」後再試。'
+      : '請先於左下角登入 Google，才能上傳至 YouTube。'}</div>`;
   }
 
   const form = state.uploadForm || {};
@@ -481,7 +491,7 @@ function renderUploadPanel() {
       </label>`).join('')}`;
 
   const result = state.uploadResult
-    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}` : ''}</div>`
+    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}${state.uploadResult.captionStatus ? `（${esc(state.uploadResult.captionStatus)}）` : ''}` : ''}</div>`
     : '';
 
   return `
@@ -790,7 +800,7 @@ function renderProject() {
         <button type="button" class="btn ghost" data-action="toggle-raw" title="直接編輯／下載後台劇本 JSON">
           ${state.raw ? '關閉 Raw JSON' : 'Raw JSON'}
         </button>
-        ${state.google.authenticated ? `
+        ${googleUploadReady() ? `
           <button type="button" class="btn ghost" data-action="toggle-upload" title="查看合併成果物並上傳 YouTube">
             ${state.uploadOpen ? '收起上傳頁' : '上傳 YT'}
           </button>` : ''}
@@ -839,7 +849,7 @@ function renderProject() {
         <button type="button" class="btn ghost mini" data-action="toggle-upload">
           ${state.uploadOpen ? '收起' : '展開'}
         </button>
-        <span class="hint">${state.google.authenticated ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入 Google'}</span>
+        <span class="hint">${googleUploadReady() ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入並授權 YouTube 字幕權限'}</span>
       </div>
       ${state.uploadOpen ? renderUploadPanel() : '<div class="empty-note">合併完成後，可在此挑選 final_*.mp4 與 final_*.zh-Hant.srt 上傳到 YouTube。</div>'}
     </section>
@@ -1319,6 +1329,10 @@ function toggleUploadPanel() {
 
 async function uploadToYoutube() {
   if (!state.project || state.uploadBusy) return;
+  if (!googleUploadReady()) {
+    showToast('Google 帳號缺少 YouTube 字幕權限，請先重新登入。', 'error');
+    return;
+  }
   const panel = document.querySelector('.upload-panel');
   const videoFile = panel?.querySelector('[name="yt-video"]:checked')?.value;
   const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
@@ -1353,7 +1367,7 @@ async function uploadToYoutube() {
     if (payload.url) window.open(payload.url, '_blank', 'noopener');
     await loadGoogleStatus();
   } catch (error) {
-    if (/登入已過期|尚未登入/.test(error.message)) await loadGoogleStatus();
+    if (/登入已過期|尚未登入|請重新登入/.test(error.message)) await loadGoogleStatus();
     showToast(error.message, 'error');
   } finally {
     state.uploadBusy = false;

@@ -15,7 +15,7 @@ import {
   getAuthStatus,
   requireValidToken,
 } from './googleAuth.mjs';
-import { uploadToYouTube } from './youtubeService.mjs';
+import { listCaptionTracks, uploadToYouTube } from './youtubeService.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { typeDefs } from './graphql/schema.mjs';
 import { scanProjectCatalog } from './scanner.mjs';
@@ -270,6 +270,25 @@ async function handleGoogleEndpoints(req, res, config, url) {
     return true;
   }
 
+  if (url.pathname === '/api/youtube/captions') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    try {
+      const videoId = String(url.searchParams.get('videoId') || '');
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) throw new Error('videoId 不合法');
+      const token = await requireValidToken(config);
+      const tracks = await listCaptionTracks(token, videoId);
+      jsonResponse(res, 200, { ok: true, videoId, tracks });
+    } catch (error) {
+      const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
+      jsonResponse(res, status, { ok: false, error: error.message });
+    }
+    return true;
+  }
+
   if (url.pathname === '/api/youtube/upload') {
     if (req.method !== 'POST') {
       res.writeHead(405, { Allow: 'POST' });
@@ -304,7 +323,7 @@ async function handleGoogleEndpoints(req, res, config, url) {
       });
       jsonResponse(res, 200, { ok: true, ...result });
     } catch (error) {
-      const status = /尚未登入 Google|登入已過期/.test(error.message) ? 401 : 400;
+      const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
       jsonResponse(res, status, { ok: false, error: error.message });
     }
     return true;

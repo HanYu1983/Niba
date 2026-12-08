@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const VIDEO_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos';
 const CAPTION_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/captions';
+const CAPTION_API_URL = 'https://www.googleapis.com/youtube/v3/captions';
 
 function authHeaders(token) {
   return {
@@ -83,9 +84,10 @@ export async function uploadToYouTube({ token, filePath, subtitlePath = null, ti
   let captionId = null;
   if (subtitlePath) {
     const srt = await fs.readFile(subtitlePath, 'utf8');
+    // captions.insert 只允許 snippet.videoId / language / name / isDraft；
+    // 傳 snippet.type 會被 API 以 400 invalidMetadata 拒絕。
     const captionMeta = {
       snippet: {
-        type: 'srt',
         language: 'zh-Hant',
         name: path.basename(subtitlePath),
         videoId,
@@ -93,7 +95,7 @@ export async function uploadToYouTube({ token, filePath, subtitlePath = null, ti
     };
     const captionForm = new FormData();
     captionForm.append('metadata', new Blob([JSON.stringify(captionMeta)], { type: 'application/json' }), 'metadata.json');
-    captionForm.append('media', new Blob([srtToTimedTextXml(srt)], { type: 'application/xml' }), 'captions.xml');
+    captionForm.append('media', new Blob([srtToTimedTextXml(srt)], { type: 'text/xml' }), 'captions.xml');
     const captionResponse = await fetch(`${CAPTION_UPLOAD_URL}?uploadType=multipart&part=snippet`, {
       method: 'POST',
       headers: authHeaders(token),
@@ -107,9 +109,40 @@ export async function uploadToYouTube({ token, filePath, subtitlePath = null, ti
     captionId = captionPayload.id;
   }
 
+  // 上傳成功不代表已可供服務（可能仍在 syncing 或 failed），回傳實際狀態供 UI 顯示。
+  let captionStatus = null;
+  if (captionId) {
+    try {
+      const tracks = await listCaptionTracks(token, videoId);
+      captionStatus = tracks.find((track) => track.id === captionId)?.status || null;
+    } catch {
+      // 查詢失敗不影響上傳結果；僅省略狀態。
+    }
+  }
+
   return {
     videoId,
     captionId,
+    captionStatus,
     url: `https://www.youtube.com/watch?v=${videoId}`,
   };
+}
+
+/** 列出影片的字幕軌；需要 youtube.force-ssl scope。 */
+export async function listCaptionTracks(token, videoId) {
+  const url = `${CAPTION_API_URL}?part=snippet&videoId=${encodeURIComponent(videoId)}&maxResults=50`;
+  const response = await fetch(url, { headers: authHeaders(token) });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(`查詢字幕失敗：${payload.error?.message || response.statusText}`);
+  }
+  return (payload.items ?? []).map((item) => ({
+    id: item.id,
+    language: item.snippet?.language,
+    name: item.snippet?.name,
+    isDraft: Boolean(item.snippet?.isDraft),
+    status: item.snippet?.status,
+    failureReason: item.snippet?.failureReason || null,
+    lastUpdated: item.snippet?.lastUpdated || null,
+  }));
 }

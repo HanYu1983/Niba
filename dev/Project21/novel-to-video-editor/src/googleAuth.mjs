@@ -6,6 +6,15 @@ const STATE_TTL_MS = 10 * 60 * 1000;
 const EXPIRY_SKEW_MS = 60 * 1000;
 const pendingStates = new Map();
 
+// Google 在 token.scope 回傳完整 URL；設定檔可用 OpenID 簡寫，比對時先正規化。
+const SCOPE_ALIASES = {
+  email: 'https://www.googleapis.com/auth/userinfo.email',
+  profile: 'https://www.googleapis.com/auth/userinfo.profile',
+};
+function normalizeScope(scope) {
+  return SCOPE_ALIASES[scope] || scope;
+}
+
 function pruneStates() {
   const now = Date.now();
   for (const [state, expiresAt] of pendingStates) {
@@ -124,6 +133,8 @@ export async function getAuthStatus(config) {
     return {
       authenticated: false,
       expired: false,
+      scopeOk: false,
+      missingScopes: [],
       expiresAt: null,
       scope: null,
       redirectUri: config.auth.redirectUri,
@@ -132,13 +143,22 @@ export async function getAuthStatus(config) {
   }
   const expiresAtMs = Date.parse(token.expiresAt);
   const expired = !Number.isFinite(expiresAtMs) || Date.now() >= expiresAtMs - EXPIRY_SKEW_MS;
+  const granted = new Set(String(token.scope || '').split(/\s+/).filter(Boolean).map(normalizeScope));
+  const missingScopes = (config.auth.scopes || []).filter((scope) => !granted.has(normalizeScope(scope)));
+  const scopeOk = missingScopes.length === 0;
   return {
     authenticated: !expired,
     expired,
+    scopeOk,
+    missingScopes,
     expiresAt: Number.isFinite(expiresAtMs) ? token.expiresAt : null,
     scope: token.scope || null,
     redirectUri: config.auth.redirectUri,
-    message: expired ? 'Google 登入已過期，請重新登入' : 'Google 已登入',
+    message: expired
+      ? 'Google 登入已過期，請重新登入'
+      : scopeOk
+        ? 'Google 已登入'
+        : 'Google 已登入，但缺少 YouTube 字幕權限，請重新登入',
   };
 }
 
@@ -147,6 +167,9 @@ export async function requireValidToken(config) {
   const status = await getAuthStatus(config);
   if (!status.authenticated) {
     throw new Error(status.expired ? 'Google 登入已過期，請重新登入' : '尚未登入 Google');
+  }
+  if (!status.scopeOk) {
+    throw new Error(`Google 帳號缺少所需權限（${status.missingScopes.join('、')}），請重新登入`);
   }
   return readTokenFile(config);
 }

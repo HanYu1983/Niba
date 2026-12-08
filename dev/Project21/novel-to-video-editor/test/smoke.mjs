@@ -516,6 +516,8 @@ async function main() {
     assert(scope.includes('https://www.googleapis.com/auth/youtube.upload'), 'scope 應包含 YouTube 上傳');
     assert(scope.includes('https://www.googleapis.com/auth/youtube'), 'scope 應包含 YouTube 管理（建立播放清單／改標題簡介）');
     assert(scope.includes('https://www.googleapis.com/auth/youtube.readonly'), 'scope 應包含 YouTube 唯讀（查詢播放清單）');
+    assert(scope.includes('https://www.googleapis.com/auth/youtube.force-ssl'),
+      'scope 應包含 youtube.force-ssl，否則 captions.insert / list 會回 403');
     assert(authUrl.searchParams.get('access_type') === 'offline', '應要求 offline access 以取得 refresh token');
     assert(authUrl.searchParams.get('state'), '授權 URL 應帶 CSRF state');
     assert((startResponse.headers.get('set-cookie') || '').includes('nve_oauth_state='), 'start 應設定 state cookie');
@@ -539,14 +541,36 @@ async function main() {
     const validToken = {
       access_token: 'fake-token',
       token_type: 'Bearer',
-      scope: 'https://www.googleapis.com/auth/youtube.upload',
+      scope: 'openid email profile https://www.googleapis.com/auth/youtube.upload '
+        + 'https://www.googleapis.com/auth/youtube.force-ssl '
+        + 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.readonly',
       obtainedAt: new Date().toISOString(),
       expiresIn: 3600,
       expiresAt: new Date(Date.now() + 3600_000).toISOString(),
     };
     await fs.writeFile(googleTokenPath, `${JSON.stringify(validToken, null, 2)}\n`, 'utf8');
     const validStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
-    assert(validStatus.authenticated === true, '有效 token 應顯示已登入');
+    assert(validStatus.authenticated === true && validStatus.scopeOk === true, '有效且完整 scope 的 token 應顯示已登入');
+
+    // 20b. 有 token 但缺 force-ssl：視為需要重新授權，上傳應回 401
+    const missingScopeToken = {
+      ...validToken,
+      scope: 'https://www.googleapis.com/auth/youtube.upload',
+    };
+    await fs.writeFile(googleTokenPath, `${JSON.stringify(missingScopeToken, null, 2)}\n`, 'utf8');
+    const scopeStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
+    assert(scopeStatus.authenticated === true && scopeStatus.scopeOk === false, '缺 scope 時仍算已登入但 scopeOk 應為 false');
+    assert(scopeStatus.missingScopes.includes('https://www.googleapis.com/auth/youtube.force-ssl'),
+      '應明確列出缺少的 force-ssl scope');
+    const uploadNoScope = await fetch(`${base}/api/youtube/upload`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ projectKey: 'demo/story.json', videoFile: 'final_test.mp4' }),
+    });
+    assert(uploadNoScope.status === 401, `缺 scope 上傳應回 401，實際 ${uploadNoScope.status}`);
+    assert((await uploadNoScope.json()).error.includes('重新登入'), '缺 scope 訊息應要求重新登入');
+    checks.push('缺少字幕 scope 時要求重新授權');
+
     await fs.writeFile(googleTokenPath, `${JSON.stringify({ ...validToken, expiresAt: new Date(Date.now() - 1000).toISOString() }, null, 2)}\n`, 'utf8');
     const expiredStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
     assert(expiredStatus.authenticated === false && expiredStatus.expired === true, '過期 token 應顯示已過期');

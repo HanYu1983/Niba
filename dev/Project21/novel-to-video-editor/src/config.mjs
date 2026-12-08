@@ -22,6 +22,8 @@ const DEFAULTS = {
       'email',
       'profile',
       'https://www.googleapis.com/auth/youtube.upload',
+      // captions.insert / captions.list 只接受 youtube.force-ssl（或 youtubepartner）。
+      'https://www.googleapis.com/auth/youtube.force-ssl',
       'https://www.googleapis.com/auth/youtube',
       'https://www.googleapis.com/auth/youtube.readonly',
     ],
