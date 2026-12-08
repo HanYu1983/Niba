@@ -41,7 +41,15 @@ async function gql(query, variables = {}) {
 
 const Q_PROJECTS = `
   query Projects {
-    projects { key folderName fileName refCount shotCount }
+    projects { key folderName fileName refCount shotCount isFavorite }
+  }
+`;
+
+const M_SET_FAVORITE = `
+  mutation SetFavorite($projectKey: ID!, $favorite: Boolean!) {
+    setProjectFavorite(projectKey: $projectKey, favorite: $favorite) {
+      success projectKey isFavorite message
+    }
   }
 `;
 
@@ -348,14 +356,30 @@ function renderProjectList() {
   }
 
   projectList.innerHTML = items.map((project) => `
-    <button type="button" class="project-item ${project.key === state.key ? 'active' : ''}" data-key="${esc(project.key)}">
-      <span class="project-key">${esc(project.key)}</span>
-      <span class="project-sub">
-        <span>${project.refCount} 參考圖</span>
-        <span>${project.shotCount} 分鏡</span>
+    <div class="project-item ${project.key === state.key ? 'active' : ''}" data-key="${esc(project.key)}" role="button" tabindex="0">
+      <span class="project-main">
+        <span class="project-key">${esc(project.key)}</span>
+        <span class="project-sub">
+          <span>${project.refCount} 參考圖</span>
+          <span>${project.shotCount} 分鏡</span>
+        </span>
       </span>
-    </button>
+      <button type="button" class="fav-btn ${project.isFavorite ? 'on' : ''}" data-action="toggle-favorite" data-key="${esc(project.key)}"
+        title="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}" aria-label="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}">${project.isFavorite ? '★' : '☆'}</button>
+    </div>
   `).join('');
+}
+
+async function toggleFavorite(key) {
+  const target = state.projects.find((project) => project.key === key);
+  const favorite = !target?.isFavorite;
+  try {
+    const data = await gql(M_SET_FAVORITE, { projectKey: key, favorite });
+    showToast(data.setProjectFavorite.message || '已更新我的最愛', 'ok');
+    await loadProjects(); // 以伺服器回傳的排序為準，最愛會移到最前面
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
 }
 
 async function loadProjects() {
@@ -1099,9 +1123,24 @@ async function saveRawJson() {
 /* ---------- Events ---------- */
 
 projectList.addEventListener('click', (event) => {
-  const button = event.target.closest('.project-item');
-  if (!button) return;
-  openProject(button.dataset.key);
+  const fav = event.target.closest('[data-action="toggle-favorite"]');
+  if (fav) {
+    event.stopPropagation();
+    toggleFavorite(fav.dataset.key);
+    return;
+  }
+  const item = event.target.closest('.project-item');
+  if (!item) return;
+  openProject(item.dataset.key);
+});
+
+projectList.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  if (event.target.closest('button')) return; // 讓星標按鈕自己處理
+  const item = event.target.closest('.project-item');
+  if (!item) return;
+  event.preventDefault();
+  openProject(item.dataset.key);
 });
 
 projectView.addEventListener('click', (event) => {

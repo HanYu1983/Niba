@@ -70,6 +70,15 @@ export const typeDefs = /* GraphQL */ `
     fileName: String!
     refCount: Int!
     shotCount: Int!
+    "是否為編輯器全域 state 中標記的最愛（列表優先顯示）。"
+    isFavorite: Boolean!
+  }
+
+  type FavoriteResult {
+    success: Boolean!
+    projectKey: ID!
+    isFavorite: Boolean!
+    message: String
   }
 
   type ProjectDetail {
@@ -178,7 +187,7 @@ export const typeDefs = /* GraphQL */ `
   }
 
   type Query {
-    "列出所有符合 references / shots 格式的專案。"
+    "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）。"
     projects: [ProjectSummary!]!
 
     "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。"
@@ -189,6 +198,9 @@ export const typeDefs = /* GraphQL */ `
   }
 
   type Mutation {
+    "設定專案為我的最愛；寫入 editor-state.json，不影響劇本與其 metadata。"
+    setProjectFavorite(projectKey: ID!, favorite: Boolean!): FavoriteResult!
+
     "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
     generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!
 

@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { GraphQLError } from 'graphql';
 import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
-import { resolveAssetPath } from '../config.mjs';
+import { resolveAssetPath, resolveProjectKey } from '../config.mjs';
+import { readEditorState, setProjectFavorite as writeFavorite } from '../editorState.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
@@ -79,10 +80,20 @@ export function createResolvers(config) {
   return {
     Query: {
       projects: safe(async () => {
-        const { projects } = await scanProjectCatalog(config);
+        const [{ projects }, state] = await Promise.all([
+          scanProjectCatalog(config),
+          readEditorState(config),
+        ]);
+        const favorites = new Set(state.favorites);
         return [...projects.values()]
-          .map(projectSummary)
-          .sort((a, b) => a.key.localeCompare(b.key, 'zh-Hant'));
+          .map((project) => ({
+            ...projectSummary(project),
+            isFavorite: favorites.has(project.key),
+          }))
+          .sort((a, b) => {
+            if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
+            return a.key.localeCompare(b.key, 'zh-Hant');
+          });
       }),
 
       project: safe(async (_parent, { key }) => {
@@ -107,6 +118,20 @@ export function createResolvers(config) {
     },
 
     Mutation: {
+      setProjectFavorite: safe(async (_parent, { projectKey, favorite }) => {
+        const key = resolveProjectKey(config, projectKey).key;
+        const { state, changed } = await writeFavorite(config, key, favorite);
+        const isFavorite = state.favorites.includes(key);
+        return {
+          success: true,
+          projectKey: key,
+          isFavorite,
+          message: changed
+            ? (isFavorite ? '已加入我的最愛' : '已取消我的最愛')
+            : (isFavorite ? '原本已是我的最愛' : '原本不是我的最愛'),
+        };
+      }),
+
       generateRefImage: safe(async (_parent, { projectKey, refId }) => {
         const project = await loadProject(config, projectKey);
         const reference = findReference(project, refId);

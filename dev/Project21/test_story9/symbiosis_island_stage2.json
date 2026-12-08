@@ -379,14 +379,14 @@
     },
     {
       "id": "SHOT_SYM_031",
-      "prompt": "Medium close-up shot of a microscopic semiconductor chip glowing with intricate circuitry patterns on a screen. An off-screen male voice speaks passionately in Chinese, saying: '我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen proud male voice speaking Chinese.",
+      "prompt": "Close-up, over-the-shoulder cinematic shot in a dimly lit room at night, cool blue monitor light reflecting off a sleek mechanical keyboard. On the screen, the 'Island Hub' forum thread scrolls rapidly as a user under the handle 'ROT戰神88' posts a reply alongside a news thumbnail of a glowing 1nm semiconductor wafer. A passionate, sharp, energetic young Taiwanese male voice speaks off-screen in Chinese, saying: '我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: crisp, fast mechanical keyboard typing fading into the same passionate, sharp young Taiwanese male voice speaking Chinese off-screen.",
       "duration": 8,
       "dialog": "我們台灣國剛研發出全球最薄的 1 奈米晶片，你手上的攝影機裡就有我們的靈魂。",
       "ref_ids": []
     },
     {
       "id": "SHOT_SYM_032",
-      "prompt": "Close-up shot of a video editing application timeline showing a user clicking 'Report & Dislike' rapidly. An off-screen male voice finishes speaking in Chinese, saying: '沒有這座島，你連影片都拍不了，只能回牆上畫符。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: off-screen resolute male voice speaking Chinese followed by rapid mouse clicks.",
+      "prompt": "Tight macro close-up shot of a dark-mode browser screen showing Chad's arrogant YouTube video paused mid-frame, as the mouse cursor swiftly clicks the 'Report' and 'Dislike' icons while trending protest hashtags erupt in a side tab. The same passionate, sharp, energetic young Taiwanese male voice finishes speaking resolutely off-screen in Chinese, saying: '沒有這座島，你連影片都拍不了，只能回牆上畫符。'. Interface text only, not a subtitle. No subtitles, no captions. Audio: the same passionate, sharp young Taiwanese male voice speaking resolutely in Chinese off-screen, punctuated by sharp, decisive mouse clicks and a low digital notification thud.",
       "duration": 5,
       "dialog": "沒有這座島，你連影片都拍不了，只能回牆上畫符。",
       "ref_ids": []
@@ -983,8 +983,8 @@
     },
     {
       "id": "SHOT_SYM_0100",
-      "prompt": "Medium shot of a 70-year-old male writer sitting at a quiet seaside cafe table overlooking the ocean. His inner monologue echoes off-screen with lips remaining still in Chinese, saying: '因為在一個徹底自由的地方（ROT）寫字是享受；但在一個離威權只有一線之隔的地方（ROC）守護民主，那才是我的戰場。'. Warm sunlight illuminates his face. No subtitles, no captions. Audio: off-screen deep reflective male voice speaking Chinese with gentle ocean wave sound.",
-      "duration": 12,
+      "prompt": "Medium shot of a 70-year-old male writer sitting at a quiet seaside cafe table overlooking the ocean. His inner monologue echoes off-screen with lips remaining still in Chinese, saying: '因為在一個徹底自由的地方寫字是享受；但在一個離威權只有一線之隔的地方守護民主，那才是我的戰場。'. Warm sunlight illuminates his face. No subtitles, no captions. Audio: off-screen deep reflective male voice speaking Chinese with gentle ocean wave sound.",
+      "duration": 11,
       "dialog": "因為在一個徹底自由的地方（ROT）寫字是享受；但在一個離威權只有一線之隔的地方（ROC）守護民主，那才是我的戰場。",
       "ref_ids": [
         "ref_sujiping_airport"

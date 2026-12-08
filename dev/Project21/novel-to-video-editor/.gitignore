@@ -2,3 +2,7 @@ node_modules/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# 編輯器個人狀態（我的最愛），不進版本控制
+editor-state.json
+editor-state.json.corrupt-*.bak

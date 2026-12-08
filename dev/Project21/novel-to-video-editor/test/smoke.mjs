@@ -45,12 +45,19 @@ async function main() {
   const demoDir = path.join(tempRoot, 'demo');
   await fs.mkdir(demoDir, { recursive: true });
   await fs.writeFile(path.join(demoDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+  const zetaDir = path.join(tempRoot, 'zeta');
+  await fs.mkdir(zetaDir, { recursive: true });
+  await fs.writeFile(path.join(zetaDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+  const editorStatePath = path.join(tempRoot, 'editor-state.json');
 
   let instance;
   const checks = [];
 
   try {
-    instance = await startServer({ rootDir: tempRoot, port: 0, useMock: true }, { quiet: true });
+    instance = await startServer(
+      { rootDir: tempRoot, port: 0, useMock: true, editorStatePath },
+      { quiet: true },
+    );
     const base = instance.url;
 
     const gql = async (query, variables = {}) => {
@@ -73,7 +80,7 @@ async function main() {
       return payload.errors[0].message;
     };
 
-    const Q_PROJECTS = '{ projects { key folderName fileName refCount shotCount } }';
+    const Q_PROJECTS = '{ projects { key folderName fileName refCount shotCount isFavorite } }';
     const Q_PROJECT = `query($key: ID!) {
       project(key: $key) {
         key
@@ -95,7 +102,39 @@ async function main() {
     assert(summary, 'projects 應包含 demo/story.json');
     assert(summary.refCount === 2, `refCount 應為 2，實際 ${summary.refCount}`);
     assert(summary.shotCount === 3, `shotCount 應為 3，實際 ${summary.shotCount}`);
+    assert(projectsData.projects.every((item) => item.isFavorite === false), '初始不應有最愛');
+    assert(projectsData.projects[0].key === 'demo/story.json', '初始應按 key 排序');
     checks.push('projects 列表與計數');
+
+    // 1b. 我的最愛：寫入 editor-state.json、列表優先排序、不碰劇本檔
+    const M_FAVORITE = `mutation($k: ID!, $f: Boolean!) {
+      setProjectFavorite(projectKey: $k, favorite: $f) {
+        success projectKey isFavorite message
+      }
+    }`;
+    const favOn = (await queryOk(M_FAVORITE, { k: 'zeta/story.json', f: true })).setProjectFavorite;
+    assert(favOn.success && favOn.isFavorite, '加入最愛應回傳 isFavorite=true');
+    const savedState = JSON.parse(await fs.readFile(editorStatePath, 'utf8'));
+    assert(savedState.favorites.length === 1 && savedState.favorites[0] === 'zeta/story.json',
+      `editor-state.json 應記錄最愛 key，實際：${JSON.stringify(savedState)}`);
+    const zetaRaw = await fs.readFile(path.join(zetaDir, 'story.json'), 'utf8');
+    assert(!zetaRaw.includes('favorite'), '最愛不應寫入劇本 JSON');
+    let favoriteList = (await queryOk(Q_PROJECTS)).projects;
+    assert(favoriteList[0].key === 'zeta/story.json', '最愛應排在列表最前面');
+    assert(favoriteList.find((item) => item.key === 'zeta/story.json').isFavorite === true, '列表應標示 isFavorite');
+    const favAgain = (await queryOk(M_FAVORITE, { k: 'zeta/story.json', f: true })).setProjectFavorite;
+    assert(favAgain.message.includes('原本'), '重複加入最愛不應產生變化');
+    const favOff = (await queryOk(M_FAVORITE, { k: 'zeta/story.json', f: false })).setProjectFavorite;
+    assert(favOff.isFavorite === false, '取消最愛應回傳 isFavorite=false');
+    favoriteList = (await queryOk(Q_PROJECTS)).projects;
+    assert(favoriteList[0].key === 'demo/story.json', '取消最愛後應回復 key 排序');
+    assert(JSON.parse(await fs.readFile(editorStatePath, 'utf8')).favorites.length === 0, '取消後 editor-state 應清空最愛');
+    checks.push('editor-state 我的最愛寫入與列表優先排序');
+
+    const badFavoriteKey = await mutationError(M_FAVORITE, { k: '../escape.json', f: true });
+    assert(badFavoriteKey.includes('不合法') || badFavoriteKey.includes('格式'),
+      `無效 key 應被拒絕，實際：${badFavoriteKey}`);
+    checks.push('我的最愛拒絕無效 projectKey');
 
     // 2. 專案初始狀態
     let detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;

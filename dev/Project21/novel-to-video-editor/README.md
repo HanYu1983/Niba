@@ -2,7 +2,7 @@
 
 依照 `doc/v1.md`、`doc/v2.md`、`doc/v3.md` 的最終架構實作：
 
-- **GraphQL API**：專案列表／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
+- **GraphQL API**：專案列表（我的最愛優先）／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
 - **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
@@ -79,6 +79,7 @@ npm test
 | `staticPrefix` | 靜態資源 URL 前綴，預設 `/assets`。 |
 | `useMock` | `true` 時使用 Mock 生成；`false`（目前設定）時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
+| `editorStatePath` | 選填。編輯器全域狀態（我的最愛）檔案路徑，預設 `editor-state.json`（相對於 editor 套件目錄）。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
 | `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
@@ -178,6 +179,23 @@ test_story9/
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
 
+### 我的最愛（editor-state.json）
+
+收藏是編輯器的檢視偏好，因此**不寫進劇本 JSON，也不寫進 `<劇本>.metadata.json`**，而是存一份全域狀態：
+
+```json
+{
+  "version": 1,
+  "favorites": ["test_story9/symbiosis_island_stage2.json"]
+}
+```
+
+- 預設檔案：`novel-to-video-editor/editor-state.json`，可用 `config.editorStatePath` 改路徑（絕對路徑或相對 `packageRoot`）。已加入 `.gitignore`，不會進版本控制。
+- `projects` 查詢會依這份狀態標示 `isFavorite`，並把最愛排在列表前方，其餘按 `key` 排序；只讀一次全域檔，不需逐專案讀 metadata。
+- 對應 UI：左側專案列表每項右側的 ☆／★。點星標只切換最愛，不會開啟專案；點項目本體才開啟。
+- 寫入使用原子寫入；檔案不存在視為空狀態，內容損毀會先備份成 `.corrupt-*.bak`。失效的 key 不會被自動清除，專案搬回來後仍保留收藏。
+- `setProjectFavorite(projectKey, favorite)` 會驗證 `projectKey` 格式（但不要求專案檔目前存在），重複設定同一狀態不會改檔。
+
 ### 就地編輯 prompt / duration
 
 `updateReference` / `updateShot` 直接改寫**劇本 JSON**（不是 metadata）：
@@ -224,6 +242,7 @@ query {
     fileName
     refCount
     shotCount
+    isFavorite
   }
 }
 
@@ -260,6 +279,13 @@ query {
 ### Mutation
 
 ```graphql
+# 加入／取消我的最愛（寫入 editor-state.json，不改劇本）
+mutation {
+  setProjectFavorite(projectKey: "test_story5/story.json", favorite: true) {
+    success projectKey isFavorite message
+  }
+}
+
 # 生成參考圖（Mock 模式會建立 SVG；真實模式呼叫 refGenerator.mjs）
 mutation {
   generateRefImage(projectKey: "test_story5/story.json", refId: "ref_xin_er") {
@@ -428,7 +454,8 @@ novel-to-video-editor/
 │   ├── config.mjs                # config 載入、projectKey 解析、路徑安全
 │   ├── scanner.mjs               # 掃描／驗證劇本 JSON（含解析快取）
 │   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
-│   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration
+│   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration / raw
+│   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
 │   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝
 │   ├── staticServer.mjs          # /assets 串流（支援 Range / HEAD）

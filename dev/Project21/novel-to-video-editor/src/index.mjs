@@ -25,6 +25,13 @@ query Projects {
     fileName
     refCount
     shotCount
+    isFavorite
+  }
+}
+
+mutation SetProjectFavorite($projectKey: ID!, $favorite: Boolean!) {
+  setProjectFavorite(projectKey: $projectKey, favorite: $favorite) {
+    success projectKey isFavorite message
   }
 }
 

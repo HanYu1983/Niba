@@ -11,6 +11,8 @@ const DEFAULTS = {
   staticPrefix: '/assets',
   useMock: true,
   outputDirName: 'output',
+  // 編輯器全域狀態（我的最愛等）預設放在 editor 套件目錄，不進專案資料夾。
+  editorStatePath: 'editor-state.json',
   ffmpegPath: 'ffmpeg',
   ffprobePath: 'ffprobe',
   tools: {
@@ -146,6 +148,7 @@ export async function loadConfig(overrides = {}) {
   if (!/^[^/\\]+$/.test(outputDirName) || outputDirName === '.' || outputDirName === '..') {
     throw new Error(`config.outputDirName 不是合法資料夾名稱：${outputDirName}`);
   }
+  const editorStatePath = path.resolve(packageRoot, String(merged.editorStatePath || DEFAULTS.editorStatePath));
 
   const toolsDir = path.resolve(packageRoot, String(merged.tools.dir || DEFAULTS.tools.dir));
   const videoMode = String(merged.generation.video.mode || DEFAULTS.generation.video.mode).toLowerCase();
@@ -167,6 +170,7 @@ export async function loadConfig(overrides = {}) {
     staticPrefix,
     useMock: asBoolean(process.env.NVE_USE_MOCK, asBoolean(merged.useMock, true)),
     outputDirName,
+    editorStatePath,
     ffmpegPath: String(merged.ffmpegPath || DEFAULTS.ffmpegPath),
     ffprobePath: String(merged.ffprobePath || DEFAULTS.ffprobePath),
     toolsDir,
