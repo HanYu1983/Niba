@@ -14,6 +14,29 @@ async function readJson(file) {
   }
 }
 
+/** 投稿時間：優先用 render_jobs.json，其次讀 comfyui_mcp 的 job ledger。 */
+async function submittedAtFor(config, entry, jobsSubmittedAt = null) {
+  if (entry?.submitted_at) return Date.parse(entry.submitted_at);
+  if (jobsSubmittedAt) return Date.parse(jobsSubmittedAt);
+  if (!entry?.prompt_id) return NaN;
+  const ledger = path.join(config.workspaceDir, 'comfyui_mcp', 'jobs', `${entry.prompt_id}.json`);
+  const record = await readJson(ledger);
+  return record?.submitted_at ? Date.parse(record.submitted_at) : NaN;
+}
+
+/**
+ * 有舊版本時不能只靠「資料夾裡有影片」判斷完成：重新投稿後、新片下載前，
+ * 舊檔仍在資料夾內，會被誤判為 ready。用投稿時間比對最新檔案的 mtime。
+ */
+const READY_TIME_TOLERANCE_MS = 1000;
+
+function isFreshVideo(files, submittedMs) {
+  if (!files.length) return false;
+  // 舊 render_jobs.json 沒有 submitted_at、ledger 也查不到時，退回原本行為。
+  if (!Number.isFinite(submittedMs)) return true;
+  return files[0].mtimeMs >= submittedMs - READY_TIME_TOLERANCE_MS;
+}
+
 function errorText(value) {
   if (!value) return null;
   if (Array.isArray(value)) return value.map((item) => (item?.message || String(item))).join('；');
@@ -34,22 +57,35 @@ export async function readVideoStatus(config, projectKey) {
     ...(report?.shots || []).filter((row) => row?.status === 'failed').map((row) => row.id),
   ]);
 
+  const staleHours = Math.max(1, Number(config.generation.video.staleJobHours) || 24);
+  const staleBefore = Date.now() - staleHours * 3600 * 1000;
   const shots = [];
   for (const shot of project.data.shots) {
     const entry = (jobs?.shots || []).find((item) => item?.id === shot.id) || null;
     const row = rows.get(shot.id) || null;
     const files = await listAssetFiles(path.join(project.videoDir, shot.id), 'video');
+    const submittedMs = entry ? await submittedAtFor(config, entry, jobs?.submitted_at) : NaN;
     let status = 'idle';
-    if (files.length) status = 'ready';
+    let staleError = null;
+    if (isFreshVideo(files, submittedMs)) status = 'ready';
     else if (entry?.status === 'failed' || entry?.error || failedIds.has(shot.id)) status = 'failed';
-    else if (entry?.prompt_id) status = row?.status === 'running' ? 'running' : 'queued';
+    else if (entry?.prompt_id) {
+      if (Number.isFinite(submittedMs) && submittedMs < staleBefore) {
+        // ComfyUI history 可能已被清除；inspectJob 會退回本地 ledger 而永遠回報 queued。
+        // 這種舊工作不再背景重試，但需要讓使用者知道原因。
+        status = 'stale';
+        staleError = `投稿已超過 ${staleHours} 小時，ComfyUI 可能已清除此工作；若確定仍要抓取請按「強制下載全部影片」`;
+      } else {
+        status = row?.status === 'running' ? 'running' : 'queued';
+      }
+    }
 
     shots.push({
       shotId: shot.id,
       status,
       promptId: entry?.prompt_id || null,
       fileName: files[0]?.name || null,
-      error: errorText(entry?.error || row?.error),
+      error: errorText(entry?.error || row?.error) || staleError,
     });
   }
 

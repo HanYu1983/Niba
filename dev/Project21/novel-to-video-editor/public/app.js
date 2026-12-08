@@ -92,8 +92,8 @@ const M_GENERATE_REF = `
 `;
 
 const M_SUBMIT_VIDEO_BATCH = `
-  mutation SubmitVideoBatch($projectKey: ID!) {
-    submitVideoBatch(projectKey: $projectKey) {
+  mutation SubmitVideoBatch($projectKey: ID!, $shotIds: [ID!]) {
+    submitVideoBatch(projectKey: $projectKey, shotIds: $shotIds) {
       success projectKey message submitted failed
       items { shotId promptId seed status error }
     }
@@ -963,6 +963,11 @@ async function refreshProject({ keepMerge = false } = {}) {
 async function generateAsset(kind, id) {
   const busyKey = `${kind}:${id}`;
   if (!state.project || isBusy(busyKey)) return;
+  const realMode = state.health?.useMock === false;
+  if (kind === 'shot' && realMode && batchIsRunning()) {
+    showToast('已有影片投稿正在追蹤，請先等它結束或停止追蹤。', 'error');
+    return;
+  }
   state.busy.add(busyKey);
   renderProject();
 
@@ -970,6 +975,9 @@ async function generateAsset(kind, id) {
     if (kind === 'ref') {
       const data = await gql(M_GENERATE_REF, { projectKey: state.project.key, refId: id });
       showToast(data.generateRefImage.message || '已生成參考圖', 'ok');
+    } else if (realMode) {
+      // 真實模式：單鏡也走投稿 + 背景下載 + 狀態輪詢，不讓 HTTP 等到 ComfyUI 算完。
+      await submitSingleShotVideo(id);
     } else {
       const data = await gql(M_GENERATE_VIDEO, { projectKey: state.project.key, shotId: id });
       showToast(data.generateShotVideo.message || '已生成影片', 'ok');
@@ -1129,6 +1137,29 @@ async function mergeProject() {
 
 /* ---------- 批次生成 ---------- */
 
+/** 單鏡投稿：重用批次投稿 + 背景下載 + 狀態輪詢，只是目標只有一個分鏡。 */
+async function submitSingleShotVideo(shotId) {
+  const batch = {
+    kind: 'shot',
+    toolMode: false,
+    asyncMode: true,
+    targetIds: [shotId],
+    total: 1,
+    processed: 0,
+    ok: 0,
+    currentId: shotId,
+    failed: [],
+    submitFailed: [],
+    stopRequested: false,
+    finished: false,
+    pollTimer: null,
+    message: `已投稿 ${shotId}，背景服務將自動下載`,
+  };
+  state.batch = batch;
+  renderProject();
+  await runVideoSubmitBatch(batch);
+}
+
 async function startBatch(kind) {
   if (!state.project || batchIsRunning()) return;
   const ids = batchTargets(kind);
@@ -1161,6 +1192,7 @@ async function startBatch(kind) {
     ok: 0,
     currentId: null,
     failed: [],
+    submitFailed: [],
     stopRequested: false,
     finished: false,
     pollTimer: null,
@@ -1188,16 +1220,18 @@ async function runVideoSubmitBatch(batch) {
     });
     const result = data?.submitVideoBatch;
     if (!result) throw new Error('投稿沒有回傳結果');
-    batch.failed = (result.items || [])
+    batch.submitFailed = (result.items || [])
       .filter((item) => item.status === 'failed')
       .map((item) => ({ id: item.shotId, message: item.error || '投稿失敗' }));
+    batch.failed = [...batch.submitFailed];
     batch.ok = 0;
     batch.processed = batch.failed.length;
     if (result.message) batch.message = result.message;
     if (!batch.failed.length) showToast(result.message || `已投稿 ${result.submitted} 個分鏡`, 'ok');
     else showToast(result.message || `投稿失敗 ${result.failed} 個`, 'error');
   } catch (error) {
-    batch.failed = [{ id: state.project.key, message: error.message || String(error) }];
+    batch.submitFailed = [{ id: state.project.key, message: error.message || String(error) }];
+    batch.failed = [...batch.submitFailed];
     batch.processed = batch.total;
   } finally {
     state.busy.delete('video:submit');
@@ -1215,9 +1249,20 @@ async function pollVideoStatus(batch) {
     if (!status) throw new Error('查不到影片批次狀態');
     const byId = new Map(status.shots.map((item) => [item.shotId, item]));
     const ready = batch.targetIds.filter((id) => byId.get(id)?.status === 'ready').length;
-    const failures = batch.targetIds
-      .filter((id) => byId.get(id)?.status === 'failed')
-      .map((id) => ({ id, message: byId.get(id)?.error || '背景下載失敗' }));
+    const statusFailures = batch.targetIds
+      .filter((id) => ['failed', 'stale'].includes(byId.get(id)?.status))
+      .map((id) => ({
+        id,
+        message: byId.get(id)?.error
+          || (byId.get(id)?.status === 'stale' ? '投稿過久，請按「強制下載全部影片」' : '背景下載失敗'),
+      }));
+    // 投稿階段就失敗的項目沒有 prompt_id，狀態會是 idle，必須保留否則永遠輪詢不完。
+    const knownFailures = batch.submitFailed || [];
+    const knownIds = new Set(knownFailures.map((item) => item.id));
+    const failures = [
+      ...knownFailures,
+      ...statusFailures.filter((item) => !knownIds.has(item.id)),
+    ];
     const changed = ready !== batch.ok || failures.length !== batch.failed.length;
     batch.ok = ready;
     batch.failed = failures;
@@ -1269,7 +1314,8 @@ function finishVideoBatch(batch) {
   renderProject();
   const parts = [`完成 ${batch.ok} 個`];
   if (batch.failed.length) parts.push(`失敗 ${batch.failed.length} 個`);
-  showToast(`分鏡批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+  const label = batch.targetIds.length === 1 ? `分鏡 ${batch.targetIds[0]}` : '分鏡批次';
+  showToast(`${label}：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
 }
 
 /** 頁面載入／切換專案時，若還有 pending 的投稿就恢復追蹤。 */
@@ -1291,6 +1337,7 @@ async function maybeResumeVideoBatch() {
       processed: 0,
       ok: 0,
       failed: [],
+      submitFailed: [],
       stopRequested: false,
       finished: false,
       pollTimer: null,

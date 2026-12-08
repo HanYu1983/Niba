@@ -406,6 +406,19 @@ async function main() {
     assert(home.status === 200 && (await home.text()).includes('小說轉視頻'), '首頁應可讀取');
     const appJs = await fetch(`${base}/app.js`);
     assert(appJs.status === 200, 'app.js 應可讀取');
+    const appJsText = await appJs.text();
+    // 前端的 document 必須宣告並傳入 $shotIds，否則單鏡按鈕會投稿全部分鏡。
+    const submitDocMatch = appJsText.match(/const M_SUBMIT_VIDEO_BATCH = `([\s\S]*?)`;/);
+    assert(submitDocMatch, '找不到前端 M_SUBMIT_VIDEO_BATCH document');
+    const frontSubmit = (await queryOk(submitDocMatch[1], {
+      projectKey: 'demo/story.json',
+      shotIds: ['shot_01'],
+    })).submitVideoBatch;
+    assert(
+      frontSubmit.submitted === 1 && frontSubmit.items.length === 1 && frontSubmit.items[0].shotId === 'shot_01',
+      `前端單鏡投稿 document 必須只提交一個分鏡，實際：${JSON.stringify(frontSubmit)}`,
+    );
+    checks.push('前端單鏡投稿 document 只提交指定分鏡');
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');
@@ -754,6 +767,65 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       assert(forced.success && forced.downloaded === STORY.shots.length, `強制下載應重抓全部，實際：${forced.message}`);
       assert((await fs.stat(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'))).isFile(),
         '被刪掉的影片應被強制下載回來');
+
+      // 24c. 舊投稿（ComfyUI 已清 history）應標為 stale，不再被背景輪詢
+      const staleDir = path.join(tempRoot, 'stale');
+      await fs.mkdir(staleDir, { recursive: true });
+      await fs.writeFile(path.join(staleDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+      const staleVideoDir = path.join(staleDir, 'output', 'story', 'video');
+      await fs.mkdir(staleVideoDir, { recursive: true });
+      await fs.writeFile(path.join(staleVideoDir, 'render_jobs.json'), JSON.stringify({
+        version: 1,
+        submitted_at: new Date(Date.now() - 48 * 3600 * 1000).toISOString(),
+        shots: [{ id: 'shot_01', status: 'queued', prompt_id: 'old_prompt' }],
+      }, null, 2));
+      const staleStatus = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount shots { shotId status error } }
+      }`, { k: 'stale/story.json' })).videoBatchStatus;
+      assert(staleStatus.pendingCount === 0, '超過 24 小時的舊 job 不應再算 pending');
+      assert(staleStatus.shots[0].status === 'stale' && staleStatus.shots[0].error.includes('強制下載'),
+        `舊 job 應標為 stale 並提示強制下載，實際：${JSON.stringify(staleStatus.shots[0])}`);
+
+      // 24d. 同一分鏡已有舊影片時，重新投稿後不可被舊檔誤判為 ready
+      const oldFileDir = path.join(tempRoot, 'old-file');
+      await fs.mkdir(oldFileDir, { recursive: true });
+      await fs.writeFile(path.join(oldFileDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+      for (const reference of STORY.references) {
+        const refDir = path.join(oldFileDir, 'output', 'story', 'refs', reference.id);
+        await fs.mkdir(refDir, { recursive: true });
+        await fs.writeFile(path.join(refDir, 'plate.png'), 'fake-image');
+      }
+      const oldShotDir = path.join(oldFileDir, 'output', 'story', 'video', 'shot_01');
+      await fs.mkdir(oldShotDir, { recursive: true });
+      const oldVideo = path.join(oldShotDir, 'clip.mp4');
+      await fs.writeFile(oldVideo, 'old-video');
+      const oldTime = new Date(Date.now() - 3600_000);
+      await fs.utimes(oldVideo, oldTime, oldTime);
+      await fs.writeFile(path.join(oldFileDir, 'output', 'story', 'video', 'render_jobs.json'), JSON.stringify({
+        version: 1,
+        submitted_at: new Date().toISOString(),
+        shots: [{ id: 'shot_01', status: 'queued', prompt_id: 'new_prompt_after_old_file' }],
+      }, null, 2));
+
+      const beforeFresh = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount readyCount shots { shotId status fileName } }
+      }`, { k: 'old-file/story.json' })).videoBatchStatus;
+      const beforeShot = beforeFresh.shots.find((shot) => shot.shotId === 'shot_01');
+      assert(beforeFresh.pendingCount === 1 && beforeFresh.readyCount === 0 && beforeShot?.status === 'queued',
+        `有舊檔但尚未下載本次新檔時不應算 ready，實際：${JSON.stringify(beforeShot)}`);
+
+      // 下載完成（假工具會寫入新檔，mtime 會是現在）後才算 ready
+      const forcedOldFile = (await asyncGql(`mutation($k: ID!) {
+        downloadAllVideos(projectKey: $k) { success downloaded pending failed }
+      }`, { k: 'old-file/story.json' })).downloadAllVideos;
+      assert(forcedOldFile.success && forcedOldFile.downloaded >= 1,
+        `下載新檔應成功，實際：${JSON.stringify(forcedOldFile)}`);
+      const afterFresh = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount readyCount shots { shotId status fileName } }
+      }`, { k: 'old-file/story.json' })).videoBatchStatus;
+      const afterShot = afterFresh.shots.find((shot) => shot.shotId === 'shot_01');
+      assert(afterFresh.readyCount >= 1 && afterShot?.status === 'ready',
+        `新檔下載後應變成 ready，實際：${JSON.stringify(afterShot)}`);
       checks.push('分鏡投稿 + 背景下載 + 狀態輪詢');
     } finally {
       if (asyncInstance) await asyncInstance.close().catch(() => {});

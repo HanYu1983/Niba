@@ -53,6 +53,8 @@ const DEFAULTS = {
       downloadTimeoutSec: 3600,
       // 背景輪詢：每隔幾秒用 --no-wait 抓一次已完成的影片。
       downloadPollSec: 15,
+      // 超過這個時數的投稿視為陳舊（ComfyUI history 可能已清除），不再背景重試。
+      staleJobHours: 24,
     },
     durations: {
       rate: 5,

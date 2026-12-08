@@ -137,7 +137,7 @@ export const typeDefs = /* GraphQL */ `
 
   type VideoStatusItem {
     shotId: ID!
-    "idle / queued / running / ready / failed"
+    "idle / queued / running / ready / failed / stale（投稿過久，已停止背景重試）"
     status: String!
     promptId: String
     fileName: String

@@ -260,9 +260,10 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
-- 單張卡片上的「生成影片」仍舊投稿後等待下載完成，適合只想產生一支分鏡的情況。
+- 單張卡片上的「生成影片」在真實模式也改用**同一套投稿 + 背景下載 + 狀態輪詢**（等於 `submitVideoBatch(shotIds: [該分鏡])`），HTTP 立即回傳，可關閉或重整頁面；Mock 模式仍直接產生完成。需要同步等待結果的 API 呼叫者可繼續使用 `generateShotVideo` mutation。
 - 服務重啟時 `videoJobService` 會掃描所有專案的 `render_jobs.json`，自動恢復尚未完成的背景下載；`prompt_id` 與 ComfyUI 連線資訊都在該檔中。
 - 注意：`workspace/lib/args.mjs` 的 `parseArgs` **不保留重複 flag**（後面的會覆蓋前面的）。背景下載有多個 pending id 時，必須合併成單一 `--id=id1,id2,...`（工具用 `listArg` 以逗號拆分），不能重複傳 `--id`。此限制已內建在 `downloadVideoJobs()`。
+- 投稿超過 `generation.video.staleJobHours`（預設 24 小時，下限 1）且沒有影片檔時，狀態標為 `stale`，不再背景重試，前端會提示「強制下載全部影片」或重新投稿；這是為了避免 ComfyUI history 已清除、但本地 ledger 仍寫 `queued` 的舊工作被無限輪詢。
 - 分鏡區塊另有「強制下載全部影片」按鈕 → `downloadAllVideos`：對 `render_jobs.json` 內所有 job 重跑一次 `--no-wait --force`，用來處理 ComfyUI 已算完但先前被標為失敗、或檔案被誤刪的情況。若 ComfyUI 已清除 history/輸出檔，仍需重新投稿生成。
 - 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
 
@@ -531,7 +532,7 @@ mutation {
 | `tools.nodePath` | 執行腳本的 node 執行檔，預設 `node`。 |
 | `tools.dir` | `workspace/tools` 的位置，相對 `novel-to-video-editor/`（預設 `../workspace/tools`）。 |
 | `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec`。 |
-| `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout，以及背景下載輪詢間隔 `downloadPollSec`（秒，下限 5）。 |
+| `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout、背景下載輪詢間隔 `downloadPollSec`（秒，下限 5），以及舊工作判定門檻 `staleJobHours`（小時，下限 1，預設 24）。 |
 | `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
 | `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |
 
@@ -589,7 +590,7 @@ novel-to-video-editor/
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
-- 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
+- 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」與真實模式下的單張「生成影片」都走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 
 ---
