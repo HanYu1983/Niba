@@ -1,3 +1,12 @@
+const TABS = ['shots', 'refs', 'publish', 'json'];
+const DEFAULT_TAB = 'shots';
+const TAB_LABELS = {
+  shots: '分鏡',
+  refs: '參考圖',
+  publish: '合併 / YouTube',
+  json: 'Raw JSON',
+};
+
 const state = {
   projects: [],
   key: null,
@@ -19,6 +28,11 @@ const state = {
   uploadBusy: false,
   uploadResult: null,
   uploadForm: null,
+  tab: DEFAULT_TAB,
+  youtubePlaylists: [],
+  youtubePlaylistsLoading: false,
+  youtubePlaylistCreating: false,
+  newPlaylistName: '',
 };
 
 const projectView = document.getElementById('project-view');
@@ -28,6 +42,44 @@ const searchInput = document.getElementById('search');
 const toastEl = document.getElementById('toast');
 
 let toastTimer = null;
+let suppressHash = false;
+let routeToken = 0;
+
+function parseRoute() {
+  const raw = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+  const params = new URLSearchParams(raw);
+  const project = params.get('project') || '';
+  const tab = TABS.includes(params.get('tab')) ? params.get('tab') : DEFAULT_TAB;
+  return { project, tab };
+}
+
+function buildHash({ project = state.key || '', tab = state.tab || DEFAULT_TAB } = {}) {
+  const params = new URLSearchParams();
+  if (project) params.set('project', project);
+  const safeTab = TABS.includes(tab) ? tab : DEFAULT_TAB;
+  if (project || safeTab !== DEFAULT_TAB) params.set('tab', safeTab);
+  const query = params.toString();
+  return query ? `#${query}` : '';
+}
+
+function syncHash(next = {}, { replace = false } = {}) {
+  const hash = buildHash(next);
+  if (hash === location.hash) return false;
+  if (replace) {
+    const url = `${location.pathname}${location.search}${hash}`;
+    history.replaceState(null, '', url);
+  } else {
+    location.hash = hash;
+  }
+  return true;
+}
+
+function navigate(next = {}, options = {}) {
+  return syncHash({
+    project: next.project !== undefined ? next.project : state.key,
+    tab: next.tab !== undefined ? next.tab : state.tab,
+  }, options);
+}
 
 /* ---------- GraphQL ---------- */
 
@@ -516,9 +568,85 @@ function youtubeFormForProject(project) {
   return {
     title: typeof yt.title === 'string' && yt.title.trim() ? yt.title : fallbackTitle,
     description: typeof yt.description === 'string' ? yt.description : '',
-    playlist: typeof yt.playlist === 'string' ? yt.playlist : '',
+    playlist: typeof yt.playlist === 'string' ? yt.playlist.trim() : '',
     privacy,
   };
+}
+
+function syncUploadFormFromDom() {
+  const panel = document.querySelector('.upload-panel');
+  if (!panel) return;
+  const current = state.uploadForm || youtubeFormForProject(state.project);
+  state.uploadForm = {
+    ...current,
+    video: panel.querySelector('[name="yt-video"]:checked')?.value || current.video || '',
+    subtitle: panel.querySelector('[name="yt-subtitle"]:checked')?.value || '',
+    title: panel.querySelector('[data-role="yt-title"]')?.value ?? current.title ?? '',
+    description: panel.querySelector('[data-role="yt-description"]')?.value ?? current.description ?? '',
+    playlist: panel.querySelector('[data-role="yt-playlist"]')?.value ?? current.playlist ?? '',
+    privacy: panel.querySelector('[data-role="yt-privacy"]')?.value || current.privacy || 'private',
+  };
+  const newPlaylistInput = panel.querySelector('[data-role="yt-new-playlist"]');
+  if (newPlaylistInput) state.newPlaylistName = newPlaylistInput.value;
+}
+
+async function fetchYoutubePlaylists({ silent = false } = {}) {
+  if (!googleUploadReady()) return [];
+  syncUploadFormFromDom();
+  state.youtubePlaylistsLoading = true;
+  renderProject();
+  try {
+    const response = await fetch('/api/youtube/playlists');
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    state.youtubePlaylists = Array.isArray(payload.playlists) ? payload.playlists : [];
+    if (!silent) showToast('已更新播放清單列表', 'ok');
+    return state.youtubePlaylists;
+  } catch (error) {
+    if (!silent) showToast(error.message, 'error');
+    return [];
+  } finally {
+    state.youtubePlaylistsLoading = false;
+    renderProject();
+  }
+}
+
+async function createYoutubePlaylist() {
+  if (state.youtubePlaylistCreating) return;
+  syncUploadFormFromDom();
+  const title = (state.newPlaylistName || '').trim();
+  if (!title) {
+    showToast('請輸入新播放清單名稱', 'error');
+    renderProject();
+    document.querySelector('[data-role="yt-new-playlist"]')?.focus();
+    return;
+  }
+  state.youtubePlaylistCreating = true;
+  renderProject();
+  try {
+    const response = await fetch('/api/youtube/playlists', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ title }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    const created = payload.playlist;
+    if (created?.id) {
+      const exists = state.youtubePlaylists.some((item) => item.id === created.id);
+      state.youtubePlaylists = exists ? state.youtubePlaylists : [...state.youtubePlaylists, created];
+      state.youtubePlaylists.sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'zh-Hant'));
+      state.uploadForm = { ...(state.uploadForm || youtubeFormForProject(state.project)), playlist: created.title || title };
+      state.newPlaylistName = '';
+      showToast(`已建立播放清單：${created.title || title}`, 'ok');
+    }
+    await fetchYoutubePlaylists({ silent: true });
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.youtubePlaylistCreating = false;
+    renderProject();
+  }
 }
 
 function renderUploadPanel() {
@@ -537,6 +665,16 @@ function renderUploadPanel() {
     ? form.subtitle
     : '';
   const defaultTitle = form.title || ((state.project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
+
+  const playlists = Array.isArray(state.youtubePlaylists) ? state.youtubePlaylists : [];
+  const selectedPlaylist = form.playlist || '';
+  const playlistOptions = [
+    '<option value="">（不加入播放清單）</option>',
+    ...playlists.map((item) => `<option value="${esc(item.title)}" ${item.title === selectedPlaylist ? 'selected' : ''}>${esc(item.title)}</option>`),
+  ];
+  if (selectedPlaylist && !playlists.some((item) => item.title === selectedPlaylist)) {
+    playlistOptions.push(`<option value="${esc(selectedPlaylist)}" selected>${esc(selectedPlaylist)}（目前 metadata）</option>`);
+  }
 
   const videoRows = artifacts.videos.length
     ? artifacts.videos.map((item) => `
@@ -562,7 +700,7 @@ function renderUploadPanel() {
       </label>`).join('')}`;
 
   const result = state.uploadResult
-    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}${state.uploadResult.captionStatus ? `（${esc(state.uploadResult.captionStatus)}）` : ''}` : ''}${state.uploadResult.playlist?.title ? ` · 播放清單 ${esc(state.uploadResult.playlist.title)}${state.uploadResult.playlist.created ? '（已新建）' : ''}` : ''}</div>`
+    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}${state.uploadResult.captionStatus ? `（${esc(state.uploadResult.captionStatus)}）` : ''}` : ''}${state.uploadResult.playlist?.title ? ` · 播放清單 ${esc(state.uploadResult.playlist.title)}${state.uploadResult.playlist.created ? '（已新建）' : ''}` : ''}${state.uploadResult.playlistError ? ` · 播放清單警告：${esc(state.uploadResult.playlistError)}` : ''}</div>`
     : '';
 
   return `
@@ -574,7 +712,20 @@ function renderUploadPanel() {
       <div class="upload-fields">
         <label class="edit-field"><span>YouTube 標題</span><input type="text" data-role="yt-title" value="${esc(defaultTitle)}"></label>
         <label class="edit-field"><span>YouTube 簡介</span><textarea data-role="yt-description" rows="4" spellcheck="false">${esc(form.description || '')}</textarea></label>
-        <label class="edit-field"><span>播放清單名稱</span><input type="text" data-role="yt-playlist" value="${esc(form.playlist || '')}" placeholder="留空則不上傳到播放清單"></label>
+        <label class="edit-field"><span>播放清單（可不選）</span>
+          <div class="playlist-row">
+            <select data-role="yt-playlist">
+              ${playlistOptions.join('')}
+            </select>
+            <button type="button" class="btn ghost mini" data-action="refresh-yt-playlists" ${state.youtubePlaylistsLoading ? 'disabled' : ''}>${state.youtubePlaylistsLoading ? '更新中…' : '重新整理'}</button>
+          </div>
+        </label>
+        <label class="edit-field"><span>新增播放清單</span>
+          <div class="playlist-row">
+            <input type="text" data-role="yt-new-playlist" value="${esc(state.newPlaylistName || '')}" placeholder="輸入新播放清單名稱">
+            <button type="button" class="btn ghost mini" data-action="create-yt-playlist" ${state.youtubePlaylistCreating ? 'disabled' : ''}>${state.youtubePlaylistCreating ? '建立中…' : '建立'}</button>
+          </div>
+        </label>
         <label class="edit-field"><span>公開狀態</span>
           <select data-role="yt-privacy">
             <option value="private" ${form.privacy === 'private' ? 'selected' : ''}>私人（private）</option>
@@ -587,7 +738,7 @@ function renderUploadPanel() {
         <button type="button" class="btn primary" data-action="upload-youtube" ${state.uploadBusy || !artifacts.videos.length ? 'disabled' : ''}>
           ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
         </button>
-        <span class="hint">可選擇私人/不公開/公開；若填播放清單名稱，找不到同名清單會自動新建。標題／簡介／播放清單／公開狀態會存入專案 metadata。</span>
+        <span class="hint">可選擇私人/不公開/公開；播放清單預設不選。選到的播放清單名稱／標題／簡介／公開狀態會存入專案 metadata。</span>
       </div>
       ${result}
     </div>
@@ -828,6 +979,96 @@ function renderMergeBanner(merge) {
   `;
 }
 
+function renderTabBar() {
+  return `
+    <nav class="tab-bar" aria-label="專案頁籤">
+      ${TABS.map((tab) => `
+        <button type="button" class="tab-btn ${state.tab === tab ? 'active' : ''}" data-action="switch-tab" data-tab="${tab}">
+          ${esc(TAB_LABELS[tab])}
+        </button>`).join('')}
+    </nav>
+  `;
+}
+
+function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy) {
+  const { data } = project;
+  const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
+  const shotBatchLabel = shotBatch && !shotBatch.finished ? `下載中 ${shotBatch.processed}/${shotBatch.total}` : '生成全部';
+  const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h3>分鏡</h3>
+        <span class="count">${data.shots.length}</span>
+        <button type="button" class="btn ghost mini" data-action="generate-all-shots"
+          ${batchBusy || !data.shots.length ? 'disabled' : ''}
+          title="投稿所有未忽略分鏡，背景服務自動下載結果">${esc(shotBatchLabel)}</button>
+        <button type="button" class="btn ghost mini" data-action="download-all-videos"
+          ${batchBusy || isBusy('video:download-all') || !data.shots.length ? 'disabled' : ''}
+          title="對 render_jobs.json 內所有分鏡重跑一次下載，忽略既有檔案與先前失敗紀錄">
+          ${isBusy('video:download-all') ? '下載中…' : '強制下載全部影片'}
+        </button>
+        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
+      </div>
+      <div class="card-grid">
+        ${shotCards || '<div class="empty-note">這個專案沒有 shots。</div>'}
+      </div>
+    </section>
+  `;
+}
+
+function renderRefsTab(project, refAssetMap, metadata, batchBusy) {
+  const { data } = project;
+  const refBatch = state.batch?.kind === 'ref' ? state.batch : null;
+  const refBatchLabel = refBatch && !refBatch.finished ? '工具批次生成中…' : '生成全部';
+  const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h3>參考圖</h3>
+        <span class="count">${data.references.length}</span>
+        <button type="button" class="btn ghost mini" data-action="generate-all-refs"
+          ${batchBusy || !data.references.length ? 'disabled' : ''}
+          title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考圖">${esc(refBatchLabel)}</button>
+        <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
+      </div>
+      <div class="card-grid ref-grid">
+        ${refCards || '<div class="empty-note">這個專案沒有 references。</div>'}
+      </div>
+    </section>
+  `;
+}
+
+function renderPublishTab() {
+  return `
+    <section class="section" id="upload-section">
+      <div class="section-head">
+        <h3>合併成果物／YouTube 上傳</h3>
+        <span class="count">${(state.artifacts.videos?.length || 0) + (state.artifacts.subtitles?.length || 0)}</span>
+        <span class="hint">${googleUploadReady() ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入並授權 YouTube 字幕權限'}</span>
+      </div>
+      ${renderUploadPanel()}
+    </section>
+  `;
+}
+
+function renderJsonTab() {
+  if (!state.raw) {
+    return `
+      <section class="section">
+        <div class="section-head">
+          <h3>Raw JSON</h3>
+          <span class="hint">直接編輯／下載後台劇本 JSON</span>
+        </div>
+        <div class="empty-note">
+          <button type="button" class="btn primary" data-action="open-raw">載入 Raw JSON</button>
+        </div>
+      </section>
+    `;
+  }
+  return renderRawPanel();
+}
+
 function renderProject() {
   if (!state.project) {
     renderEmptyState('選擇一個專案', '左側會列出 rootDir 第一層子資料夾中，符合 references / shots 格式的劇本 JSON。');
@@ -845,13 +1086,13 @@ function renderProject() {
   const autoBusy = isBusy('auto-select');
   const durationBusy = isBusy('sync-durations');
   const batchBusy = batchIsRunning();
-  const refBatch = state.batch?.kind === 'ref' ? state.batch : null;
-  const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
-  const refBatchLabel = refBatch && !refBatch.finished ? '工具批次生成中…' : '生成全部';
-  const shotBatchLabel = shotBatch && !shotBatch.finished ? `下載中 ${shotBatch.processed}/${shotBatch.total}` : '生成全部';
+  const tab = TABS.includes(state.tab) ? state.tab : DEFAULT_TAB;
 
-  const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
-  const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
+  let tabContent = '';
+  if (tab === 'refs') tabContent = renderRefsTab(state.project, refAssetMap, metadata, batchBusy);
+  else if (tab === 'publish') tabContent = renderPublishTab();
+  else if (tab === 'json') tabContent = renderJsonTab();
+  else tabContent = renderShotsTab(state.project, refAssetMap, videoAssetMap, metadata, batchBusy);
 
   projectView.innerHTML = `
     <header class="project-header">
@@ -876,12 +1117,12 @@ function renderProject() {
           title="把目錄中已有、但尚未選用的檔案補選為最新版本">
           ${autoBusy ? '選用中…' : '全部選用最新版'}
         </button>
-        <button type="button" class="btn ghost" data-action="toggle-raw" title="直接編輯／下載後台劇本 JSON">
-          ${state.raw ? '關閉 Raw JSON' : 'Raw JSON'}
+        <button type="button" class="btn ghost" data-action="toggle-raw" title="切換到 Raw JSON 分頁">
+          ${tab === 'json' ? '回分鏡' : 'Raw JSON'}
         </button>
         ${googleUploadReady() ? `
-          <button type="button" class="btn ghost" data-action="toggle-upload" title="查看合併成果物並上傳 YouTube">
-            ${state.uploadOpen ? '收起上傳頁' : '上傳 YT'}
+          <button type="button" class="btn ghost" data-action="toggle-upload" title="切換到發布分頁">
+            ${tab === 'publish' ? '回分鏡' : '上傳 YT'}
           </button>` : ''}
         <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
           ${mergeBusy ? '合併中…' : '合併最終影片'}
@@ -889,62 +1130,17 @@ function renderProject() {
       </div>
     </header>
 
+    ${renderTabBar()}
     ${renderBatchBanner(state.batch)}
     ${renderMergeBanner(state.merge)}
-    ${renderRawPanel()}
 
-    <section class="section">
-      <div class="section-head">
-        <h3>參考圖</h3>
-        <span class="count">${data.references.length}</span>
-        <button type="button" class="btn ghost mini" data-action="generate-all-refs"
-          ${batchBusy || !data.references.length ? 'disabled' : ''}
-          title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考圖">${esc(refBatchLabel)}</button>
-        <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
-      </div>
-      <div class="card-grid ref-grid">
-        ${refCards || '<div class="empty-note">這個專案沒有 references。</div>'}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <h3>分鏡</h3>
-        <span class="count">${data.shots.length}</span>
-        <button type="button" class="btn ghost mini" data-action="generate-all-shots"
-          ${batchBusy || !data.shots.length ? 'disabled' : ''}
-          title="投稿所有未忽略分鏡，背景服務自動下載結果">${esc(shotBatchLabel)}</button>
-        <button type="button" class="btn ghost mini" data-action="download-all-videos"
-          ${batchBusy || isBusy('video:download-all') || !data.shots.length ? 'disabled' : ''}
-          title="對 render_jobs.json 內所有分鏡重跑一次下載，忽略既有檔案與先前失敗紀錄">
-          ${isBusy('video:download-all') ? '下載中…' : '強制下載全部影片'}
-        </button>
-        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
-      </div>
-      <div class="card-grid">
-        ${shotCards || '<div class="empty-note">這個專案沒有 shots。</div>'}
-      </div>
-    </section>
-
-    <section class="section" id="upload-section">
-      <div class="section-head">
-        <h3>合併成果物／YouTube 上傳</h3>
-        <span class="count">${(state.artifacts.videos?.length || 0) + (state.artifacts.subtitles?.length || 0)}</span>
-        <button type="button" class="btn ghost mini" data-action="toggle-upload">
-          ${state.uploadOpen ? '收起' : '展開'}
-        </button>
-        <span class="hint">${googleUploadReady() ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入並授權 YouTube 字幕權限'}</span>
-      </div>
-      ${state.uploadOpen ? renderUploadPanel() : '<div class="empty-note">合併完成後，可在此挑選 final_*.mp4 與 final_*.zh-Hant.srt 上傳到 YouTube。</div>'}
-    </section>
+    ${tabContent}
   `;
 }
 
 /* ---------- Actions ---------- */
 
-async function openProject(key) {
-  if (!key) return;
-  state.key = key;
+function resetProjectViewState() {
   state.merge = null;
   state.editing = null;
   state.batch = null;
@@ -953,7 +1149,34 @@ async function openProject(key) {
   state.uploadOpen = false;
   state.uploadResult = null;
   state.uploadForm = null;
+}
+
+async function openProject(key, { syncRoute = true, force = false } = {}) {
+  if (!key) return;
+  if (!force && state.key === key && state.project?.key === key) {
+    if (syncRoute) navigate({ project: key, tab: state.tab }, { replace: true });
+    return;
+  }
+
+  if (syncRoute) {
+    navigate({ project: key, tab: state.tab });
+    // hashchange 會觸發實際載入；若 hash 沒變（同 key）則繼續往下載。
+    const route = parseRoute();
+    if (route.project === key && location.hash === buildHash({ project: key, tab: state.tab })) {
+      // 可能是同 hash（不會觸發 hashchange），仍需載入。
+    } else {
+      return;
+    }
+  }
+
+  await loadProject(key);
+}
+
+async function loadProject(key) {
+  const token = ++routeToken;
+  state.key = key;
   localStorage.setItem('nve.projectKey', key);
+  resetProjectViewState();
   renderProjectList();
 
   emptyView.classList.add('hidden');
@@ -965,6 +1188,7 @@ async function openProject(key) {
       gql(Q_PROJECT, { key }),
       gql(Q_PROJECT_ARTIFACTS, { key }).catch(() => null),
     ]);
+    if (token !== routeToken) return;
     if (!data.project) throw new Error(`找不到專案：${key}`);
     state.project = data.project;
     state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
@@ -972,6 +1196,7 @@ async function openProject(key) {
     renderProject();
     await maybeResumeVideoBatch();
   } catch (error) {
+    if (token !== routeToken) return;
     state.project = null;
     renderEmptyState('載入失敗', error.message);
     showToast(error.message, 'error');
@@ -980,10 +1205,12 @@ async function openProject(key) {
 
 async function refreshProject({ keepMerge = false } = {}) {
   if (!state.key) return;
+  const key = state.key;
   const [data, artifacts] = await Promise.all([
-    gql(Q_PROJECT, { key: state.key }),
-    gql(Q_PROJECT_ARTIFACTS, { key: state.key }).catch(() => null),
+    gql(Q_PROJECT, { key }),
+    gql(Q_PROJECT_ARTIFACTS, { key }).catch(() => null),
   ]);
+  if (key !== state.key) return;
   if (!data.project) throw new Error('找不到專案');
   state.project = data.project;
   state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
@@ -1457,7 +1684,12 @@ async function loadRawJson() {
 }
 
 async function openRawJson() {
-  if (!state.key) return;
+  if (!state.key || state.raw?.loading) return;
+  if (state.raw) {
+    renderProject();
+    return;
+  }
+  state.busy.add('raw:load');
   state.raw = {
     content: '', byteSize: 0, updatedAt: null, preview: null,
     dirty: false, error: null, saving: false, loading: true,
@@ -1465,19 +1697,25 @@ async function openRawJson() {
   renderProject();
   try {
     await loadRawJson();
-    renderProject();
   } catch (error) {
     state.raw = null;
-    renderProject();
     showToast(error.message, 'error');
+  } finally {
+    state.busy.delete('raw:load');
+    renderProject();
   }
 }
 
-function closeRawJson() {
-  if (!state.raw) return;
-  if (state.raw.dirty && !window.confirm('有尚未儲存的修改，確定要關閉嗎？')) return;
+function closeRawJson({ navigateAway = false } = {}) {
+  if (!state.raw) {
+    if (navigateAway) navigate({ tab: 'shots' });
+    return true;
+  }
+  if (state.raw.dirty && !window.confirm('有尚未儲存的修改，確定要關閉嗎？')) return false;
   state.raw = null;
-  renderProject();
+  if (navigateAway) navigate({ tab: 'shots' });
+  else renderProject();
+  return true;
 }
 
 async function reloadRawJson() {
@@ -1617,12 +1855,13 @@ async function uploadToYoutube() {
   const title = panel?.querySelector('[data-role="yt-title"]')?.value || '';
   const description = panel?.querySelector('[data-role="yt-description"]')?.value || '';
   const playlist = panel?.querySelector('[data-role="yt-playlist"]')?.value || '';
+  const privacy = panel?.querySelector('[data-role="yt-privacy"]')?.value || 'private';
   if (!videoFile) {
     showToast('請選擇要上傳的影片', 'error');
     return;
   }
 
-  state.uploadForm = { video: videoFile, subtitle: subtitleFile, title, description, playlist };
+  state.uploadForm = { video: videoFile, subtitle: subtitleFile, title, description, playlist, privacy };
   state.uploadResult = null;
   state.uploadBusy = true;
   renderProject();
@@ -1638,6 +1877,7 @@ async function uploadToYoutube() {
         title,
         description,
         playlist,
+        privacy,
       }),
     });
     const payload = await response.json().catch(() => ({}));
@@ -1646,7 +1886,8 @@ async function uploadToYoutube() {
     const playlistMsg = payload.playlist?.title
       ? `（播放清單：${payload.playlist.title}${payload.playlist.created ? '，已新建' : ''}）`
       : '';
-    showToast((payload.captionId ? '影片與字幕已上傳到 YouTube' : '影片已上傳到 YouTube') + playlistMsg, 'ok');
+    const warn = payload.playlistError ? `（播放清單未加入：${payload.playlistError}）` : '';
+    showToast((payload.captionId ? '影片與字幕已上傳到 YouTube' : '影片已上傳到 YouTube') + playlistMsg + warn, payload.playlistError ? 'error' : 'ok');
     if (payload.url) window.open(payload.url, '_blank', 'noopener');
     // 伺服端會把標題/簡介/播放清單寫入 metadata，刷新讓畫面與檔案一致
     await refreshProject({ keepMerge: true });
@@ -1672,7 +1913,7 @@ projectList.addEventListener('click', (event) => {
   }
   const item = event.target.closest('.project-item');
   if (!item) return;
-  openProject(item.dataset.key);
+  navigate({ project: item.dataset.key, tab: state.tab });
 });
 
 projectList.addEventListener('keydown', (event) => {
@@ -1681,7 +1922,7 @@ projectList.addEventListener('keydown', (event) => {
   const item = event.target.closest('.project-item');
   if (!item) return;
   event.preventDefault();
-  openProject(item.dataset.key);
+  navigate({ project: item.dataset.key, tab: state.tab });
 });
 
 projectView.addEventListener('click', (event) => {
@@ -1706,16 +1947,28 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'sync-durations') syncDurations();
-  else if (action === 'toggle-raw') {
-    if (state.raw) closeRawJson();
-    else openRawJson();
+  else if (action === 'switch-tab') {
+    const tab = button.dataset.tab;
+    if (!TABS.includes(tab) || tab === state.tab) return;
+    if (state.tab === 'json' && state.raw?.dirty && !window.confirm('有尚未儲存的 Raw JSON 修改，確定要切換分頁嗎？')) return;
+    navigate({ tab });
   }
-  else if (action === 'toggle-upload') toggleUploadPanel();
+  else if (action === 'toggle-raw') {
+    if (state.tab === 'json') closeRawJson({ navigateAway: true });
+    else navigate({ tab: 'json' });
+  }
+  else if (action === 'open-raw') openRawJson();
+  else if (action === 'toggle-upload') {
+    if (state.tab === 'publish') navigate({ tab: 'shots' });
+    else navigate({ tab: 'publish' });
+  }
+  else if (action === 'refresh-yt-playlists') fetchYoutubePlaylists();
+  else if (action === 'create-yt-playlist') createYoutubePlaylist();
   else if (action === 'upload-youtube') uploadToYoutube();
   else if (action === 'raw-download') downloadRawJson();
   else if (action === 'raw-reload') reloadRawJson();
   else if (action === 'raw-save') saveRawJson();
-  else if (action === 'raw-close') closeRawJson();
+  else if (action === 'raw-close') navigate({ tab: 'shots' });
   else if (action === 'edit') {
     state.editing = { kind: button.dataset.kind, id };
     renderProject();
@@ -1735,12 +1988,19 @@ projectView.addEventListener('click', (event) => {
 
 projectView.addEventListener('change', (event) => {
   const input = event.target;
-  if (!input.matches('[data-action="toggle-ignore"]')) return;
-  toggleIgnore(input.dataset.id, input.checked);
+  if (input.matches('[data-action="toggle-ignore"]')) {
+    toggleIgnore(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-role="yt-playlist"]')) {
+    state.uploadForm = { ...(state.uploadForm || youtubeFormForProject(state.project)), playlist: input.value };
+  }
 });
 
 projectView.addEventListener('input', (event) => {
-  if (event.target.matches('[data-role="raw-editor"]')) onRawInput(event);
+  const target = event.target;
+  if (target.matches('[data-role="raw-editor"]')) onRawInput(event);
+  if (target.matches('[data-role="yt-new-playlist"]')) state.newPlaylistName = target.value;
 });
 
 searchInput.addEventListener('input', () => {
@@ -1761,18 +2021,85 @@ document.getElementById('refresh-projects').addEventListener('click', async () =
   }
 });
 
-/* ---------- Init ---------- */
+/* ---------- Routing / Init ---------- */
+
+async function ensureYoutubePlaylistsLoaded({ force = false } = {}) {
+  if (!googleUploadReady()) return;
+  if (state.youtubePlaylistsLoading) return;
+  if (!force && state.youtubePlaylists.length) return;
+  await fetchYoutubePlaylists({ silent: true });
+}
+
+async function applyRoute({ initial = false } = {}) {
+  const route = parseRoute();
+  const nextTab = TABS.includes(route.tab) ? route.tab : DEFAULT_TAB;
+  const nextKey = route.project || '';
+
+  // If hash is missing project on first load, fallback to localStorage / first project.
+  if (initial && !nextKey) {
+    const savedKey = localStorage.getItem('nve.projectKey');
+    const fallback = savedKey && state.projects.some((project) => project.key === savedKey)
+      ? savedKey
+      : state.projects[0]?.key;
+    if (fallback) {
+      navigate({ project: fallback, tab: nextTab }, { replace: true });
+      return;
+    }
+    state.key = null;
+    state.project = null;
+    state.tab = nextTab;
+    renderProjectList();
+    renderEmptyState('沒有可用專案', '請確認 config.json 的 rootDir，以及第一層子資料夾中的劇本 JSON 是否包含 references 與 shots 陣列。');
+    return;
+  }
+
+  if (!nextKey) {
+    state.key = null;
+    state.project = null;
+    state.tab = nextTab;
+    renderProjectList();
+    renderEmptyState('選擇一個專案', '左側會列出 rootDir 第一層子資料夾中，符合 references / shots 格式的劇本 JSON。');
+    return;
+  }
+
+  const known = state.projects.some((project) => project.key === nextKey);
+  if (!known) {
+    state.key = nextKey;
+    state.project = null;
+    state.tab = nextTab;
+    renderProjectList();
+    renderEmptyState('找不到專案', `路由指定的專案不存在：${nextKey}`);
+    return;
+  }
+
+  const tabChanged = state.tab !== nextTab;
+  const keyChanged = state.key !== nextKey || state.project?.key !== nextKey;
+  state.tab = nextTab;
+
+  if (keyChanged) {
+    await loadProject(nextKey);
+  } else if (tabChanged) {
+    // 切到 JSON 分頁時自動載入 raw（若尚未載入）
+    if (state.tab === 'json' && !state.raw && !isBusy('raw:load')) {
+      openRawJson().catch((error) => showToast(error.message, 'error'));
+    }
+    renderProject();
+  } else if (initial) {
+    // same route, ensure rendered
+    renderProjectList();
+    if (!state.project) await loadProject(nextKey);
+    else renderProject();
+  }
+
+  if (state.tab === 'publish') ensureYoutubePlaylistsLoaded().catch(() => {});
+}
+
+window.addEventListener('hashchange', () => {
+  applyRoute().catch((error) => showToast(error.message, 'error'));
+});
 
 (async function init() {
   await Promise.all([loadHealth(), loadGoogleStatus()]);
-  const projects = await loadProjects();
-  const savedKey = localStorage.getItem('nve.projectKey');
-  const initialKey = savedKey && projects.some((project) => project.key === savedKey)
-    ? savedKey
-    : projects[0]?.key;
-  if (initialKey) {
-    await openProject(initialKey);
-  } else {
-    renderEmptyState('沒有可用專案', '請確認 config.json 的 rootDir，以及第一層子資料夾中的劇本 JSON 是否包含 references 與 shots 陣列。');
-  }
+  await loadProjects();
+  await applyRoute({ initial: true });
 })();

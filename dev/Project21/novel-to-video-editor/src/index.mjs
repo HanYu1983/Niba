@@ -15,7 +15,7 @@ import {
   getAuthStatus,
   requireValidToken,
 } from './googleAuth.mjs';
-import { addVideoToPlaylist, ensurePlaylist, listCaptionTracks, uploadToYouTube } from './youtubeService.mjs';
+import { addVideoToPlaylist, createPlaylist, ensurePlaylist, listCaptionTracks, listMyPlaylists, uploadToYouTube } from './youtubeService.mjs';
 import { updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
@@ -318,6 +318,36 @@ async function handleGoogleEndpoints(req, res, config, url) {
       const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
       jsonResponse(res, status, { ok: false, error: error.message });
     }
+    return true;
+  }
+
+  if (url.pathname === '/api/youtube/playlists') {
+    if (req.method === 'GET') {
+      try {
+        const token = await requireValidToken(config);
+        const playlists = await listMyPlaylists(token);
+        jsonResponse(res, 200, { ok: true, playlists });
+      } catch (error) {
+        const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
+        jsonResponse(res, status, { ok: false, error: error.message });
+      }
+      return true;
+    }
+    if (req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const title = String(body.title || '').trim();
+        const token = await requireValidToken(config);
+        const playlist = await createPlaylist(token, title);
+        jsonResponse(res, 200, { ok: true, playlist });
+      } catch (error) {
+        const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
+        jsonResponse(res, status, { ok: false, error: error.message });
+      }
+      return true;
+    }
+    res.writeHead(405, { Allow: 'GET, POST' });
+    res.end();
     return true;
   }
 

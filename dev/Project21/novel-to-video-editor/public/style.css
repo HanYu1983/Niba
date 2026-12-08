@@ -1055,3 +1055,30 @@ body {
   .raw-actions { margin-left: 0; }
   .raw-status { max-width: 100%; }
 }
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 14px;
+  border-bottom: 1px solid var(--line, #2a2f3a);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--line, #3a4252);
+  background: transparent;
+  color: inherit;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.06); }
+.tab-btn.active {
+  background: #e7dcc8;
+  color: #1a1a1a;
+  border-color: #e7dcc8;
+  font-weight: 600;
+}

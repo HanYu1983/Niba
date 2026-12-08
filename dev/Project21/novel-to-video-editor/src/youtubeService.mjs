@@ -159,7 +159,7 @@ export async function listCaptionTracks(token, videoId) {
   }));
 }
 
-async function listMyPlaylists(token) {
+export async function listMyPlaylists(token) {
   const items = [];
   let pageToken = '';
   for (let page = 0; page < 10; page += 1) {
@@ -179,12 +179,9 @@ async function listMyPlaylists(token) {
   return items;
 }
 
-export async function ensurePlaylist(token, title) {
+export async function createPlaylist(token, title) {
   const name = String(title || '').trim();
-  if (!name) return null;
-  const existing = (await listMyPlaylists(token)).find((item) => item.title.trim().toLowerCase() === name.toLowerCase());
-  if (existing?.id) return { id: existing.id, title: existing.title, created: false };
-
+  if (!name) throw new Error('請輸入播放清單名稱');
   const response = await fetch(`${PLAYLISTS_API_URL}?part=snippet,status`, {
     method: 'POST',
     headers: { ...authHeaders(token), 'Content-Type': 'application/json' },
@@ -198,6 +195,14 @@ export async function ensurePlaylist(token, title) {
     throw new Error(`建立播放清單失敗：${payload.error?.message || response.statusText}`);
   }
   return { id: payload.id, title: payload.snippet?.title || name, created: true };
+}
+
+export async function ensurePlaylist(token, title) {
+  const name = String(title || '').trim();
+  if (!name) return null;
+  const existing = (await listMyPlaylists(token)).find((item) => item.title.trim().toLowerCase() === name.toLowerCase());
+  if (existing?.id) return { id: existing.id, title: existing.title, created: false };
+  return createPlaylist(token, name);
 }
 
 export async function addVideoToPlaylist(token, playlistId, videoId) {
