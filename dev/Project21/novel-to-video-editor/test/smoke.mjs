@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { startServer } from '../src/index.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
+import { srtToTimedTextXml } from '../src/youtubeService.mjs';
 
 const STORY = {
   // 未知欄位：改寫時必須原樣保留（不可被正規化洗掉）。
@@ -49,13 +50,20 @@ async function main() {
   await fs.mkdir(zetaDir, { recursive: true });
   await fs.writeFile(path.join(zetaDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
   const editorStatePath = path.join(tempRoot, 'editor-state.json');
+  const googleTokenPath = path.join(tempRoot, 'google-token.json');
 
   let instance;
   const checks = [];
 
   try {
     instance = await startServer(
-      { rootDir: tempRoot, port: 0, useMock: true, editorStatePath },
+      {
+        rootDir: tempRoot,
+        port: 0,
+        useMock: true,
+        editorStatePath,
+        auth: { tokenPath: googleTokenPath },
+      },
       { quiet: true },
     );
     const base = instance.url;
@@ -496,6 +504,76 @@ async function main() {
     assert(parsed.failed.length === 0, 'parseLastJson 應正確解析陣列');
     assert(parseLastJson('no json here') === null, 'parseLastJson 無 JSON 時應回 null');
     checks.push('工具輸出 JSON 解析');
+
+    // 19. Google OAuth 狀態與授權 URL（不實際呼叫 Google）
+    const authStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
+    assert(authStatus.authenticated === false && authStatus.expired === false, '初始應為未登入');
+    assert(authStatus.redirectUri.endsWith('/auth/google/callback'), `callback URL 不正確：${authStatus.redirectUri}`);
+    const startResponse = await fetch(`${base}/auth/google/start`);
+    const startData = await startResponse.json();
+    const authUrl = new URL(startData.url);
+    const scope = authUrl.searchParams.get('scope') || '';
+    assert(scope.includes('https://www.googleapis.com/auth/youtube.upload'), 'scope 應包含 YouTube 上傳');
+    assert(scope.includes('https://www.googleapis.com/auth/youtube'), 'scope 應包含 YouTube 管理（建立播放清單／改標題簡介）');
+    assert(scope.includes('https://www.googleapis.com/auth/youtube.readonly'), 'scope 應包含 YouTube 唯讀（查詢播放清單）');
+    assert(authUrl.searchParams.get('access_type') === 'offline', '應要求 offline access 以取得 refresh token');
+    assert(authUrl.searchParams.get('state'), '授權 URL 應帶 CSRF state');
+    assert((startResponse.headers.get('set-cookie') || '').includes('nve_oauth_state='), 'start 應設定 state cookie');
+    const badCallback = await fetch(`${base}/auth/google/callback?code=fake&state=wrong`);
+    assert(badCallback.status === 400, 'state 不符的 callback 應回 400');
+    checks.push('Google OAuth 狀態與授權 URL');
+
+    // 20. 本機 token 效期判斷、登出與上傳前的登入檢查
+    const mergedOutputDir = path.join(demoDir, 'output', 'story');
+    await fs.mkdir(mergedOutputDir, { recursive: true });
+    await fs.writeFile(path.join(mergedOutputDir, 'final_test.mp4'), 'fake-video', 'utf8');
+    await fs.writeFile(path.join(mergedOutputDir, 'final_test.zh-Hant.srt'),
+      '1\n00:00:00,500 --> 00:00:02,000\n你好，世界。\n', 'utf8');
+    const uploadWithoutLogin = await fetch(`${base}/api/youtube/upload`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ projectKey: 'demo/story.json', videoFile: 'final_test.mp4' }),
+    });
+    assert(uploadWithoutLogin.status === 401, `未登入上傳應回 401，實際 ${uploadWithoutLogin.status}`);
+    assert((await uploadWithoutLogin.json()).error.includes('尚未登入'), '未登入訊息應明確');
+    const validToken = {
+      access_token: 'fake-token',
+      token_type: 'Bearer',
+      scope: 'https://www.googleapis.com/auth/youtube.upload',
+      obtainedAt: new Date().toISOString(),
+      expiresIn: 3600,
+      expiresAt: new Date(Date.now() + 3600_000).toISOString(),
+    };
+    await fs.writeFile(googleTokenPath, `${JSON.stringify(validToken, null, 2)}\n`, 'utf8');
+    const validStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
+    assert(validStatus.authenticated === true, '有效 token 應顯示已登入');
+    await fs.writeFile(googleTokenPath, `${JSON.stringify({ ...validToken, expiresAt: new Date(Date.now() - 1000).toISOString() }, null, 2)}\n`, 'utf8');
+    const expiredStatus = await fetch(`${base}/auth/google/status`).then((response) => response.json());
+    assert(expiredStatus.authenticated === false && expiredStatus.expired === true, '過期 token 應顯示已過期');
+    await fs.writeFile(googleTokenPath, `${JSON.stringify(validToken, null, 2)}\n`, 'utf8');
+    const logoutResponse = await fetch(`${base}/auth/google/logout`, { method: 'POST' });
+    assert(logoutResponse.ok, '登出應成功');
+    let tokenStillExists = true;
+    try {
+      await fs.stat(googleTokenPath);
+    } catch (error) {
+      tokenStillExists = error.code !== 'ENOENT';
+    }
+    assert(!tokenStillExists, '登出應刪除本機 token');
+    checks.push('本機 token 效期與登出');
+
+    // 21. 合併成果物列表與 SRT 轉 TimedText XML
+    const artifacts = (await queryOk(`query($k: ID!) {
+      projectArtifacts(projectKey: $k) { videos { name url size } subtitles { name url size } }
+    }`, { k: 'demo/story.json' })).projectArtifacts;
+    assert(artifacts.videos.some((item) => item.name === 'final_test.mp4'), '應列出 final_ 影片');
+    assert(artifacts.subtitles.some((item) => item.name === 'final_test.zh-Hant.srt'), '應列出 final_ 字幕');
+    assert(artifacts.videos.find((item) => item.name === 'final_test.mp4').url.includes('/output/story/final_test.mp4'),
+      '成果物 URL 應指向 output/<劇本檔名>');
+    const xml = srtToTimedTextXml('1\n00:00:01,000 --> 00:00:03,000\n第一 & <第二>\n');
+    assert(xml.includes('<p t="1000" d="2000">'), `SRT 時間轉換不正確：${xml}`);
+    assert(xml.includes('第一 &amp; &lt;第二&gt;'), '字幕內容應做 XML 跳脫');
+    checks.push('合併成果物列表與字幕轉換');
 
     console.log('\n✅ Smoke test 全數通過：');
     for (const check of checks) console.log(`   - ${check}`);

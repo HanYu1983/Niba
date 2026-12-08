@@ -950,7 +950,99 @@ body {
   text-align: center;
 }
 
+/* ---------- Google 登入狀態 ---------- */
+.google-auth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.google-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.google-status.ok { color: var(--good); }
+.google-status.warn { color: var(--warn); }
+
+/* ---------- 合併成果物／YouTube 上傳 ---------- */
+.upload-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.upload-col h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.artifact-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--panel-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.artifact-row:hover { border-color: rgba(109, 140, 255, 0.5); }
+.artifact-name { word-break: break-all; }
+.artifact-meta { color: var(--muted-2); font-size: 11px; white-space: nowrap; }
+.artifact-row a { color: var(--accent); font-size: 11px; }
+
+.upload-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px;
+}
+
+.upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.upload-result {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.upload-result.ok {
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+  color: var(--good);
+}
+
+.upload-result a { color: var(--accent); }
+
 @media (max-width: 900px) {
+  .upload-grid,
+  .upload-fields { grid-template-columns: 1fr; }
+  .artifact-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .artifact-row a { grid-column: 2 / -1; }
+
   .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .sidebar { border-right: none; border-bottom: 1px solid var(--line-soft); max-height: 42vh; }
   .project-list { max-height: 22vh; }

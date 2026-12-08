@@ -11,6 +11,14 @@ const state = {
   batch: null,
   /** raw JSON 編輯器：null = 關閉；開啟時 { content, byteSize, updatedAt, dirty, error, saving, loading } */
   raw: null,
+  /** Google / YouTube 登入狀態（由 /auth/google/status 提供）。 */
+  google: { authenticated: false, expired: false, expiresAt: null },
+  /** 合併成果物：{ videos: [], subtitles: [] } */
+  artifacts: { videos: [], subtitles: [] },
+  uploadOpen: false,
+  uploadBusy: false,
+  uploadResult: null,
+  uploadForm: null,
 };
 
 const projectView = document.getElementById('project-view');
@@ -172,6 +180,15 @@ const M_UPDATE_RAW = `
   }
 `;
 
+const Q_PROJECT_ARTIFACTS = `
+  query ProjectArtifacts($key: ID!) {
+    projectArtifacts(projectKey: $key) {
+      videos { name url size updatedAt }
+      subtitles { name url size updatedAt }
+    }
+  }
+`;
+
 /* ---------- Helpers ---------- */
 
 const ESCAPES = {
@@ -201,6 +218,87 @@ function showToast(message, type = 'info') {
     toastEl.className = 'toast';
   }, type === 'error' ? 6500 : 3800);
 }
+
+function formatSize(bytes) {
+  const value = Number(bytes) || 0;
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function shortDate(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString('zh-TW', {
+    month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  });
+}
+
+function syncGoogleUi() {
+  const statusEl = document.getElementById('google-status');
+  const loginBtn = document.getElementById('google-login');
+  const logoutBtn = document.getElementById('google-logout');
+  const google = state.google;
+  if (!statusEl || !loginBtn || !logoutBtn) return;
+  statusEl.textContent = google.authenticated
+    ? `Google：已登入${google.expiresAt ? `（${shortDate(google.expiresAt)} 到期）` : ''}`
+    : (google.expired ? 'Google：已過期' : 'Google：未登入');
+  statusEl.className = `google-status ${google.authenticated ? 'ok' : google.expired ? 'warn' : ''}`;
+  loginBtn.classList.toggle('hidden', google.authenticated);
+  loginBtn.textContent = google.expired ? '重新登入 Google' : '登入 Google';
+  logoutBtn.classList.toggle('hidden', !google.authenticated);
+}
+
+async function loadGoogleStatus() {
+  try {
+    const response = await fetch('/auth/google/status');
+    state.google = await response.json();
+  } catch (error) {
+    state.google = { authenticated: false, expired: false, expiresAt: null };
+  }
+  syncGoogleUi();
+}
+
+let oauthWindow = null;
+
+async function loginGoogle() {
+  try {
+    const response = await fetch('/auth/google/start');
+    const data = await response.json();
+    oauthWindow = window.open(data.url, 'nve-google-oauth', 'width=560,height=760');
+    if (!oauthWindow) {
+      showToast('彈窗被封鎖，請允許本頁彈出視窗後再試一次。', 'error');
+      return;
+    }
+    oauthWindow.focus();
+    showToast('已開啟 Google 登入視窗，完成授權後請回到本頁。');
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
+async function logoutGoogle() {
+  try {
+    const response = await fetch('/auth/google/logout', { method: 'POST' });
+    const payload = await response.json();
+    showToast(payload.message || '已登出 Google', 'ok');
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+  await loadGoogleStatus();
+  state.uploadOpen = false;
+  state.uploadResult = null;
+  if (state.project) renderProject();
+}
+
+window.addEventListener('message', async (event) => {
+  if (event.data?.type !== 'nve-google-auth') return;
+  if (oauthWindow && event.source !== oauthWindow) return;
+  await loadGoogleStatus();
+  if (event.data.ok) showToast('Google 登入成功', 'ok');
+  if (state.project) renderProject();
+});
 
 function isBusy(key) {
   return state.busy.has(key);
@@ -341,6 +439,69 @@ function renderRawPanel() {
         aria-label="劇本 raw JSON">${esc(raw.content)}</textarea>
       <p class="raw-hint">儲存會直接覆蓋後台劇本 JSON（寫回時統一為 2 空白縮排）。必須是合法 JSON，且保留 references / shots 陣列；下載的是目前編輯區的內容。</p>
     </section>
+  `;
+}
+
+function renderUploadPanel() {
+  const artifacts = state.artifacts || { videos: [], subtitles: [] };
+  if (!state.google.authenticated) {
+    return '<div class="empty-note">請先於左下角登入 Google，才能上傳至 YouTube。</div>';
+  }
+
+  const form = state.uploadForm || {};
+  const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
+    ? form.video
+    : artifacts.videos[0]?.name;
+  const selectedSubtitle = artifacts.subtitles.some((item) => item.name === form.subtitle)
+    ? form.subtitle
+    : '';
+  const defaultTitle = form.title || ((state.project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
+
+  const videoRows = artifacts.videos.length
+    ? artifacts.videos.map((item) => `
+      <label class="artifact-row">
+        <input type="radio" name="yt-video" value="${esc(item.name)}" ${item.name === selectedVideo ? 'checked' : ''}>
+        <span class="artifact-name">${esc(item.name)}</span>
+        <span class="artifact-meta">${esc(formatSize(item.size))}${item.updatedAt ? ` · ${esc(shortDate(item.updatedAt))}` : ''}</span>
+        <a href="${esc(item.url)}" target="_blank" rel="noopener">預覽</a>
+      </label>`).join('')
+    : '<div class="empty-note">尚無合併影片，請先按「合併最終影片」。</div>';
+
+  const subtitleRows = `
+    <label class="artifact-row">
+      <input type="radio" name="yt-subtitle" value="" ${selectedSubtitle === '' ? 'checked' : ''}>
+      <span class="artifact-name">不上傳字幕</span>
+    </label>
+    ${artifacts.subtitles.map((item) => `
+      <label class="artifact-row">
+        <input type="radio" name="yt-subtitle" value="${esc(item.name)}" ${item.name === selectedSubtitle ? 'checked' : ''}>
+        <span class="artifact-name">${esc(item.name)}</span>
+        <span class="artifact-meta">${esc(formatSize(item.size))}</span>
+        <a href="${esc(item.url)}" target="_blank" rel="noopener">預覽</a>
+      </label>`).join('')}`;
+
+  const result = state.uploadResult
+    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}` : ''}</div>`
+    : '';
+
+  return `
+    <div class="upload-panel">
+      <div class="upload-grid">
+        <div class="upload-col"><h4>影片</h4>${videoRows}</div>
+        <div class="upload-col"><h4>字幕（選配）</h4>${subtitleRows}</div>
+      </div>
+      <div class="upload-fields">
+        <label class="edit-field"><span>YouTube 標題</span><input type="text" data-role="yt-title" value="${esc(defaultTitle)}"></label>
+        <label class="edit-field"><span>YouTube 簡介</span><textarea data-role="yt-description" rows="4" spellcheck="false">${esc(form.description || '')}</textarea></label>
+      </div>
+      <div class="upload-actions">
+        <button type="button" class="btn primary" data-action="upload-youtube" ${state.uploadBusy || !artifacts.videos.length ? 'disabled' : ''}>
+          ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
+        </button>
+        <span class="hint">影片以「私人」權限上傳，可在 YouTube 後台改為公開；字幕會一併上傳。</span>
+      </div>
+      ${result}
+    </div>
   `;
 }
 
@@ -629,6 +790,10 @@ function renderProject() {
         <button type="button" class="btn ghost" data-action="toggle-raw" title="直接編輯／下載後台劇本 JSON">
           ${state.raw ? '關閉 Raw JSON' : 'Raw JSON'}
         </button>
+        ${state.google.authenticated ? `
+          <button type="button" class="btn ghost" data-action="toggle-upload" title="查看合併成果物並上傳 YouTube">
+            ${state.uploadOpen ? '收起上傳頁' : '上傳 YT'}
+          </button>` : ''}
         <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
           ${mergeBusy ? '合併中…' : '合併最終影片'}
         </button>
@@ -666,6 +831,18 @@ function renderProject() {
         ${shotCards || '<div class="empty-note">這個專案沒有 shots。</div>'}
       </div>
     </section>
+
+    <section class="section" id="upload-section">
+      <div class="section-head">
+        <h3>合併成果物／YouTube 上傳</h3>
+        <span class="count">${(state.artifacts.videos?.length || 0) + (state.artifacts.subtitles?.length || 0)}</span>
+        <button type="button" class="btn ghost mini" data-action="toggle-upload">
+          ${state.uploadOpen ? '收起' : '展開'}
+        </button>
+        <span class="hint">${state.google.authenticated ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入 Google'}</span>
+      </div>
+      ${state.uploadOpen ? renderUploadPanel() : '<div class="empty-note">合併完成後，可在此挑選 final_*.mp4 與 final_*.zh-Hant.srt 上傳到 YouTube。</div>'}
+    </section>
   `;
 }
 
@@ -678,6 +855,10 @@ async function openProject(key) {
   state.editing = null;
   state.batch = null;
   state.raw = null;
+  state.artifacts = { videos: [], subtitles: [] };
+  state.uploadOpen = false;
+  state.uploadResult = null;
+  state.uploadForm = null;
   localStorage.setItem('nve.projectKey', key);
   renderProjectList();
 
@@ -686,9 +867,13 @@ async function openProject(key) {
   projectView.innerHTML = '<div class="loading">載入專案…</div>';
 
   try {
-    const data = await gql(Q_PROJECT, { key });
+    const [data, artifacts] = await Promise.all([
+      gql(Q_PROJECT, { key }),
+      gql(Q_PROJECT_ARTIFACTS, { key }).catch(() => null),
+    ]);
     if (!data.project) throw new Error(`找不到專案：${key}`);
     state.project = data.project;
+    state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
     renderProject();
   } catch (error) {
     state.project = null;
@@ -699,9 +884,13 @@ async function openProject(key) {
 
 async function refreshProject({ keepMerge = false } = {}) {
   if (!state.key) return;
-  const data = await gql(Q_PROJECT, { key: state.key });
+  const [data, artifacts] = await Promise.all([
+    gql(Q_PROJECT, { key: state.key }),
+    gql(Q_PROJECT_ARTIFACTS, { key: state.key }).catch(() => null),
+  ]);
   if (!data.project) throw new Error('找不到專案');
   state.project = data.project;
+  state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
   if (!keepMerge) state.merge = null;
   renderProject();
 }
@@ -1120,6 +1309,58 @@ async function saveRawJson() {
   }
 }
 
+function toggleUploadPanel() {
+  state.uploadOpen = !state.uploadOpen;
+  renderProject();
+  if (state.uploadOpen) {
+    document.getElementById('upload-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+async function uploadToYoutube() {
+  if (!state.project || state.uploadBusy) return;
+  const panel = document.querySelector('.upload-panel');
+  const videoFile = panel?.querySelector('[name="yt-video"]:checked')?.value;
+  const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
+  const title = panel?.querySelector('[data-role="yt-title"]')?.value || '';
+  const description = panel?.querySelector('[data-role="yt-description"]')?.value || '';
+  if (!videoFile) {
+    showToast('請選擇要上傳的影片', 'error');
+    return;
+  }
+
+  state.uploadForm = { video: videoFile, subtitle: subtitleFile, title, description };
+  state.uploadResult = null;
+  state.uploadBusy = true;
+  renderProject();
+
+  try {
+    const response = await fetch('/api/youtube/upload', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        projectKey: state.project.key,
+        videoFile,
+        subtitleFile,
+        title,
+        description,
+      }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    state.uploadResult = payload;
+    showToast('已上傳到 YouTube', 'ok');
+    if (payload.url) window.open(payload.url, '_blank', 'noopener');
+    await loadGoogleStatus();
+  } catch (error) {
+    if (/登入已過期|尚未登入/.test(error.message)) await loadGoogleStatus();
+    showToast(error.message, 'error');
+  } finally {
+    state.uploadBusy = false;
+    renderProject();
+  }
+}
+
 /* ---------- Events ---------- */
 
 projectList.addEventListener('click', (event) => {
@@ -1167,6 +1408,8 @@ projectView.addEventListener('click', (event) => {
     if (state.raw) closeRawJson();
     else openRawJson();
   }
+  else if (action === 'toggle-upload') toggleUploadPanel();
+  else if (action === 'upload-youtube') uploadToYoutube();
   else if (action === 'raw-download') downloadRawJson();
   else if (action === 'raw-reload') reloadRawJson();
   else if (action === 'raw-save') saveRawJson();
@@ -1203,6 +1446,9 @@ searchInput.addEventListener('input', () => {
   renderProjectList();
 });
 
+document.getElementById('google-login').addEventListener('click', loginGoogle);
+document.getElementById('google-logout').addEventListener('click', logoutGoogle);
+
 document.getElementById('refresh-projects').addEventListener('click', async () => {
   const projects = await loadProjects();
   if (state.key && !projects.some((project) => project.key === state.key)) {
@@ -1216,7 +1462,7 @@ document.getElementById('refresh-projects').addEventListener('click', async () =
 /* ---------- Init ---------- */
 
 (async function init() {
-  await loadHealth();
+  await Promise.all([loadHealth(), loadGoogleStatus()]);
   const projects = await loadProjects();
   const savedKey = localStorage.getItem('nve.projectKey');
   const initialKey = savedKey && projects.some((project) => project.key === savedKey)

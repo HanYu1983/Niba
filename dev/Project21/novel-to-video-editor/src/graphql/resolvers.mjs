@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { GraphQLError } from 'graphql';
+import { listMergedArtifacts } from '../artifactService.mjs';
 import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
 import { resolveAssetPath, resolveProjectKey } from '../config.mjs';
 import { readEditorState, setProjectFavorite as writeFavorite } from '../editorState.mjs';
@@ -114,6 +115,11 @@ export function createResolvers(config) {
           if (error instanceof ProjectNotFoundError) return null;
           throw error;
         }
+      }),
+
+      projectArtifacts: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        return listMergedArtifacts(config, project);
       }),
     },
 

@@ -87,6 +87,20 @@ export const typeDefs = /* GraphQL */ `
     assets: ProjectAssets!
   }
 
+  "output/<劇本檔名>/ 內合併工具產生的成果物。"
+  type MergedArtifact {
+    name: String!
+    url: String!
+    "檔案位元組大小。"
+    size: Int!
+    updatedAt: String
+  }
+
+  type MergedArtifacts {
+    videos: [MergedArtifact!]!
+    subtitles: [MergedArtifact!]!
+  }
+
   type GenerationResult {
     success: Boolean!
     projectKey: ID!
@@ -195,6 +209,9 @@ export const typeDefs = /* GraphQL */ `
 
     "讀取劇本檔的原始 JSON 文字（給 raw 編輯器與下載使用）。"
     projectRawJson(key: ID!): RawJsonPayload
+
+    "列出合併後的 final_* 影片與字幕，供 YouTube 上傳頁勾選。"
+    projectArtifacts(projectKey: ID!): MergedArtifacts!
   }
 
   type Mutation {

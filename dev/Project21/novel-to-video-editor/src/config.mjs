@@ -13,6 +13,19 @@ const DEFAULTS = {
   outputDirName: 'output',
   // 編輯器全域狀態（我的最愛等）預設放在 editor 套件目錄，不進專案資料夾。
   editorStatePath: 'editor-state.json',
+  auth: {
+    clientSecretPath: 'client_secret_36532962877-scnnag8ah7fk13j13ui19j7hngm0cqkk.apps.googleusercontent.com.json',
+    tokenPath: 'google-token.json',
+    redirectUri: null,
+    scopes: [
+      'openid',
+      'email',
+      'profile',
+      'https://www.googleapis.com/auth/youtube.upload',
+      'https://www.googleapis.com/auth/youtube',
+      'https://www.googleapis.com/auth/youtube.readonly',
+    ],
+  },
   ffmpegPath: 'ffmpeg',
   ffprobePath: 'ffprobe',
   tools: {
@@ -132,6 +145,7 @@ export async function loadConfig(overrides = {}) {
     },
     mock: { ...DEFAULTS.mock, ...(fileConfig.mock || {}), ...(overrides.mock || {}) },
     merge: { ...DEFAULTS.merge, ...(fileConfig.merge || {}), ...(overrides.merge || {}) },
+    auth: { ...DEFAULTS.auth, ...(fileConfig.auth || {}), ...(overrides.auth || {}) },
   };
 
   const rootSetting = process.env.NVE_ROOT_DIR || merged.rootDir;
@@ -149,6 +163,15 @@ export async function loadConfig(overrides = {}) {
     throw new Error(`config.outputDirName 不是合法資料夾名稱：${outputDirName}`);
   }
   const editorStatePath = path.resolve(packageRoot, String(merged.editorStatePath || DEFAULTS.editorStatePath));
+
+  const authSetting = merged.auth || {};
+  const clientSecretPath = path.resolve(packageRoot, String(authSetting.clientSecretPath || DEFAULTS.auth.clientSecretPath));
+  const googleTokenPath = path.resolve(packageRoot, String(authSetting.tokenPath || DEFAULTS.auth.tokenPath));
+  const scopes = Array.isArray(authSetting.scopes) && authSetting.scopes.length
+    ? authSetting.scopes.map(String)
+    : [...DEFAULTS.auth.scopes];
+  // Google 後台必須登錄完全相同的 callback URL；預設用 localhost（與 client_secret 既有設定一致）。
+  const redirectUri = String(authSetting.redirectUri || `http://localhost:${port}/auth/google/callback`);
 
   const toolsDir = path.resolve(packageRoot, String(merged.tools.dir || DEFAULTS.tools.dir));
   const videoMode = String(merged.generation.video.mode || DEFAULTS.generation.video.mode).toLowerCase();
@@ -171,6 +194,12 @@ export async function loadConfig(overrides = {}) {
     useMock: asBoolean(process.env.NVE_USE_MOCK, asBoolean(merged.useMock, true)),
     outputDirName,
     editorStatePath,
+    auth: Object.freeze({
+      clientSecretPath,
+      tokenPath: googleTokenPath,
+      redirectUri,
+      scopes: Object.freeze(scopes),
+    }),
     ffmpegPath: String(merged.ffmpegPath || DEFAULTS.ffmpegPath),
     ffprobePath: String(merged.ffprobePath || DEFAULTS.ffprobePath),
     toolsDir,

@@ -1,10 +1,21 @@
 import http from 'node:http';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { createYoga } from 'graphql-yoga';
 import { makeExecutableSchema } from '@graphql-tools/schema';
-import { loadConfig } from './config.mjs';
+import { assertInside, loadConfig, resolveProjectKey } from './config.mjs';
+import {
+  buildAuthorizationUrl,
+  clearTokens,
+  consumeOAuthState,
+  createOAuthState,
+  exchangeCodeForToken,
+  getAuthStatus,
+  requireValidToken,
+} from './googleAuth.mjs';
+import { uploadToYouTube } from './youtubeService.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { typeDefs } from './graphql/schema.mjs';
 import { scanProjectCatalog } from './scanner.mjs';
@@ -65,6 +76,13 @@ mutation UpdateRawJson($projectKey: ID!, $content: String!) {
     success message byteSize refCount shotCount warnings
   }
 }
+
+query ProjectArtifacts($key: ID!) {
+  projectArtifacts(projectKey: $key) {
+    videos { name url size updatedAt }
+    subtitles { name url size updatedAt }
+  }
+}
 `;
 
 function jsonResponse(res, status, payload) {
@@ -75,6 +93,65 @@ function jsonResponse(res, status, payload) {
   });
   res.end(body);
 }
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function htmlResponse(res, status, title, message, ok = false) {
+  const body = `<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0f17;color:#e6edf7;display:grid;place-items:center;height:100vh;margin:0}
+main{max-width:520px;padding:28px;border:1px solid #243044;border-radius:16px;background:#0f1622;line-height:1.8}</style></head>
+<body><main><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p>
+${ok ? '<button type="button" onclick="window.close()">關閉視窗</button>' : ''}
+<script>
+  if (window.opener) {
+    window.opener.postMessage({ type: 'nve-google-auth', ok: ${ok ? 'true' : 'false'} }, '*');
+  }
+  ${ok ? 'setTimeout(() => window.close(), 2500);' : ''}
+</script></main></body></html>`;
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(body);
+}
+
+function parseCookies(req) {
+  const result = {};
+  for (const part of String(req.headers.cookie || '').split(';')) {
+    const index = part.indexOf('=');
+    if (index < 0) continue;
+    const key = part.slice(0, index).trim();
+    const value = part.slice(index + 1).trim();
+    try {
+      result[key] = decodeURIComponent(value);
+    } catch {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
+async function readJsonBody(req) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > 1024 * 1024) throw new Error('請求內容過大（上限 1MB）');
+    chunks.push(chunk);
+  }
+  const text = Buffer.concat(chunks).toString('utf8');
+  return text ? JSON.parse(text) : {};
+}
+
+const STATE_COOKIE = 'nve_oauth_state';
 
 async function handleGraphQL(req, res, yoga) {
   const host = req.headers.host || 'localhost';
@@ -123,6 +200,119 @@ async function handlePublic(req, res, config, pathname) {
   await sendFile(req, res, path.join(config.publicDir, fileName), { cacheControl: 'no-cache' });
 }
 
+/** Google OAuth 與 YouTube 上傳的 HTTP 端點；回傳 true 表示已處理。 */
+async function handleGoogleEndpoints(req, res, config, url) {
+  if (url.pathname === '/auth/google/start') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    const state = createOAuthState();
+    res.setHeader('Set-Cookie', `${STATE_COOKIE}=${state}; HttpOnly; SameSite=Lax; Path=/; Max-Age=600`);
+    const authUrl = await buildAuthorizationUrl(config, state);
+    jsonResponse(res, 200, {
+      url: authUrl,
+      redirectUri: config.auth.redirectUri,
+      scopes: config.auth.scopes,
+    });
+    return true;
+  }
+
+  if (url.pathname === '/auth/google/status') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    jsonResponse(res, 200, await getAuthStatus(config));
+    return true;
+  }
+
+  if (url.pathname === '/auth/google/logout') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { Allow: 'POST' });
+      res.end();
+      return true;
+    }
+    await clearTokens(config);
+    jsonResponse(res, 200, { ok: true, message: '已清除本機 Google 登入狀態' });
+    return true;
+  }
+
+  if (url.pathname === '/auth/google/callback') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    const code = url.searchParams.get('code');
+    const state = url.searchParams.get('state');
+    const cookieState = parseCookies(req)[STATE_COOKIE];
+    const stateValid = Boolean(state) && state === cookieState && consumeOAuthState(state);
+    if (!stateValid) {
+      res.setHeader('Set-Cookie', `${STATE_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
+      htmlResponse(res, 400, 'Google 登入失敗', 'OAuth state 驗證失敗，請回到編輯器重新按下登入。', false);
+      return true;
+    }
+    res.setHeader('Set-Cookie', `${STATE_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
+    if (!code) {
+      const error = url.searchParams.get('error') || '使用者取消授權';
+      htmlResponse(res, 400, 'Google 登入失敗', `授權未完成：${error}`, false);
+      return true;
+    }
+    try {
+      await exchangeCodeForToken(config, code);
+      htmlResponse(res, 200, 'Google 登入成功', '已取得 YouTube 存取權，請回到編輯器繼續。', true);
+    } catch (error) {
+      htmlResponse(res, 500, 'Google 登入失敗', error.message, false);
+    }
+    return true;
+  }
+
+  if (url.pathname === '/api/youtube/upload') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { Allow: 'POST' });
+      res.end();
+      return true;
+    }
+    try {
+      const body = await readJsonBody(req);
+      const project = resolveProjectKey(config, body.projectKey);
+      const videoFile = String(body.videoFile || '');
+      if (!videoFile) throw new Error('請選擇要上傳的影片');
+      const videoPath = assertInside(project.outputDir, path.join(project.outputDir, videoFile), '影片檔');
+      const videoStat = await fs.stat(videoPath);
+      if (!videoStat.isFile()) throw new Error(`影片檔不存在：${videoFile}`);
+
+      let subtitlePath = null;
+      if (body.subtitleFile) {
+        const subtitleFile = String(body.subtitleFile);
+        if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
+        subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
+        const subtitleStat = await fs.stat(subtitlePath);
+        if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+      }
+
+      const token = await requireValidToken(config);
+      const result = await uploadToYouTube({
+        token,
+        filePath: videoPath,
+        subtitlePath,
+        title: body.title,
+        description: body.description,
+      });
+      jsonResponse(res, 200, { ok: true, ...result });
+    } catch (error) {
+      const status = /尚未登入 Google|登入已過期/.test(error.message) ? 401 : 400;
+      jsonResponse(res, status, { ok: false, error: error.message });
+    }
+    return true;
+  }
+
+  return false;
+}
+
 async function handleRequest(req, res, config, yoga) {
   const host = req.headers.host || 'localhost';
   let url;
@@ -133,6 +323,8 @@ async function handleRequest(req, res, config, yoga) {
     res.end('Bad Request');
     return;
   }
+
+  if (await handleGoogleEndpoints(req, res, config, url)) return;
 
   if (url.pathname === '/graphql' || url.pathname === '/graphql/') {
     await handleGraphQL(req, res, yoga);
