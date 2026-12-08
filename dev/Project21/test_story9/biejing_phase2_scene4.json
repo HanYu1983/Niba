@@ -46,7 +46,7 @@
     {
       "id": "SC04_S02",
       "prompt": "Medium close-up from a three-quarter rear-side angle on the lively Lantern Festival street at night, warm red lantern light glowing on her cheek. The young woman in a gray-blue patchwork linen dress keeps walking forward pulling her small wooden cart without turning her head, speaking lightly with relaxed teasing lip movement: \"跟了兩條街了。\" Audio: clear, warm-toned young female voice in a casual, teasing tone over distant lantern street ambience, no music. No subtitles, no captions.",
-      "duration": 4,
+      "duration": 2,
       "dialog": "跟了兩條街了。",
       "ref_ids": [
         "ref_anian_lantern_street"
@@ -55,7 +55,7 @@
     {
       "id": "SC04_S03",
       "prompt": "Medium close-up on the identical woman in a long dark hooded cloak three paces behind on the Lantern Festival night street, warm red lantern light grazing the edge of her hood while leaving half her face in 1:4 shadow. Slightly caught off guard, she speaks softly from beneath the hood with minimal lip movement: \"……我只是路過。\" Audio: cool, composed, low-pitched young female voice with slight restrained embarrassment over distant night street ambience, no music. No subtitles, no captions.",
-      "duration": 4,
+      "duration": 2,
       "dialog": "……我只是路過。",
       "ref_ids": [
         "ref_zhaoning_lantern_street"
@@ -64,7 +64,7 @@
     {
       "id": "SC04_S04",
       "prompt": "Medium shot on the Lantern Festival night street illuminated by warm red hanging lanterns. The young woman in a gray-blue patchwork linen dress pauses beside her wooden vegetable cart, turning slightly over her shoulder with a playful, street-smart smile and natural lip movement: \"要買菜嗎？今晚的蘿蔔很甜。不買就別擋著人家的道。\" Audio: clear, warm-toned young female voice with playful market humor over distant festive street murmur, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "要買菜嗎？今晚的蘿蔔很甜。不買就別擋著人家的道。",
       "ref_ids": [
         "ref_anian_lantern_street"
@@ -73,7 +73,7 @@
     {
       "id": "SC04_S05",
       "prompt": "Medium close-up on the Lantern Festival night street. The woman in a dark hooded cloak steps closer to the wooden cart, looking down at the fluffy white-and-cream Persian cat sitting inside the woven bamboo basket under warm red lantern light. She speaks coolly, turning the tables with a probing tone: \"你這籃子裡，裝的是貓，還是主意？\" Audio: cool, composed, low-pitched young female voice in a calm probing tone over quiet night street ambience, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "你這籃子裡，裝的是貓，還是主意？",
       "ref_ids": [
         "ref_zhaoning_lantern_street",
@@ -83,7 +83,7 @@
     {
       "id": "SC04_S06",
       "prompt": "Medium close-up on the Lantern Festival night street lit by warm red lanterns. The young woman in a gray-blue patchwork linen dress rests one hand casually on the wooden cart handle, answering smoothly with a bright, unhurried smile: \"都裝。大人要哪一樣？\" Audio: clear, warm-toned young female voice with nimble, cheerful wit over night street ambience, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 2,
       "dialog": "都裝。大人要哪一樣？",
       "ref_ids": [
         "ref_anian_lantern_street"
@@ -92,7 +92,7 @@
     {
       "id": "SC04_S07",
       "prompt": "Medium close-up on the Lantern Festival night street. The woman in a dark hooded cloak extends a pale finger toward the fluffy white-and-cream Persian cat in the bamboo basket, a faint genuine smile touching her lips under the warm red lantern glow: \"……我要那個不說話的。\" Audio: cool, composed, low-pitched young female voice with a rare hint of warmth, followed by a tiny gold bell chime, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "……我要那個不說話的。",
       "ref_ids": [
         "ref_zhaoning_lantern_street",
@@ -111,7 +111,7 @@
     {
       "id": "SC04_S09",
       "prompt": "Medium close-up inside the quiet embroidery workshop with warm golden afternoon sunlight slanting from the side window across her face. Seated at the wooden embroidery frame, the young woman in a gray-blue patchwork linen dress deftly splits a silk thread into fine strands and stitches the twin lotus flowers, speaking with focused calm: \"並蒂蓮。一根線劈成十六股，兩朵花才繡得一樣。\" Audio: clear, warm-toned young female voice in a calm focused tone with subtle silk-threading sounds, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "並蒂蓮。一根線劈成十六股，兩朵花才繡得一樣。",
       "ref_ids": [
         "ref_anian_workshop_lotus"
@@ -120,7 +120,7 @@
     {
       "id": "SC04_S10",
       "prompt": "Medium close-up inside the embroidery workshop. Standing a foot behind the seated embroiderer, the identical woman wearing a pale lavender everyday silk robe is rim-lit by slanting golden afternoon sunlight from the side window, gently twirling a cat-embroidered round silk fan in her hand as she speaks with cool, royal pragmatism: \"為什麼要一樣？不一樣，才分得出哪朵是真的。\" Audio: cool, composed, low-pitched young female voice in a rational, slightly ruthless tone over quiet workshop room tone, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "為什麼要一樣？不一樣，才分得出哪朵是真的。",
       "ref_ids": [
         "ref_zhaoning_workshop_lotus"
@@ -129,7 +129,7 @@
     {
       "id": "SC04_S11",
       "prompt": "Close-up inside the embroidery workshop illuminated by slanting golden afternoon sunlight, tilting from the seated woman's calm face down to her hands over the wooden frame. Her embroidery needle freezes half an inch above the twin lotus petals right beside the iron embroidery scissors resting on the frame edge as she speaks gravely: \"分得出，就有一朵要被剪掉。\" Audio: clear, warm-toned young female voice turning heavy and compassionate over dead-silent room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "分得出，就有一朵要被剪掉。",
       "ref_ids": [
         "ref_anian_workshop_lotus"
@@ -138,7 +138,7 @@
     {
       "id": "SC04_S12",
       "prompt": "Close-up of the young woman in a gray-blue patchwork linen dress seated at the wooden embroidery frame under warm golden side window light. Looking down calmly at the twin lotus silk embroidery, she resumes stitching smoothly and speaks softly: \"給一個……和我長得一樣的人。\" Audio: clear, warm-toned young female voice in a quiet, serene tone over faint needle-and-silk sound, no music. No subtitles, no captions.",
-      "duration": 5,
+      "duration": 4,
       "dialog": "給一個……和我長得一樣的人。",
       "ref_ids": [
         "ref_anian_workshop_lotus"
@@ -147,7 +147,7 @@
     {
       "id": "SC04_S13",
       "prompt": "Medium close-up inside the embroidery workshop as the slanting golden afternoon sunlight shifts directly onto the twin lotus petals on the frame. The young woman in a gray-blue patchwork linen dress keeps her head bowed threading the needle, speaking with gentle warmth and quiet honesty: \"我從第一眼就看出來了。大人不必裝。\" Audio: clear, warm-toned young female voice, gentle and reassuring over quiet workshop room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "我從第一眼就看出來了。大人不必裝。",
       "ref_ids": [
         "ref_anian_workshop_lotus"
@@ -156,7 +156,7 @@
     {
       "id": "SC04_S14",
       "prompt": "Close-up of the identical woman in a pale lavender everyday silk robe standing behind the frame, side-backlit by warm golden afternoon sunlight. Her hand holding the cat-embroidered round fan abruptly stops spinning, frozen still on the fan's surface, as her icy composure cracks and her eyes widen with startled emotion: \"那你為什麼不揭穿我？\" Audio: cool, composed, low-pitched young female voice trembling slightly with shock and vulnerability over quiet room tone, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 2,
       "dialog": "那你為什麼不揭穿我？",
       "ref_ids": [
         "ref_zhaoning_workshop_lotus"
@@ -164,8 +164,8 @@
     },
     {
       "id": "SC04_S15",
-      "prompt": "Two-shot close-up inside the embroidery workshop illuminated by slanting golden afternoon sunlight across the twin lotus frame, contrasting the cool immaculate pale lavender silk sleeve of the standing woman against the warm hand-mended patchwork sleeve of the seated embroiderer. The seated woman keeps stitching with a tender, forgiving smile while the standing woman gazes at her in silence, her eyes glistening as her defenses melt away. The seated woman speaks softly: \"因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。\" Audio: clear, warm-toned young female voice, deeply tender and comforting over quiet workshop room tone, no music. No subtitles, no captions.",
-      "duration": 9,
+      "prompt": "Two-shot close-up inside the embroidery workshop illuminated by slanting golden afternoon sunlight across the twin lotus frame, contrasting the cool immaculate pale lavender silk sleeve of the standing woman against the warm hand-mended patchwork sleeve of the seated embroiderer. While the standing woman gazes at her in silence with glistening eyes as her defenses melt away, the seated woman keeps stitching, opens her mouth, and visibly speaks with clear, natural lip movement as she articulates every word: \"因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。\" Audio: clear, soft-spoken warm young female voice, deeply tender and comforting over quiet workshop room tone, no music. No subtitles, no captions.",
+      "duration": 6,
       "dialog": "因為你看著我繡花的樣子，像一個從來沒被人縫過衣服的人。",
       "ref_ids": [
         "ref_anian_workshop_lotus",

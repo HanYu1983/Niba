@@ -29,7 +29,7 @@
   "shots": [
     {
       "id": "SC03_S01",
-      "prompt": "Wide high-to-low establishing shot of wide white marble palace steps strewn with pink cherry blossom petals under bright soft 1:2 spring morning sunlight filtering through blooming cherry trees. Standing on the upper steps is the regal young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown, flanked by the palace maid in a dark-cyan dress holding a lacquer tray and the stern imperial guard commander in dark steel-and-crimson armor with his hand on his sword hilt. Kneeling on the lower marble step beside a woven bamboo basket is the identical young woman in a gray-blue patchwork linen dress. Sitting on a brocade cushion on a step corner between them is the white-and-cream Persian cat. The guard commander barks down fiercely: \"跪下！見長公主，還不跪！\" Audio: stern, commanding male voice echoing slightly on stone steps over spring wind, no music. No subtitles, no captions.",
+      "prompt": "Wide high-to-low establishing shot of wide white marble palace steps strewn with swirling pink cherry blossom petals under bright soft spring morning sunlight filtering through blooming cherry trees. Standing on the upper steps, the regal young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown slowly shifts her gaze downward as her wide sleeves sway gently in the breeze; beside her, the palace maid in a dark-cyan dress flinches slightly and tightens her grip on the lacquer tray. Next to them, the stern imperial guard commander in dark steel-and-crimson armor steps forward, grips his sword hilt, and barks down fiercely: \"跪下！見長公主，還不跪！\" On the lower marble step beside a woven bamboo basket, the identical young woman in a gray-blue patchwork linen dress startles slightly at the shout, tilting her head up while her dress flutters in the wind. Sitting on a brocade cushion on a step corner between them, the white-and-cream Persian cat twitches its ears and whips its fluffy tail, turning its head toward the commander. Audio: stern, commanding male voice echoing slightly on stone steps over spring wind, no music. No subtitles, no captions.",
       "duration": 3,
       "dialog": "跪下！見長公主，還不跪！",
       "ref_ids": [
@@ -98,7 +98,7 @@
     },
     {
       "id": "SC03_S08",
-      "prompt": "Medium shot on the upper white marble palace steps strewn with cherry blossom petals. The palace maid in a dark-cyan dress holding a lacquer tray steps forward hesitantly, speaking with anxious concern: \"郡主——\" The regal young woman in red-black-gold cuts her off sharply without looking back: \"我說，退下。\" Both the palace maid and the imperial guard commander in dark armor bow hastily and retreat down the steps. Audio: anxious young female maid voice cut short by sharp, commanding low-pitched female voice, followed by receding footsteps on stone, no music. No subtitles, no captions.",
+      "prompt": "Medium shot on the upper white marble palace steps strewn with cherry blossom petals. The palace maid in a dark-cyan dress holding a lacquer tray steps forward hesitantly, speaking with anxious concern: \"郡主\" The regal young woman in red-black-gold cuts her off sharply without looking back: \"我說，退下。\" Both the palace maid and the imperial guard commander in dark armor bow hastily and retreat down the steps. Audio: anxious young female maid voice cut short by sharp, commanding low-pitched female voice, followed by receding footsteps on stone, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "青禾:郡主—— / 我說，退下。",
       "ref_ids": [
@@ -138,7 +138,7 @@
     },
     {
       "id": "SC03_S10c",
-      "prompt": "Tighter close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step, her eyes softening with quiet tenderness as cherry blossom petals drift behind her and she finishes softly: \"她一直在念一個人的名字，念到忘了自己要念誰。\" Audio: clear, warm-toned young female voice with deep tenderness and quiet sorrow over gentle wind, no music. No subtitles, no captions.",
+      "prompt": "Tighter close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step. Her eyes soften with quiet tenderness as cherry blossom petals drift behind her, and she speaks clearly yet gently, her lips moving naturally as she articulates every word: \"她一直在念一個人的名字，念到忘了自己要念誰。\" Audio: clear, warm-toned young female voice speaking softly with deep tenderness and quiet sorrow over gentle wind, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "她一直在念一個人的名字，念到忘了自己要念誰。",
       "ref_ids": [
@@ -173,7 +173,7 @@
     },
     {
       "id": "SC03_S14",
-      "prompt": "Close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step. Her hand loosens from the jade, her lips part slightly, and her eyes widen in stunned awe as she whispers softly: \"……大人。\" Audio: breathless, stunned young female whisper over quiet spring wind, no music. No subtitles, no captions.",
+      "prompt": "Close-up on the young woman in a gray-blue patchwork linen dress on the sunlit marble step. Her hand loosens from the jade and her eyes widen in stunned awe; she immediately opens her mouth and visibly speaks in a hushed, breathless tone: \"大人。\" Audio: breathless, stunned young female voice speaking in a quiet, airy hush over gentle spring wind, no music. No subtitles, no captions.",
       "duration": 2,
       "dialog": "……大人。",
       "ref_ids": [
@@ -182,8 +182,8 @@
     },
     {
       "id": "SC03_S15",
-      "prompt": "Close-up on the regal young woman in a red-black-gold ceremonial robe looking at the identical woman in the soft foreground right on the sunlit marble steps. She blurts out with unguarded warmth: \"別叫大人。\" The woman in gray-blue asks eagerly in return: \"那叫什麼？\" Audio: unguarded warm low-pitched female voice followed by hopeful, curious warm-toned female voice, no music. No subtitles, no captions.",
-      "duration": 4,
+      "prompt": "Over-the-shoulder medium shot on the sunlit marble steps showing two women facing each other: the regal young woman in a red-black-gold ceremonial robe on the left, and the other woman in a gray-blue robe on the right. First, the woman in red-black-gold speaks with unguarded warmth: \"別叫大人。\" Then she pauses and closes her mouth. Immediately after, the woman in gray-blue reacts, opens her mouth, and asks eagerly: \"那叫什麼？\" Audio: dialogue between two distinct female speakers",
+      "duration": 3,
       "dialog": "別叫大人。那叫什麼？",
       "ref_ids": [
         "ref_zhaoning_palace_steps",
