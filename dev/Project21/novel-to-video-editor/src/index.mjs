@@ -15,7 +15,9 @@ import {
   getAuthStatus,
   requireValidToken,
 } from './googleAuth.mjs';
-import { listCaptionTracks, uploadToYouTube } from './youtubeService.mjs';
+import { addVideoToPlaylist, ensurePlaylist, listCaptionTracks, uploadToYouTube } from './youtubeService.mjs';
+import { updateYoutubeMeta } from './metadataService.mjs';
+import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { createVideoJobService } from './videoJobService.mjs';
 import { typeDefs } from './graphql/schema.mjs';
@@ -327,7 +329,7 @@ async function handleGoogleEndpoints(req, res, config, url) {
     }
     try {
       const body = await readJsonBody(req);
-      const project = resolveProjectKey(config, body.projectKey);
+      const project = await loadProject(config, body.projectKey);
       const videoFile = String(body.videoFile || '');
       if (!videoFile) throw new Error('請選擇要上傳的影片');
       const videoPath = assertInside(project.outputDir, path.join(project.outputDir, videoFile), '影片檔');
@@ -343,15 +345,38 @@ async function handleGoogleEndpoints(req, res, config, url) {
         if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
       }
 
+      const title = String(body.title || '').trim();
+      const description = typeof body.description === 'string' ? body.description : String(body.description || '');
+      const playlist = String(body.playlist || '').trim();
+
+      // 使用者要求：標題/簡介/播放清單名稱放入專案 metadata 管理（上傳時一併保存）
+      await updateYoutubeMeta(project, { title, description, playlist });
+
       const token = await requireValidToken(config);
       const result = await uploadToYouTube({
         token,
         filePath: videoPath,
         subtitlePath,
-        title: body.title,
-        description: body.description,
+        title,
+        description,
       });
-      jsonResponse(res, 200, { ok: true, ...result });
+
+      let playlistResult = null;
+      let playlistError = null;
+      if (playlist) {
+        try {
+          const ensured = await ensurePlaylist(token, playlist);
+          if (ensured?.id) {
+            await addVideoToPlaylist(token, ensured.id, result.videoId);
+            playlistResult = { id: ensured.id, title: ensured.title, created: ensured.created };
+          }
+        } catch (error) {
+          // 影片已上傳成功，播放清單失敗不應讓整體變成失敗；回傳警告供 UI 顯示。
+          playlistError = error.message || String(error);
+        }
+      }
+
+      jsonResponse(res, 200, { ok: true, ...result, playlist: playlistResult, playlistError });
     } catch (error) {
       const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
       jsonResponse(res, status, { ok: false, error: error.message });

@@ -24,6 +24,13 @@ export const typeDefs = /* GraphQL */ `
     url: String!
   }
 
+  "YouTube 上傳預設資訊（存於專案 metadata）。"
+  type YoutubeMeta {
+    title: String!
+    description: String!
+    playlist: String!
+  }
+
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
     updatedAt: String
@@ -31,6 +38,8 @@ export const typeDefs = /* GraphQL */ `
     selectedVideos: [SelectedAssetEntry!]!
     "勾選不參與最終合併的 shot_id 列表。"
     ignoredVideos: [ID!]!
+    "YouTube 上傳表單預設值。"
+    youtube: YoutubeMeta!
   }
 
   type ProjectData {
@@ -260,6 +269,13 @@ export const typeDefs = /* GraphQL */ `
     warnings: [String!]!
   }
 
+  type YoutubeMetaResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    youtube: YoutubeMeta!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）。"
     projects: [ProjectSummary!]!
@@ -310,6 +326,9 @@ export const typeDefs = /* GraphQL */ `
     寫回時統一為 2 空白縮排＋結尾換行。
     """
     updateRawJson(projectKey: ID!, content: String!): UpdateRawJsonResult!
+
+    "更新專案的 YouTube 上傳預設資訊（寫入 metadata.json）。"
+    updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String): YoutubeMetaResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

@@ -4,6 +4,8 @@ import path from 'node:path';
 const VIDEO_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos';
 const CAPTION_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/captions';
 const CAPTION_API_URL = 'https://www.googleapis.com/youtube/v3/captions';
+const PLAYLISTS_API_URL = 'https://www.googleapis.com/youtube/v3/playlists';
+const PLAYLIST_ITEMS_API_URL = 'https://www.googleapis.com/youtube/v3/playlistItems';
 
 function authHeaders(token) {
   return {
@@ -145,4 +147,63 @@ export async function listCaptionTracks(token, videoId) {
     failureReason: item.snippet?.failureReason || null,
     lastUpdated: item.snippet?.lastUpdated || null,
   }));
+}
+
+async function listMyPlaylists(token) {
+  const items = [];
+  let pageToken = '';
+  for (let page = 0; page < 10; page += 1) {
+    const params = new URLSearchParams({ part: 'snippet', mine: 'true', maxResults: '50' });
+    if (pageToken) params.set('pageToken', pageToken);
+    const response = await fetch(`${PLAYLISTS_API_URL}?${params}`, { headers: authHeaders(token) });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(`查詢播放清單失敗：${payload.error?.message || response.statusText}`);
+    }
+    for (const item of payload.items || []) {
+      items.push({ id: item.id, title: item.snippet?.title || '' });
+    }
+    pageToken = payload.nextPageToken || '';
+    if (!pageToken) break;
+  }
+  return items;
+}
+
+export async function ensurePlaylist(token, title) {
+  const name = String(title || '').trim();
+  if (!name) return null;
+  const existing = (await listMyPlaylists(token)).find((item) => item.title.trim().toLowerCase() === name.toLowerCase());
+  if (existing?.id) return { id: existing.id, title: existing.title, created: false };
+
+  const response = await fetch(`${PLAYLISTS_API_URL}?part=snippet,status`, {
+    method: 'POST',
+    headers: { ...authHeaders(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      snippet: { title: name, description: '' },
+      status: { privacyStatus: 'private' },
+    }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.id) {
+    throw new Error(`建立播放清單失敗：${payload.error?.message || response.statusText}`);
+  }
+  return { id: payload.id, title: payload.snippet?.title || name, created: true };
+}
+
+export async function addVideoToPlaylist(token, playlistId, videoId) {
+  const response = await fetch(`${PLAYLIST_ITEMS_API_URL}?part=snippet`, {
+    method: 'POST',
+    headers: { ...authHeaders(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      snippet: {
+        playlistId,
+        resourceId: { kind: 'youtube#video', videoId },
+      },
+    }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.id) {
+    throw new Error(`加入播放清單失敗：${payload.error?.message || response.statusText}`);
+  }
+  return { playlistItemId: payload.id };
 }

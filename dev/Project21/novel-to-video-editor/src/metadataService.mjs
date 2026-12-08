@@ -13,6 +13,11 @@ export function emptyMetadata(projectKey) {
     selectedRefs: {},
     selectedVideos: {},
     ignoredVideos: [],
+    youtube: {
+      title: '',
+      description: '',
+      playlist: '',
+    },
   };
 }
 
@@ -37,6 +42,11 @@ function normalizeMetadata(raw, projectKey) {
   }
   if (Array.isArray(raw.ignoredVideos)) {
     metadata.ignoredVideos = [...new Set(raw.ignoredVideos.filter((value) => typeof value === 'string' && value))];
+  }
+  if (isPlainObject(raw.youtube)) {
+    if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
+    if (typeof raw.youtube.description === 'string') metadata.youtube.description = raw.youtube.description;
+    if (typeof raw.youtube.playlist === 'string') metadata.youtube.playlist = raw.youtube.playlist;
   }
   return metadata;
 }
@@ -72,12 +82,18 @@ export async function readMetadata(project) {
 }
 
 export async function writeMetadata(project, metadata) {
+  const youtube = metadata.youtube && typeof metadata.youtube === 'object' ? metadata.youtube : {};
   const payload = {
     projectKey: project.key,
     updatedAt: metadata.updatedAt || new Date().toISOString(),
     selectedRefs: metadata.selectedRefs,
     selectedVideos: metadata.selectedVideos,
     ignoredVideos: metadata.ignoredVideos,
+    youtube: {
+      title: typeof youtube.title === 'string' ? youtube.title : '',
+      description: typeof youtube.description === 'string' ? youtube.description : '',
+      playlist: typeof youtube.playlist === 'string' ? youtube.playlist : '',
+    },
   };
   await writeFileAtomic(project.metadataPath, `${JSON.stringify(payload, null, 2)}\n`);
   return payload;
@@ -121,6 +137,19 @@ export async function selectShotVideo(project, shotId, fileName) {
   return writeMetadata(project, metadata);
 }
 
+/**
+ * 重新生成分鏡時清掉手動選用版本，讓合併/工具回到「取最新檔」行為。
+ * 只移除指定 shot，不影響其他 shot 或 ignored 狀態。
+ */
+export async function clearShotVideoSelection(project, shotId) {
+  findShot(project, shotId);
+  const metadata = await readMetadata(project);
+  if (!Object.prototype.hasOwnProperty.call(metadata.selectedVideos, shotId)) return metadata;
+  delete metadata.selectedVideos[shotId];
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
 export async function setShotVideoIgnored(project, shotId, ignored) {
   findShot(project, shotId);
   const metadata = await readMetadata(project);
@@ -128,6 +157,17 @@ export async function setShotVideoIgnored(project, shotId, ignored) {
   if (ignored) next.add(shotId);
   else next.delete(shotId);
   metadata.ignoredVideos = [...next];
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+export async function updateYoutubeMeta(project, { title, description, playlist }) {
+  const metadata = await readMetadata(project);
+  metadata.youtube = {
+    title: typeof title === 'string' ? title : (metadata.youtube?.title || ''),
+    description: typeof description === 'string' ? description : (metadata.youtube?.description || ''),
+    playlist: typeof playlist === 'string' ? playlist : (metadata.youtube?.playlist || ''),
+  };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -260,5 +300,10 @@ export async function toGraphQLMetadata(config, project, metadata) {
     selectedRefs: await buildEntries(metadata.selectedRefs, 'refs', refIds),
     selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),
     ignoredVideos: metadata.ignoredVideos.filter((shotId) => shotIds.has(shotId)),
+    youtube: {
+      title: metadata.youtube?.title || '',
+      description: metadata.youtube?.description || '',
+      playlist: metadata.youtube?.playlist || '',
+    },
   };
 }

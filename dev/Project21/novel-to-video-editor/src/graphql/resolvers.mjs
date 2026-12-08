@@ -18,12 +18,14 @@ import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
+  clearShotVideoSelection,
   readMetadata,
   resolveShotReferences,
   selectRefImage,
   selectShotVideo,
   setShotVideoIgnored,
   toGraphQLMetadata,
+  updateYoutubeMeta,
 } from '../metadataService.mjs';
 import {
   loadProject,
@@ -230,6 +232,9 @@ export function createResolvers(config, videoJobs = null) {
           }
         }
 
+        // 重新生成時清掉手動選用，避免舊選用擋住新結果；完成後由「工具取最新」接手。
+        await clearShotVideoSelection(project, shotId);
+
         const generated = config.useMock
           ? await generateMockShotVideo({ project, shot, config })
           : await realGenerateShotVideo({ project, shot, references, config });
@@ -257,6 +262,12 @@ export function createResolvers(config, videoJobs = null) {
         const targets = project.data.shots.filter((shot) => (
           !ignored.has(shot.id) && (!requested || requested.has(shot.id))
         ));
+
+        // 重新投稿（含單鏡重生）時先清掉手動選用版本，避免舊選用擋住新結果。
+        // 只清本次目標分鏡；其他分鏡與 ignored 狀態不動。
+        for (const shot of targets) {
+          await clearShotVideoSelection(project, shot.id);
+        }
 
         const items = [];
         for (const shot of targets) {
@@ -401,6 +412,18 @@ export function createResolvers(config, videoJobs = null) {
           refCount: result.refCount,
           shotCount: result.shotCount,
           warnings: result.warnings,
+        };
+      }),
+
+      updateYoutubeMeta: safe(async (_parent, { projectKey, title, description, playlist }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await updateYoutubeMeta(project, { title, description, playlist });
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        return {
+          success: true,
+          projectKey: project.key,
+          message: '已儲存 YouTube 上傳設定',
+          youtube: graphqlMetadata.youtube,
         };
       }),
 

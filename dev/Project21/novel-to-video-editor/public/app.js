@@ -73,6 +73,7 @@ const Q_PROJECT = `
           selectedRefs { targetId fileName url }
           selectedVideos { targetId fileName url }
           ignoredVideos
+          youtube { title description playlist }
         }
       }
       assets {
@@ -211,6 +212,15 @@ const M_UPDATE_RAW = `
   mutation UpdateRawJson($projectKey: ID!, $content: String!) {
     updateRawJson(projectKey: $projectKey, content: $content) {
       success projectKey message byteSize refCount shotCount warnings
+    }
+  }
+`;
+
+const M_UPDATE_YOUTUBE_META = `
+  mutation UpdateYoutubeMeta($projectKey: ID!, $title: String, $description: String, $playlist: String) {
+    updateYoutubeMeta(projectKey: $projectKey, title: $title, description: $description, playlist: $playlist) {
+      success projectKey message
+      youtube { title description playlist }
     }
   }
 `;
@@ -499,6 +509,16 @@ function renderRawPanel() {
   `;
 }
 
+function youtubeFormForProject(project) {
+  const yt = project?.data?.metadata?.youtube || {};
+  const fallbackTitle = ((project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
+  return {
+    title: typeof yt.title === 'string' && yt.title.trim() ? yt.title : fallbackTitle,
+    description: typeof yt.description === 'string' ? yt.description : '',
+    playlist: typeof yt.playlist === 'string' ? yt.playlist : '',
+  };
+}
+
 function renderUploadPanel() {
   const artifacts = state.artifacts || { videos: [], subtitles: [] };
   if (!googleUploadReady()) {
@@ -507,7 +527,7 @@ function renderUploadPanel() {
       : '請先於左下角登入 Google，才能上傳至 YouTube。'}</div>`;
   }
 
-  const form = state.uploadForm || {};
+  const form = state.uploadForm || youtubeFormForProject(state.project);
   const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
     ? form.video
     : artifacts.videos[0]?.name;
@@ -540,7 +560,7 @@ function renderUploadPanel() {
       </label>`).join('')}`;
 
   const result = state.uploadResult
-    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}${state.uploadResult.captionStatus ? `（${esc(state.uploadResult.captionStatus)}）` : ''}` : ''}</div>`
+    ? `<div class="upload-result ok">已上傳：<a href="${esc(state.uploadResult.url)}" target="_blank" rel="noopener">${esc(state.uploadResult.videoId)}</a>${state.uploadResult.captionId ? ` · 字幕 ${esc(state.uploadResult.captionId)}${state.uploadResult.captionStatus ? `（${esc(state.uploadResult.captionStatus)}）` : ''}` : ''}${state.uploadResult.playlist?.title ? ` · 播放清單 ${esc(state.uploadResult.playlist.title)}${state.uploadResult.playlist.created ? '（已新建）' : ''}` : ''}</div>`
     : '';
 
   return `
@@ -552,12 +572,13 @@ function renderUploadPanel() {
       <div class="upload-fields">
         <label class="edit-field"><span>YouTube 標題</span><input type="text" data-role="yt-title" value="${esc(defaultTitle)}"></label>
         <label class="edit-field"><span>YouTube 簡介</span><textarea data-role="yt-description" rows="4" spellcheck="false">${esc(form.description || '')}</textarea></label>
+        <label class="edit-field"><span>播放清單名稱</span><input type="text" data-role="yt-playlist" value="${esc(form.playlist || '')}" placeholder="留空則不上傳到播放清單"></label>
       </div>
       <div class="upload-actions">
         <button type="button" class="btn primary" data-action="upload-youtube" ${state.uploadBusy || !artifacts.videos.length ? 'disabled' : ''}>
           ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
         </button>
-        <span class="hint">影片以「私人」權限上傳，可在 YouTube 後台改為公開；字幕會一併上傳。</span>
+        <span class="hint">影片以「私人」權限上傳；若填寫播放清單名稱，找不到同名清單會自動新建。標題／簡介／播放清單名稱會存入專案 metadata。</span>
       </div>
       ${result}
     </div>
@@ -938,6 +959,7 @@ async function openProject(key) {
     if (!data.project) throw new Error(`找不到專案：${key}`);
     state.project = data.project;
     state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
+    state.uploadForm = youtubeFormForProject(state.project);
     renderProject();
     await maybeResumeVideoBatch();
   } catch (error) {
@@ -956,6 +978,7 @@ async function refreshProject({ keepMerge = false } = {}) {
   if (!data.project) throw new Error('找不到專案');
   state.project = data.project;
   state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
+  if (!state.uploadForm) state.uploadForm = youtubeFormForProject(state.project);
   if (!keepMerge) state.merge = null;
   renderProject();
 }
@@ -1584,12 +1607,13 @@ async function uploadToYoutube() {
   const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
   const title = panel?.querySelector('[data-role="yt-title"]')?.value || '';
   const description = panel?.querySelector('[data-role="yt-description"]')?.value || '';
+  const playlist = panel?.querySelector('[data-role="yt-playlist"]')?.value || '';
   if (!videoFile) {
     showToast('請選擇要上傳的影片', 'error');
     return;
   }
 
-  state.uploadForm = { video: videoFile, subtitle: subtitleFile, title, description };
+  state.uploadForm = { video: videoFile, subtitle: subtitleFile, title, description, playlist };
   state.uploadResult = null;
   state.uploadBusy = true;
   renderProject();
@@ -1604,13 +1628,20 @@ async function uploadToYoutube() {
         subtitleFile,
         title,
         description,
+        playlist,
       }),
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
     state.uploadResult = payload;
-    showToast('已上傳到 YouTube', 'ok');
+    const playlistMsg = payload.playlist?.title
+      ? `（播放清單：${payload.playlist.title}${payload.playlist.created ? '，已新建' : ''}）`
+      : '';
+    showToast((payload.captionId ? '影片與字幕已上傳到 YouTube' : '影片已上傳到 YouTube') + playlistMsg, 'ok');
     if (payload.url) window.open(payload.url, '_blank', 'noopener');
+    // 伺服端會把標題/簡介/播放清單寫入 metadata，刷新讓畫面與檔案一致
+    await refreshProject({ keepMerge: true });
+    state.uploadForm = youtubeFormForProject(state.project);
     await loadGoogleStatus();
   } catch (error) {
     if (/登入已過期|尚未登入|請重新登入/.test(error.message)) await loadGoogleStatus();
