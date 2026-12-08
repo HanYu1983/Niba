@@ -1,0 +1,104 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_palace_half",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with pale composed features wearing a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial court robe and an ornate nine-tailed gold hairpin crown, holding a closed gold folding fan, sitting rigidly upright on a tall carved wooden chair in the left half of a theatrical split-tone space illuminated by warm golden palace lantern light, with dark palace shadows behind her."
+    },
+    {
+      "id": "ref_anian_market_half",
+      "type": "character_with_env",
+      "prompt": "A young East Asian woman with a natural, unadorned face sits casually on a stone railing, a woven bamboo vegetable basket resting on her knees. She wears a slightly worn, grey-blue patchwork linen dress featuring delicate embroidered mending. The scene is set within a market environment, imbued with dramatic tension and bathed in the cool, grey-blue natural light."
+    },
+    {
+      "id": "ref_cat_center_split",
+      "type": "character_with_env",
+      "prompt": "A fluffy white-and-cream Persian cat wearing a silk ribbon bow, a small gold bell, and a tiny wooden name tag around its neck, sitting upright with regal poise on an embroidered round drum stool at the exact center boundary between warm golden palace lantern light on the left and cool blue-gray market daylight on the right."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC00_S01",
+      "prompt": "Low-angle close-up shot of dark wet stone courtyard flagstones glistening with shallow water reflections, with no rain falling in the air. Cool blue-gray market daylight reflects softly across the damp stone surface against a shadowed courtyard wall. Continuous steady ambient wind and faint distant bell tone filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC00_S02",
+      "prompt": "Medium shot on the right side of a split-tone theatrical space. The young woman in a gray-blue patchwork linen dress with embroidered mends sits casually on a stone balustrade, one hand resting on a bamboo vegetable basket on her lap, gazing thoughtfully off-screen left. Cool blue-gray market daylight illuminates her face from the left, with soft shadows behind her. Off-screen voiceover (lips not moving) in a clear, warm-toned young female voice with soft breathy resonance and unhurried storyteller cadence: \"我娘說，撿到我的那天，天上沒下雨，地上卻全是水。\" Audio: clear female voiceover over faint ambient wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我娘說，撿到我的那天，天上沒下雨，地上卻全是水。",
+      "ref_ids": [
+        "ref_anian_market_half"
+      ]
+    },
+    {
+      "id": "SC00_S03",
+      "prompt": "Close-up shot in cool blue-gray market daylight. The young woman in a gray-blue patchwork linen dress sits on the stone balustrade on the right, her fingers lightly resting on the rim of the bamboo vegetable basket on her lap, looking down slightly toward the damp flagstones below. Cool blue-gray key light from the left catches a faint reflection in her eyes, dark muted backdrop behind her. Off-screen voiceover (lips not moving) in the same clear, warm-toned young female voice with soft breathy resonance and pensive cadence: \"我問她為什麼。她說，因為有人在宮裡哭，哭了一整夜。\" Audio: clear female voiceover over faint ambient wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我問她為什麼。她說，因為有人在宮裡哭，哭了一整夜。",
+      "ref_ids": [
+        "ref_anian_market_half"
+      ]
+    },
+    {
+      "id": "SC00_S04",
+      "prompt": "Medium shot on the left side of a split-tone theatrical space. The identical young woman in a heavy red, black, and gold phoenix-and-peony ceremonial court robe and nine-tailed gold crown sits rigidly upright on a tall carved wooden chair, holding a closed gold folding fan. Warm golden palace lantern light from the right illuminates her composed profile against dark palace shadows. Off-screen voiceover (lips not moving) in a cool, composed, low-pitched young female voice with crisp articulation and restrained chest resonance: \"我從十四歲開始穿這件衣裳。\" Audio: cool female voiceover over quiet palace room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "我從十四歲開始穿這件衣裳。",
+      "ref_ids": [
+        "ref_zhaoning_palace_half"
+      ]
+    },
+    {
+      "id": "SC00_S05",
+      "prompt": "Tight close-up on the face of the young woman in a heavy red-black-gold ceremonial robe and nine-tailed gold crown against a dark warm-lit palace backdrop. The corners of her lips lift slightly into a rigid, practiced polite smile, while her eyes remain completely still, cold, and unblinking. Warm golden palace lantern light casts a clear 1:4 shadow across her cheek. Off-screen voiceover (lips not moving) in the same cool, composed, low-pitched young female voice: \"它教會我怎麼站、怎麼看人、怎麼在笑的時候不動眼睛。\" Audio: cool female voiceover over quiet palace room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "它教會我怎麼站、怎麼看人、怎麼在笑的時候不動眼睛。",
+      "ref_ids": [
+        "ref_zhaoning_palace_half"
+      ]
+    },
+    {
+      "id": "SC00_S06",
+      "prompt": "Wide symmetrical split-tone shot of a theatrical space divided down the center. On the left under warm golden palace lantern light, the young woman in a red-black-gold phoenix ceremonial robe and nine-tailed gold crown sits rigidly upright on a tall carved wooden chair holding a gold fan. On the right under cool blue-gray market daylight, the identical young woman in a gray-blue patchwork linen dress sits casually on a stone balustrade with a bamboo vegetable basket on her lap. Off-screen voiceover (lips not moving) in the cool, composed, low-pitched young female voice with quiet, restrained bitterness: \"它唯一沒教我的，是怎麼把一個和自己一樣的人，從地上扶起來。\" Audio: cool female voiceover over quiet ambient wind, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "它唯一沒教我的，是怎麼把一個和自己一樣的人，從地上扶起來。",
+      "ref_ids": [
+        "ref_zhaoning_palace_half",
+        "ref_anian_market_half"
+      ]
+    },
+    {
+      "id": "SC00_S07",
+      "prompt": "Medium close-up centered on a fluffy white-and-cream Persian cat wearing a silk ribbon bow and gold bell collar, sitting upright on an embroidered round drum stool at the exact dividing line between warm golden palace light on the left and cool blue-gray daylight on the right. In the soft-focus background, the rigid woman in red-gold sits on the left and the relaxed woman in gray-blue sits on the right. The cat's tail curls slowly as it glances left then right, mouth completely closed, lips not moving. Inner monologue in an aloof, haughty, slightly nasal aristocratic voice with crisp unhurried cadence: \"左邊那個坐得太直，右邊那個坐得太隨意。本座坐在中間，剛好。\" Audio: crisp inner monologue voiceover and a single faint gold bell chime, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "左邊那個坐得太直，右邊那個坐得太隨意。本座坐在中間，剛好。",
+      "ref_ids": [
+        "ref_cat_center_split",
+        "ref_zhaoning_palace_half",
+        "ref_anian_market_half"
+      ]
+    },
+    {
+      "id": "SC00_S08",
+      "prompt": "Medium close-up from a three-quarter angle on the right side in cool blue-gray market daylight. The young woman in a gray-blue patchwork linen dress sits on the stone balustrade with her bamboo vegetable basket, tilting her head slightly toward the fluffy white-and-cream Persian cat on the central drum stool in the soft foreground left. She speaks naturally with gentle, relaxed lip movement and curious eyes: \"大人，你說，天底下真有長得一模一樣的兩個人嗎？\" Audio: clear, warm-toned young female voice with innocent curiosity and slight hesitation over quiet ambient wind, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "大人，你說，天底下真有長得一模一樣的兩個人嗎？",
+      "ref_ids": [
+        "ref_anian_market_half",
+        "ref_cat_center_split"
+      ]
+    },
+    {
+      "id": "SC00_S09",
+      "prompt": "Static three-quarter close-up of the young woman in a heavy red-black-gold phoenix ceremonial robe and nine-tailed gold crown on the left side under warm golden palace lantern light, dark palace shadows behind her. She does not turn her head; her eyes remain fixed off-screen into empty space as she speaks calmly with minimal, restrained lip movement: \"有。只是其中一個，被藏起來了。\" Audio: cool, composed, low-pitched young female voice, calm and deeply resonant, followed by faint ambient silence, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "有。只是其中一個，被藏起來了。",
+      "ref_ids": [
+        "ref_zhaoning_palace_half"
+      ]
+    }
+  ]
+}

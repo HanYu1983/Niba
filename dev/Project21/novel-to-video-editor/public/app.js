@@ -91,6 +91,15 @@ const M_GENERATE_REF = `
   }
 `;
 
+const M_GENERATE_ALL_REFS = `
+  mutation GenerateAllRefs($projectKey: ID!) {
+    generateAllRefs(projectKey: $projectKey) {
+      success projectKey message generatedCount failedCount
+      items { id fileName error }
+    }
+  }
+`;
+
 const M_GENERATE_VIDEO = `
   mutation GenerateVideo($projectKey: ID!, $shotId: ID!) {
     generateShotVideo(projectKey: $projectKey, shotId: $shotId) {
@@ -379,13 +388,17 @@ function renderBatchBanner(batch) {
   const running = !batch.finished;
 
   const title = running
-    ? `正在生成${label}：${batch.processed + 1} / ${batch.total}`
+    ? (batch.toolMode
+      ? `正在透過工具批次生成全部${label}（1 次呼叫）`
+      : `正在生成${label}：${batch.processed + 1} / ${batch.total}`)
     : batch.failed.length
       ? `批次結束：成功 ${batch.ok} 個，失敗 ${batch.failed.length} 個`
       : `批次完成：${batch.ok} 個${label}已生成`;
 
   const detail = running
-    ? `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`
+    ? (batch.toolMode
+      ? `一次呼叫 workspace/tools/generate_refs_from_json.mjs 處理 ${batch.total} 個 ref，完成前請勿關閉頁面。`
+      : `目前：${batch.currentId || '準備中…'}${batch.stopRequested ? '（已請求停止，會在目前這一筆完成後結束）' : ''}`)
     : batch.stopRequested
       ? `已停止，尚有 ${batch.total - batch.processed} 個未處理。`
       : '工具會自動使用最新版本；metadata 只在手動點選版本時寫入。';
@@ -408,7 +421,9 @@ function renderBatchBanner(batch) {
       </div>
       <div class="batch-side">
         ${running
-          ? `<button type="button" class="btn ghost" data-action="stop-batch" ${batch.stopRequested ? 'disabled' : ''}>${batch.stopRequested ? '停止中…' : '停止批次'}</button>`
+          ? (batch.toolMode
+            ? '<span class="batch-note">工具批次無法中斷</span>'
+            : `<button type="button" class="btn ghost" data-action="stop-batch" ${batch.stopRequested ? 'disabled' : ''}>${batch.stopRequested ? '停止中…' : '停止批次'}</button>`)
           : '<button type="button" class="btn ghost" data-action="dismiss-batch">關閉</button>'}
       </div>
     </section>
@@ -768,7 +783,7 @@ function renderProject() {
   const batchBusy = batchIsRunning();
   const refBatch = state.batch?.kind === 'ref' ? state.batch : null;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
-  const refBatchLabel = refBatch && !refBatch.finished ? `生成中 ${refBatch.processed + 1}/${refBatch.total}` : '生成全部';
+  const refBatchLabel = refBatch && !refBatch.finished ? '工具批次生成中…' : '生成全部';
   const shotBatchLabel = shotBatch && !shotBatch.finished ? `生成中 ${shotBatch.processed + 1}/${shotBatch.total}` : '生成全部';
 
   const refCards = data.references.map((reference) => renderRefCard(reference, refAssetMap.get(reference.id), metadata)).join('');
@@ -820,7 +835,7 @@ function renderProject() {
         <span class="count">${data.references.length}</span>
         <button type="button" class="btn ghost mini" data-action="generate-all-refs"
           ${batchBusy || !data.references.length ? 'disabled' : ''}
-          title="依 references 順序逐一生成所有參考圖">${esc(refBatchLabel)}</button>
+          title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考圖">${esc(refBatchLabel)}</button>
         <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
       </div>
       <div class="card-grid ref-grid">
@@ -1083,16 +1098,21 @@ async function startBatch(kind) {
   }
 
   const label = BATCH_LABELS[kind];
+  const toolMode = kind === 'ref';
   const skipped = kind === 'shot' ? state.project.data.shots.length - ids.length : 0;
   const note = skipped ? `\n另有 ${skipped} 個分鏡已勾選「忽略合併」，這次會跳過。` : '';
   const confirmed = window.confirm(
-    `要依序生成全部 ${ids.length} 個${label}嗎？\n\n${state.project.key}${note}\n\n`
-    + '真實模式會逐一呼叫 workspace/tools，可能花費較長時間；每完成一筆就會更新畫面。',
+    toolMode
+      ? `要一次呼叫 workspace 工具生成全部 ${ids.length} 個參考圖嗎？\n\n${state.project.key}\n\n`
+        + '工具會不分批次一次處理所有 references，完成前請勿關閉頁面。'
+      : `要依序生成全部 ${ids.length} 個${label}嗎？\n\n${state.project.key}${note}\n\n`
+        + '真實模式會逐一呼叫 workspace/tools，可能花費較長時間；每完成一筆就會更新畫面。',
   );
   if (!confirmed) return;
 
   const batch = {
     kind,
+    toolMode,
     total: ids.length,
     processed: 0,
     ok: 0,
@@ -1103,12 +1123,18 @@ async function startBatch(kind) {
   };
   state.batch = batch;
 
-  const mutation = kind === 'ref' ? M_GENERATE_REF : M_GENERATE_VIDEO;
-  const variableKey = kind === 'ref' ? 'refId' : 'shotId';
-  const resultKey = kind === 'ref' ? 'generateRefImage' : 'generateShotVideo';
-  const busyPrefix = kind === 'ref' ? 'ref' : 'video';
-
   renderProject();
+
+  // 參考圖走工具原生批次（一次呼叫，不帶 --id）；分鏡仍逐筆呼叫。
+  if (toolMode) {
+    await runRefToolBatch(batch);
+    return;
+  }
+
+  const mutation = M_GENERATE_VIDEO;
+  const variableKey = 'shotId';
+  const resultKey = 'generateShotVideo';
+  const busyPrefix = 'video';
 
   for (const id of ids) {
     if (batch.stopRequested) break;
@@ -1145,6 +1171,38 @@ async function startBatch(kind) {
   if (batch.failed.length) parts.push(`失敗 ${batch.failed.length} 個`);
   if (remaining) parts.push(`未處理 ${remaining} 個`);
   showToast(`${label}批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+}
+
+/** 參考圖：一次呼叫 generateAllRefs mutation，由 workspace 工具批次處理全部 refs。 */
+async function runRefToolBatch(batch) {
+  state.busy.add('ref:all');
+  renderProject();
+  try {
+    const data = await gql(M_GENERATE_ALL_REFS, { projectKey: state.project.key });
+    const result = data?.generateAllRefs;
+    if (!result) throw new Error('生成器沒有回傳結果');
+    batch.ok = result.generatedCount ?? 0;
+    batch.failed = (result.items || [])
+      .filter((item) => !item.fileName)
+      .map((item) => ({ id: item.id, message: item.error || '生成失敗' }));
+    batch.processed = batch.total;
+    try {
+      await refreshProject();
+    } catch {
+      // 工具已生成檔案，刷新失敗不視為生成失敗。
+    }
+  } catch (error) {
+    batch.failed = [{ id: state.project.key, message: error.message || String(error) }];
+    batch.processed = batch.total;
+  } finally {
+    state.busy.delete('ref:all');
+    batch.currentId = null;
+    batch.finished = true;
+    renderProject();
+    const parts = [`成功 ${batch.ok} 個`];
+    if (batch.failed.length) parts.push(`失敗 ${batch.failed.length} 個`);
+    showToast(`參考圖工具批次：${parts.join('，')}`, batch.failed.length ? 'error' : 'ok');
+  }
 }
 
 function stopBatch() {

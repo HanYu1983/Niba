@@ -77,6 +77,14 @@ mutation UpdateRawJson($projectKey: ID!, $content: String!) {
   }
 }
 
+# 一次呼叫 workspace 工具生成全部參考圖（不帶 --id）
+mutation GenerateAllRefs($projectKey: ID!) {
+  generateAllRefs(projectKey: $projectKey) {
+    success projectKey message generatedCount failedCount
+    items { id fileName error }
+  }
+}
+
 query ProjectArtifacts($key: ID!) {
   projectArtifacts(projectKey: $key) {
     videos { name url size updatedAt }

@@ -7,6 +7,7 @@ import { readEditorState, setProjectFavorite as writeFavorite } from '../editorS
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
+import { generateAllRefImages } from '../generators/refBatchGenerator.mjs';
 import { generateShotVideo as realGenerateShotVideo } from '../generators/videoGenerator.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
 import { mergeWithTool } from '../generators/toolMerge.mjs';
@@ -158,6 +159,42 @@ export function createResolvers(config) {
           generatedUrl: buildAssetUrl(config, project, 'refs', refId, generated.fileName),
           assets: detail.assets,
           metadata: detail.data.metadata,
+        };
+      }),
+
+      generateAllRefs: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        const references = project.data.references;
+        let items;
+
+        if (config.useMock) {
+          items = [];
+          for (const reference of references) {
+            try {
+              const generated = await generateMockRefImage({ project, reference, config });
+              items.push({ id: reference.id, fileName: generated.fileName, error: null });
+            } catch (error) {
+              items.push({ id: reference.id, fileName: null, error: error.message || String(error) });
+            }
+          }
+        } else {
+          const result = await generateAllRefImages({ project, config });
+          items = result.items;
+        }
+
+        const detail = await buildProjectDetail(config, project);
+        const generatedCount = items.filter((item) => item.fileName).length;
+        const failedCount = items.length - generatedCount;
+        return {
+          success: failedCount === 0,
+          projectKey: project.key,
+          message: failedCount
+            ? `已生成 ${generatedCount} 個參考圖，${failedCount} 個失敗`
+            : `已生成全部 ${generatedCount} 個參考圖`,
+          generatedCount,
+          failedCount,
+          items,
+          assets: detail.assets,
         };
       }),
 

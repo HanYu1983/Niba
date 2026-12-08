@@ -112,6 +112,22 @@ export const typeDefs = /* GraphQL */ `
     metadata: ProjectMetadata!
   }
 
+  type RefBatchItem {
+    id: ID!
+    fileName: String
+    error: String
+  }
+
+  type GenerateAllRefsResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    generatedCount: Int!
+    failedCount: Int!
+    items: [RefBatchItem!]!
+    assets: ProjectAssets!
+  }
+
   type SelectAssetResult {
     success: Boolean!
     projectKey: ID!
@@ -220,6 +236,9 @@ export const typeDefs = /* GraphQL */ `
 
     "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
     generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!
+
+    "一次呼叫 workspace 工具生成全部參考圖；不帶 --id，由工具走完整個 references。"
+    generateAllRefs(projectKey: ID!): GenerateAllRefsResult!
 
     "生成 R2V 影片；沒有手動選用時會使用 refs/<refId> 內最新的圖，不會寫入 metadata。"
     generateShotVideo(projectKey: ID!, shotId: ID!): GenerationResult!

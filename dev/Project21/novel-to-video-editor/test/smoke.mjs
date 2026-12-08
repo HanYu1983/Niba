@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { startServer } from '../src/index.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
+import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
 
 const STORY = {
@@ -598,6 +599,31 @@ async function main() {
     assert(xml.includes('<p t="1000" d="2000">'), `SRT 時間轉換不正確：${xml}`);
     assert(xml.includes('第一 &amp; &lt;第二&gt;'), '字幕內容應做 XML 跳脫');
     checks.push('合併成果物列表與字幕轉換');
+
+    // 22. 一次呼叫工具生成全部參考圖（mock）；不帶 --id 才會由工具走完整 references
+    const batchArgs = buildRefBatchArgs(
+      { filePath: 'story.json', refsDir: 'output/story/refs' },
+      { generation: { refs: { width: 8, height: 9, force: true } } },
+    );
+    assert(!batchArgs.includes('--id'), '工具批次不應帶 --id，否則只會生成單一 ref');
+    assert(batchArgs.includes('--force') && batchArgs.includes('--width'), '工具批次應帶尺寸與 force');
+    const batchDir = path.join(tempRoot, 'batch');
+    await fs.mkdir(batchDir, { recursive: true });
+    await fs.writeFile(path.join(batchDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+    const allRefs = (await queryOk(`mutation($k: ID!) {
+      generateAllRefs(projectKey: $k) {
+        success projectKey message generatedCount failedCount
+        items { id fileName error }
+        assets { refs { refId files } }
+      }
+    }`, { k: 'batch/story.json' })).generateAllRefs;
+    assert(allRefs.success && allRefs.generatedCount === STORY.references.length && allRefs.failedCount === 0,
+      `應一次生成全部 ${STORY.references.length} 張參考圖，實際：${allRefs.message}`);
+    assert(allRefs.items.every((item) => item.fileName && !item.error), '每一筆都應回傳檔名且沒有錯誤');
+    assert(allRefs.assets.refs.every((ref) => ref.files.length === 1), 'assets 應立即反映新生成的檔案');
+    const batchDetail = (await queryOk(Q_PROJECT, { key: 'batch/story.json' })).project;
+    assert(batchDetail.data.metadata.selectedRefs.length === 0, '批次生成也不應寫入 metadata');
+    checks.push('generateAllRefs 一次生成全部參考圖');
 
     console.log('\n✅ Smoke test 全數通過：');
     for (const check of checks) console.log(`   - ${check}`);

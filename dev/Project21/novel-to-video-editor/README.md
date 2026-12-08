@@ -256,11 +256,11 @@ UI 流程：
 
 UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
 
-- 前端**依序列**呼叫既有的 `generateRefImage` / `generateShotVideo`，每完成一筆就刷新畫面並顯示進度條，失敗的 id 與原因會列在進度橫幅。
-- 批次進行中可「停止批次」，會在目前這一筆完成後結束；已產生的版本不會回滾。
+- **參考圖**：改为**一次呼叫** `generateAllRefs` mutation → `workspace/tools/generate_refs_from_json.mjs` **不帶 `--id`**，由工具一次走完整個 `references[]`（少量 process/queue 往返）。完成後一次刷新畫面；失敗的 ref 與原因列在進度橫幅。工具批次無法中斷，完成前請勿關閉頁面。
+- **分鏡**：前端**依序列**呼叫既有的 `generateShotVideo`，每完成一筆就刷新畫面並顯示進度條；可「停止批次」，會在目前這一筆完成後結束。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡會記為失敗，不影響其他分鏡。
-- 每筆生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
-- 真實模式會逐筆呼叫 `workspace/tools`，時間較長；API 使用者可直接對每個 id 重複呼叫單筆 mutation 達到相同效果。
+- 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
+- 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
 
 ### 直接編輯／下載劇本 Raw JSON
 
@@ -347,6 +347,14 @@ mutation {
 mutation {
   generateRefImage(projectKey: "test_story5/story.json", refId: "ref_xin_er") {
     success message generatedFile generatedUrl
+  }
+}
+
+# 一次生成全部參考圖（真實模式不帶 --id，由 workspace 工具批次處理）
+mutation {
+  generateAllRefs(projectKey: "test_story5/story.json") {
+    success message generatedCount failedCount
+    items { id fileName error }
   }
 }
 
@@ -472,7 +480,8 @@ mutation {
 
 | 編輯器動作 | 叫用的指令 |
 | --- | --- |
-| 生成參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --force` |
+| 生成參考圖（單張） | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --force` |
+| 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --force`（**不帶 `--id`**） |
 | 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
 | 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
@@ -524,7 +533,8 @@ novel-to-video-editor/
 │   │   ├── resolvers.mjs         # Query / Mutation 實作
 │   │   └── mocks.mjs             # Mock 圖／影片生成
 │   ├── generators/
-│   │   ├── refGenerator.mjs      # 真實生圖（叫用 generate_refs_from_json）
+│   │   ├── refGenerator.mjs      # 真實生圖單張（generate_refs_from_json --id）
+│   │   ├── refBatchGenerator.mjs # 真實生圖全部（一次呼叫，不帶 --id）
 │   │   ├── videoGenerator.mjs    # 真實 R2V（投稿 + 下載，含參考圖暫存）
 │   │   ├── toolMerge.mjs         # 真實合併（叫用 concat_videos_from_report + 字幕）
 │   │   └── videoMerger.mjs       # 內建 ffmpeg 合併（無損 → 重編碼 → filter fallback）
@@ -550,7 +560,7 @@ novel-to-video-editor/
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
-- 「生成全部」是前端依序呼叫單筆 mutation（不是新的 batch API），因此可以即時看到進度、逐筆失敗原因，也能隨時停止。
+- 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」仍是前端依序呼叫單筆 mutation，可逐筆停止。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 
 ---

@@ -62,18 +62,19 @@ function matchBrace(source, start) {
  * 叫用 workspace/tools 下的腳本（node <toolsDir>/<script> ...args）。
  * 回傳 stdout / stderr 與最後一段 JSON 摘要。
  */
-export async function runToolScript(config, script, args, { timeoutMs = 0 } = {}) {
+export async function runToolScript(config, script, args, { timeoutMs = 0, allowNonZero = false } = {}) {
   const scriptPath = path.join(config.toolsDir, script);
   if (!(await pathExists(scriptPath))) {
     throw new Error(`找不到工具腳本：${scriptPath}（請確認 config.tools.dir）`);
   }
 
-  const { stdout, stderr } = await runProcess(config.nodePath, [scriptPath, ...args], {
+  const { stdout, stderr, exitCode } = await runProcess(config.nodePath, [scriptPath, ...args], {
     cwd: config.workspaceDir,
     timeoutMs,
+    allowNonZero,
   });
 
-  return { stdout, stderr, summary: parseLastJson(stdout) };
+  return { stdout, stderr, exitCode, summary: parseLastJson(stdout) };
 }
 
 /** 把參數陣列組成可讀的一行指令，方便寫進錯誤訊息或日誌。 */

@@ -8,7 +8,7 @@ function tail(text, maxLines = 15) {
 /**
  * 執行外部程序（ffmpeg / ffprobe），收集輸出並在失敗時提供可讀錯誤。
  */
-export function runProcess(command, args, { cwd, env, timeoutMs = 0 } = {}) {
+export function runProcess(command, args, { cwd, env, timeoutMs = 0, allowNonZero = false } = {}) {
   return new Promise((resolve, reject) => {
     let child;
     try {
@@ -50,8 +50,8 @@ export function runProcess(command, args, { cwd, env, timeoutMs = 0 } = {}) {
 
     child.on('close', (code, signal) => {
       if (timer) clearTimeout(timer);
-      if (code === 0) {
-        resolve({ stdout, stderr });
+      if (code === 0 || allowNonZero) {
+        resolve({ stdout, stderr, exitCode: code });
         return;
       }
       const reason = timedOut
