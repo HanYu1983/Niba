@@ -568,6 +568,14 @@ async function main() {
       `前端單鏡投稿 document 必須只提交一個分鏡，實際：${JSON.stringify(frontSubmit)}`,
     );
     checks.push('前端單鏡投稿 document 只提交指定分鏡');
+    // 頁面同時有字幕燒錄面板（也是 .upload-panel），YouTube 上傳必須限定 .youtube-panel。
+    const youtubePanelQueries = appJsText.match(/document\.querySelector\('\.youtube-panel'\)/g) || [];
+    assert(youtubePanelQueries.length >= 2, 'YouTube 上傳與表單同步都必須查詢 .youtube-panel');
+    assert(
+      !/document\.querySelector\('\.upload-panel'\)/.test(appJsText),
+      '不可用 .upload-panel 查詢 YouTube 面板，會誤抓字幕燒錄面板',
+    );
+    checks.push('YouTube 上傳面板查詢限定 .youtube-panel');
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');

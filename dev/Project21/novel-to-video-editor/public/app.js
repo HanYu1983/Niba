@@ -681,7 +681,8 @@ function syncTikTokFormFromDom() {
 }
 
 function syncUploadFormFromDom() {
-  const panel = document.querySelector('.upload-panel');
+  // 頁面同時有字幕燒錄面板（也是 .upload-panel），必須限定 YouTube 面板。
+  const panel = document.querySelector('.youtube-panel');
   if (!panel) return;
   const current = state.uploadForm || youtubeFormForProject(state.project);
   state.uploadForm = {
@@ -906,7 +907,7 @@ function renderUploadPanel() {
     : '';
 
   return `
-    <div class="upload-panel">
+    <div class="upload-panel youtube-panel">
       <div class="upload-grid">
         <div class="upload-col"><h4>影片</h4>${videoRows}</div>
         <div class="upload-col"><h4>字幕（選配）</h4>${subtitleRows}</div>
@@ -2247,7 +2248,7 @@ async function uploadToYoutube() {
     showToast('Google 帳號缺少 YouTube 字幕權限，請先重新登入。', 'error');
     return;
   }
-  const panel = document.querySelector('.upload-panel');
+  const panel = document.querySelector('.youtube-panel');
   const videoFile = panel?.querySelector('[name="yt-video"]:checked')?.value;
   const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
   const title = panel?.querySelector('[data-role="yt-title"]')?.value || '';
@@ -2511,6 +2512,9 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-role="yt-playlist"]')) {
     state.uploadForm = { ...(state.uploadForm || youtubeFormForProject(state.project)), playlist: input.value };
+  }
+  if (input.matches('[name="yt-video"], [name="yt-subtitle"], [data-role="yt-privacy"]')) {
+    syncUploadFormFromDom();
   }
   if (input.matches('[data-role="burn-video"], [data-role="burn-subtitle"]')) {
     syncBurnFormFromDom();
