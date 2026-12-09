@@ -82,6 +82,7 @@ npm test
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `editorStatePath` | 選填。編輯器全域狀態（我的最愛）檔案路徑，預設 `editor-state.json`（相對於 editor 套件目錄）。 |
 | `auth.*` | 選填。`clientSecretPath`（預設讀取專案內的 `client_secret_*.json`）、`tokenPath`（預設 `google-token.json`）、`redirectUri`（OAuth callback）、`scopes`（YouTube 權限範圍）。 |
+| `tiktok.*` | 選填。`clientSecretPath`（預設 `tiktok_client_secret.json`）、`tokenPath`（預設 `tiktok-token.json`）。兩者預設都在套件目錄且已 gitignore。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
 | `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
@@ -171,12 +172,26 @@ test_story9/
   "selectedVideos": {
     "shot_01": "shot_00001_.mp4"
   },
-  "ignoredVideos": ["shot_02"]
+  "ignoredVideos": ["shot_02"],
+  "youtube": {
+    "title": "影片標題",
+    "description": "影片簡介",
+    "playlist": "播放清單名稱",
+    "privacy": "private"
+  },
+  "tiktok": {
+    "title": "TikTok 標題／說明",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
 }
 ```
 
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
+- `youtube` / `tiktok`：各平台上傳表單的預設值；按上傳時會先寫回這裡。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
@@ -221,7 +236,7 @@ http://localhost:4000/auth/google/callback
 - 未登入或已過期 → 按「登入 Google」會產生新的授權 URL 並開啟視窗；callback 完成後自動更新畫面。
 - 已登入但缺少上述任一 scope（例如早期 token 沒有 `youtube.force-ssl`）→ 狀態顯示「需重新授權（缺字幕權限）」，「上傳 YT」會隱藏，必須按「重新登入 Google」重新同意。
 - 已登入且 scope 完整 → 顯示到期時間、隱藏登入並出現「登出」與專案頁的「上傳 YT」按鈕。
-- **不過期自動續期**：過期就重新走 OAuth（仍會保存 refresh token 以備未來使用）。更新 scope 也必須重新走 OAuth。
+- **自動續期**：access token 過期時會用 refresh token 換新並寫回 `google-token.json`；refresh token 失效或需要更新 scope 時才要重新走 OAuth。
 
 HTTP 端點：
 
@@ -232,16 +247,44 @@ HTTP 端點：
 | `GET /auth/google/status` | 回傳 `{ authenticated, expired, scopeOk, missingScopes, expiresAt, scope, redirectUri }`。 |
 | `POST /auth/google/logout` | 刪除本機 token。 |
 | `GET /api/youtube/captions?videoId=...` | 查詢指定影片的字幕軌與處理狀態（`serving` / `syncing` / `failed`）。 |
-| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description }`；回傳 `captionStatus`。 |
+| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description, playlist, privacy }`；回傳 `captionStatus` 與播放清單結果。 |
+| `GET /api/youtube/playlists` | 列出目前帳號的播放清單。 |
+| `POST /api/youtube/playlists` | 建立播放清單；body 為 `{ title }`。 |
 
 UI 流程：
 
 - 左下角顯示 Google 登入狀態與登入／登出按鈕。
 - 登入後，每個專案頁面的「合併成果物／YouTube 上傳」區塊會列出 `output/<劇本檔名>/final_*.mp4` 與 `final_*.zh-Hant.srt`（也可用 GraphQL `projectArtifacts` 查詢）。
-- 可挑選一支影片、選配字幕、編輯 YouTube 標題與簡介後上傳。影片以 **private** 權限上傳，字幕會從 SRT 轉為 TimedText XML（MIME `text/xml`）後以 `captions.insert` 一併上傳；成功後顯示影片連結與字幕處理狀態（`serving` / `syncing` / `failed`）。
+- 可挑選一支影片、選配字幕、編輯 YouTube 標題與簡介後上傳；可選 `private` / `unlisted` / `public`。字幕會從 SRT 轉為 TimedText XML（MIME `text/xml`）後以 `captions.insert` 一併上傳；成功後顯示影片連結與字幕處理狀態（`serving` / `syncing` / `failed`）。
+- 播放清單由 `/api/youtube/playlists` 列出，預設「不加入播放清單」；也可在面板新增播放清單（建立後自動刷新並選取）。標題／簡介／播放清單／公開狀態都會存入專案 metadata。
 - `captions.insert` 的 `snippet` 只允許 `videoId` / `language` / `name` / `isDraft`；多傳 `type` 會被 API 以 `400 invalidMetadata` 拒絕，這也是早期字幕上傳失敗的原因之一。
 - 字幕上傳後不一定立刻可供服務，可用 `GET /api/youtube/captions?videoId=...` 查看軌道狀態與 `failureReason`；`videos.list` 的 `contentDetails.caption` 只有在字幕可用時才會變成 `true`。
 - 檔案路徑僅限該專案的 `output/<劇本檔名>/`，上傳前會再次檢查登入狀態與 scope；過期或權限不足會要求重新登入。
+
+### TikTok 上傳
+
+TikTok 使用 Content Posting API（`video.publish` scope），憑證與 token 檔預設為套件目錄下的：
+
+- `tiktok_client_secret.json`：`clientKey` / `clientSecret` / `redirectUrl` / `scope`。
+- `tiktok-token.json`：授權碼交換或 refresh token 續期後的 token（兩者都已加入 `.gitignore`）。
+
+access token 過期時，後端會自動用 `refresh_token` 向 `https://open.tiktokapis.com/v2/oauth/token/` 換新並寫回；refresh token 失效才需要重新授權。授權碼交換與手動續期可分別使用 `scripts/exchange_tiktok_token.mjs`、`scripts/refresh_tiktok_token.mjs`。
+
+HTTP 端點：
+
+| 端點 | 說明 |
+| --- | --- |
+| `GET /api/tiktok/status` | 回傳 TikTok token 狀態（`authenticated` / `expired` / `expiresAt` / `scope` / `message`）。 |
+| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, title, privacy, disableComment, disableDuet, disableStitch }`；先寫 metadata，若指定 `subtitleFile` 會先用 ffmpeg 把 SRT 燒進影片，再初始化上傳並 PUT 影片，回傳 `publishId` 與 `burned`。 |
+| `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `PUBLISH_COMPLETE` / `FAILED`。 |
+
+UI 流程：
+
+- 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、編輯標題／說明、選擇隱私（`SELF_ONLY` / `PUBLIC_TO_EVERYONE` / `MUTUAL_FOLLOW_FRIENDS` / `FOLLOWER_OF_CREATOR`），可關閉留言／合拍／拼接。
+- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前用 ffmpeg 重新編碼燒錄成硬字幕（`libass`，白色字＋黑色描邊、置中靠下），再上傳；選「不燒錄字幕」則上傳原始影片。燒錄不會覆蓋原檔，暫存檔在上傳後清除。
+- 上傳後前端每 5 秒輪詢發布狀態，完成或失敗會顯示 `publish_id`、狀態與失敗原因。
+- **TikTok App 未通過審核時，API 只允許 `SELF_ONLY`（私人）**；選其他隱私值可能被 TikTok 拒絕。
+- 對應 GraphQL：`updateTiktokMeta`，metadata 為 `tiktok { title privacy disableComment disableDuet disableStitch }`。
 
 ### 就地編輯 prompt / duration
 

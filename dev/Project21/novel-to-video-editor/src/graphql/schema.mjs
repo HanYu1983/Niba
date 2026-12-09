@@ -33,6 +33,16 @@ export const typeDefs = /* GraphQL */ `
     privacy: String!
   }
 
+  "TikTok 上傳預設資訊（存於專案 metadata）。"
+  type TiktokMeta {
+    title: String!
+    "PUBLIC_TO_EVERYONE / MUTUAL_FOLLOW_FRIENDS / FOLLOWER_OF_CREATOR / SELF_ONLY"
+    privacy: String!
+    disableComment: Boolean!
+    disableDuet: Boolean!
+    disableStitch: Boolean!
+  }
+
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
     updatedAt: String
@@ -42,6 +52,8 @@ export const typeDefs = /* GraphQL */ `
     ignoredVideos: [ID!]!
     "YouTube 上傳表單預設值。"
     youtube: YoutubeMeta!
+    "TikTok 上傳表單預設值。"
+    tiktok: TiktokMeta!
   }
 
   type ProjectData {
@@ -278,6 +290,13 @@ export const typeDefs = /* GraphQL */ `
     youtube: YoutubeMeta!
   }
 
+  type TiktokMetaResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    tiktok: TiktokMeta!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）。"
     projects: [ProjectSummary!]!
@@ -331,6 +350,9 @@ export const typeDefs = /* GraphQL */ `
 
     "更新專案的 YouTube 上傳預設資訊（寫入 metadata.json）。"
     updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String, privacy: String): YoutubeMetaResult!
+
+    "更新專案的 TikTok 上傳預設資訊（寫入 metadata.json）。"
+    updateTiktokMeta(projectKey: ID!, title: String, privacy: String, disableComment: Boolean, disableDuet: Boolean, disableStitch: Boolean): TiktokMetaResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

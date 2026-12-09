@@ -28,6 +28,11 @@ const DEFAULTS = {
       'https://www.googleapis.com/auth/youtube.readonly',
     ],
   },
+  // TikTok Content Posting API；憑證與 token 檔預設放在套件目錄（皆已 gitignore）。
+  tiktok: {
+    clientSecretPath: 'tiktok_client_secret.json',
+    tokenPath: 'tiktok-token.json',
+  },
   ffmpegPath: 'ffmpeg',
   ffprobePath: 'ffprobe',
   tools: {
@@ -152,6 +157,7 @@ export async function loadConfig(overrides = {}) {
     mock: { ...DEFAULTS.mock, ...(fileConfig.mock || {}), ...(overrides.mock || {}) },
     merge: { ...DEFAULTS.merge, ...(fileConfig.merge || {}), ...(overrides.merge || {}) },
     auth: { ...DEFAULTS.auth, ...(fileConfig.auth || {}), ...(overrides.auth || {}) },
+    tiktok: { ...DEFAULTS.tiktok, ...(fileConfig.tiktok || {}), ...(overrides.tiktok || {}) },
   };
 
   const rootSetting = process.env.NVE_ROOT_DIR || merged.rootDir;
@@ -179,6 +185,16 @@ export async function loadConfig(overrides = {}) {
   // Google 後台必須登錄完全相同的 callback URL；預設用 localhost（與 client_secret 既有設定一致）。
   const redirectUri = String(authSetting.redirectUri || `http://localhost:${port}/auth/google/callback`);
 
+  const tiktokSetting = merged.tiktok || {};
+  const tiktokClientSecretPath = path.resolve(
+    packageRoot,
+    String(tiktokSetting.clientSecretPath || DEFAULTS.tiktok.clientSecretPath),
+  );
+  const tiktokTokenPath = path.resolve(
+    packageRoot,
+    String(tiktokSetting.tokenPath || DEFAULTS.tiktok.tokenPath),
+  );
+
   const toolsDir = path.resolve(packageRoot, String(merged.tools.dir || DEFAULTS.tools.dir));
   const videoMode = String(merged.generation.video.mode || DEFAULTS.generation.video.mode).toLowerCase();
   if (videoMode !== 'r2v' && videoMode !== 't2v') {
@@ -205,6 +221,10 @@ export async function loadConfig(overrides = {}) {
       tokenPath: googleTokenPath,
       redirectUri,
       scopes: Object.freeze(scopes),
+    }),
+    tiktok: Object.freeze({
+      clientSecretPath: tiktokClientSecretPath,
+      tokenPath: tiktokTokenPath,
     }),
     ffmpegPath: String(merged.ffmpegPath || DEFAULTS.ffmpegPath),
     ffprobePath: String(merged.ffprobePath || DEFAULTS.ffprobePath),

@@ -16,7 +16,14 @@ import {
   requireValidToken,
 } from './googleAuth.mjs';
 import { addVideoToPlaylist, createPlaylist, ensurePlaylist, listCaptionTracks, listMyPlaylists, uploadToYouTube } from './youtubeService.mjs';
-import { updateYoutubeMeta } from './metadataService.mjs';
+import {
+  fetchTikTokPublishStatus,
+  getTikTokAuthStatus,
+  publishVideoToTikTok,
+  requireValidTikTokToken,
+} from './tiktokService.mjs';
+import { burnSubtitlesIntoVideo } from './subtitleBurner.mjs';
+import { updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { createVideoJobService } from './videoJobService.mjs';
@@ -420,6 +427,127 @@ async function handleGoogleEndpoints(req, res, config, url) {
   return false;
 }
 
+/** TikTok 登入狀態、上傳與發布狀態查詢；回傳 true 表示已處理。 */
+async function handleTikTokEndpoints(req, res, config, url) {
+  if (url.pathname === '/api/tiktok/status') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    try {
+      jsonResponse(res, 200, { ok: true, ...(await getTikTokAuthStatus(config)) });
+    } catch (error) {
+      jsonResponse(res, 400, { ok: false, error: error.message || String(error) });
+    }
+    return true;
+  }
+
+  if (url.pathname === '/api/tiktok/publish-status') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    try {
+      const publishId = String(url.searchParams.get('publishId') || '').trim();
+      if (!publishId) throw new Error('缺少 publishId');
+      const token = await requireValidTikTokToken(config);
+      const status = await fetchTikTokPublishStatus(token, publishId);
+      jsonResponse(res, 200, { ok: true, publishId, ...status });
+    } catch (error) {
+      const status = /尚未登入 TikTok|TikTok token 已過期|請重新授權/.test(error.message) ? 401 : 400;
+      jsonResponse(res, status, { ok: false, error: error.message || String(error) });
+    }
+    return true;
+  }
+
+  if (url.pathname === '/api/tiktok/upload') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { Allow: 'POST' });
+      res.end();
+      return true;
+    }
+    try {
+      const body = await readJsonBody(req);
+      const project = await loadProject(config, body.projectKey);
+      const videoFile = String(body.videoFile || '');
+      if (!videoFile) throw new Error('請選擇要上傳的影片');
+      if (!['.mp4', '.mov'].includes(path.extname(videoFile).toLowerCase())) {
+        throw new Error('TikTok 上傳影片必須是 .mp4 或 .mov');
+      }
+      const videoPath = assertInside(project.outputDir, path.join(project.outputDir, videoFile), '影片檔');
+      const videoStat = await fs.stat(videoPath);
+      if (!videoStat.isFile()) throw new Error(`影片檔不存在：${videoFile}`);
+
+      let subtitlePath = null;
+      let subtitleFile = '';
+      if (body.subtitleFile) {
+        subtitleFile = String(body.subtitleFile);
+        if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
+        subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
+        const subtitleStat = await fs.stat(subtitlePath);
+        if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+      }
+
+      const title = String(body.title || '').slice(0, 2200);
+      const privacy = String(body.privacy || 'SELF_ONLY');
+      const disableComment = Boolean(body.disableComment);
+      const disableDuet = Boolean(body.disableDuet);
+      const disableStitch = Boolean(body.disableStitch);
+
+      // 上傳前先保存表單設定到專案 metadata，與 YouTube 面板行為一致。
+      await updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch });
+
+      const token = await requireValidTikTokToken(config);
+
+      // TikTok 沒有字幕檔上傳 API，只能把 SRT 硬字幕燒進影片後再上傳。
+      let uploadPath = videoPath;
+      let tempBurnPath = null;
+      try {
+        if (subtitlePath) {
+          tempBurnPath = path.join(
+            project.outputDir,
+            `.nve_tiktok_${Date.now()}_${process.pid}_${Math.random().toString(16).slice(2, 8)}.mp4`,
+          );
+          await burnSubtitlesIntoVideo(config, {
+            videoPath,
+            subtitlePath,
+            outputPath: tempBurnPath,
+          });
+          uploadPath = tempBurnPath;
+        }
+
+        const result = await publishVideoToTikTok({
+          token,
+          filePath: uploadPath,
+          title,
+          privacyLevel: privacy,
+          disableComment,
+          disableDuet,
+          disableStitch,
+        });
+
+        jsonResponse(res, 200, {
+          ok: true,
+          ...result,
+          file: videoFile,
+          subtitleFile: subtitleFile || null,
+          burned: Boolean(tempBurnPath),
+        });
+      } finally {
+        if (tempBurnPath) await fs.rm(tempBurnPath, { force: true }).catch(() => {});
+      }
+    } catch (error) {
+      const status = /尚未登入 TikTok|TikTok token 已過期|請重新授權/.test(error.message) ? 401 : 400;
+      jsonResponse(res, status, { ok: false, error: error.message || String(error) });
+    }
+    return true;
+  }
+
+  return false;
+}
+
 async function handleRequest(req, res, config, yoga) {
   const host = req.headers.host || 'localhost';
   let url;
@@ -432,6 +560,7 @@ async function handleRequest(req, res, config, yoga) {
   }
 
   if (await handleGoogleEndpoints(req, res, config, url)) return;
+  if (await handleTikTokEndpoints(req, res, config, url)) return;
 
   if (url.pathname === '/graphql' || url.pathname === '/graphql/') {
     await handleGraphQL(req, res, yoga);

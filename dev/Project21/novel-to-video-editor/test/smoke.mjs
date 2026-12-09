@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { startServer } from '../src/index.mjs';
+import { burnSubtitlesIntoVideo } from '../src/subtitleBurner.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
@@ -64,6 +65,10 @@ async function main() {
         useMock: true,
         editorStatePath,
         auth: { tokenPath: googleTokenPath },
+        tiktok: {
+          clientSecretPath: path.join(tempRoot, 'tiktok_client_secret.json'),
+          tokenPath: path.join(tempRoot, 'tiktok-token.json'),
+        },
       },
       { quiet: true },
     );
@@ -259,6 +264,22 @@ async function main() {
     assert(Array.isArray(metadataRaw.ignoredVideos) && metadataRaw.ignoredVideos.includes('shot_03'), 'metadata.json 應保存 ignoredVideos');
     checks.push('metadata.json 寫入');
 
+    // 12a. TikTok metadata 寫入 + 未登入狀態（不呼叫真實 TikTok API）
+    const tiktokMeta = (await queryOk(`mutation($k: ID!) {
+      updateTiktokMeta(projectKey: $k, title: "TikTok 測試", privacy: "SELF_ONLY", disableComment: true, disableDuet: false, disableStitch: true) {
+        success message tiktok { title privacy disableComment disableDuet disableStitch }
+      }
+    }`, { k: 'demo/story.json' })).updateTiktokMeta;
+    assert(tiktokMeta.success === true, 'updateTiktokMeta 應成功');
+    assert(tiktokMeta.tiktok.title === 'TikTok 測試', 'tiktok.title 應寫入');
+    assert(tiktokMeta.tiktok.privacy === 'SELF_ONLY', 'tiktok.privacy 應寫入');
+    assert(tiktokMeta.tiktok.disableComment === true && tiktokMeta.tiktok.disableStitch === true, 'tiktok 開關應寫入');
+    const metadataTiktok = JSON.parse(await fs.readFile(metadataPath, 'utf8')).tiktok;
+    assert(metadataTiktok?.title === 'TikTok 測試', 'metadata.json 應保存 tiktok 設定');
+    const tiktokStatus = await (await fetch(`${base}/api/tiktok/status`)).json();
+    assert(tiktokStatus.ok === true && tiktokStatus.authenticated === false, '沒有 token 時 TikTok 狀態應為未登入');
+    checks.push('TikTok metadata 與登入狀態');
+
     // 12b. 清空 metadata 後，autoSelectLatest 應把既有檔案補選為最新版本
     await fs.rm(metadataPath, { force: true });
     const autoSelected = (await queryOk(`mutation($k: ID!) {
@@ -453,6 +474,20 @@ async function main() {
       const realFinalName = decodeURIComponent(path.basename(new URL(realMerge.outputUrl, realInstance.url).pathname));
       assert((await fs.stat(path.join(demoDir, 'output', 'story', realFinalName))).size > 0, '工具合併的影片應存在');
       checks.push('concat_videos_from_report 合併 + 字幕');
+
+      // TikTok 沒有字幕 API：合併產生的 SRT 必須能燒進 final 影片再上傳。
+      const burnPath = path.join(demoDir, 'output', 'story', 'burn_check.mp4');
+      const burnResult = await burnSubtitlesIntoVideo(
+        { ffmpegPath: 'ffmpeg', ffprobePath: 'ffprobe' },
+        {
+          videoPath: path.join(demoDir, 'output', 'story', realFinalName),
+          subtitlePath: srtPath,
+          outputPath: burnPath,
+        },
+      );
+      assert(burnResult.size > 0, '字幕燒錄應產生非空輸出');
+      await fs.rm(burnPath, { force: true });
+      checks.push('TikTok 字幕燒錄（SRT → 影片）');
     } finally {
       await realInstance.close().catch(() => {});
     }

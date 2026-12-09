@@ -25,6 +25,7 @@ import {
   selectShotVideo,
   setShotVideoIgnored,
   toGraphQLMetadata,
+  updateTiktokMeta,
   updateYoutubeMeta,
 } from '../metadataService.mjs';
 import {
@@ -424,6 +425,18 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           message: '已儲存 YouTube 上傳設定',
           youtube: graphqlMetadata.youtube,
+        };
+      }),
+
+      updateTiktokMeta: safe(async (_parent, { projectKey, title, privacy, disableComment, disableDuet, disableStitch }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch });
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        return {
+          success: true,
+          projectKey: project.key,
+          message: '已儲存 TikTok 上傳設定',
+          tiktok: graphqlMetadata.tiktok,
         };
       }),
 

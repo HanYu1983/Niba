@@ -28,6 +28,12 @@ const state = {
   uploadBusy: false,
   uploadResult: null,
   uploadForm: null,
+  /** TikTok 登入狀態（由 /api/tiktok/status 提供）。 */
+  tiktok: { authenticated: false, expired: false, expiresAt: null, message: '檢查中…' },
+  tiktokBusy: false,
+  tiktokResult: null,
+  tiktokForm: null,
+  tiktokPollTimer: null,
   tab: DEFAULT_TAB,
   youtubePlaylists: [],
   youtubePlaylistsLoading: false,
@@ -126,6 +132,7 @@ const Q_PROJECT = `
           selectedVideos { targetId fileName url }
           ignoredVideos
           youtube { title description playlist privacy }
+          tiktok { title privacy disableComment disableDuet disableStitch }
         }
       }
       assets {
@@ -409,6 +416,22 @@ function googleUploadReady() {
   return Boolean(state.google.authenticated && state.google.scopeOk !== false);
 }
 
+async function loadTikTokStatus() {
+  try {
+    const response = await fetch('/api/tiktok/status');
+    const payload = await response.json().catch(() => ({}));
+    state.tiktok = payload.ok === false
+      ? { authenticated: false, expired: false, message: payload.error || 'TikTok 狀態查詢失敗' }
+      : payload;
+  } catch (error) {
+    state.tiktok = { authenticated: false, expired: false, message: error.message || 'TikTok 狀態查詢失敗' };
+  }
+}
+
+function tiktokUploadReady() {
+  return Boolean(state.tiktok.authenticated && state.tiktok.scopeOk !== false);
+}
+
 function isEditing(kind, id) {
   return Boolean(state.editing && state.editing.kind === kind && state.editing.id === id);
 }
@@ -570,6 +593,52 @@ function youtubeFormForProject(project) {
     description: typeof yt.description === 'string' ? yt.description : '',
     playlist: typeof yt.playlist === 'string' ? yt.playlist.trim() : '',
     privacy,
+  };
+}
+
+function tiktokFormForProject(project) {
+  const tt = project?.data?.metadata?.tiktok || {};
+  const fallbackTitle = ((project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'TikTok 上傳');
+  const privacy = ['PUBLIC_TO_EVERYONE', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'SELF_ONLY'].includes(tt.privacy)
+    ? tt.privacy
+    : 'SELF_ONLY';
+  return {
+    title: typeof tt.title === 'string' && tt.title.trim() ? tt.title : fallbackTitle,
+    privacy,
+    disableComment: Boolean(tt.disableComment),
+    disableDuet: Boolean(tt.disableDuet),
+    disableStitch: Boolean(tt.disableStitch),
+  };
+}
+
+/** 依影片檔名找同時段產生的 final_*.srt；找不到就不預設燒錄，避免字幕時間對不上。 */
+function defaultTikTokSubtitle(videoName) {
+  const subtitles = state.artifacts?.subtitles || [];
+  if (!subtitles.length) return 'none';
+  const base = String(videoName || '').replace(/\.[^.]+$/, '');
+  const match = subtitles.find((item) => item.name.replace(/\.[^.]+$/, '') === base);
+  return match?.name || 'none';
+}
+
+function syncTikTokFormFromDom() {
+  const panel = document.querySelector('.tiktok-panel');
+  if (!panel) return;
+  const current = state.tiktokForm || tiktokFormForProject(state.project);
+  const video = panel.querySelector('[name="tt-video"]:checked')?.value || current.video || '';
+  const videoChanged = Boolean(current.video) && current.video !== video;
+  let subtitle = panel.querySelector('[data-role="tt-subtitle"]')?.value ?? current.subtitle ?? 'none';
+  if (videoChanged && current.subtitle !== 'none') {
+    subtitle = defaultTikTokSubtitle(video);
+  }
+  state.tiktokForm = {
+    ...current,
+    video,
+    subtitle,
+    title: panel.querySelector('[data-role="tt-title"]')?.value ?? current.title ?? '',
+    privacy: panel.querySelector('[data-role="tt-privacy"]')?.value || current.privacy || 'SELF_ONLY',
+    disableComment: Boolean(panel.querySelector('[data-role="tt-disable-comment"]')?.checked),
+    disableDuet: Boolean(panel.querySelector('[data-role="tt-disable-duet"]')?.checked),
+    disableStitch: Boolean(panel.querySelector('[data-role="tt-disable-stitch"]')?.checked),
   };
 }
 
@@ -739,6 +808,95 @@ function renderUploadPanel() {
           ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
         </button>
         <span class="hint">可選擇私人/不公開/公開；播放清單預設不選。選到的播放清單名稱／標題／簡介／公開狀態會存入專案 metadata。</span>
+      </div>
+      ${result}
+    </div>
+  `;
+}
+
+function renderTikTokPanel() {
+  const artifacts = state.artifacts || { videos: [], subtitles: [] };
+  const ready = tiktokUploadReady();
+  const form = state.tiktokForm || tiktokFormForProject(state.project);
+  const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
+    ? form.video
+    : artifacts.videos[0]?.name;
+
+  const subtitleOptions = artifacts.subtitles || [];
+  const autoSubtitle = defaultTikTokSubtitle(selectedVideo);
+  let selectedSubtitle = form.subtitle;
+  if (selectedSubtitle === undefined || selectedSubtitle === null) {
+    selectedSubtitle = autoSubtitle;
+  } else if (selectedSubtitle !== 'none' && !subtitleOptions.some((item) => item.name === selectedSubtitle)) {
+    selectedSubtitle = autoSubtitle;
+  }
+  const willBurn = Boolean(selectedSubtitle && selectedSubtitle !== 'none');
+
+  const authNote = ready
+    ? ''
+    : `<div class="upload-result bad">${esc(state.tiktok.message || '尚未登入 TikTok，請先準備 tiktok-token.json。')}</div>`;
+
+  const videoRows = artifacts.videos.length
+    ? artifacts.videos.map((item) => `
+      <label class="artifact-row">
+        <input type="radio" name="tt-video" value="${esc(item.name)}" ${item.name === selectedVideo ? 'checked' : ''}>
+        <span class="artifact-name">${esc(item.name)}</span>
+        <span class="artifact-meta">${esc(formatSize(item.size))}${item.updatedAt ? ` · ${esc(shortDate(item.updatedAt))}` : ''}</span>
+        <a href="${esc(item.url)}" target="_blank" rel="noopener">預覽</a>
+      </label>`).join('')
+    : '<div class="empty-note">尚無合併影片，請先按「合併最終影片」。</div>';
+
+  const statusText = {
+    PROCESSING_UPLOAD: '上傳處理中',
+    PROCESSING_DOWNLOAD: 'TikTok 下載處理中',
+    PUBLISH_COMPLETE: '發布完成',
+    FAILED: '發布失敗',
+  }[state.tiktokResult?.status] || state.tiktokResult?.status || '';
+
+  const result = state.tiktokResult
+    ? `<div class="upload-result ${state.tiktokResult.status === 'FAILED' ? 'bad' : 'ok'}">
+        發布 ID：${esc(state.tiktokResult.publishId || '')}${statusText ? ` · 狀態：${esc(statusText)}` : ''}${state.tiktokResult.burned ? ` · 已燒錄字幕${state.tiktokResult.subtitleFile ? `（${esc(state.tiktokResult.subtitleFile)}）` : ''}` : ''}
+        ${state.tiktokResult.postIds?.length ? ` · 影片 ID：${state.tiktokResult.postIds.map((id) => esc(id)).join('、')}` : ''}
+        ${state.tiktokResult.failReason ? ` · 原因：${esc(state.tiktokResult.failReason)}` : ''}
+      </div>`
+    : '';
+
+  return `
+    <div class="upload-panel tiktok-panel">
+      ${authNote}
+      <div class="upload-grid">
+        <div class="upload-col"><h4>影片</h4>${videoRows}</div>
+        <div class="upload-col">
+          <h4>發布設定</h4>
+          <label class="edit-field"><span>隱私</span>
+            <select data-role="tt-privacy">
+              <option value="SELF_ONLY" ${form.privacy === 'SELF_ONLY' ? 'selected' : ''}>私人（僅自己）</option>
+              <option value="PUBLIC_TO_EVERYONE" ${form.privacy === 'PUBLIC_TO_EVERYONE' ? 'selected' : ''}>公開</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS" ${form.privacy === 'MUTUAL_FOLLOW_FRIENDS' ? 'selected' : ''}>互關朋友</option>
+              <option value="FOLLOWER_OF_CREATOR" ${form.privacy === 'FOLLOWER_OF_CREATOR' ? 'selected' : ''}>粉絲</option>
+            </select>
+          </label>
+          <label class="edit-field"><span>字幕（燒錄進影片）</span>
+            <select data-role="tt-subtitle">
+              <option value="none" ${selectedSubtitle === 'none' ? 'selected' : ''}>不燒錄字幕</option>
+              ${subtitleOptions.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedSubtitle ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="switch"><input type="checkbox" data-role="tt-disable-comment" ${form.disableComment ? 'checked' : ''}>關閉留言</label>
+          <label class="switch"><input type="checkbox" data-role="tt-disable-duet" ${form.disableDuet ? 'checked' : ''}>關閉合拍</label>
+          <label class="switch"><input type="checkbox" data-role="tt-disable-stitch" ${form.disableStitch ? 'checked' : ''}>關閉拼接</label>
+        </div>
+      </div>
+      <div class="upload-fields">
+        <label class="edit-field"><span>TikTok 標題／說明（最多 2200 字）</span><textarea data-role="tt-title" rows="4" maxlength="2200" spellcheck="false">${esc(form.title || '')}</textarea></label>
+      </div>
+      <div class="upload-actions">
+        <button type="button" class="btn primary" data-action="upload-tiktok" ${state.tiktokBusy || !ready || !artifacts.videos.length ? 'disabled' : ''}>
+          ${state.tiktokBusy
+            ? (willBurn ? '燒錄字幕並上傳中…' : '上傳中…')
+            : (willBurn ? '燒錄字幕並上傳' : '上傳到 TikTok')}
+        </button>
+        <span class="hint">TikTok 沒有字幕檔上傳 API：選字幕會先用 ffmpeg 重新編碼燒錄，再上傳。標題／隱私／留言合拍拼接設定會存入專案 metadata；App 未通過審核時只允許「私人（僅自己）」。</span>
       </div>
       ${result}
     </div>
@@ -1049,6 +1207,14 @@ function renderPublishTab() {
       </div>
       ${renderUploadPanel()}
     </section>
+
+    <section class="section" id="tiktok-section">
+      <div class="section-head">
+        <h3>TikTok 上傳</h3>
+        <span class="hint">${tiktokUploadReady() ? '選擇合併影片，編輯標題與隱私後直接發布' : '需先準備有效的 TikTok token（tiktok-token.json）'}</span>
+      </div>
+      ${renderTikTokPanel()}
+    </section>
   `;
 }
 
@@ -1149,6 +1315,11 @@ function resetProjectViewState() {
   state.uploadOpen = false;
   state.uploadResult = null;
   state.uploadForm = null;
+  state.tiktokBusy = false;
+  state.tiktokResult = null;
+  state.tiktokForm = null;
+  if (state.tiktokPollTimer) clearTimeout(state.tiktokPollTimer);
+  state.tiktokPollTimer = null;
 }
 
 async function openProject(key, { syncRoute = true, force = false } = {}) {
@@ -1193,6 +1364,7 @@ async function loadProject(key) {
     state.project = data.project;
     state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
     state.uploadForm = youtubeFormForProject(state.project);
+    state.tiktokForm = tiktokFormForProject(state.project);
     renderProject();
     await maybeResumeVideoBatch();
   } catch (error) {
@@ -1215,6 +1387,7 @@ async function refreshProject({ keepMerge = false } = {}) {
   state.project = data.project;
   state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
   if (!state.uploadForm) state.uploadForm = youtubeFormForProject(state.project);
+  if (!state.tiktokForm) state.tiktokForm = tiktokFormForProject(state.project);
   if (!keepMerge) state.merge = null;
   renderProject();
 }
@@ -1902,6 +2075,96 @@ async function uploadToYoutube() {
   }
 }
 
+async function uploadToTiktok() {
+  if (!state.project || state.tiktokBusy) return;
+  if (!tiktokUploadReady()) {
+    showToast('尚未登入 TikTok（找不到有效 token），請先完成授權。', 'error');
+    return;
+  }
+  syncTikTokFormFromDom();
+  const form = state.tiktokForm;
+  if (!form?.video) {
+    showToast('請選擇要上傳的影片', 'error');
+    return;
+  }
+
+  state.tiktokBusy = true;
+  state.tiktokResult = null;
+  renderProject();
+
+  try {
+    const response = await fetch('/api/tiktok/upload', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        projectKey: state.project.key,
+        videoFile: form.video,
+        subtitleFile: form.subtitle && form.subtitle !== 'none' ? form.subtitle : null,
+        title: form.title || '',
+        privacy: form.privacy || 'SELF_ONLY',
+        disableComment: Boolean(form.disableComment),
+        disableDuet: Boolean(form.disableDuet),
+        disableStitch: Boolean(form.disableStitch),
+      }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    state.tiktokResult = payload;
+    showToast(
+      payload.burned
+        ? `TikTok 字幕已燒錄並送出發布（publish_id=${payload.publishId}）`
+        : `已送出 TikTok 發布（publish_id=${payload.publishId}）`,
+      'ok',
+    );
+    // 伺服端會把標題/隱私等設定寫入 metadata，刷新讓畫面與檔案一致
+    await refreshProject({ keepMerge: true });
+    state.tiktokForm = { ...tiktokFormForProject(state.project), video: form.video, subtitle: form.subtitle };
+    if (payload.publishId) pollTikTokStatus(payload.publishId);
+  } catch (error) {
+    if (/尚未登入 TikTok|TikTok token/.test(error.message)) await loadTikTokStatus();
+    showToast(error.message, 'error');
+  } finally {
+    state.tiktokBusy = false;
+    renderProject();
+  }
+}
+
+async function pollTikTokStatus(publishId, attempt = 0) {
+  if (!publishId) return;
+  clearTimeout(state.tiktokPollTimer);
+  state.tiktokPollTimer = null;
+
+  try {
+    const response = await fetch(`/api/tiktok/publish-status?publishId=${encodeURIComponent(publishId)}`);
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    state.tiktokResult = { ...(state.tiktokResult || {}), publishId, ...payload };
+    syncTikTokFormFromDom();
+    renderProject();
+    if (payload.status === 'PUBLISH_COMPLETE') {
+      showToast('TikTok 發布完成', 'ok');
+      return;
+    }
+    if (payload.status === 'FAILED') {
+      showToast(`TikTok 發布失敗：${payload.failReason || '未知原因'}`, 'error');
+      return;
+    }
+  } catch (error) {
+    if (attempt >= 3) {
+      state.tiktokResult = {
+        ...(state.tiktokResult || {}),
+        publishId,
+        failReason: `狀態查詢失敗：${error.message || String(error)}`,
+      };
+      renderProject();
+    }
+  }
+
+  if (attempt < 120) {
+    state.tiktokPollTimer = setTimeout(() => pollTikTokStatus(publishId, attempt + 1), 5000);
+  }
+}
+
 /* ---------- Events ---------- */
 
 projectList.addEventListener('click', (event) => {
@@ -1965,6 +2228,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'refresh-yt-playlists') fetchYoutubePlaylists();
   else if (action === 'create-yt-playlist') createYoutubePlaylist();
   else if (action === 'upload-youtube') uploadToYoutube();
+  else if (action === 'upload-tiktok') uploadToTiktok();
   else if (action === 'raw-download') downloadRawJson();
   else if (action === 'raw-reload') reloadRawJson();
   else if (action === 'raw-save') saveRawJson();
@@ -1995,12 +2259,18 @@ projectView.addEventListener('change', (event) => {
   if (input.matches('[data-role="yt-playlist"]')) {
     state.uploadForm = { ...(state.uploadForm || youtubeFormForProject(state.project)), playlist: input.value };
   }
+  if (input.matches('[data-role="tt-privacy"], [data-role="tt-subtitle"], [data-role="tt-disable-comment"], [data-role="tt-disable-duet"], [data-role="tt-disable-stitch"], [name="tt-video"]')) {
+    syncTikTokFormFromDom();
+    // 換影片或字幕時重繪，讓字幕預設值與按鈕文字（是否燒錄）同步。
+    if (input.matches('[data-role="tt-subtitle"], [name="tt-video"]')) renderProject();
+  }
 });
 
 projectView.addEventListener('input', (event) => {
   const target = event.target;
   if (target.matches('[data-role="raw-editor"]')) onRawInput(event);
   if (target.matches('[data-role="yt-new-playlist"]')) state.newPlaylistName = target.value;
+  if (target.matches('[data-role="tt-title"]')) syncTikTokFormFromDom();
 });
 
 searchInput.addEventListener('input', () => {
@@ -2099,7 +2369,7 @@ window.addEventListener('hashchange', () => {
 });
 
 (async function init() {
-  await Promise.all([loadHealth(), loadGoogleStatus()]);
+  await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus()]);
   await loadProjects();
   await applyRoute({ initial: true });
 })();

@@ -12,6 +12,17 @@ function normalizeYoutubePrivacy(value) {
   return YT_PRIVACY.has(value) ? value : 'private';
 }
 
+const TIKTOK_PRIVACY = new Set([
+  'PUBLIC_TO_EVERYONE',
+  'MUTUAL_FOLLOW_FRIENDS',
+  'FOLLOWER_OF_CREATOR',
+  'SELF_ONLY',
+]);
+
+function normalizeTiktokPrivacy(value) {
+  return TIKTOK_PRIVACY.has(value) ? value : 'SELF_ONLY';
+}
+
 export function emptyMetadata(projectKey) {
   return {
     projectKey,
@@ -24,6 +35,13 @@ export function emptyMetadata(projectKey) {
       description: '',
       playlist: '',
       privacy: 'private',
+    },
+    tiktok: {
+      title: '',
+      privacy: 'SELF_ONLY',
+      disableComment: false,
+      disableDuet: false,
+      disableStitch: false,
     },
   };
 }
@@ -55,6 +73,13 @@ function normalizeMetadata(raw, projectKey) {
     if (typeof raw.youtube.description === 'string') metadata.youtube.description = raw.youtube.description;
     if (typeof raw.youtube.playlist === 'string') metadata.youtube.playlist = raw.youtube.playlist;
     if (typeof raw.youtube.privacy === 'string') metadata.youtube.privacy = normalizeYoutubePrivacy(raw.youtube.privacy);
+  }
+  if (isPlainObject(raw.tiktok)) {
+    if (typeof raw.tiktok.title === 'string') metadata.tiktok.title = raw.tiktok.title;
+    if (typeof raw.tiktok.privacy === 'string') metadata.tiktok.privacy = normalizeTiktokPrivacy(raw.tiktok.privacy);
+    if (typeof raw.tiktok.disableComment === 'boolean') metadata.tiktok.disableComment = raw.tiktok.disableComment;
+    if (typeof raw.tiktok.disableDuet === 'boolean') metadata.tiktok.disableDuet = raw.tiktok.disableDuet;
+    if (typeof raw.tiktok.disableStitch === 'boolean') metadata.tiktok.disableStitch = raw.tiktok.disableStitch;
   }
   return metadata;
 }
@@ -91,6 +116,7 @@ export async function readMetadata(project) {
 
 export async function writeMetadata(project, metadata) {
   const youtube = metadata.youtube && typeof metadata.youtube === 'object' ? metadata.youtube : {};
+  const tiktok = metadata.tiktok && typeof metadata.tiktok === 'object' ? metadata.tiktok : {};
   const payload = {
     projectKey: project.key,
     updatedAt: metadata.updatedAt || new Date().toISOString(),
@@ -102,6 +128,13 @@ export async function writeMetadata(project, metadata) {
       description: typeof youtube.description === 'string' ? youtube.description : '',
       playlist: typeof youtube.playlist === 'string' ? youtube.playlist : '',
       privacy: normalizeYoutubePrivacy(youtube.privacy),
+    },
+    tiktok: {
+      title: typeof tiktok.title === 'string' ? tiktok.title : '',
+      privacy: normalizeTiktokPrivacy(tiktok.privacy),
+      disableComment: Boolean(tiktok.disableComment),
+      disableDuet: Boolean(tiktok.disableDuet),
+      disableStitch: Boolean(tiktok.disableStitch),
     },
   };
   await writeFileAtomic(project.metadataPath, `${JSON.stringify(payload, null, 2)}\n`);
@@ -177,6 +210,20 @@ export async function updateYoutubeMeta(project, { title, description, playlist,
     description: typeof description === 'string' ? description : (metadata.youtube?.description || ''),
     playlist: typeof playlist === 'string' ? playlist : (metadata.youtube?.playlist || ''),
     privacy: typeof privacy === 'string' ? normalizeYoutubePrivacy(privacy) : normalizeYoutubePrivacy(metadata.youtube?.privacy),
+  };
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+export async function updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch }) {
+  const metadata = await readMetadata(project);
+  const current = metadata.tiktok || {};
+  metadata.tiktok = {
+    title: typeof title === 'string' ? title : (current.title || ''),
+    privacy: typeof privacy === 'string' ? normalizeTiktokPrivacy(privacy) : normalizeTiktokPrivacy(current.privacy),
+    disableComment: typeof disableComment === 'boolean' ? disableComment : Boolean(current.disableComment),
+    disableDuet: typeof disableDuet === 'boolean' ? disableDuet : Boolean(current.disableDuet),
+    disableStitch: typeof disableStitch === 'boolean' ? disableStitch : Boolean(current.disableStitch),
   };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
@@ -315,6 +362,13 @@ export async function toGraphQLMetadata(config, project, metadata) {
       description: metadata.youtube?.description || '',
       playlist: metadata.youtube?.playlist || '',
       privacy: normalizeYoutubePrivacy(metadata.youtube?.privacy),
+    },
+    tiktok: {
+      title: metadata.tiktok?.title || '',
+      privacy: normalizeTiktokPrivacy(metadata.tiktok?.privacy),
+      disableComment: Boolean(metadata.tiktok?.disableComment),
+      disableDuet: Boolean(metadata.tiktok?.disableDuet),
+      disableStitch: Boolean(metadata.tiktok?.disableStitch),
     },
   };
 }
