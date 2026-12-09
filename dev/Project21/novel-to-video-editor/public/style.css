@@ -1010,6 +1010,53 @@ body {
 .artifact-meta { color: var(--muted-2); font-size: 11px; white-space: nowrap; }
 .artifact-row a { color: var(--accent); font-size: 11px; }
 
+/* 選項列：把原生 radio 換成與 App 一致的圓形選取樣式 */
+.artifact-row input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #0a0f18;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.artifact-row input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(109, 140, 255, 0.65);
+  transform: scale(0);
+  transition: transform 0.12s ease-in-out;
+}
+
+.artifact-row input[type="radio"]:hover { border-color: rgba(109, 140, 255, 0.6); }
+
+.artifact-row input[type="radio"]:checked {
+  border-color: var(--accent);
+  background: rgba(109, 140, 255, 0.12);
+}
+
+.artifact-row input[type="radio"]:checked::before { transform: scale(1); }
+
+.artifact-row input[type="radio"]:focus-visible {
+  outline: 2px solid rgba(109, 140, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* 讓整列跟著選取狀態亮起，與 .chip.selected 的語言一致 */
+.artifact-row:has(input[type="radio"]:checked) {
+  border-color: rgba(109, 140, 255, 0.55);
+  background: rgba(109, 140, 255, 0.08);
+}
+
 .upload-fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -1044,6 +1091,54 @@ body {
 
 .upload-result a { color: var(--accent); }
 
+/* 下拉選單（YouTube / TikTok 面板共用）：外觀對齊 .edit-field input */
+.upload-panel select,
+.edit-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 32px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: rgba(9, 12, 20, 0.85);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238ca0bb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 11px 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.upload-panel select:hover:not(:disabled),
+.edit-field select:hover:not(:disabled) { border-color: rgba(109, 140, 255, 0.5); }
+
+.upload-panel select:focus,
+.edit-field select:focus {
+  outline: none;
+  border-color: rgba(109, 140, 255, 0.7);
+  box-shadow: 0 0 0 2px rgba(109, 140, 255, 0.18);
+}
+
+.upload-panel select:disabled,
+.edit-field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Windows Chromium 的原生下拉清單也會吃這兩行，避免白底 */
+.upload-panel select option,
+.edit-field select option {
+  background: #111827;
+  color: var(--text);
+}
+
 .tt-creator {
   display: flex;
   align-items: center;
@@ -1071,7 +1166,14 @@ body {
 .playlist-row select,
 .playlist-row input {
   flex: 1 1 auto;
+  width: auto;
   min-width: 0;
+}
+
+/* 重新整理／建立按鈕不要被下拉選單壓縮成直排文字 */
+.playlist-row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .tiktok-panel .switch {

@@ -638,13 +638,14 @@ function tiktokFormForProject(project) {
   };
 }
 
-/** 依影片檔名找同時段產生的 final_*.srt；找不到就不預設燒錄，避免字幕時間對不上。 */
+// 與 YouTube 面板一致：預設選最後生成的字幕。
+// 若選定影片有自己的同名字幕，優先選它（避免燒到別支影片的字幕）。
 function defaultTikTokSubtitle(videoName) {
   const subtitles = state.artifacts?.subtitles || [];
   if (!subtitles.length) return 'none';
   const base = String(videoName || '').replace(/\.[^.]+$/, '');
   const match = subtitles.find((item) => item.name.replace(/\.[^.]+$/, '') === base);
-  return match?.name || 'none';
+  return (match || subtitles[0]).name;
 }
 
 function syncTikTokFormFromDom() {
@@ -758,9 +759,17 @@ function renderUploadPanel() {
   const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
     ? form.video
     : artifacts.videos[0]?.name;
-  const selectedSubtitle = artifacts.subtitles.some((item) => item.name === form.subtitle)
-    ? form.subtitle
-    : '';
+
+  // 字幕與影片一致：未指定（或指定檔已不存在）時預設選最後生成的字幕；
+  // 明確選了「不上傳字幕」（空字串）才維持不選。
+  const newestSubtitle = artifacts.subtitles[0]?.name || '';
+  const selectedSubtitle = form.subtitle === undefined || form.subtitle === null
+    ? newestSubtitle
+    : form.subtitle === ''
+      ? ''
+      : artifacts.subtitles.some((item) => item.name === form.subtitle)
+        ? form.subtitle
+        : newestSubtitle;
   const defaultTitle = form.title || ((state.project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
 
   const playlists = Array.isArray(state.youtubePlaylists) ? state.youtubePlaylists : [];
