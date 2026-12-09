@@ -1,0 +1,27 @@
+{
+  "projectKey": "test_story9/momotaro_phase2.json",
+  "name": "新桃太娘",
+  "description": "",
+  "updatedAt": "2026-12-09T17:56:37.480Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [
+    "B03_S02"
+  ],
+  "flaggedShots": [
+    "B06_S01"
+  ],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

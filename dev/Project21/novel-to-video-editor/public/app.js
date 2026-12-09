@@ -184,13 +184,14 @@ const Q_PROJECT = `
           selectedRefs { targetId fileName url }
           selectedVideos { targetId fileName url }
           ignoredVideos
+          flaggedShots
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
         }
       }
       assets {
         refs { refId files urls selectedFile selectedUrl }
-        videos { shotId files urls selectedFile selectedUrl isIgnored }
+        videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
       }
     }
   }
@@ -267,6 +268,14 @@ const M_TOGGLE_IGNORE = `
   mutation ToggleIgnore($projectKey: ID!, $shotId: ID!, $ignored: Boolean!) {
     setShotVideoIgnored(projectKey: $projectKey, shotId: $shotId, ignored: $ignored) {
       success projectKey shotId isIgnored
+    }
+  }
+`;
+
+const M_TOGGLE_FLAG = `
+  mutation ToggleFlag($projectKey: ID!, $shotId: ID!, $flagged: Boolean!) {
+    setShotFlagged(projectKey: $projectKey, shotId: $shotId, flagged: $flagged) {
+      success projectKey shotId isFlagged
     }
   }
 `;
@@ -1488,11 +1497,12 @@ function renderRefCard(reference, asset, metadata) {
 }
 
 function renderShotCard(shot, asset, metadata, refAssetMap) {
-  const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`);
+  const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`) || isBusy(`flag:${shot.id}`);
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
   const ignored = Boolean(asset?.isIgnored);
+  const flagged = Boolean(asset?.isFlagged);
   const selectedEntry = metadata.selectedVideos.find((entry) => entry.targetId === shot.id);
   const previewUrl = selectedEntry?.url || asset?.selectedUrl || urls[0] || null;
 
@@ -1528,20 +1538,26 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
             <input type="checkbox" data-action="toggle-ignore" data-id="${esc(shot.id)}" ${ignored ? 'checked' : ''} ${busy ? 'disabled' : ''}>
             忽略合併
           </label>
+          <label class="switch flag-switch" title="標記此分鏡有瑕疵、需要重做（僅註記，不影響合併與生成）">
+            <input type="checkbox" data-action="toggle-flag" data-id="${esc(shot.id)}" ${flagged ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+            標記瑕疵
+          </label>
         </div>`;
 
   return `
-    <article class="card shot-card ${ignored ? 'ignored' : ''}">
+    <article class="card shot-card ${ignored ? 'ignored' : ''} ${flagged ? 'flagged' : ''}">
       <div class="media-wrap" style="position:relative">
         ${mediaBlock(previewUrl, 'video', shot.id)}
         <span class="duration-badge">${shot.duration}s</span>
         ${ignored ? '<span class="ignored-flag">不參與合併</span>' : ''}
+        ${flagged ? '<span class="flagged-flag">有瑕疵</span>' : ''}
       </div>
       <div class="card-body">
         <div class="card-title">
           <h3>${esc(shot.id)}</h3>
           ${assetSelectionBadge(asset, 'video')}
           ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
+          ${flagged ? '<span class="badge danger">有瑕疵</span>' : ''}
           ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>`}
         </div>
         ${body}
@@ -1746,6 +1762,7 @@ function renderProject() {
           <span class="pill">${data.shots.length} 分鏡</span>
           <span class="pill">metadata：${esc(formatDate(metadata.updatedAt))}</span>
           ${metadata.ignoredVideos.length ? `<span class="pill">忽略 ${metadata.ignoredVideos.length} 個</span>` : ''}
+          ${metadata.flaggedShots?.length ? `<span class="pill danger">瑕疵 ${metadata.flaggedShots.length} 個</span>` : ''}
         </div>
       </div>
       <div class="header-actions">
@@ -1920,6 +1937,25 @@ async function selectAsset(kind, id, fileName) {
       const data = await gql(M_SELECT_VIDEO, { projectKey: state.project.key, shotId: id, fileName });
       showToast(`已選用影片：${data.selectShotVideo.selectedFile}`, 'ok');
     }
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
+async function toggleFlag(shotId, flagged) {
+  if (!state.project) return;
+  const busyKey = `flag:${shotId}`;
+  if (isBusy(busyKey)) return;
+  state.busy.add(busyKey);
+  renderProject();
+
+  try {
+    await gql(M_TOGGLE_FLAG, { projectKey: state.project.key, shotId, flagged });
+    showToast(flagged ? `已標記瑕疵：${shotId}` : `已取消瑕疵標記：${shotId}`, 'ok');
     await refreshProject();
   } catch (error) {
     showToast(error.message, 'error');
@@ -2868,6 +2904,10 @@ projectView.addEventListener('change', (event) => {
   const input = event.target;
   if (input.matches('[data-action="toggle-ignore"]')) {
     toggleIgnore(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-action="toggle-flag"]')) {
+    toggleFlag(input.dataset.id, input.checked);
     return;
   }
   if (input.matches('[data-role="yt-playlist"]')) {

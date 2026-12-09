@@ -54,6 +54,8 @@ export const typeDefs = /* GraphQL */ `
     selectedVideos: [SelectedAssetEntry!]!
     "勾選不參與最終合併的 shot_id 列表。"
     ignoredVideos: [ID!]!
+    "被標記為「有瑕疵、待重做」的 shot_id 列表；僅註記，不影響合併與生成。"
+    flaggedShots: [ID!]!
     "YouTube 上傳表單預設值。"
     youtube: YoutubeMeta!
     "TikTok 上傳表單預設值。"
@@ -83,6 +85,8 @@ export const typeDefs = /* GraphQL */ `
     selectedFile: String
     selectedUrl: String
     isIgnored: Boolean!
+    "是否被使用者標記為「有瑕疵、待重做」。"
+    isFlagged: Boolean!
   }
 
   type ProjectAssets {
@@ -259,6 +263,15 @@ export const typeDefs = /* GraphQL */ `
     metadata: ProjectMetadata!
   }
 
+  "標記／取消標記某個分鏡「有瑕疵」的結果。"
+  type ToggleFlagResult {
+    success: Boolean!
+    projectKey: ID!
+    shotId: ID!
+    isFlagged: Boolean!
+    metadata: ProjectMetadata!
+  }
+
   type MergeResult {
     success: Boolean!
     projectKey: ID!
@@ -415,6 +428,9 @@ export const typeDefs = /* GraphQL */ `
 
     "設定某個分鏡是否在最終合併時忽略（不刪檔、不動劇本）。"
     setShotVideoIgnored(projectKey: ID!, shotId: ID!, ignored: Boolean!): ToggleIgnoreResult!
+
+    "標記／取消標記某個分鏡為「有瑕疵」；純註記，不影響合併與生成。"
+    setShotFlagged(projectKey: ID!, shotId: ID!, flagged: Boolean!): ToggleFlagResult!
 
     "把尚未選用但已有檔案的參考圖／影片補選為最新版本；已選用的不會被改動。"
     autoSelectLatest(projectKey: ID!): AutoSelectResult!

@@ -1,0 +1,1104 @@
+{
+  "references": [
+    {
+      "id": "ref_momo_railing_dusk",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a loose, tired high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, sitting on a weathered wooden railing edge at dusk holding a small rice ball snack, illuminated by warm dusk lamplight with soft out-of-focus banner silhouettes behind her."
+    },
+    {
+      "id": "ref_shiba_railing_dusk",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu sitting close to the foreground beside a weathered wooden railing edge at dusk in warm lamplight with soft out-of-focus banner silhouettes behind."
+    },
+    {
+      "id": "ref_momo_poster_retro",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, standing side-on with her hand pressing on the katana hilt at her hip in a 90s retro print poster composition with golden key light and soft film grain."
+    },
+    {
+      "id": "ref_momo_dock_day",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, sitting cross-legged at the edge of a sunlit wooden dock beside sparkling blue sea and a rustic ship with barrels in bright morning sunlight."
+    },
+    {
+      "id": "ref_shiba_dock_day",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a red peach-patterned bandana, sitting on a sunlit wooden dock beside sparkling blue sea in bright morning sunlight."
+    },
+    {
+      "id": "ref_monkey_dock_day",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, perched on a sunlit wooden dock beside sparkling blue sea in bright morning sunlight."
+    },
+    {
+      "id": "ref_pheasant_dock_day",
+      "type": "character_with_env",
+      "prompt": "A colorful pheasant with iridescent green and bronze plumage perched on a sunlit wooden dock beside sparkling blue sea in bright morning sunlight."
+    },
+    {
+      "id": "ref_momo_veranda_afternoon",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs, a short reddish-brown haori, and a wooden-bead wristband, leaning back relaxed on an afternoon wooden veranda bathed in warm raking sunlight."
+    },
+    {
+      "id": "ref_momo_village_golden",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, on a packed dirt path at a rural Japanese village entrance with thatched roofs and distant green mountains in warm golden-hour sunlight."
+    },
+    {
+      "id": "ref_grandma_village_golden",
+      "type": "character_with_env",
+      "prompt": "An elderly Japanese woman with silver-gray hair tied back in a neat bun, wearing a dark traditional kimono, standing or kneeling on packed dirt at a rural village entrance with thatched roofs in warm golden-hour sunlight."
+    },
+    {
+      "id": "ref_shiba_village_golden",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a blue patterned saddlecloth with a peach emblem, standing on a packed dirt mountain path at a rural village entrance in warm golden-hour sunlight."
+    },
+    {
+      "id": "ref_momo_shrine_midday",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, slightly travel-dusted, resting on a stone ledge at a quiet rustic forest shrine with a stone water basin in dappled midday sunlight."
+    },
+    {
+      "id": "ref_shiba_shrine_midday",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a blue harness, lying beside a stone ledge at a rustic forest shrine in dappled midday sunlight."
+    },
+    {
+      "id": "ref_monkey_shrine_midday",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, squatting on a mossy rock at a rustic forest shrine in dappled midday sunlight."
+    },
+    {
+      "id": "ref_pheasant_shrine_midday",
+      "type": "character_with_env",
+      "prompt": "A colorful pheasant perched on a stone lantern or wooden post at a rustic forest shrine in dappled midday sunlight."
+    },
+    {
+      "id": "ref_momo_stream_midday",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, crouching at the edge of a shallow mossy mountain stream in a sun-dappled forest at midday."
+    },
+    {
+      "id": "ref_momo_inn_veranda",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, crouching on a low rustic wooden inn veranda in bright sunlight casting long shadows."
+    },
+    {
+      "id": "ref_shiba_inn_veranda",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a blue patterned harness, standing alert on a low rustic wooden inn veranda in bright sunlight."
+    },
+    {
+      "id": "ref_monkey_inn_veranda",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, sitting on a low rustic wooden inn veranda in bright sunlight."
+    },
+    {
+      "id": "ref_momo_trail_day",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, standing on a sunlit rocky mountain trailhead high above a bright blue sea."
+    },
+    {
+      "id": "ref_shiba_trail_day",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu carrying a small woven pack on a sunlit rocky mountain trailhead high above a bright blue sea."
+    },
+    {
+      "id": "ref_monkey_trail_day",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf and shouldering a small cloth bundle on a sunlit rocky mountain trailhead high above a bright blue sea."
+    },
+    {
+      "id": "ref_momo_onsen_steam",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and slightly damp, messy light brown hair tied in a loose ponytail with a red ribbon, soaking shoulder-deep in a steamy rustic outdoor wooden hot spring bathhouse in soft diffused daylight."
+    },
+    {
+      "id": "ref_shiba_onsen_steam",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a small green vest, napping by a steamy rustic outdoor wooden hot spring pool in soft daylight."
+    },
+    {
+      "id": "ref_monkey_onsen_steam",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, resting its chin on the wooden edge of a steamy outdoor hot spring pool in soft daylight."
+    },
+    {
+      "id": "ref_momo_inn_dinner",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream yukata with red floral patterns, sitting at a low wooden table in a warm lantern-lit Japanese inn dining room at night."
+    },
+    {
+      "id": "ref_shiba_inn_dinner",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a small cloth bib, sitting at a low wooden table in a warm lantern-lit Japanese inn dining room at night."
+    },
+    {
+      "id": "ref_monkey_inn_dinner",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, sitting beside a low wooden table in a warm lantern-lit Japanese inn dining room at night."
+    },
+    {
+      "id": "ref_momo_tatami_night",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream yukata with red floral patterns, lying on a futon in a quiet tatami bedroom with wood and paper walls under soft warm lantern light at night."
+    },
+    {
+      "id": "ref_shiba_tatami_night",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a small blue vest, lying calmly on a tatami mat in a quiet bedroom under soft warm lantern light at night."
+    },
+    {
+      "id": "ref_monkey_tatami_night",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, sitting on a tatami mat in a quiet bedroom under soft warm lantern light at night."
+    },
+    {
+      "id": "ref_momo_warehouse_night",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, sitting or crouching in a dim wooden warehouse at night lit by glowing brazier embers."
+    },
+    {
+      "id": "ref_kiha_warehouse_night",
+      "type": "character_with_env",
+      "prompt": "A weathered, mud-caked elderly Japanese fisherman with wet-matted gray hair, a cloth headband, and worn dark fisherman clothes, crouched in a dim wooden warehouse at night backlit by glowing brazier embers."
+    },
+    {
+      "id": "ref_momo_harbor_day",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, perched on a wooden boat railing at a crowded sunlit harbor."
+    },
+    {
+      "id": "ref_shiba_harbor_day",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a colorful vest, sitting on a wooden boat deck at a crowded sunlit harbor."
+    },
+    {
+      "id": "ref_villager_harbor_day",
+      "type": "character_with_env",
+      "prompt": "A middle-aged Japanese dockside villager wearing simple work clothes and a straw hat, standing on a crowded sunlit wooden harbor."
+    },
+    {
+      "id": "ref_momo_sea_stern",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, standing at the stern of a wooden boat on choppy open blue sea under bright sunlight with wind whipping strands of hair."
+    },
+    {
+      "id": "ref_momo_jungle_ruin",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, crouching in a sun-dappled jungle ruin of mossy stone pillars and tangled vines."
+    },
+    {
+      "id": "ref_shiba_jungle_ruin",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a patterned harness, sniffing low along the damp earth of a sun-dappled jungle ruin of mossy stone pillars and vines."
+    },
+    {
+      "id": "ref_momo_fortress_night",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with subtle peach motifs and a short reddish-brown haori, creeping between massive dark wooden pillars inside a fortress at night lit by a handheld torch."
+    },
+    {
+      "id": "ref_monkey_fortress_night",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, clinging to a high wooden crossbeam inside a dark fortress at night lit by faint torchlight."
+    },
+    {
+      "id": "ref_momo_wall_dawn",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, dirt-and-sweat-streaked face, and light brown hair in a high ponytail tied with a red ribbon, wearing a damp cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, climbing a steep mossy stone fortress wall in pre-dawn mist."
+    },
+    {
+      "id": "ref_shiba_wall_dawn",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a small armored vest, climbing along a steep mossy stone fortress wall in pre-dawn mist."
+    },
+    {
+      "id": "ref_momo_bridge_dawn",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, crouched flat on a narrow wooden bridge between watchtowers in dappled early morning light."
+    },
+    {
+      "id": "ref_momo_wallbase_morning",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a sweat-dampened cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, kneeling at the stone base of a fortress wall in warming morning light."
+    },
+    {
+      "id": "ref_onicub_watchtower_morning",
+      "type": "character_with_env",
+      "prompt": "A small armored oni cub with short horns and reddish skin holding a wooden spear, perched on a wooden watchtower above a stone wall in warming morning light."
+    },
+    {
+      "id": "ref_momo_gate_combat",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, sweat and grit on her jaw, and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, katana drawn at a fortress corner gate in dappled forest light."
+    },
+    {
+      "id": "ref_oniguardian_gate_morning",
+      "type": "character_with_env",
+      "prompt": "A towering horned oni warrior with reddish skin, heavy dark armor, and pillar-thick arms, standing in front of a wooden fortress corner gate in dappled forest light."
+    },
+    {
+      "id": "ref_shiba_gate_combat",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a red scarf, bracing low on a packed-earth yard near a wooden stair at a fortress corner gate in dappled light."
+    },
+    {
+      "id": "ref_monkey_gate_combat",
+      "type": "character_with_env",
+      "prompt": "A small brown monkey wearing a red scarf, crouching atop a wooden barrel at a fortress corner gate in dappled forest light."
+    },
+    {
+      "id": "ref_momo_corridor_torch",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, sweat and grit on her face, and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, crouching beside a blood-streaked stone lantern in a dim torch-lit stone corridor."
+    },
+    {
+      "id": "ref_momo_tower_night",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, leaning against a weathered wooden post of a broken tower at night overlooking a torch-lit fortress peak."
+    },
+    {
+      "id": "ref_pheasant_tower_night",
+      "type": "character_with_env",
+      "prompt": "A colorful pheasant perched on a shoulder beside a weathered wooden post of a broken tower at night lit by distant torchlight."
+    },
+    {
+      "id": "ref_momo_dungeon_night",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin and light brown hair in a high ponytail tied with a red ribbon, wearing a mud-stained cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, kneeling in mud before wooden prison bars in a dim candle-lit dungeon."
+    },
+    {
+      "id": "ref_genzo_dungeon_night",
+      "type": "character_with_env",
+      "prompt": "A frail elderly Japanese man with tousled gray hair, worn tattered clothes, and weathered scarred hands, peering through thick wooden prison bars in a dim candle-lit dungeon."
+    },
+    {
+      "id": "ref_shiba_dungeon_night",
+      "type": "character_with_env",
+      "prompt": "A muddy cream-and-tan Shiba Inu standing alert in a dim candle-lit dungeon beside wooden prison bars."
+    },
+    {
+      "id": "ref_momo_passage_sprint",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, sweat-soaked face, and light brown hair in a high ponytail with a red ribbon streaming behind her, wearing a mud-stained cream sleeveless kimono-style tunic and short reddish-brown haori, sprinting down a torch-lit wooden fortress passage at night."
+    },
+    {
+      "id": "ref_momo_hall_firelight",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, a small cut near her eye, wet hair strands clinging to her jaw, and light brown hair in a high ponytail tied with a red ribbon, wearing a mud-and-blood-stained cream sleeveless kimono-style tunic with peach motifs and a short reddish-brown haori, holding a katana in a vaulted dark wooden grand hall lit by flickering torches and braziers."
+    },
+    {
+      "id": "ref_shiba_hall_firelight",
+      "type": "character_with_env",
+      "prompt": "A fluffy cream-and-tan Shiba Inu wearing a small red sash, standing or crouching alert on the stone floor of a torch-lit vaulted grand hall."
+    },
+    {
+      "id": "ref_oniking_hall_firelight",
+      "type": "character_with_env",
+      "prompt": "A colossal horned figure in heavy black plate armor with burning red eyes and a massive iron greatsword, standing atop a dais in a torch-lit vaulted grand hall."
+    },
+    {
+      "id": "ref_momo_dawn_clearing",
+      "type": "character_with_env",
+      "prompt": "A young Japanese woman with fair skin, dirt-streaked face, and light brown hair in a loose ponytail tied with a red ribbon, wearing a mud-and-blood-crusted cream sleeveless kimono-style tunic and short reddish-brown haori, crouching in a grey pre-dawn clearing outside a smoldering fortress in cool blue-grey dawn light."
+    },
+    {
+      "id": "ref_shiba_dawn_clearing",
+      "type": "character_with_env",
+      "prompt": "A large fluffy cream-and-tan dog with fur matted with mud and dried blood, sitting quietly in a grey pre-dawn clearing outside a smoldering fortress in cool blue-grey dawn light."
+    }
+  ],
+  "shots": [
+    {
+      "id": "B01_S01",
+      "prompt": "Close, slightly handheld shot framing a young Japanese woman with light brown hair in a loose, tired high ponytail tied with a red ribbon, sitting on a weathered wooden railing edge at dusk. A fluffy cream-and-tan Shiba Inu with its snout close to the lens occupies the left foreground in shallow depth of field. Warm dusk lamplight softens her tired smiling face as she holds a small rice ball near her lips and blinks playfully, with soft out-of-focus banner silhouettes flickering behind her. She speaks in a warm, slightly tired, playful young Japanese female voice: \"鬼退治のあとで……つまり、鬼を倒したあとってことね。勝ったけど、ちょっと疲れた。\" Audio: warm village dusk ambience, wooden railing creak, soft dog panting, and clear Japanese dialogue, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "鬼退治のあとで……つまり、鬼を倒したあとってことね。勝ったけど、ちょっと疲れた。",
+      "ref_ids": [
+        "ref_momo_railing_dusk",
+        "ref_shiba_railing_dusk"
+      ]
+    },
+    {
+      "id": "B01_S02",
+      "prompt": "Fast pull-back and tilt-up transforming the frame into a 90s retro print poster. The young Japanese woman in a cream peach-motif tunic, short reddish-brown haori, and high ponytail with a red ribbon stands side-on, determined, pressing her hand on the katana hilt at her hip as her ribbon and ponytail sway in a light breeze. Bold black calligraphy behind her displays visible on-screen text \"新·桃太娘\" with smaller text \"鬼退治のあとで。\" (prop/poster text only, not a subtitle), lit by golden key light with soft film grain. Off-screen narration (lips not moving) in a clear, warm-toned young Japanese female storyteller voice: \"新たな冒険は、まだ終わっていない——新·桃太娘。\" Audio: faint film-projector hum over clear Japanese narration, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "新たな冒険は、まだ終わっていない——新·桃太娘。",
+      "ref_ids": [
+        "ref_momo_poster_retro"
+      ]
+    },
+    {
+      "id": "B02_S01",
+      "prompt": "Static 90s retro print poster showing the young Japanese woman with a high ponytail and red ribbon standing side-on with her hand on a katana hilt and bold calligraphy visible on-screen text \"新·桃太娘\" (poster text only, not a subtitle) in golden key light. The camera slowly pulls back as the poster begins to dissolve. Continuous steady white-noise room tone and faint paper rustle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_poster_retro"
+      ]
+    },
+    {
+      "id": "B02_S02",
+      "prompt": "Gently pushing-in medium shot on a sunlit wooden dock on a bright morning. The young Japanese woman in a cream peach-motif tunic and short reddish-brown haori sits cross-legged at the dock edge holding up a round white ball printed with visible on-screen text \"旅\" (prop text only, not a subtitle). A fluffy Shiba Inu wearing a red peach-patterned bandana pants happily beside her, a small brown monkey with a red scarf peeks from behind her ponytail, and a colorful pheasant perches on her shoulder against sparkling blue sea and a rustic ship with barrels and a tattered peach flag. Continuous steady seaside ambience with lapping waves, distant seagulls, fabric flutter, and cheerful dog panting filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_dock_day",
+        "ref_shiba_dock_day",
+        "ref_monkey_dock_day",
+        "ref_pheasant_dock_day"
+      ]
+    },
+    {
+      "id": "B03_S01",
+      "prompt": "Medium shot on the sunlit wooden dock on a bright morning. The young Japanese woman sits cross-legged holding the round white ball marked \"旅\" (prop text only, not a subtitle), while the Shiba Inu leans in panting and the small brown monkey with a red scarf peers mischievously over her ponytail from behind against the sparkling blue sea. First she asks brightly in a young Japanese female voice, then the monkey replies in a cheeky high-pitched Japanese voice, and she answers with playful determination: \"みんな、そろってる？\" \"……その球、「食」って書いてもいい？\" \"「旅」って書いてこそ意味があるんだよ。行こう——俺たちの旅は、食べるためじゃないんだ。\" Audio: clear Japanese dialogue over gentle harbor waves and distant gulls, no music. No subtitles, no captions.",
+      "duration": 16,
+      "dialog": "少女: みんな、そろってる？\n猿: ……その球、「食」って書いてもいい？\n少女: 「旅」って書いてこそ意味があるんだよ。行こう——俺たちの旅は、食べるためじゃないんだ。",
+      "ref_ids": [
+        "ref_momo_dock_day",
+        "ref_shiba_dock_day",
+        "ref_monkey_dock_day"
+      ]
+    },
+    {
+      "id": "B03_S02",
+      "prompt": "Medium close-up on a sunlit wooden veranda in the warm afternoon. The young Japanese woman in a cream kimono-style tunic and short reddish-brown peach-motif haori leans back relaxed with her right arm raised high overhead in a long stretch, red ribbon swaying and eyes soft and half-closed in warm raking sunlight across the wooden slats. Continuous steady quiet afternoon veranda room tone, soft wood creak, and light clothing rustle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_veranda_afternoon"
+      ]
+    },
+    {
+      "id": "B04_S01",
+      "prompt": "Medium close-up on the sunlit wooden veranda in the warm afternoon. The young Japanese woman in a cream tunic and short reddish-brown peach-motif haori stretches with her right arm high overhead, her wristband and wooden beads catching the warm raking light, eyes closed in a serene smile. She speaks softly in a gentle, hopeful young Japanese female voice: \"明日から、まだ見たことのない場所を、たくさんたくさん訪れるんだ。\" Audio: quiet afternoon breeze, distant birdsong, light cotton rustle, and clear Japanese voice, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "明日から、まだ見たことのない場所を、たくさんたくさん訪れるんだ。",
+      "ref_ids": [
+        "ref_momo_veranda_afternoon"
+      ]
+    },
+    {
+      "id": "B04_S02",
+      "prompt": "Medium wide shot at a rural village entrance in warm golden-hour sunlight. The young Japanese woman kneels on one knee on packed dirt ground with head lowered before an elderly Japanese woman in a dark traditional kimono; behind them a wooden staff flies a tall banner displaying visible on-screen text \"桃太郎\" (prop text only, not a subtitle) with a peach illustration. Continuous steady quiet village ambience with soft breeze and rustling leaves filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_grandma_village_golden"
+      ]
+    },
+    {
+      "id": "B05_S01",
+      "prompt": "Medium two-shot at the rural village entrance in warm golden-hour sunlight, with the tall \"桃太郎\" banner (prop text only, not a subtitle) waving behind them. The young Japanese woman kneels on one knee on packed dirt looking up shyly, while the elderly Japanese woman in a dark kimono rests a gentle hand on her shoulder. First the young woman speaks tenderly in a soft young Japanese female voice, then the elderly woman replies in a warm aged Japanese grandmother voice, and the young woman responds earnestly: \"おばあちゃん……ずっと言いたかったことがあるの。\" \"桃の木の下で、帰りを待っていた子だよ。\" \"ちゃんと生きて帰ってくるから。帰ってきたら、泥だらけで何してるんだって、おばあちゃんに叱ってもらいたいの。\" Audio: clear Japanese dialogue over gentle wind and banner flutter, no music. No subtitles, no captions.",
+      "duration": 21,
+      "dialog": "少女: おばあちゃん……ずっと言いたかったことがあるの。\n老婆: 桃の木の下で、帰りを待っていた子だよ。\n少女: ちゃんと生きて帰ってくるから。帰ってきたら、泥だらけで何してるんだって、おばあちゃんに叱ってもらいたいの。",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_grandma_village_golden"
+      ]
+    },
+    {
+      "id": "B05_S02",
+      "prompt": "Wider shot of the rural village gate in warm golden late-afternoon light, showing stone steps, thatched roofs, and distant green mountains. The young Japanese woman stands carrying her travel bundle and turns onto the dirt mountain path, glancing back with a tender smile while the elderly Japanese woman stands under the eaves waving warmly. Continuous steady countryside ambience with gentle wind through leaves and soft footsteps on dirt filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_grandma_village_golden"
+      ]
+    },
+    {
+      "id": "B06_S01",
+      "prompt": "Medium wide shot along the dirt mountain path in warm golden-hour sunlight. The young Japanese woman walks mid-stride carrying a bamboo gourd and small banner, turning to smile back over her shoulder with the Shiba Inu in a blue saddlecloth walking at her feet, while the elderly woman waves hard from the framed village doorway behind. The elderly woman calls out loudly in an aged Japanese grandmother voice, and the young woman shouts back cheerfully: \"服が破れたら自分で縫いなさい！おにぎり、忘れちゃダメよ！\" \"はーい——！\" Audio: clear calling Japanese voices carried over gentle countryside wind and bamboo rustle, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "老婆: 服が破れたら自分で縫いなさい！おにぎり、忘れちゃダメよ！\n少女: はーい——！",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_grandma_village_golden",
+        "ref_shiba_village_golden"
+      ]
+    },
+    {
+      "id": "B06_S02",
+      "prompt": "Low-angle shot near the young Japanese woman's feet on the dirt mountain path in golden-hour light. She pauses and kneels slightly to reach toward the Shiba Inu wearing its blue patterned saddlecloth as it looks up with bright eyes, her peach-print luggage bundle swaying at her back. Continuous steady countryside wind and rustling leaves filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_shiba_village_golden"
+      ]
+    },
+    {
+      "id": "B07_S01",
+      "prompt": "Close shot on the sunlit mountain path in late-afternoon light filtering through trees. The young Japanese woman kneels beside the Shiba Inu wearing a blue patterned saddlecloth with a peach emblem, patting its head warmly, with her large peach-print travel bundle and \"桃太郎\" banner (prop text only, not a subtitle) strapped at her back. She speaks warmly in a determined young Japanese female voice: \"これからは俺たち四人の旅だ。ばあちゃんにも分かる「旅の記録」を、書いてみせよう。\" Audio: clear Japanese dialogue over forest breeze and cicadas, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "これからは俺たち四人の旅だ。ばあちゃんにも分かる「旅の記録」を、書いてみせよう。",
+      "ref_ids": [
+        "ref_momo_village_golden",
+        "ref_shiba_village_golden"
+      ]
+    },
+    {
+      "id": "B07_S02",
+      "prompt": "Medium shot at a quiet rustic forest shrine in dappled midday light. The young Japanese woman sits on a stone ledge tilting her head back to drink from a large brown gourd held in both hands, eyes closed with water beading at her lips; the Shiba Inu rests to her left, the red-scarfed monkey gnaws a rice ball on her right, and the colorful pheasant perches on a stone lantern keeping watch. Continuous steady shrine ambience with trickling stone-basin water, cicadas, soft drinking gulps, and gentle crunching filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_shrine_midday",
+        "ref_shiba_shrine_midday",
+        "ref_monkey_shrine_midday",
+        "ref_pheasant_shrine_midday"
+      ]
+    },
+    {
+      "id": "B08_S01",
+      "prompt": "Medium shot on the stone ledge at the rustic forest shrine in midday light, with a \"桃太郎\" banner (prop text only, not a subtitle) and stone water basin behind. The young Japanese woman, slightly dusty from travel, lowers the big gourd with a satisfied exhale; the Shiba Inu lies on her left in a blue harness, the brown monkey squats on a rock on her right holding a half-bitten rice ball with an innocent expression, and the pheasant stands on a wooden post. First she speaks in a refreshed young Japanese female voice, then the monkey replies deadpan in a cheeky high-pitched Japanese voice: \"あー生き返った。ゴン、お前はどうして毎回最初に一口齧るんだよ。\" \"……毒見だ。\" Audio: clear Japanese dialogue over trickling stone-spout water and cicadas, no music. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "少女: あー生き返った。ゴン、お前はどうして毎回最初に一口齧るんだよ。\n猿: ……毒見だ。",
+      "ref_ids": [
+        "ref_momo_shrine_midday",
+        "ref_shiba_shrine_midday",
+        "ref_monkey_shrine_midday",
+        "ref_pheasant_shrine_midday"
+      ]
+    },
+    {
+      "id": "B08_S02",
+      "prompt": "Medium shot at a shallow mountain stream in a sun-dappled forest at midday. The young Japanese woman crouches at the water's edge cupping clear water to wash her face, looking slightly upward with a serene expression, while the Shiba Inu sniffs near a woven bamboo basket of rice cakes on mossy rocks and the pheasant perches on a large boulder beyond. Continuous steady mountain stream ambience with gentle waterfall murmur and light water splashes filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_stream_midday"
+      ]
+    },
+    {
+      "id": "B09_S01",
+      "prompt": "Medium shot at the shallow mossy mountain stream in dappled midday forest light. The young Japanese woman crouches at the water's edge rinsing her hands with a gentle smile, the Shiba Inu sniffs the woven basket on the rocks, and the pheasant perched on a boulder flaps slightly and lets out a crisp bird call. She speaks cheerfully in a warm young Japanese female voice, followed by the pheasant's natural bird coo, then she smiles and adds: \"半日歩いたし、ここで休もう。水も甘いし、風も甘い。\" \"ほら、ピーチだってそう言ってる。\" Audio: stream water murmur, clear Japanese dialogue, and natural pheasant coo \"gu-guu\", no music. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "半日歩いたし、ここで休もう。水も甘いし、風も甘い。ほら、ピーチだってそう言ってる。",
+      "ref_ids": [
+        "ref_momo_stream_midday"
+      ]
+    },
+    {
+      "id": "B09_S02",
+      "prompt": "Medium close-up on a low rustic wooden inn veranda in bright sunlight. The young Japanese woman crouches over an old parchment map spread on the floor, her fingertip tracing across the sea toward an island marked with a red cross and visible on-screen text \"鬼ヶ島\" (map text only, not a subtitle), beside an open guidebook reading \"旅の手引\" and a wooden banner reading \"夢を、鬼ヶ島へ\" (prop text only, not a subtitle), her expression turning focused. Continuous steady veranda wind and distant crow call filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_inn_veranda"
+      ]
+    },
+    {
+      "id": "B10_S01",
+      "prompt": "Medium shot on the low wooden inn veranda in bright sunlight casting long shadows. The young Japanese woman crouches over the old parchment map with a serious, focused expression, fingertip tracing toward the red-crossed island labeled \"鬼ヶ島\" (map text only, not a subtitle), while the Shiba Inu in a blue patterned harness stands alert on her left, the brown monkey watches from behind, and the pheasant stands by her foot. She speaks thoughtfully in a young Japanese female voice, the dog lets out one short confident bark, and she speaks again with firm resolve: \"おばあちゃんが言ってたんだ。私の「桃」も、鬼ヶ島の人たちと同じで、よそから来たものなんだって。\" \"……よし、決めた。鬼ヶ島に行って、囚われている人たちを見てくる。それから——帰ってくる。\" Audio: clear Japanese dialogue, one crisp dog bark, and gentle veranda breeze, no music. No subtitles, no captions.",
+      "duration": 19,
+      "dialog": "おばあちゃんが言ってたんだ。私の「桃」も、鬼ヶ島の人たちと同じで、よそから来たものなんだって。……よし、決めた。鬼ヶ島に行って、囚われている人たちを見てくる。それから——帰ってくる。",
+      "ref_ids": [
+        "ref_momo_inn_veranda",
+        "ref_shiba_inn_veranda",
+        "ref_monkey_inn_veranda"
+      ]
+    },
+    {
+      "id": "B10_S02",
+      "prompt": "Medium wide shot on a sunlit rocky mountain trailhead high above a bright blue sea. The young Japanese woman stands resting her hand on a weathered wooden signpost pointing toward the sea with visible on-screen text \"鬼ヶ島 →\" (prop text only, not a subtitle), her expression hopeful and determined, while behind her the Shiba Inu carries a woven pack and the monkey shoulders a cloth bundle along the trail. Continuous steady mountain wind and distant seabirds filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_trail_day",
+        "ref_shiba_trail_day",
+        "ref_monkey_trail_day"
+      ]
+    },
+    {
+      "id": "B11_S01",
+      "prompt": "Medium shot at the sunlit mountain trailhead above the bright blue sea. The young Japanese woman leans on the wooden signpost \"鬼ヶ島 →\" (prop text only, not a subtitle), glancing back with a bright grin while the Shiba Inu with its woven pack and the monkey (S2) with its bundle walk past in single file. First she calls out brightly in a young Japanese female voice, then the monkey mutters quietly in a cheeky low voice, and she answers with cheerful determination: \"出発！\" \"……お前、島がどんな姿か知らないんだろ。\" \"だからこそ、見に行くんだよ！\" Audio: clear Japanese dialogue over mountain breeze, gravel footsteps, and distant seabirds, no music. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "少女: 出発！\n猿: ……お前、島がどんな姿か知らないんだろ。\n少女: だからこそ、見に行くんだよ！",
+      "ref_ids": [
+        "ref_momo_trail_day",
+        "ref_shiba_trail_day",
+        "ref_monkey_trail_day"
+      ]
+    },
+    {
+      "id": "B11_S02",
+      "prompt": "Medium shot in a steamy outdoor wooden hot spring bathhouse in soft diffused light, with a wooden sign reading visible on-screen text \"桃太郎の湯\" (prop text only, not a subtitle). The young Japanese woman soaks in the steaming water with knees drawn to her chest and head tilted back in bliss, while the red-scarfed monkey rests its chin on the pool edge and the Shiba Inu naps in a small green vest beside rising steam. Continuous steady hot spring ambience with gentle lapping water and soft steam hush filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_onsen_steam",
+        "ref_shiba_onsen_steam",
+        "ref_monkey_onsen_steam"
+      ]
+    },
+    {
+      "id": "B12_S01",
+      "prompt": "Medium shot in the steamy \"桃太郎の湯\" outdoor hot spring bathhouse (prop text only, not a subtitle) in soft light. The young Japanese woman floats relaxed in the steaming water with her ponytail slightly messy and eyes closed, while the monkey rests its chin on the wooden pool edge and the sleepy Shiba Inu in a small green vest pants softly. First she sighs in blissful contentment in a relaxed young Japanese female voice, then the monkey grumbles in a cheeky Japanese voice, and she replies calmly: \"わあ——最高。これが「いい湯、いい島」ってやつだね。\" \"おい、もうすぐ鬼島だぞ。のん気に湯なんか浸かってていいのかよ。\" \"だからこそ浸かるんだよ。力をためて、明日に備える。\" Audio: clear Japanese dialogue over gentle lapping bathwater and steam hush, no music. No subtitles, no captions.",
+      "duration": 18,
+      "dialog": "少女: わあ——最高。これが「いい湯、いい島」ってやつだね。\n猿: おい、もうすぐ鬼島だぞ。のん気に湯なんか浸かってていいのかよ。\n少女: だからこそ浸かるんだよ。力をためて、明日に備える。",
+      "ref_ids": [
+        "ref_momo_onsen_steam",
+        "ref_shiba_onsen_steam",
+        "ref_monkey_onsen_steam"
+      ]
+    },
+    {
+      "id": "B12_S02",
+      "prompt": "Medium shot in a warm lantern-lit Japanese inn dining room at night, with swaying lanterns and a low table set with grilled fish and a menu sign reading visible on-screen text \"地魚の炭火焼\" (prop text only, not a subtitle). The young Japanese woman in a cream floral yukata smiles playfully and winks toward the camera while lifting a piece of grilled fish with chopsticks; the Shiba Inu in a small bib sits at the table and the monkey's hand reaches for the next dish. Continuous steady cozy inn ambience with soft chopstick clinks and charcoal grill crackle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_inn_dinner",
+        "ref_shiba_inn_dinner",
+        "ref_monkey_inn_dinner"
+      ]
+    },
+    {
+      "id": "B13_S01",
+      "prompt": "Medium shot at the lantern-lit inn dining table at night. The young Japanese woman in a cream yukata with red floral patterns winks playfully toward the camera while offering a piece of grilled fish on chopsticks, the Shiba Inu in a small cloth bib looks delighted, and the monkey reaches from the side with its mouth full. First she boasts playfully in a bright young Japanese female voice, then the monkey replies with its mouth full in a muffled cheeky Japanese voice: \"今日の収穫だよ！一口かじれば、海の味——\" \"もう三回目だぜ、その台詞。\" Audio: clear Japanese dialogue over cozy tavern room tone, chopstick clinks, and soft charcoal crackle, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "少女: 今日の収穫だよ！一口かじれば、海の味——\n猿: もう三回目だぜ、その台詞。",
+      "ref_ids": [
+        "ref_momo_inn_dinner",
+        "ref_shiba_inn_dinner",
+        "ref_monkey_inn_dinner"
+      ]
+    },
+    {
+      "id": "B13_S02",
+      "prompt": "Medium shot in a quiet tatami bedroom at night under soft warm lantern light over wood and paper walls. The young Japanese woman in a cream floral yukata lies on her stomach on a futon with bare feet kicked up behind her, holding a peach-print playing card near her face and sticking out her tongue playfully; the Shiba Inu lies calmly in a blue vest and the monkey fans a hand of peach cards across from her. Continuous steady quiet tatami room tone with faint paper-screen rustle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_tatami_night",
+        "ref_shiba_tatami_night",
+        "ref_monkey_tatami_night"
+      ]
+    },
+    {
+      "id": "B14_S01",
+      "prompt": "Medium shot in the quiet tatami bedroom at night under warm lantern light. The young Japanese woman in a cream floral yukata sprawls on her stomach on the futon holding a peach card with a mischievous look, while the Shiba Inu rests in a blue vest and the monkey holds its fan of cards across the futon. She makes a promise in a warm young Japanese female voice, the dog lets out one soft bark, the monkey asks nervously in a cheeky Japanese voice, and she answers cheerfully: \"約束だよ——鬼ヶ島で、助けるべき人を助けて、それから四人で、もっと大きな海を見に行くんだ。\" \"鬼王がすごく強い相手だったら？\" \"そのときは勝ってから、温泉に戻ってくるさ。\" Audio: clear Japanese dialogue, one gentle dog bark, and quiet night room tone, no music. No subtitles, no captions.",
+      "duration": 18,
+      "dialog": "少女: 約束だよ——鬼ヶ島で、助けるべき人を助けて、それから四人で、もっと大きな海を見に行くんだ。\n猿: 鬼王がすごく強い相手だったら？\n少女: そのときは勝ってから、温泉に戻ってくるさ。",
+      "ref_ids": [
+        "ref_momo_tatami_night",
+        "ref_shiba_tatami_night",
+        "ref_monkey_tatami_night"
+      ]
+    },
+    {
+      "id": "B14_S02",
+      "prompt": "Medium shot inside a dim wooden warehouse at night lit by glowing embers in a brazier. A mud-caked elderly Japanese fisherman shakes open a tattered banner embroidered with a fierce red oni face and dark dried blood at the edges, backlit by the fire stretching long shadows, while the young Japanese woman in her cream peach-motif tunic crouches before it, her playful face turning serious for the first time. Continuous steady brazier crackle and heavy rustle of old cloth filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_warehouse_night",
+        "ref_kiha_warehouse_night"
+      ]
+    },
+    {
+      "id": "B15_S01",
+      "prompt": "Medium two-shot in the dim warehouse at night lit by glowing brazier embers, with a hanging scroll displaying visible on-screen text \"鬼ヶ島\" (prop text only, not a subtitle) in the background. The weathered, mud-caked old fisherman with wet-matted hair and a headband points at the blood-stained red oni banner he holds up, while the young Japanese woman sits cross-legged before it, focused and concerned. The old fisherman speaks in a rough, grave, rustic elderly Japanese male voice: \"わしは若い頃、船で北へ向かって、鬼ヶ島へ流された。あの島は——島なんかじゃない、「城」だ。島の真ん中に山があって、てっぺんは髑髏みたいな形をしている。鬼王は麓の人々をみな檻に閉じ込めて、石を運ばせているんだ。\" Audio: clear Japanese dialogue over low brazier crackle and heavy silence, no music. No subtitles, no captions.",
+      "duration": 21,
+      "dialog": "わしは若い頃、船で北へ向かって、鬼ヶ島へ流された。あの島は——島なんかじゃない、「城」だ。島の真ん中に山があって、てっぺんは髑髏みたいな形をしている。鬼王は麓の人々をみな檻に閉じ込めて、石を運ばせているんだ。",
+      "ref_ids": [
+        "ref_momo_warehouse_night",
+        "ref_kiha_warehouse_night"
+      ]
+    },
+    {
+      "id": "B15_S02",
+      "prompt": "Tighter medium shot in the dim brazier-lit warehouse at night with the hanging scroll \"鬼ヶ島\" (prop text only, not a subtitle) behind. The young Japanese woman leans forward earnestly, then the old fisherman looks steadily at her before she reaches out to take the blood-stained oni banner. First she asks softly in a worried young Japanese female voice, he answers in a grave elderly Japanese male voice, and she replies firmly: \"島の人たち……みんな、まだ生きてるの？\" \"生きている者がひとりでもいれば、みんな生きているんだ。わしは泳いで戻ってきた。村で戻ってこられたのは、わし一人だけだった。\" \"この旗、借りていくよ。帰ってきたら返すから。\" Audio: clear Japanese dialogue over faint brazier crackle and cloth rustle, no music. No subtitles, no captions.",
+      "duration": 23,
+      "dialog": "少女: 島の人たち……みんな、まだ生きてるの？\n老漁師: 生きている者がひとりでもいれば、みんな生きているんだ。わしは泳いで戻ってきた。村で戻ってこられたのは、わし一人だけだった。\n少女: この旗、借りていくよ。帰ってきたら返すから。",
+      "ref_ids": [
+        "ref_momo_warehouse_night",
+        "ref_kiha_warehouse_night"
+      ]
+    },
+    {
+      "id": "B15_S03",
+      "prompt": "Wide medium shot dissolving into a crowded harbor in bright daylight, with paper curtain bunting reading visible on-screen text \"鬼ヶ島へ出発\" (prop text only, not a subtitle). The young Japanese woman sits on a wooden boat railing leaning forward with her arm extended, grinning back over her shoulder as the dockside crowd cheers and a white sail painted with a large red oni face begins to rise. Continuous steady bustling harbor ambience with lapping water, cheering crowd, and sail canvas snapping in the wind filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_harbor_day"
+      ]
+    },
+    {
+      "id": "B16_S01",
+      "prompt": "Medium shot at the crowded sunlit harbor. The young Japanese woman perches on the wooden boat railing looking back over her shoulder with a bright smile and arms spread wide, while the Shiba Inu in a colorful vest sits beside her, the monkey peers over the rail, and a large red oni face is painted on the rising sail behind; a dockside villager in a hat shouts up from the pier. First the villager calls out in a rough middle-aged Japanese male voice, and she replies cheerfully in a bright young Japanese female voice: \"お桃！たった四人で何ができるんだ！\" \"私たちは五人だよ！シロ、ゴン、ピーチ、それに私——それに、おばあちゃんが門で見てくれてるんだから！\" Audio: clear Japanese dialogue over harbor crowd murmur, lapping water, and sail canvas snap, no music. No subtitles, no captions.",
+      "duration": 15,
+      "dialog": "村人: お桃！たった四人で何ができるんだ！\n少女: 私たちは五人だよ！シロ、ゴン、ピーチ、それに私——それに、おばあちゃんが門で見てくれてるんだから！",
+      "ref_ids": [
+        "ref_momo_harbor_day",
+        "ref_shiba_harbor_day",
+        "ref_villager_harbor_day"
+      ]
+    },
+    {
+      "id": "B16_S02",
+      "prompt": "Wide shot pushing out to choppy open blue sea under bright sunlight. The young Japanese woman stands braced at the wooden boat stern as wind whips strands of hair across her face; far ahead, a towering dark mountain capped by a skull-shaped rock formation wears a dark ramshackle castle on its flank with smoke rising into the sky. Continuous steady open-sea wind, wave slaps, and low hull groan filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_sea_stern"
+      ]
+    },
+    {
+      "id": "B17_S01",
+      "prompt": "Medium shot at the boat stern on the choppy open sea under bright sunlight, with the skull-topped black mountain and smoking castle filling the background. The young Japanese woman braces at the rail, her eyes holding calm, slightly nervous wonder as the Shiba Inu beside her lets out a low, long growl. She murmurs softly in a steady young Japanese female voice, the dog growls low, and she speaks again with quiet resolve: \"……ほんとに、鬼みたいだ。\" \"分かってる。私たちはあの城を、壊しに行くんだ。\" Audio: clear Japanese dialogue, low threatening dog growl, open sea wind, and wave slaps, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "……ほんとに、鬼みたいだ。分かってる。私たちはあの城を、壊しに行くんだ。",
+      "ref_ids": [
+        "ref_momo_sea_stern"
+      ]
+    },
+    {
+      "id": "B17_S02",
+      "prompt": "Low medium shot in a jungle ruin of fallen stone pillars and vine-wrapped corridors in dappled morning shadow. The young Japanese woman crouches low, her fingertips hovering over faintly glowing red footprints in the dirt trailing deeper into the grove, while a red-corded skull rests in the foreground and the Shiba Inu sniffs low at the earth. Continuous steady jungle hush with dripping leaves, distant insects, and soft soil sounds filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_jungle_ruin",
+        "ref_shiba_jungle_ruin"
+      ]
+    },
+    {
+      "id": "B18_S01",
+      "prompt": "Low medium shot in the dappled jungle ruin of weathered pillars hung with demon-mask banners, a mossy skull with red cords in the foreground. The young Japanese woman crouches low, intense and wary, reaching toward the faint glowing red footprints in the dirt while the Shiba Inu sniffs beside her hand. She whispers tensely in a low young Japanese female voice: \"この足跡……連れて行かれた人たちのもの？いや——深すぎる。これは鬼の足跡だ。\" Audio: quiet whispered Japanese voice over dripping leaves, insect buzz, and low breathing, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "この足跡……連れて行かれた人たちのもの？いや——深すぎる。これは鬼の足跡だ。",
+      "ref_ids": [
+        "ref_momo_jungle_ruin",
+        "ref_shiba_jungle_ruin"
+      ]
+    },
+    {
+      "id": "B18_S02",
+      "prompt": "Low ground-level shot as the young Japanese woman and the Shiba Inu creep forward toward a moss-covered wooden gate studded with sharp spikes, a black banner with a red oni face hanging above in dusty shafts of forest light and floating motes. Continuous steady forest hush with faint twig snaps and a distant heavy wooden gate creak filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_jungle_ruin",
+        "ref_shiba_jungle_ruin"
+      ]
+    },
+    {
+      "id": "B19_S01",
+      "prompt": "Low medium shot before the spike-studded wooden gate draped with a red oni banner in dusty forest sunbeams. The young Japanese woman crouches low beside the Shiba Inu, both pressed close to the ground, her expression alert as she raises one hand in a silent counting gesture. She whispers in a tense, hushed young Japanese female voice: \"門を入れば見張りがいる。三つ数えたら——\" Audio: hushed Japanese whisper over forest floor silence and faint wood creak, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "門を入れば見張りがいる。三つ数えたら——",
+      "ref_ids": [
+        "ref_momo_jungle_ruin",
+        "ref_shiba_jungle_ruin"
+      ]
+    },
+    {
+      "id": "B19_S02",
+      "prompt": "Medium shot inside the dark oni fortress at night between massive wooden pillars. The young Japanese woman holds a torch low against a pillar, creeping in small silent steps with lips pressed tight as the flame carves her focused face out of darkness, while the red-scarfed monkey clings to a crossbeam overhead peering down. Continuous steady dark fortress ambience with low torch flame hiss and soft footsteps filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_fortress_night",
+        "ref_monkey_fortress_night"
+      ]
+    },
+    {
+      "id": "B20_S01",
+      "prompt": "Medium shot inside the dark fortress pillars at night lit by her handheld torch. The young Japanese woman crouches stealthily against a pillar with wide alert eyes while the red-scarfed monkey (S2) perched on a crossbeam overhead signals downward. First the monkey whispers down in a hushed high-pitched Japanese voice, and she whispers back calmly in a low young Japanese female voice: \"壁の中に人がいる。二人。\" \"じゃあ、別の道を行こう。私たちは人を救いに来たんだ。起こしに来たんじゃない。\" Audio: hushed Japanese whispers over torch hiss and quiet wooden rafters, no music. No subtitles, no captions.",
+      "duration": 11,
+      "dialog": "猿: 壁の中に人がいる。二人。\n少女: じゃあ、別の道を行こう。私たちは人を救いに来たんだ。起こしに来たんじゃない。",
+      "ref_ids": [
+        "ref_momo_fortress_night",
+        "ref_monkey_fortress_night"
+      ]
+    },
+    {
+      "id": "B20_S02",
+      "prompt": "Medium shot in the pre-dawn mist at the foot of a steep mossy stone fortress wall framed by dense green foliage. The young Japanese woman pulls herself up along a rock crack, knuckles straining and shirt damp with sweat, while the Shiba Inu in a small armored vest climbs the stone face beside her with claws gripping the rock. Continuous steady scraping of claws on stone, heavy breaths, and distant waking birds filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_wall_dawn",
+        "ref_shiba_wall_dawn"
+      ]
+    },
+    {
+      "id": "B21_S01",
+      "prompt": "Medium shot on the pre-dawn mossy stone fortress wall. The young Japanese woman reaches upward from a low crouch, gripping a mossy rock ledge with knees bent and a determined, strained expression as early sunlight catches the mist and her red ribbon trails across her shoulder. Continuous steady gritty scrape of hands on stone and quiet strained breathing filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_wall_dawn"
+      ]
+    },
+    {
+      "id": "B21_S02",
+      "prompt": "Dynamic low-angle shot tilting up the rough stone fortress wall in dappled green pre-dawn light. The young Japanese woman climbs vigorously with one leg extended for balance while the Shiba Inu in its armored harness climbs beside her, both looking intently upward toward the ancient wooden fortress walls hung with red oni-mask banners among vines. Continuous steady scraping hands and claws on stone, creaking vines, and early birdsong filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_wall_dawn",
+        "ref_shiba_wall_dawn"
+      ]
+    },
+    {
+      "id": "B22_S01",
+      "prompt": "Close shot high on the steep stone fortress wall in pre-dawn light. The young Japanese woman hauls herself up the rock face, skin dirt-and-sweat streaked, while the Shiba Inu claws up a parallel crack beside her. Breathless and barely whispering in a strained young Japanese female voice, she murmurs, followed by one soft quiet bark from the dog: \"もう少し……この壁の奥が城の中だ。\" Audio: hushed breathless Japanese whisper, soft single dog bark, and scraping claws on stone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "もう少し……この壁の奥が城の中だ。",
+      "ref_ids": [
+        "ref_momo_wall_dawn",
+        "ref_shiba_wall_dawn"
+      ]
+    },
+    {
+      "id": "B22_S02",
+      "prompt": "Medium high-angle shot on a narrow wooden bridge between two watchtowers in dappled early morning light. The young Japanese woman lies flat and low on the bridge planks with the Shiba Inu crouched still at her side, while far below two horned oni warriors cast long shadows crawling across the wooden deck. Continuous steady quiet bridge hush with muffled armored footsteps echoing below and banner cloth rustling filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_bridge_dawn"
+      ]
+    },
+    {
+      "id": "B23_S01",
+      "prompt": "Close low shot on the narrow wooden bridge in dappled early morning light. The young Japanese woman crouches with her chin nearly touching the planks, eyes fixed forward on the long shadows of two oni samurai crossing a banner-walled corridor below. She whispers barely audibly in a tense young Japanese female voice: \"向こうへ行くまで待つ——一、二、三——\" Audio: stomach-level Japanese whisper, scraping armored footsteps crossing below, and groaning wood, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "向こうへ行くまで待つ——一、二、三——",
+      "ref_ids": [
+        "ref_momo_bridge_dawn"
+      ]
+    },
+    {
+      "id": "B23_S02",
+      "prompt": "Medium shot at the stone base of the fortress wall in warming morning light. The shadows have passed; the young Japanese woman exhales in relief, glances at her sweat-soaked palms, and turns upward as a small armored oni cub holding a spear leans over a watchtower above, sniffing and about to spot her. Continuous steady morning ambience with a shaky exhale, cloth rustle, and distant clink of a spear shaft filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_wallbase_morning",
+        "ref_onicub_watchtower_morning"
+      ]
+    },
+    {
+      "id": "B24_S01",
+      "prompt": "Medium two-shot at the stone fortress wall base in warming morning light. The young Japanese woman kneels on one knee raising a ripe persimmon fruit high toward the small armored oni cub perched on the watchtower holding a spear, suspicion warring with hunger in its eyes. First she speaks gently in a warm young Japanese female voice, the cub replies in a small squeaky Japanese voice, and she grins and remarks lightly: \"ほら、やるよ。戦わない。道を空けてくれればそれでいい。\" \"……あっちの道を行け。\" \"見ろよ、柿のほうが刀より役に立つんだ。\" Audio: clear Japanese dialogue over morning stillness and a light spear clink, no music. No subtitles, no captions.",
+      "duration": 14,
+      "dialog": "少女: ほら、やるよ。戦わない。道を空けてくれればそれでいい。\n子鬼: ……あっちの道を行け。\n少女: 見ろよ、柿のほうが刀より役に立つんだ。",
+      "ref_ids": [
+        "ref_momo_wallbase_morning",
+        "ref_onicub_watchtower_morning"
+      ]
+    },
+    {
+      "id": "B24_S02",
+      "prompt": "Medium wide shot at a fortress corner gate in dappled forest light. A towering horned oni warrior in heavy dark armor with pillar-thick arms blocks the passage; the young Japanese woman steps forward and draws her katana with sharp eyes, while the red-scarfed Shiba Inu braces behind her and the monkey crouches atop a wooden barrel. Continuous steady tense forest hush with shifting gravel and the metallic shimmer of a drawn blade filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_gate_combat",
+        "ref_oniguardian_gate_morning",
+        "ref_shiba_gate_combat",
+        "ref_monkey_gate_combat"
+      ]
+    },
+    {
+      "id": "B25_S01",
+      "prompt": "Medium two-shot at the dappled fortress corner gate. The towering horned oni guardian blocks the path in heavy armor while the young Japanese woman squares off in a low stance with her katana held across her body, steady and unyielding, as the Shiba Inu and barrel-top monkey watch from behind. First the oni guardian rumbles in a deep gravelly Japanese male voice, and she replies crisply in a fierce young Japanese female voice: \"小娘風情が、壁を壊そうってか？\" \"ああ。壁の向こうの人たちを、連れ帰りに来たんだ。\" Audio: clear Japanese dialogue over gravel crunch and blade swish, no music. No subtitles, no captions.",
+      "duration": 10,
+      "dialog": "鬼の番人: 小娘風情が、壁を壊そうってか？\n少女: ああ。壁の向こうの人たちを、連れ帰りに来たんだ。",
+      "ref_ids": [
+        "ref_momo_gate_combat",
+        "ref_oniguardian_gate_morning",
+        "ref_shiba_gate_combat",
+        "ref_monkey_gate_combat"
+      ]
+    },
+    {
+      "id": "B25_S02",
+      "prompt": "Medium shot at the wooden gate mechanism. The young Japanese woman clings to the door frame with both arms hooked onto the heavy crossbar, heaving with all her weight as sweat runs down her jaw; through the widening gap, rows of red-skinned oni soldiers surge with torches while the Shiba Inu braces low behind her legs guarding the wooden stair. Continuous steady groaning wood, crackling torches, and distant shouting from the gap filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_gate_combat",
+        "ref_shiba_gate_combat"
+      ]
+    },
+    {
+      "id": "B26_S01",
+      "prompt": "Medium shot at the wooden gate frame mid-battle. The young Japanese woman strains against the crossbar with teeth gritted and sweat and grit on her skin as oni soldiers flood the breach with firelight, while the Shiba Inu crouches below at the wooden retreat stair with a fierce low growl. Through clenched teeth, she shouts in a fierce, strained young Japanese female voice: \"シロ——行け！\" Audio: sharp Japanese shout, fierce low dog growl, roaring torches, and cracking wood, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "シロ——行け！",
+      "ref_ids": [
+        "ref_momo_gate_combat",
+        "ref_shiba_gate_combat"
+      ]
+    },
+    {
+      "id": "B26_S02",
+      "prompt": "Close shot inside a dim torch-lit stone corridor as the battle clamor fades behind. The young Japanese woman crouches beside a blood-streaked stone lantern, noticing a small wooden box lying in the dirt with its red tassel askew, her expression shifting from battle-fury to quiet stillness. Continuous steady dim corridor room tone with faint gravel settling and the soft creak of a lifted box lid filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_corridor_torch"
+      ]
+    },
+    {
+      "id": "B27_S01",
+      "prompt": "Close shot by the blood-streaked stone lantern in the dim torch-lit corridor. The young Japanese woman kneels cradling a small wooden box carved with visible on-screen text \"桃\" (prop text only, not a subtitle) and a red tassel, opening the clasp to reveal a folded cloth painted with a house under a peach tree; her face fills with stunned recognition before coarse enemy shouts echo from down the hall. First she whispers in stunned recognition in a young Japanese female voice, then a distant oni soldier's voice echoes off-screen in a coarse Japanese male voice, and she replies in a firm whisper: \"これ……ばあちゃんが話してた、あの家？\" \"あの子はそこだ！\" \"とにかく——これを守る。\" Audio: clear Japanese dialogue (with distant off-screen shout), wooden clasp click, and cloth rustle, no music. No subtitles, no captions.",
+      "duration": 11,
+      "dialog": "少女: これ……ばあちゃんが話してた、あの家？\n鬼兵（画外）: あの子はそこだ！\n少女: とにかく——これを守る。",
+      "ref_ids": [
+        "ref_momo_corridor_torch"
+      ]
+    },
+    {
+      "id": "B27_S02",
+      "prompt": "Medium shot at night on a broken wooden tower. The young Japanese woman leans against a weathered wooden post gazing up across the fortress toward the highest tier burning with torchlight at the oni king's hall, the colorful pheasant perched on her shoulder keeping watch while she presses the folded cloth to her chest with quiet resolve. Continuous steady night wind over the broken tower, creaking wood, and distant ember crackle filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_tower_night",
+        "ref_pheasant_tower_night"
+      ]
+    },
+    {
+      "id": "B28_S01",
+      "prompt": "Medium close-up at night on the broken wooden tower. The young Japanese woman leans against the weathered post gazing up at the torch-lit hall on the fortress peak, the pheasant watching from her shoulder as she presses the hidden cloth at her breast. Speaking quietly to herself in a contemplative, determined young Japanese female voice: \"ばあちゃんが言ってた。俺は桃の木の下で拾われたって。もしかしたら俺の家も、この城みたいに、もともと屋根があったのかもしれない。まあいい。まず戦いを終わらせる。明日の夜、中に入るぞ。\" Audio: quiet Japanese monologue over night wind and creaking tower wood, no music. No subtitles, no captions.",
+      "duration": 18,
+      "dialog": "ばあちゃんが言ってた。俺は桃の木の下で拾われたって。もしかしたら俺の家も、この城みたいに、もともと屋根があったのかもしれない。まあいい。まず戦いを終わらせる。明日の夜、中に入るぞ。",
+      "ref_ids": [
+        "ref_momo_tower_night",
+        "ref_pheasant_tower_night"
+      ]
+    },
+    {
+      "id": "B28_S02",
+      "prompt": "Medium shot deep inside the fortress dungeons at night, candle shadows quivering across wooden beams and prison bars. The young Japanese woman kneels in mud before thick wooden bars reaching through to clasp the withered, scarred hands of a frail gray-haired elderly man inside, while the muddy Shiba Inu stands alert at her side. Continuous steady humid dungeon hush with a single water drip and soft rasp of dry hands filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_dungeon_night",
+        "ref_genzo_dungeon_night",
+        "ref_shiba_dungeon_night"
+      ]
+    },
+    {
+      "id": "B29_S01",
+      "prompt": "Medium two-shot at the wooden dungeon bars in swaying candlelight. The young Japanese woman kneels in the mud clasping the trembling, weathered hands of the frail gray-haired elder inside, while the muddy Shiba Inu watches behind her. First she speaks urgently in a steady young Japanese female voice, the elder responds in a trembling aged Japanese male voice, and she replies firmly: \"あんたは島の向こう側の上老だろう？村から来たんだ。俺は桃だ。\" \"桃……どうして入ってこられたんだ。早く逃げろ！鬼王に——\" \"逃げるなら皆で逃げる。まず牢の扉を斬り開けて、それから大殿へ話をつけに行く。\" Audio: hushed urgent Japanese dialogue over dungeon hush and faint bar rattle, no music. No subtitles, no captions.",
+      "duration": 21,
+      "dialog": "少女: あんたは島の向こう側の上老だろう？村から来たんだ。俺は桃だ。\n上老: 桃……どうして入ってこられたんだ。早く逃げろ！鬼王に——\n少女: 逃げるなら皆で逃げる。まず牢の扉を斬り開けて、それから大殿へ話をつけに行く。",
+      "ref_ids": [
+        "ref_momo_dungeon_night",
+        "ref_genzo_dungeon_night",
+        "ref_shiba_dungeon_night"
+      ]
+    },
+    {
+      "id": "B29_S02",
+      "prompt": "Closer two-shot through the candle-lit wooden dungeon bars. The frail elder grips her hands in alarm, and the young Japanese woman meets his gaze with calm, unwavering resolve. First the elder warns in a trembling aged Japanese male voice, and she answers steadily in a young Japanese female voice: \"あの大殿には……本物の鬼王がいるんだぞ。\" \"分かってる。ばあちゃんも言ってた。鬼だって道理は通じる——こっちが先に手を出すならな。\" Audio: clear Japanese dialogue over quiet dungeon room tone, no music. No subtitles, no captions.",
+      "duration": 14,
+      "dialog": "上老: あの大殿には……本物の鬼王がいるんだぞ。\n少女: 分かってる。ばあちゃんも言ってた。鬼だって道理は通じる——こっちが先に手を出すならな。",
+      "ref_ids": [
+        "ref_momo_dungeon_night",
+        "ref_genzo_dungeon_night"
+      ]
+    },
+    {
+      "id": "B29_S03",
+      "prompt": "Tracking shot inside a torch-lit wooden fortress passage at night. The young Japanese woman sprints flat-out down the corridor with her red ribbon streaming straight behind her and wind raking her face, roaring pursuers closing in at her back while a faint hall light glows ahead. Continuous steady heavy boots, thundering chase footsteps, distant muffled commotion, and tight breathing filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_passage_sprint"
+      ]
+    },
+    {
+      "id": "B30_S01",
+      "prompt": "Dynamic front-tracking shot barreling ahead of the young Japanese woman as she sprints with everything she has down the torch-lit wooden passage, hair streaming, dust and sweat on her face, feet hammering the planks while torches blur past. Continuous steady booming footsteps and ragged sprinting breaths filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_passage_sprint"
+      ]
+    },
+    {
+      "id": "B30_S02",
+      "prompt": "Wide shot inside the vaulted grand hall of the oni fortress lit by flickering torches and braziers. Armored oni warriors line the sides in a semicircle with glinting spears and blades as the young Japanese woman, sweating and fighting a breathless twitch, walks slowly into the open center toward the throne ahead with a small confident smile. Continuous steady heavy hall silence with creaking torch flames, soft sandal scuffs on stone, and shifting armor filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight"
+      ]
+    },
+    {
+      "id": "B31_S01",
+      "prompt": "Wide shot of the vaulted grand hall with firelight crawling up dark timbers and red oni banners hanging between torch sconces. Armored oni warriors line the semicircle walls as the young Japanese woman walks barefoot into the center, head high and ribs heaving under the hall's weight. Continuous steady cavernous hush with swaying torch flames and faint shifting of armored bodies filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight"
+      ]
+    },
+    {
+      "id": "B31_S02",
+      "prompt": "Medium shot in the pool of torchlight inside the vaulted grand hall. The young Japanese woman, with a small cut near her eye and mud and blood on her tunic, draws herself straight, jaw set, and pulls her katana half an inch from its sheath, the metallic shimmer drawing attention across the hall. Continuous steady cavernous hush with torch fire hiss and a faint sharp draw of steel filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight"
+      ]
+    },
+    {
+      "id": "B32_S01",
+      "prompt": "Close medium shot in the flickering firelight of the vaulted grand hall. The young Japanese woman crouches low mid-step onto the dais step, knuckles white on a wooden beam beside her, wet hair strands clinging to her jaw, muscles straining with exhaustion and defiance as she stares dead ahead at the throne. Continuous steady strained breathing and wood creaking under her grip filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight"
+      ]
+    },
+    {
+      "id": "B32_S02",
+      "prompt": "Low wide shot across the vaulted grand hall. The young Japanese woman grips a thick horizontal beam with both hands leaning into a strained pull with one leg braced behind her, while the Shiba Inu wearing a small red sash lies alert at her side as demon-mask shadows loom from the war banners and armored ranks close in a half-step in unison. Continuous steady strained breathing, wood grating, fire hiss, and armored ranks stepping in unison filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_shiba_hall_firelight"
+      ]
+    },
+    {
+      "id": "B33_S01",
+      "prompt": "Medium wide shot in the vaulted grand hall as the young Japanese woman stands at the foot of the dais with her blade half-drawn. Slowly, a colossal figure in black plate armor with twin horns and burning red eyes rises from the throne, towering over the hall and casting a heavy gaze down on her. Continuous steady stretching silence with the groan of black plate armor and scraping throne stone filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B33_S02",
+      "prompt": "Low over-the-shoulder angle from behind the young Japanese woman in the torch-lit grand hall. The colossal horned oni king stands at full height blotting out the brazier light, his massive iron sword drawn and trailing sparks along the stone floor; her small silhouette stands firm before him as she finishes drawing her katana to the ready. Continuous steady roaring brazier fire, heavy armor groan, and one steady exhale filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B34_S01",
+      "prompt": "Medium two-shot at the peak of the standoff in flickering firelight. The young Japanese woman faces the towering black-armored oni king across inches of flame, katana reflecting firelight, as his colossal sword begins its downward swing. She cries out firmly in a fierce young Japanese female voice: \"鬼王——お前を、人間に戻してみせる。\" Audio: clear Japanese shout over the groaning rush of air from the giant's swing, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "鬼王——お前を、人間に戻してみせる。",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B34_S02",
+      "prompt": "Dynamic close action shot of the single instant of blade crossing in bright firelight sparks. The giant's massive sword smashes downward while the young Japanese woman's katana meets it edge-to-edge and slices upward in a clean ascending arc through the flash. Continuous steady shocking ring of clashing steel and spark burst filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B34_S03",
+      "prompt": "Medium shot in the fire-lit grand hall as the young Japanese woman lands on one knee, breathing hard with her blade dripping, while the towering black-armored body behind her topples and crashes heavily onto the stone floor. She speaks quietly in a breathless, steady young Japanese female voice: \"……俺は人を連れて帰る。お前は、眠ってろ。\" Audio: rolling crash of heavy iron armor hitting stone fading into sudden quiet, ragged breathing, and clear Japanese dialogue, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "……俺は人を連れて帰る。お前は、眠ってろ。",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B35_S01",
+      "prompt": "Medium shot in the post-slash stillness of the torch-lit grand hall. The young Japanese woman rises from her landing crouch with katana still in hand as the giant's armored body lies fallen behind her; she straightens, lifts her head, and looks slowly across the stunned hall. Continuous steady dead quiet with faint armor settling and popping embers filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B35_S02",
+      "prompt": "Low medium shot of the victory tableau in flickering torchlight. The young Japanese woman stands atop the slumped black armor raising her dripping katana as a torn standard displaying visible on-screen text \"鬼王\" (prop text only, not a subtitle) flares beside them, while the Shiba Inu stands straight at her feet and lets out a long battle howl. She whispers softly almost to herself in a tender, exhausted young Japanese female voice: \"ばあちゃん——ただいま。\" Audio: long resonant dog howl echoing through the hall followed by quiet ember pops and a soft whispered Japanese line, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "ばあちゃん——ただいま。",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_shiba_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B36_S01",
+      "prompt": "Medium shot of the victory tableau settling in the grand hall. The young Japanese woman stands with her dripping blade above the fallen armored king, the \"鬼王\" banner (prop text only, not a subtitle) flaring and the Shiba Inu howling at her side as torchlight flickers across war-torn banners and embers begin to die down. Continuous steady fading dog howl, settling armor, and dying embers filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_hall_firelight",
+        "ref_shiba_hall_firelight",
+        "ref_oniking_hall_firelight"
+      ]
+    },
+    {
+      "id": "B36_S02",
+      "prompt": "Slowly lowering moving shot following the young Japanese woman as she steps down from the collapsed armor and walks exhaustedly through ember-lit wreckage toward the fortress courtyard gate, where cool blue-grey dawn light spills into a clearing before daybreak; she slows, looking ahead with a tired, gentle expression. Continuous steady morning wind, distant dawn bird calls, and soft footsteps on ash-trampled stone filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_momo_dawn_clearing"
+      ]
+    },
+    {
+      "id": "B37_S01",
+      "prompt": "Medium close-up in the grey pre-dawn clearing outside the smoldering fortress in cool blue-grey dawn light. The young Japanese woman, her skirt hem crusted with dried blood, crouches low cupping the chin of the large fluffy cream-and-tan dog whose fur is matted with mud and dried blood, gently stroking under its jaw as it lets out a low, soft whine and leans against her knee. She speaks softly in a warm, tender young Japanese female voice: \"……お前も家に帰りたいんだろ。戦が終われば、みんな家に帰るんだ。じゃあ俺たちも帰ろう。ばあちゃんの湯に入って、桃の木の下に座って、この「旅の記録」を、三日三晩話し尽くしても終わらない話にしよう。\" Audio: clear tender Japanese dialogue, soft fur strokes, dog's low gentle whine, and quiet ember crackle over morning wind, no music. No subtitles, no captions.",
+      "duration": 20,
+      "dialog": "……お前も家に帰りたいんだろ。戦が終われば、みんな家に帰るんだ。じゃあ俺たちも帰ろう。ばあちゃんの湯に入って、桃の木の下に座って、この「旅の記録」を、三日三晩話し尽くしても終わらない話にしよう。",
+      "ref_ids": [
+        "ref_momo_dawn_clearing",
+        "ref_shiba_dawn_clearing"
+      ]
+    },
+    {
+      "id": "B37_S02",
+      "prompt": "Slow upward-panning wide shot rising from the grey pre-dawn clearing over the smoldering fortress toward the spreading blue-grey dawn sky, revealing the faint silhouette of a distant sea and homeward islands along the horizon. Continuous steady crisp morning wind and distant dawn seabirds filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "B37_S03",
+      "prompt": "Close handheld shot dissolving back to the wooden railing at dusk in warm lamplight. The young Japanese woman sits on the weathered railing edge resting her chin on a rice ball, looking softly toward the lens as if speaking to someone off-camera while the Shiba Inu keeps its snout near the lens in the left foreground. She speaks playfully in a soft, relaxed young Japanese female voice: \"鬼退治のあとで。勝ったけど、ちょっと疲れた。まだ撮るの？もう終わりでしょ——また、どこかへ♡\" Audio: faint film-projector hum, warm dusk ambience, soft playful breaths, and clear Japanese dialogue, no music. No subtitles, no captions.",
+      "duration": 10,
+      "dialog": "鬼退治のあとで。勝ったけど、ちょっと疲れた。まだ撮るの？もう終わりでしょ——また、どこかへ♡",
+      "ref_ids": [
+        "ref_momo_railing_dusk",
+        "ref_shiba_railing_dusk"
+      ]
+    },
+    {
+      "id": "B37_S04",
+      "prompt": "Slow fade from dusk into a dark title card displaying visible on-screen text \"新たな冒険は、まだ終わっていない。\" with \"新·桃太娘\" beneath it (end-card text only, not a subtitle), fading quietly to black. Continuous steady faint film-projector hum fading into silence, no voices, no music. No subtitles, no captions.",
+      "duration": 2,
+      "dialog": "",
+      "ref_ids": []
+    }
+  ]
+}

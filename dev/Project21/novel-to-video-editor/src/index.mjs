@@ -70,11 +70,12 @@ query Project($key: ID!) {
         selectedRefs { targetId fileName url }
         selectedVideos { targetId fileName url }
         ignoredVideos
+        flaggedShots
       }
     }
     assets {
       refs { refId files urls selectedFile selectedUrl }
-      videos { shotId files urls selectedFile selectedUrl isIgnored }
+      videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
     }
   }
 }

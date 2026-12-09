@@ -34,6 +34,8 @@ export function emptyMetadata(projectKey) {
     selectedRefs: {},
     selectedVideos: {},
     ignoredVideos: [],
+    // 使用者標記「有瑕疵、待重做」的 shot_id；純註記，不影響合併與生成。
+    flaggedShots: [],
     youtube: {
       title: '',
       description: '',
@@ -73,6 +75,9 @@ function normalizeMetadata(raw, projectKey) {
   }
   if (Array.isArray(raw.ignoredVideos)) {
     metadata.ignoredVideos = [...new Set(raw.ignoredVideos.filter((value) => typeof value === 'string' && value))];
+  }
+  if (Array.isArray(raw.flaggedShots)) {
+    metadata.flaggedShots = [...new Set(raw.flaggedShots.filter((value) => typeof value === 'string' && value))];
   }
   if (isPlainObject(raw.youtube)) {
     if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
@@ -131,6 +136,7 @@ export async function writeMetadata(project, metadata) {
     selectedRefs: metadata.selectedRefs,
     selectedVideos: metadata.selectedVideos,
     ignoredVideos: metadata.ignoredVideos,
+    flaggedShots: Array.isArray(metadata.flaggedShots) ? metadata.flaggedShots : [],
     youtube: {
       title: typeof youtube.title === 'string' ? youtube.title : '',
       description: typeof youtube.description === 'string' ? youtube.description : '',
@@ -207,6 +213,21 @@ export async function setShotVideoIgnored(project, shotId, ignored) {
   if (ignored) next.add(shotId);
   else next.delete(shotId);
   metadata.ignoredVideos = [...next];
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/**
+ * 標記／取消標記某個分鏡「有瑕疵」。
+ * 這只是給人看的註記，不會改變合併、生成或選用行為。
+ */
+export async function setShotFlagged(project, shotId, flagged) {
+  findShot(project, shotId);
+  const metadata = await readMetadata(project);
+  const next = new Set(metadata.flaggedShots);
+  if (flagged) next.add(shotId);
+  else next.delete(shotId);
+  metadata.flaggedShots = [...next];
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -384,6 +405,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
     selectedRefs: await buildEntries(metadata.selectedRefs, 'refs', refIds),
     selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),
     ignoredVideos: metadata.ignoredVideos.filter((shotId) => shotIds.has(shotId)),
+    flaggedShots: (metadata.flaggedShots || []).filter((shotId) => shotIds.has(shotId)),
     youtube: {
       title: metadata.youtube?.title || '',
       description: metadata.youtube?.description || '',

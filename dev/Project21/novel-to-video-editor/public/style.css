@@ -588,7 +588,8 @@ body {
 }
 
 .duration-badge,
-.ignored-flag {
+.ignored-flag,
+.flagged-flag {
   position: absolute;
   top: 9px;
   padding: 3px 8px;
@@ -605,6 +606,49 @@ body {
   left: 9px;
   color: var(--warn);
   border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* 「有瑕疵」標記：與「不參與合併」同時存在時往下錯開，避免重疊。 */
+.flagged-flag {
+  left: 9px;
+  top: 9px;
+  color: var(--bad);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.shot-card.ignored .flagged-flag { top: 36px; }
+
+.shot-card.flagged {
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.shot-card.flagged .media-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.45);
+}
+
+.badge.danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--bad);
+}
+
+.pill.danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--bad);
+}
+
+.flag-switch input:checked {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.15);
+}
+
+.flag-switch input:checked::after {
+  background: var(--bad);
 }
 
 .card-body {

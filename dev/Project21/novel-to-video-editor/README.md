@@ -6,7 +6,7 @@
 - **Google / YouTube**：本機 OAuth 登入狀態、一點登入、合併成果物挑檔與字幕、上傳 YouTube；標題與簡介由專案資訊自動帶入（見「Google 登入與 YouTube 上傳」）。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
-- **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存專案名稱／簡介、選用版本與忽略清單，不汙染原始劇本。
+- **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存專案名稱／簡介、選用版本、忽略清單與「有瑕疵」標記，不汙染原始劇本。
 - **Mock 生成**：參考圖產生 SVG 佔位圖、影片用 ffmpeg 產生純色測試片段，讓 UI 與 API 流程可以完整跑通。
 - **真實生成預留接口**：`src/generators/refGenerator.mjs`、`src/generators/videoGenerator.mjs`。
 - **最終合併**：依 `shots` 順序串接未忽略的影片（手動選用版本優先，否則取資料夾最新），輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
@@ -176,6 +176,7 @@ test_story9/
     "shot_01": "shot_00001_.mp4"
   },
   "ignoredVideos": ["shot_02"],
+  "flaggedShots": ["shot_03"],
   "youtube": {
     "title": "雨夜的偵探",
     "description": "一段給 YouTube 用的視頻簡介",
@@ -197,9 +198,10 @@ test_story9/
 - `description` 上傳 YouTube 時自動帶入說明；TikTok 沒有獨立說明欄，只使用標題。
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
+- `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
-- metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
+- metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」／「標記瑕疵」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
 
 ### 專案名稱、搜尋與排序
@@ -419,11 +421,12 @@ query {
         selectedRefs { targetId fileName url }
         selectedVideos { targetId fileName url }
         ignoredVideos
+        flaggedShots
       }
     }
     assets {
       refs { refId files urls selectedFile selectedUrl }
-      videos { shotId files urls selectedFile selectedUrl isIgnored }
+      videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
     }
   }
 }
@@ -572,6 +575,15 @@ mutation {
     shotId: "shot_1_2"
     ignored: true
   ) { success isIgnored metadata { ignoredVideos } }
+}
+
+# 標記／取消標記某個分鏡「有瑕疵」（純註記，不影響合併）
+mutation {
+  setShotFlagged(
+    projectKey: "test_story5/story.json"
+    shotId: "shot_1_2"
+    flagged: true
+  ) { success isFlagged metadata { flaggedShots } }
 }
 
 # 合併最終影片（自動跳過 ignoredVideos）

@@ -28,6 +28,7 @@ import {
   resolveShotReferences,
   selectRefImage,
   selectShotVideo,
+  setShotFlagged as setShotFlag,
   setShotVideoIgnored,
   toGraphQLMetadata,
   updateProjectInfo as writeProjectInfo,
@@ -554,6 +555,19 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           shotId,
           isIgnored: ignored,
+          metadata: await toGraphQLMetadata(config, project, metadata),
+        };
+      }),
+
+      setShotFlagged: safe(async (_parent, { projectKey, shotId, flagged }) => {
+        const project = await loadProject(config, projectKey);
+        findShot(project, shotId);
+        const metadata = await setShotFlag(project, shotId, flagged);
+        return {
+          success: true,
+          projectKey: project.key,
+          shotId,
+          isFlagged: flagged,
           metadata: await toGraphQLMetadata(config, project, metadata),
         };
       }),

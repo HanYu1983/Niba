@@ -105,11 +105,11 @@ async function main() {
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
-          videos { shotId files urls selectedFile selectedUrl isIgnored }
+          videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
         }
       }
     }`;
@@ -204,6 +204,7 @@ async function main() {
     assert(detail.assets.refs.length === 2 && detail.assets.videos.length === 3, 'assets 應依 references/shots 數量產生');
     assert(detail.assets.refs.every((ref) => ref.files.length === 0), '初始不應有參考圖檔案');
     assert(detail.data.metadata.ignoredVideos.length === 0, '初始 ignoredVideos 應為空');
+    assert(detail.data.metadata.flaggedShots.length === 0, '初始 flaggedShots 應為空');
     checks.push('project 初始資料與 assets');
 
     // 2b. 專案名稱／簡介：存在自己的 metadata，列表回傳名稱與建立時間
@@ -340,6 +341,23 @@ async function main() {
     detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
     assert(detail.assets.videos.find((video) => video.shotId === 'shot_03').isIgnored === true, 'VideoAsset.isIgnored 應為 true');
     checks.push('setShotVideoIgnored');
+
+    // 10a. 標記瑕疵（純註記，不影響合併與生成）
+    const flag = (await queryOk(`mutation($k: ID!, $s: ID!, $f: Boolean!) {
+      setShotFlagged(projectKey: $k, shotId: $s, flagged: $f) { success isFlagged metadata { flaggedShots } }
+    }`, { k: 'demo/story.json', s: 'shot_02', f: true })).setShotFlagged;
+    assert(flag.isFlagged === true && flag.metadata.flaggedShots.includes('shot_02'), 'flaggedShots 應包含 shot_02');
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.assets.videos.find((video) => video.shotId === 'shot_02').isFlagged === true, 'VideoAsset.isFlagged 應為 true');
+    assert(detail.data.metadata.ignoredVideos.includes('shot_03'), '標記瑕疵不應改動 ignoredVideos');
+    const metadataFlagged = JSON.parse(await fs.readFile(path.join(demoDir, 'story.metadata.json'), 'utf8'));
+    assert(Array.isArray(metadataFlagged.flaggedShots) && metadataFlagged.flaggedShots.includes('shot_02'),
+      'metadata.json 應保存 flaggedShots');
+    const unflagged = (await queryOk(`mutation($k: ID!, $s: ID!, $f: Boolean!) {
+      setShotFlagged(projectKey: $k, shotId: $s, flagged: $f) { success isFlagged metadata { flaggedShots } }
+    }`, { k: 'demo/story.json', s: 'shot_02', f: false })).setShotFlagged;
+    assert(unflagged.isFlagged === false && unflagged.metadata.flaggedShots.length === 0, '取消標記應移除 flaggedShots');
+    checks.push('setShotFlagged');
 
     // 11. 合併（跳過 shot_03）
     const merged = (await queryOk(`mutation($k: ID!) {
@@ -672,6 +690,19 @@ async function main() {
       '不可用 .upload-panel 查詢 YouTube 面板，會誤抓字幕燒錄面板',
     );
     checks.push('YouTube 上傳面板查詢限定 .youtube-panel');
+    // 分鏡卡片的「標記瑕疵」開關：前端 document 要宣告 $flagged，事件要接上 toggleFlag。
+    const flagDocMatch = appJsText.match(/const M_TOGGLE_FLAG = `([\s\S]*?)`;/);
+    assert(flagDocMatch && flagDocMatch[1].includes('$flagged'), '前端 M_TOGGLE_FLAG 必須宣告 $flagged');
+    assert(appJsText.includes('data-action="toggle-flag"'), '分鏡卡片應有標記瑕疵開關');
+    assert(appJsText.includes("input.matches('[data-action=\"toggle-flag\"]')"), 'toggle-flag 需綁定 change 事件');
+    const frontFlag = (await queryOk(flagDocMatch[1], {
+      projectKey: 'demo/story.json',
+      shotId: 'shot_01',
+      flagged: true,
+    })).setShotFlagged;
+    assert(frontFlag.isFlagged === true, '前端標記瑕疵 document 應可標記分鏡');
+    await queryOk(flagDocMatch[1], { projectKey: 'demo/story.json', shotId: 'shot_01', flagged: false });
+    checks.push('分鏡標記瑕疵開關');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),

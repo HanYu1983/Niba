@@ -81,6 +81,7 @@ export async function buildProjectAssets(config, project, metadata) {
       selectedFile: selected,
       selectedUrl: selected ? buildAssetUrl(config, project, 'video', shot.id, selected) : null,
       isIgnored: metadata.ignoredVideos.includes(shot.id),
+      isFlagged: (metadata.flaggedShots || []).includes(shot.id),
     };
   }));
 
