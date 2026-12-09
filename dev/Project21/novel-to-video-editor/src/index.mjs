@@ -22,7 +22,7 @@ import {
   publishVideoToTikTok,
   requireValidTikTokToken,
 } from './tiktokService.mjs';
-import { burnSubtitlesIntoVideo } from './subtitleBurner.mjs';
+import { burnSubtitlesWithTool } from './generators/subtitleBurner.mjs';
 import { updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
@@ -510,7 +510,7 @@ async function handleTikTokEndpoints(req, res, config, url) {
             project.outputDir,
             `.nve_tiktok_${Date.now()}_${process.pid}_${Math.random().toString(16).slice(2, 8)}.mp4`,
           );
-          await burnSubtitlesIntoVideo(config, {
+          await burnSubtitlesWithTool(config, {
             videoPath,
             subtitlePath,
             outputPath: tempBurnPath,

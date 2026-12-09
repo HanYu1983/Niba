@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { startServer } from '../src/index.mjs';
-import { burnSubtitlesIntoVideo } from '../src/subtitleBurner.mjs';
+import { loadConfig } from '../src/config.mjs';
+import { burnSubtitlesWithTool } from '../src/generators/subtitleBurner.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
@@ -476,18 +477,18 @@ async function main() {
       checks.push('concat_videos_from_report 合併 + 字幕');
 
       // TikTok 沒有字幕 API：合併產生的 SRT 必須能燒進 final 影片再上傳。
+      // 燒錄實作在 workspace/tools/burn_subtitles_into_video.mjs，這裡驗證編輯器叫用工具的流程。
+      const burnConfig = await loadConfig({ rootDir: tempRoot, port: 0, useMock: false });
       const burnPath = path.join(demoDir, 'output', 'story', 'burn_check.mp4');
-      const burnResult = await burnSubtitlesIntoVideo(
-        { ffmpegPath: 'ffmpeg', ffprobePath: 'ffprobe' },
-        {
-          videoPath: path.join(demoDir, 'output', 'story', realFinalName),
-          subtitlePath: srtPath,
-          outputPath: burnPath,
-        },
-      );
+      const burnResult = await burnSubtitlesWithTool(burnConfig, {
+        videoPath: path.join(demoDir, 'output', 'story', realFinalName),
+        subtitlePath: srtPath,
+        outputPath: burnPath,
+      });
       assert(burnResult.size > 0, '字幕燒錄應產生非空輸出');
+      assert(burnResult.source === 'tool', `應走 workspace 工具燒錄，實際：${burnResult.source}`);
       await fs.rm(burnPath, { force: true });
-      checks.push('TikTok 字幕燒錄（SRT → 影片）');
+      checks.push('TikTok 字幕燒錄（workspace 工具）');
     } finally {
       await realInstance.close().catch(() => {});
     }

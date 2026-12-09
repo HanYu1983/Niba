@@ -281,7 +281,7 @@ HTTP 端點：
 UI 流程：
 
 - 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、編輯標題／說明、選擇隱私（`SELF_ONLY` / `PUBLIC_TO_EVERYONE` / `MUTUAL_FOLLOW_FRIENDS` / `FOLLOWER_OF_CREATOR`），可關閉留言／合拍／拼接。
-- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前用 ffmpeg 重新編碼燒錄成硬字幕（`libass`，白色字＋黑色描邊、置中靠下），再上傳；選「不燒錄字幕」則上傳原始影片。燒錄不會覆蓋原檔，暫存檔在上傳後清除。
+- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕（`libass`，預設白字黑描邊、置中靠下）再上傳；選「不燒錄字幕」則上傳原始影片。工具會重新編碼影片、音訊直接複製，輸出到暫存檔，**不會覆蓋原檔**；暫存字幕與影片在上傳後清除。
 - 上傳後前端每 5 秒輪詢發布狀態，完成或失敗會顯示 `publish_id`、狀態與失敗原因。
 - **TikTok App 未通過審核時，API 只允許 `SELF_ONLY`（私人）**；選其他隱私值可能被 TikTok 拒絕。
 - 對應 GraphQL：`updateTiktokMeta`，metadata 為 `tiktok { title privacy disableComment disableDuet disableStitch }`。
@@ -557,6 +557,7 @@ mutation {
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
 | 背景下載（批次） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> [--id <shotId>...] --no-wait --force` |
 | 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
+| 燒錄 TikTok 字幕 | `node workspace/tools/burn_subtitles_into_video.mjs --video <final.mp4> --srt <final.zh-Hant.srt> --out <output/劇本檔名>/.nve_tiktok_*.mp4 --ffmpeg <ffmpeg>` |
 | 依台詞校正時長 | `node workspace/tools/set_durations_from_dialog.mjs --json <劇本> --rate 5 --min-duration 2` |
 
 細節：
@@ -596,6 +597,7 @@ novel-to-video-editor/
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
 │   ├── googleAuth.mjs            # Google OAuth URL、token 讀寫與效期檢查
 │   ├── youtubeService.mjs        # videos.insert 上傳與 SRT → TimedText XML
+│   ├── tiktokService.mjs         # TikTok token 續期、Direct Post 上傳與狀態查詢
 │   ├── artifactService.mjs       # 合併成果物（final_* 影片／字幕）列表
 │   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝
@@ -608,9 +610,10 @@ novel-to-video-editor/
 │   │   ├── refGenerator.mjs      # 真實生圖單張（generate_refs_from_json --id）
 │   │   ├── refBatchGenerator.mjs # 真實生圖全部（一次呼叫，不帶 --id）
 │   │   ├── videoGenerator.mjs    # 投稿 / 下載拆分，含參考圖暫存
-│   ├── videoJobService.mjs       # 背景下載服務 + videoBatchStatus 狀態組合
+│   │   ├── subtitleBurner.mjs    # TikTok 硬字幕（叫用 burn_subtitles_into_video）
 │   │   ├── toolMerge.mjs         # 真實合併（叫用 concat_videos_from_report + 字幕）
 │   │   └── videoMerger.mjs       # 內建 ffmpeg 合併（無損 → 重編碼 → filter fallback）
+│   ├── videoJobService.mjs       # 背景下載服務 + videoBatchStatus 狀態組合
 │   └── lib/
 │       ├── ffmpeg.mjs            # 子程序與 concat 路徑跳脫
 │       ├── tools.mjs             # workspace/tools 叫用與 JSON 摘要解析
