@@ -647,7 +647,9 @@ function tiktokFormForProject(project) {
 
 // 與 YouTube 面板一致：預設選最後生成的字幕。
 // 若選定影片有自己的同名字幕，優先選它（避免燒到別支影片的字幕）。
+// 已含 .subtitled 的成品本身就是燒好字幕的版本，不再重複燒錄。
 function defaultTikTokSubtitle(videoName) {
+  if (isPreBurnedVideo(videoName)) return 'none';
   const subtitles = state.artifacts?.subtitles || [];
   if (!subtitles.length) return 'none';
   const base = String(videoName || '').replace(/\.[^.]+$/, '');
@@ -755,6 +757,11 @@ async function createYoutubePlaylist() {
 }
 
 const SUBTITLED_SUFFIX_RE = /\.subtitled\.[^.]+$/i;
+
+/** 是否為已燒好字幕的成品（檔名含 .subtitled）。 */
+function isPreBurnedVideo(videoName) {
+  return SUBTITLED_SUFFIX_RE.test(String(videoName || ''));
+}
 
 /** 可燒錄的影片：排除已含 .subtitled 後綴的成品，避免重複燒錄。 */
 function burnableVideos() {
@@ -949,9 +956,13 @@ function renderTikTokPanel() {
     : artifacts.videos[0]?.name;
 
   const subtitleOptions = artifacts.subtitles || [];
+  // 選到 .subtitled 成品時代表字幕已燒在畫面裡，自動跳過再燒一次。
+  const isPreBurned = isPreBurnedVideo(selectedVideo);
   const autoSubtitle = defaultTikTokSubtitle(selectedVideo);
   let selectedSubtitle = form.subtitle;
-  if (selectedSubtitle === undefined || selectedSubtitle === null) {
+  if (isPreBurned) {
+    selectedSubtitle = 'none';
+  } else if (selectedSubtitle === undefined || selectedSubtitle === null) {
     selectedSubtitle = autoSubtitle;
   } else if (selectedSubtitle !== 'none' && !subtitleOptions.some((item) => item.name === selectedSubtitle)) {
     selectedSubtitle = autoSubtitle;
@@ -1008,7 +1019,7 @@ function renderTikTokPanel() {
     : '';
   const result = state.tiktokResult
     ? `<div class="upload-result ${state.tiktokResult.status === 'FAILED' ? 'bad' : 'ok'}">
-        發布 ID：${esc(state.tiktokResult.publishId || '')}${statusText ? ` · 狀態：${esc(statusText)}` : ''}${state.tiktokResult.mode === 'draft' ? ' · 草稿模式' : ''}${state.tiktokResult.burned ? ` · 已燒錄字幕${state.tiktokResult.subtitleFile ? `（${esc(state.tiktokResult.subtitleFile)}）` : ''}` : ''}
+        發布 ID：${esc(state.tiktokResult.publishId || '')}${statusText ? ` · 狀態：${esc(statusText)}` : ''}${state.tiktokResult.mode === 'draft' ? ' · 草稿模式' : ''}${state.tiktokResult.burned ? ` · 已燒錄字幕${state.tiktokResult.subtitleFile ? `（${esc(state.tiktokResult.subtitleFile)}）` : ''}` : (state.tiktokResult.ignoredSubtitleFile ? ' · 已忽略字幕（影片已含字幕）' : '')}
         ${state.tiktokResult.postIds?.length ? ` · 影片 ID：${state.tiktokResult.postIds.map((id) => esc(id)).join('、')}` : ''}
         ${state.tiktokResult.failReason ? ` · 原因：${esc(state.tiktokResult.failReason)}${failReasonText ? `（${esc(failReasonText)}）` : ''}` : ''}
         ${state.tiktokResult.fallbackFromDirect ? `<br>Direct Post 被 TikTok 拒絕（App 未審核），已自動改存成草稿。${state.tiktokResult.directError ? `<br>${esc(String(state.tiktokResult.directError).split('\n')[0])}` : ''}` : ''}
@@ -1034,9 +1045,9 @@ function renderTikTokPanel() {
               ${privacyOptions.map((value) => `<option value="${esc(value)}" ${value === privacyValue ? 'selected' : ''}>${esc(privacyLabels[value] || value)}</option>`).join('')}
             </select>
           </label>
-          <label class="edit-field"><span>字幕（燒錄進影片）</span>
-            <select data-role="tt-subtitle">
-              <option value="none" ${selectedSubtitle === 'none' ? 'selected' : ''}>不燒錄字幕</option>
+          <label class="edit-field"><span>字幕（燒錄進影片${isPreBurned ? '；已選 .subtitled 成品，自動不燒錄' : ''}）</span>
+            <select data-role="tt-subtitle" ${isPreBurned ? 'disabled' : ''}>
+              <option value="none" ${selectedSubtitle === 'none' ? 'selected' : ''}>${isPreBurned ? '不燒錄字幕（影片已含字幕）' : '不燒錄字幕'}</option>
               ${subtitleOptions.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedSubtitle ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}
             </select>
           </label>
@@ -2315,7 +2326,7 @@ async function uploadToTiktok() {
       body: JSON.stringify({
         projectKey: state.project.key,
         videoFile: form.video,
-        subtitleFile: form.subtitle && form.subtitle !== 'none' ? form.subtitle : null,
+        subtitleFile: !isPreBurnedVideo(form.video) && form.subtitle && form.subtitle !== 'none' ? form.subtitle : null,
         title: form.title || '',
         privacy: form.privacy || 'SELF_ONLY',
         disableComment: Boolean(form.disableComment),
@@ -2332,10 +2343,12 @@ async function uploadToTiktok() {
       payload.fallbackFromDirect
         ? 'Direct Post 被 TikTok 拒絕（App 未審核），已自動改存成草稿，請到 App 內完成發布'
         : draft
-          ? `已存入 TikTok 收件匣草稿${payload.burned ? '（已燒錄字幕）' : ''}，請到 App 內完成發布`
+          ? `已存入 TikTok 收件匣草稿${payload.burned ? '（已燒錄字幕）' : (payload.ignoredSubtitleFile ? '（已忽略額外字幕，影片已含字幕）' : '')}，請到 App 內完成發布`
           : (payload.burned
             ? `TikTok 字幕已燒錄並送出發布（publish_id=${payload.publishId}）`
-            : `已送出 TikTok 發布（publish_id=${payload.publishId}）`),
+            : (payload.ignoredSubtitleFile
+              ? `影片已含字幕，已忽略額外字幕並送出發布（publish_id=${payload.publishId}）`
+              : `已送出 TikTok 發布（publish_id=${payload.publishId}）`)),
       'ok',
     );
     // 伺服端會把標題/隱私等設定寫入 metadata，刷新讓畫面與檔案一致

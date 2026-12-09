@@ -573,7 +573,13 @@ async function main() {
     checks.push('Web UI 與 GraphiQL');
 
     // 16. 真實模式合併走 workspace/tools/concat_videos_from_report.mjs（同時產生字幕）
-    const realInstance = await startServer({ rootDir: tempRoot, port: 0, useMock: false }, { quiet: true });
+    const realInstance = await startServer({
+      rootDir: tempRoot,
+      port: 0,
+      useMock: false,
+      // 避免測試讀到使用者真實的 tiktok-token.json。
+      tiktok: { tokenPath: ttTokenPath, clientSecretPath: path.join(tempRoot, 'tiktok_client_secret.json') },
+    }, { quiet: true });
     try {
       const realGql = async (query, variables = {}) => {
         const response = await fetch(`${realInstance.url}/graphql`, {
@@ -659,6 +665,65 @@ async function main() {
 
       await fs.rm(path.join(ttOutputDir, expectedBurnName), { force: true });
       checks.push('字幕燒錄端點（.subtitled.mp4）');
+
+      // 16a-2. TikTok 上傳：已含 .subtitled 的影片已自帶字幕，指定的字幕檔應自動忽略。
+      const preBurnedName = 'final_preburn_check.subtitled.mp4';
+      await fs.copyFile(path.join(ttOutputDir, realFinalName), path.join(ttOutputDir, preBurnedName));
+      await fs.writeFile(ttTokenPath, JSON.stringify({
+        exchangedAt: new Date().toISOString(),
+        ok: true,
+        token: {
+          access_token: 'test-token',
+          expires_in: 7200,
+          refresh_token: 'test-refresh',
+          scope: 'user.info.basic,video.publish,video.upload',
+        },
+      }), 'utf8');
+      const preBurnedCalls = [];
+      globalThis.fetch = async (url, init = {}) => {
+        const target = String(url);
+        if (target === 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/') {
+          preBurnedCalls.push('init');
+          return new Response(JSON.stringify({
+            data: { publish_id: 'v_preburn_file~1', upload_url: 'https://upload.test/preburn' },
+            error: { code: 'ok', message: '', log_id: 'log-preburn' },
+          }), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        if (target === 'https://upload.test/preburn') {
+          preBurnedCalls.push('put');
+          return new Response('', { status: 201 });
+        }
+        return realFetch(url, init);
+      };
+      try {
+        const preBurnedUpload = await realFetch(`${realInstance.url}/api/tiktok/upload`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            projectKey: 'demo/story.json',
+            videoFile: preBurnedName,
+            subtitleFile: realMerge.subtitleFile,
+            mode: 'draft',
+          }),
+        });
+        const preBurnedJson = await preBurnedUpload.json().catch(() => ({}));
+        assert(
+          preBurnedUpload.status === 200 && preBurnedJson.ok === true,
+          `已含 .subtitled 的影片應自動忽略字幕並上傳，實際：${JSON.stringify(preBurnedJson)}`,
+        );
+        assert(preBurnedJson.burned === false, '預燒影片不應再燒字幕');
+        assert(preBurnedJson.subtitleFile === null, '預燒影片回傳的 subtitleFile 應為 null');
+        assert(
+          preBurnedJson.ignoredSubtitleFile === realMerge.subtitleFile,
+          `應回報被忽略的字幕檔，實際：${JSON.stringify(preBurnedJson)}`,
+        );
+        assert(preBurnedCalls.includes('init') && preBurnedCalls.includes('put'), '忽略字幕後仍應正常上傳影片');
+      } finally {
+        globalThis.fetch = realFetch;
+        await fs.rm(ttTokenPath, { force: true });
+        await fs.rm(path.join(ttOutputDir, preBurnedName), { force: true });
+      }
+      checks.push('TikTok 已燒錄影片自動忽略字幕');
 
       // 16b. 長台詞必須自動換行，避免燒錄後超出畫面被截掉。
       const longLine = '這是一段非常長的中文字幕用來測試自動換行是否會超出畫面寬度而被截掉'.repeat(2);

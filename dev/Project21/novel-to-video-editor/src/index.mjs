@@ -555,12 +555,19 @@ async function handleTikTokEndpoints(req, res, config, url) {
 
       let subtitlePath = null;
       let subtitleFile = '';
+      let ignoredSubtitleFile = null;
       if (body.subtitleFile) {
         subtitleFile = String(body.subtitleFile);
-        if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
-        subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
-        const subtitleStat = await fs.stat(subtitlePath);
-        if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+        // 已含 .subtitled 的成品本身就有字幕：忽略指定的字幕檔，不驗證、不燒錄。
+        if (SUBTITLED_SUFFIX_RE.test(videoFile)) {
+          ignoredSubtitleFile = subtitleFile;
+          subtitleFile = '';
+        } else {
+          if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
+          subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
+          const subtitleStat = await fs.stat(subtitlePath);
+          if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+        }
       }
 
       const title = String(body.title || '').slice(0, 2200);
@@ -624,6 +631,7 @@ async function handleTikTokEndpoints(req, res, config, url) {
           ...result,
           file: videoFile,
           subtitleFile: subtitleFile || null,
+          ignoredSubtitleFile: ignoredSubtitleFile || null,
           burned: Boolean(tempBurnPath),
         });
       } finally {

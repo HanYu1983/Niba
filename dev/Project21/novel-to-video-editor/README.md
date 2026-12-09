@@ -283,7 +283,7 @@ HTTP 端點：
 | --- | --- |
 | `GET /api/tiktok/status` | 回傳 TikTok token 狀態（`authenticated` / `expired` / `expiresAt` / `scope` / `scopeOk` / `uploadScopeOk` / `message`）。 |
 | `GET /api/tiktok/creator-info` | 呼叫 TikTok `creator_info/query/`，回傳帳號暱稱／頭像、可用的 `privacyLevelOptions`、`maxVideoPostDurationSec` 等。 |
-| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `draft`（預設）或 `direct`；先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。 |
+| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `draft`（預設）或 `direct`；先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。若 `videoFile` 已含 `.subtitled`，`subtitleFile` 會自動忽略（不驗證、不燒錄），回傳 `ignoredSubtitleFile` 且 `burned: false`。 |
 | `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `SEND_TO_USER_INBOX` / `PUBLISH_COMPLETE` / `FAILED`；`FAILED` 會附上中文 `failReasonText`。 |
 | `POST /api/subtitles/burn` | body 為 `{ projectKey, videoFile, subtitleFile }`；呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把 SRT 燒成硬字幕，輸出同目錄的 `<原名>.subtitled.<ext>`（原檔不動），回傳 `fileName`、`url`、`size`。檔名已含 `.subtitled` 的影片會被拒絕，不需要登入任何平台。 |
 
@@ -292,7 +292,7 @@ UI 流程：
 - 「合併 / YouTube」分頁最上方是「字幕燒錄」區塊：影片與字幕下拉都預設選**最後生成的檔案**；影片清單會排除檔名已含 `.subtitled` 的成品。按「燒錄字幕」後輸出 `<原名>.subtitled.mp4`，完成後重新整理成果物，可直接在下方 YouTube／TikTok 清單選用（不需登入平台）。
 - 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、發布模式、編輯標題／說明、選擇隱私，可關閉留言／合拍／拼接。**發布模式預設「存成草稿」**（未審核 App 也能用）；草稿模式下標題與隱私等設定由 App 內決定，欄位會停用。
 - 面板會顯示目前授權的 TikTok 帳號暱稱／頭像與最長影片秒數，**隱私選項依 `creator_info` 的 `privacy_level_options` 產生**（不再固定列出四個），避免 `privacy_level_option_mismatch`；取不到時才退回預設四項。
-- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板預設選最後生成的 `final_*.srt`（若選定影片有同名字幕則優先選它），上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。
+- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板預設選最後生成的 `final_*.srt`（若選定影片有同名字幕則優先選它），上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。若選到檔名含 `.subtitled` 的成品，面板會自動改成「不燒錄字幕」並停用字幕下拉；即使 API 仍帶 `subtitleFile`，後端也會自動忽略，避免重複燒錄。
   - 工具會先產生 ASS（`workspace/lib/srt_ass.mjs`），`PlayResX/Y` 設成影片實際尺寸（自動偵測，讀不到時可用 `--width` / `--height`），字級以像素計算（預設短邊的 6%），並依畫面寬度與左右邊距自動換行（CJK 以 1 個字寬計算），長台詞不會再超出畫面被截掉。
   - 影片重新編碼、音訊直接複製，輸出到暫存檔，**不會覆蓋原檔**；暫存字幕與影片在上傳後清除。
   - 可用 `--font-size`（px）、`--max-line`（每行字寬單位）、`--margin-x` / `--margin-v`、`--ass-out <file>` 微調或保留產生的 ASS。
