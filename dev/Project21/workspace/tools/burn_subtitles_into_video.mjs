@@ -7,21 +7,28 @@
  * TikTok's Content Posting API has no caption upload endpoint, so the editor
  * calls this tool to render the SRT into the picture before uploading.
  *
+ * To avoid clipped captions on narrow vertical video, the tool generates a real
+ * ASS file (see workspace/lib/srt_ass.mjs) with:
+ *   - PlayResX/Y matching the video, so Fontsize is in pixels
+ *   - automatic CJK-aware line wrapping inside the frame margins
+ *   - WrapStyle 0 so libass never draws past the safe area
+ *
  * The video is re-encoded (libx264) and the audio stream is copied as-is.
- * Subtitle styling defaults target a 416x736 vertical short: white text with a
- * black outline, bottom-center. Override with --font-name / --font-size /
- * --margin-v / --outline / --crf / --preset.
+ * Override with --width / --height (if probing fails), --font-name / --font-size
+ * (px) / --margin-x / --margin-v (px) / --max-line (CJK-width units) / --outline /
+ * --crf / --preset. `--ass-out <file>` keeps the generated ASS for debugging.
  *
  * Progress lines are printed first; the last stdout line is a JSON summary:
- *   {"ok":true,"output":"...","bytes":123,"with_audio":true}
+ *   {"ok":true,"output":"...","bytes":123,"width":416,"height":736,...}
  */
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
 
 import { boolArg, numArg, parseArgs, usage } from "../lib/args.mjs";
 import { ffmpegPath } from "../lib/comfy.mjs";
+import { srtToAss } from "../lib/srt_ass.mjs";
 
 const args = parseArgs();
 
@@ -48,6 +55,7 @@ const outArg = args.out ?? args.output;
 const out = outArg && outArg !== true
   ? resolve(String(outArg))
   : resolve(dirname(video), `${basename(video, extname(video))}.subtitled.mp4`);
+const assOut = args["ass-out"] && args["ass-out"] !== true ? resolve(String(args["ass-out"])) : null;
 
 const ffmpeg = args.ffmpeg && args.ffmpeg !== true ? String(args.ffmpeg) : ffmpegPath();
 const preset = String(args.preset && args.preset !== true ? args.preset : "veryfast");
@@ -55,27 +63,24 @@ const crf = numArg(args, "crf", 20);
 const timeoutSec = numArg(args, "timeout-sec", 3600);
 const dryRun = boolArg(args, "dry-run", false);
 
-const style = {
-  fontName: String(args["font-name"] && args["font-name"] !== true ? args["font-name"] : "Microsoft JhengHei"),
-  fontSize: numArg(args, "font-size", 18),
-  primaryColour: String(args["primary-colour"] && args["primary-colour"] !== true ? args["primary-colour"] : "&H00FFFFFF"),
-  outlineColour: String(args["outline-colour"] && args["outline-colour"] !== true ? args["outline-colour"] : "&H00000000"),
-  backColour: String(args["back-colour"] && args["back-colour"] !== true ? args["back-colour"] : "&H80000000"),
-  outline: numArg(args, "outline", 2),
-  shadow: numArg(args, "shadow", 0),
-  marginV: numArg(args, "margin-v", 24),
-};
-const forceStyle = [
-  `FontName=${style.fontName}`,
-  `FontSize=${style.fontSize}`,
-  `PrimaryColour=${style.primaryColour}`,
-  `OutlineColour=${style.outlineColour}`,
-  `BackColour=${style.backColour}`,
-  `Outline=${style.outline}`,
-  `Shadow=${style.shadow}`,
-  `MarginV=${style.marginV}`,
-  "Alignment=2",
-].join(",");
+const fontName = String(args["font-name"] && args["font-name"] !== true ? args["font-name"] : "Microsoft JhengHei");
+const fontSizeArg = args["font-size"];
+const fontSize = fontSizeArg && fontSizeArg !== true && String(fontSizeArg).toLowerCase() !== "auto"
+  ? numArg(args, "font-size", null)
+  : null;
+const marginXArg = args["margin-x"];
+const marginX = marginXArg && marginXArg !== true ? numArg(args, "margin-x", null) : null;
+const marginVArg = args["margin-v"];
+const marginV = marginVArg && marginVArg !== true ? numArg(args, "margin-v", null) : null;
+const maxLineArg = args["max-line"];
+const maxUnits = maxLineArg && maxLineArg !== true && String(maxLineArg).toLowerCase() !== "auto"
+  ? numArg(args, "max-line", null)
+  : null;
+const outline = numArg(args, "outline", 2);
+const shadow = numArg(args, "shadow", 0);
+const primaryColour = String(args["primary-colour"] && args["primary-colour"] !== true ? args["primary-colour"] : "&H00FFFFFF");
+const outlineColour = String(args["outline-colour"] && args["outline-colour"] !== true ? args["outline-colour"] : "&H00000000");
+const backColour = String(args["back-colour"] && args["back-colour"] !== true ? args["back-colour"] : "&H80000000");
 
 function fail(message) {
   console.error(message);
@@ -83,32 +88,79 @@ function fail(message) {
   process.exit(1);
 }
 
-/** Read the demuxer report; avoids depending on ffprobe being installed. */
-function hasAudio(file) {
+/**
+ * Read the demuxer report: display size (honouring rotation metadata), audio.
+ * Avoids depending on ffprobe being installed.
+ */
+function probeVideo(file) {
   const probe = spawnSync(ffmpeg, ["-hide_banner", "-i", file], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-  return /\bAudio:\s/.test(probe.stderr || "");
+  const report = probe.stderr || "";
+  const videoLine = report.split(/\r?\n/).find((line) => /Stream #\d+:\d+.*Video:/.test(line));
+  const dims = videoLine ? /(\d{2,5})x(\d{2,5})/.exec(videoLine) : null;
+  let width = dims ? Number(dims[1]) : null;
+  let height = dims ? Number(dims[2]) : null;
+  const rotation = /rotation of (-?\d+(?:\.\d+)?) degrees/.exec(report);
+  if (rotation && Math.abs(Math.round(Number(rotation[1]))) % 180 === 90) {
+    [width, height] = [height, width];
+  }
+  return { width, height, hasAudio: /\bAudio:\s/.test(report) };
 }
 
+const probe = probeVideo(video);
+const width = args.width && args.width !== true ? numArg(args, "width", null) : probe.width;
+const height = args.height && args.height !== true ? numArg(args, "height", null) : probe.height;
+if (!width || !height) {
+  fail(`cannot detect video size: ${video}\n請用 --width / --height 指定畫面尺寸（例如 --width 416 --height 736）`);
+}
+
+const srtText = readFileSync(srt, "utf8");
+const { ass, stats } = srtToAss(srtText, {
+  width,
+  height,
+  fontName,
+  fontSize,
+  marginX,
+  marginV,
+  outline,
+  shadow,
+  maxUnits,
+  primaryColour,
+  outlineColour,
+  backColour,
+});
+
 if (dryRun) {
-  console.log(JSON.stringify({ ok: true, dry_run: true, video, srt, output: out, force_style: forceStyle }));
+  console.log(JSON.stringify({
+    ok: true,
+    dry_run: true,
+    video,
+    srt,
+    output: out,
+    width,
+    height,
+    ...stats,
+  }));
   process.exit(0);
 }
 
 mkdirSync(dirname(out), { recursive: true });
+if (assOut) {
+  mkdirSync(dirname(assOut), { recursive: true });
+  writeFileSync(assOut, ass, "utf8");
+}
 
-// Copy the SRT next to the output under an ASCII name so Windows drive colons,
+// Keep the ASS next to the output under an ASCII name so Windows drive colons,
 // backslashes and spaces never reach the ffmpeg `subtitles` filter parser.
-const tempName = `.burn_sub_${process.pid}_${Date.now()}_${randomBytes(3).toString("hex")}.srt`;
+const tempName = `.burn_sub_${process.pid}_${Date.now()}_${randomBytes(3).toString("hex")}.ass`;
 const tempPath = resolve(dirname(out), tempName);
-copyFileSync(srt, tempPath);
+writeFileSync(tempPath, ass, "utf8");
 
-const withAudio = hasAudio(video);
 const ffArgs = [
   "-y", "-hide_banner", "-loglevel", "error", "-nostdin",
   "-i", video,
-  "-vf", `subtitles=${tempName}:force_style='${forceStyle}'`,
+  "-vf", `subtitles=${tempName}:wrap_unicode=1`,
   "-map", "0:v:0",
-  ...(withAudio ? ["-map", "0:a:0", "-c:a", "copy"] : ["-an"]),
+  ...(probe.hasAudio ? ["-map", "0:a:0", "-c:a", "copy"] : ["-an"]),
   "-c:v", "libx264",
   "-preset", preset,
   "-crf", String(crf),
@@ -118,6 +170,7 @@ const ffArgs = [
 ];
 
 console.log(`burn subtitles: ${basename(video)} + ${basename(srt)} -> ${out}`);
+console.log(`frame ${width}x${height}, font ${stats.fontSize}px, ${stats.maxUnits} units/line (CJK=1)`);
 let failure = null;
 try {
   const run = spawnSync(ffmpeg, ffArgs, {
@@ -139,7 +192,13 @@ try {
     srt,
     output: out,
     bytes: stat.size,
-    with_audio: withAudio,
+    with_audio: probe.hasAudio,
+    width,
+    height,
+    font_size: stats.fontSize,
+    max_units: stats.maxUnits,
+    lines: stats.lineCount,
+    cues: stats.cueCount,
   }));
 } catch (error) {
   rmSync(out, { force: true });

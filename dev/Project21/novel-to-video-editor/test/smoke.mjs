@@ -4,6 +4,7 @@ import path from 'node:path';
 import { startServer } from '../src/index.mjs';
 import { loadConfig } from '../src/config.mjs';
 import { burnSubtitlesWithTool } from '../src/generators/subtitleBurner.mjs';
+import { srtToAss } from '../../workspace/lib/srt_ass.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
@@ -489,6 +490,22 @@ async function main() {
       assert(burnResult.source === 'tool', `應走 workspace 工具燒錄，實際：${burnResult.source}`);
       await fs.rm(burnPath, { force: true });
       checks.push('TikTok 字幕燒錄（workspace 工具）');
+
+      // 16b. 長台詞必須自動換行，避免燒錄後超出畫面被截掉。
+      const longLine = '這是一段非常長的中文字幕用來測試自動換行是否會超出畫面寬度而被截掉'.repeat(2);
+      const assProbe = srtToAss(`1\n00:00:00,000 --> 00:00:02,000\n${longLine}\n`, {
+        width: 416,
+        height: 736,
+      });
+      assert(assProbe.stats.cueCount === 1, 'ASS 應保留字幕 cue');
+      assert(assProbe.ass.includes('PlayResX: 416') && assProbe.ass.includes('PlayResY: 736'), 'ASS 應使用影片實際尺寸');
+      assert(assProbe.ass.includes('WrapStyle: 0'), 'ASS 應使用智慧換行');
+      assert(assProbe.ass.includes('\\N'), '長台詞應插入換行');
+      assert(
+        assProbe.stats.maxLineUnits <= assProbe.stats.maxUnits + 0.01,
+        `每行字寬應在限制內（${assProbe.stats.maxLineUnits} <= ${assProbe.stats.maxUnits}）`,
+      );
+      checks.push('TikTok 字幕自動換行（不超出畫面）');
     } finally {
       await realInstance.close().catch(() => {});
     }

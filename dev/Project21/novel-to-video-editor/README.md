@@ -281,7 +281,10 @@ HTTP 端點：
 UI 流程：
 
 - 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、編輯標題／說明、選擇隱私（`SELF_ONLY` / `PUBLIC_TO_EVERYONE` / `MUTUAL_FOLLOW_FRIENDS` / `FOLLOWER_OF_CREATOR`），可關閉留言／合拍／拼接。
-- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕（`libass`，預設白字黑描邊、置中靠下）再上傳；選「不燒錄字幕」則上傳原始影片。工具會重新編碼影片、音訊直接複製，輸出到暫存檔，**不會覆蓋原檔**；暫存字幕與影片在上傳後清除。
+- **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。
+  - 工具會先產生 ASS（`workspace/lib/srt_ass.mjs`），`PlayResX/Y` 設成影片實際尺寸（自動偵測，讀不到時可用 `--width` / `--height`），字級以像素計算（預設短邊的 6%），並依畫面寬度與左右邊距自動換行（CJK 以 1 個字寬計算），長台詞不會再超出畫面被截掉。
+  - 影片重新編碼、音訊直接複製，輸出到暫存檔，**不會覆蓋原檔**；暫存字幕與影片在上傳後清除。
+  - 可用 `--font-size`（px）、`--max-line`（每行字寬單位）、`--margin-x` / `--margin-v`、`--ass-out <file>` 微調或保留產生的 ASS。
 - 上傳後前端每 5 秒輪詢發布狀態，完成或失敗會顯示 `publish_id`、狀態與失敗原因。
 - **TikTok App 未通過審核時，API 只允許 `SELF_ONLY`（私人）**；選其他隱私值可能被 TikTok 拒絕。
 - 對應 GraphQL：`updateTiktokMeta`，metadata 為 `tiktok { title privacy disableComment disableDuet disableStitch }`。
@@ -557,7 +560,7 @@ mutation {
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
 | 背景下載（批次） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> [--id <shotId>...] --no-wait --force` |
 | 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
-| 燒錄 TikTok 字幕 | `node workspace/tools/burn_subtitles_into_video.mjs --video <final.mp4> --srt <final.zh-Hant.srt> --out <output/劇本檔名>/.nve_tiktok_*.mp4 --ffmpeg <ffmpeg>` |
+| 燒錄 TikTok 字幕 | `node workspace/tools/burn_subtitles_into_video.mjs --video <final.mp4> --srt <final.zh-Hant.srt> --out <output/劇本檔名>/.nve_tiktok_*.mp4 --ffmpeg <ffmpeg>`（自動依畫面寬度換行） |
 | 依台詞校正時長 | `node workspace/tools/set_durations_from_dialog.mjs --json <劇本> --rate 5 --min-duration 2` |
 
 細節：
