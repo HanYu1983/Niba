@@ -1,0 +1,22 @@
+{
+  "projectKey": "test_story5/ch4.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-09T13:10:17.118Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
