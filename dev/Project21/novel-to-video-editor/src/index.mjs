@@ -17,6 +17,8 @@ import {
 } from './googleAuth.mjs';
 import { addVideoToPlaylist, createPlaylist, ensurePlaylist, listCaptionTracks, listMyPlaylists, uploadToYouTube } from './youtubeService.mjs';
 import {
+  assertTikTokScope,
+  fetchTikTokCreatorInfo,
   fetchTikTokPublishStatus,
   getTikTokAuthStatus,
   publishVideoToTikTok,
@@ -443,6 +445,22 @@ async function handleTikTokEndpoints(req, res, config, url) {
     return true;
   }
 
+  if (url.pathname === '/api/tiktok/creator-info') {
+    if (req.method !== 'GET') {
+      res.writeHead(405, { Allow: 'GET' });
+      res.end();
+      return true;
+    }
+    try {
+      const token = await requireValidTikTokToken(config);
+      jsonResponse(res, 200, { ok: true, ...(await fetchTikTokCreatorInfo(token)) });
+    } catch (error) {
+      const status = /尚未登入 TikTok|TikTok token 已過期|請重新授權/.test(error.message) ? 401 : 400;
+      jsonResponse(res, status, { ok: false, error: error.message || String(error) });
+    }
+    return true;
+  }
+
   if (url.pathname === '/api/tiktok/publish-status') {
     if (req.method !== 'GET') {
       res.writeHead(405, { Allow: 'GET' });
@@ -495,11 +513,16 @@ async function handleTikTokEndpoints(req, res, config, url) {
       const disableComment = Boolean(body.disableComment);
       const disableDuet = Boolean(body.disableDuet);
       const disableStitch = Boolean(body.disableStitch);
+      // direct = Direct Post 直接發布；draft = 上傳到收件匣草稿。
+      // 未審核的 TikTok App 只能走 draft（或發到私人帳號）。
+      const mode = String(body.mode || 'direct').toLowerCase() === 'draft' ? 'draft' : 'direct';
 
       // 上傳前先保存表單設定到專案 metadata，與 YouTube 面板行為一致。
       await updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch });
 
       const token = await requireValidTikTokToken(config);
+      // 先確認 scope，避免燒完字幕才發現權限不足。
+      assertTikTokScope(token, mode);
 
       // TikTok 沒有字幕檔上傳 API，只能把 SRT 硬字幕燒進影片後再上傳。
       let uploadPath = videoPath;
@@ -526,6 +549,19 @@ async function handleTikTokEndpoints(req, res, config, url) {
           disableComment,
           disableDuet,
           disableStitch,
+          mode,
+        }).catch(async (error) => {
+          // 未審核的 App 不能 Direct Post 到公開帳號；草稿模式不受此限制。
+          // 字幕都已經燒好了，直接改存草稿，避免使用者重來一次。
+          if (mode === 'direct' && error.message.includes('unaudited_client_can_only_post_to_private_accounts')) {
+            const draftResult = await publishVideoToTikTok({
+              token,
+              filePath: uploadPath,
+              mode: 'draft',
+            });
+            return { ...draftResult, fallbackFromDirect: true, directError: error.message };
+          }
+          throw error;
         });
 
         jsonResponse(res, 200, {

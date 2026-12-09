@@ -263,7 +263,14 @@ UI 流程：
 
 ### TikTok 上傳
 
-TikTok 使用 Content Posting API（`video.publish` scope），憑證與 token 檔預設為套件目錄下的：
+TikTok 提供兩種發布方式，本編輯器都支援，面板上的「發布模式」可切換：
+
+| 模式 | TikTok 端點 | 需要的 scope | 說明 |
+| --- | --- | --- | --- |
+| 直接發布（Direct Post） | `/v2/post/publish/video/init/` | `video.publish` | 上傳後由 TikTok 直接發布；可指定隱私、標題、關閉留言／合拍／拼接。 |
+| 存成草稿（收件匣） | `/v2/post/publish/inbox/video/init/` | `video.upload` | 只把影片送進使用者的 TikTok 收件匣；標題與隱私在 App 內設定，使用者需自行完成發布。 |
+
+憑證與 token 檔預設為套件目錄下的：
 
 - `tiktok_client_secret.json`：`clientKey` / `clientSecret` / `redirectUrl` / `scope`。
 - `tiktok-token.json`：授權碼交換或 refresh token 續期後的 token（兩者都已加入 `.gitignore`）。
@@ -274,19 +281,27 @@ HTTP 端點：
 
 | 端點 | 說明 |
 | --- | --- |
-| `GET /api/tiktok/status` | 回傳 TikTok token 狀態（`authenticated` / `expired` / `expiresAt` / `scope` / `message`）。 |
-| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, title, privacy, disableComment, disableDuet, disableStitch }`；先寫 metadata，若指定 `subtitleFile` 會先用 ffmpeg 把 SRT 燒進影片，再初始化上傳並 PUT 影片，回傳 `publishId` 與 `burned`。 |
-| `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `PUBLISH_COMPLETE` / `FAILED`。 |
+| `GET /api/tiktok/status` | 回傳 TikTok token 狀態（`authenticated` / `expired` / `expiresAt` / `scope` / `scopeOk` / `uploadScopeOk` / `message`）。 |
+| `GET /api/tiktok/creator-info` | 呼叫 TikTok `creator_info/query/`，回傳帳號暱稱／頭像、可用的 `privacyLevelOptions`、`maxVideoPostDurationSec` 等。 |
+| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `direct`（預設）或 `draft`；先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。 |
+| `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `SEND_TO_USER_INBOX` / `PUBLISH_COMPLETE` / `FAILED`；`FAILED` 會附上中文 `failReasonText`。 |
 
 UI 流程：
 
-- 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、編輯標題／說明、選擇隱私（`SELF_ONLY` / `PUBLIC_TO_EVERYONE` / `MUTUAL_FOLLOW_FRIENDS` / `FOLLOWER_OF_CREATOR`），可關閉留言／合拍／拼接。
+- 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、發布模式、編輯標題／說明、選擇隱私，可關閉留言／合拍／拼接。草稿模式下標題與隱私等設定由 App 內決定，欄位會停用。
+- 面板會顯示目前授權的 TikTok 帳號暱稱／頭像與最長影片秒數，**隱私選項依 `creator_info` 的 `privacy_level_options` 產生**（不再固定列出四個），避免 `privacy_level_option_mismatch`；取不到時才退回預設四項。
 - **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板可選同時段產生的 `final_*.srt`，上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。
   - 工具會先產生 ASS（`workspace/lib/srt_ass.mjs`），`PlayResX/Y` 設成影片實際尺寸（自動偵測，讀不到時可用 `--width` / `--height`），字級以像素計算（預設短邊的 6%），並依畫面寬度與左右邊距自動換行（CJK 以 1 個字寬計算），長台詞不會再超出畫面被截掉。
   - 影片重新編碼、音訊直接複製，輸出到暫存檔，**不會覆蓋原檔**；暫存字幕與影片在上傳後清除。
   - 可用 `--font-size`（px）、`--max-line`（每行字寬單位）、`--margin-x` / `--margin-v`、`--ass-out <file>` 微調或保留產生的 ASS。
-- 上傳後前端每 5 秒輪詢發布狀態，完成或失敗會顯示 `publish_id`、狀態與失敗原因。
-- **TikTok App 未通過審核時，API 只允許 `SELF_ONLY`（私人）**；選其他隱私值可能被 TikTok 拒絕。
+- 上傳後前端每 5 秒輪詢發布狀態，完成或失敗會顯示 `publish_id`、狀態與失敗原因；草稿模式停在 `SEND_TO_USER_INBOX` 即代表已送達，需到 App 內完成發布。
+- **App 未通過 TikTok 審核（unaudited）時**：Direct Post 會回 `403 unaudited_client_can_only_post_to_private_accounts`，且**即使選 `SELF_ONLY` 也一樣**。解法：
+  1. 到 TikTok App 把帳號隱私設為「私人」，再用 Direct Post + `SELF_ONLY`；
+  2. 或改用「存成草稿」模式（未審核 App 可用，影片送到收件匣後在 App 內發布）；
+  3. 或到 TikTok for Developers 申請 Direct Post 審核。
+  未審核 App 另有 24 小時 5 位使用者、每日發文與 5 個待處理草稿等上限。
+- 若 Direct Post 因未審核被拒（`unaudited_client_can_only_post_to_private_accounts`），後端會**自動改走草稿模式**（字幕已燒好，不需重來），回應帶 `fallbackFromDirect` 與 `directError`，面板會標示原因並提示到 App 內完成發布。
+- 後端會把 TikTok 的 `error.code`、`error.message` 與 `log_id` 一併放進錯誤訊息，並針對常見錯誤碼（未審核、隱私不符、發文上限、scope 不足、token 過期、格式／長度／解析度不符）給出中文解法。
 - 對應 GraphQL：`updateTiktokMeta`，metadata 為 `tiktok { title privacy disableComment disableDuet disableStitch }`。
 
 ### 就地編輯 prompt / duration
@@ -600,7 +615,7 @@ novel-to-video-editor/
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
 │   ├── googleAuth.mjs            # Google OAuth URL、token 讀寫與效期檢查
 │   ├── youtubeService.mjs        # videos.insert 上傳與 SRT → TimedText XML
-│   ├── tiktokService.mjs         # TikTok token 續期、Direct Post 上傳與狀態查詢
+│   ├── tiktokService.mjs         # TikTok token 續期、Direct Post／草稿上傳與狀態查詢
 │   ├── artifactService.mjs       # 合併成果物（final_* 影片／字幕）列表
 │   ├── durationService.mjs       # 依台詞校正時長（set_durations_from_dialog）
 │   ├── assetService.mjs          # output 檔案列表、URL 組裝

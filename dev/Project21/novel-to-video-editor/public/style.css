@@ -1044,6 +1044,24 @@ body {
 
 .upload-result a { color: var(--accent); }
 
+.tt-creator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.tt-creator img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.tt-creator .hint { color: var(--muted-2); font-size: 11px; }
+
 .playlist-row {
   display: flex;
   align-items: center;

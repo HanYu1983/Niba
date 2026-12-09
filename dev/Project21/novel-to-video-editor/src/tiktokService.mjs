@@ -4,8 +4,83 @@ import { writeFileAtomic } from './lib/fsUtils.mjs';
 
 const TOKEN_URL = 'https://open.tiktokapis.com/v2/oauth/token/';
 const VIDEO_INIT_URL = 'https://open.tiktokapis.com/v2/post/publish/video/init/';
+// 未審核（unaudited）的 App 不能用 Direct Post，但可以上傳到使用者收件匣（草稿）。
+const INBOX_INIT_URL = 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/';
+const CREATOR_INFO_URL = 'https://open.tiktokapis.com/v2/post/publish/creator_info/query/';
 const PUBLISH_STATUS_URL = 'https://open.tiktokapis.com/v2/post/publish/status/fetch/';
 const EXPIRY_SKEW_MS = 60 * 1000;
+
+/**
+ * TikTok 錯誤碼 → 中文說明與解法。
+ * 未審核 App 的 Direct Post 限制是實務上最常見的失敗原因。
+ */
+const ERROR_HINTS = {
+  unaudited_client_can_only_post_to_private_accounts:
+    'TikTok 應用程式還沒通過內容審核（unaudited）。未審核的 App 只能把 Direct Post 發到「私人帳號」，就算選 SELF_ONLY 也一樣。請改用下面任一方式：① 到 TikTok App 把帳號隱私改成「私人」後重試；② 把發布模式改成「存成草稿」，影片會送到 TikTok 收件匣，再由你在 App 內完成發布；③ 到 developers.tiktok.com 申請 Direct Post 審核。',
+  reached_active_user_cap:
+    '未審核的 App 24 小時內最多只能讓 5 個使用者發布，額度已用完。請等 24 小時或申請審核。',
+  spam_risk_too_many_posts:
+    '這個帳號 24 小時內透過 API 發文的次數已達上限。請改用 TikTok App 發布，或等 24 小時後再試。',
+  spam_risk_too_many_pending_share:
+    '這個帳號 24 小時內已有 5 個未處理的 API 草稿。請先到 TikTok App 完成或刪除草稿再上傳。',
+  spam_risk_user_banned_from_posting: 'TikTok 已限制這個帳號發文，請聯絡 TikTok 客服。',
+  privacy_level_option_mismatch: '這個隱私選項不被帳號允許，請改用「私人（僅自己）」。',
+  scope_not_authorized: 'TikTok token 缺少所需權限，請重新授權（Direct Post 需要 video.publish、草稿需要 video.upload）。',
+  access_token_invalid: 'TikTok access token 無效或已過期，請重新授權。',
+  token_not_authorized_for_specified_publish_id: '這個 token 無權查詢該 publish_id，請重新上傳。',
+  rate_limit_exceeded: '已超過 TikTok API 呼叫頻率上限，請稍候再試。',
+  invalid_param: 'TikTok 認為請求參數不合法，請確認影片格式與大小。',
+  file_format_check_failed: 'TikTok 不支援這個影片格式，請輸出 H.264 / MP4。',
+  duration_check_failed: '影片長度不符合 TikTok 限制。',
+  frame_rate_check_failed: '影片幀率不符合 TikTok 限制。',
+  picture_size_check_failed: '影片解析度不符合 TikTok 限制。',
+  internal_error: 'TikTok 伺服器暫時異常，請稍後重試。',
+};
+
+/** 發布狀態 FAILED 的 fail_reason → 中文說明。 */
+const FAIL_REASON_HINTS = {
+  file_format_check_failed: 'TikTok 不支援這個影片格式，請輸出 H.264 / MP4。',
+  duration_check_failed: '影片長度不符合 TikTok 限制。',
+  frame_rate_check_failed: '影片幀率不符合 TikTok 限制。',
+  picture_size_check_failed: '影片解析度不符合 TikTok 限制。',
+  internal: 'TikTok 伺服器暫時異常，可以重試。',
+  video_pull_failed: 'TikTok 下載影片失敗，可以重試。',
+  photo_pull_failed: 'TikTok 下載圖片失敗，可以重試。',
+  publish_cancelled: '發布已取消。',
+  auth_removed: '使用者已取消授權，請重新登入 TikTok。',
+  spam_risk_too_many_posts: '這個帳號 24 小時內 API 發文次數已達上限，請改用 TikTok App 發布或隔天再試。',
+  spam_risk_user_banned_from_posting: 'TikTok 已限制這個帳號發文。',
+  spam_risk_text: 'TikTok 判定標題／說明含垃圾訊息或風險內容，請改寫文案後重試。',
+  spam_risk: 'TikTok 判定這次發布有風險，請調整內容後重試。',
+};
+
+/** 已知錯誤碼的中文解法；未知碼回傳空字串。 */
+export function describeTikTokError(code) {
+  return ERROR_HINTS[code] || '';
+}
+
+/** FAILED 狀態的中文說明。 */
+export function describeTikTokFailReason(reason) {
+  return FAIL_REASON_HINTS[reason] || '';
+}
+
+/** Direct Post 需要 video.publish；草稿（收件匣）需要 video.upload。 */
+export function tiktokRequiredScope(mode = 'direct') {
+  return mode === 'draft' ? 'video.upload' : 'video.publish';
+}
+
+export function tokenHasTikTokScope(token, scope) {
+  return String(token?.scope || '').split(/[,\s]+/).filter(Boolean).includes(scope);
+}
+
+/** 上傳前先檢查 token 是否有該模式需要的 scope，避免白忙一場燒字幕。 */
+export function assertTikTokScope(token, mode = 'direct') {
+  const scope = tiktokRequiredScope(mode);
+  const granted = String(token?.scope || '').split(/[,\s]+/).filter(Boolean);
+  // 有些 token 不回報 scope，交給 API 判斷，不要誤擋。
+  if (!granted.length || granted.includes(scope)) return;
+  throw new Error(`TikTok token 缺少 ${scope} 權限（目前：${token.scope}），請重新授權`);
+}
 
 const PRIVACY_LEVELS = new Set([
   'PUBLIC_TO_EVERYONE',
@@ -29,12 +104,46 @@ function authHeaders(token) {
   return { Authorization: `Bearer ${token.access_token}` };
 }
 
-function apiError(payload, fallback = '') {
-  const error = payload?.error;
-  if (error && error.code && error.code !== 'ok') {
-    return error.message || error.code;
+/** TikTok 回應可能是 JSON，也可能是 HTML（例如 CDN/WAF 擋掉）；兩種都要能顯示。 */
+async function readTikTokResponse(response) {
+  const text = await response.text().catch(() => '');
+  let payload = null;
+  if (text && /^\s*[{[]/.test(text)) {
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = null;
+    }
   }
-  return fallback;
+  return { text, payload };
+}
+
+function htmlToText(text) {
+  return String(text || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 把 error.code / error.message / log_id 組成可讀的中文錯誤。 */
+function tiktokFailure(prefix, response, { text, payload }) {
+  const error = payload?.error || {};
+  const code = error.code && error.code !== 'ok' ? String(error.code) : '';
+  const message = error.message ? String(error.message) : '';
+  const logId = error.log_id || error.logId || '';
+  const hint = code ? describeTikTokError(code) : '';
+  const head = `${prefix}（HTTP ${response.status}${code ? `，${code}` : ''}）`;
+  const lines = [head];
+  if (message) lines.push(`TikTok 回應：${message}`);
+  if (!payload) {
+    const snippet = htmlToText(text).slice(0, 300);
+    lines.push(`TikTok 沒有回傳 JSON${snippet ? `，內容開頭：${snippet}` : '（回應為空）'}`);
+  }
+  if (hint) lines.push(`建議：${hint}`);
+  if (logId) lines.push(`log_id：${logId}`);
+  return new Error(lines.join('\n'));
 }
 
 /** 讀取 tiktok_client_secret.json（clientKey / clientSecret / redirectUrl / scope）。 */
@@ -164,16 +273,20 @@ export async function getTikTokAuthStatus(config) {
   }
   const expired = isExpired(file);
   const expiryMs = tokenExpiryMs(file);
-  const granted = new Set(String(token.scope || '').split(/[,\s]+/).filter(Boolean));
-  const missingScopes = ['video.publish'].filter((scope) => !granted.has(scope));
-  const scopeOk = missingScopes.length === 0;
+  const publishScopeOk = tokenHasTikTokScope(token, 'video.publish');
+  const uploadScopeOk = tokenHasTikTokScope(token, 'video.upload');
+  const missingScopes = [publishScopeOk ? null : 'video.publish'].filter(Boolean);
+  const missingDraftScopes = [uploadScopeOk ? null : 'video.upload'].filter(Boolean);
+  const scopeOk = publishScopeOk;
   return {
     authenticated: !expired,
     expired,
     refreshed,
     hasRefreshToken: Boolean(token.refresh_token),
     scopeOk,
+    uploadScopeOk,
     missingScopes,
+    missingDraftScopes,
     expiresAt: expiryMs !== null ? new Date(expiryMs).toISOString() : null,
     scope: token.scope || null,
     openId: token.open_id || null,
@@ -181,9 +294,9 @@ export async function getTikTokAuthStatus(config) {
       ? (refreshError
         ? `TikTok token 已過期且自動刷新失敗，請重新授權：${refreshError}`
         : 'TikTok token 已過期，請重新授權')
-      : scopeOk
+      : scopeOk && uploadScopeOk
         ? 'TikTok 已登入'
-        : `TikTok 已登入，但缺少 ${missingScopes.join('、')} 權限，請重新授權`,
+        : `TikTok 已登入，但缺少 ${[...missingScopes, ...missingDraftScopes].join('、')} 權限，請重新授權`,
   };
 }
 
@@ -202,7 +315,13 @@ export async function requireValidTikTokToken(config) {
 }
 
 /**
- * 直接發布影片到 TikTok（Content Posting API，FILE_UPLOAD 單一 chunk）。
+ * 發布影片到 TikTok。
+ *
+ * mode='direct'：Content Posting API Direct Post（/video/init/），發布後由平台直接上架；
+ *               需要 video.publish，且未審核的 App 只允許發到私人帳號。
+ * mode='draft' ：Upload API（/inbox/video/init/），只把影片送進使用者的收件匣草稿，
+ *               需要 video.upload；未審核的 App 也能使用，由使用者在 App 內完成發布。
+ *
  * 回傳 publishId；實際處理狀態需再輪詢 fetchTikTokPublishStatus()。
  */
 export async function publishVideoToTikTok({
@@ -213,7 +332,10 @@ export async function publishVideoToTikTok({
   disableComment = false,
   disableDuet = false,
   disableStitch = false,
+  mode = 'direct',
 }) {
+  const uploadMode = mode === 'draft' ? 'draft' : 'direct';
+  assertTikTokScope(token, uploadMode);
   const stat = await fs.stat(filePath);
   if (!stat.isFile() || stat.size === 0) throw new Error('影片檔不存在或為空');
   const size = stat.size;
@@ -226,23 +348,27 @@ export async function publishVideoToTikTok({
   const chunkSize = size <= MAX_CHUNK ? size : PREFERRED_CHUNK;
   const totalChunks = Math.max(1, Math.ceil(size / chunkSize));
 
-  const initBody = {
-    post_info: {
-      title: String(title || '').slice(0, 2200),
-      privacy_level: safePrivacy,
-      disable_comment: Boolean(disableComment),
-      disable_duet: Boolean(disableDuet),
-      disable_stitch: Boolean(disableStitch),
-    },
-    source_info: {
-      source: 'FILE_UPLOAD',
-      video_size: size,
-      chunk_size: chunkSize,
-      total_chunk_count: totalChunks,
-    },
+  const sourceInfo = {
+    source: 'FILE_UPLOAD',
+    video_size: size,
+    chunk_size: chunkSize,
+    total_chunk_count: totalChunks,
   };
+  // 草稿模式沒有 post_info：標題、隱私、留言等都由使用者在 App 內設定。
+  const initBody = uploadMode === 'draft'
+    ? { source_info: sourceInfo }
+    : {
+      post_info: {
+        title: String(title || '').slice(0, 2200),
+        privacy_level: safePrivacy,
+        disable_comment: Boolean(disableComment),
+        disable_duet: Boolean(disableDuet),
+        disable_stitch: Boolean(disableStitch),
+      },
+      source_info: sourceInfo,
+    };
 
-  const initResponse = await fetch(VIDEO_INIT_URL, {
+  const initResponse = await fetch(uploadMode === 'draft' ? INBOX_INIT_URL : VIDEO_INIT_URL, {
     method: 'POST',
     headers: {
       ...authHeaders(token),
@@ -250,11 +376,14 @@ export async function publishVideoToTikTok({
     },
     body: JSON.stringify(initBody),
   });
-  const initPayload = await initResponse.json().catch(() => ({}));
-  const initData = initPayload?.data || {};
+  const initResult = await readTikTokResponse(initResponse);
+  const initData = initResult.payload?.data || {};
   if (!initResponse.ok || !initData.publish_id || !initData.upload_url) {
-    const detail = apiError(initPayload, initResponse.statusText);
-    throw new Error(`TikTok 發布初始化失敗：${detail}`);
+    throw tiktokFailure(
+      uploadMode === 'draft' ? 'TikTok 草稿初始化失敗' : 'TikTok 發布初始化失敗',
+      initResponse,
+      initResult,
+    );
   }
 
   const bytes = await fs.readFile(filePath);
@@ -272,20 +401,58 @@ export async function publishVideoToTikTok({
       body: chunk,
     });
     if (!uploadResponse.ok) {
-      const detail = await uploadResponse.text().catch(() => '');
-      throw new Error(`TikTok 影片上傳失敗（chunk ${index + 1}/${totalChunks}，HTTP ${uploadResponse.status}）：${(detail || uploadResponse.statusText).slice(0, 300)}`);
+      const detail = htmlToText(await uploadResponse.text().catch(() => '')).slice(0, 300);
+      throw new Error(`TikTok 影片上傳失敗（chunk ${index + 1}/${totalChunks}，HTTP ${uploadResponse.status}）${detail ? `：${detail}` : ''}`);
     }
   }
 
   return {
     publishId: initData.publish_id,
-    privacyLevel: safePrivacy,
+    mode: uploadMode,
+    privacyLevel: uploadMode === 'draft' ? null : safePrivacy,
     size,
     chunkCount: totalChunks,
   };
 }
 
-/** 查詢發布狀態：PROCESSING_UPLOAD / PROCESSING_DOWNLOAD / PUBLISH_COMPLETE / FAILED。 */
+/**
+ * 查詢創作者資訊（TikTok 規定 Direct Post 頁面要顯示帳號與可用的隱私選項）。
+ * 回傳 privacy_level_options、max_video_post_duration_sec、nickname 等。
+ */
+export async function fetchTikTokCreatorInfo(token) {
+  const response = await fetch(CREATOR_INFO_URL, {
+    method: 'POST',
+    headers: {
+      ...authHeaders(token),
+      'Content-Type': 'application/json; charset=UTF-8',
+    },
+    body: '{}',
+  });
+  const result = await readTikTokResponse(response);
+  if (!response.ok || (result.payload?.error?.code && result.payload.error.code !== 'ok')) {
+    throw tiktokFailure('查詢 TikTok 創作者資訊失敗', response, result);
+  }
+  const data = result.payload?.data || {};
+  const options = Array.isArray(data.privacy_level_options)
+    ? data.privacy_level_options.filter((item) => PRIVACY_LEVELS.has(item))
+    : [];
+  return {
+    username: data.creator_username || '',
+    nickname: data.creator_nickname || '',
+    avatarUrl: data.creator_avatar_url || '',
+    privacyLevelOptions: options,
+    maxVideoPostDurationSec: data.max_video_post_duration_sec ?? null,
+    commentDisabled: Boolean(data.comment_disabled),
+    duetDisabled: Boolean(data.duet_disabled),
+    stitchDisabled: Boolean(data.stitch_disabled),
+  };
+}
+
+/**
+ * 查詢發布狀態：
+ * PROCESSING_UPLOAD / PROCESSING_DOWNLOAD / SEND_TO_USER_INBOX / PUBLISH_COMPLETE / FAILED。
+ * 草稿模式會在 SEND_TO_USER_INBOX 停住，直到使用者在 App 內完成發布。
+ */
 export async function fetchTikTokPublishStatus(token, publishId) {
   const response = await fetch(PUBLISH_STATUS_URL, {
     method: 'POST',
@@ -295,14 +462,16 @@ export async function fetchTikTokPublishStatus(token, publishId) {
     },
     body: JSON.stringify({ publish_id: publishId }),
   });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(`查詢 TikTok 發布狀態失敗：${apiError(payload, response.statusText)}`);
+  const result = await readTikTokResponse(response);
+  if (!response.ok || (result.payload?.error?.code && result.payload.error.code !== 'ok')) {
+    throw tiktokFailure('查詢 TikTok 發布狀態失敗', response, result);
   }
-  const data = payload?.data || {};
+  const data = result.payload?.data || {};
+  const failReason = data.fail_reason || null;
   return {
     status: data.status || 'UNKNOWN',
-    failReason: data.fail_reason || null,
+    failReason,
+    failReasonText: failReason ? describeTikTokFailReason(failReason) : '',
     postIds: data.publicaly_available_post_id || data.publicly_available_post_id || [],
     uploadedBytes: data.uploaded_bytes ?? null,
   };

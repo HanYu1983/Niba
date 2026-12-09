@@ -282,6 +282,132 @@ async function main() {
     assert(tiktokStatus.ok === true && tiktokStatus.authenticated === false, '沒有 token 時 TikTok 狀態應為未登入');
     checks.push('TikTok metadata 與登入狀態');
 
+    // 12a-2. TikTok 上傳：未審核 App 的 Direct Post 限制要翻成中文解法；
+    //        草稿模式（收件匣）不需要審核，且必須打對端點、不帶 post_info。
+    const ttOutputDir = path.join(demoDir, 'output', 'story');
+    const ttVideoName = 'final_tiktok_test.mp4';
+    await fs.mkdir(ttOutputDir, { recursive: true });
+    await fs.writeFile(path.join(ttOutputDir, ttVideoName), 'fake-video-bytes', 'utf8');
+    const ttTokenPath = path.join(tempRoot, 'tiktok-token.json');
+    await fs.writeFile(ttTokenPath, JSON.stringify({
+      exchangedAt: new Date().toISOString(),
+      ok: true,
+      token: {
+        access_token: 'test-token',
+        expires_in: 7200,
+        refresh_token: 'test-refresh',
+        scope: 'user.info.basic,video.publish,video.upload',
+      },
+    }), 'utf8');
+
+    const realFetch = globalThis.fetch;
+    const ttCalls = [];
+    let ttDirectCalls = 0;
+    let ttDirectBody = null;
+    let ttInboxBody = null;
+    globalThis.fetch = async (url, init = {}) => {
+      const target = String(url);
+      if (target === 'https://open.tiktokapis.com/v2/post/publish/video/init/') {
+        ttDirectBody = JSON.parse(init.body);
+        ttDirectCalls += 1;
+        if (ttDirectCalls === 1) {
+          return new Response(JSON.stringify({
+            error: {
+              code: 'unaudited_client_can_only_post_to_private_accounts',
+              message: 'Unaudited clients can only post to a private account. Please review our Content Sharing Guidelines.',
+              log_id: 'log-unaudited',
+            },
+          }), { status: 403, headers: { 'content-type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({
+          error: {
+            code: 'privacy_level_option_mismatch',
+            message: 'privacy_level is not among the options',
+            log_id: 'log-privacy',
+          },
+        }), { status: 403, headers: { 'content-type': 'application/json' } });
+      }
+      if (target === 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/') {
+        ttInboxBody = JSON.parse(init.body);
+        ttCalls.push('inbox-init');
+        return new Response(JSON.stringify({
+          data: { publish_id: 'v_inbox_file~1', upload_url: 'https://upload.test/inbox' },
+          error: { code: 'ok', message: '', log_id: 'log-ok' },
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      if (target === 'https://upload.test/inbox') {
+        ttCalls.push(`put:${init.body.length}`);
+        return new Response('', { status: 201 });
+      }
+      if (target === 'https://open.tiktokapis.com/v2/post/publish/creator_info/query/') {
+        return new Response(JSON.stringify({
+          data: {
+            creator_username: 'tester',
+            creator_nickname: '測試帳號',
+            creator_avatar_url: '',
+            privacy_level_options: ['PUBLIC_TO_EVERYONE', 'SELF_ONLY'],
+            max_video_post_duration_sec: 600,
+          },
+          error: { code: 'ok', message: '', log_id: 'log-creator' },
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      if (target === 'https://open.tiktokapis.com/v2/post/publish/status/fetch/') {
+        return new Response(JSON.stringify({
+          data: { status: 'FAILED', fail_reason: 'spam_risk_too_many_posts', publicaly_available_post_id: [] },
+          error: { code: 'ok', message: '', log_id: 'log-status' },
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return realFetch(url, init);
+    };
+
+    const postTikTok = async (body) => {
+      const response = await realFetch(`${base}/api/tiktok/upload`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ projectKey: 'demo/story.json', videoFile: ttVideoName, ...body }),
+      });
+      return { status: response.status, body: await response.json().catch(() => ({})) };
+    };
+
+    try {
+      // Direct Post 碰到未審核限制時，後端會自動改存草稿（字幕已燒好，不必重來）。
+      const direct = await postTikTok({ mode: 'direct', title: 'x', privacy: 'SELF_ONLY' });
+      assert(direct.status === 200 && direct.body.ok === true, `未審核 Direct Post 應自動改存草稿，實際：${JSON.stringify(direct.body)}`);
+      assert(direct.body.mode === 'draft' && direct.body.fallbackFromDirect === true, '應標記 fallbackFromDirect 並回報 draft 模式');
+      assert(direct.body.directError.includes('unaudited_client_can_only_post_to_private_accounts'), '應保留 Direct Post 的錯誤碼供顯示');
+      assert(ttDirectBody?.post_info?.privacy_level === 'SELF_ONLY', 'Direct Post 應帶 post_info');
+
+      // 其他錯誤（例如隱私選項不符）不應自動改草稿，要回中文解法。
+      const rejected = await postTikTok({ mode: 'direct', title: 'x', privacy: 'SELF_ONLY' });
+      assert(rejected.status === 400, `隱私選項不符應回 400，實際 ${rejected.status}`);
+      assert(rejected.body.error.includes('privacy_level_option_mismatch'), '錯誤應包含 TikTok 錯誤碼');
+      assert(rejected.body.error.includes('建議'), '錯誤應附中文建議');
+      assert(rejected.body.error.includes('log-privacy'), '錯誤應包含 log_id');
+
+      const draft = await postTikTok({ mode: 'draft' });
+      assert(draft.status === 200 && draft.body.ok === true, `草稿模式應成功，實際：${JSON.stringify(draft.body)}`);
+      assert(draft.body.mode === 'draft' && draft.body.publishId === 'v_inbox_file~1', '草稿模式應回傳 inbox publish_id');
+      assert(ttInboxBody && !('post_info' in ttInboxBody), '草稿模式不應帶 post_info');
+      assert(ttInboxBody.source_info.source === 'FILE_UPLOAD', '草稿模式應使用檔案上傳');
+      assert(ttCalls.some((call) => call.startsWith('put:')), '草稿模式應實際上傳影片位元組');
+      assert(ttCalls.filter((call) => call === 'inbox-init').length === 2, '自動退回與手動草稿應各初始化一次');
+
+      const statusPayload = await (await realFetch(`${base}/api/tiktok/publish-status?publishId=v_inbox_file~1`)).json();
+      assert(statusPayload.status === 'FAILED', '狀態查詢應回傳 FAILED');
+      assert(statusPayload.failReasonText.includes('上限'), 'fail_reason 應翻成中文說明');
+
+      const creator = await (await realFetch(`${base}/api/tiktok/creator-info`)).json();
+      assert(creator.ok === true && creator.nickname === '測試帳號', '應回傳創作者暱稱');
+      assert(creator.privacyLevelOptions.length === 2, `隱私選項應取自 creator_info，實際：${JSON.stringify(creator.privacyLevelOptions)}`);
+      assert(creator.maxVideoPostDurationSec === 600, '應回傳最長影片秒數');
+      checks.push('TikTok 未審核錯誤說明與草稿模式上傳');
+      checks.push('TikTok creator_info 隱私選項');
+    } finally {
+      globalThis.fetch = realFetch;
+      await fs.rm(ttTokenPath, { force: true });
+      await fs.rm(path.join(ttOutputDir, ttVideoName), { force: true });
+    }
+
     // 12b. 清空 metadata 後，autoSelectLatest 應把既有檔案補選為最新版本
     await fs.rm(metadataPath, { force: true });
     const autoSelected = (await queryOk(`mutation($k: ID!) {

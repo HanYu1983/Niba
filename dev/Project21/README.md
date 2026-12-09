@@ -218,10 +218,12 @@ node workspace/tools/download_videos_from_json.mjs --jobs .\test_story9\output\s
 
 node workspace/tools/concat_videos_from_report.mjs .\test_story9\output\symbiosis_island_stage2\video\render_jobs.json
 
-node workspace/tools/burn_subtitles_into_video.mjs --video .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.mp4 --srt .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.zh-Hant.srt --out .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.subtitled.mp4
-
 
 node workspace/tools/generate_refs_from_json_tela.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\refs
 
 node workspace/tools/generate_videos_from_json_tela.mjs --json .\test_story9\symbiosis_island_stage2.json --output .\test_story9\output\symbiosis_island_stage2\video --mode r2v --seed 101 --id shot_12
+```
+
+```
+node workspace/tools/burn_subtitles_into_video.mjs --video .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.mp4 --srt .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.zh-Hant.srt --out .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.subtitled.mp4
 ```
