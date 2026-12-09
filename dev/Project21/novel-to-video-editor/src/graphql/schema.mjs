@@ -104,6 +104,33 @@ export const typeDefs = /* GraphQL */ `
     message: String
   }
 
+  "app-metadata.json 中標記為已完成的專案。"
+  type CompletedProjectEntry {
+    "格式：<子資料夾名稱>/<檔名>.json"
+    key: ID!
+    folderName: String
+    fileName: String
+    "專案檔目前是否仍存在（檔案被刪除後仍可取消標記）。"
+    exists: Boolean!
+    refCount: Int
+    shotCount: Int
+  }
+
+  "整個 app 共用的 metadata（app-metadata.json）。"
+  type AppMetadata {
+    "app-metadata.json 的實際路徑。"
+    path: String!
+    "已標記完成的專案；這些專案不會出現在 projects 列表。"
+    completedProjects: [CompletedProjectEntry!]!
+  }
+
+  type CompletedResult {
+    success: Boolean!
+    projectKey: ID!
+    isCompleted: Boolean!
+    message: String
+  }
+
   type ProjectDetail {
     key: ID!
     data: ProjectData!
@@ -298,8 +325,11 @@ export const typeDefs = /* GraphQL */ `
   }
 
   type Query {
-    "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）。"
+    "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）；已標記完成的專案不會出現。"
     projects: [ProjectSummary!]!
+
+    "讀取 app-metadata.json 與其中已完成的專案清單。"
+    appMetadata: AppMetadata!
 
     "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。"
     project(key: ID!): ProjectDetail
@@ -317,6 +347,9 @@ export const typeDefs = /* GraphQL */ `
   type Mutation {
     "設定專案為我的最愛；寫入 editor-state.json，不影響劇本與其 metadata。"
     setProjectFavorite(projectKey: ID!, favorite: Boolean!): FavoriteResult!
+
+    "標記／取消標記專案為已完成；寫入 app-metadata.json，標記後不會出現在 projects 列表。"
+    setProjectCompleted(projectKey: ID!, completed: Boolean!): CompletedResult!
 
     "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
     generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!

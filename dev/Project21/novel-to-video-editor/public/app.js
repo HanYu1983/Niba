@@ -11,6 +11,10 @@ const state = {
   projects: [],
   key: null,
   project: null,
+  /** 'project' | 'completed'：completed 是 app-metadata.json 的管理頁。 */
+  view: 'project',
+  /** app-metadata.json：{ path, completedProjects: [{ key, exists, refCount, shotCount }] } */
+  appMetadata: { path: '', completedProjects: [] },
   merge: null,
   busy: new Set(),
   search: '',
@@ -49,10 +53,12 @@ const state = {
 };
 
 const projectView = document.getElementById('project-view');
+const completedView = document.getElementById('completed-view');
 const projectList = document.getElementById('project-list');
 const emptyView = document.getElementById('empty');
 const searchInput = document.getElementById('search');
 const toastEl = document.getElementById('toast');
+const completedCountEl = document.getElementById('completed-count');
 
 let toastTimer = null;
 let suppressHash = false;
@@ -63,10 +69,12 @@ function parseRoute() {
   const params = new URLSearchParams(raw);
   const project = params.get('project') || '';
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : DEFAULT_TAB;
-  return { project, tab };
+  const view = params.get('view') === 'completed' ? 'completed' : 'project';
+  return { project, tab, view };
 }
 
-function buildHash({ project = state.key || '', tab = state.tab || DEFAULT_TAB } = {}) {
+function buildHash({ project = state.key || '', tab = state.tab || DEFAULT_TAB, view = state.view || 'project' } = {}) {
+  if (view === 'completed') return '#view=completed';
   const params = new URLSearchParams();
   if (project) params.set('project', project);
   const safeTab = TABS.includes(tab) ? tab : DEFAULT_TAB;
@@ -88,9 +96,13 @@ function syncHash(next = {}, { replace = false } = {}) {
 }
 
 function navigate(next = {}, options = {}) {
+  const view = next.view !== undefined
+    ? next.view
+    : (next.project !== undefined ? 'project' : state.view);
   return syncHash({
     project: next.project !== undefined ? next.project : state.key,
     tab: next.tab !== undefined ? next.tab : state.tab,
+    view,
   }, options);
 }
 
@@ -122,6 +134,23 @@ const M_SET_FAVORITE = `
   mutation SetFavorite($projectKey: ID!, $favorite: Boolean!) {
     setProjectFavorite(projectKey: $projectKey, favorite: $favorite) {
       success projectKey isFavorite message
+    }
+  }
+`;
+
+const Q_APP_METADATA = `
+  query AppMetadata {
+    appMetadata {
+      path
+      completedProjects { key folderName fileName exists refCount shotCount }
+    }
+  }
+`;
+
+const M_SET_COMPLETED = `
+  mutation SetCompleted($projectKey: ID!, $completed: Boolean!) {
+    setProjectCompleted(projectKey: $projectKey, completed: $completed) {
+      success projectKey isCompleted message
     }
   }
 `;
@@ -1080,14 +1109,19 @@ function renderTikTokPanel() {
 function renderProjectList() {
   const query = state.search.trim().toLowerCase();
   const items = state.projects.filter((project) => project.key.toLowerCase().includes(query));
+  const completedTotal = state.appMetadata?.completedProjects?.length || 0;
 
   if (!items.length) {
-    projectList.innerHTML = `<div class="sidebar-hint">${state.projects.length ? '沒有符合搜尋的專案。' : '沒有找到符合格式的專案。請確認 rootDir 第一層子資料夾中有 references / shots 劇本 JSON。'}</div>`;
+    let hint;
+    if (state.projects.length) hint = '沒有符合搜尋的專案。';
+    else if (completedTotal) hint = `所有專案都已標記為已完成（${completedTotal} 個），可從上方「已完成專案」頁面取消標記。`;
+    else hint = '沒有找到符合格式的專案。請確認 rootDir 第一層子資料夾中有 references / shots 劇本 JSON。';
+    projectList.innerHTML = `<div class="sidebar-hint">${hint}</div>`;
     return;
   }
 
   projectList.innerHTML = items.map((project) => `
-    <div class="project-item ${project.key === state.key ? 'active' : ''}" data-key="${esc(project.key)}" role="button" tabindex="0">
+    <div class="project-item ${project.key === state.key && state.view === 'project' ? 'active' : ''}" data-key="${esc(project.key)}" role="button" tabindex="0">
       <span class="project-main">
         <span class="project-key">${esc(project.key)}</span>
         <span class="project-sub">
@@ -1095,10 +1129,28 @@ function renderProjectList() {
           <span>${project.shotCount} 分鏡</span>
         </span>
       </span>
+      <button type="button" class="done-btn" data-action="complete-project" data-key="${esc(project.key)}"
+        title="標記為已完成（會從左側列表移除）" aria-label="標記為已完成">✓</button>
       <button type="button" class="fav-btn ${project.isFavorite ? 'on' : ''}" data-action="toggle-favorite" data-key="${esc(project.key)}"
         title="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}" aria-label="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}">${project.isFavorite ? '★' : '☆'}</button>
     </div>
   `).join('');
+}
+
+function updateCompletedCount() {
+  const total = state.appMetadata?.completedProjects?.length || 0;
+  if (completedCountEl) completedCountEl.textContent = String(total);
+}
+
+async function loadAppMetadata() {
+  try {
+    const data = await gql(Q_APP_METADATA);
+    state.appMetadata = data.appMetadata || { path: '', completedProjects: [] };
+  } catch (error) {
+    state.appMetadata = { path: '', completedProjects: [], error: error.message };
+  }
+  updateCompletedCount();
+  return state.appMetadata;
 }
 
 async function toggleFavorite(key) {
@@ -1111,6 +1163,123 @@ async function toggleFavorite(key) {
   } catch (error) {
     showToast(error.message, 'error');
   }
+}
+
+/**
+ * 從左側列表把專案標記為已完成：先跳確認框，確定後寫入 app-metadata.json。
+ * 被標記的專案會立刻從列表消失；若它正好是開啟中的專案，會自動切到其他專案。
+ */
+async function completeProject(key) {
+  const confirmed = window.confirm(
+    `將「${key}」標記為已完成？\n\n標記後會從左側專案列表移除，可在「已完成專案」頁面取消標記。`,
+  );
+  if (!confirmed) return;
+
+  try {
+    const data = await gql(M_SET_COMPLETED, { projectKey: key, completed: true });
+    showToast(data.setProjectCompleted.message || '已標記為已完成', 'ok');
+    await Promise.all([loadProjects(), loadAppMetadata()]);
+
+    if (state.view === 'completed') {
+      renderCompletedView();
+      return;
+    }
+    if (state.key !== key) {
+      renderProjectList();
+      return;
+    }
+
+    // 目前開啟的專案被標記完成：改開第一個還在列表中的專案。
+    const next = state.projects[0]?.key;
+    state.key = null;
+    state.project = null;
+    localStorage.removeItem('nve.projectKey');
+    if (next) {
+      navigate({ project: next, tab: state.tab, view: 'project' });
+    } else {
+      navigate({ view: 'project' }, { replace: true });
+      state.view = 'project';
+      renderProjectList();
+      renderEmptyState('沒有可用專案', '所有專案都已標記為已完成，可從「已完成專案」頁面取消標記。');
+    }
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
+/** 管理頁取消標記：確認後寫回 app-metadata.json，專案會重新出現在左側列表。 */
+async function uncompleteProject(key) {
+  const confirmed = window.confirm(`取消「${key}」的已完成標記？\n\n取消後會重新出現在左側專案列表。`);
+  if (!confirmed) return;
+
+  try {
+    const data = await gql(M_SET_COMPLETED, { projectKey: key, completed: false });
+    showToast(data.setProjectCompleted.message || '已取消標記', 'ok');
+    await Promise.all([loadProjects(), loadAppMetadata()]);
+    renderCompletedView();
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
+function renderCompletedView() {
+  state.view = 'completed';
+  emptyView.classList.add('hidden');
+  projectView.classList.add('hidden');
+  completedView.classList.remove('hidden');
+
+  const entries = state.appMetadata?.completedProjects || [];
+  const pathLabel = state.appMetadata?.path || 'app-metadata.json';
+  const errorBanner = state.appMetadata?.error
+    ? `<div class="empty-note">讀取 app metadata 失敗：${esc(state.appMetadata.error)}</div>`
+    : '';
+
+  const rows = entries.map((entry) => `
+    <div class="completed-row">
+      <div class="completed-main">
+        <span class="project-key">${esc(entry.key)}</span>
+        <span class="project-sub">
+          <span class="status-tag ${entry.exists ? 'ok' : 'warn'}">${entry.exists ? '檔案存在' : '檔案不存在'}</span>
+          ${Number.isInteger(entry.refCount) ? `<span>${entry.refCount} 參考圖</span>` : ''}
+          ${Number.isInteger(entry.shotCount) ? `<span>${entry.shotCount} 分鏡</span>` : ''}
+        </span>
+      </div>
+      <div class="completed-actions">
+        ${entry.exists ? `<button type="button" class="btn ghost mini" data-action="open-completed-project" data-key="${esc(entry.key)}">開啟</button>` : ''}
+        <button type="button" class="btn ghost mini danger" data-action="uncomplete-project" data-key="${esc(entry.key)}">取消標記</button>
+      </div>
+    </div>
+  `).join('');
+
+  completedView.innerHTML = `
+    <header class="project-header">
+      <div>
+        <div class="crumb">App metadata</div>
+        <h2>已完成專案</h2>
+        <div class="meta-row">
+          <span class="pill">${entries.length} 個已完成</span>
+          <span class="pill path-pill" title="${esc(pathLabel)}">${esc(pathLabel)}</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn ghost" data-action="reload-completed">重新載入</button>
+        <button type="button" class="btn ghost" data-action="close-completed">回專案</button>
+      </div>
+    </header>
+
+    ${errorBanner}
+
+    <section class="section">
+      <div class="section-head">
+        <h3>已標記完成</h3>
+        <span class="count">${entries.length}</span>
+        <span class="hint">清單存於 app-metadata.json；這裡取消標記後，專案會重新出現在左側列表</span>
+      </div>
+      ${entries.length
+        ? `<div class="completed-list">${rows}</div>`
+        : '<div class="empty-note">目前沒有已完成的專案。可從左側專案列表的 ✓ 按鈕標記。</div>'}
+    </section>
+  `;
 }
 
 async function loadProjects() {
@@ -1146,6 +1315,7 @@ async function loadHealth() {
 function renderEmptyState(title, message) {
   emptyView.classList.remove('hidden');
   projectView.classList.add('hidden');
+  completedView.classList.add('hidden');
   emptyView.innerHTML = `
     <div class="empty-art">◫</div>
     <h2>${esc(title)}</h2>
@@ -1416,12 +1586,14 @@ function renderJsonTab() {
 }
 
 function renderProject() {
+  if (state.view === 'completed') return;
   if (!state.project) {
     renderEmptyState('選擇一個專案', '左側會列出 rootDir 第一層子資料夾中，符合 references / shots 格式的劇本 JSON。');
     return;
   }
 
   emptyView.classList.add('hidden');
+  completedView.classList.add('hidden');
   projectView.classList.remove('hidden');
 
   const { key, data, assets } = state.project;
@@ -1529,11 +1701,13 @@ async function openProject(key, { syncRoute = true, force = false } = {}) {
 async function loadProject(key) {
   const token = ++routeToken;
   state.key = key;
+  state.view = 'project';
   localStorage.setItem('nve.projectKey', key);
   resetProjectViewState();
   renderProjectList();
 
   emptyView.classList.add('hidden');
+  completedView.classList.add('hidden');
   projectView.classList.remove('hidden');
   projectView.innerHTML = '<div class="loading">載入專案…</div>';
 
@@ -2427,9 +2601,15 @@ projectList.addEventListener('click', (event) => {
     toggleFavorite(fav.dataset.key);
     return;
   }
+  const done = event.target.closest('[data-action="complete-project"]');
+  if (done) {
+    event.stopPropagation();
+    completeProject(done.dataset.key);
+    return;
+  }
   const item = event.target.closest('.project-item');
   if (!item) return;
-  navigate({ project: item.dataset.key, tab: state.tab });
+  navigate({ project: item.dataset.key, tab: state.tab, view: 'project' });
 });
 
 projectList.addEventListener('keydown', (event) => {
@@ -2438,7 +2618,33 @@ projectList.addEventListener('keydown', (event) => {
   const item = event.target.closest('.project-item');
   if (!item) return;
   event.preventDefault();
-  navigate({ project: item.dataset.key, tab: state.tab });
+  navigate({ project: item.dataset.key, tab: state.tab, view: 'project' });
+});
+
+completedView.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const action = button.dataset.action;
+  const key = button.dataset.key;
+
+  if (action === 'uncomplete-project') uncompleteProject(key);
+  else if (action === 'open-completed-project') navigate({ project: key, tab: 'shots', view: 'project' });
+  else if (action === 'reload-completed') {
+    loadAppMetadata()
+      .then(() => renderCompletedView())
+      .catch((error) => showToast(error.message, 'error'));
+  } else if (action === 'close-completed') {
+    const next = state.key && state.projects.some((project) => project.key === state.key)
+      ? state.key
+      : state.projects[0]?.key;
+    if (next) navigate({ project: next, tab: state.tab, view: 'project' });
+    else {
+      navigate({ view: 'project' }, { replace: true });
+      state.view = 'project';
+      renderProjectList();
+      renderEmptyState('選擇一個專案', '目前沒有進行中的專案；可從「已完成專案」頁面取消標記。');
+    }
+  }
 });
 
 projectView.addEventListener('click', (event) => {
@@ -2543,13 +2749,25 @@ searchInput.addEventListener('input', () => {
 document.getElementById('google-login').addEventListener('click', loginGoogle);
 document.getElementById('google-logout').addEventListener('click', logoutGoogle);
 
+document.getElementById('open-completed').addEventListener('click', () => {
+  if (state.view === 'completed') {
+    renderCompletedView();
+    return;
+  }
+  navigate({ view: 'completed' });
+});
+
 document.getElementById('refresh-projects').addEventListener('click', async () => {
-  const projects = await loadProjects();
+  const [projects] = await Promise.all([loadProjects(), loadAppMetadata()]);
+  if (state.view === 'completed') {
+    renderCompletedView();
+    return;
+  }
   if (state.key && !projects.some((project) => project.key === state.key)) {
     state.key = null;
     state.project = null;
     localStorage.removeItem('nve.projectKey');
-    renderEmptyState('選擇一個專案', '目前的專案已不存在，請從左側重新選擇。');
+    renderEmptyState('選擇一個專案', '目前的專案已不存在或已標記為完成，請從左側重新選擇。');
   }
 });
 
@@ -2566,6 +2784,18 @@ async function applyRoute({ initial = false } = {}) {
   const route = parseRoute();
   const nextTab = TABS.includes(route.tab) ? route.tab : DEFAULT_TAB;
   const nextKey = route.project || '';
+
+  // app-metadata.json 管理頁：不需要專案，直接渲染清單。
+  if (route.view === 'completed') {
+    state.view = 'completed';
+    state.tab = nextTab;
+    renderProjectList();
+    await loadAppMetadata();
+    renderCompletedView();
+    return;
+  }
+
+  state.view = 'project';
 
   // If hash is missing project on first load, fallback to localStorage / first project.
   if (initial && !nextKey) {
@@ -2596,11 +2826,22 @@ async function applyRoute({ initial = false } = {}) {
 
   const known = state.projects.some((project) => project.key === nextKey);
   if (!known) {
+    const completedEntry = (state.appMetadata?.completedProjects || []).find((entry) => entry.key === nextKey);
+    // 管理頁的「開啟」：已完成的專案仍可直接載入，只是不會出現在左側列表。
+    if (completedEntry?.exists) {
+      await loadProject(nextKey);
+      showToast('此專案已標記為完成；取消標記後才會回到左側列表。');
+      return;
+    }
     state.key = nextKey;
     state.project = null;
     state.tab = nextTab;
     renderProjectList();
-    renderEmptyState('找不到專案', `路由指定的專案不存在：${nextKey}`);
+    if (completedEntry) {
+      renderEmptyState('專案已標記為完成', '這個專案已標記為已完成，不會出現在左側列表；可在「已完成專案」頁面取消標記後再開啟。');
+    } else {
+      renderEmptyState('找不到專案', `路由指定的專案不存在：${nextKey}`);
+    }
     return;
   }
 
@@ -2632,6 +2873,6 @@ window.addEventListener('hashchange', () => {
 
 (async function init() {
   await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus()]);
-  await loadProjects();
+  await Promise.all([loadProjects(), loadAppMetadata()]);
   await applyRoute({ initial: true });
 })();

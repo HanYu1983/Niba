@@ -22,6 +22,11 @@
         <button id="refresh-projects" class="icon-btn" title="重新掃描專案" aria-label="重新掃描專案">↻</button>
       </div>
 
+      <button id="open-completed" class="completed-entry" type="button" title="管理 app-metadata.json 中已完成的專案">
+        <span>已完成專案</span>
+        <span id="completed-count" class="completed-count">0</span>
+      </button>
+
       <div id="project-list" class="project-list">
         <div class="sidebar-hint">載入專案中…</div>
       </div>
@@ -45,6 +50,8 @@
       </div>
 
       <div id="project-view" class="project-view hidden"></div>
+
+      <div id="completed-view" class="project-view hidden"></div>
     </main>
   </div>
 

@@ -54,6 +54,7 @@ async function main() {
   await fs.mkdir(zetaDir, { recursive: true });
   await fs.writeFile(path.join(zetaDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
   const editorStatePath = path.join(tempRoot, 'editor-state.json');
+  const appMetadataPath = path.join(tempRoot, 'app-metadata.json');
   const googleTokenPath = path.join(tempRoot, 'google-token.json');
 
   let instance;
@@ -66,6 +67,7 @@ async function main() {
         port: 0,
         useMock: true,
         editorStatePath,
+        appMetadataPath,
         auth: { tokenPath: googleTokenPath },
         tiktok: {
           clientSecretPath: path.join(tempRoot, 'tiktok_client_secret.json'),
@@ -151,6 +153,50 @@ async function main() {
     assert(badFavoriteKey.includes('不合法') || badFavoriteKey.includes('格式'),
       `無效 key 應被拒絕，實際：${badFavoriteKey}`);
     checks.push('我的最愛拒絕無效 projectKey');
+
+    // 1c. app-metadata.json：已完成的專案不出現在 projects，可從管理頁取消標記
+    const M_COMPLETED = `mutation($k: ID!, $c: Boolean!) {
+      setProjectCompleted(projectKey: $k, completed: $c) {
+        success projectKey isCompleted message
+      }
+    }`;
+    const Q_APP_METADATA = `query {
+      appMetadata { path completedProjects { key folderName fileName exists refCount shotCount } }
+    }`;
+
+    const completedOn = (await queryOk(M_COMPLETED, { k: 'zeta/story.json', c: true })).setProjectCompleted;
+    assert(completedOn.success && completedOn.isCompleted, '標記完成應回傳 isCompleted=true');
+    let completedList = (await queryOk(Q_PROJECTS)).projects;
+    assert(!completedList.some((item) => item.key === 'zeta/story.json'), '已完成的專案不應出現在 projects 列表');
+
+    const appMeta = (await queryOk(Q_APP_METADATA)).appMetadata;
+    assert(appMeta.path === appMetadataPath, `appMetadata.path 應為 ${appMetadataPath}，實際 ${appMeta.path}`);
+    assert(appMeta.completedProjects.length === 1, `已完成清單應有 1 筆，實際 ${JSON.stringify(appMeta.completedProjects)}`);
+    const completedEntry = appMeta.completedProjects[0];
+    assert(completedEntry.key === 'zeta/story.json' && completedEntry.exists === true,
+      `已完成清單應標示檔案存在，實際 ${JSON.stringify(completedEntry)}`);
+    assert(completedEntry.refCount === 2 && completedEntry.shotCount === 3,
+      `已完成清單應帶 refCount/shotCount，實際 ${JSON.stringify(completedEntry)}`);
+
+    const savedAppMeta = JSON.parse(await fs.readFile(appMetadataPath, 'utf8'));
+    assert(savedAppMeta.completedProjects.includes('zeta/story.json'),
+      `app-metadata.json 應記錄已完成 key，實際：${JSON.stringify(savedAppMeta)}`);
+    const zetaStoryAfterCompleted = await fs.readFile(path.join(zetaDir, 'story.json'), 'utf8');
+    assert(!zetaStoryAfterCompleted.includes('completed'), '已完成標記不應寫入劇本 JSON');
+
+    const completedAgain = (await queryOk(M_COMPLETED, { k: 'zeta/story.json', c: true })).setProjectCompleted;
+    assert(completedAgain.message.includes('原本'), '重複標記完成不應產生變化');
+
+    const badCompletedKey = await mutationError(M_COMPLETED, { k: '../escape.json', c: true });
+    assert(badCompletedKey.includes('不合法') || badCompletedKey.includes('格式'),
+      `已完成標記應拒絕無效 projectKey，實際：${badCompletedKey}`);
+
+    const completedOff = (await queryOk(M_COMPLETED, { k: 'zeta/story.json', c: false })).setProjectCompleted;
+    assert(completedOff.isCompleted === false, '取消完成標記應回傳 isCompleted=false');
+    completedList = (await queryOk(Q_PROJECTS)).projects;
+    assert(completedList.some((item) => item.key === 'zeta/story.json'), '取消標記後專案應重新出現在列表');
+    assert((await queryOk(Q_APP_METADATA)).appMetadata.completedProjects.length === 0, '取消後 app-metadata 應清空清單');
+    checks.push('app-metadata 已完成專案過濾與取消標記');
 
     // 2. 專案初始狀態
     let detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
@@ -576,6 +622,23 @@ async function main() {
       '不可用 .upload-panel 查詢 YouTube 面板，會誤抓字幕燒錄面板',
     );
     checks.push('YouTube 上傳面板查詢限定 .youtube-panel');
+    // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
+    const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
+    assert(completedDocMatch && completedDocMatch[1].includes('$completed'),
+      '前端 M_SET_COMPLETED 必須宣告 $completed，否則標記不會生效');
+    const frontCompleted = (await queryOk(completedDocMatch[1], {
+      projectKey: 'zeta/story.json',
+      completed: true,
+    })).setProjectCompleted;
+    assert(frontCompleted.isCompleted === true, '前端已完成 document 應可標記專案');
+    await queryOk(completedDocMatch[1], { projectKey: 'zeta/story.json', completed: false });
+    assert(/data-action="complete-project"/.test(appJsText), '左側列表應有標記完成的按鈕');
+    assert(appJsText.includes('renderCompletedView') && appJsText.includes('uncompleteProject'),
+      '前端應有 app-metadata 管理頁與取消標記功能');
+    const indexHtmlText = await (await fetch(`${base}/`)).text();
+    assert(indexHtmlText.includes('id="completed-view"') && indexHtmlText.includes('id="open-completed"'),
+      '首頁應有已完成專案管理頁與入口按鈕');
+    checks.push('已完成專案管理頁與標記按鈕');
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');
@@ -585,7 +648,8 @@ async function main() {
       rootDir: tempRoot,
       port: 0,
       useMock: false,
-      // 避免測試讀到使用者真實的 tiktok-token.json。
+      // 避免測試讀到使用者真實的 tiktok-token.json / app-metadata.json。
+      appMetadataPath,
       tiktok: { tokenPath: ttTokenPath, clientSecretPath: path.join(tempRoot, 'tiktok_client_secret.json') },
     }, { quiet: true });
     try {

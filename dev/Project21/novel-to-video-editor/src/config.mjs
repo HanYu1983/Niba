@@ -13,6 +13,8 @@ const DEFAULTS = {
   outputDirName: 'output',
   // 編輯器全域狀態（我的最愛等）預設放在 editor 套件目錄，不進專案資料夾。
   editorStatePath: 'editor-state.json',
+  // 整個 app 共用的 metadata（已完成的專案清單）也放在套件目錄。
+  appMetadataPath: 'app-metadata.json',
   auth: {
     clientSecretPath: 'client_secret_36532962877-scnnag8ah7fk13j13ui19j7hngm0cqkk.apps.googleusercontent.com.json',
     tokenPath: 'google-token.json',
@@ -175,6 +177,7 @@ export async function loadConfig(overrides = {}) {
     throw new Error(`config.outputDirName 不是合法資料夾名稱：${outputDirName}`);
   }
   const editorStatePath = path.resolve(packageRoot, String(merged.editorStatePath || DEFAULTS.editorStatePath));
+  const appMetadataPath = path.resolve(packageRoot, String(merged.appMetadataPath || DEFAULTS.appMetadataPath));
 
   const authSetting = merged.auth || {};
   const clientSecretPath = path.resolve(packageRoot, String(authSetting.clientSecretPath || DEFAULTS.auth.clientSecretPath));
@@ -216,6 +219,7 @@ export async function loadConfig(overrides = {}) {
     useMock: asBoolean(process.env.NVE_USE_MOCK, asBoolean(merged.useMock, true)),
     outputDirName,
     editorStatePath,
+    appMetadataPath,
     auth: Object.freeze({
       clientSecretPath,
       tokenPath: googleTokenPath,
@@ -248,6 +252,8 @@ export async function loadConfig(overrides = {}) {
         force: asBoolean(merged.generation.video.force, DEFAULTS.generation.video.force),
         submitTimeoutSec: Number(merged.generation.video.submitTimeoutSec) || DEFAULTS.generation.video.submitTimeoutSec,
         downloadTimeoutSec: Number(merged.generation.video.downloadTimeoutSec) || DEFAULTS.generation.video.downloadTimeoutSec,
+        downloadPollSec: Number(merged.generation.video.downloadPollSec) || DEFAULTS.generation.video.downloadPollSec,
+        staleJobHours: Number(merged.generation.video.staleJobHours) || DEFAULTS.generation.video.staleJobHours,
       }),
       durations: Object.freeze({
         rate: Number(merged.generation.durations.rate) || DEFAULTS.generation.durations.rate,

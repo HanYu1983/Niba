@@ -7,6 +7,10 @@ Thumbs.db
 editor-state.json
 editor-state.json.corrupt-*.bak
 
+# 整個 app 共用的 metadata（已完成專案清單）
+app-metadata.json
+app-metadata.json.corrupt-*.bak
+
 # Google OAuth access token（含 client_secret 相關憑證）
 google-token.json
 google-token.json.corrupt-*.bak

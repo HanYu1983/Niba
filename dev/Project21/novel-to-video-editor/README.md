@@ -2,7 +2,7 @@
 
 依照 `doc/v1.md`、`doc/v2.md`、`doc/v3.md` 的最終架構實作：
 
-- **GraphQL API**：專案列表（我的最愛優先）／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
+- **GraphQL API**：專案列表（我的最愛優先、已完成隱藏）／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
 - **Google / YouTube**：本機 OAuth 登入狀態、一點登入、合併成果物挑檔與字幕、標題簡介編輯、直接上傳 YouTube（見「Google 登入與 YouTube 上傳」）。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
@@ -81,6 +81,7 @@ npm test
 | `useMock` | `true` 時使用 Mock 生成；`false`（目前設定）時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
 | `editorStatePath` | 選填。編輯器全域狀態（我的最愛）檔案路徑，預設 `editor-state.json`（相對於 editor 套件目錄）。 |
+| `appMetadataPath` | 選填。整個 app 共用的 metadata（已完成專案清單）路徑，預設 `app-metadata.json`（相對於 editor 套件目錄）。 |
 | `auth.*` | 選填。`clientSecretPath`（預設讀取專案內的 `client_secret_*.json`）、`tokenPath`（預設 `google-token.json`）、`redirectUri`（OAuth callback）、`scopes`（YouTube 權限範圍）。 |
 | `tiktok.*` | 選填。`clientSecretPath`（預設 `tiktok_client_secret.json`）、`tokenPath`（預設 `tiktok-token.json`）。兩者預設都在套件目錄且已 gitignore。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
@@ -212,6 +213,25 @@ test_story9/
 - 對應 UI：左側專案列表每項右側的 ☆／★。點星標只切換最愛，不會開啟專案；點項目本體才開啟。
 - 寫入使用原子寫入；檔案不存在視為空狀態，內容損毀會先備份成 `.corrupt-*.bak`。失效的 key 不會被自動清除，專案搬回來後仍保留收藏。
 - `setProjectFavorite(projectKey, favorite)` 會驗證 `projectKey` 格式（但不要求專案檔目前存在），重複設定同一狀態不會改檔。
+
+### 已完成專案（app-metadata.json）
+
+「已完成」是整個 app 共用的清單，**不寫進劇本 JSON，也不寫進 `<劇本>.metadata.json`**：
+
+```json
+{
+  "version": 1,
+  "completedProjects": ["test_story5/story.json"]
+}
+```
+
+- 預設檔案：`novel-to-video-editor/app-metadata.json`，可用 `config.appMetadataPath` 改路徑（絕對路徑或相對 `packageRoot`）。已加入 `.gitignore`。
+- `projects` 查詢會**排除**清單中的專案，因此它們不會出現在左側列表；`project(key)` 仍可依 key 直接讀取。
+- 對應 UI：
+  - 左側每個專案右側的 ✓ 按鈕：先跳確認框，確定後寫入 `app-metadata.json` 並從列表移除。
+  - 左側上方「已完成專案」按鈕：開啟管理頁，列出所有已完成 key、檔案是否存在與 ref／shot 數量，可「取消標記」讓專案回到列表，或直接「開啟」仍在的專案。
+- `setProjectCompleted(projectKey, completed)` 只驗證 key 格式，不要求檔案存在；因此專案被刪除後仍可在管理頁取消標記。重複設定同一狀態不會改檔。
+- 與我的最愛相同：原子寫入、檔案不存在視為空清單、內容損毀先備份為 `.corrupt-*.bak`。
 
 ### Google 登入與 YouTube 上傳
 
@@ -361,6 +381,14 @@ query {
   }
 }
 
+# app-metadata.json：已完成的專案（不會出現在上面的 projects 列表）
+query {
+  appMetadata {
+    path
+    completedProjects { key folderName fileName exists refCount shotCount }
+  }
+}
+
 query {
   project(key: "test_story5/story.json") {
     key
@@ -408,6 +436,13 @@ query {
 mutation {
   setProjectFavorite(projectKey: "test_story5/story.json", favorite: true) {
     success projectKey isFavorite message
+  }
+}
+
+# 標記／取消已完成（寫入 app-metadata.json；標記後不會出現在 projects 列表）
+mutation {
+  setProjectCompleted(projectKey: "test_story5/story.json", completed: true) {
+    success projectKey isCompleted message
   }
 }
 
@@ -615,6 +650,7 @@ novel-to-video-editor/
 │   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
 │   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration / raw
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
+│   ├── appMetadata.mjs           # app-metadata.json 讀寫（已完成專案）
 │   ├── googleAuth.mjs            # Google OAuth URL、token 讀寫與效期檢查
 │   ├── youtubeService.mjs        # videos.insert 上傳與 SRT → TimedText XML
 │   ├── tiktokService.mjs         # TikTok token 續期、Direct Post／草稿上傳與狀態查詢

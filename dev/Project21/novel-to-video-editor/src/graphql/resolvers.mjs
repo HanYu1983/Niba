@@ -4,6 +4,11 @@ import { listMergedArtifacts } from '../artifactService.mjs';
 import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
 import { resolveAssetPath, resolveProjectKey } from '../config.mjs';
 import { readEditorState, setProjectFavorite as writeFavorite } from '../editorState.mjs';
+import {
+  appMetadataPath,
+  readAppMetadata,
+  setProjectCompleted as writeCompleted,
+} from '../appMetadata.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
 import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
@@ -86,16 +91,60 @@ function findShot(project, shotId) {
   return shot;
 }
 
+/**
+ * 把 app-metadata.json 的已完成 key 展開成管理頁需要的資訊。
+ * 檔案不存在或格式不符時仍保留該筆，讓使用者可以取消標記。
+ */
+async function buildAppMetadata(config) {
+  const metadata = await readAppMetadata(config);
+  const completedProjects = [];
+
+  for (const key of metadata.completedProjects) {
+    const entry = {
+      key,
+      folderName: null,
+      fileName: null,
+      exists: false,
+      refCount: null,
+      shotCount: null,
+    };
+    try {
+      const project = resolveProjectKey(config, key);
+      entry.folderName = project.folderName;
+      entry.fileName = project.fileName;
+      if (await pathExists(project.filePath)) {
+        entry.exists = true;
+        try {
+          const loaded = await loadProject(config, key);
+          entry.refCount = loaded.data.references.length;
+          entry.shotCount = loaded.data.shots.length;
+        } catch {
+          // 檔案存在但格式不符：保留在清單中，讓使用者自行決定是否取消標記。
+        }
+      }
+    } catch {
+      // 無效 key（例如手動編輯過 app-metadata.json）：保留顯示以便取消。
+    }
+    completedProjects.push(entry);
+  }
+
+  completedProjects.sort((a, b) => a.key.localeCompare(b.key, 'zh-Hant'));
+  return { path: appMetadataPath(config), completedProjects };
+}
+
 export function createResolvers(config, videoJobs = null) {
   return {
     Query: {
       projects: safe(async () => {
-        const [{ projects }, state] = await Promise.all([
+        const [{ projects }, state, appMetadata] = await Promise.all([
           scanProjectCatalog(config),
           readEditorState(config),
+          readAppMetadata(config),
         ]);
         const favorites = new Set(state.favorites);
+        const completed = new Set(appMetadata.completedProjects);
         return [...projects.values()]
+          .filter((project) => !completed.has(project.key))
           .map((project) => ({
             ...projectSummary(project),
             isFavorite: favorites.has(project.key),
@@ -105,6 +154,8 @@ export function createResolvers(config, videoJobs = null) {
             return a.key.localeCompare(b.key, 'zh-Hant');
           });
       }),
+
+      appMetadata: safe(async () => buildAppMetadata(config)),
 
       project: safe(async (_parent, { key }) => {
         try {
@@ -146,6 +197,20 @@ export function createResolvers(config, videoJobs = null) {
           message: changed
             ? (isFavorite ? '已加入我的最愛' : '已取消我的最愛')
             : (isFavorite ? '原本已是我的最愛' : '原本不是我的最愛'),
+        };
+      }),
+
+      setProjectCompleted: safe(async (_parent, { projectKey, completed }) => {
+        const key = resolveProjectKey(config, projectKey).key;
+        const { metadata, changed } = await writeCompleted(config, key, completed);
+        const isCompleted = metadata.completedProjects.includes(key);
+        return {
+          success: true,
+          projectKey: key,
+          isCompleted,
+          message: changed
+            ? (isCompleted ? '已標記為已完成，會從專案列表移除' : '已取消已完成標記，會重新出現在專案列表')
+            : (isCompleted ? '原本就是已完成' : '原本就不是已完成'),
         };
       }),
 
