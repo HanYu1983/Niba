@@ -1,0 +1,22 @@
+{
+  "projectKey": "test_story9/biejing_phase2_scene7.json",
+  "updatedAt": "2026-12-09T10:21:40.594Z",
+  "selectedRefs": {},
+  "selectedVideos": {
+    "SC07_S07": "_SC07_S07_00002_.mp4"
+  },
+  "ignoredVideos": [],
+  "youtube": {
+    "title": "第七章：換衣",
+    "description": "",
+    "playlist": "別境 雙生換命",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "biejing_phase2_scene7",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
