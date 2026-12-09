@@ -1,0 +1,20 @@
+{
+  "projectKey": "test_story7/story_stage2.json",
+  "updatedAt": "2026-12-09T09:19:15.801Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "story_stage2",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

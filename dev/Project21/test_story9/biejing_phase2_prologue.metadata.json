@@ -1,6 +1,6 @@
 {
   "projectKey": "test_story9/biejing_phase2_prologue.json",
-  "updatedAt": "2026-12-08T10:05:55.014Z",
+  "updatedAt": "2026-12-09T05:30:09.756Z",
   "selectedRefs": {},
   "selectedVideos": {
     "SC00_S06": "_SC00_S06_00006_.mp4"
@@ -9,6 +9,14 @@
   "youtube": {
     "title": "序章：一張臉，兩段人生",
     "description": "",
-    "playlist": "別境 雙生換命"
+    "playlist": "別境 雙生換命",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "biejing_phase2_prologue",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
   }
 }

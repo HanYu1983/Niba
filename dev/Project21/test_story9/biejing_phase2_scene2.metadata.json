@@ -1,6 +1,6 @@
 {
   "projectKey": "test_story9/biejing_phase2_scene2.json",
-  "updatedAt": "2026-12-08T12:46:01.923Z",
+  "updatedAt": "2026-12-09T05:32:11.650Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
@@ -9,5 +9,12 @@
     "description": "",
     "playlist": "",
     "privacy": "private"
+  },
+  "tiktok": {
+    "title": "biejing_phase2_scene2",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
   }
 }

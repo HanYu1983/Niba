@@ -1,0 +1,22 @@
+{
+  "projectKey": "test_story9/for_you_87_minutes_stage2_prompts.json",
+  "updatedAt": "2026-12-09T05:55:42.378Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [
+    "SC01_87MIN_008_SHOT06"
+  ],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
