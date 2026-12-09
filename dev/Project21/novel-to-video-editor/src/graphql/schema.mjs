@@ -45,6 +45,10 @@ export const typeDefs = /* GraphQL */ `
 
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
+    "專案顯示名稱（可留空）；同時作為上傳社群平台的影片標題。"
+    name: String!
+    "視頻簡介；上傳 YouTube 時自動帶入說明。"
+    description: String!
     updatedAt: String
     selectedRefs: [SelectedAssetEntry!]!
     selectedVideos: [SelectedAssetEntry!]!
@@ -93,6 +97,14 @@ export const typeDefs = /* GraphQL */ `
     fileName: String!
     refCount: Int!
     shotCount: Int!
+    "專案名稱（存在 <劇本>.metadata.json，可為空字串）。"
+    name: String!
+    "列表大標：有名稱用名稱，否則用 key。"
+    displayName: String!
+    "劇本 JSON 的建立時間（ISO 字串）。"
+    createdAt: String
+    "劇本 JSON 的建立時間（epoch 毫秒，供前端排序）。"
+    createdMs: Float!
     "是否為編輯器全域 state 中標記的最愛（列表優先顯示）。"
     isFavorite: Boolean!
   }
@@ -128,6 +140,14 @@ export const typeDefs = /* GraphQL */ `
     success: Boolean!
     projectKey: ID!
     isCompleted: Boolean!
+    message: String
+  }
+
+  type ProjectInfoResult {
+    success: Boolean!
+    projectKey: ID!
+    name: String!
+    description: String!
     message: String
   }
 
@@ -350,6 +370,9 @@ export const typeDefs = /* GraphQL */ `
 
     "標記／取消標記專案為已完成；寫入 app-metadata.json，標記後不會出現在 projects 列表。"
     setProjectCompleted(projectKey: ID!, completed: Boolean!): CompletedResult!
+
+    "更新專案名稱與視頻簡介（寫入 <劇本>.metadata.json）；名稱同時作為上傳標題。"
+    updateProjectInfo(projectKey: ID!, name: String, description: String): ProjectInfoResult!
 
     "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
     generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!

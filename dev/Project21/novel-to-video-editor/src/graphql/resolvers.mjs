@@ -30,6 +30,7 @@ import {
   selectShotVideo,
   setShotVideoIgnored,
   toGraphQLMetadata,
+  updateProjectInfo as writeProjectInfo,
   updateTiktokMeta,
   updateYoutubeMeta,
 } from '../metadataService.mjs';
@@ -143,16 +144,29 @@ export function createResolvers(config, videoJobs = null) {
         ]);
         const favorites = new Set(state.favorites);
         const completed = new Set(appMetadata.completedProjects);
-        return [...projects.values()]
-          .filter((project) => !completed.has(project.key))
-          .map((project) => ({
-            ...projectSummary(project),
-            isFavorite: favorites.has(project.key),
-          }))
-          .sort((a, b) => {
-            if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
-            return a.key.localeCompare(b.key, 'zh-Hant');
-          });
+        const summaries = await Promise.all(
+          [...projects.values()]
+            .filter((project) => !completed.has(project.key))
+            .map(async (project) => {
+              // 專案名稱存在各自的 <劇本>.metadata.json；讀不到時視為未命名。
+              let name = '';
+              try {
+                name = (await readMetadata(project)).name || '';
+              } catch {
+                name = '';
+              }
+              return {
+                ...projectSummary(project),
+                name,
+                displayName: name || project.key,
+                isFavorite: favorites.has(project.key),
+              };
+            }),
+        );
+        return summaries.sort((a, b) => {
+          if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
+          return a.key.localeCompare(b.key, 'zh-Hant');
+        });
       }),
 
       appMetadata: safe(async () => buildAppMetadata(config)),
@@ -211,6 +225,18 @@ export function createResolvers(config, videoJobs = null) {
           message: changed
             ? (isCompleted ? '已標記為已完成，會從專案列表移除' : '已取消已完成標記，會重新出現在專案列表')
             : (isCompleted ? '原本就是已完成' : '原本就不是已完成'),
+        };
+      }),
+
+      updateProjectInfo: safe(async (_parent, { projectKey, name, description }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await writeProjectInfo(project, { name, description });
+        return {
+          success: true,
+          projectKey: project.key,
+          name: metadata.name || '',
+          description: metadata.description || '',
+          message: metadata.name ? `已更新專案名稱：${metadata.name}` : '已清除專案名稱',
         };
       }),
 

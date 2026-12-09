@@ -26,7 +26,7 @@ import {
 } from './tiktokService.mjs';
 import { burnSubtitlesWithTool } from './generators/subtitleBurner.mjs';
 import { buildOutputUrl } from './assetService.mjs';
-import { updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
+import { readMetadata, updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { createVideoJobService } from './videoJobService.mjs';
@@ -385,8 +385,13 @@ async function handleGoogleEndpoints(req, res, config, url) {
         if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
       }
 
-      const title = String(body.title || '').trim();
-      const description = typeof body.description === 'string' ? body.description : String(body.description || '');
+      // 標題／簡介以專案 metadata 為準；前端不再提供輸入框，API 呼叫端可省略。
+      const metadata = await readMetadata(project);
+      const fallbackTitle = metadata.name || path.basename(project.fileName, '.json');
+      const title = String(body.title || '').trim() || fallbackTitle;
+      const description = typeof body.description === 'string'
+        ? body.description
+        : (metadata.description || '');
       const playlist = String(body.playlist || '').trim();
       const allowedPrivacy = new Set(['private', 'unlisted', 'public']);
       const privacy = allowedPrivacy.has(String(body.privacy || '')) ? String(body.privacy) : 'public';
@@ -570,7 +575,10 @@ async function handleTikTokEndpoints(req, res, config, url) {
         }
       }
 
-      const title = String(body.title || '').slice(0, 2200);
+      const metadata = await readMetadata(project);
+      const title = String(body.title || '').slice(0, 2200)
+        || metadata.name
+        || path.basename(project.fileName, '.json');
       const privacy = String(body.privacy || 'SELF_ONLY');
       const disableComment = Boolean(body.disableComment);
       const disableDuet = Boolean(body.disableDuet);

@@ -11,6 +11,13 @@ const state = {
   projects: [],
   key: null,
   project: null,
+  /** 左側排序：'name'（名稱／未命名用 key）| 'key' | 'created'（新→舊）。 */
+  sort: (() => {
+    const saved = localStorage.getItem('nve.sort');
+    return ['name', 'key', 'created'].includes(saved) ? saved : 'name';
+  })(),
+  /** 專案資訊編輯草稿：{ name, description }；null 表示使用 metadata 現值。 */
+  infoDraft: null,
   /** 'project' | 'completed'：completed 是 app-metadata.json 的管理頁。 */
   view: 'project',
   /** app-metadata.json：{ path, completedProjects: [{ key, exists, refCount, shotCount }] } */
@@ -126,7 +133,7 @@ async function gql(query, variables = {}) {
 
 const Q_PROJECTS = `
   query Projects {
-    projects { key folderName fileName refCount shotCount isFavorite }
+    projects { key folderName fileName refCount shotCount name displayName createdAt createdMs isFavorite }
   }
 `;
 
@@ -155,6 +162,14 @@ const M_SET_COMPLETED = `
   }
 `;
 
+const M_UPDATE_PROJECT_INFO = `
+  mutation UpdateProjectInfo($projectKey: ID!, $name: String, $description: String) {
+    updateProjectInfo(projectKey: $projectKey, name: $name, description: $description) {
+      success projectKey name description message
+    }
+  }
+`;
+
 const Q_PROJECT = `
   query Project($key: ID!) {
     project(key: $key) {
@@ -163,6 +178,8 @@ const Q_PROJECT = `
         references { id type prompt }
         shots { id prompt duration dialog ref_ids }
         metadata {
+          name
+          description
           updatedAt
           selectedRefs { targetId fileName url }
           selectedVideos { targetId fileName url }
@@ -645,13 +662,73 @@ function renderRawPanel() {
   `;
 }
 
+const SORT_LABELS = { name: '名稱', key: 'Key', created: '建立時間' };
+const SORT_ORDER = ['name', 'key', 'created'];
+
+/** key -> 檔名（去掉 .json），作為未命名專案的上傳標題。 */
+function fileBaseName(key) {
+  return ((key || '').split('/').pop() || '').replace(/\.json$/i, '');
+}
+
+/** 專案顯示名稱：有名稱用名稱，否則回退 key（列表大標規則）。 */
+function projectDisplayName(project = state.project) {
+  const name = (project?.data?.metadata?.name || '').trim();
+  return name || project?.key || '';
+}
+
+/** 上傳用標題：有名稱用名稱，否則用檔名（不含 .json）。 */
+function projectUploadTitle(project = state.project) {
+  const name = (project?.data?.metadata?.name || '').trim();
+  return name || fileBaseName(project?.key);
+}
+
+function projectDescription(project = state.project) {
+  return project?.data?.metadata?.description || '';
+}
+
+/** 專案資訊表單值：有未儲存草稿時優先顯示草稿。 */
+function projectInfoValues() {
+  const meta = state.project?.data?.metadata || {};
+  return {
+    name: state.infoDraft?.name ?? (meta.name || ''),
+    description: state.infoDraft?.description ?? (meta.description || ''),
+  };
+}
+
+/** 左側排序：最愛優先，其餘依目前模式排序。 */
+function sortProjectList(items) {
+  const mode = state.sort;
+  return [...items].sort((a, b) => {
+    if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
+    if (mode === 'created') {
+      const diff = (Number(b.createdMs) || 0) - (Number(a.createdMs) || 0);
+      if (diff) return diff;
+    } else if (mode === 'name') {
+      const an = String(a.name || a.key || '').trim();
+      const bn = String(b.name || b.key || '').trim();
+      const cmp = an.localeCompare(bn, 'zh-Hant');
+      if (cmp) return cmp;
+    }
+    return String(a.key).localeCompare(String(b.key), 'zh-Hant');
+  });
+}
+
+function updateSortButton() {
+  const button = document.getElementById('sort-toggle');
+  if (!button) return;
+  const label = SORT_LABELS[state.sort] || SORT_LABELS.name;
+  button.textContent = label;
+  button.title = `目前排序：${label}（點擊切換 名稱 → Key → 建立時間）`;
+  button.setAttribute('aria-label', `目前排序：${label}，點擊切換`);
+}
+
 function youtubeFormForProject(project) {
   const yt = project?.data?.metadata?.youtube || {};
-  const fallbackTitle = ((project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
   const privacy = ['private', 'unlisted', 'public'].includes(yt.privacy) ? yt.privacy : 'public';
   return {
-    title: typeof yt.title === 'string' && yt.title.trim() ? yt.title : fallbackTitle,
-    description: typeof yt.description === 'string' ? yt.description : '',
+    // 標題已改由專案名稱決定；保留 title 只為相容舊狀態與預覽。
+    title: projectUploadTitle(project),
+    description: projectDescription(project) || (typeof yt.description === 'string' ? yt.description : ''),
     playlist: typeof yt.playlist === 'string' ? yt.playlist.trim() : '',
     privacy,
   };
@@ -659,12 +736,12 @@ function youtubeFormForProject(project) {
 
 function tiktokFormForProject(project) {
   const tt = project?.data?.metadata?.tiktok || {};
-  const fallbackTitle = ((project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'TikTok 上傳');
   const privacy = ['PUBLIC_TO_EVERYONE', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'SELF_ONLY'].includes(tt.privacy)
     ? tt.privacy
     : 'SELF_ONLY';
   return {
-    title: typeof tt.title === 'string' && tt.title.trim() ? tt.title : fallbackTitle,
+    // 標題已改由專案名稱決定。
+    title: projectUploadTitle(project),
     privacy,
     disableComment: Boolean(tt.disableComment),
     disableDuet: Boolean(tt.disableDuet),
@@ -700,7 +777,7 @@ function syncTikTokFormFromDom() {
     ...current,
     video,
     subtitle,
-    title: panel.querySelector('[data-role="tt-title"]')?.value ?? current.title ?? '',
+    title: projectUploadTitle(),
     privacy: panel.querySelector('[data-role="tt-privacy"]')?.value || current.privacy || 'SELF_ONLY',
     disableComment: Boolean(panel.querySelector('[data-role="tt-disable-comment"]')?.checked),
     disableDuet: Boolean(panel.querySelector('[data-role="tt-disable-duet"]')?.checked),
@@ -718,8 +795,8 @@ function syncUploadFormFromDom() {
     ...current,
     video: panel.querySelector('[name="yt-video"]:checked')?.value || current.video || '',
     subtitle: panel.querySelector('[name="yt-subtitle"]:checked')?.value || '',
-    title: panel.querySelector('[data-role="yt-title"]')?.value ?? current.title ?? '',
-    description: panel.querySelector('[data-role="yt-description"]')?.value ?? current.description ?? '',
+    title: projectUploadTitle(),
+    description: projectDescription(),
     playlist: panel.querySelector('[data-role="yt-playlist"]')?.value ?? current.playlist ?? '',
     privacy: panel.querySelector('[data-role="yt-privacy"]')?.value || current.privacy || 'public',
   };
@@ -896,7 +973,8 @@ function renderUploadPanel() {
       : artifacts.subtitles.some((item) => item.name === form.subtitle)
         ? form.subtitle
         : newestSubtitle;
-  const defaultTitle = form.title || ((state.project?.key || '').split('/').pop().replace(/\.json$/i, '') || 'YouTube 上傳');
+  const uploadTitle = projectUploadTitle();
+  const uploadDescription = projectDescription();
 
   const playlists = Array.isArray(state.youtubePlaylists) ? state.youtubePlaylists : [];
   const selectedPlaylist = form.playlist || '';
@@ -941,9 +1019,12 @@ function renderUploadPanel() {
         <div class="upload-col"><h4>影片</h4>${videoRows}</div>
         <div class="upload-col"><h4>字幕（選配）</h4>${subtitleRows}</div>
       </div>
+      <div class="upload-fixed-info">
+        <div class="info-row"><span class="info-label">標題</span><span class="info-value">${esc(uploadTitle || '（未命名，使用檔名）')}</span></div>
+        <div class="info-row"><span class="info-label">簡介</span><p class="info-description">${uploadDescription ? esc(uploadDescription) : '（未設定，可在上方「專案資訊」填寫）'}</p></div>
+        <span class="hint">標題與簡介取自上方「專案資訊」，上傳時自動帶入。</span>
+      </div>
       <div class="upload-fields">
-        <label class="edit-field"><span>YouTube 標題</span><input type="text" data-role="yt-title" value="${esc(defaultTitle)}"></label>
-        <label class="edit-field"><span>YouTube 簡介</span><textarea data-role="yt-description" rows="4" spellcheck="false">${esc(form.description || '')}</textarea></label>
         <label class="edit-field"><span>播放清單（可不選）</span>
           <div class="playlist-row">
             <select data-role="yt-playlist">
@@ -970,7 +1051,7 @@ function renderUploadPanel() {
         <button type="button" class="btn primary" data-action="upload-youtube" ${state.uploadBusy || !artifacts.videos.length ? 'disabled' : ''}>
           ${state.uploadBusy ? '上傳中…' : '上傳到 YouTube'}
         </button>
-        <span class="hint">影片與字幕預設選最後生成的檔案；公開狀態預設「公開」，可改選私人／不公開；播放清單預設不選。選到的播放清單名稱／標題／簡介／公開狀態會存入專案 metadata。</span>
+        <span class="hint">影片與字幕預設選最後生成的檔案；公開狀態預設「公開」，可改選私人／不公開；播放清單預設不選。播放清單與公開狀態會存入專案 metadata；標題／簡介使用上方「專案資訊」。</span>
       </div>
       ${result}
     </div>
@@ -1086,8 +1167,9 @@ function renderTikTokPanel() {
           <label class="switch"><input type="checkbox" data-role="tt-disable-stitch" ${form.disableStitch ? 'checked' : ''} ${disabled}>關閉拼接</label>
         </div>
       </div>
-      <div class="upload-fields">
-        <label class="edit-field"><span>TikTok 標題／說明（最多 2200 字${isDraft ? '；草稿模式由 App 內輸入' : ''}）</span><textarea data-role="tt-title" rows="4" maxlength="2200" spellcheck="false" ${disabled}>${esc(form.title || '')}</textarea></label>
+      <div class="upload-fixed-info">
+        <div class="info-row"><span class="info-label">標題</span><span class="info-value">${esc(projectUploadTitle() || '（未命名，使用檔名）')}</span></div>
+        <span class="hint">TikTok 標題取自上方「專案資訊」的專案名稱${isDraft ? '；草稿模式仍由 App 內輸入' : ''}。</span>
       </div>
       <div class="upload-actions">
         <button type="button" class="btn primary" data-action="upload-tiktok" ${state.tiktokBusy || !ready || !artifacts.videos.length ? 'disabled' : ''}>
@@ -1108,23 +1190,33 @@ function renderTikTokPanel() {
 
 function renderProjectList() {
   const query = state.search.trim().toLowerCase();
-  const items = state.projects.filter((project) => project.key.toLowerCase().includes(query));
+  const items = sortProjectList(
+    state.projects.filter((project) => {
+      if (!query) return true;
+      return String(project.key || '').toLowerCase().includes(query)
+        || String(project.name || '').toLowerCase().includes(query);
+    }),
+  );
   const completedTotal = state.appMetadata?.completedProjects?.length || 0;
+  updateSortButton();
 
   if (!items.length) {
     let hint;
-    if (state.projects.length) hint = '沒有符合搜尋的專案。';
+    if (state.projects.length) hint = '沒有符合搜尋的專案（會同時搜尋名稱與 key）。';
     else if (completedTotal) hint = `所有專案都已標記為已完成（${completedTotal} 個），可從上方「已完成專案」頁面取消標記。`;
     else hint = '沒有找到符合格式的專案。請確認 rootDir 第一層子資料夾中有 references / shots 劇本 JSON。';
     projectList.innerHTML = `<div class="sidebar-hint">${hint}</div>`;
     return;
   }
 
-  projectList.innerHTML = items.map((project) => `
+  projectList.innerHTML = items.map((project) => {
+    const hasName = Boolean(String(project.name || '').trim());
+    return `
     <div class="project-item ${project.key === state.key && state.view === 'project' ? 'active' : ''}" data-key="${esc(project.key)}" role="button" tabindex="0">
       <span class="project-main">
-        <span class="project-key">${esc(project.key)}</span>
+        <span class="project-key" title="${esc(project.key)}">${esc(hasName ? project.name : project.key)}</span>
         <span class="project-sub">
+          ${hasName ? `<span class="project-sub-key" title="${esc(project.key)}">${esc(project.key)}</span>` : ''}
           <span>${project.refCount} 參考圖</span>
           <span>${project.shotCount} 分鏡</span>
         </span>
@@ -1134,7 +1226,8 @@ function renderProjectList() {
       <button type="button" class="fav-btn ${project.isFavorite ? 'on' : ''}" data-action="toggle-favorite" data-key="${esc(project.key)}"
         title="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}" aria-label="${project.isFavorite ? '取消我的最愛' : '加入我的最愛'}">${project.isFavorite ? '★' : '☆'}</button>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function updateCompletedCount() {
@@ -1539,8 +1632,37 @@ function renderRefsTab(project, refAssetMap, metadata, batchBusy) {
   `;
 }
 
+function renderProjectInfoSection() {
+  const info = projectInfoValues();
+  const titlePreview = info.name.trim() || fileBaseName(state.project?.key) || '';
+  const dirty = Boolean(state.infoDraft);
+  return `
+    <section class="section" id="project-info-section">
+      <div class="section-head">
+        <h3>專案資訊</h3>
+        <span class="hint">名稱同時是左側大標與上傳標題；留空時列表顯示 key、上傳標題用檔名。簡介會自動帶入 YouTube 說明。</span>
+      </div>
+      <div class="project-info-panel">
+        <label class="edit-field"><span>專案名稱（可留空，最多 100 字）</span>
+          <input type="text" data-role="project-name" maxlength="100" value="${esc(info.name)}" placeholder="例如：雨夜的偵探">
+        </label>
+        <label class="edit-field"><span>視頻簡介</span>
+          <textarea data-role="project-description" rows="4" spellcheck="false" placeholder="上傳 YouTube 時自動帶入">${esc(info.description)}</textarea>
+        </label>
+        <div class="info-actions">
+          <button type="button" class="btn primary" data-action="save-project-info" ${isBusy('project-info') ? 'disabled' : ''}>${isBusy('project-info') ? '儲存中…' : '儲存專案資訊'}</button>
+          <span class="hint">上傳標題：${esc(titlePreview || '（檔名）')}</span>
+          ${dirty ? '<span class="hint">有未儲存的修改</span>' : ''}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderPublishTab() {
   return `
+    ${renderProjectInfoSection()}
+
     <section class="section" id="burn-section">
       <div class="section-head">
         <h3>字幕燒錄</h3>
@@ -1553,7 +1675,7 @@ function renderPublishTab() {
       <div class="section-head">
         <h3>合併成果物／YouTube 上傳</h3>
         <span class="count">${(state.artifacts.videos?.length || 0) + (state.artifacts.subtitles?.length || 0)}</span>
-        <span class="hint">${googleUploadReady() ? '勾選影片與字幕，編輯標題簡介後即可上傳' : '需先登入並授權 YouTube 字幕權限'}</span>
+        <span class="hint">${googleUploadReady() ? '勾選影片與字幕即可上傳；標題與簡介取自上方「專案資訊」' : '需先登入並授權 YouTube 字幕權限'}</span>
       </div>
       ${renderUploadPanel()}
     </section>
@@ -1598,6 +1720,8 @@ function renderProject() {
 
   const { key, data, assets } = state.project;
   const metadata = data.metadata;
+  const customName = String(metadata.name || '').trim();
+  const displayName = projectDisplayName(state.project);
   const refAssetMap = new Map(assets.refs.map((asset) => [asset.refId, asset]));
   const videoAssetMap = new Map(assets.videos.map((asset) => [asset.shotId, asset]));
   const mergeBusy = isBusy('merge');
@@ -1615,8 +1739,8 @@ function renderProject() {
   projectView.innerHTML = `
     <header class="project-header">
       <div>
-        <div class="crumb">專案</div>
-        <h2>${esc(key)}</h2>
+        <div class="crumb">${customName ? esc(key) : '專案'}</div>
+        <h2>${esc(displayName)}</h2>
         <div class="meta-row">
           <span class="pill">${data.references.length} 參考圖</span>
           <span class="pill">${data.shots.length} 分鏡</span>
@@ -1663,6 +1787,7 @@ function resetProjectViewState() {
   state.editing = null;
   state.batch = null;
   state.raw = null;
+  state.infoDraft = null;
   state.artifacts = { videos: [], subtitles: [] };
   state.uploadOpen = false;
   state.uploadResult = null;
@@ -1819,6 +1944,33 @@ async function toggleIgnore(shotId, ignored) {
     showToast(error.message, 'error');
   } finally {
     state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
+async function saveProjectInfo() {
+  if (!state.project || isBusy('project-info')) return;
+  const panel = document.querySelector('.project-info-panel');
+  const name = panel?.querySelector('[data-role="project-name"]')?.value ?? '';
+  const description = panel?.querySelector('[data-role="project-description"]')?.value ?? '';
+
+  state.busy.add('project-info');
+  renderProject();
+  try {
+    const data = await gql(M_UPDATE_PROJECT_INFO, {
+      projectKey: state.project.key,
+      name,
+      description,
+    });
+    state.infoDraft = null;
+    showToast(data.updateProjectInfo.message || '已更新專案資訊', 'ok');
+    await refreshProject({ keepMerge: true });
+    // 左側列表的名稱／排序會跟著變。
+    await loadProjects();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete('project-info');
     renderProject();
   }
 }
@@ -2425,8 +2577,9 @@ async function uploadToYoutube() {
   const panel = document.querySelector('.youtube-panel');
   const videoFile = panel?.querySelector('[name="yt-video"]:checked')?.value;
   const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
-  const title = panel?.querySelector('[data-role="yt-title"]')?.value || '';
-  const description = panel?.querySelector('[data-role="yt-description"]')?.value || '';
+  // 標題／簡介不再由面板輸入，直接取專案資訊。
+  const title = projectUploadTitle();
+  const description = projectDescription();
   const playlist = panel?.querySelector('[data-role="yt-playlist"]')?.value || '';
   const privacy = panel?.querySelector('[data-role="yt-privacy"]')?.value || 'public';
   if (!videoFile) {
@@ -2502,7 +2655,7 @@ async function uploadToTiktok() {
         projectKey: state.project.key,
         videoFile: form.video,
         subtitleFile: !isPreBurnedVideo(form.video) && form.subtitle && form.subtitle !== 'none' ? form.subtitle : null,
-        title: form.title || '',
+        title: projectUploadTitle(),
         privacy: form.privacy || 'SELF_ONLY',
         disableComment: Boolean(form.disableComment),
         disableDuet: Boolean(form.disableDuet),
@@ -2668,6 +2821,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'select-video') selectAsset('video', id, button.dataset.file);
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
+  else if (action === 'save-project-info') saveProjectInfo();
   else if (action === 'sync-durations') syncDurations();
   else if (action === 'switch-tab') {
     const tab = button.dataset.tab;
@@ -2738,7 +2892,14 @@ projectView.addEventListener('input', (event) => {
   const target = event.target;
   if (target.matches('[data-role="raw-editor"]')) onRawInput(event);
   if (target.matches('[data-role="yt-new-playlist"]')) state.newPlaylistName = target.value;
-  if (target.matches('[data-role="tt-title"]')) syncTikTokFormFromDom();
+  if (target.matches('[data-role="project-name"], [data-role="project-description"]')) {
+    // 只記草稿，不重繪，避免輸入時游標跳動。
+    const panel = document.querySelector('.project-info-panel');
+    state.infoDraft = {
+      name: panel?.querySelector('[data-role="project-name"]')?.value ?? '',
+      description: panel?.querySelector('[data-role="project-description"]')?.value ?? '',
+    };
+  }
 });
 
 searchInput.addEventListener('input', () => {
@@ -2755,6 +2916,14 @@ document.getElementById('open-completed').addEventListener('click', () => {
     return;
   }
   navigate({ view: 'completed' });
+});
+
+document.getElementById('sort-toggle').addEventListener('click', () => {
+  const index = SORT_ORDER.indexOf(state.sort);
+  state.sort = SORT_ORDER[(index + 1) % SORT_ORDER.length] || 'name';
+  localStorage.setItem('nve.sort', state.sort);
+  updateSortButton();
+  renderProjectList();
 });
 
 document.getElementById('refresh-projects').addEventListener('click', async () => {
@@ -2873,6 +3042,7 @@ window.addEventListener('hashchange', () => {
 
 (async function init() {
   await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus()]);
+  updateSortButton();
   await Promise.all([loadProjects(), loadAppMetadata()]);
   await applyRoute({ initial: true });
 })();

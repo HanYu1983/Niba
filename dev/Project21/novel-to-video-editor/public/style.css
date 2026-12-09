@@ -122,6 +122,46 @@ body {
 
 .icon-btn:hover { border-color: var(--accent); }
 
+.sidebar-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 10px;
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.sidebar-sort-label {
+  flex: 0 0 auto;
+}
+
+.sort-btn {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sort-btn:hover {
+  border-color: var(--accent);
+  background: rgba(109, 140, 255, 0.08);
+}
+
+.project-sub {
+  flex-wrap: wrap;
+}
+
+.project-sub-key {
+  color: var(--muted-2);
+  word-break: break-all;
+}
+
 .project-list {
   flex: 1;
   min-height: 0;
@@ -1090,6 +1130,59 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel);
+}
+
+/* 專案名稱／簡介：名稱同時是左側大標與上傳標題 */
+.project-info-panel {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.project-info-panel .info-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.upload-fixed-info {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(109, 140, 255, 0.05);
+  font-size: 12px;
+}
+
+.upload-fixed-info .info-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.upload-fixed-info .info-label {
+  flex: 0 0 auto;
+  color: var(--muted-2);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.upload-fixed-info .info-value {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.upload-fixed-info .info-description {
+  margin: 0;
+  color: var(--muted);
+  white-space: pre-wrap;
+  line-height: 1.6;
 }
 
 .upload-grid {

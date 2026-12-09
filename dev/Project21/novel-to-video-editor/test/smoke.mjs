@@ -98,14 +98,14 @@ async function main() {
       return payload.errors[0].message;
     };
 
-    const Q_PROJECTS = '{ projects { key folderName fileName refCount shotCount isFavorite } }';
+    const Q_PROJECTS = '{ projects { key folderName fileName refCount shotCount name displayName createdAt createdMs isFavorite } }';
     const Q_PROJECT = `query($key: ID!) {
       project(key: $key) {
         key
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids }
-          metadata { updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -205,6 +205,56 @@ async function main() {
     assert(detail.assets.refs.every((ref) => ref.files.length === 0), '初始不應有參考圖檔案');
     assert(detail.data.metadata.ignoredVideos.length === 0, '初始 ignoredVideos 應為空');
     checks.push('project 初始資料與 assets');
+
+    // 2b. 專案名稱／簡介：存在自己的 metadata，列表回傳名稱與建立時間
+    assert(detail.data.metadata.name === '' && detail.data.metadata.description === '', '初始名稱／簡介應為空字串');
+    let listSummary = (await queryOk(Q_PROJECTS)).projects.find((item) => item.key === 'demo/story.json');
+    assert(listSummary.name === '' && listSummary.displayName === 'demo/story.json',
+      `未命名時 displayName 應為 key，實際 ${JSON.stringify(listSummary)}`);
+    assert(Number(listSummary.createdMs) > 0 && typeof listSummary.createdAt === 'string',
+      `列表應回傳建立時間，實際 ${JSON.stringify(listSummary)}`);
+
+    const M_PROJECT_INFO = `mutation($k: ID!, $n: String, $d: String) {
+      updateProjectInfo(projectKey: $k, name: $n, description: $d) {
+        success projectKey name description message
+      }
+    }`;
+    const infoSaved = (await queryOk(M_PROJECT_INFO, {
+      k: 'demo/story.json',
+      n: '雨夜偵探',
+      d: '一段測試用的視頻簡介',
+    })).updateProjectInfo;
+    assert(infoSaved.success && infoSaved.name === '雨夜偵探', 'updateProjectInfo 應回傳新名稱');
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(detail.data.metadata.name === '雨夜偵探', '專案名稱應寫入自己的 metadata');
+    assert(detail.data.metadata.description === '一段測試用的視頻簡介', '視頻簡介應寫入自己的 metadata');
+
+    listSummary = (await queryOk(Q_PROJECTS)).projects.find((item) => item.key === 'demo/story.json');
+    assert(listSummary.name === '雨夜偵探' && listSummary.displayName === '雨夜偵探',
+      `命名後列表應以大標顯示名稱，實際 ${JSON.stringify(listSummary)}`);
+    const infoMetadataPath = path.join(demoDir, 'story.metadata.json');
+    const infoRaw = JSON.parse(await fs.readFile(infoMetadataPath, 'utf8'));
+    assert(infoRaw.name === '雨夜偵探' && infoRaw.description === '一段測試用的視頻簡介',
+      `名稱／簡介應落在專案 metadata，實際 ${JSON.stringify(infoRaw)}`);
+    assert(!('name' in JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'))),
+      '名稱不應寫入劇本 JSON');
+
+    const tooLongName = await mutationError(M_PROJECT_INFO, {
+      k: 'demo/story.json',
+      n: '名'.repeat(101),
+      d: '',
+    });
+    assert(tooLongName.includes('100'), `名稱超過 100 字應被拒絕，實際：${tooLongName}`);
+
+    const infoCleared = (await queryOk(M_PROJECT_INFO, {
+      k: 'demo/story.json',
+      n: '',
+      d: '',
+    })).updateProjectInfo;
+    assert(infoCleared.name === '', '名稱應可清空');
+    listSummary = (await queryOk(Q_PROJECTS)).projects.find((item) => item.key === 'demo/story.json');
+    assert(listSummary.displayName === 'demo/story.json', '清空名稱後列表應回退顯示 key');
+    checks.push('專案名稱／簡介寫入 metadata 與列表顯示');
 
     // 3. 生成參考圖 A（autoSelect 預設 true）
     let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
@@ -639,6 +689,21 @@ async function main() {
     assert(indexHtmlText.includes('id="completed-view"') && indexHtmlText.includes('id="open-completed"'),
       '首頁應有已完成專案管理頁與入口按鈕');
     checks.push('已完成專案管理頁與標記按鈕');
+
+    // 15b. 專案名稱／排序／上傳標題自動代入
+    assert(indexHtmlText.includes('id="sort-toggle"'), '左側應有排序切換按鈕');
+    assert(appJsText.includes('sortProjectList') && appJsText.includes("nve.sort"),
+      '前端應有 name / key / created 三種排序並記住選擇');
+    assert(appJsText.includes('M_UPDATE_PROJECT_INFO') && appJsText.includes('saveProjectInfo'),
+      '前端應能儲存專案名稱與簡介');
+    assert(appJsText.includes('data-role="project-name"') && appJsText.includes('data-role="project-description"'),
+      '專案資訊應有名稱與簡介欄位');
+    assert(!/data-role="yt-title"/.test(appJsText) && !/data-role="tt-title"/.test(appJsText),
+      '上傳面板不應再有標題輸入框（標題改由專案名稱自動代入）');
+    assert(appJsText.includes('projectUploadTitle') && appJsText.includes('projectDescription'),
+      '上傳時應自動使用專案名稱與簡介');
+    checks.push('專案名稱／排序與上傳標題自動代入');
+
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');

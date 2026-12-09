@@ -26,6 +26,10 @@ function normalizeTiktokPrivacy(value) {
 export function emptyMetadata(projectKey) {
   return {
     projectKey,
+    // 專案顯示名稱（可留空）；同時作為上傳社群平台的影片標題。
+    name: '',
+    // 視頻簡介；上傳 YouTube 時自動帶入說明。
+    description: '',
     updatedAt: null,
     selectedRefs: {},
     selectedVideos: {},
@@ -55,6 +59,8 @@ function normalizeMetadata(raw, projectKey) {
   if (!isPlainObject(raw)) return metadata;
 
   metadata.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
+  if (typeof raw.name === 'string') metadata.name = raw.name.trim();
+  if (typeof raw.description === 'string') metadata.description = raw.description;
   if (isPlainObject(raw.selectedRefs)) {
     for (const [key, value] of Object.entries(raw.selectedRefs)) {
       if (typeof value === 'string' && value) metadata.selectedRefs[key] = value;
@@ -119,6 +125,8 @@ export async function writeMetadata(project, metadata) {
   const tiktok = metadata.tiktok && typeof metadata.tiktok === 'object' ? metadata.tiktok : {};
   const payload = {
     projectKey: project.key,
+    name: typeof metadata.name === 'string' ? metadata.name.trim() : '',
+    description: typeof metadata.description === 'string' ? metadata.description : '',
     updatedAt: metadata.updatedAt || new Date().toISOString(),
     selectedRefs: metadata.selectedRefs,
     selectedVideos: metadata.selectedVideos,
@@ -199,6 +207,23 @@ export async function setShotVideoIgnored(project, shotId, ignored) {
   if (ignored) next.add(shotId);
   else next.delete(shotId);
   metadata.ignoredVideos = [...next];
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/**
+ * 更新專案顯示名稱與視頻簡介。
+ * 名稱同時是左側列表大標與上傳社群平台的影片標題；留空時列表回退顯示 key。
+ */
+export async function updateProjectInfo(project, { name, description }) {
+  const metadata = await readMetadata(project);
+  if (typeof name === 'string') {
+    const trimmed = name.trim();
+    // 名稱同時作為 YouTube 標題，先在此擋掉超過上限的輸入。
+    if (trimmed.length > 100) throw new Error('專案名稱最多 100 字（會作為影片標題）');
+    metadata.name = trimmed;
+  }
+  if (typeof description === 'string') metadata.description = description;
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -353,6 +378,8 @@ export async function toGraphQLMetadata(config, project, metadata) {
   };
 
   return {
+    name: metadata.name || '',
+    description: metadata.description || '',
     updatedAt: metadata.updatedAt,
     selectedRefs: await buildEntries(metadata.selectedRefs, 'refs', refIds),
     selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),

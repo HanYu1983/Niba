@@ -3,10 +3,10 @@
 依照 `doc/v1.md`、`doc/v2.md`、`doc/v3.md` 的最終架構實作：
 
 - **GraphQL API**：專案列表（我的最愛優先、已完成隱藏）／詳情、生成參考圖與影片（可批次）、選用版本、忽略分鏡、最終合併、直接讀寫劇本 raw JSON。
-- **Google / YouTube**：本機 OAuth 登入狀態、一點登入、合併成果物挑檔與字幕、標題簡介編輯、直接上傳 YouTube（見「Google 登入與 YouTube 上傳」）。
+- **Google / YouTube**：本機 OAuth 登入狀態、一點登入、合併成果物挑檔與字幕、上傳 YouTube；標題與簡介由專案資訊自動帶入（見「Google 登入與 YouTube 上傳」）。
 - **本地檔案系統掃描**：掃描 `rootDir` 第一層子資料夾中的劇本 JSON。
 - **靜態資源伺服**：把 `output/<劇本檔名>/refs`、`output/<劇本檔名>/video`、`output/<劇本檔名>/final_*` 映射成 HTTP URL。
-- **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存選用版本與忽略清單，不汙染原始劇本。
+- **metadata 狀態**：每個專案一份 `<劇本檔名>.metadata.json`，保存專案名稱／簡介、選用版本與忽略清單，不汙染原始劇本。
 - **Mock 生成**：參考圖產生 SVG 佔位圖、影片用 ffmpeg 產生純色測試片段，讓 UI 與 API 流程可以完整跑通。
 - **真實生成預留接口**：`src/generators/refGenerator.mjs`、`src/generators/videoGenerator.mjs`。
 - **最終合併**：依 `shots` 順序串接未忽略的影片（手動選用版本優先，否則取資料夾最新），輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
@@ -139,7 +139,7 @@ npm test
 ```text
 test_story9/
 ├── claude_unit1.json
-├── claude_unit1.metadata.json              # 選用與忽略狀態
+├── claude_unit1.metadata.json              # 名稱／簡介、選用與忽略狀態
 └── output/
     └── claude_unit1/
         ├── refs/
@@ -166,6 +166,8 @@ test_story9/
 ```json
 {
   "projectKey": "test_story5/story.json",
+  "name": "雨夜的偵探",
+  "description": "一段給 YouTube 用的視頻簡介",
   "updatedAt": "2026-12-07T14:35:00.000Z",
   "selectedRefs": {
     "ref_hero": "plate_00001_.png"
@@ -175,13 +177,13 @@ test_story9/
   },
   "ignoredVideos": ["shot_02"],
   "youtube": {
-    "title": "影片標題",
-    "description": "影片簡介",
+    "title": "雨夜的偵探",
+    "description": "一段給 YouTube 用的視頻簡介",
     "playlist": "播放清單名稱",
     "privacy": "public"
   },
   "tiktok": {
-    "title": "TikTok 標題／說明",
+    "title": "雨夜的偵探",
     "privacy": "SELF_ONLY",
     "disableComment": false,
     "disableDuet": false,
@@ -190,12 +192,25 @@ test_story9/
 }
 ```
 
+- `name` / `description`：專案顯示名稱與視頻簡介。**存在專案自己的 metadata**，不放在 `app-metadata.json`，因為這是內容而不是編輯器檢視狀態：跟著劇本資料夾搬移、備份都會一起走，而且上傳標題本來就屬於這個專案。
+- `name` 可留空：留空時左側大標與專案頁標題顯示 `key`，上傳標題改用檔名（不含 `.json`）。有名稱時，名稱就是左側大標、上傳 YouTube／TikTok 的標題。
+- `description` 上傳 YouTube 時自動帶入說明；TikTok 沒有獨立說明欄，只使用標題。
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
-- `youtube` / `tiktok`：各平台上傳表單的預設值；按上傳時會先寫回這裡。
+- `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
 - 寫入選用檔案前會驗證目標 id 與實體檔案存在，並以原子寫入更新。
+
+### 專案名稱、搜尋與排序
+
+- 名稱與視頻簡介在「合併 / YouTube」分頁最上方的「專案資訊」編輯，寫回該專案自己的 `<劇本>.metadata.json`。
+- 左側列表：**有名稱時大標是名稱、小標顯示 `key`**；未命名時大標就是 `key`。搜尋會同時比對名稱與 `key`（不分大小寫）。
+- 「排序」按鈕循環三種模式，選擇存在瀏覽器 `localStorage` 的 `nve.sort`：
+  - `名稱`：有名稱按名稱，未命名按 `key`（預設；沒命名時等於按 key）
+  - `Key`：按 `projectKey`
+  - `建立時間`：依劇本 JSON 的建立時間新→舊（`birthtime`，檔案系統不支援時退回 `ctime`）
+- 「我的最愛」永遠排在前面，其餘再依所選模式排序。
 
 ### 我的最愛（editor-state.json）
 
@@ -267,7 +282,7 @@ HTTP 端點：
 | `GET /auth/google/status` | 回傳 `{ authenticated, expired, scopeOk, missingScopes, expiresAt, scope, redirectUri }`。 |
 | `POST /auth/google/logout` | 刪除本機 token。 |
 | `GET /api/youtube/captions?videoId=...` | 查詢指定影片的字幕軌與處理狀態（`serving` / `syncing` / `failed`）。 |
-| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title, description, playlist, privacy }`；回傳 `captionStatus` 與播放清單結果。 |
+| `POST /api/youtube/upload` | 上傳影片與選配字幕；body 為 `{ projectKey, videoFile, subtitleFile, title?, description?, playlist, privacy }`。`title` / `description` 省略時取專案 metadata 的 `name` / `description`（名稱再用檔名）；回傳 `captionStatus` 與播放清單結果。 |
 | `GET /api/youtube/playlists` | 列出目前帳號的播放清單。 |
 | `POST /api/youtube/playlists` | 建立播放清單；body 為 `{ title }`。 |
 
@@ -275,8 +290,8 @@ UI 流程：
 
 - 左下角顯示 Google 登入狀態與登入／登出按鈕。
 - 登入後，每個專案頁面的「合併成果物／YouTube 上傳」區塊會列出 `output/<劇本檔名>/final_*.mp4` 與 `final_*.zh-Hant.srt`（也可用 GraphQL `projectArtifacts` 查詢）。
-- 可挑選一支影片、選配字幕（預設選最後生成的字幕）、編輯 YouTube 標題與簡介後上傳；公開狀態預設「公開（`public`）」，可改選 `private` / `unlisted`。字幕會從 SRT 轉為 TimedText XML（MIME `text/xml`）後以 `captions.insert` 一併上傳；成功後顯示影片連結與字幕處理狀態（`serving` / `syncing` / `failed`）。
-- 播放清單由 `/api/youtube/playlists` 列出，預設「不加入播放清單」；也可在面板新增播放清單（建立後自動刷新並選取）。標題／簡介／播放清單／公開狀態都會存入專案 metadata。
+- 可挑選一支影片、選配字幕（預設選最後生成的字幕）；**面板不再有標題／簡介輸入框**，直接使用「專案資訊」的名稱與簡介。公開狀態預設「公開（`public`）」，可改選 `private` / `unlisted`。字幕會從 SRT 轉為 TimedText XML（MIME `text/xml`）後以 `captions.insert` 一併上傳；成功後顯示影片連結與字幕處理狀態（`serving` / `syncing` / `failed`）。
+- 播放清單由 `/api/youtube/playlists` 列出，預設「不加入播放清單」；也可在面板新增播放清單（建立後自動刷新並選取）。播放清單／公開狀態會存入專案 metadata；標題／簡介來自專案名稱與簡介。
 - `captions.insert` 的 `snippet` 只允許 `videoId` / `language` / `name` / `isDraft`；多傳 `type` 會被 API 以 `400 invalidMetadata` 拒絕，這也是早期字幕上傳失敗的原因之一。
 - 字幕上傳後不一定立刻可供服務，可用 `GET /api/youtube/captions?videoId=...` 查看軌道狀態與 `failureReason`；`videos.list` 的 `contentDetails.caption` 只有在字幕可用時才會變成 `true`。
 - 檔案路徑僅限該專案的 `output/<劇本檔名>/`，上傳前會再次檢查登入狀態與 scope；過期或權限不足會要求重新登入。
@@ -303,14 +318,14 @@ HTTP 端點：
 | --- | --- |
 | `GET /api/tiktok/status` | 回傳 TikTok token 狀態（`authenticated` / `expired` / `expiresAt` / `scope` / `scopeOk` / `uploadScopeOk` / `message`）。 |
 | `GET /api/tiktok/creator-info` | 呼叫 TikTok `creator_info/query/`，回傳帳號暱稱／頭像、可用的 `privacyLevelOptions`、`maxVideoPostDurationSec` 等。 |
-| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `draft`（預設）或 `direct`；先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。若 `videoFile` 已含 `.subtitled`，`subtitleFile` 會自動忽略（不驗證、不燒錄），回傳 `ignoredSubtitleFile` 且 `burned: false`。 |
+| `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title?, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `draft`（預設）或 `direct`；`title` 省略時取專案 metadata 的 `name`（再用檔名）。先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。若 `videoFile` 已含 `.subtitled`，`subtitleFile` 會自動忽略（不驗證、不燒錄），回傳 `ignoredSubtitleFile` 且 `burned: false`。 |
 | `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `SEND_TO_USER_INBOX` / `PUBLISH_COMPLETE` / `FAILED`；`FAILED` 會附上中文 `failReasonText`。 |
 | `POST /api/subtitles/burn` | body 為 `{ projectKey, videoFile, subtitleFile }`；呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把 SRT 燒成硬字幕，輸出同目錄的 `<原名>.subtitled.<ext>`（原檔不動），回傳 `fileName`、`url`、`size`。檔名已含 `.subtitled` 的影片會被拒絕，不需要登入任何平台。 |
 
 UI 流程：
 
-- 「合併 / YouTube」分頁最上方是「字幕燒錄」區塊：影片與字幕下拉都預設選**最後生成的檔案**；影片清單會排除檔名已含 `.subtitled` 的成品。按「燒錄字幕」後輸出 `<原名>.subtitled.mp4`，完成後重新整理成果物，可直接在下方 YouTube／TikTok 清單選用（不需登入平台）。
-- 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、發布模式、編輯標題／說明、選擇隱私，可關閉留言／合拍／拼接。**發布模式預設「存成草稿」**（未審核 App 也能用）；草稿模式下標題與隱私等設定由 App 內決定，欄位會停用。
+- 「合併 / YouTube」分頁最上方是「專案資訊」（名稱／簡介），接著是「字幕燒錄」區塊：影片與字幕下拉都預設選**最後生成的檔案**；影片清單會排除檔名已含 `.subtitled` 的成品。按「燒錄字幕」後輸出 `<原名>.subtitled.mp4`，完成後重新整理成果物，可直接在下方 YouTube／TikTok 清單選用（不需登入平台）。
+- 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、發布模式、選擇隱私，可關閉留言／合拍／拼接；**標題自動使用專案名稱**（面板不再有標題輸入框）。**發布模式預設「存成草稿」**（未審核 App 也能用）；草稿模式下標題與隱私等設定由 App 內決定，欄位會停用。
 - 面板會顯示目前授權的 TikTok 帳號暱稱／頭像與最長影片秒數，**隱私選項依 `creator_info` 的 `privacy_level_options` 產生**（不再固定列出四個），避免 `privacy_level_option_mismatch`；取不到時才退回預設四項。
 - **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板預設選最後生成的 `final_*.srt`（若選定影片有同名字幕則優先選它），上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。若選到檔名含 `.subtitled` 的成品，面板會自動改成「不燒錄字幕」並停用字幕下拉；即使 API 仍帶 `subtitleFile`，後端也會自動忽略，避免重複燒錄。
   - 工具會先產生 ASS（`workspace/lib/srt_ass.mjs`），`PlayResX/Y` 設成影片實際尺寸（自動偵測，讀不到時可用 `--width` / `--height`），字級以像素計算（預設短邊的 6%），並依畫面寬度與左右邊距自動換行（CJK 以 1 個字寬計算），長台詞不會再超出畫面被截掉。
@@ -377,6 +392,10 @@ query {
     fileName
     refCount
     shotCount
+    name
+    displayName
+    createdAt
+    createdMs
     isFavorite
   }
 }
@@ -443,6 +462,17 @@ mutation {
 mutation {
   setProjectCompleted(projectKey: "test_story5/story.json", completed: true) {
     success projectKey isCompleted message
+  }
+}
+
+# 更新專案名稱與視頻簡介（寫入 <劇本>.metadata.json；名稱同時是上傳標題）
+mutation {
+  updateProjectInfo(
+    projectKey: "test_story5/story.json"
+    name: "雨夜的偵探"
+    description: "一段視頻簡介"
+  ) {
+    success projectKey name description message
   }
 }
 
@@ -647,7 +677,7 @@ novel-to-video-editor/
 │   ├── index.mjs                 # HTTP + GraphQL + 靜態資源 + 啟動入口
 │   ├── config.mjs                # config 載入、projectKey 解析、路徑安全
 │   ├── scanner.mjs               # 掃描／驗證劇本 JSON（含解析快取）
-│   ├── metadataService.mjs       # metadata.json 讀寫、選用、忽略、R2V 參考圖解析
+│   ├── metadataService.mjs       # metadata.json 讀寫、名稱／簡介、選用、忽略、R2V 參考圖解析
 │   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration / raw
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
 │   ├── appMetadata.mjs           # app-metadata.json 讀寫（已完成專案）

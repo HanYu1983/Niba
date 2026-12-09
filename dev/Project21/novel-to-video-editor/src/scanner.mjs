@@ -145,7 +145,13 @@ async function readNormalizedProject(filePath) {
   }
 
   const normalized = normalizeProjectData(raw, path.basename(filePath));
-  const result = { ...normalized, mtimeMs: stat.mtimeMs, size: stat.size };
+  const result = {
+    ...normalized,
+    mtimeMs: stat.mtimeMs,
+    size: stat.size,
+    // 建立時間：部分檔案系統不支援 birthtime（回傳 0），退回 ctime。
+    createdMs: stat.birthtimeMs > 0 ? stat.birthtimeMs : stat.ctimeMs,
+  };
   projectCache.set(filePath, result);
   return result;
 }
@@ -200,6 +206,7 @@ export async function scanProjectCatalog(config, { logWarnings = true } = {}) {
           data: result.data,
           mtimeMs: result.mtimeMs,
           size: result.size,
+          createdMs: result.createdMs,
         });
         for (const note of result.warnings) notes.push(`${key}: ${note}`);
       } catch (error) {
@@ -243,6 +250,7 @@ export async function loadProject(config, key) {
     data: result.data,
     mtimeMs: result.mtimeMs,
     size: result.size,
+    createdMs: result.createdMs,
   };
 }
 
@@ -253,5 +261,7 @@ export function projectSummary(project) {
     fileName: project.fileName,
     refCount: project.data.references.length,
     shotCount: project.data.shots.length,
+    createdAt: Number.isFinite(project.createdMs) ? new Date(project.createdMs).toISOString() : null,
+    createdMs: Number.isFinite(project.createdMs) ? project.createdMs : 0,
   };
 }

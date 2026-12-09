@@ -18,8 +18,13 @@
       </div>
 
       <div class="sidebar-tools">
-        <input id="search" type="search" placeholder="搜尋專案…" autocomplete="off">
+        <input id="search" type="search" placeholder="搜尋名稱或 key…" autocomplete="off">
         <button id="refresh-projects" class="icon-btn" title="重新掃描專案" aria-label="重新掃描專案">↻</button>
+      </div>
+
+      <div class="sidebar-sort">
+        <span class="sidebar-sort-label">排序</span>
+        <button id="sort-toggle" class="sort-btn" type="button" title="切換排序">名稱</button>
       </div>
 
       <button id="open-completed" class="completed-entry" type="button" title="管理 app-metadata.json 中已完成的專案">
