@@ -1,6 +1,6 @@
 {
   "projectKey": "test_story9/biejing_phase2_scene1.json",
-  "updatedAt": "2026-12-08T11:56:30.801Z",
+  "updatedAt": "2026-12-09T05:17:24.958Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
@@ -9,5 +9,12 @@
     "description": "",
     "playlist": "別境 雙生換命",
     "privacy": "private"
+  },
+  "tiktok": {
+    "title": "biejing_phase2_scene1",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
   }
 }

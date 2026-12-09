@@ -9,7 +9,7 @@ const corruptWarned = new Set();
 const YT_PRIVACY = new Set(['private', 'unlisted', 'public']);
 
 function normalizeYoutubePrivacy(value) {
-  return YT_PRIVACY.has(value) ? value : 'private';
+  return YT_PRIVACY.has(value) ? value : 'public';
 }
 
 const TIKTOK_PRIVACY = new Set([
@@ -34,7 +34,7 @@ export function emptyMetadata(projectKey) {
       title: '',
       description: '',
       playlist: '',
-      privacy: 'private',
+      privacy: 'public',
     },
     tiktok: {
       title: '',

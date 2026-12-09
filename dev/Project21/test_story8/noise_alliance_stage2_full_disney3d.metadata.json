@@ -1,0 +1,20 @@
+{
+  "projectKey": "test_story8/noise_alliance_stage2_full_disney3d.json",
+  "updatedAt": "2026-12-09T05:05:48.112Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "noise_alliance_stage2_full_disney3d",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

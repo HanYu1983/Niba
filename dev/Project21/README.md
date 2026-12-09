@@ -225,5 +225,5 @@ node workspace/tools/generate_videos_from_json_tela.mjs --json .\test_story9\sym
 ```
 
 ```
-node workspace/tools/burn_subtitles_into_video.mjs --video .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.mp4 --srt .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.zh-Hant.srt --out .\test_story9\output\biejing_phase2_scene1\final_20261208-195533-857.subtitled.mp4
+node workspace/tools/burn_subtitles_into_video.mjs --video .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.mp4 --srt .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.zh-Hant.srt --out .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.subtitled.mp4
 ```

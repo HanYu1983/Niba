@@ -1063,6 +1063,24 @@ body {
   gap: 12px;
 }
 
+/* 字幕燒錄：影片與字幕各一欄 */
+.burn-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.burn-panel code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(109, 140, 255, 0.12);
+  color: #c7d2fe;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .upload-actions {
   display: flex;
   align-items: center;
@@ -1187,7 +1205,8 @@ body {
 
 @media (max-width: 900px) {
   .upload-grid,
-  .upload-fields { grid-template-columns: 1fr; }
+  .upload-fields,
+  .burn-fields { grid-template-columns: 1fr; }
   .artifact-row { grid-template-columns: auto minmax(0, 1fr) auto; }
   .artifact-row a { grid-column: 2 / -1; }
 

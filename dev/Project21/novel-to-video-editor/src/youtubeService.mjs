@@ -50,7 +50,7 @@ export function srtToTimedTextXml(srt) {
 
 /**
  * 上傳影片（含標題／簡介）與選配字幕。
- * privacyStatus: private | unlisted | public（預設 private）。
+ * privacyStatus: private | unlisted | public（預設 public）。
  */
 export async function uploadToYouTube({
   token,
@@ -58,12 +58,12 @@ export async function uploadToYouTube({
   subtitlePath = null,
   title,
   description = '',
-  privacyStatus = 'private',
+  privacyStatus = 'public',
 }) {
   const videoBytes = await fs.readFile(filePath);
   const videoName = path.basename(filePath);
   const allowedPrivacy = new Set(['private', 'unlisted', 'public']);
-  const safePrivacy = allowedPrivacy.has(privacyStatus) ? privacyStatus : 'private';
+  const safePrivacy = allowedPrivacy.has(privacyStatus) ? privacyStatus : 'public';
   const metadata = {
     snippet: {
       title: String(title || videoName).trim() || videoName,

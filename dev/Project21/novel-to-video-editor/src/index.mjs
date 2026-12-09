@@ -25,6 +25,7 @@ import {
   requireValidTikTokToken,
 } from './tiktokService.mjs';
 import { burnSubtitlesWithTool } from './generators/subtitleBurner.mjs';
+import { buildOutputUrl } from './assetService.mjs';
 import { updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
@@ -388,7 +389,7 @@ async function handleGoogleEndpoints(req, res, config, url) {
       const description = typeof body.description === 'string' ? body.description : String(body.description || '');
       const playlist = String(body.playlist || '').trim();
       const allowedPrivacy = new Set(['private', 'unlisted', 'public']);
-      const privacy = allowedPrivacy.has(String(body.privacy || '')) ? String(body.privacy) : 'private';
+      const privacy = allowedPrivacy.has(String(body.privacy || '')) ? String(body.privacy) : 'public';
 
       // 使用者要求：標題/簡介/播放清單名稱放入專案 metadata 管理（上傳時一併保存）
       await updateYoutubeMeta(project, { title, description, playlist, privacy });
@@ -427,6 +428,60 @@ async function handleGoogleEndpoints(req, res, config, url) {
   }
 
   return false;
+}
+
+/** 字幕燒錄：把 SRT 燒成硬字幕，輸出 <原名>.subtitled.<ext>（不需要登入任何平台）。 */
+const SUBTITLED_SUFFIX_RE = /\.subtitled\.[^.]+$/i;
+
+async function handleSubtitleEndpoints(req, res, config, url) {
+  if (url.pathname !== '/api/subtitles/burn') return false;
+  if (req.method !== 'POST') {
+    res.writeHead(405, { Allow: 'POST' });
+    res.end();
+    return true;
+  }
+  try {
+    const body = await readJsonBody(req);
+    const project = await loadProject(config, body.projectKey);
+    const videoFile = String(body.videoFile || '');
+    if (!videoFile) throw new Error('請選擇要燒錄字幕的影片');
+    if (SUBTITLED_SUFFIX_RE.test(videoFile)) {
+      throw new Error('已含 .subtitled 後綴的影片不可再燒錄，請選擇原始影片');
+    }
+    const videoExt = path.extname(videoFile).toLowerCase();
+    if (!['.mp4', '.mov', '.mkv', '.webm', '.m4v'].includes(videoExt)) {
+      throw new Error('影片檔必須是 .mp4 / .mov / .mkv / .webm / .m4v');
+    }
+    const videoPath = assertInside(project.outputDir, path.join(project.outputDir, videoFile), '影片檔');
+    const videoStat = await fs.stat(videoPath).catch(() => null);
+    if (!videoStat?.isFile()) throw new Error(`影片檔不存在：${videoFile}`);
+
+    const subtitleFile = String(body.subtitleFile || '');
+    if (!subtitleFile) throw new Error('請選擇字幕檔');
+    if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
+    const subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
+    const subtitleStat = await fs.stat(subtitlePath).catch(() => null);
+    if (!subtitleStat?.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+
+    const baseName = path.basename(videoFile, path.extname(videoFile));
+    const outputName = `${baseName}.subtitled${videoExt}`;
+    const outputPath = assertInside(project.outputDir, path.join(project.outputDir, outputName), '輸出檔');
+
+    const burned = await burnSubtitlesWithTool(config, { videoPath, subtitlePath, outputPath });
+    const outputStat = await fs.stat(outputPath);
+
+    jsonResponse(res, 200, {
+      ok: true,
+      fileName: outputName,
+      url: buildOutputUrl(config, project, outputName),
+      size: outputStat.size,
+      withAudio: Boolean(burned.withAudio),
+      source: burned.source,
+    });
+  } catch (error) {
+    jsonResponse(res, 400, { ok: false, error: error.message || String(error) });
+  }
+  return true;
 }
 
 /** TikTok 登入狀態、上傳與發布狀態查詢；回傳 true 表示已處理。 */
@@ -515,7 +570,7 @@ async function handleTikTokEndpoints(req, res, config, url) {
       const disableStitch = Boolean(body.disableStitch);
       // direct = Direct Post 直接發布；draft = 上傳到收件匣草稿。
       // 未審核的 TikTok App 只能走 draft（或發到私人帳號）。
-      const mode = String(body.mode || 'direct').toLowerCase() === 'draft' ? 'draft' : 'direct';
+      const mode = String(body.mode || 'draft').toLowerCase() === 'direct' ? 'direct' : 'draft';
 
       // 上傳前先保存表單設定到專案 metadata，與 YouTube 面板行為一致。
       await updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch });
@@ -596,6 +651,7 @@ async function handleRequest(req, res, config, yoga) {
   }
 
   if (await handleGoogleEndpoints(req, res, config, url)) return;
+  if (await handleSubtitleEndpoints(req, res, config, url)) return;
   if (await handleTikTokEndpoints(req, res, config, url)) return;
 
   if (url.pathname === '/graphql' || url.pathname === '/graphql/') {

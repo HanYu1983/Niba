@@ -65,7 +65,7 @@ export function describeTikTokFailReason(reason) {
 }
 
 /** Direct Post 需要 video.publish；草稿（收件匣）需要 video.upload。 */
-export function tiktokRequiredScope(mode = 'direct') {
+export function tiktokRequiredScope(mode = 'draft') {
   return mode === 'draft' ? 'video.upload' : 'video.publish';
 }
 
@@ -74,7 +74,7 @@ export function tokenHasTikTokScope(token, scope) {
 }
 
 /** 上傳前先檢查 token 是否有該模式需要的 scope，避免白忙一場燒字幕。 */
-export function assertTikTokScope(token, mode = 'direct') {
+export function assertTikTokScope(token, mode = 'draft') {
   const scope = tiktokRequiredScope(mode);
   const granted = String(token?.scope || '').split(/[,\s]+/).filter(Boolean);
   // 有些 token 不回報 scope，交給 API 判斷，不要誤擋。
@@ -332,7 +332,7 @@ export async function publishVideoToTikTok({
   disableComment = false,
   disableDuet = false,
   disableStitch = false,
-  mode = 'direct',
+  mode = 'draft',
 }) {
   const uploadMode = mode === 'draft' ? 'draft' : 'direct';
   assertTikTokScope(token, uploadMode);

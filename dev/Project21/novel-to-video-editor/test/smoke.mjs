@@ -617,6 +617,49 @@ async function main() {
       await fs.rm(burnPath, { force: true });
       checks.push('TikTok 字幕燒錄（workspace 工具）');
 
+      // 16a. 上傳頁的「燒錄字幕」端點：輸出 <原名>.subtitled.<ext>，且成品不可再當來源。
+      const burnExt = path.extname(realFinalName);
+      const expectedBurnName = `${path.basename(realFinalName, burnExt)}.subtitled${burnExt}`;
+      const burnResponse = await fetch(`${realInstance.url}/api/subtitles/burn`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          projectKey: 'demo/story.json',
+          videoFile: realFinalName,
+          subtitleFile: realMerge.subtitleFile,
+        }),
+      });
+      const burnJson = await burnResponse.json().catch(() => ({}));
+      assert(burnResponse.status === 200 && burnJson.ok === true, `燒錄端點應成功，實際：${JSON.stringify(burnJson)}`);
+      assert(burnJson.fileName === expectedBurnName, `輸出檔名應為 ${expectedBurnName}，實際 ${burnJson.fileName}`);
+      assert((await fs.stat(path.join(ttOutputDir, expectedBurnName))).size > 0, '燒錄端點應產生非空檔案');
+
+      const artifactsAfterBurn = (await realGql(`query($k: ID!) {
+        projectArtifacts(projectKey: $k) { videos { name } }
+      }`, { k: 'demo/story.json' })).data.projectArtifacts;
+      assert(
+        artifactsAfterBurn.videos.some((item) => item.name === expectedBurnName),
+        '燒錄成品應出現在成果物清單',
+      );
+
+      const reBurn = await fetch(`${realInstance.url}/api/subtitles/burn`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          projectKey: 'demo/story.json',
+          videoFile: expectedBurnName,
+          subtitleFile: realMerge.subtitleFile,
+        }),
+      });
+      const reBurnJson = await reBurn.json().catch(() => ({}));
+      assert(reBurn.status === 400 && /\.subtitled/.test(reBurnJson.error || ''), '已含 .subtitled 的影片應被拒絕再燒錄');
+
+      const burnGet = await fetch(`${realInstance.url}/api/subtitles/burn`);
+      assert(burnGet.status === 405, '燒錄端點只接受 POST');
+
+      await fs.rm(path.join(ttOutputDir, expectedBurnName), { force: true });
+      checks.push('字幕燒錄端點（.subtitled.mp4）');
+
       // 16b. 長台詞必須自動換行，避免燒錄後超出畫面被截掉。
       const longLine = '這是一段非常長的中文字幕用來測試自動換行是否會超出畫面寬度而被截掉'.repeat(2);
       const assProbe = srtToAss(`1\n00:00:00,000 --> 00:00:02,000\n${longLine}\n`, {
