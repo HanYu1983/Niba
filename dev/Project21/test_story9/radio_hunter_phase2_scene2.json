@@ -1,0 +1,304 @@
+{
+  "references": [
+    {
+      "id": "ref_xiner",
+      "type": "character_headshot",
+      "prompt": "Close-up studio headshot portrait of a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, neutral expression, facing forward, plain solid neutral gray background, even soft studio lighting on face, sharp focus on facial features."
+    },
+    {
+      "id": "ref_mr_liang",
+      "type": "character_headshot",
+      "prompt": "Close-up studio headshot portrait of a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, neutral expression, facing forward, plain solid neutral gray background, even soft studio lighting on face, sharp focus on facial features."
+    }
+  ],
+  "shots": [
+    {
+      "id": "SC02_S01",
+      "prompt": "Medium shot at 7:30 AM outside a bright breakfast shop beside an MRT station, illuminated by soft natural morning side sunlight with gentle 1:2 high-key contrast. Standing in line holding a steaming cup of soy milk and wearing a single-ear wireless earbud with no sound playing, a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, begins looking ahead in cool morning detachment, then raises her smartphone to frame the steaming soy milk with quiet, deliberate calculation. Audio: faint distant morning street ambiance and muffled breakfast shop chatter contrasted with quiet stillness, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S02",
+      "prompt": "Medium close-up at 7:30 AM in the bright morning sunlight outside the MRT breakfast shop, soft natural side light on her face with 1:2 contrast. Wearing a neat dark charcoal blazer over a white blouse, a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face looks down at her smartphone screen with cool concentration, then—as she taps to send the soy milk photo—a faint, practiced softness touches the corners of her mouth while her eyes remain unmoved. Lips not moving as her gentle, freshly-awakened voice-over reads the text message: \"早安，梁大哥。昨晚睡得好嗎？\" Audio: soft, slightly sleepy yet sweet young female voice-over over faint morning street white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "早安，梁大哥。昨晚睡得好嗎？",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S03",
+      "prompt": "Close-up on her smartphone screen held in her hand under bright 7:30 AM morning sunlight outside the breakfast shop, the screen showing the steaming soy milk photo and typing bubbles (interface text only, not a subtitle). Her voice-over continues gently as the message sends: \"我夢到自己還在打電話，嚇醒了。還好，窗外有陽光。\" Audio: soft, slightly vulnerable young female voice-over with crisp message-sent chime over faint morning street ambiance, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我夢到自己還在打電話，嚇醒了。還好，窗外有陽光。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S04",
+      "prompt": "Close-up at 7:30 AM in the morning sunlight outside the MRT breakfast shop, soft natural side light illuminating her face. a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, begins with a lingering trace of soft, waking-up gentleness in her eyes as she looks down at her phone. Driven by cold, methodical detachment as she lowers the phone and her off-screen inner monologue begins, the warmth drains immediately from her face: her eyelids narrow slightly into sharp focus, her chin lifts a fraction, and the soft curve of her lips flattens into a cool, unmoved line, settling into calm businesslike composure. Lips not moving as her inner monologue plays off-screen: \"這叫「生活滲透」。我要讓他覺得，我睜開眼的第一個念頭是分享。\" Audio: calm, analytical, detached young female inner monologue voice over faint morning street white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "這叫「生活滲透」。我要讓他覺得，我睜開眼的第一個念頭是分享。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S05",
+      "prompt": "Close-up overhead insert on a desk in the cool-white office cubicle during the day, clean daylight and overhead office light. A hand writes neatly with a pen inside an open dark-red business notebook, updating a handwritten Chinese tag reading \"【渴望救贖感】\" (handwritten notebook text only, not a subtitle). Her inner monologue continues off-screen: \"我在筆記本上更新了標籤：【渴望救贖感】。\" Audio: crisp pen-on-paper scratching and cool, detached young female inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我在筆記本上更新了標籤：【渴望救贖感】。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S06",
+      "prompt": "Medium close-up in the cool-white daytime office cubicle, clean overhead and window light with 1:4 contrast. a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, sits at her desk resting her chin lightly on one hand while looking down at the dark-red notebook. Starting in cool analytical stillness, as she recalls his gentle question from the night before, a subtle flicker of clinical disdain passes across her eyes and her brow tightens just a fraction as she dissects his weakness. Lips not moving as her inner monologue continues: \"他昨晚問我累不累，那不是客套，是他在尋找一個可以施與同情的對象。\" Audio: cool, calculating young female inner monologue voice over steady office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "他昨晚問我累不累，那不是客套，是他在尋找一個可以施與同情的對象。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S07",
+      "prompt": "Tight close-up on the face of a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the cool-white daytime office cubicle, neutral fluorescent and window light. She begins with her gaze lowered coldly toward the notebook page, eyelids slightly narrowed in detached calculation. Driven by quiet amusement and cold control as her off-screen inner monologue reaches the idea of playing the injured bird, her brow and eyelids briefly soften into a rehearsed flicker of fragile innocence, before one corner of her lips lifts in a subtle, fleeting half-smirk and settles back flat, her dark eyes locking steadily onto the page. Lips not moving as her inner monologue continues: \"男人對弱小的生物有種天然的統治欲，而我，只要負責當那隻受傷的小鳥。\" Audio: icy, precise young female inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "男人對弱小的生物有種天然的統治欲，而我，只要負責當那隻受傷的小鳥。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S08",
+      "prompt": "Tight overhead insert on the open dark-red business notebook in the daytime office cubicle, clean white office light. The pen tip slowly draws a deliberate closed circle around the handwritten Chinese name \"梁先生\" (handwritten notebook text only, not a subtitle). Audio: steady pen-on-paper circling sound over quiet office white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S09",
+      "prompt": "Close-up on a clean, orderly office desk in a quiet daytime office, illuminated by cool-white computer monitor light and neutral indoor office lighting. Beside the cold glowing monitor and a neat stack of contracts, a smartphone vibrates on the desk and lights up showing the warm steaming soy milk photo (interface text only, not a subtitle), looking conspicuously out of place next to the cold screen. Audio: low-frequency phone vibration buzz on wood desk over quiet office air-conditioning white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S10",
+      "prompt": "Medium close-up in the calm, orderly daytime office, cool-white monitor glow and neutral indoor light with 1:4 contrast. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, picks up a sleek silver fountain pen and taps it lightly against his notebook on the desk. Looking at the soy milk photo on his phone, his eyes begin guarded and observant, then soften a fraction at the absurdity of the contrast before his jaw steadies back into gentlemanly restraint. Lips not moving as his warm, restrained voice-over reads his typed reply: \"夢到工作？看來妳需要一個真正的假期。\" Audio: light metallic pen tap on paper and warm, measured middle-aged male voice-over over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "夢到工作？看來妳需要一個真正的假期。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S11",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white computer screen light illuminating the front of his face. Beginning with a polite, composed gaze at his phone, his eyes flick down to the silver fountain pen in his hand and the neat stack of contracts beside his keyboard—a brief, sobering flash of self-discipline tightening his jaw as he reminds himself of his professional boundary. Lips not moving as his voice-over finishes typing the message: \"早餐要吃飽，那是妳今天唯一的戰鬥力。\" Audio: soft smartphone typing clicks and calm, gentlemanly middle-aged male voice-over over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "早餐要吃飽，那是妳今天唯一的戰鬥力。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S12",
+      "prompt": "Medium shot in the quiet daytime office, cool-white monitor glow and neutral overhead lighting with 1:4 contrast. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, leans back slightly in his office chair holding the silver fountain pen between his fingers. Beginning with a sober, disciplined expression, genuine intellectual intrigue surfaces—one corner of his mouth hints at an amused, knowing curve while his deep-set eyes stay sharp and alert. Lips not moving as his inner monologue plays off-screen: \"她很有趣。她知道點到為止，不急著收線。\" Audio: calm, perceptive middle-aged male inner monologue voice over quiet office air-conditioning room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "她很有趣。她知道點到為止，不急著收線。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S13",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white screen light on his composed face. The brief amusement fades from his eyes as he looks steadily at the smartphone beside his keyboard; his brow settles lower and his gaze narrows slightly in quiet vigilance, sensing the invisible net tightening. Lips not moving as his inner monologue continues: \"但我能感覺到那個「圈」正在收攏。\" Audio: steady, watchful middle-aged male inner monologue voice over quiet office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "但我能感覺到那個「圈」正在收攏。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S14",
+      "prompt": "Over-the-shoulder medium close-up from behind a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, seated at his daytime office desk, cool-white monitor light illuminating the desk surface and the silver pen in his hand. Gazing down at the warm soy milk photo on his phone screen, his shoulders remain poised yet his head tilts slightly as he weighs her quiet intrusion into his daily routine. Lips not moving as his inner monologue continues: \"她想進我的生活，想成為我日常的一部分。\" Audio: calm, reflective middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "她想進我的生活，想成為我日常的一部分。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S15",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white monitor light across his defined jawline and calm eyes. He begins with a fleeting, almost wistful softness at the thought of being remembered, then twirls the silver fountain pen once between his fingers—driven by dry self-awareness, his gaze cools and his lips press briefly together into sober realism. Lips not moving as his inner monologue continues: \"我享受這種被惦記的感覺，但我很清楚，這份關心是按時計費的。\" Audio: dry, rational middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "我享受這種被惦記的感覺，但我很清楚，這份關心是按時計費的。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S16",
+      "prompt": "Tight close-up on the calm, observant eyes of a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white monitor light reflecting subtly in his pupils. Starting in sober watchfulness, a quiet, detached challenge settles into his gaze—his eyelids stay steady, unblinking, as if watching a performance from the front row. Lips not moving as his inner monologue concludes: \"我只是想看看，她能演到什麼時候。\" Audio: quiet, teasingly detached middle-aged male inner monologue voice over steady office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我只是想看看，她能演到什麼時候。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S17",
+      "prompt": "Medium close-up at 2:00 PM in the quiet daytime telemarketing office cubicle, bright afternoon window light mixing with neutral white office light. a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, sits at her desk typing calmly on her smartphone; her face stays completely composed and businesslike, only her brow softening slightly as she crafts an earnest persona in text. Lips not moving as her warm, earnest voice-over reads the message she sends: \"梁大哥，我剛幫一個老客戶處理完理賠，\" Audio: gentle, sincere-sounding young female voice-over over faint afternoon office keyboard clicks, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "梁大哥，我剛幫一個老客戶處理完理賠，",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S18",
+      "prompt": "Close-up on the young woman's fingers typing swiftly on her smartphone screen in the 2:00 PM daytime office cubicle, soft afternoon light across her desk. Her earnest voice-over continues: \"看到他拿回錢時鬆一口氣的樣子，\" Audio: gentle, empathetic young female voice-over and soft screen-tap sounds over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "看到他拿回錢時鬆一口氣的樣子，",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S19",
+      "prompt": "Close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, neutral indoor light on her face. While her warm voice-over speaks of finding meaning in her work, her actual expression reveals zero warmth—her eyes remain cool and steady on the screen, her mouth relaxed in detached indifference as she finishes typing. Lips not moving as her warm voice-over continues: \"我突然覺得，我的工作好像也沒那麼討厭。\" Audio: soft, reflective young female voice-over over quiet office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我突然覺得，我的工作好像也沒那麼討厭。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S20",
+      "prompt": "Medium shot from the side in the 2:00 PM daytime office cubicle, soft afternoon light from the window. a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, taps send with an unhurried thumb and sets her phone lightly on the desk beside the dark-red notebook, her chin lifting slightly as she waits calmly for him to take the bait. Lips not moving as her voice-over finishes: \"雖然很累，但能幫到人，真好。\" Audio: warm, earnest young female voice-over followed by a soft message-sent chime over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "雖然很累，但能幫到人，真好。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S21",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, at his 2:00 PM daytime office desk, cool-white monitor light and afternoon indoor light with 1:4 contrast. Reading the incoming message on his phone, one eyebrow rises slightly in skeptical recognition and the corner of his mouth tightens with dry amusement; he picks up the silver fountain pen and writes the Chinese characters \"價值觀包裝\" on a sheet of paper (handwritten paper text only, not a subtitle). Audio: crisp fountain pen nib scratching on paper over quiet office air-conditioning room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S22",
+      "prompt": "Medium close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, at his 2:00 PM daytime office desk, cool-white screen glow on his face. Beginning with a sharp, knowing glint in his eyes after writing his note, he types a probing reply on his smartphone with calm, controlled precision, testing her mask. Lips not moving as his incisive, composed voice-over reads his message: \"能這樣想很難得，妡兒。妳是在賣產品，還是在賣安全感？\" Audio: crisp, incisive middle-aged male voice-over with a subtle questioning edge over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "能這樣想很難得，妡兒。妳是在賣產品，還是在賣安全感？",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S23",
+      "prompt": "Close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, cool-white screen light reflecting on her face. Reading his sharp reply, her eyes flicker briefly with surprised respect for his acuity, then sharpen into a cold, razor-edged smile as she counters without hesitation, her fingers typing swiftly. Lips not moving as her sincere-sounding voice-over reads her reply: \"梁大哥，你總是這麼犀利。我只是在賣『不讓遺憾發生』的機會。\" Audio: smooth, seemingly candid young female voice-over contrasting with her cold smile, over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "梁大哥，你總是這麼犀利。我只是在賣『不讓遺憾發生』的機會。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S24",
+      "prompt": "Tight close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, cold screen light on her delicate features. Keeping a faint, coldly calculating curve at the corner of her lips, her eyes narrow slightly in strategic precision as she prepares to drop her biggest hook, contrasting sharply with the disarming tenderness of her message. Lips not moving as her voice-over continues softly: \"但我最想要的，其實是能跟像你這樣的人，\" Audio: soft, disarmingly sincere young female voice-over over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "但我最想要的，其實是能跟像你這樣的人，",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S25",
+      "prompt": "Close-up on her smartphone screen in the 2:00 PM daytime office cubicle showing her newly sent message bubble reading \"單純地喝杯咖啡，不談合約，不談業績。\" (interface text only, not a subtitle). Her voice-over concludes gently: \"單純地喝杯咖啡，不談合約，不談業績。\" Audio: soft, intimate young female voice-over followed by a quiet message-sent chime over office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "單純地喝杯咖啡，不談合約，不談業績。",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S26",
+      "prompt": "Medium close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, leaning back slightly in her chair with the closed dark-red notebook on her desk. She begins with a cool, unhurried gaze at her phone; driven by quiet certainty as she reads his rational defenses like an open book, her chin lifts subtly and her eyes settle into calm dominance. Lips not moving as her inner monologue plays off-screen: \"我看準了。他這種理智的人，最怕別人對他有企圖。\" Audio: assured, coldly confident young female inner monologue voice over quiet office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我看準了。他這種理智的人，最怕別人對他有企圖。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S27",
+      "prompt": "Tight close-up on the eyes and lips of a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, cool indoor light. Resting one finger lightly on the edge of the dark-red notebook, her calm eyes brighten with a brief flash of cold triumph as the corner of her mouth tilts slightly upward in quiet satisfaction. Lips not moving as her inner monologue continues: \"所以我偏要說「不談業績」。\" Audio: crisp, triumphant young female inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "所以我偏要說「不談業績」。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S28",
+      "prompt": "Close-up insert on the open dark-red business notebook under daytime office light, the drawn circle around \"梁先生\" clearly visible (handwritten notebook text only, not a subtitle). Her inner monologue continues off-screen: \"我要把那個「圈」畫得更大，大到讓他以為，\" Audio: cool, deliberate young female inner monologue voice over quiet office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我要把那個「圈」畫得更大，大到讓他以為，",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S29",
+      "prompt": "Medium shot of a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a neat dark charcoal blazer over a white blouse, in the 2:00 PM daytime office cubicle, looking out toward the window with cool composure. Sitting motionless beside her phone and dark-red notebook, the last trace of a smirk fades from her face, leaving an icy, patient stillness as she waits for the trap to close. Lips not moving as her inner monologue concludes: \"他已經跳出了我的業務範圍，進到了我的心裡。\" Audio: calm, icy young female inner monologue voice over steady office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "他已經跳出了我的業務範圍，進到了我的心裡。",
+      "ref_ids": [
+        "ref_xiner"
+      ]
+    },
+    {
+      "id": "SC02_S30",
+      "prompt": "Close-up on the man's smartphone screen resting on his 2:00 PM office desk beside the paper reading \"價值觀包裝\", the screen clearly displaying the message \"單純地喝杯咖啡，不談合約，不談業績。\" (interface text only, not a subtitle). Audio: quiet office air-conditioning white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S31",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in his 2:00 PM daytime office, cool-white monitor light casting 1:4 contrast across his composed face. He begins looking down at the phone screen with his usual analytical calm; as the phrase 'no sales talk' registers, the relaxed line of his mouth vanishes, his jaw tightens, and his eyes lock onto the screen in grave realization. Lips not moving as his grave inner monologue plays off-screen: \"「不談業績」。這句話本身就是最強的推銷。\" Audio: serious, guarded middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "「不談業績」。這句話本身就是最強的推銷。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S32",
+      "prompt": "Medium close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, seated in his 2:00 PM daytime office, cool-white monitor light on his face, the cold office background behind him. Driven by growing unease as he realizes she has erased the boundary he relied on, his brow draws subtly inward, his eyelids narrow, and his breathing pauses a beat as his posture stiffens. Lips not moving as his inner monologue continues: \"她把界線撤掉了，這反而讓我感到不安。\" Audio: tense, alert middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "她把界線撤掉了，這反而讓我感到不安。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    },
+    {
+      "id": "SC02_S33",
+      "prompt": "Tight close-up insert on the man's hand on the 2:00 PM office desk, cool-white monitor light glinting off the metallic barrel. His fingers grip the cold silver fountain pen noticeably tighter, knuckles turning slightly pale against the paper reading \"價值觀包裝\" (handwritten paper text only, not a subtitle). His inner monologue continues off-screen: \"我手中的鋼筆握得更緊了，那金屬的冰冷感提醒我：\" Audio: faint tense creak of fingers gripping metal pen and grave middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我手中的鋼筆握得更緊了，那金屬的冰冷感提醒我：",
+      "ref_ids": []
+    },
+    {
+      "id": "SC02_S34",
+      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in his 2:00 PM daytime office, cool-white monitor light illuminating one side of his composed, vigilant face. Holding the silver fountain pen tightly in his hand without looking away from the screen, his eyes stay dark, steady, and deeply guarded—the cold metal anchor keeping his composure intact even as unease lingers behind his gaze. Lips not moving as his inner monologue concludes: \"男人在覺得自己最安全的時候，通常就是最危險的時候。\" Audio: heavy, sober middle-aged male inner monologue voice fading into steady office white-noise room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "男人在覺得自己最安全的時候，通常就是最危險的時候。",
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
+    }
+  ]
+}

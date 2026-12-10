@@ -545,14 +545,6 @@ function renderEditForm(kind, id, { prompt, duration = null }) {
   `;
 }
 
-function sortFiles(files, selected) {
-  return [...files].sort((a, b) => {
-    if (a === selected) return -1;
-    if (b === selected) return 1;
-    return 0;
-  });
-}
-
 const BATCH_LABELS = { ref: '參考圖', shot: '分鏡' };
 
 /** 批次生成的目標 id；分鏡會跳過已勾選「忽略合併」的項目。 */
@@ -1446,7 +1438,9 @@ function mediaBlock(url, kind, alt) {
 
 function versionChips(kind, targetId, files, selectedFile) {
   if (!files.length) return '<span class="muted" style="font-size:11px">尚無版本</span>';
-  return sortFiles(files, selectedFile).map((fileName) => `
+  // 版本一律照伺服器回傳的固定順序（建立時間新→舊）呈現；
+  // 選用只改「選取標記」，不會把選中的檔案移到最前面。
+  return files.map((fileName) => `
     <button type="button"
       class="chip ${fileName === selectedFile ? 'selected' : ''}"
       data-action="select-${kind}"

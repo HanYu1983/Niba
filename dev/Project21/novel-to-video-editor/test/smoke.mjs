@@ -703,6 +703,12 @@ async function main() {
     assert(frontFlag.isFlagged === true, '前端標記瑕疵 document 應可標記分鏡');
     await queryOk(flagDocMatch[1], { projectKey: 'demo/story.json', shotId: 'shot_01', flagged: false });
     checks.push('分鏡標記瑕疵開關');
+    // 版本順序固定：選用版本只改標記，不可把選中的檔案移到 chips 最前面。
+    assert(!appJsText.includes('sortFiles('), '版本 chips 不可依選用狀態重排（sortFiles 應已移除）');
+    const versionChipsBody = appJsText.match(/function versionChips\([\s\S]*?\n\}/);
+    assert(versionChipsBody && versionChipsBody[0].includes('files.map('),
+      'versionChips 應直接照 files 的固定順序渲染');
+    checks.push('版本選用不改變排序');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),
