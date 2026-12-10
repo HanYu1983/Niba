@@ -32,7 +32,7 @@
       "id": "SC01_S03",
       "prompt": "Medium close-up in the cool-white late-night telemarketing office cubicle at 10:00 PM, harsh overhead fluorescent light and faint monitor glow on one side of her face, distant city night lights behind the floor-to-ceiling window. Wearing a dark charcoal blazer over a white blouse and a single-ear office headset, a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face begins with a cool, businesslike stillness in her eyes as she presses the desk phone button. Intending to project immediate warmth and vulnerability the moment the line connects, her slumped shoulders straighten slightly, her brow softens, and her eyelids relax into a gentle, pleading curve as she speaks with restrained, breathy lip movement: \"餵？梁大哥嗎？我是妡兒。\" Audio: soft, deliberately fragile young female voice with slight breathy warmth over faint headset static, no music. No subtitles, no captions.",
       "duration": 3,
-      "dialog": "餵？梁大哥嗎？我是妡兒。",
+      "dialog": "喂？梁大哥嗎？我是妡兒。",
       "ref_ids": [
         "ref_xiner"
       ]
@@ -57,7 +57,7 @@
     },
     {
       "id": "SC01_S06",
-      "prompt": "Tight close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a dark charcoal blazer over a white blouse, in the cool-white telemarketing cubicle at 10:00 PM, harsh overhead fluorescent light casting cold shadows. She begins with the lingering softness of her rehearsed plea still on her brow; driven by cold, clinical calculation as her off-screen inner monologue begins, that fragile warmth drains away—her brow flattens, her eyelids narrow slightly in sharp appraisal, and her mouth settles into an unmoved, composed line. Lips not moving as her inner monologue plays off-screen: \"這就是第一步。我必須讓他覺得，這通電話不是為了業績，而是「我撐不住了」。\" Audio: cool, composed, analytical young female inner monologue voice, crisp and detached, over faint office room tone, no music. No subtitles, no captions.",
+      "prompt": "Tight close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a dark charcoal blazer over a white blouse, in the cool-white telemarketing cubicle at 10:00 PM, harsh overhead fluorescent light casting cold shadows. She begins with the lingering softness of her rehearsed plea still on her brow; driven by cold, clinical calculation as her off-screen inner monologue begins, that fragile warmth drains away—her brow flattens, her eyelids narrow slightly in sharp appraisal, and her lips remain firmly closed in an unmoved, composed line without speaking or parting. Completely silent visually with zero lip movement, as an internal voiceover plays off-screen: \"這就是第一步。我必須讓他覺得，這通電話不是為了業績，而是「我撐不住了」。\" Audio: cool, composed, analytical young female inner monologue voice (voiceover only, no lip-sync), crisp and detached, over faint office room tone, no music. No subtitles, no captions.",
       "duration": 8,
       "dialog": "這就是第一步。我必須讓他覺得，這通電話不是為了業績，而是「我撐不住了」。",
       "ref_ids": [
@@ -75,7 +75,7 @@
     },
     {
       "id": "SC01_S08",
-      "prompt": "Close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a dark charcoal blazer over a white blouse, in the cool-white telemarketing cubicle at 10:15 PM, cold fluorescent light on her face, looking down toward the open dark-red notebook on her desk. Starting with her gaze fixed coolly on his name, driven by quiet certainty over her psychological trap, her chin lifts slightly and one corner of her mouth tightens in subtle self-assurance before settling flat. Lips not moving as her inner monologue concludes: \"我用的不是推銷，是授權——授權他進入我的私人領域。\" Audio: calm, assured young female inner monologue voice over faint office room tone, no music. No subtitles, no captions.",
+      "prompt": "Close-up on a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a dark charcoal blazer over a white blouse, in the cool-white telemarketing cubicle at 10:15 PM, cold fluorescent light on her face. She begins looking down at the open dark-red notebook on her desk with cool, narrowed eyes and flat lips. Driven by quiet, predatory amusement as her inner monologue contrasts hard selling with granting him privileged access, her gaze lifts slowly off the page toward the dark office window—one eyebrow arches a fraction, a sharp glint of control enters her almond-shaped eyes, and one corner of her mouth curls upward into a distinct, knowing half-smirk, holding that coolly triumphant expression as her lower eyelids tighten slightly in focused anticipation. Lips not moving as her inner monologue concludes: \\\"我用的不是推銷，是授權——授權他進入我的私人領域。\\\" Audio: calm, assured young female inner monologue voice over faint office room tone, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "我用的不是推銷，是授權——授權他進入我的私人領域。",
       "ref_ids": [
@@ -139,7 +139,9 @@
       "prompt": "Tight close-up on the silver fountain pen nib sketching slow abstract loops on paper under warm-amber lamplight in the quiet living room at 10:15 PM, deep shadow around the table edge. His inner monologue concludes: \"那是我思考時的習慣。\" Audio: quiet pen-on-paper sound and steady middle-aged male inner monologue voice over faint low-decibel ambient jazz. No subtitles, no captions.",
       "duration": 2,
       "dialog": "那是我思考時的習慣。",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
     },
     {
       "id": "SC01_S16",
