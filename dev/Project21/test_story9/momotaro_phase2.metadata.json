@@ -2,14 +2,16 @@
   "projectKey": "test_story9/momotaro_phase2.json",
   "name": "新桃太娘",
   "description": "",
-  "updatedAt": "2026-12-09T17:56:37.480Z",
+  "updatedAt": "2026-12-09T18:52:58.172Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [
     "B03_S02"
   ],
   "flaggedShots": [
-    "B06_S01"
+    "B06_S01",
+    "B13_S01",
+    "B13_S02"
   ],
   "youtube": {
     "title": "",
