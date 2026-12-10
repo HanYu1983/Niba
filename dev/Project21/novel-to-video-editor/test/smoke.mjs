@@ -709,6 +709,34 @@ async function main() {
     assert(versionChipsBody && versionChipsBody[0].includes('files.map('),
       'versionChips 應直接照 files 的固定順序渲染');
     checks.push('版本選用不改變排序');
+    // 工具列：分頁、常按動作與下拉選單收在同一列；常按的不可被收進選單。
+    assert(appJsText.includes('class="toolbar"'), '專案頁應有統一的工具列');
+    assert(!appJsText.includes('renderTabBar('), '分頁應併入工具列，不再有獨立 tab-bar');
+    assert(appJsText.includes('renderTabButtons()'), '分頁按鈕應由 renderTabButtons 產生');
+    assert(appJsText.includes('data-action="toggle-menu"'), '工具列應有下拉選單切換鈕');
+    assert(appJsText.includes("action === 'toggle-menu'"), 'toggle-menu 需有對應處理');
+    const toolbarBody = appJsText.match(/function renderToolbar\([\s\S]*?\n\}/);
+    assert(toolbarBody, '應有 renderToolbar 函式');
+    for (const action of ['sync-durations', 'merge']) {
+      assert(toolbarBody[0].includes(`data-action="${action}"`), `工具列應直接顯示 ${action}（常按按鈕不下拉）`);
+    }
+    assert(toolbarBody[0].includes('renderTabButtons()'), '分頁按鈕應直接放在工具列內');
+    assert(/function renderTabButtons\([\s\S]*?data-action="switch-tab"/.test(appJsText), '分頁按鈕需帶 switch-tab');
+    assert(toolbarBody[0].includes('data-action="toggle-menu"'), '工具列需含下拉選單');
+    assert(!toolbarBody[0].includes('data-action="reload"') || toolbarBody[0].indexOf('menu-panel') < toolbarBody[0].indexOf('data-action="reload"'),
+      '重新載入等低頻動作應放在下拉選單內');
+    // 分頁已提供 Raw JSON / 發布，工具選單不再重複放捷徑。
+    assert(!toolbarBody[0].includes('data-action="toggle-raw"'), '工具選單不應再有 Raw JSON 捷徑');
+    assert(!toolbarBody[0].includes('data-action="toggle-upload"'), '工具選單不應再有上傳 YouTube／回分頁捷徑');
+    checks.push('工具列整合與下拉選單');
+    // 下拉面板必須緊貼按鈕，否則滑出按鈕、還沒進入面板的空隙會讓 :hover 中斷。
+    const cssText = await fs.readFile(new URL('../public/style.css', import.meta.url), 'utf8');
+    const menuPanelRule = cssText.match(/\.menu-panel \{([\s\S]*?)\n\}/);
+    assert(menuPanelRule, '應有 .menu-panel 樣式');
+    assert(/top: 100%/.test(menuPanelRule[1]), '下拉面板必須緊貼按鈕（top: 100%）');
+    assert(/padding-top:/.test(menuPanelRule[1]), '視覺間距要用面板自身的 padding-top，維持 hover 連續');
+    assert(!/calc\(100% \+/.test(menuPanelRule[1]), '不可用 calc(100% + N) 製造空隙，會讓 hover 斷鏈');
+    checks.push('下拉選單 hover 不斷鏈');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),

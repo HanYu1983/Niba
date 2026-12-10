@@ -1472,29 +1472,104 @@ body {
   .raw-status { max-width: 100%; }
 }
 
-.tab-bar {
+/* ---------- 專案工具列：分頁 + 常按動作 + 下拉選單 ---------- */
+
+.toolbar {
   display: flex;
+  align-items: center;
   gap: 8px;
-  margin: 10px 0 14px;
-  border-bottom: 1px solid var(--line, #2a2f3a);
-  padding-bottom: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.toolbar-tabs {
+  display: flex;
+  gap: 6px;
   flex-wrap: wrap;
 }
+
+/* 工具列上的按鈕比一般按鈕小一號，避免一列塞不下。 */
+.toolbar .btn {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.toolbar-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 22px;
+  margin: 0 2px;
+  background: var(--line-soft);
+}
+
 .tab-btn {
   appearance: none;
-  border: 1px solid var(--line, #3a4252);
+  border: 1px solid var(--line);
   background: transparent;
   color: inherit;
-  padding: 8px 14px;
+  padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
 }
-.tab-btn:hover { background: rgba(255,255,255,0.06); }
+.tab-btn:hover { background: rgba(255, 255, 255, 0.06); }
 .tab-btn.active {
   background: #e7dcc8;
   color: #1a1a1a;
   border-color: #e7dcc8;
   font-weight: 600;
 }
+
+/* 下拉選單：點擊切換 .open，滑鼠移入也會展開（觸控裝置只靠點擊）。
+   面板必須緊貼按鈕（top:100%），視覺間距用面板自身的 padding-top 做，
+   否則滑出按鈕、還沒進到面板的空隙會讓 :hover 中斷、選單瞬間消失。 */
+.menu { position: relative; display: inline-flex; }
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 40;
+  display: none;
+  padding-top: 8px;
+  min-width: 190px;
+}
+
+.menu.open > .menu-panel { display: block; }
+
+@media (hover: hover) {
+  .menu:hover > .menu-panel { display: block; }
+}
+
+.menu-panel-inner {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  box-shadow: var(--shadow);
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-item:hover { background: rgba(109, 140, 255, 0.14); }
+.menu-item:disabled { opacity: 0.5; cursor: progress; }
+.menu-item + .menu-item { margin-top: 2px; }

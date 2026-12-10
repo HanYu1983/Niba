@@ -25,6 +25,8 @@ const state = {
   merge: null,
   busy: new Set(),
   search: '',
+  /** 工具列目前展開的下拉選單：null | 'project' | 'tools' */
+  menu: null,
   health: null,
   editing: null,
   /** 批次生成進度：{ kind, total, processed, ok, failed[], currentId, stopRequested, finished } */
@@ -1582,13 +1584,63 @@ function renderMergeBanner(merge) {
   `;
 }
 
-function renderTabBar() {
+/** 分頁按鈕：常按，直接放在工具列上，不收進下拉選單。 */
+function renderTabButtons() {
+  return TABS.map((tab) => `
+    <button type="button" class="tab-btn ${state.tab === tab ? 'active' : ''}" data-action="switch-tab" data-tab="${tab}">
+      ${esc(TAB_LABELS[tab])}
+    </button>`).join('');
+}
+
+/**
+ * 專案工具列：把所有動作收在同一列。
+ * 常按的（分頁、校正時長、合併影片）直接顯示，其餘依性質分組進下拉選單。
+ */
+function renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy }) {
+  const open = state.menu;
+  const menuClass = (name) => `menu ${open === name ? 'open' : ''}`;
+  const expanded = (name) => (open === name ? 'true' : 'false');
+
   return `
-    <nav class="tab-bar" aria-label="專案頁籤">
-      ${TABS.map((tab) => `
-        <button type="button" class="tab-btn ${state.tab === tab ? 'active' : ''}" data-action="switch-tab" data-tab="${tab}">
-          ${esc(TAB_LABELS[tab])}
-        </button>`).join('')}
+    <nav class="toolbar" aria-label="專案工具列">
+      <div class="toolbar-tabs">${renderTabButtons()}</div>
+
+      <span class="toolbar-sep" aria-hidden="true"></span>
+
+      <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy || batchBusy ? 'disabled' : ''}
+        title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
+        ${durationBusy ? '校正中…' : '校正時長'}
+      </button>
+      <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
+        ${mergeBusy ? '合併中…' : '合併影片'}
+      </button>
+
+      <span class="toolbar-sep" aria-hidden="true"></span>
+
+      <div class="${menuClass('project')}">
+        <button type="button" class="btn ghost menu-toggle" data-action="toggle-menu" data-menu="project"
+          aria-haspopup="true" aria-expanded="${expanded('project')}">專案 ▾</button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-panel-inner">
+            <button type="button" class="menu-item" role="menuitem" data-action="reload">重新載入專案</button>
+            <button type="button" class="menu-item" role="menuitem" data-action="auto-select"
+              ${autoBusy || mergeBusy || batchBusy ? 'disabled' : ''}
+              title="把目錄中已有、但尚未選用的檔案補選為最新版本">
+              ${autoBusy ? '選用中…' : '全部選用最新版'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="${menuClass('tools')}">
+        <button type="button" class="btn ghost menu-toggle" data-action="toggle-menu" data-menu="tools"
+          aria-haspopup="true" aria-expanded="${expanded('tools')}">工具 ▾</button>
+        <div class="menu-panel" role="menu">
+          <div class="menu-panel-inner">
+            <button type="button" class="menu-item" role="menuitem" data-action="open-graphiql">GraphiQL</button>
+          </div>
+        </div>
+      </div>
     </nav>
   `;
 }
@@ -1759,31 +1811,9 @@ function renderProject() {
           ${metadata.flaggedShots?.length ? `<span class="pill danger">瑕疵 ${metadata.flaggedShots.length} 個</span>` : ''}
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="btn ghost" data-action="reload">重新載入</button>
-        <a class="btn ghost" href="/graphql" target="_blank" rel="noopener">GraphiQL</a>
-        <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy || batchBusy ? 'disabled' : ''}
-          title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
-          ${durationBusy ? '校正中…' : '依台詞校正時長'}
-        </button>
-        <button type="button" class="btn ghost" data-action="auto-select" ${autoBusy || mergeBusy || batchBusy ? 'disabled' : ''}
-          title="把目錄中已有、但尚未選用的檔案補選為最新版本">
-          ${autoBusy ? '選用中…' : '全部選用最新版'}
-        </button>
-        <button type="button" class="btn ghost" data-action="toggle-raw" title="切換到 Raw JSON 分頁">
-          ${tab === 'json' ? '回分鏡' : 'Raw JSON'}
-        </button>
-        ${googleUploadReady() ? `
-          <button type="button" class="btn ghost" data-action="toggle-upload" title="切換到發布分頁">
-            ${tab === 'publish' ? '回分鏡' : '上傳 YT'}
-          </button>` : ''}
-        <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
-          ${mergeBusy ? '合併中…' : '合併最終影片'}
-        </button>
-      </div>
     </header>
 
-    ${renderTabBar()}
+    ${renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy })}
     ${renderBatchBanner(state.batch)}
     ${renderMergeBanner(state.merge)}
 
@@ -1794,6 +1824,7 @@ function renderProject() {
 /* ---------- Actions ---------- */
 
 function resetProjectViewState() {
+  state.menu = null;
   state.merge = null;
   state.editing = null;
   state.batch = null;
@@ -2836,6 +2867,14 @@ projectView.addEventListener('click', (event) => {
   const action = button.dataset.action;
   const id = button.dataset.id;
 
+  // 工具列下拉選單：切換開關；其他項目交給下方動作處理，選單由 document 的點擊監聽收起。
+  if (action === 'toggle-menu') {
+    const name = button.dataset.menu || '';
+    state.menu = state.menu === name ? null : name;
+    renderProject();
+    return;
+  }
+
   if (action === 'generate-ref') generateAsset('ref', id);
   else if (action === 'generate-video') generateAsset('video', id);
   else if (action === 'generate-all-refs') startBatch('ref');
@@ -2864,6 +2903,13 @@ projectView.addEventListener('click', (event) => {
     else navigate({ tab: 'json' });
   }
   else if (action === 'open-raw') openRawJson();
+  else if (action === 'open-graphiql') {
+    window.open('/graphql', '_blank', 'noopener');
+    if (state.menu) {
+      state.menu = null;
+      renderProject();
+    }
+  }
   else if (action === 'toggle-upload') {
     if (state.tab === 'publish') navigate({ tab: 'shots' });
     else navigate({ tab: 'publish' });
@@ -3072,6 +3118,22 @@ async function applyRoute({ initial = false } = {}) {
 
 window.addEventListener('hashchange', () => {
   applyRoute().catch((error) => showToast(error.message, 'error'));
+});
+
+// 點在選單外面（或選了選單項目）就收起工具列下拉選單。
+// toggle-menu 自己會切換狀態並重繪，這裡跳過避免互相覆蓋。
+document.addEventListener('click', (event) => {
+  if (!state.menu) return;
+  if (event.target.closest('[data-action="toggle-menu"]')) return;
+  state.menu = null;
+  renderProject();
+});
+
+// Esc 也能收起選單。
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !state.menu) return;
+  state.menu = null;
+  renderProject();
 });
 
 (async function init() {

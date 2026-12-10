@@ -51,7 +51,9 @@
       "prompt": "Close-up overhead insert on a desk in the cool-white office cubicle during the day, clean daylight and overhead office light. A hand writes neatly with a pen inside an open dark-red business notebook, updating a handwritten Chinese tag reading \"【渴望救贖感】\" (handwritten notebook text only, not a subtitle). Her inner monologue continues off-screen: \"我在筆記本上更新了標籤：【渴望救贖感】。\" Audio: crisp pen-on-paper scratching and cool, detached young female inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 4,
       "dialog": "我在筆記本上更新了標籤：【渴望救贖感】。",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_xiner"
+      ]
     },
     {
       "id": "SC02_S06",
@@ -162,7 +164,9 @@
       "prompt": "Close-up on the young woman's fingers typing swiftly on her smartphone screen in the 2:00 PM daytime office cubicle, soft afternoon light across her desk. Her earnest voice-over continues: \"看到他拿回錢時鬆一口氣的樣子，\" Audio: gentle, empathetic young female voice-over and soft screen-tap sounds over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 3,
       "dialog": "看到他拿回錢時鬆一口氣的樣子，",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_xiner"
+      ]
     },
     {
       "id": "SC02_S19",
