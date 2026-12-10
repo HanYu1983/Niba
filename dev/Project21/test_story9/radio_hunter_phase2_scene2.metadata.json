@@ -2,24 +2,24 @@
   "projectKey": "test_story9/radio_hunter_phase2_scene2.json",
   "name": "電波獵人的荒原 第二章：【圈】標籤化的溫柔",
   "description": "妡兒的視角：早餐店與演算法\n早上七點半，我在捷運站旁的早餐店排隊。耳機裡沒有音樂，只有一片靜默，讓我可以專心思考。我點開手機，翻到梁先生的對話框，傳送了一張冒著熱氣的豆漿照片。",
-  "updatedAt": "2026-12-10T11:47:50.386Z",
+  "updatedAt": "2026-12-10T13:33:33.623Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "SC02_S12": "_SC02_S12_00002_.mp4",
+    "SC02_S13": "_SC02_S13_00002_.mp4",
+    "SC02_S34": "_SC02_S34_00002_.mp4",
+    "SC02_S16": "_SC02_S16_00002_.mp4"
+  },
   "ignoredVideos": [],
-  "flaggedShots": [
-    "SC02_S05",
-    "SC02_S12",
-    "SC02_S13",
-    "SC02_S18"
-  ],
+  "flaggedShots": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
+    "title": "電波獵人的荒原 第二章：【圈】標籤化的溫柔",
+    "description": "妡兒的視角：早餐店與演算法\n早上七點半，我在捷運站旁的早餐店排隊。耳機裡沒有音樂，只有一片靜默，讓我可以專心思考。我點開手機，翻到梁先生的對話框，傳送了一張冒著熱氣的豆漿照片。",
+    "playlist": "電波獵人的荒原",
     "privacy": "public"
   },
   "tiktok": {
-    "title": "",
+    "title": "電波獵人的荒原 第二章：【圈】標籤化的溫柔",
     "privacy": "SELF_ONLY",
     "disableComment": false,
     "disableDuet": false,

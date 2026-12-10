@@ -134,7 +134,7 @@
     },
     {
       "id": "SC02_S15",
-      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white monitor light across his defined jawline and calm eyes. He begins with a fleeting, almost wistful softness at the thought of being remembered, then twirls the silver fountain pen once between his fingers—driven by dry self-awareness, his gaze cools and his lips press briefly together into sober realism. Lips not moving as his inner monologue continues: \"我享受這種被惦記的感覺，但我很清楚，這份關心是按時計費的。\" Audio: dry, rational middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "prompt": "Close-up on the man in the daytime office, cool-white monitor light across his defined jawline and calm eyes. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, twirls the silver fountain pen once between his fingers with sober self-awareness, lips not moving as his inner monologue continues: \\\"我享受這種被惦記的感覺，但我很清楚，這份關心是按時計費的。\\\" Audio: dry, rational middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 6,
       "dialog": "我享受這種被惦記的感覺，但我很清楚，這份關心是按時計費的。",
       "ref_ids": [
@@ -143,7 +143,7 @@
     },
     {
       "id": "SC02_S16",
-      "prompt": "Tight close-up on the calm, observant eyes of a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in the daytime office, cool-white monitor light reflecting subtly in his pupils. Starting in sober watchfulness, a quiet, detached challenge settles into his gaze—his eyelids stay steady, unblinking, as if watching a performance from the front row. Lips not moving as his inner monologue concludes: \"我只是想看看，她能演到什麼時候。\" Audio: quiet, teasingly detached middle-aged male inner monologue voice over steady office room tone, no music. No subtitles, no captions.",
+      "prompt": "Tight close-up on the man's calm, observant eyes in the daytime office, cool-white monitor light reflecting subtly in his pupils. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, maintains an unmoved expression, lips not moving as his inner monologue concludes: \\\"我只是想看看，她能演到什麼時候。\\\" Audio: quiet, teasingly detached middle-aged male inner monologue voice over steady office room tone, no music. No subtitles, no captions.",
       "duration": 4,
       "dialog": "我只是想看看，她能演到什麼時候。",
       "ref_ids": [
@@ -252,7 +252,9 @@
       "prompt": "Close-up insert on the open dark-red business notebook under daytime office light, the drawn circle around \"梁先生\" clearly visible (handwritten notebook text only, not a subtitle). Her inner monologue continues off-screen: \"我要把那個「圈」畫得更大，大到讓他以為，\" Audio: cool, deliberate young female inner monologue voice over quiet office white-noise room tone, no music. No subtitles, no captions.",
       "duration": 4,
       "dialog": "我要把那個「圈」畫得更大，大到讓他以為，",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_xiner"
+      ]
     },
     {
       "id": "SC02_S29",
@@ -272,7 +274,7 @@
     },
     {
       "id": "SC02_S31",
-      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in his 2:00 PM daytime office, cool-white monitor light casting 1:4 contrast across his composed face. He begins looking down at the phone screen with his usual analytical calm; as the phrase 'no sales talk' registers, the relaxed line of his mouth vanishes, his jaw tightens, and his eyes lock onto the screen in grave realization. Lips not moving as his grave inner monologue plays off-screen: \"「不談業績」。這句話本身就是最強的推銷。\" Audio: serious, guarded middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "prompt": "Close-up on the man in his 2:00 PM daytime office, cool-white monitor light casting 1:4 contrast across his composed face. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, stares down at the phone screen without smiling, lips not moving as his grave inner monologue plays off-screen: \\\"「不談業績」。這句話本身就是最強的推銷。\\\" Audio: serious, guarded middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 4,
       "dialog": "「不談業績」。這句話本身就是最強的推銷。",
       "ref_ids": [
@@ -281,7 +283,7 @@
     },
     {
       "id": "SC02_S32",
-      "prompt": "Medium close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, seated in his 2:00 PM daytime office, cool-white monitor light on his face, the cold office background behind him. Driven by growing unease as he realizes she has erased the boundary he relied on, his brow draws subtly inward, his eyelids narrow, and his breathing pauses a beat as his posture stiffens. Lips not moving as his inner monologue continues: \"她把界線撤掉了，這反而讓我感到不安。\" Audio: tense, alert middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
+      "prompt": "Medium close-up on the man seated in his 2:00 PM daytime office, cool-white monitor light on his face, the cold office background behind him. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, narrows his eyes slightly with growing unease, lips not moving as his inner monologue continues: \\\"她把界線撤掉了，這反而讓我感到不安。\\\" Audio: tense, alert middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 4,
       "dialog": "她把界線撤掉了，這反而讓我感到不安。",
       "ref_ids": [
@@ -293,11 +295,13 @@
       "prompt": "Tight close-up insert on the man's hand on the 2:00 PM office desk, cool-white monitor light glinting off the metallic barrel. His fingers grip the cold silver fountain pen noticeably tighter, knuckles turning slightly pale against the paper reading \"價值觀包裝\" (handwritten paper text only, not a subtitle). His inner monologue continues off-screen: \"我手中的鋼筆握得更緊了，那金屬的冰冷感提醒我：\" Audio: faint tense creak of fingers gripping metal pen and grave middle-aged male inner monologue voice over quiet office room tone, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "我手中的鋼筆握得更緊了，那金屬的冰冷感提醒我：",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_mr_liang"
+      ]
     },
     {
       "id": "SC02_S34",
-      "prompt": "Close-up on a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, in his 2:00 PM daytime office, cool-white monitor light illuminating one side of his composed, vigilant face. Holding the silver fountain pen tightly in his hand without looking away from the screen, his eyes stay dark, steady, and deeply guarded—the cold metal anchor keeping his composure intact even as unease lingers behind his gaze. Lips not moving as his inner monologue concludes: \"男人在覺得自己最安全的時候，通常就是最危險的時候。\" Audio: heavy, sober middle-aged male inner monologue voice fading into steady office white-noise room tone, no music. No subtitles, no captions.",
+      "prompt": "Close-up on the man in his 2:00 PM daytime office, cool-white monitor light illuminating one side of his composed, vigilant face. a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a tailored dark-navy blazer over a crisp light-gray dress shirt, holds the silver fountain pen tightly in his hand without looking away from the screen, lips not moving as his inner monologue concludes: \\\"男人在覺得自己最安全的時候，通常就是最危險的時候。\\\" Audio: heavy, sober middle-aged male inner monologue voice fading into steady office white-noise room tone, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "男人在覺得自己最安全的時候，通常就是最危險的時候。",
       "ref_ids": [
