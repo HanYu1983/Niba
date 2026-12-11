@@ -209,23 +209,34 @@ const M_SET_PROJECT_LINK = `
   mutation SetProjectLink($projectKey: ID!, $targetKey: ID!) {
     setProjectLink(projectKey: $projectKey, targetKey: $targetKey) {
       success projectKey message
-      link { targetKey targetName targetExists }
+      links { targetKey targetName targetExists }
     }
   }
 `;
 
-const M_CLEAR_PROJECT_LINK = `
-  mutation ClearProjectLink($projectKey: ID!) {
-    clearProjectLink(projectKey: $projectKey) {
+const M_REMOVE_PROJECT_LINK = `
+  mutation RemoveProjectLink($projectKey: ID!, $targetKey: ID!) {
+    removeProjectLink(projectKey: $projectKey, targetKey: $targetKey) {
       success projectKey message
+      links { targetKey targetName targetExists }
+    }
+  }
+`;
+
+const M_CLEAR_PROJECT_LINKS = `
+  mutation ClearProjectLinks($projectKey: ID!) {
+    clearProjectLinks(projectKey: $projectKey) {
+      success projectKey message
+      links { targetKey targetName targetExists }
     }
   }
 `;
 
 const M_SYNC_PROJECT_LINK = `
-  mutation SyncProjectLink($projectKey: ID!) {
-    syncProjectLink(projectKey: $projectKey) {
-      success projectKey targetKey message refCount shotCount byteSize warnings
+  mutation SyncProjectLink($projectKey: ID!, $targetKey: ID) {
+    syncProjectLink(projectKey: $projectKey, targetKey: $targetKey) {
+      success projectKey message syncedCount failedCount
+      targets { targetKey ok message refCount shotCount byteSize warnings }
     }
   }
 `;
@@ -246,7 +257,7 @@ const Q_PROJECT = `
           ignoredVideos
           flaggedShots
           generation { width height turbo }
-          link { targetKey targetName targetExists }
+          links { targetKey targetName targetExists }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
         }
@@ -1742,46 +1753,48 @@ function projectOptionLabel(project) {
   return name ? `${name}（${project.key}）` : project.key;
 }
 
-/** 專案連結列：左邊選目標、建立／更新連結；有連結時出現「同步提示詞」。 */
+/** 專案連結列（1 對多）：可逐一新增／移除目標；同步會覆蓋全部已連結專案。 */
 function renderProjectLinkBar(project) {
-  const link = project?.data?.metadata?.link || null;
+  const links = project?.data?.metadata?.links || [];
   const busy = isBusy('project-link');
-  const others = state.projects.filter((item) => item.key !== project.key);
+  const linkedKeys = new Set(links.map((link) => link.targetKey));
+  const others = state.projects.filter((item) => item.key !== project.key && !linkedKeys.has(item.key));
   const options = ['<option value="">選擇要連結的專案…</option>'];
 
   for (const item of others) {
-    const selected = link?.targetKey === item.key ? ' selected' : '';
-    options.push(`<option value="${esc(item.key)}"${selected}>${esc(projectOptionLabel(item))}</option>`);
-  }
-  // 目標可能已完成或被移出列表，仍要顯示目前的連結，避免選單看起來沒有目標。
-  if (link && !others.some((item) => item.key === link.targetKey)) {
-    const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
-    options.push(
-      `<option value="${esc(link.targetKey)}" selected>${esc(label)}${link.targetExists ? '' : '（不存在）'}</option>`,
-    );
+    options.push(`<option value="${esc(item.key)}">${esc(projectOptionLabel(item))}</option>`);
   }
 
-  const status = link
-    ? `<span class="link-status on">已連結 → <strong>${esc(link.targetName || link.targetKey)}</strong>${
-      link.targetExists ? '' : ' <span class="link-warn">（目標不存在）</span>'
-    }</span>`
+  const status = links.length
+    ? `<span class="link-status on">已連結 <strong>${links.length}</strong> 個專案</span>`
     : '<span class="link-status">未連結</span>';
+
+  const chips = links.length
+    ? `<span class="link-chips">${links.map((link) => {
+      const label = link.targetName || link.targetKey;
+      const warn = link.targetExists ? '' : '<span class="link-warn" title="目標不存在">！</span>';
+      return `<span class="link-chip" title="${esc(link.targetKey)}">${warn}`
+        + `<span class="link-chip-name">${esc(label)}</span>`
+        + `<button type="button" class="link-chip-sync" data-action="sync-project-link" data-target="${esc(link.targetKey)}"`
+        + ` title="用目前專案的劇本 JSON 覆蓋這個目標" ${busy || !link.targetExists ? 'disabled' : ''}>同步提示詞</button>`
+        + `<button type="button" class="link-chip-x" data-action="remove-project-link" data-target="${esc(link.targetKey)}"`
+        + ` title="移除這個連結" aria-label="移除連結" ${busy ? 'disabled' : ''}>×</button></span>`;
+    }).join('')}</span>`
+    : '';
 
   return `
     <div class="link-bar">
       <span class="link-label">專案連結</span>
       ${status}
-      <select data-role="link-target" ${busy ? 'disabled' : ''}>${options.join('')}</select>
-      <button type="button" class="btn ghost mini" data-action="set-project-link" ${busy ? 'disabled' : ''}>
-        ${link ? '更新連結' : '建立連結'}
+      ${chips}
+      <select data-role="link-target" ${busy || !others.length ? 'disabled' : ''}>${options.join('')}</select>
+      <button type="button" class="btn ghost mini" data-action="set-project-link" ${busy || !others.length ? 'disabled' : ''}>
+        新增連結
       </button>
-      ${link ? `
-        <button type="button" class="btn primary mini" data-action="sync-project-link" ${busy ? 'disabled' : ''}>
-          ${busy ? '處理中…' : '同步提示詞'}
-        </button>
-        <button type="button" class="btn ghost mini" data-action="clear-project-link" ${busy ? 'disabled' : ''}>解除連結</button>
+      ${links.length ? `
+        <button type="button" class="btn ghost mini" data-action="clear-project-links" ${busy ? 'disabled' : ''}>全部解除</button>
       ` : ''}
-      <span class="hint">A → B：同步會用 A 的整份劇本 JSON 覆蓋 B；B 的生成尺寸、metadata 與既有影片不受影響</span>
+      <span class="hint">A → B（可多個 B）：每個目標都有自己的「同步提示詞」按鈕，只覆蓋該目標的劇本 JSON；各目標的生成尺寸、metadata 與既有影片不受影響</span>
     </div>
   `;
 }
@@ -2259,7 +2272,7 @@ async function setProjectLinkFromSelect() {
   renderProject();
   try {
     const data = await gql(M_SET_PROJECT_LINK, { projectKey: state.project.key, targetKey });
-    showToast(data.setProjectLink.message || '已建立專案連結', 'ok');
+    showToast(data.setProjectLink.message || '已新增專案連結', 'ok');
     await refreshProject({ keepMerge: true });
     await loadProjects();
   } catch (error) {
@@ -2271,22 +2284,24 @@ async function setProjectLinkFromSelect() {
   }
 }
 
-async function clearProjectLink() {
-  if (!state.project || isBusy('project-link')) return;
-  const link = state.project.data.metadata.link;
-  if (!link) return;
-  const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
+async function removeProjectLink(targetKey) {
+  if (!state.project || isBusy('project-link') || !targetKey) return;
+  const link = (state.project.data.metadata.links || []).find((item) => item.targetKey === targetKey);
+  const label = link
+    ? (link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey)
+    : targetKey;
   const ok = window.confirm(
-    `確定要解除「${state.project.key}」→「${label}」的連結嗎？\n\n只會移除連結，不會刪除任何劇本或素材。`,
+    `確定要移除「${state.project.key}」→「${label}」的連結嗎？\n\n只會移除這個連結，不會刪除任何劇本或素材。`,
   );
   if (!ok) return;
 
   state.busy.add('project-link');
   renderProject();
   try {
-    const data = await gql(M_CLEAR_PROJECT_LINK, { projectKey: state.project.key });
-    showToast(data.clearProjectLink.message || '已解除專案連結', 'ok');
+    const data = await gql(M_REMOVE_PROJECT_LINK, { projectKey: state.project.key, targetKey });
+    showToast(data.removeProjectLink.message || '已移除連結', 'ok');
     await refreshProject({ keepMerge: true });
+    await loadProjects();
   } catch (error) {
     showToast(error.message, 'error');
     renderProject();
@@ -2296,34 +2311,71 @@ async function clearProjectLink() {
   }
 }
 
-async function syncProjectLink() {
+async function clearProjectLinks() {
   if (!state.project || isBusy('project-link')) return;
-  const link = state.project.data.metadata.link;
-  if (!link) return;
-
-  if (state.raw?.dirty) {
-    showToast('Raw JSON 有尚未儲存的修改，請先儲存再同步提示詞', 'error');
-    return;
-  }
-  if (!link.targetExists) {
-    showToast('連結的目標專案不存在，請先解除連結或重新選擇目標', 'error');
-    return;
-  }
-
-  const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
+  const links = state.project.data.metadata.links || [];
+  if (!links.length) return;
   const ok = window.confirm(
-    `即將用「${state.project.key}」的整份劇本 JSON 覆蓋「${label}」。\n\n`
-    + '• 目標的參考圖、分鏡提示詞、順序與時長都會被來源內容取代\n'
-    + '• 目標的專案名稱、生成尺寸、選用版本與已生成影片不受影響\n\n'
-    + '此操作會直接改寫目標的劇本檔，確定要同步嗎？',
+    `確定要解除「${state.project.key}」的全部 ${links.length} 個連結嗎？\n\n只會移除連結，不會刪除任何劇本或素材。`,
   );
   if (!ok) return;
 
   state.busy.add('project-link');
   renderProject();
   try {
-    const data = await gql(M_SYNC_PROJECT_LINK, { projectKey: state.project.key });
-    showToast(data.syncProjectLink.message || '已同步提示詞', 'ok');
+    const data = await gql(M_CLEAR_PROJECT_LINKS, { projectKey: state.project.key });
+    showToast(data.clearProjectLinks.message || '已解除全部連結', 'ok');
+    await refreshProject({ keepMerge: true });
+    await loadProjects();
+  } catch (error) {
+    showToast(error.message, 'error');
+    renderProject();
+  } finally {
+    state.busy.delete('project-link');
+    renderProject();
+  }
+}
+
+async function syncProjectLink(targetKey) {
+  if (!state.project || isBusy('project-link')) return;
+  const allLinks = state.project.data.metadata.links || [];
+  if (!allLinks.length) return;
+
+  const only = typeof targetKey === 'string' ? targetKey.trim() : '';
+  const links = only ? allLinks.filter((link) => link.targetKey === only) : allLinks;
+  if (only && !links.length) {
+    showToast('這個目標已不在連結清單中，請重新整理', 'error');
+    return;
+  }
+
+  if (state.raw?.dirty) {
+    showToast('Raw JSON 有尚未儲存的修改，請先儲存再同步提示詞', 'error');
+    return;
+  }
+
+  const targetLabel = (link) => (link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey);
+  const firstLine = only
+    ? `即將用「${state.project.key}」的整份劇本 JSON 覆蓋「${targetLabel(links[0])}」`
+      + `${links[0].targetExists ? '' : '（目前不存在，會同步失敗）'}。\n\n`
+    : `即將用「${state.project.key}」的整份劇本 JSON 覆蓋以下 ${links.length} 個專案：\n\n`
+      + `${links.map((link) => `• ${targetLabel(link)}${link.targetExists ? '' : '（不存在，會同步失敗）'}`).join('\n')}\n\n`;
+  const ok = window.confirm(
+    firstLine
+    + `• ${only ? '該目標' : '各目標'}的參考圖、分鏡提示詞、順序與時長都會被來源內容取代\n`
+    + `• ${only ? '該目標' : '各目標'}的專案名稱、生成尺寸、選用版本與已生成影片不會受影響\n\n`
+    + `此操作會直接改寫${only ? '該目標' : '所有目標'}的劇本檔，確定要同步嗎？`,
+  );
+  if (!ok) return;
+
+  state.busy.add('project-link');
+  renderProject();
+  try {
+    const data = await gql(M_SYNC_PROJECT_LINK, {
+      projectKey: state.project.key,
+      targetKey: only || null,
+    });
+    const result = data.syncProjectLink;
+    showToast(result.message || '已同步提示詞', result.syncedCount > 0 ? 'ok' : 'error');
     await refreshProject({ keepMerge: true });
     await loadProjects();
   } catch (error) {
@@ -3191,8 +3243,9 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'save-project-info') saveProjectInfo();
   else if (action === 'set-project-link') setProjectLinkFromSelect();
-  else if (action === 'sync-project-link') syncProjectLink();
-  else if (action === 'clear-project-link') clearProjectLink();
+  else if (action === 'remove-project-link') removeProjectLink(button.dataset.target);
+  else if (action === 'clear-project-links') clearProjectLinks();
+  else if (action === 'sync-project-link') syncProjectLink(button.dataset.target);
   else if (action === 'sync-durations') syncDurations();
   else if (action === 'switch-tab') {
     const tab = button.dataset.tab;

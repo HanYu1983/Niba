@@ -78,8 +78,8 @@ export const typeDefs = /* GraphQL */ `
     flaggedShots: [ID!]!
     "分鏡生成尺寸與 turbo 開關。"
     generation: GenerationMeta!
-    "專案連結（A → B）；沒有連結時為 null。"
-    link: ProjectLink
+    "專案連結（A → B，1 對多）；沒有連結時為空陣列。"
+    links: [ProjectLink!]!
     "YouTube 上傳表單預設值。"
     youtube: YoutubeMeta!
     "TikTok 上傳表單預設值。"
@@ -402,24 +402,37 @@ export const typeDefs = /* GraphQL */ `
     success: Boolean!
     projectKey: ID!
     message: String
-    "解除連結後為 null。"
-    link: ProjectLink
+    "操作後剩下的連結清單；全部解除時為空陣列。"
+    links: [ProjectLink!]!
   }
 
-  "把來源專案的整份劇本 JSON 覆蓋到連結目標的結果。"
-  type SyncProjectLinkResult {
-    success: Boolean!
-    projectKey: ID!
+  "同步到單一目標專案的結果。"
+  type SyncProjectTargetResult {
     targetKey: ID!
-    message: String
-    "寫入後目標的參考圖數量。"
+    "這個目標是否同步成功。"
+    ok: Boolean!
+    message: String!
+    "寫入後目標的參考圖數量；失敗時為 0。"
     refCount: Int!
-    "寫入後目標的分鏡數量。"
+    "寫入後目標的分鏡數量；失敗時為 0。"
     shotCount: Int!
-    "寫入的位元組數。"
+    "寫入的位元組數；失敗時為 0。"
     byteSize: Int!
     "寫入成功但仍需注意的資料提醒（例如 shot 引用不存在的 ref）。"
     warnings: [String!]!
+  }
+
+  "把來源專案的整份劇本 JSON 覆蓋到全部連結目標的結果。"
+  type SyncProjectLinkResult {
+    "至少一個目標成功即為 true；逐一結果見 targets。"
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    "已同步成功的目標數。"
+    syncedCount: Int!
+    "同步失敗的目標數。"
+    failedCount: Int!
+    targets: [SyncProjectTargetResult!]!
   }
 
   type Query {
@@ -501,17 +514,22 @@ export const typeDefs = /* GraphQL */ `
     """
     createProject(fileName: String!): CreateProjectResult!
 
-    "設定專案連結 A → B（只寫入 A 的 metadata，B 不會自動連回）。"
+    "新增專案連結 A → B（1 對多；只寫入 A 的 metadata，B 不會自動連回）。"
     setProjectLink(projectKey: ID!, targetKey: ID!): ProjectLinkResult!
 
-    "解除專案連結；不影響任何劇本或素材。"
-    clearProjectLink(projectKey: ID!): ProjectLinkResult!
+    "移除 A 的單一連結；不影響任何劇本或素材。"
+    removeProjectLink(projectKey: ID!, targetKey: ID!): ProjectLinkResult!
+
+    "解除 A 的全部連結；不影響任何劇本或素材。"
+    clearProjectLinks(projectKey: ID!): ProjectLinkResult!
 
     """
     同步提示詞：把來源專案的整份劇本 JSON 覆蓋到連結目標。
     只改目標的劇本檔；目標的 metadata（名稱、生成尺寸、選用版本）與既有影片不受影響。
+    指定 targetKey 時只同步該目標；省略時同步全部已連結目標。
+    單一目標失敗不會中止其他目標，逐一結果見 targets。
     """
-    syncProjectLink(projectKey: ID!): SyncProjectLinkResult!
+    syncProjectLink(projectKey: ID!, targetKey: ID): SyncProjectLinkResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

@@ -23,9 +23,10 @@ import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
-  clearProjectLink as clearProjectLinkMeta,
+  clearProjectLinks as clearProjectLinksMeta,
   clearShotVideoSelection,
   readMetadata,
+  removeProjectLink as removeProjectLinkMeta,
   resolveShotReferences,
   selectRefImage,
   selectShotVideo,
@@ -565,52 +566,113 @@ export function createResolvers(config, videoJobs = null) {
         if (targetKey === project.key) throw new GraphQLError('不能連結到自己的專案');
         // 先確認目標存在且格式正確，避免建立指向不存在檔案的連結。
         const target = await loadProject(config, targetKey);
+        const before = await readMetadata(project);
+        const existed = before.links.some((link) => link.targetKey === target.key);
         const metadata = await setProjectLinkMeta(project, target.key);
         const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         return {
           success: true,
           projectKey: project.key,
-          message: `已建立連結：${project.key} → ${target.key}`,
-          link: graphqlMetadata.link,
+          message: existed
+            ? `已在連結清單中：${target.key}`
+            : `已建立連結：${project.key} → ${target.key}（共 ${metadata.links.length} 個目標）`,
+          links: graphqlMetadata.links,
         };
       }),
 
-      clearProjectLink: safe(async (_parent, { projectKey }) => {
+      removeProjectLink: safe(async (_parent, { projectKey, targetKey }) => {
         const project = await loadProject(config, projectKey);
+        const normalized = typeof targetKey === 'string' ? targetKey.trim() : '';
+        if (!normalized) throw new GraphQLError('沒有指定要移除的連結');
         const before = await readMetadata(project);
-        const metadata = await clearProjectLinkMeta(project);
+        const existed = before.links.some((link) => link.targetKey === normalized);
+        const metadata = await removeProjectLinkMeta(project, normalized);
         const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         return {
           success: true,
           projectKey: project.key,
-          message: before.link
-            ? `已解除連結：${project.key} → ${before.link.targetKey}`
-            : '原本就沒有設定專案連結',
-          link: graphqlMetadata.link,
+          message: existed
+            ? `已移除連結：${project.key} → ${normalized}（剩 ${metadata.links.length} 個）`
+            : `原本就沒有這個連結：${normalized}`,
+          links: graphqlMetadata.links,
         };
       }),
 
-      syncProjectLink: safe(async (_parent, { projectKey }) => {
+      clearProjectLinks: safe(async (_parent, { projectKey }) => {
         const project = await loadProject(config, projectKey);
-        const metadata = await readMetadata(project);
-        const targetKey = metadata.link?.targetKey;
-        if (!targetKey) throw new GraphQLError('尚未建立專案連結，請先選擇目標專案');
-
-        const result = await copyProjectJson(config, project, targetKey);
-        const parts = [
-          `已同步提示詞到 ${result.targetKey}`,
-          `目標現有 ${result.refCount} 參考圖、${result.shotCount} 分鏡`,
-        ];
-        if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+        const before = await readMetadata(project);
+        const metadata = await clearProjectLinksMeta(project);
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         return {
           success: true,
           projectKey: project.key,
-          targetKey: result.targetKey,
-          message: parts.join('，'),
-          refCount: result.refCount,
-          shotCount: result.shotCount,
-          byteSize: result.byteSize,
-          warnings: result.warnings,
+          message: before.links.length
+            ? `已解除全部連結（${before.links.length} 個目標）`
+            : '原本就沒有設定專案連結',
+          links: graphqlMetadata.links,
+        };
+      }),
+
+      syncProjectLink: safe(async (_parent, { projectKey, targetKey }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await readMetadata(project);
+        if (!metadata.links.length) throw new GraphQLError('尚未建立專案連結，請先選擇目標專案');
+
+        // 指定 targetKey 時只同步該目標（UI 每個目標各有一顆同步按鈕）。
+        const only = typeof targetKey === 'string' ? targetKey.trim() : '';
+        const links = only
+          ? metadata.links.filter((link) => link.targetKey === only)
+          : metadata.links;
+        if (only && !links.length) {
+          throw new GraphQLError(`這個目標不在連結清單中：${only}`);
+        }
+
+        // 逐一同步：單一目標失敗（例如檔案被刪）不會中止其他目標。
+        const targets = [];
+        for (const link of links) {
+          const targetKey = link.targetKey;
+          try {
+            const result = await copyProjectJson(config, project, targetKey);
+            const parts = [`已同步 ${targetKey}`, `${result.refCount} 參考圖、${result.shotCount} 分鏡`];
+            if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+            targets.push({
+              targetKey,
+              ok: true,
+              message: parts.join('，'),
+              refCount: result.refCount,
+              shotCount: result.shotCount,
+              byteSize: result.byteSize,
+              warnings: result.warnings,
+            });
+          } catch (error) {
+            targets.push({
+              targetKey,
+              ok: false,
+              message: error.message,
+              refCount: 0,
+              shotCount: 0,
+              byteSize: 0,
+              warnings: [],
+            });
+          }
+        }
+
+        const syncedCount = targets.filter((item) => item.ok).length;
+        const failedCount = targets.length - syncedCount;
+        const failed = targets.filter((item) => !item.ok);
+        let message = failedCount
+          ? `同步完成：成功 ${syncedCount} 個、失敗 ${failedCount} 個（${failed.map((item) => item.targetKey).join('、')}）`
+          : `已同步提示詞到 ${syncedCount} 個專案`;
+        if (failed.length) {
+          message += `；${failed.map((item) => `${item.targetKey}：${item.message}`).join('；')}`;
+        }
+        return {
+          success: syncedCount > 0,
+          projectKey: project.key,
+          message,
+          syncedCount,
+          failedCount,
+          targets,
         };
       }),
 

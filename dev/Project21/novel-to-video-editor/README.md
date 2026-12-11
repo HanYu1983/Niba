@@ -184,9 +184,10 @@ test_story9/
     "height": 608,
     "turbo": true
   },
-  "link": {
-    "targetKey": "test_story9/radio_hunter_phase2_scene1.json"
-  },
+  "links": [
+    { "targetKey": "test_story9/radio_hunter_phase2_scene1.json" },
+    { "targetKey": "test_story9/radio_hunter_phase2_scene2.json" }
+  ],
   "youtube": {
     "title": "雨夜的偵探",
     "description": "一段給 YouTube 用的視頻簡介",
@@ -211,7 +212,7 @@ test_story9/
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
 - `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
 - `generation`：分鏡生成設定。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
-- `link`：專案連結（A → B），只記在**來源** A 的 metadata，例如 `{ "targetKey": "test_story9/story.json" }`。B 的 metadata 不會自動多出反向連結；沒有連結時為 `null`。
+- `links`：專案連結（A → B，1 對多），只記在**來源** A 的 metadata，例如 `{ "targetKey": "test_story9/story.json" }` 的陣列。每個 B 的 metadata 不會自動多出反向連結；沒有連結時為空陣列。舊版單一物件 `link` 仍可讀取，會自動轉成 `links`，但寫入一律使用 `links`。單一專案最多連結 20 個目標。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」／「標記瑕疵」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
@@ -387,13 +388,14 @@ UI 流程：
 
 ### 專案連結與同步提示詞
 
-專案頁工具列下方的「專案連結」列可以建立 **A → B** 的單向連結：從下拉選單選擇目標 B（選單會列出其他專案），按「建立連結」後只會在 A 的 metadata 寫入 `link.targetKey`，B 不會反向連結。
+專案頁工具列下方的「專案連結」列可以建立 **A → B（1 對多）** 的單向連結：從下拉選單選擇目標（選單會列出其他專案），按「新增連結」後只會在 A 的 metadata 寫入一筆 `links[].targetKey`，B 不會反向連結。已連結的目標會顯示成 chips，**每個 chip 都有自己的「同步提示詞」與 `×` 移除按鈕**；連結越多，同步按鈕就越多，可按「全部解除」一次清空。
 
-- 常見用法：先用小尺寸（例如 `352×608` + turbo）的專案調整好所有提示詞，再連結到另一個大尺寸專案，按「同步提示詞」把整份劇本 JSON 覆蓋過去，大尺寸專案就能用自己的生成設定產生影片。
-- 「同步提示詞」會先跳出確認視窗，說明覆蓋範圍；確定後把 A 的**整份劇本 JSON**（含 references、shots、順序、時長與自訂欄位）寫入 B。
-- **只覆蓋 B 的劇本檔**：B 的專案名稱、`generation` 尺寸／turbo、選用的版本、metadata 與既有影片都不受影響。
-- 覆蓋前會用與 Raw JSON 相同的格式驗證；B 的劇本若會讓分鏡引用不存在的參考圖，仍會寫入但回傳提醒。
-- 目標檔案被刪除或移出列表時，連結列會標示「目標不存在」；可重新選擇目標或按「解除連結」。解除只移除 metadata 中的連結，不動任何劇本或素材。
+- 常見用法：先用小尺寸（例如 `352×608` + turbo）的專案調整好所有提示詞，再連結到多個不同尺寸的專案；每個目標按自己的「同步提示詞」，只會把 A 的**整份劇本 JSON**（含 references、shots、順序、時長與自訂欄位）覆蓋到該目標。
+- 每次同步前會跳出確認視窗，顯示這次要覆蓋的目標；確定後才寫入。
+- **只覆蓋目標的劇本檔**：目標的專案名稱、`generation` 尺寸／turbo、選用的版本、metadata 與既有影片都不受影響。
+- 若某個目標的檔案被刪除或格式有問題，只有該目標同步失敗，其他目標不受影響；結果摘要會列出原因。
+- 覆蓋前會用與 Raw JSON 相同的格式驗證；目標的劇本若會讓分鏡引用不存在的參考圖，仍會寫入但回傳提醒。
+- 目標檔案被刪除或移出列表時，chip 會標示「！」並停用該顆同步按鈕；可移除該連結或重新選擇。移除／全部解除只改 A 的 metadata，不動任何劇本或素材。
 
 ### 就地編輯 prompt / duration
 
@@ -477,7 +479,7 @@ query {
         ignoredVideos
         flaggedShots
         generation { width height turbo }
-        link { targetKey targetName targetExists }
+        links { targetKey targetName targetExists }
       }
     }
     assets {
@@ -555,26 +557,43 @@ mutation {
   }
 }
 
-# 建立 A → B 的專案連結（只寫 A 的 metadata）
+# 新增 A → B 的專案連結（1 對多；只寫 A 的 metadata，重複新增同一個目標不會產生重複項目）
 mutation {
   setProjectLink(projectKey: "test_story5/story.json", targetKey: "test_story9/story.json") {
     success projectKey message
-    link { targetKey targetName targetExists }
+    links { targetKey targetName targetExists }
   }
 }
 
-# 同步提示詞：用 A 的整份劇本 JSON 覆蓋連結的 B（B 的 metadata 不變）
+# 移除單一連結
+mutation {
+  removeProjectLink(projectKey: "test_story5/story.json", targetKey: "test_story9/story.json") {
+    success projectKey message
+    links { targetKey targetName targetExists }
+  }
+}
+
+# 同步提示詞到單一目標（UI 每個已連結目標一顆按鈕）
+mutation {
+  syncProjectLink(projectKey: "test_story5/story.json", targetKey: "test_story9/story.json") {
+    success projectKey message syncedCount failedCount
+    targets { targetKey ok message refCount shotCount byteSize warnings }
+  }
+}
+
+# 省略 targetKey 時同步全部已連結目標
 mutation {
   syncProjectLink(projectKey: "test_story5/story.json") {
-    success projectKey targetKey message
-    refCount shotCount byteSize warnings
+    success projectKey message syncedCount failedCount
+    targets { targetKey ok message refCount shotCount byteSize warnings }
   }
 }
 
-# 解除專案連結
+# 解除全部連結
 mutation {
-  clearProjectLink(projectKey: "test_story5/story.json") {
+  clearProjectLinks(projectKey: "test_story5/story.json") {
     success projectKey message
+    links { targetKey targetName targetExists }
   }
 }
 

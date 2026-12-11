@@ -62,13 +62,32 @@ function normalizeGenerationSettings(raw) {
 }
 
 const PROJECT_KEY_SHAPE = /^[^/\\]+\/[^/\\]+\.json$/i;
+/** 一個專案最多可連結的目標數；避免 metadata 無上限膨脹。 */
+export const MAX_PROJECT_LINKS = 20;
 
-/** 專案連結只記 targetKey；格式不符或連到自己時視為沒有連結。 */
+/** 單筆連結只記 targetKey；格式不符或連到自己時視為無效。 */
 function normalizeProjectLink(raw, projectKey) {
   if (!isPlainObject(raw) || typeof raw.targetKey !== 'string') return null;
   const targetKey = raw.targetKey.trim();
   if (!targetKey || targetKey === projectKey || !PROJECT_KEY_SHAPE.test(targetKey)) return null;
   return { targetKey };
+}
+
+/**
+ * 正規化連結清單（1 對多）。
+ * 兼容舊版單一 `link: { targetKey }` 物件；重複與連到自己的項目會被忽略。
+ */
+function normalizeProjectLinks(raw, projectKey) {
+  const entries = Array.isArray(raw) ? raw : (isPlainObject(raw) ? [raw] : []);
+  const links = [];
+  for (const entry of entries) {
+    const link = normalizeProjectLink(entry, projectKey);
+    if (!link) continue;
+    if (links.some((item) => item.targetKey === link.targetKey)) continue;
+    if (links.length >= MAX_PROJECT_LINKS) break;
+    links.push(link);
+  }
+  return links;
 }
 
 export function emptyMetadata(projectKey) {
@@ -84,8 +103,8 @@ export function emptyMetadata(projectKey) {
     ignoredVideos: [],
     // 使用者標記「有瑕疵、待重做」的 shot_id；純註記，不影響合併與生成。
     flaggedShots: [],
-    // 專案連結（A → B）：只記在來源專案的 metadata，目標不會自動連回。
-    link: null,
+    // 專案連結（A → B，1 對多）：只記在來源專案的 metadata，目標不會自動連回。
+    links: [],
     // 分鏡生成設定：尺寸與是否使用 turbo（預設 352×608、使用 turbo）。
     generation: {
       width: DEFAULT_VIDEO_SIZE.width,
@@ -138,7 +157,9 @@ function normalizeMetadata(raw, projectKey) {
   if (isPlainObject(raw.generation)) {
     metadata.generation = normalizeGenerationSettings(raw.generation);
   }
-  metadata.link = normalizeProjectLink(raw.link, projectKey);
+  metadata.links = Array.isArray(raw.links)
+    ? normalizeProjectLinks(raw.links, projectKey)
+    : normalizeProjectLinks(raw.link, projectKey);
   if (isPlainObject(raw.youtube)) {
     if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
     if (typeof raw.youtube.description === 'string') metadata.youtube.description = raw.youtube.description;
@@ -199,7 +220,7 @@ export async function writeMetadata(project, metadata) {
     ignoredVideos: metadata.ignoredVideos,
     flaggedShots: Array.isArray(metadata.flaggedShots) ? metadata.flaggedShots : [],
     generation,
-    link: normalizeProjectLink(metadata.link, project.key),
+    links: normalizeProjectLinks(metadata.links, project.key),
     youtube: {
       title: typeof youtube.title === 'string' ? youtube.title : '',
       description: typeof youtube.description === 'string' ? youtube.description : '',
@@ -340,8 +361,8 @@ export async function updateGenerationSettings(project, { width, height, turbo }
 }
 
 /**
- * 設定專案連結（A → B）。只寫入 A 的 metadata；B 不會因此反向連結。
- * 目標是否存在由 resolver 先驗證，這裡只檢查 key 格式。
+ * 新增一個專案連結（A → B）。只寫入 A 的 metadata；B 不會因此反向連結。
+ * 目標是否存在由 resolver 先驗證，這裡只檢查 key 格式；重複連結視為成功且不重寫。
  */
 export async function setProjectLink(project, targetKey) {
   if (typeof targetKey !== 'string') throw new Error('targetKey 必須是字串');
@@ -351,16 +372,36 @@ export async function setProjectLink(project, targetKey) {
   if (normalized === project.key) throw new Error('不能連結到自己的專案');
 
   const metadata = await readMetadata(project);
-  metadata.link = { targetKey: normalized };
+  if (metadata.links.some((link) => link.targetKey === normalized)) return metadata;
+  if (metadata.links.length >= MAX_PROJECT_LINKS) {
+    throw new Error(`最多只能連結 ${MAX_PROJECT_LINKS} 個專案`);
+  }
+
+  metadata.links = [...metadata.links, { targetKey: normalized }];
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
 
-/** 解除專案連結；不會刪除任何劇本或素材。 */
-export async function clearProjectLink(project) {
+/** 移除單一連結；不存在的目標視為已移除，不會刪除任何劇本或素材。 */
+export async function removeProjectLink(project, targetKey) {
+  if (typeof targetKey !== 'string') throw new Error('targetKey 必須是字串');
+  const normalized = targetKey.trim();
+  if (!normalized) throw new Error('沒有指定要移除的連結');
+
   const metadata = await readMetadata(project);
-  if (!metadata.link) return metadata;
-  metadata.link = null;
+  const next = metadata.links.filter((link) => link.targetKey !== normalized);
+  if (next.length === metadata.links.length) return metadata;
+
+  metadata.links = next;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/** 解除全部連結；不會刪除任何劇本或素材。 */
+export async function clearProjectLinks(project) {
+  const metadata = await readMetadata(project);
+  if (!metadata.links.length) return metadata;
+  metadata.links = [];
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -490,24 +531,27 @@ export async function resolveShotReferences(project, shot, metadata) {
   return resolved;
 }
 
-/** 轉成 GraphQL 的 ProjectMetadata（只列出實際存在的檔案）。 */
-async function toGraphQLProjectLink(config, project, link) {
-  const targetKey = link?.targetKey;
-  if (typeof targetKey !== 'string' || !targetKey) return null;
+/** 轉成 GraphQL 的連結清單（只列出 key 合法的項目；目標名稱與存在性即時查詢）。 */
+async function toGraphQLProjectLinks(config, links) {
+  const list = Array.isArray(links) ? links : [];
+  return Promise.all(list.map(async (link) => {
+    const targetKey = link?.targetKey;
+    if (typeof targetKey !== 'string' || !targetKey) return null;
 
-  let targetExists = false;
-  let targetName = '';
-  try {
-    const target = resolveProjectKey(config, targetKey);
-    const stat = await fs.stat(target.filePath);
-    targetExists = stat.isFile();
-    if (targetExists) targetName = (await readMetadata(target)).name || '';
-  } catch {
-    targetExists = false;
-    targetName = '';
-  }
+    let targetExists = false;
+    let targetName = '';
+    try {
+      const target = resolveProjectKey(config, targetKey);
+      const stat = await fs.stat(target.filePath);
+      targetExists = stat.isFile();
+      if (targetExists) targetName = (await readMetadata(target)).name || '';
+    } catch {
+      targetExists = false;
+      targetName = '';
+    }
 
-  return { targetKey, targetName, targetExists };
+    return { targetKey, targetName, targetExists };
+  })).then((items) => items.filter(Boolean));
 }
 
 export async function toGraphQLMetadata(config, project, metadata) {
@@ -549,7 +593,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       height: generation.height,
       turbo: generation.turbo,
     },
-    link: await toGraphQLProjectLink(config, project, metadata.link),
+    links: await toGraphQLProjectLinks(config, metadata.links),
     youtube: {
       title: metadata.youtube?.title || '',
       description: metadata.youtube?.description || '',

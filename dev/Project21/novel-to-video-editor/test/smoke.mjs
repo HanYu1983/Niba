@@ -106,7 +106,7 @@ async function main() {
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo } link { targetKey targetName targetExists } }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo } links { targetKey targetName targetExists } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -703,59 +703,127 @@ async function main() {
     assert(createdList, '新專案應出現在專案列表');
     const createdDetail = (await queryOk(Q_PROJECT, { key: created.projectKey })).project;
     assert(createdDetail && createdDetail.data.shots.length === 0, '新專案查詢應可讀取（0 分鏡）');
-    assert(createdDetail.data.metadata.generation.width === 352 && createdDetail.data.metadata.link === null,
-      '新專案應有預設生成設定且沒有連結');
+    assert(
+      createdDetail.data.metadata.generation.width === 352 && createdDetail.data.metadata.links.length === 0,
+      '新專案應有預設生成設定且沒有連結',
+    );
 
     const duplicate = await mutationError(M_CREATE, { f: 'linked_target.json' });
     assert(duplicate.includes('已存在'), `重複建立應被拒絕，實際：${duplicate}`);
     const badName = await mutationError(M_CREATE, { f: '../escape' });
     assert(badName.includes('不合法'), `不合法檔名應被拒絕，實際：${badName}`);
+
+    const second = (await queryOk(M_CREATE, { f: 'linked_target2' })).createProject;
+    assert(second.success && second.projectKey === 'default_story/linked_target2.json', '應可建立第二個目標專案');
     checks.push('新增空白專案（預設資料夾／重複與非法檔名）');
 
-    // 先讓目標有自己的名稱與大尺寸生成設定，同步後必須保留。
+    // 先讓兩個目標有自己的名稱與生成設定，同步後必須保留。
     await queryOk(`mutation($k: ID!, $n: String) {
       updateProjectInfo(projectKey: $k, name: $n) { success }
     }`, { k: created.projectKey, n: '大尺寸專案' });
     await queryOk(M_GENERATION, { k: created.projectKey, w: 960, h: 544, t: false });
+    await queryOk(`mutation($k: ID!, $n: String) {
+      updateProjectInfo(projectKey: $k, name: $n) { success }
+    }`, { k: second.projectKey, n: '第二目標' });
 
     const M_SET_LINK = `mutation($k: ID!, $t: ID!) {
       setProjectLink(projectKey: $k, targetKey: $t) {
-        success projectKey message link { targetKey targetName targetExists }
+        success projectKey message links { targetKey targetName targetExists }
       }
     }`;
     const linked = (await queryOk(M_SET_LINK, { k: 'demo/story.json', t: created.projectKey })).setProjectLink;
     assert(
-      linked.success && linked.link.targetKey === created.projectKey
-      && linked.link.targetExists === true && linked.link.targetName === '大尺寸專案',
+      linked.success && linked.links.length === 1
+      && linked.links[0].targetKey === created.projectKey
+      && linked.links[0].targetExists === true && linked.links[0].targetName === '大尺寸專案',
       `A 應建立到 B 的連結，實際 ${JSON.stringify(linked)}`,
     );
+    const linkedAgain = (await queryOk(M_SET_LINK, { k: 'demo/story.json', t: created.projectKey })).setProjectLink;
+    assert(linkedAgain.links.length === 1, '重複新增同一目標不應產生重複連結');
+    const linkedSecond = (await queryOk(M_SET_LINK, { k: 'demo/story.json', t: second.projectKey })).setProjectLink;
+    assert(
+      linkedSecond.links.length === 2 && linkedSecond.links.some((link) => link.targetKey === second.projectKey),
+      `A 應可連結多個目標，實際 ${JSON.stringify(linkedSecond.links)}`,
+    );
+
+    const storedLinks = JSON.parse(await fs.readFile(path.join(demoDir, 'story.metadata.json'), 'utf8'));
+    assert(
+      Array.isArray(storedLinks.links) && storedLinks.links.length === 2 && !('link' in storedLinks),
+      'metadata 應以 links 陣列儲存（相容舊 link 讀取，但寫入只用 links）',
+    );
+
     const targetAfterLink = (await queryOk(Q_PROJECT, { key: created.projectKey })).project;
-    assert(targetAfterLink.data.metadata.link === null, 'B 不應自動反向連結到 A');
+    assert(targetAfterLink.data.metadata.links.length === 0, 'B 不應自動反向連結到 A');
+    const secondAfterLink = (await queryOk(Q_PROJECT, { key: second.projectKey })).project;
+    assert(secondAfterLink.data.metadata.links.length === 0, '第二個目標也不應自動反向連結到 A');
 
     const selfLink = await mutationError(M_SET_LINK, { k: created.projectKey, t: created.projectKey });
     assert(selfLink.includes('自己'), `連結自己應被拒絕，實際：${selfLink}`);
     const missingLink = await mutationError(M_SET_LINK, { k: 'demo/story.json', t: 'default_story/nope.json' });
     assert(missingLink.includes('找不到'), `連結不存在的專案應被拒絕，實際：${missingLink}`);
-    checks.push('專案連結單向建立與目標驗證');
+    checks.push('專案連結 1 對多（單向、去重與目標驗證）');
 
-    const M_SYNC_LINK = `mutation($k: ID!) {
-      syncProjectLink(projectKey: $k) {
-        success projectKey targetKey message refCount shotCount byteSize warnings
+    // 舊版單一 link 物件仍應被讀成 links 陣列。
+    const secondMetaPath = path.join(tempRoot, 'default_story', 'linked_target2.metadata.json');
+    const secondMeta = JSON.parse(await fs.readFile(secondMetaPath, 'utf8'));
+    secondMeta.link = { targetKey: 'demo/story.json' };
+    delete secondMeta.links;
+    await fs.writeFile(secondMetaPath, `${JSON.stringify(secondMeta, null, 2)}\n`, 'utf8');
+    const legacyDetail = (await queryOk(Q_PROJECT, { key: second.projectKey })).project;
+    assert(
+      legacyDetail.data.metadata.links.length === 1
+      && legacyDetail.data.metadata.links[0].targetKey === 'demo/story.json',
+      '舊版 link 物件應相容轉成 links 陣列',
+    );
+
+    const M_SYNC_LINK = `mutation($k: ID!, $t: ID) {
+      syncProjectLink(projectKey: $k, targetKey: $t) {
+        success projectKey message syncedCount failedCount
+        targets { targetKey ok message refCount shotCount byteSize warnings }
       }
     }`;
     const sourceDiskText = await fs.readFile(path.join(demoDir, 'story.json'), 'utf8');
+
+    // 指定 targetKey 時只同步該目標（UI 每個目標各有一顆同步按鈕）。
+    const secondBeforeSingle = await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target2.json'), 'utf8');
+    const singleSynced = (await queryOk(M_SYNC_LINK, {
+      k: 'demo/story.json',
+      t: created.projectKey,
+    })).syncProjectLink;
+    assert(
+      singleSynced.success && singleSynced.syncedCount === 1 && singleSynced.targets.length === 1
+      && singleSynced.targets[0].targetKey === created.projectKey
+      && singleSynced.targets[0].ok,
+      `指定目標時只應同步該目標，實際 ${JSON.stringify(singleSynced)}`,
+    );
+    const secondAfterSingle = await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target2.json'), 'utf8');
+    assert(secondAfterSingle === secondBeforeSingle, '指定目標同步不應碰其他連結目標');
+    const firstAfterSingle = JSON.parse(await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target.json'), 'utf8'));
+    assert(firstAfterSingle.shots[2].prompt === 'raw overwritten', '指定目標應收到來源劇本');
+    checks.push('指定單一目標同步');
+
+    const notLinked = await mutationError(M_SYNC_LINK, { k: 'demo/story.json', t: 'demo/nope.json' });
+    assert(notLinked.includes('不在連結清單'), `同步未連結的目標應被拒絕，實際：${notLinked}`);
+
     const linkSynced = (await queryOk(M_SYNC_LINK, { k: 'demo/story.json' })).syncProjectLink;
     assert(
-      linkSynced.success && linkSynced.targetKey === created.projectKey
-      && linkSynced.refCount === 2 && linkSynced.shotCount === 3 && linkSynced.byteSize > 0,
-      `同步應覆蓋目標並回傳統計，實際 ${JSON.stringify(linkSynced)}`,
+      linkSynced.success && linkSynced.syncedCount === 2 && linkSynced.failedCount === 0
+      && linkSynced.targets.length === 2 && linkSynced.targets.every((item) => item.ok),
+      `同步應覆蓋全部連結目標，實際 ${JSON.stringify(linkSynced)}`,
+    );
+    assert(
+      linkSynced.targets.every((item) => item.refCount === 2 && item.shotCount === 3 && item.byteSize > 0),
+      '每個目標都應回傳寫入後的統計',
     );
 
-    const targetDiskText = await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target.json'), 'utf8');
-    assert(
-      JSON.stringify(JSON.parse(targetDiskText)) === JSON.stringify(JSON.parse(sourceDiskText)),
-      '同步後目標劇本 JSON 應與來源完全相同（含未知欄位）',
-    );
+    for (const targetKey of [created.projectKey, second.projectKey]) {
+      const targetFile = path.join(tempRoot, 'default_story', `${targetKey.split('/')[1]}`);
+      const targetDiskText = await fs.readFile(targetFile, 'utf8');
+      assert(
+        JSON.stringify(JSON.parse(targetDiskText)) === JSON.stringify(JSON.parse(sourceDiskText)),
+        `同步後 ${targetKey} 的劇本 JSON 應與來源完全相同（含未知欄位）`,
+      );
+    }
     const sourceAfterSync = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
     assert(sourceAfterSync.shots[2].prompt === 'raw overwritten', '同步不應改動來源劇本');
 
@@ -768,16 +836,55 @@ async function main() {
       '同步只改劇本 JSON，目標名稱與生成設定必須保留',
     );
     assert(targetDetail.data.shots[2].prompt === 'raw overwritten', '目標查詢應立即看到同步後的提示詞');
-    checks.push('同步提示詞覆蓋目標劇本並保留目標 metadata');
+    const secondDetail = (await queryOk(Q_PROJECT, { key: second.projectKey })).project;
+    assert(secondDetail.data.metadata.name === '第二目標', '第二個目標的名稱也必須保留');
+    checks.push('同步提示詞覆蓋全部連結並保留各目標 metadata');
 
-    const M_CLEAR_LINK = `mutation($k: ID!) {
-      clearProjectLink(projectKey: $k) { success projectKey message link { targetKey } }
+    // 單一目標失敗（檔案被刪）不應中止其他目標。
+    const secondTargetFile = path.join(tempRoot, 'default_story', 'linked_target2.json');
+    await fs.rm(secondTargetFile);
+    const partial = (await queryOk(M_SYNC_LINK, { k: 'demo/story.json' })).syncProjectLink;
+    const partialFails = partial.targets.filter((item) => !item.ok);
+    assert(
+      partial.syncedCount === 1 && partial.failedCount === 1
+      && partial.targets.length === 2 && partialFails.length === 1
+      && partialFails[0].targetKey === second.projectKey
+      && partialFails[0].message.includes('不存在'),
+      `單一目標失敗仍應同步其他目標，實際 ${JSON.stringify(partial)}`,
+    );
+    await fs.writeFile(secondTargetFile, `${JSON.stringify({ references: [], shots: [] }, null, 2)}\n`, 'utf8');
+    checks.push('單一目標失敗不影響其他目標');
+
+    // 移除單一連結：再同步時不應再碰被移除的目標。
+    const M_REMOVE_LINK = `mutation($k: ID!, $t: ID!) {
+      removeProjectLink(projectKey: $k, targetKey: $t) {
+        success projectKey message links { targetKey targetName targetExists }
+      }
     }`;
-    const cleared = (await queryOk(M_CLEAR_LINK, { k: 'demo/story.json' })).clearProjectLink;
-    assert(cleared.success && cleared.link === null, '解除連結後 link 應為 null');
+    const secondDiskBefore = await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target2.json'), 'utf8');
+    const removed = (await queryOk(M_REMOVE_LINK, { k: 'demo/story.json', t: second.projectKey })).removeProjectLink;
+    assert(
+      removed.success && removed.links.length === 1 && removed.links[0].targetKey === created.projectKey,
+      `移除單一連結後應只剩另一個目標，實際 ${JSON.stringify(removed.links)}`,
+    );
+    const resync = (await queryOk(M_SYNC_LINK, { k: 'demo/story.json' })).syncProjectLink;
+    assert(
+      resync.syncedCount === 1 && resync.targets.length === 1
+      && resync.targets[0].targetKey === created.projectKey,
+      '移除後的同步只應處理剩下的目標',
+    );
+    const secondDiskAfter = await fs.readFile(path.join(tempRoot, 'default_story', 'linked_target2.json'), 'utf8');
+    assert(secondDiskAfter === secondDiskBefore, '已移除的目標不應被再次覆蓋');
+    checks.push('移除單一連結');
+
+    const M_CLEAR_LINKS = `mutation($k: ID!) {
+      clearProjectLinks(projectKey: $k) { success projectKey message links { targetKey } }
+    }`;
+    const cleared = (await queryOk(M_CLEAR_LINKS, { k: 'demo/story.json' })).clearProjectLinks;
+    assert(cleared.success && cleared.links.length === 0, '全部解除後 links 應為空陣列');
     const syncAfterClear = await mutationError(M_SYNC_LINK, { k: 'demo/story.json' });
     assert(syncAfterClear.includes('尚未建立'), `沒有連結時同步應被拒絕，實際：${syncAfterClear}`);
-    checks.push('解除專案連結');
+    checks.push('解除全部連結');
 
     // 12g. 批次生成所需的依序呼叫（逐筆 mutation 都應建立新版本並自動選用）
     const batchRefIds = ['ref_hero', 'ref_room'];
@@ -908,13 +1015,21 @@ async function main() {
     assert(appJsText.includes('const M_CREATE_PROJECT') && appJsText.includes('function createProject('),
       '前端應有 M_CREATE_PROJECT 與 createProject');
     assert(appJsText.includes('data-role="link-target"') && appJsText.includes('data-action="set-project-link"'),
-      '專案頁應有連結目標選單與建立連結按鈕');
-    assert(appJsText.includes('data-action="sync-project-link"') && appJsText.includes('data-action="clear-project-link"'),
-      '有連結時應顯示同步提示詞與解除連結');
-    assert(appJsText.includes('M_SYNC_PROJECT_LINK') && appJsText.includes('M_SET_PROJECT_LINK'),
-      '前端應有連結與同步的 GraphQL document');
-    assert(/\.link-bar \{/.test(cssText) && /\.create-project-btn \{/.test(cssText),
-      '新增專案與連結列應有樣式');
+      '專案頁應有連結目標選單與新增連結按鈕');
+    assert(appJsText.includes('data-action="remove-project-link"') && appJsText.includes('data-action="clear-project-links"'),
+      '連結列應可逐一移除與全部解除');
+    assert(
+      /data-action="sync-project-link" data-target=/.test(appJsText)
+      && appJsText.includes('link-chip-sync') && appJsText.includes('link-chip-name'),
+      '每個連結目標都應有自己的「同步提示詞」按鈕',
+    );
+    assert(/const M_SYNC_PROJECT_LINK = `[\s\S]*?\$targetKey/.test(appJsText),
+      '前端同步 document 必須宣告 $targetKey，才能只同步單一目標');
+    assert(appJsText.includes('M_SYNC_PROJECT_LINK') && appJsText.includes('M_REMOVE_PROJECT_LINK')
+      && appJsText.includes('M_SET_PROJECT_LINK') && appJsText.includes('M_CLEAR_PROJECT_LINKS'),
+      '前端應有新增／移除／全部解除／同步的 GraphQL document');
+    assert(/\.link-bar \{/.test(cssText) && /\.create-project-btn \{/.test(cssText) && /\.link-chip \{/.test(cssText),
+      '新增專案、連結列與連結 chips 應有樣式');
     checks.push('新增專案與專案連結 UI');
 
     // 15b. 專案名稱／排序／上傳標題自動代入
