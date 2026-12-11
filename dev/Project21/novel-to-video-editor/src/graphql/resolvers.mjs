@@ -31,6 +31,7 @@ import {
   setShotFlagged as setShotFlag,
   setShotVideoIgnored,
   toGraphQLMetadata,
+  updateGenerationSettings as writeGenerationSettings,
   updateProjectInfo as writeProjectInfo,
   updateTiktokMeta,
   updateYoutubeMeta,
@@ -91,6 +92,25 @@ function findShot(project, shotId) {
   const shot = project.data.shots.find((item) => item.id === shotId);
   if (!shot) throw new GraphQLError(`專案 ${project.key} 沒有 shot：${shotId}`);
   return shot;
+}
+
+/**
+ * 分鏡生成尺寸與 turbo 屬於「每個專案」的設定（存在 metadata）；
+ * 生成時用專案設定覆寫 config 的預設值，其餘（seed、timeout…）仍沿用 config。
+ */
+function generationConfigFor(config, metadata) {
+  const generation = metadata?.generation || {};
+  const width = Number(generation.width) || config.generation.video.width;
+  const height = Number(generation.height) || config.generation.video.height;
+  const turbo = typeof generation.turbo === 'boolean' ? generation.turbo : config.generation.video.turbo;
+  return {
+    ...config,
+    generation: {
+      ...config.generation,
+      video: { ...config.generation.video, width, height, turbo },
+    },
+    mock: { ...config.mock, videoWidth: width, videoHeight: height },
+  };
 }
 
 /**
@@ -328,9 +348,10 @@ export function createResolvers(config, videoJobs = null) {
         // 重新生成時清掉手動選用，避免舊選用擋住新結果；完成後由「工具取最新」接手。
         await clearShotVideoSelection(project, shotId);
 
+        const generationConfig = generationConfigFor(config, metadata);
         const generated = config.useMock
-          ? await generateMockShotVideo({ project, shot, config })
-          : await realGenerateShotVideo({ project, shot, references, config });
+          ? await generateMockShotVideo({ project, shot, config: generationConfig })
+          : await realGenerateShotVideo({ project, shot, references, config: generationConfig });
 
         // 合併工具會抓 video/<shotId>/ 內最新的影片，所以生成後不需要寫 metadata。
         const detail = await buildProjectDetail(config, project);
@@ -363,10 +384,11 @@ export function createResolvers(config, videoJobs = null) {
         }
 
         const items = [];
+        const generationConfig = generationConfigFor(config, metadata);
         for (const shot of targets) {
           try {
             if (config.useMock) {
-              await generateMockShotVideo({ project, shot, config });
+              await generateMockShotVideo({ project, shot, config: generationConfig });
               items.push({ shotId: shot.id, promptId: null, seed: null, status: 'ready', error: null });
               continue;
             }
@@ -379,7 +401,7 @@ export function createResolvers(config, videoJobs = null) {
               const detail = missing.map((item) => `${item.refId}（資料夾內沒有可用圖片）`).join('、');
               throw new Error(`分鏡 ${shot.id} 缺少參考圖：${detail}`);
             }
-            const submitted = await submitShotVideo({ project, shot, references, config });
+            const submitted = await submitShotVideo({ project, shot, references, config: generationConfig });
             items.push({
               shotId: shot.id,
               promptId: submitted.promptId,
@@ -412,8 +434,10 @@ export function createResolvers(config, videoJobs = null) {
       downloadAllVideos: safe(async (_parent, { projectKey }) => {
         const project = await loadProject(config, projectKey);
         if (config.useMock) {
+          const metadata = await readMetadata(project);
+          const generationConfig = generationConfigFor(config, metadata);
           for (const shot of project.data.shots) {
-            await generateMockShotVideo({ project, shot, config });
+            await generateMockShotVideo({ project, shot, config: generationConfig });
           }
           return {
             success: true,
@@ -505,6 +529,19 @@ export function createResolvers(config, videoJobs = null) {
           refCount: result.refCount,
           shotCount: result.shotCount,
           warnings: result.warnings,
+        };
+      }),
+
+      updateGenerationSettings: safe(async (_parent, { projectKey, width, height, turbo }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await writeGenerationSettings(project, { width, height, turbo });
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        const { generation } = graphqlMetadata;
+        return {
+          success: true,
+          projectKey: project.key,
+          message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo`,
+          generation,
         };
       }),
 

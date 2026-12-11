@@ -86,7 +86,7 @@ npm test
 | `tiktok.*` | 選填。`clientSecretPath`（預設 `tiktok_client_secret.json`）、`tokenPath`（預設 `tiktok-token.json`）。兩者預設都在套件目錄且已 gitignore。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
-| `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
+| `generation.*` | 真實模式的生成參數（seed、timeout、時長校正 rate 等）。分鏡的 `width` / `height` / `turbo` 改由每個專案的 metadata `generation` 決定（未設定時 352×608、使用 turbo）；此處同名欄位只作為程式內部後備。 |
 | `mock.*` | Mock 圖／影片尺寸。 |
 | `merge.*` | 內建合併的目標尺寸、fps 與工具合併逾時。 |
 
@@ -177,6 +177,11 @@ test_story9/
   },
   "ignoredVideos": ["shot_02"],
   "flaggedShots": ["shot_03"],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true
+  },
   "youtube": {
     "title": "雨夜的偵探",
     "description": "一段給 YouTube 用的視頻簡介",
@@ -200,6 +205,7 @@ test_story9/
 - **版本清單順序固定**：參考圖／分鏡卡片上的版本 chips 一律照建立時間新→舊排列，點選版本只會加上「已選用」標記與切換預覽，**不會**把選中的檔案移到最前面，避免選完之後位置跳動。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
 - `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
+- `generation`：分鏡生成設定。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」／「標記瑕疵」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
@@ -376,6 +382,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - **參考圖**：改为**一次呼叫** `generateAllRefs` mutation → `workspace/tools/generate_refs_from_json.mjs` **不帶 `--id`**，由工具一次走完整個 `references[]`（少量 process/queue 往返）。完成後一次刷新畫面；失敗的 ref 與原因列在進度橫幅。工具批次無法中斷，完成前請勿關閉頁面。
 - **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
+- 分鏡區塊上方的「生成設定」可選尺寸（8 種，直式／橫式各 4 種）與 turbo 開關；**變更立即寫回該專案的 metadata**，之後的單筆／批次生成都照這組設定。預設 `352×608`、使用 turbo；設定只影響新生成的影片。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
 - 單張卡片上的「生成影片」在真實模式也改用**同一套投稿 + 背景下載 + 狀態輪詢**（等於 `submitVideoBatch(shotIds: [該分鏡])`），HTTP 立即回傳，可關閉或重整頁面；Mock 模式仍直接產生完成。需要同步等待結果的 API 呼叫者可繼續使用 `generateShotVideo` mutation。
 - 服務重啟時 `videoJobService` 會掃描所有專案的 `render_jobs.json`，自動恢復尚未完成的背景下載；`prompt_id` 與 ComfyUI 連線資訊都在該檔中。
@@ -439,6 +446,7 @@ query {
         selectedVideos { targetId fileName url }
         ignoredVideos
         flaggedShots
+        generation { width height turbo }
       }
     }
     assets {
@@ -493,6 +501,19 @@ mutation {
     description: "一段視頻簡介"
   ) {
     success projectKey name description message
+  }
+}
+
+# 更新分鏡生成尺寸與 turbo（寫入 metadata；尺寸必須是支援的組合）
+mutation {
+  updateGenerationSettings(
+    projectKey: "test_story5/story.json"
+    width: 736
+    height: 416
+    turbo: true
+  ) {
+    success projectKey message
+    generation { width height turbo }
   }
 }
 

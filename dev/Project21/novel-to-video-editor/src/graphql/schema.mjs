@@ -43,6 +43,16 @@ export const typeDefs = /* GraphQL */ `
     disableStitch: Boolean!
   }
 
+  "分鏡生成設定（存於專案 metadata）。"
+  type GenerationMeta {
+    "分鏡影片寬度（像素）。"
+    width: Int!
+    "分鏡影片高度（像素）。"
+    height: Int!
+    "生成時是否加上 --turbo。"
+    turbo: Boolean!
+  }
+
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
     "專案顯示名稱（可留空）；同時作為上傳社群平台的影片標題。"
@@ -56,6 +66,8 @@ export const typeDefs = /* GraphQL */ `
     ignoredVideos: [ID!]!
     "被標記為「有瑕疵、待重做」的 shot_id 列表；僅註記，不影響合併與生成。"
     flaggedShots: [ID!]!
+    "分鏡生成尺寸與 turbo 開關。"
+    generation: GenerationMeta!
     "YouTube 上傳表單預設值。"
     youtube: YoutubeMeta!
     "TikTok 上傳表單預設值。"
@@ -357,6 +369,13 @@ export const typeDefs = /* GraphQL */ `
     tiktok: TiktokMeta!
   }
 
+  type GenerationSettingsResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    generation: GenerationMeta!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）；已標記完成的專案不會出現。"
     projects: [ProjectSummary!]!
@@ -422,6 +441,13 @@ export const typeDefs = /* GraphQL */ `
 
     "更新專案的 TikTok 上傳預設資訊（寫入 metadata.json）。"
     updateTiktokMeta(projectKey: ID!, title: String, privacy: String, disableComment: Boolean, disableDuet: Boolean, disableStitch: Boolean): TiktokMetaResult!
+
+    """
+    更新專案的分鏡生成設定（寫入 metadata.json）。
+    width / height 必須是支援的尺寸組合（608×352、736×416、864×480、960×544 及其直式）；
+    只傳 turbo 時尺寸維持原值。未設定過的專案預設 352×608、使用 turbo。
+    """
+    updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean): GenerationSettingsResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

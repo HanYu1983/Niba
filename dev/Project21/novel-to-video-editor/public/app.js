@@ -1,5 +1,21 @@
 const TABS = ['shots', 'refs', 'publish', 'json'];
 const DEFAULT_TAB = 'shots';
+
+/**
+ * 分鏡生成尺寸選項；必須與後端 src/metadataService.mjs 的 VIDEO_SIZE_PRESETS 一致。
+ * value 使用 "<寬>x<高>"，方便直接從 select 讀取。
+ */
+const VIDEO_SIZE_OPTIONS = [
+  { width: 352, height: 608, orientation: '直式' },
+  { width: 416, height: 736, orientation: '直式' },
+  { width: 480, height: 864, orientation: '直式' },
+  { width: 544, height: 960, orientation: '直式' },
+  { width: 608, height: 352, orientation: '橫式' },
+  { width: 736, height: 416, orientation: '橫式' },
+  { width: 864, height: 480, orientation: '橫式' },
+  { width: 960, height: 544, orientation: '橫式' },
+];
+const DEFAULT_VIDEO_SIZE = { width: 352, height: 608 };
 const TAB_LABELS = {
   shots: '分鏡',
   refs: '參考圖',
@@ -172,6 +188,15 @@ const M_UPDATE_PROJECT_INFO = `
   }
 `;
 
+const M_UPDATE_GENERATION = `
+  mutation UpdateGenerationSettings($projectKey: ID!, $width: Int, $height: Int, $turbo: Boolean) {
+    updateGenerationSettings(projectKey: $projectKey, width: $width, height: $height, turbo: $turbo) {
+      success projectKey message
+      generation { width height turbo }
+    }
+  }
+`;
+
 const Q_PROJECT = `
   query Project($key: ID!) {
     project(key: $key) {
@@ -187,6 +212,7 @@ const Q_PROJECT = `
           selectedVideos { targetId fileName url }
           ignoredVideos
           flaggedShots
+          generation { width height turbo }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
         }
@@ -1645,6 +1671,38 @@ function renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy }) {
   `;
 }
 
+function generationSizeValue(generation = {}) {
+  const width = Number(generation.width) || DEFAULT_VIDEO_SIZE.width;
+  const height = Number(generation.height) || DEFAULT_VIDEO_SIZE.height;
+  return `${width}x${height}`;
+}
+
+/** 分鏡 tab 上方的生成設定：尺寸與 turbo；變更就寫回專案 metadata。 */
+function renderGenerationSettings(metadata) {
+  const generation = metadata.generation || {};
+  const currentSize = generationSizeValue(generation);
+  const turbo = generation.turbo !== false;
+  const busy = isBusy('generation');
+  const options = VIDEO_SIZE_OPTIONS.map((item) => {
+    const value = `${item.width}x${item.height}`;
+    const selected = value === currentSize ? ' selected' : '';
+    return `<option value="${value}"${selected}>${item.width}×${item.height}（${item.orientation}）</option>`;
+  }).join('');
+  return `
+    <div class="generation-bar">
+      <label class="gen-field">
+        <span>生成尺寸</span>
+        <select data-role="gen-size" ${busy ? 'disabled' : ''}>${options}</select>
+      </label>
+      <label class="gen-switch" title="生成時加上 --turbo，速度較快但畫質可能不同">
+        <input type="checkbox" data-role="gen-turbo" ${turbo ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+        <span>使用 turbo</span>
+      </label>
+      <span class="hint">只影響之後生成的分鏡；已生成的影片不受影響${busy ? '（儲存中…）' : ''}</span>
+    </div>
+  `;
+}
+
 function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy) {
   const { data } = project;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
@@ -1665,6 +1723,7 @@ function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy
         </button>
         <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
       </div>
+      ${renderGenerationSettings(metadata)}
       <div class="card-grid">
         ${shotCards || '<div class="empty-note">這個專案沒有 shots。</div>'}
       </div>
@@ -2032,6 +2091,35 @@ async function saveProjectInfo() {
     showToast(error.message, 'error');
   } finally {
     state.busy.delete('project-info');
+    renderProject();
+  }
+}
+
+async function saveGenerationSettings() {
+  if (!state.project || isBusy('generation')) return;
+  const bar = document.querySelector('.generation-bar');
+  const sizeValue = bar?.querySelector('[data-role="gen-size"]')?.value || '';
+  const [width, height] = sizeValue.split('x').map((value) => Number(value));
+  const turboInput = bar?.querySelector('[data-role="gen-turbo"]');
+  if (!Number.isFinite(width) || !Number.isFinite(height) || !turboInput) return;
+
+  state.busy.add('generation');
+  renderProject();
+  try {
+    const data = await gql(M_UPDATE_GENERATION, {
+      projectKey: state.project.key,
+      width,
+      height,
+      turbo: Boolean(turboInput.checked),
+    });
+    showToast(data.updateGenerationSettings.message || '已儲存生成設定', 'ok');
+    await refreshProject({ keepMerge: true });
+  } catch (error) {
+    showToast(error.message, 'error');
+    // 失敗時重繪，把 UI 還原成 metadata 現值。
+    renderProject();
+  } finally {
+    state.busy.delete('generation');
     renderProject();
   }
 }
@@ -2948,6 +3036,10 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-action="toggle-flag"]')) {
     toggleFlag(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-role="gen-size"], [data-role="gen-turbo"]')) {
+    saveGenerationSettings();
     return;
   }
   if (input.matches('[data-role="yt-playlist"]')) {

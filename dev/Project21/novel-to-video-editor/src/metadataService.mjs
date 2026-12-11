@@ -23,6 +23,44 @@ function normalizeTiktokPrivacy(value) {
   return TIKTOK_PRIVACY.has(value) ? value : 'SELF_ONLY';
 }
 
+/**
+ * 分鏡生成尺寸。UI 只提供這幾組；預設 352×608（直式）。
+ * 之後要加尺寸只要往這裡加。
+ */
+export const VIDEO_SIZE_PRESETS = [
+  { width: 352, height: 608 },
+  { width: 416, height: 736 },
+  { width: 480, height: 864 },
+  { width: 544, height: 960 },
+  { width: 608, height: 352 },
+  { width: 736, height: 416 },
+  { width: 864, height: 480 },
+  { width: 960, height: 544 },
+];
+
+export const DEFAULT_VIDEO_SIZE = { width: 352, height: 608 };
+
+export function isSupportedVideoSize(width, height) {
+  return VIDEO_SIZE_PRESETS.some((item) => item.width === width && item.height === height);
+}
+
+function normalizeVideoSize(width, height) {
+  const w = Math.round(Number(width));
+  const h = Math.round(Number(height));
+  return isSupportedVideoSize(w, h) ? { width: w, height: h } : { ...DEFAULT_VIDEO_SIZE };
+}
+
+function normalizeGenerationSettings(raw) {
+  const settings = isPlainObject(raw) ? raw : {};
+  const size = normalizeVideoSize(settings.width, settings.height);
+  return {
+    width: size.width,
+    height: size.height,
+    // 預設使用 turbo。
+    turbo: typeof settings.turbo === 'boolean' ? settings.turbo : true,
+  };
+}
+
 export function emptyMetadata(projectKey) {
   return {
     projectKey,
@@ -36,6 +74,12 @@ export function emptyMetadata(projectKey) {
     ignoredVideos: [],
     // 使用者標記「有瑕疵、待重做」的 shot_id；純註記，不影響合併與生成。
     flaggedShots: [],
+    // 分鏡生成設定：尺寸與是否使用 turbo（預設 352×608、使用 turbo）。
+    generation: {
+      width: DEFAULT_VIDEO_SIZE.width,
+      height: DEFAULT_VIDEO_SIZE.height,
+      turbo: true,
+    },
     youtube: {
       title: '',
       description: '',
@@ -78,6 +122,9 @@ function normalizeMetadata(raw, projectKey) {
   }
   if (Array.isArray(raw.flaggedShots)) {
     metadata.flaggedShots = [...new Set(raw.flaggedShots.filter((value) => typeof value === 'string' && value))];
+  }
+  if (isPlainObject(raw.generation)) {
+    metadata.generation = normalizeGenerationSettings(raw.generation);
   }
   if (isPlainObject(raw.youtube)) {
     if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
@@ -128,6 +175,7 @@ export async function readMetadata(project) {
 export async function writeMetadata(project, metadata) {
   const youtube = metadata.youtube && typeof metadata.youtube === 'object' ? metadata.youtube : {};
   const tiktok = metadata.tiktok && typeof metadata.tiktok === 'object' ? metadata.tiktok : {};
+  const generation = normalizeGenerationSettings(metadata.generation);
   const payload = {
     projectKey: project.key,
     name: typeof metadata.name === 'string' ? metadata.name.trim() : '',
@@ -137,6 +185,7 @@ export async function writeMetadata(project, metadata) {
     selectedVideos: metadata.selectedVideos,
     ignoredVideos: metadata.ignoredVideos,
     flaggedShots: Array.isArray(metadata.flaggedShots) ? metadata.flaggedShots : [],
+    generation,
     youtube: {
       title: typeof youtube.title === 'string' ? youtube.title : '',
       description: typeof youtube.description === 'string' ? youtube.description : '',
@@ -245,6 +294,33 @@ export async function updateProjectInfo(project, { name, description }) {
     metadata.name = trimmed;
   }
   if (typeof description === 'string') metadata.description = description;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/**
+ * 更新專案的分鏡生成設定（尺寸／turbo）。
+ * 只傳其中一項時，另一項維持目前值；尺寸必須是支援的組合。
+ */
+export async function updateGenerationSettings(project, { width, height, turbo }) {
+  const metadata = await readMetadata(project);
+  const current = normalizeGenerationSettings(metadata.generation);
+
+  let size = { width: current.width, height: current.height };
+  if (width !== undefined || height !== undefined) {
+    const nextWidth = Math.round(Number(width ?? current.width));
+    const nextHeight = Math.round(Number(height ?? current.height));
+    if (!isSupportedVideoSize(nextWidth, nextHeight)) {
+      throw new Error(`不支援的分鏡尺寸：${nextWidth}x${nextHeight}`);
+    }
+    size = { width: nextWidth, height: nextHeight };
+  }
+
+  metadata.generation = {
+    width: size.width,
+    height: size.height,
+    turbo: typeof turbo === 'boolean' ? turbo : current.turbo,
+  };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -398,6 +474,8 @@ export async function toGraphQLMetadata(config, project, metadata) {
     return entries;
   };
 
+  const generation = normalizeGenerationSettings(metadata.generation);
+
   return {
     name: metadata.name || '',
     description: metadata.description || '',
@@ -406,6 +484,11 @@ export async function toGraphQLMetadata(config, project, metadata) {
     selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),
     ignoredVideos: metadata.ignoredVideos.filter((shotId) => shotIds.has(shotId)),
     flaggedShots: (metadata.flaggedShots || []).filter((shotId) => shotIds.has(shotId)),
+    generation: {
+      width: generation.width,
+      height: generation.height,
+      turbo: generation.turbo,
+    },
     youtube: {
       title: metadata.youtube?.title || '',
       description: metadata.youtube?.description || '',

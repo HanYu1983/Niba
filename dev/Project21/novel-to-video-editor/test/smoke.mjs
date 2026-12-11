@@ -6,6 +6,7 @@ import { loadConfig } from '../src/config.mjs';
 import { burnSubtitlesWithTool } from '../src/generators/subtitleBurner.mjs';
 import { srtToAss } from '../../workspace/lib/srt_ass.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
+import { runProcess } from '../src/lib/ffmpeg.mjs';
 import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
 
@@ -105,7 +106,7 @@ async function main() {
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -257,6 +258,42 @@ async function main() {
     assert(listSummary.displayName === 'demo/story.json', '清空名稱後列表應回退顯示 key');
     checks.push('專案名稱／簡介寫入 metadata 與列表顯示');
 
+    // 2c. 分鏡生成設定：預設 352×608 + turbo，變更寫入 metadata，尺寸需在白名單內
+    assert(detail.data.metadata.generation.width === 352 && detail.data.metadata.generation.height === 608,
+      `預設生成尺寸應為 352×608，實際 ${JSON.stringify(detail.data.metadata.generation)}`);
+    assert(detail.data.metadata.generation.turbo === true, '新專案預設應使用 turbo');
+
+    const M_GENERATION = `mutation($k: ID!, $w: Int, $h: Int, $t: Boolean) {
+      updateGenerationSettings(projectKey: $k, width: $w, height: $h, turbo: $t) {
+        success projectKey message generation { width height turbo }
+      }
+    }`;
+    const genSaved = (await queryOk(M_GENERATION, {
+      k: 'demo/story.json', w: 736, h: 416, t: false,
+    })).updateGenerationSettings;
+    assert(
+      genSaved.success && genSaved.generation.width === 736
+      && genSaved.generation.height === 416 && genSaved.generation.turbo === false,
+      `生成設定應更新，實際 ${JSON.stringify(genSaved)}`,
+    );
+    const genRaw = JSON.parse(await fs.readFile(path.join(demoDir, 'story.metadata.json'), 'utf8'));
+    assert(
+      genRaw.generation?.width === 736 && genRaw.generation?.height === 416 && genRaw.generation?.turbo === false,
+      `生成設定應落在專案 metadata，實際 ${JSON.stringify(genRaw.generation)}`,
+    );
+
+    const badSize = await mutationError(M_GENERATION, {
+      k: 'demo/story.json', w: 123, h: 456, t: true,
+    });
+    assert(badSize.includes('不支援'), `不支援的尺寸應被拒絕，實際：${badSize}`);
+
+    const turboOnly = (await queryOk(M_GENERATION, { k: 'demo/story.json', t: true })).updateGenerationSettings;
+    assert(
+      turboOnly.generation.width === 736 && turboOnly.generation.height === 416 && turboOnly.generation.turbo === true,
+      '只更新 turbo 時尺寸應維持原值',
+    );
+    checks.push('分鏡生成設定（尺寸／turbo）寫入 metadata');
+
     // 3. 生成參考圖 A（autoSelect 預設 true）
     let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
       generateRefImage(projectKey: $k, refId: $r) { success message generatedFile generatedUrl }
@@ -315,6 +352,16 @@ async function main() {
     assert(rangeResponse.status === 206, `Range 請求應回 206，實際 ${rangeResponse.status}`);
     assert((await rangeResponse.arrayBuffer()).byteLength === 100, 'Range 長度應為 100');
     checks.push('generateShotVideo + Range 串流');
+
+    // 7b. 生成尺寸取自專案 metadata（2c 已改成 736×416）
+    const videoFilePath = path.join(demoDir, 'output', 'story', 'video', 'shot_01', videoResult.generatedFile);
+    const probe = await runProcess(instance.config.ffmpegPath, ['-hide_banner', '-i', videoFilePath], {
+      timeoutMs: 30_000,
+      allowNonZero: true,
+    });
+    assert(probe.stderr.includes('736x416'),
+      `Mock 影片應套用專案設定的 736×416，實際：${probe.stderr.split(/\r?\n/).find((line) => line.includes('Video:')) || probe.stderr}`);
+    checks.push('生成尺寸取自專案 metadata');
 
     // 8. 生成第二個分鏡的影片（shot_02 用到未手動選用的 ref_room，應自動取最新圖）
     await queryOk(`mutation($k: ID!, $s: ID!) {
@@ -767,6 +814,12 @@ async function main() {
       '上傳面板不應再有標題輸入框（標題改由專案名稱自動代入）');
     assert(appJsText.includes('projectUploadTitle') && appJsText.includes('projectDescription'),
       '上傳時應自動使用專案名稱與簡介');
+    assert(
+      appJsText.includes('M_UPDATE_GENERATION')
+      && appJsText.includes('data-role="gen-size"')
+      && appJsText.includes('data-role="gen-turbo"'),
+      '分鏡 tab 應有生成尺寸下拉與 turbo 開關',
+    );
     checks.push('專案名稱／排序與上傳標題自動代入');
 
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
