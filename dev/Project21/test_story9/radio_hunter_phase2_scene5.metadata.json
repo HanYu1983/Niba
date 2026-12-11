@@ -1,0 +1,33 @@
+{
+  "projectKey": "test_story9/radio_hunter_phase2_scene5.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-11T11:51:30.559Z",
+  "selectedRefs": {
+    "ref_mr_liang": "plate_00002_.png"
+  },
+  "selectedVideos": {
+    "SC05_S04": "_SC05_S04_00003_.mp4"
+  },
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
