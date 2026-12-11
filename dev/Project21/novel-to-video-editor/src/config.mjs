@@ -15,6 +15,8 @@ const DEFAULTS = {
   editorStatePath: 'editor-state.json',
   // 整個 app 共用的 metadata（已完成的專案清單）也放在套件目錄。
   appMetadataPath: 'app-metadata.json',
+  // 新增空白專案時使用的資料夾（rootDir 底下的第一層資料夾）。
+  newProjectDir: 'default_story',
   auth: {
     clientSecretPath: 'client_secret_36532962877-scnnag8ah7fk13j13ui19j7hngm0cqkk.apps.googleusercontent.com.json',
     tokenPath: 'google-token.json',
@@ -178,6 +180,10 @@ export async function loadConfig(overrides = {}) {
   }
   const editorStatePath = path.resolve(packageRoot, String(merged.editorStatePath || DEFAULTS.editorStatePath));
   const appMetadataPath = path.resolve(packageRoot, String(merged.appMetadataPath || DEFAULTS.appMetadataPath));
+  const newProjectDir = String(merged.newProjectDir || DEFAULTS.newProjectDir).trim();
+  if (!/^[^/\\]+$/.test(newProjectDir) || newProjectDir === '.' || newProjectDir === '..' || newProjectDir.startsWith('.')) {
+    throw new Error(`config.newProjectDir 必須是 rootDir 底下的資料夾名稱，收到：${newProjectDir}`);
+  }
 
   const authSetting = merged.auth || {};
   const clientSecretPath = path.resolve(packageRoot, String(authSetting.clientSecretPath || DEFAULTS.auth.clientSecretPath));
@@ -220,6 +226,7 @@ export async function loadConfig(overrides = {}) {
     outputDirName,
     editorStatePath,
     appMetadataPath,
+    newProjectDir,
     auth: Object.freeze({
       clientSecretPath,
       tokenPath: googleTokenPath,

@@ -286,6 +286,33 @@ body {
   text-align: center;
 }
 
+.create-project-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 14px 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.create-project-btn:hover {
+  border-color: var(--accent);
+  background: rgba(109, 140, 255, 0.08);
+  color: var(--text);
+}
+
+.create-project-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .completed-list {
   display: flex;
   flex-direction: column;
@@ -1488,6 +1515,56 @@ body {
 .gen-switch input:checked::after { transform: translateX(14px); background: #fff; }
 .gen-switch input:focus-visible { outline: 2px solid rgba(109, 140, 255, 0.45); outline-offset: 2px; }
 .gen-switch input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.link-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(9, 12, 20, 0.5);
+}
+
+.link-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+
+.link-bar select {
+  width: auto;
+  min-width: 240px;
+  max-width: 420px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.link-status {
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.link-status.on {
+  color: var(--text);
+}
+
+.link-status.on strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.link-warn {
+  color: #f87171;
+}
+
+.link-bar .hint {
+  flex-basis: 100%;
+  color: var(--muted-2);
+  font-size: 11px;
+}
 
 .tt-creator {
   display: flex;

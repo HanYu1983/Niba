@@ -23,11 +23,13 @@ import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
+  clearProjectLink as clearProjectLinkMeta,
   clearShotVideoSelection,
   readMetadata,
   resolveShotReferences,
   selectRefImage,
   selectShotVideo,
+  setProjectLink as setProjectLinkMeta,
   setShotFlagged as setShotFlag,
   setShotVideoIgnored,
   toGraphQLMetadata,
@@ -43,6 +45,8 @@ import {
   scanProjectCatalog,
 } from '../scanner.mjs';
 import {
+  copyProjectJson,
+  createEmptyProject,
   readRawJson,
   updateReference as writeReference,
   updateShot as writeShot,
@@ -542,6 +546,71 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo`,
           generation,
+        };
+      }),
+
+      createProject: safe(async (_parent, { fileName }) => {
+        const created = await createEmptyProject(config, fileName);
+        return {
+          success: true,
+          projectKey: created.key,
+          folderName: created.folderName,
+          fileName: created.fileName,
+          message: `已在 ${created.folderName}/ 建立 ${created.fileName}`,
+        };
+      }),
+
+      setProjectLink: safe(async (_parent, { projectKey, targetKey }) => {
+        const project = await loadProject(config, projectKey);
+        if (targetKey === project.key) throw new GraphQLError('不能連結到自己的專案');
+        // 先確認目標存在且格式正確，避免建立指向不存在檔案的連結。
+        const target = await loadProject(config, targetKey);
+        const metadata = await setProjectLinkMeta(project, target.key);
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        return {
+          success: true,
+          projectKey: project.key,
+          message: `已建立連結：${project.key} → ${target.key}`,
+          link: graphqlMetadata.link,
+        };
+      }),
+
+      clearProjectLink: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        const before = await readMetadata(project);
+        const metadata = await clearProjectLinkMeta(project);
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        return {
+          success: true,
+          projectKey: project.key,
+          message: before.link
+            ? `已解除連結：${project.key} → ${before.link.targetKey}`
+            : '原本就沒有設定專案連結',
+          link: graphqlMetadata.link,
+        };
+      }),
+
+      syncProjectLink: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        const metadata = await readMetadata(project);
+        const targetKey = metadata.link?.targetKey;
+        if (!targetKey) throw new GraphQLError('尚未建立專案連結，請先選擇目標專案');
+
+        const result = await copyProjectJson(config, project, targetKey);
+        const parts = [
+          `已同步提示詞到 ${result.targetKey}`,
+          `目標現有 ${result.refCount} 參考圖、${result.shotCount} 分鏡`,
+        ];
+        if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+        return {
+          success: true,
+          projectKey: project.key,
+          targetKey: result.targetKey,
+          message: parts.join('，'),
+          refCount: result.refCount,
+          shotCount: result.shotCount,
+          byteSize: result.byteSize,
+          warnings: result.warnings,
         };
       }),
 

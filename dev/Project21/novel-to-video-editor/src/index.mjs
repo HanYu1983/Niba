@@ -683,6 +683,7 @@ async function handleRequest(req, res, config, yoga) {
       useMock: config.useMock,
       outputDirName: config.outputDirName,
       staticPrefix: config.staticPrefix,
+      newProjectDir: config.newProjectDir,
       graphqlEndpoint: '/graphql',
     });
     return;

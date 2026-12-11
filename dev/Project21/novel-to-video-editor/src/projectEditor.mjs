@@ -1,4 +1,6 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { resolveProjectKey } from './config.mjs';
 import { invalidateProjectCache, normalizeProjectData } from './scanner.mjs';
 import { writeFileAtomic } from './lib/fsUtils.mjs';
 
@@ -149,4 +151,78 @@ export async function updateShot(project, shotId, { prompt, duration } = {}) {
   if (nextDuration !== undefined) shot.duration = nextDuration;
   await writeRaw(project, raw);
   return { shotId, prompt: shot.prompt, duration: shot.duration };
+}
+
+/* ---------- 新增專案 / 專案連結同步 ---------- */
+
+const EMPTY_PROJECT = { references: [], shots: [] };
+const INVALID_FILE_CHARS = /[<>:"/\\|?*\u0000-\u001f]/;
+
+/**
+ * 在 config.newProjectDir（預設 default_story）建立一份符合劇本結構的空 JSON。
+ * 檔名可省略 .json；已存在時拒絕，不會覆蓋任何現有專案。
+ */
+export async function createEmptyProject(config, fileName) {
+  if (typeof fileName !== 'string') throw new Error('檔名必須是字串');
+  let name = fileName.trim();
+  if (!name) throw new Error('檔名不能是空的');
+  if (!/\.json$/i.test(name)) name = `${name}.json`;
+
+  const base = name.slice(0, -'.json'.length);
+  if (!base || base === '.' || base === '..' || base.startsWith('.')) {
+    throw new Error(`不合法的檔名：${fileName}`);
+  }
+  if (INVALID_FILE_CHARS.test(base) || /[. ]$/.test(base)) {
+    throw new Error(`不合法的檔名：${fileName}（不可包含路徑或 Windows 保留字元）`);
+  }
+  if (base.length > 80) throw new Error('檔名最多 80 字');
+  if (/(^|\.)metadata$/i.test(base)) throw new Error('metadata.json 不是專案檔名');
+
+  const key = `${config.newProjectDir}/${base}.json`;
+  const project = resolveProjectKey(config, key);
+  await fs.mkdir(path.dirname(project.filePath), { recursive: true });
+
+  try {
+    await fs.writeFile(project.filePath, `${JSON.stringify(EMPTY_PROJECT, null, 2)}\n`, {
+      encoding: 'utf8',
+      flag: 'wx',
+    });
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new Error(`專案已存在：${key}`);
+    throw new Error(`建立專案失敗：${error.message}`);
+  }
+  invalidateProjectCache(project.filePath);
+
+  return {
+    key,
+    folderName: project.folderName,
+    fileName: project.fileName,
+    filePath: project.filePath,
+  };
+}
+
+/**
+ * 專案連結同步：把來源專案的整份劇本 JSON 覆蓋到 targetKey。
+ * 只動目標的劇本檔；目標的 metadata（名稱、生成尺寸、選用版本）與既有影片都不受影響。
+ */
+export async function copyProjectJson(config, sourceProject, targetKey) {
+  if (typeof targetKey !== 'string' || !targetKey.trim()) {
+    throw new Error('沒有指定要同步的目標專案');
+  }
+  const targetProject = resolveProjectKey(config, targetKey.trim());
+  if (targetProject.filePath === sourceProject.filePath) {
+    throw new Error('來源與目標是同一個專案，已取消同步');
+  }
+
+  let stat;
+  try {
+    stat = await fs.stat(targetProject.filePath);
+  } catch {
+    throw new Error(`連結的目標專案不存在：${targetProject.key}`);
+  }
+  if (!stat.isFile()) throw new Error(`連結的目標不是檔案：${targetProject.key}`);
+
+  const source = await readRawJson(sourceProject);
+  const result = await writeRawJson(targetProject, source.content);
+  return { targetKey: targetProject.key, ...result };
 }

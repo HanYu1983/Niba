@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { resolveAssetPath } from './config.mjs';
+import { resolveAssetPath, resolveProjectKey } from './config.mjs';
 import { buildAssetUrl, listAssetFiles } from './assetService.mjs';
 import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 
@@ -61,6 +61,16 @@ function normalizeGenerationSettings(raw) {
   };
 }
 
+const PROJECT_KEY_SHAPE = /^[^/\\]+\/[^/\\]+\.json$/i;
+
+/** 專案連結只記 targetKey；格式不符或連到自己時視為沒有連結。 */
+function normalizeProjectLink(raw, projectKey) {
+  if (!isPlainObject(raw) || typeof raw.targetKey !== 'string') return null;
+  const targetKey = raw.targetKey.trim();
+  if (!targetKey || targetKey === projectKey || !PROJECT_KEY_SHAPE.test(targetKey)) return null;
+  return { targetKey };
+}
+
 export function emptyMetadata(projectKey) {
   return {
     projectKey,
@@ -74,6 +84,8 @@ export function emptyMetadata(projectKey) {
     ignoredVideos: [],
     // 使用者標記「有瑕疵、待重做」的 shot_id；純註記，不影響合併與生成。
     flaggedShots: [],
+    // 專案連結（A → B）：只記在來源專案的 metadata，目標不會自動連回。
+    link: null,
     // 分鏡生成設定：尺寸與是否使用 turbo（預設 352×608、使用 turbo）。
     generation: {
       width: DEFAULT_VIDEO_SIZE.width,
@@ -126,6 +138,7 @@ function normalizeMetadata(raw, projectKey) {
   if (isPlainObject(raw.generation)) {
     metadata.generation = normalizeGenerationSettings(raw.generation);
   }
+  metadata.link = normalizeProjectLink(raw.link, projectKey);
   if (isPlainObject(raw.youtube)) {
     if (typeof raw.youtube.title === 'string') metadata.youtube.title = raw.youtube.title;
     if (typeof raw.youtube.description === 'string') metadata.youtube.description = raw.youtube.description;
@@ -186,6 +199,7 @@ export async function writeMetadata(project, metadata) {
     ignoredVideos: metadata.ignoredVideos,
     flaggedShots: Array.isArray(metadata.flaggedShots) ? metadata.flaggedShots : [],
     generation,
+    link: normalizeProjectLink(metadata.link, project.key),
     youtube: {
       title: typeof youtube.title === 'string' ? youtube.title : '',
       description: typeof youtube.description === 'string' ? youtube.description : '',
@@ -325,8 +339,35 @@ export async function updateGenerationSettings(project, { width, height, turbo }
   return writeMetadata(project, metadata);
 }
 
+/**
+ * 設定專案連結（A → B）。只寫入 A 的 metadata；B 不會因此反向連結。
+ * 目標是否存在由 resolver 先驗證，這裡只檢查 key 格式。
+ */
+export async function setProjectLink(project, targetKey) {
+  if (typeof targetKey !== 'string') throw new Error('targetKey 必須是字串');
+  const normalized = targetKey.trim();
+  if (!normalized) throw new Error('沒有指定要連結的專案');
+  if (!PROJECT_KEY_SHAPE.test(normalized)) throw new Error(`專案 key 格式不正確：${targetKey}`);
+  if (normalized === project.key) throw new Error('不能連結到自己的專案');
+
+  const metadata = await readMetadata(project);
+  metadata.link = { targetKey: normalized };
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/** 解除專案連結；不會刪除任何劇本或素材。 */
+export async function clearProjectLink(project) {
+  const metadata = await readMetadata(project);
+  if (!metadata.link) return metadata;
+  metadata.link = null;
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
 export async function updateYoutubeMeta(project, { title, description, playlist, privacy }) {
   const metadata = await readMetadata(project);
+
   metadata.youtube = {
     title: typeof title === 'string' ? title : (metadata.youtube?.title || ''),
     description: typeof description === 'string' ? description : (metadata.youtube?.description || ''),
@@ -450,6 +491,25 @@ export async function resolveShotReferences(project, shot, metadata) {
 }
 
 /** 轉成 GraphQL 的 ProjectMetadata（只列出實際存在的檔案）。 */
+async function toGraphQLProjectLink(config, project, link) {
+  const targetKey = link?.targetKey;
+  if (typeof targetKey !== 'string' || !targetKey) return null;
+
+  let targetExists = false;
+  let targetName = '';
+  try {
+    const target = resolveProjectKey(config, targetKey);
+    const stat = await fs.stat(target.filePath);
+    targetExists = stat.isFile();
+    if (targetExists) targetName = (await readMetadata(target)).name || '';
+  } catch {
+    targetExists = false;
+    targetName = '';
+  }
+
+  return { targetKey, targetName, targetExists };
+}
+
 export async function toGraphQLMetadata(config, project, metadata) {
   const refIds = new Set(project.data.references.map((item) => item.id));
   const shotIds = new Set(project.data.shots.map((item) => item.id));
@@ -489,6 +549,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       height: generation.height,
       turbo: generation.turbo,
     },
+    link: await toGraphQLProjectLink(config, project, metadata.link),
     youtube: {
       title: metadata.youtube?.title || '',
       description: metadata.youtube?.description || '',

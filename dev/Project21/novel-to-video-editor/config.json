@@ -5,6 +5,7 @@
   "staticPrefix": "/assets",
   "useMock": false,
   "outputDirName": "output",
+  "newProjectDir": "default_story",
   "ffmpegPath": "ffmpeg",
   "ffprobePath": "ffprobe",
   "tools": {

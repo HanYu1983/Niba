@@ -53,6 +53,16 @@ export const typeDefs = /* GraphQL */ `
     turbo: Boolean!
   }
 
+  "專案連結（A → B）：只存在來源專案的 metadata。"
+  type ProjectLink {
+    "目標專案 key，例如 test_story9/story.json。"
+    targetKey: ID!
+    "目標專案目前的顯示名稱；沒有名稱或找不到時為空字串。"
+    targetName: String!
+    "目標專案檔目前是否存在。"
+    targetExists: Boolean!
+  }
+
   "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
     "專案顯示名稱（可留空）；同時作為上傳社群平台的影片標題。"
@@ -68,6 +78,8 @@ export const typeDefs = /* GraphQL */ `
     flaggedShots: [ID!]!
     "分鏡生成尺寸與 turbo 開關。"
     generation: GenerationMeta!
+    "專案連結（A → B）；沒有連結時為 null。"
+    link: ProjectLink
     "YouTube 上傳表單預設值。"
     youtube: YoutubeMeta!
     "TikTok 上傳表單預設值。"
@@ -376,6 +388,40 @@ export const typeDefs = /* GraphQL */ `
     generation: GenerationMeta!
   }
 
+  "新增空白專案的結果。"
+  type CreateProjectResult {
+    success: Boolean!
+    projectKey: ID!
+    folderName: String!
+    fileName: String!
+    message: String
+  }
+
+  "設定或解除專案連結的結果。"
+  type ProjectLinkResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String
+    "解除連結後為 null。"
+    link: ProjectLink
+  }
+
+  "把來源專案的整份劇本 JSON 覆蓋到連結目標的結果。"
+  type SyncProjectLinkResult {
+    success: Boolean!
+    projectKey: ID!
+    targetKey: ID!
+    message: String
+    "寫入後目標的參考圖數量。"
+    refCount: Int!
+    "寫入後目標的分鏡數量。"
+    shotCount: Int!
+    "寫入的位元組數。"
+    byteSize: Int!
+    "寫入成功但仍需注意的資料提醒（例如 shot 引用不存在的 ref）。"
+    warnings: [String!]!
+  }
+
   type Query {
     "列出所有符合 references / shots 格式的專案（最愛優先，其餘按 key 排序）；已標記完成的專案不會出現。"
     projects: [ProjectSummary!]!
@@ -448,6 +494,24 @@ export const typeDefs = /* GraphQL */ `
     只傳 turbo 時尺寸維持原值。未設定過的專案預設 352×608、使用 turbo。
     """
     updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean): GenerationSettingsResult!
+
+    """
+    在 config.newProjectDir（預設 default_story）建立一份空的劇本 JSON。
+    fileName 可省略 .json；已存在時回傳錯誤，不會覆蓋。
+    """
+    createProject(fileName: String!): CreateProjectResult!
+
+    "設定專案連結 A → B（只寫入 A 的 metadata，B 不會自動連回）。"
+    setProjectLink(projectKey: ID!, targetKey: ID!): ProjectLinkResult!
+
+    "解除專案連結；不影響任何劇本或素材。"
+    clearProjectLink(projectKey: ID!): ProjectLinkResult!
+
+    """
+    同步提示詞：把來源專案的整份劇本 JSON 覆蓋到連結目標。
+    只改目標的劇本檔；目標的 metadata（名稱、生成尺寸、選用版本）與既有影片不受影響。
+    """
+    syncProjectLink(projectKey: ID!): SyncProjectLinkResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

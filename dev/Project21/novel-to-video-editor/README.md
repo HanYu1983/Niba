@@ -56,6 +56,7 @@ npm test
   "staticPrefix": "/assets",
   "useMock": false,
   "outputDirName": "output",
+  "newProjectDir": "default_story",
   "ffmpegPath": "ffmpeg",
   "ffprobePath": "ffprobe",
   "tools": { "nodePath": "node", "dir": "..\\workspace\\tools" },
@@ -80,6 +81,7 @@ npm test
 | `staticPrefix` | 靜態資源 URL 前綴，預設 `/assets`。 |
 | `useMock` | `true` 時使用 Mock 生成；`false`（目前設定）時叫用 `workspace/tools/*` 真實流程（見「Mock 與真實生成」）。 |
 | `outputDirName` | 輸出基礎資料夾名稱，預設 `output`；實際素材會放在 `output/<劇本檔名>/`。 |
+| `newProjectDir` | 選填。「新增專案」建立的空劇本 JSON 要放在 `rootDir` 底下的哪個資料夾，預設 `default_story`。只能是單一層資料夾名稱（不可含路徑）。 |
 | `editorStatePath` | 選填。編輯器全域狀態（我的最愛）檔案路徑，預設 `editor-state.json`（相對於 editor 套件目錄）。 |
 | `appMetadataPath` | 選填。整個 app 共用的 metadata（已完成專案清單）路徑，預設 `app-metadata.json`（相對於 editor 套件目錄）。 |
 | `auth.*` | 選填。`clientSecretPath`（預設讀取專案內的 `client_secret_*.json`）、`tokenPath`（預設 `google-token.json`）、`redirectUri`（OAuth callback）、`scopes`（YouTube 權限範圍）。 |
@@ -182,6 +184,9 @@ test_story9/
     "height": 608,
     "turbo": true
   },
+  "link": {
+    "targetKey": "test_story9/radio_hunter_phase2_scene1.json"
+  },
   "youtube": {
     "title": "雨夜的偵探",
     "description": "一段給 YouTube 用的視頻簡介",
@@ -206,6 +211,7 @@ test_story9/
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
 - `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
 - `generation`：分鏡生成設定。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
+- `link`：專案連結（A → B），只記在**來源** A 的 metadata，例如 `{ "targetKey": "test_story9/story.json" }`。B 的 metadata 不會自動多出反向連結；沒有連結時為 `null`。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
 - metadata 只在**使用者手動點選分鏡／參考圖版本**、切換「忽略合併」／「標記瑕疵」或按「全部選用最新版」時寫入。手動選用的版本優先於「取最新」。
@@ -366,7 +372,31 @@ UI 流程：
 - 後端會把 TikTok 的 `error.code`、`error.message` 與 `log_id` 一併放進錯誤訊息，並針對常見錯誤碼（未審核、隱私不符、發文上限、scope 不足、token 過期、格式／長度／解析度不符）給出中文解法。
 - 對應 GraphQL：`updateTiktokMeta`，metadata 為 `tiktok { title privacy disableComment disableDuet disableStitch }`。
 
+### 新增專案
+
+左側專案列表上方的「＋ 新增專案」會用 `config.newProjectDir`（預設 `default_story`）建立一份符合劇本結構的空 JSON：
+
+```json
+{
+  "references": [],
+  "shots": []
+}
+```
+
+輸入檔名時可省略 `.json`。同名專案已存在、含路徑或 Windows 保留字元時會直接拒絕，不會覆蓋任何現有檔案。建立後會自動開啟該專案的 Raw JSON 分頁，方便直接貼上內容。
+
+### 專案連結與同步提示詞
+
+專案頁工具列下方的「專案連結」列可以建立 **A → B** 的單向連結：從下拉選單選擇目標 B（選單會列出其他專案），按「建立連結」後只會在 A 的 metadata 寫入 `link.targetKey`，B 不會反向連結。
+
+- 常見用法：先用小尺寸（例如 `352×608` + turbo）的專案調整好所有提示詞，再連結到另一個大尺寸專案，按「同步提示詞」把整份劇本 JSON 覆蓋過去，大尺寸專案就能用自己的生成設定產生影片。
+- 「同步提示詞」會先跳出確認視窗，說明覆蓋範圍；確定後把 A 的**整份劇本 JSON**（含 references、shots、順序、時長與自訂欄位）寫入 B。
+- **只覆蓋 B 的劇本檔**：B 的專案名稱、`generation` 尺寸／turbo、選用的版本、metadata 與既有影片都不受影響。
+- 覆蓋前會用與 Raw JSON 相同的格式驗證；B 的劇本若會讓分鏡引用不存在的參考圖，仍會寫入但回傳提醒。
+- 目標檔案被刪除或移出列表時，連結列會標示「目標不存在」；可重新選擇目標或按「解除連結」。解除只移除 metadata 中的連結，不動任何劇本或素材。
+
 ### 就地編輯 prompt / duration
+
 
 `updateReference` / `updateShot` 直接改寫**劇本 JSON**（不是 metadata）：
 
@@ -447,6 +477,7 @@ query {
         ignoredVideos
         flaggedShots
         generation { width height turbo }
+        link { targetKey targetName targetExists }
       }
     }
     assets {
@@ -514,6 +545,36 @@ mutation {
   ) {
     success projectKey message
     generation { width height turbo }
+  }
+}
+
+# 新增空白專案（預設放在 config.newProjectDir，檔名可省略 .json）
+mutation {
+  createProject(fileName: "my_story") {
+    success projectKey folderName fileName message
+  }
+}
+
+# 建立 A → B 的專案連結（只寫 A 的 metadata）
+mutation {
+  setProjectLink(projectKey: "test_story5/story.json", targetKey: "test_story9/story.json") {
+    success projectKey message
+    link { targetKey targetName targetExists }
+  }
+}
+
+# 同步提示詞：用 A 的整份劇本 JSON 覆蓋連結的 B（B 的 metadata 不變）
+mutation {
+  syncProjectLink(projectKey: "test_story5/story.json") {
+    success projectKey targetKey message
+    refCount shotCount byteSize warnings
+  }
+}
+
+# 解除專案連結
+mutation {
+  clearProjectLink(projectKey: "test_story5/story.json") {
+    success projectKey message
   }
 }
 

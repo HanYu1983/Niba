@@ -197,6 +197,39 @@ const M_UPDATE_GENERATION = `
   }
 `;
 
+const M_CREATE_PROJECT = `
+  mutation CreateProject($fileName: String!) {
+    createProject(fileName: $fileName) {
+      success projectKey folderName fileName message
+    }
+  }
+`;
+
+const M_SET_PROJECT_LINK = `
+  mutation SetProjectLink($projectKey: ID!, $targetKey: ID!) {
+    setProjectLink(projectKey: $projectKey, targetKey: $targetKey) {
+      success projectKey message
+      link { targetKey targetName targetExists }
+    }
+  }
+`;
+
+const M_CLEAR_PROJECT_LINK = `
+  mutation ClearProjectLink($projectKey: ID!) {
+    clearProjectLink(projectKey: $projectKey) {
+      success projectKey message
+    }
+  }
+`;
+
+const M_SYNC_PROJECT_LINK = `
+  mutation SyncProjectLink($projectKey: ID!) {
+    syncProjectLink(projectKey: $projectKey) {
+      success projectKey targetKey message refCount shotCount byteSize warnings
+    }
+  }
+`;
+
 const Q_PROJECT = `
   query Project($key: ID!) {
     project(key: $key) {
@@ -213,6 +246,7 @@ const Q_PROJECT = `
           ignoredVideos
           flaggedShots
           generation { width height turbo }
+          link { targetKey targetName targetExists }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
         }
@@ -1703,6 +1737,55 @@ function renderGenerationSettings(metadata) {
   `;
 }
 
+function projectOptionLabel(project) {
+  const name = String(project.name || '').trim();
+  return name ? `${name}（${project.key}）` : project.key;
+}
+
+/** 專案連結列：左邊選目標、建立／更新連結；有連結時出現「同步提示詞」。 */
+function renderProjectLinkBar(project) {
+  const link = project?.data?.metadata?.link || null;
+  const busy = isBusy('project-link');
+  const others = state.projects.filter((item) => item.key !== project.key);
+  const options = ['<option value="">選擇要連結的專案…</option>'];
+
+  for (const item of others) {
+    const selected = link?.targetKey === item.key ? ' selected' : '';
+    options.push(`<option value="${esc(item.key)}"${selected}>${esc(projectOptionLabel(item))}</option>`);
+  }
+  // 目標可能已完成或被移出列表，仍要顯示目前的連結，避免選單看起來沒有目標。
+  if (link && !others.some((item) => item.key === link.targetKey)) {
+    const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
+    options.push(
+      `<option value="${esc(link.targetKey)}" selected>${esc(label)}${link.targetExists ? '' : '（不存在）'}</option>`,
+    );
+  }
+
+  const status = link
+    ? `<span class="link-status on">已連結 → <strong>${esc(link.targetName || link.targetKey)}</strong>${
+      link.targetExists ? '' : ' <span class="link-warn">（目標不存在）</span>'
+    }</span>`
+    : '<span class="link-status">未連結</span>';
+
+  return `
+    <div class="link-bar">
+      <span class="link-label">專案連結</span>
+      ${status}
+      <select data-role="link-target" ${busy ? 'disabled' : ''}>${options.join('')}</select>
+      <button type="button" class="btn ghost mini" data-action="set-project-link" ${busy ? 'disabled' : ''}>
+        ${link ? '更新連結' : '建立連結'}
+      </button>
+      ${link ? `
+        <button type="button" class="btn primary mini" data-action="sync-project-link" ${busy ? 'disabled' : ''}>
+          ${busy ? '處理中…' : '同步提示詞'}
+        </button>
+        <button type="button" class="btn ghost mini" data-action="clear-project-link" ${busy ? 'disabled' : ''}>解除連結</button>
+      ` : ''}
+      <span class="hint">A → B：同步會用 A 的整份劇本 JSON 覆蓋 B；B 的生成尺寸、metadata 與既有影片不受影響</span>
+    </div>
+  `;
+}
+
 function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy) {
   const { data } = project;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
@@ -1873,6 +1956,7 @@ function renderProject() {
     </header>
 
     ${renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy })}
+    ${renderProjectLinkBar(state.project)}
     ${renderBatchBanner(state.batch)}
     ${renderMergeBanner(state.merge)}
 
@@ -2120,6 +2204,133 @@ async function saveGenerationSettings() {
     renderProject();
   } finally {
     state.busy.delete('generation');
+    renderProject();
+  }
+}
+
+async function createProject() {
+  if (isBusy('create-project')) return;
+  const folder = state.health?.newProjectDir || 'default_story';
+  const input = window.prompt(`在 ${folder}/ 建立新專案\n請輸入檔名（可省略 .json）：`, 'new_story');
+  if (input === null) return;
+
+  const fileName = input.trim();
+  if (!fileName) {
+    showToast('檔名不能是空的', 'error');
+    return;
+  }
+
+  state.busy.add('create-project');
+  const button = document.getElementById('create-project');
+  if (button) {
+    button.disabled = true;
+    button.textContent = '建立中…';
+  }
+  try {
+    const data = await gql(M_CREATE_PROJECT, { fileName });
+    showToast(data.createProject.message || '已建立新專案', 'ok');
+    await loadProjects();
+    navigate({ view: 'project', project: data.createProject.projectKey, tab: 'json' });
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete('create-project');
+    if (button) {
+      button.disabled = false;
+      button.textContent = '＋ 新增專案';
+    }
+  }
+}
+
+async function setProjectLinkFromSelect() {
+  if (!state.project || isBusy('project-link')) return;
+  const select = document.querySelector('[data-role="link-target"]');
+  const targetKey = select?.value || '';
+  if (!targetKey) {
+    showToast('請先選擇要連結的專案', 'error');
+    return;
+  }
+  if (targetKey === state.project.key) {
+    showToast('不能連結到自己的專案', 'error');
+    return;
+  }
+
+  state.busy.add('project-link');
+  renderProject();
+  try {
+    const data = await gql(M_SET_PROJECT_LINK, { projectKey: state.project.key, targetKey });
+    showToast(data.setProjectLink.message || '已建立專案連結', 'ok');
+    await refreshProject({ keepMerge: true });
+    await loadProjects();
+  } catch (error) {
+    showToast(error.message, 'error');
+    renderProject();
+  } finally {
+    state.busy.delete('project-link');
+    renderProject();
+  }
+}
+
+async function clearProjectLink() {
+  if (!state.project || isBusy('project-link')) return;
+  const link = state.project.data.metadata.link;
+  if (!link) return;
+  const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
+  const ok = window.confirm(
+    `確定要解除「${state.project.key}」→「${label}」的連結嗎？\n\n只會移除連結，不會刪除任何劇本或素材。`,
+  );
+  if (!ok) return;
+
+  state.busy.add('project-link');
+  renderProject();
+  try {
+    const data = await gql(M_CLEAR_PROJECT_LINK, { projectKey: state.project.key });
+    showToast(data.clearProjectLink.message || '已解除專案連結', 'ok');
+    await refreshProject({ keepMerge: true });
+  } catch (error) {
+    showToast(error.message, 'error');
+    renderProject();
+  } finally {
+    state.busy.delete('project-link');
+    renderProject();
+  }
+}
+
+async function syncProjectLink() {
+  if (!state.project || isBusy('project-link')) return;
+  const link = state.project.data.metadata.link;
+  if (!link) return;
+
+  if (state.raw?.dirty) {
+    showToast('Raw JSON 有尚未儲存的修改，請先儲存再同步提示詞', 'error');
+    return;
+  }
+  if (!link.targetExists) {
+    showToast('連結的目標專案不存在，請先解除連結或重新選擇目標', 'error');
+    return;
+  }
+
+  const label = link.targetName ? `${link.targetName}（${link.targetKey}）` : link.targetKey;
+  const ok = window.confirm(
+    `即將用「${state.project.key}」的整份劇本 JSON 覆蓋「${label}」。\n\n`
+    + '• 目標的參考圖、分鏡提示詞、順序與時長都會被來源內容取代\n'
+    + '• 目標的專案名稱、生成尺寸、選用版本與已生成影片不受影響\n\n'
+    + '此操作會直接改寫目標的劇本檔，確定要同步嗎？',
+  );
+  if (!ok) return;
+
+  state.busy.add('project-link');
+  renderProject();
+  try {
+    const data = await gql(M_SYNC_PROJECT_LINK, { projectKey: state.project.key });
+    showToast(data.syncProjectLink.message || '已同步提示詞', 'ok');
+    await refreshProject({ keepMerge: true });
+    await loadProjects();
+  } catch (error) {
+    showToast(error.message, 'error');
+    renderProject();
+  } finally {
+    state.busy.delete('project-link');
     renderProject();
   }
 }
@@ -2979,6 +3190,9 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'save-project-info') saveProjectInfo();
+  else if (action === 'set-project-link') setProjectLinkFromSelect();
+  else if (action === 'sync-project-link') syncProjectLink();
+  else if (action === 'clear-project-link') clearProjectLink();
   else if (action === 'sync-durations') syncDurations();
   else if (action === 'switch-tab') {
     const tab = button.dataset.tab;
@@ -3097,6 +3311,8 @@ document.getElementById('sort-toggle').addEventListener('click', () => {
   updateSortButton();
   renderProjectList();
 });
+
+document.getElementById('create-project').addEventListener('click', createProject);
 
 document.getElementById('refresh-projects').addEventListener('click', async () => {
   const [projects] = await Promise.all([loadProjects(), loadAppMetadata()]);
