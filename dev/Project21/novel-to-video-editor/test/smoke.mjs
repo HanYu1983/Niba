@@ -737,6 +737,32 @@ async function main() {
     assert(/padding-top:/.test(menuPanelRule[1]), '視覺間距要用面板自身的 padding-top，維持 hover 連續');
     assert(!/calc\(100% \+/.test(menuPanelRule[1]), '不可用 calc(100% + N) 製造空隙，會讓 hover 斷鏈');
     checks.push('下拉選單 hover 不斷鏈');
+    // 尺寸選單：目前尺寸單選 + 啟用尺寸多選；所有影片操作都要帶 size。
+    assert(appJsText.includes('function renderSizeMenu('), '工具列應有尺寸下拉選單');
+    assert(appJsText.includes('data-action="set-size"'), '尺寸選單應可切換目前尺寸');
+    assert(appJsText.includes('data-action="toggle-size"'), '尺寸選單應可勾選啟用尺寸');
+    assert(appJsText.includes("input.matches('[data-action=\"toggle-size\"]')"), 'toggle-size 需綁定 change 事件');
+    assert(/closest\('\.menu-check'\)/.test(appJsText),
+      '點擊啟用尺寸的核取方塊不可收起選單，否則無法連續勾選');
+    const projectDocMatch = appJsText.match(/const Q_PROJECT = `([\s\S]*?)`;/);
+    assert(projectDocMatch && projectDocMatch[1].includes('$size'), 'Q_PROJECT 必須宣告 $size');
+    for (const docName of ['M_SUBMIT_VIDEO_BATCH', 'M_GENERATE_VIDEO', 'M_SELECT_VIDEO', 'M_MERGE', 'Q_VIDEO_STATUS']) {
+      const docMatch = appJsText.match(new RegExp(`const ${docName} = \`([\\s\\S]*?)\`;`));
+      assert(docMatch && docMatch[1].includes('$size'), `前端 ${docName} 必須宣告 $size`);
+    }
+    const sizeProfilesDoc = appJsText.match(/const Q_SIZE_PROFILES = `([\s\S]*?)`;/);
+    assert(sizeProfilesDoc, '前端應查詢 sizeProfiles');
+    const frontSizes = (await queryOk(sizeProfilesDoc[1])).sizeProfiles;
+    assert(frontSizes.presets.length === 8 && frontSizes.enabled.length >= 1,
+      '前端 sizeProfiles document 應可取得尺寸清單');
+    const setSizesDoc = appJsText.match(/const M_SET_ENABLED_SIZES = `([\s\S]*?)`;/);
+    assert(setSizesDoc, '前端應能設定啟用尺寸');
+    const frontEnabled = (await queryOk(setSizesDoc[1], { sizes: ['416x736', '736x416'] })).setEnabledSizes;
+    assert(frontEnabled.success && frontEnabled.enabled.includes('736x416'),
+      '前端 setEnabledSizes document 應可更新啟用尺寸');
+    assert(appJsText.includes('filterArtifacts('), '成果物應按目前尺寸過濾');
+    assert(appJsText.includes('resolution'), '成果物過濾需依 resolution 欄位');
+    checks.push('尺寸選單與前端 size 參數');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),
@@ -1318,6 +1344,139 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       checks.push('分鏡投稿 + 背景下載 + 狀態輪詢');
     } finally {
       if (asyncInstance) await asyncInstance.close().catch(() => {});
+    }
+
+    // 26. 生成尺寸：每個尺寸一套獨立輸出環境
+    {
+      const sizeRoot = path.join(tempRoot, 'sizes');
+      await fs.mkdir(sizeRoot, { recursive: true });
+      await fs.writeFile(path.join(sizeRoot, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+      const key = 'sizes/story.json';
+      const outputDir = path.join(sizeRoot, 'output', 'story');
+      const isFile = async (file) => {
+        try {
+          return (await fs.stat(file)).isFile();
+        } catch {
+          return false;
+        }
+      };
+
+      // 26a. 尺寸清單：8 個預設尺寸，預設只啟用預設尺寸
+      const profiles = (await queryOk(`{
+        sizeProfiles { defaultSize enabled presets { key width height orientation isDefault enabled } }
+      }`)).sizeProfiles;
+      assert(profiles.presets.length === 8, `應有 8 個預設尺寸，實際 ${profiles.presets.length}`);
+      assert(profiles.defaultSize === '416x736', `預設尺寸應為 416x736，實際 ${profiles.defaultSize}`);
+      assert(profiles.enabled.includes('416x736'), '預設應啟用預設尺寸');
+      const portrait = profiles.presets.filter((item) => item.orientation === 'portrait');
+      const landscape = profiles.presets.filter((item) => item.orientation === 'landscape');
+      assert(portrait.length === 4 && landscape.length === 4, '直式與橫式應各 4 個尺寸');
+      assert(profiles.presets.find((item) => item.key === '416x736')?.isDefault === true, '416x736 應標為預設尺寸');
+      checks.push('sizeProfiles 尺寸清單');
+
+      // 26b. 啟用尺寸寫入 app-metadata.json；空清單要被擋下
+      const enabledResult = (await queryOk(
+        `mutation($s: [String!]!) { setEnabledSizes(sizes: $s) { success enabled message } }`,
+        { s: ['416x736', '736x416'] },
+      )).setEnabledSizes;
+      assert(enabledResult.success && enabledResult.enabled.includes('736x416'), '應能啟用 736x416');
+      const savedApp = JSON.parse(await fs.readFile(appMetadataPath, 'utf8'));
+      assert(Array.isArray(savedApp.enabledSizes) && savedApp.enabledSizes.includes('736x416'),
+        `app-metadata.json 應記錄啟用尺寸，實際 ${JSON.stringify(savedApp.enabledSizes)}`);
+      const emptySizesError = await mutationError('mutation { setEnabledSizes(sizes: []) { enabled } }');
+      assert(emptySizesError.includes('至少'), `空清單應被擋下，實際：${emptySizesError}`);
+      checks.push('setEnabledSizes 寫入 app-metadata');
+
+      // 26c. 預設尺寸沿用舊的平鋪 video/，其他尺寸落在 video/<WxH>/
+      const Q_SIZED = `query($key: ID!, $size: String) {
+        project(key: $key, size: $size) {
+          assets {
+            size
+            videos { shotId size files urls selectedFile selectedUrl }
+          }
+          data { metadata { size selectedVideos { targetId fileName } } }
+        }
+      }`;
+      const flatGen = (await queryOk(
+        `mutation($k: ID!, $s: ID!) { generateShotVideo(projectKey: $k, shotId: $s) { success generatedFile } }`,
+        { k: key, s: 'shot_01' },
+      )).generateShotVideo;
+      assert(flatGen.success, '預設尺寸生成應成功');
+      assert(await isFile(path.join(outputDir, 'video', 'shot_01', flatGen.generatedFile)),
+        '預設尺寸應寫入平鋪 video/<shotId>/');
+      assert(!(await isFile(path.join(outputDir, 'video', '416x736', 'shot_01', flatGen.generatedFile))),
+        '預設尺寸不應另建 video/416x736/');
+
+      // 橫式 736x416：三個分鏡各自生成到自己的環境
+      for (const shot of STORY.shots) {
+        const wide = (await queryOk(
+          `mutation($k: ID!, $s: ID!, $size: String) {
+            generateShotVideo(projectKey: $k, shotId: $s, size: $size) { success generatedFile }
+          }`,
+          { k: key, s: shot.id, size: '736x416' },
+        )).generateShotVideo;
+        assert(wide.success, `736x416 生成 ${shot.id} 應成功`);
+        assert(await isFile(path.join(outputDir, 'video', '736x416', shot.id, wide.generatedFile)),
+          `736x416 應寫入 video/736x416/${shot.id}/`);
+      }
+
+      const flatAssets = (await queryOk(Q_SIZED, { key, size: '416x736' })).project.assets;
+      const wideAssets = (await queryOk(Q_SIZED, { key, size: '736x416' })).project.assets;
+      assert(flatAssets.size === '416x736' && wideAssets.size === '736x416', 'assets 應回報目前尺寸');
+      const flatShot = flatAssets.videos.find((item) => item.shotId === 'shot_01');
+      const wideShot = wideAssets.videos.find((item) => item.shotId === 'shot_01');
+      assert(flatShot.files.length === 1, `預設尺寸應只看到 1 個檔案，實際 ${flatShot.files.length}`);
+      assert(wideShot.files.length === 1, `736x416 應只看到自己的 1 個檔案，實際 ${wideShot.files.length}`);
+      assert(flatShot.files[0] !== wideShot.files[0], '兩個尺寸應各自看到自己的檔案');
+      assert(flatShot.urls[0].includes('/video/shot_01/'),
+        `預設尺寸 URL 應沿用平鋪路徑，實際 ${flatShot.urls[0]}`);
+      assert(wideShot.urls[0].includes('/video/736x416/shot_01/'),
+        `736x416 URL 應含尺寸段，實際 ${wideShot.urls[0]}`);
+      checks.push('尺寸隔離：各自看到自己的影片');
+
+      // 26d. 選用版本以 shotId@尺寸 記錄，不影響其他尺寸
+      await queryOk(
+        `mutation($k: ID!, $s: ID!, $f: String!, $size: String) {
+          selectShotVideo(projectKey: $k, shotId: $s, fileName: $f, size: $size) { success }
+        }`,
+        { k: key, s: 'shot_01', f: wideShot.files[0], size: '736x416' },
+      );
+      const metadataFile = path.join(sizeRoot, 'story.metadata.json');
+      const savedMetadata = JSON.parse(await fs.readFile(metadataFile, 'utf8'));
+      assert(savedMetadata.selectedVideos['shot_01@736x416'] === wideShot.files[0],
+        `選用應以 shotId@尺寸 記錄，實際 ${JSON.stringify(savedMetadata.selectedVideos)}`);
+      assert(!savedMetadata.selectedVideos.shot_01, '不應寫入無尺寸的舊鍵');
+      const flatAfterSelect = (await queryOk(Q_SIZED, { key, size: '416x736' })).project.assets;
+      assert(!flatAfterSelect.videos.find((item) => item.shotId === 'shot_01').selectedFile,
+        '在 736x416 選用不應影響預設尺寸的選用狀態');
+      checks.push('選用版本以 shotId@尺寸 隔離');
+
+      // 26e. 合併只合併同尺寸；檔名帶尺寸
+      const flatMerge = (await queryOk(
+        `mutation($k: ID!, $size: String) { mergeProjectVideos(projectKey: $k, size: $size) { success message } }`,
+        { k: key, size: '416x736' },
+      )).mergeProjectVideos;
+      assert(flatMerge.success === false && flatMerge.message.includes('416x736'),
+        `預設尺寸缺影片時應失敗並說明尺寸，實際：${flatMerge.message}`);
+
+      const wideMerge = (await queryOk(
+        `mutation($k: ID!, $size: String) { mergeProjectVideos(projectKey: $k, size: $size) { success message outputUrl } }`,
+        { k: key, size: '736x416' },
+      )).mergeProjectVideos;
+      assert(wideMerge.success, `736x416 合併應成功，實際：${wideMerge.message}`);
+      assert(/final_736x416_/.test(decodeURIComponent(wideMerge.outputUrl)),
+        `合併檔名應帶尺寸，實際 ${wideMerge.outputUrl}`);
+      checks.push('合併只取同尺寸並在檔名標示尺寸');
+
+      // 26f. 成果物標出尺寸，前端可據此過濾
+      const artifacts = (await queryOk(
+        `query($k: ID!) { projectArtifacts(projectKey: $k) { videos { name resolution } } }`,
+        { k: key },
+      )).projectArtifacts;
+      const wideFinal = artifacts.videos.find((item) => item.name.startsWith('final_736x416_'));
+      assert(wideFinal && wideFinal.resolution === '736x416',
+        `成果物應標出尺寸，實際 ${JSON.stringify(artifacts.videos)}`);
+      checks.push('成果物標示尺寸');
     }
 
     console.log('\n✅ Smoke test 全數通過：');

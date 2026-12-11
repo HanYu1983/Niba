@@ -1573,3 +1573,73 @@ body {
 .menu-item:hover { background: rgba(109, 140, 255, 0.14); }
 .menu-item:disabled { opacity: 0.5; cursor: progress; }
 .menu-item + .menu-item { margin-top: 2px; }
+
+/* 尺寸選單比一般選單寬：項目是「416 × 736（直式）」這種長字串。 */
+.menu-panel-wide { min-width: 250px; }
+
+/* 8 個預設尺寸在小視窗會超出畫面，讓面板自己捲動。 */
+.menu-panel-wide .menu-panel-inner {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.menu-section-label {
+  padding: 4px 10px 6px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line-soft);
+}
+
+/* 目前尺寸：單選，用圓點表示選取狀態。 */
+.menu-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-radio .radio-dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.menu-radio.active {
+  background: rgba(109, 140, 255, 0.16);
+  font-weight: 600;
+}
+
+.menu-radio.active .radio-dot {
+  border-color: #6d8cff;
+  background: radial-gradient(circle, #6d8cff 0 45%, transparent 50%);
+}
+
+/* 啟用尺寸：可連續勾選，所以點擊時不收起面板。 */
+.menu-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-check:hover { background: rgba(109, 140, 255, 0.14); }
+.menu-check input { accent-color: #6d8cff; cursor: pointer; }
+.menu-check input:disabled { cursor: progress; }
+
+.menu-empty {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { resolveAssetPath } from './config.mjs';
+import { resolveAssetPath, resolveVideoDir } from './config.mjs';
 import { buildAssetUrl, listAssetFiles } from './assetService.mjs';
 import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 
@@ -167,8 +167,21 @@ function findShot(project, shotId) {
   return shot;
 }
 
-async function assertAssetExists(project, kind, targetId, fileName) {
-  const filePath = resolveAssetPath(project, kind, targetId, fileName);
+/** metadata.selectedVideos 的鍵：每個尺寸各自記錄選用版本。 */
+export function selectionKey(shotId, sizeKey) {
+  return `${shotId}@${sizeKey}`;
+}
+
+/** 取某尺寸的選用檔名；舊資料（無尺寸鍵）只在預設尺寸時沿用。 */
+export function selectedVideoFor(metadata, shotId, sizeKey, flatSizeKey = null) {
+  const exact = metadata.selectedVideos?.[selectionKey(shotId, sizeKey)];
+  if (exact) return exact;
+  if (flatSizeKey && sizeKey === flatSizeKey) return metadata.selectedVideos?.[shotId] || null;
+  return null;
+}
+
+async function assertAssetExists(project, kind, targetId, fileName, videoBaseDir = null) {
+  const filePath = resolveAssetPath(project, kind, targetId, fileName, videoBaseDir);
   if (!(await pathExists(filePath))) {
     throw new Error(`找不到檔案：${path.relative(project.folderPath, filePath)}`);
   }
@@ -184,24 +197,25 @@ export async function selectRefImage(project, refId, fileName) {
   return writeMetadata(project, metadata);
 }
 
-export async function selectShotVideo(project, shotId, fileName) {
+export async function selectShotVideo(config, project, shotId, fileName, sizeKey) {
   findShot(project, shotId);
-  await assertAssetExists(project, 'video', shotId, fileName);
+  await assertAssetExists(project, 'video', shotId, fileName, resolveVideoDir(config, project, sizeKey));
   const metadata = await readMetadata(project);
-  metadata.selectedVideos[shotId] = fileName;
+  metadata.selectedVideos[selectionKey(shotId, sizeKey)] = fileName;
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
 
 /**
  * 重新生成分鏡時清掉手動選用版本，讓合併/工具回到「取最新檔」行為。
- * 只移除指定 shot，不影響其他 shot 或 ignored 狀態。
+ * 只移除指定 shot（該尺寸，以及舊的無尺寸鍵），不影響其他 shot 或 ignored 狀態。
  */
-export async function clearShotVideoSelection(project, shotId) {
+export async function clearShotVideoSelection(project, shotId, sizeKey) {
   findShot(project, shotId);
   const metadata = await readMetadata(project);
-  if (!Object.prototype.hasOwnProperty.call(metadata.selectedVideos, shotId)) return metadata;
-  delete metadata.selectedVideos[shotId];
+  const keys = [selectionKey(shotId, sizeKey), shotId].filter((key) => Object.prototype.hasOwnProperty.call(metadata.selectedVideos, key));
+  if (!keys.length) return metadata;
+  for (const key of keys) delete metadata.selectedVideos[key];
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -288,12 +302,12 @@ export async function autoSelectRef(project, refId, fileName) {
   return writeMetadata(project, metadata);
 }
 
-export async function autoSelectShotVideo(project, shotId, fileName) {
+export async function autoSelectShotVideo(config, project, shotId, fileName, sizeKey) {
   findShot(project, shotId);
-  await assertAssetExists(project, 'video', shotId, fileName);
+  await assertAssetExists(project, 'video', shotId, fileName, resolveVideoDir(config, project, sizeKey));
   const metadata = await readMetadata(project);
-  if (metadata.selectedVideos[shotId]) return metadata;
-  metadata.selectedVideos[shotId] = fileName;
+  if (selectedVideoFor(metadata, shotId, sizeKey, config.generation.video.flatSizeKey)) return metadata;
+  metadata.selectedVideos[selectionKey(shotId, sizeKey)] = fileName;
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
 }
@@ -303,7 +317,9 @@ export async function autoSelectShotVideo(project, shotId, fileName) {
  * 外部流程（例如 ComfyUI 批次生成）直接寫入 output/<劇本檔名>/refs|video 時，
  * metadata 仍是空的，這裡讓那些既有素材一次補齊；已選用的不會被改動。
  */
-export async function autoSelectLatest(project, metadata) {
+export async function autoSelectLatest(config, project, metadata, sizeKey) {
+  const size = sizeKey || config.generation.video.defaultSize;
+  const videoDir = resolveVideoDir(config, project, size);
   let changed = false;
 
   for (const reference of project.data.references) {
@@ -315,10 +331,10 @@ export async function autoSelectLatest(project, metadata) {
   }
 
   for (const shot of project.data.shots) {
-    if (metadata.selectedVideos[shot.id]) continue;
-    const files = await listAssetFiles(path.join(project.videoDir, shot.id), 'video');
+    if (selectedVideoFor(metadata, shot.id, size, config.generation.video.flatSizeKey)) continue;
+    const files = await listAssetFiles(path.join(videoDir, shot.id), 'video');
     if (!files.length) continue;
-    metadata.selectedVideos[shot.id] = files[0].name;
+    metadata.selectedVideos[selectionKey(shot.id, size)] = files[0].name;
     changed = true;
   }
 
@@ -373,18 +389,22 @@ export async function resolveShotReferences(project, shot, metadata) {
   return resolved;
 }
 
-/** 轉成 GraphQL 的 ProjectMetadata（只列出實際存在的檔案）。 */
-export async function toGraphQLMetadata(config, project, metadata) {
+/** 轉成 GraphQL 的 ProjectMetadata（只列出實際存在的檔案；影片只列指定尺寸）。 */
+export async function toGraphQLMetadata(config, project, metadata, sizeKey) {
+  const size = sizeKey || config.generation.video.defaultSize;
+  const flatSize = config.generation.video.flatSizeKey;
+  const videoDir = resolveVideoDir(config, project, size);
   const refIds = new Set(project.data.references.map((item) => item.id));
   const shotIds = new Set(project.data.shots.map((item) => item.id));
 
-  const buildEntries = async (map, kind, validIds) => {
+  const buildEntries = async (map, kind, validIds, { baseDir = null, keyFor = (id) => id } = {}) => {
     const entries = [];
-    for (const [targetId, fileName] of Object.entries(map)) {
+    for (const [key, fileName] of Object.entries(map)) {
+      const targetId = keyFor(key);
       if (!validIds.has(targetId)) continue;
       let filePath;
       try {
-        filePath = resolveAssetPath(project, kind, targetId, fileName);
+        filePath = resolveAssetPath(project, kind, targetId, fileName, baseDir);
       } catch {
         continue;
       }
@@ -392,7 +412,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       entries.push({
         targetId,
         fileName,
-        url: buildAssetUrl(config, project, kind, targetId, fileName),
+        url: buildAssetUrl(config, project, kind, targetId, fileName, kind === 'video' ? size : null),
       });
     }
     return entries;
@@ -402,8 +422,18 @@ export async function toGraphQLMetadata(config, project, metadata) {
     name: metadata.name || '',
     description: metadata.description || '',
     updatedAt: metadata.updatedAt,
+    size,
     selectedRefs: await buildEntries(metadata.selectedRefs, 'refs', refIds),
-    selectedVideos: await buildEntries(metadata.selectedVideos, 'video', shotIds),
+    selectedVideos: await buildEntries(
+      metadata.selectedVideos,
+      'video',
+      shotIds,
+      {
+        baseDir: videoDir,
+        // 舊的無尺寸鍵只在預設尺寸時視為該尺寸的選用。
+        keyFor: (key) => (key.includes('@') ? key.slice(0, key.lastIndexOf('@')) : (size === flatSize ? key : '')),
+      },
+    ),
     ignoredVideos: metadata.ignoredVideos.filter((shotId) => shotIds.has(shotId)),
     flaggedShots: (metadata.flaggedShots || []).filter((shotId) => shotIds.has(shotId)),
     youtube: {

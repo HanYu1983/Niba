@@ -43,12 +43,14 @@ export const typeDefs = /* GraphQL */ `
     disableStitch: Boolean!
   }
 
-  "對應 <劇本檔名>.metadata.json 的完整狀態。"
+    "對應 <劇本檔名>.metadata.json 的完整狀態。"
   type ProjectMetadata {
     "專案顯示名稱（可留空）；同時作為上傳社群平台的影片標題。"
     name: String!
     "視頻簡介；上傳 YouTube 時自動帶入說明。"
     description: String!
+    "這份 metadata 對應的生成尺寸。"
+    size: String!
     updatedAt: String
     selectedRefs: [SelectedAssetEntry!]!
     selectedVideos: [SelectedAssetEntry!]!
@@ -79,7 +81,9 @@ export const typeDefs = /* GraphQL */ `
 
   type VideoAsset {
     shotId: ID!
-    "output/<劇本檔名>/video/<shotId>/ 內所有影片檔名（新到舊）。"
+    "這個 asset 屬於哪個生成尺寸。"
+    size: String!
+    "output/<劇本檔名>/video[/<尺寸>]/<shotId>/ 內所有影片檔名（新到舊）。"
     files: [String!]!
     urls: [String!]!
     selectedFile: String
@@ -92,6 +96,8 @@ export const typeDefs = /* GraphQL */ `
   type ProjectAssets {
     refs: [RefAsset!]!
     videos: [VideoAsset!]!
+    "這份 assets 對應的生成尺寸（例如 416x736）。"
+    size: String!
   }
 
   type ProjectSummary {
@@ -138,6 +144,8 @@ export const typeDefs = /* GraphQL */ `
     path: String!
     "已標記完成的專案；這些專案不會出現在 projects 列表。"
     completedProjects: [CompletedProjectEntry!]!
+    "啟用的生成尺寸清單（尺寸下拉選單只列這些）。"
+    enabledSizes: [String!]!
   }
 
   type CompletedResult {
@@ -161,12 +169,40 @@ export const typeDefs = /* GraphQL */ `
     assets: ProjectAssets!
   }
 
-  "output/<劇本檔名>/ 內合併工具產生的成果物。"
+  "單一生成尺寸。每個尺寸都有自己的輸出環境（影片、render_jobs、合併成品）。"
+  type SizeProfile {
+    "格式 <寬>x<高>，例如 416x736。"
+    key: String!
+    width: Int!
+    height: Int!
+    "portrait（直式）/ landscape（橫式）"
+    orientation: String!
+    "是否為目前預設尺寸（舊的平鋪 video/ 路徑）。"
+    isDefault: Boolean!
+    "是否在 app-metadata.json 的啟用清單中。"
+    enabled: Boolean!
+  }
+
+  type SizeProfiles {
+    presets: [SizeProfile!]!
+    enabled: [String!]!
+    "目前預設尺寸（config.generation.video.defaultSize）。"
+    defaultSize: String!
+  }
+
+  type EnabledSizesResult {
+    success: Boolean!
+    enabled: [String!]!
+    message: String
+  }
+
   type MergedArtifact {
     name: String!
     url: String!
     "檔案位元組大小。"
     size: Int!
+    "這個成果物屬於哪個生成尺寸（例如 416x736）。"
+    resolution: String!
     updatedAt: String
   }
 
@@ -229,6 +265,8 @@ export const typeDefs = /* GraphQL */ `
 
   type VideoBatchStatus {
     projectKey: ID!
+    "這份狀態對應的生成尺寸。"
+    size: String!
     shots: [VideoStatusItem!]!
     readyCount: Int!
     pendingCount: Int!
@@ -364,8 +402,8 @@ export const typeDefs = /* GraphQL */ `
     "讀取 app-metadata.json 與其中已完成的專案清單。"
     appMetadata: AppMetadata!
 
-    "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。"
-    project(key: ID!): ProjectDetail
+    "依 projectKey 回傳原始劇本、靜態資源列表與 metadata 狀態。size 決定看哪一套尺寸的影片。"
+    project(key: ID!, size: String): ProjectDetail
 
     "讀取劇本檔的原始 JSON 文字（給 raw 編輯器與下載使用）。"
     projectRawJson(key: ID!): RawJsonPayload
@@ -373,8 +411,11 @@ export const typeDefs = /* GraphQL */ `
     "列出合併後的 final_* 影片與字幕，供 YouTube 上傳頁勾選。"
     projectArtifacts(projectKey: ID!): MergedArtifacts!
 
-    "查詢批次投稿後各分鏡的下載狀態；可供前端輪詢。"
-    videoBatchStatus(projectKey: ID!): VideoBatchStatus!
+    "查詢批次投稿後各分鏡的下載狀態；可供前端輪詢。size 省略時用預設尺寸。"
+    videoBatchStatus(projectKey: ID!, size: String): VideoBatchStatus!
+
+    "可用的生成尺寸清單與目前啟用的尺寸（app-metadata.json）。"
+    sizeProfiles: SizeProfiles!
   }
 
   type Mutation {
@@ -384,26 +425,29 @@ export const typeDefs = /* GraphQL */ `
     "標記／取消標記專案為已完成；寫入 app-metadata.json，標記後不會出現在 projects 列表。"
     setProjectCompleted(projectKey: ID!, completed: Boolean!): CompletedResult!
 
+    "設定啟用的生成尺寸清單（寫入 app-metadata.json）；至少保留一個。"
+    setEnabledSizes(sizes: [String!]!): EnabledSizesResult!
+
     "更新專案名稱與視頻簡介（寫入 <劇本>.metadata.json）；名稱同時作為上傳標題。"
     updateProjectInfo(projectKey: ID!, name: String, description: String): ProjectInfoResult!
 
     "生成參考圖；不會寫入 metadata（工具會自動使用最新檔案）。"
-    generateRefImage(projectKey: ID!, refId: ID!): GenerationResult!
+    generateRefImage(projectKey: ID!, refId: ID!, size: String): GenerationResult!
 
     "一次呼叫 workspace 工具生成全部參考圖；不帶 --id，由工具走完整個 references。"
-    generateAllRefs(projectKey: ID!): GenerateAllRefsResult!
+    generateAllRefs(projectKey: ID!, size: String): GenerateAllRefsResult!
 
     "生成 R2V 影片；沒有手動選用時會使用 refs/<refId> 內最新的圖，不會寫入 metadata。"
-    generateShotVideo(projectKey: ID!, shotId: ID!): GenerationResult!
+    generateShotVideo(projectKey: ID!, shotId: ID!, size: String): GenerationResult!
 
     "批次投稿分鏡到 ComfyUI（不等待生成完成）；shotIds 省略時為全部未忽略分鏡。"
-    submitVideoBatch(projectKey: ID!, shotIds: [ID!]): SubmitVideoBatchResult!
+    submitVideoBatch(projectKey: ID!, shotIds: [ID!], size: String): SubmitVideoBatchResult!
 
     "強制重抓 render_jobs.json 內所有影片（忽略既有檔案與先前的失敗紀錄）。"
-    downloadAllVideos(projectKey: ID!): DownloadVideosResult!
+    downloadAllVideos(projectKey: ID!, size: String): DownloadVideosResult!
 
     "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
-    selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!
+    selectRefImage(projectKey: ID!, refId: ID!, fileName: String!, size: String): SelectAssetResult!
 
     "修改某個 reference 的 prompt，直接寫回劇本 JSON。"
     updateReference(projectKey: ID!, refId: ID!, prompt: String!): UpdateItemResult!
@@ -418,22 +462,22 @@ export const typeDefs = /* GraphQL */ `
     updateRawJson(projectKey: ID!, content: String!): UpdateRawJsonResult!
 
     "更新專案的 YouTube 上傳預設資訊（寫入 metadata.json）。"
-    updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String, privacy: String): YoutubeMetaResult!
+    updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String, privacy: String, size: String): YoutubeMetaResult!
 
     "更新專案的 TikTok 上傳預設資訊（寫入 metadata.json）。"
-    updateTiktokMeta(projectKey: ID!, title: String, privacy: String, disableComment: Boolean, disableDuet: Boolean, disableStitch: Boolean): TiktokMetaResult!
+    updateTiktokMeta(projectKey: ID!, title: String, privacy: String, disableComment: Boolean, disableDuet: Boolean, disableStitch: Boolean, size: String): TiktokMetaResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
-    selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!
+    selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!, size: String): SelectAssetResult!
 
     "設定某個分鏡是否在最終合併時忽略（不刪檔、不動劇本）。"
-    setShotVideoIgnored(projectKey: ID!, shotId: ID!, ignored: Boolean!): ToggleIgnoreResult!
+    setShotVideoIgnored(projectKey: ID!, shotId: ID!, ignored: Boolean!, size: String): ToggleIgnoreResult!
 
     "標記／取消標記某個分鏡為「有瑕疵」；純註記，不影響合併與生成。"
-    setShotFlagged(projectKey: ID!, shotId: ID!, flagged: Boolean!): ToggleFlagResult!
+    setShotFlagged(projectKey: ID!, shotId: ID!, flagged: Boolean!, size: String): ToggleFlagResult!
 
     "把尚未選用但已有檔案的參考圖／影片補選為最新版本；已選用的不會被改動。"
-    autoSelectLatest(projectKey: ID!): AutoSelectResult!
+    autoSelectLatest(projectKey: ID!, size: String): AutoSelectResult!
 
     """
     依台詞字數重算每個分鏡的 duration（呼叫 set_durations_from_dialog）。
@@ -447,6 +491,6 @@ export const typeDefs = /* GraphQL */ `
     ): SyncDurationsResult!
 
     "依 shots 順序合併未忽略且已選定的影片，輸出 output/<劇本檔名>/final_<timestamp>.mp4。"
-    mergeProjectVideos(projectKey: ID!): MergeResult!
+    mergeProjectVideos(projectKey: ID!, size: String): MergeResult!
   }
 `;

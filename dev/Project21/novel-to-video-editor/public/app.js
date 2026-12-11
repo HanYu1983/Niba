@@ -25,7 +25,7 @@ const state = {
   merge: null,
   busy: new Set(),
   search: '',
-  /** 工具列目前展開的下拉選單：null | 'project' | 'tools' */
+  /** 工具列目前展開的下拉選單：null | 'project' | 'tools' | 'size' */
   menu: null,
   health: null,
   editing: null,
@@ -35,8 +35,19 @@ const state = {
   raw: null,
   /** Google / YouTube 登入狀態（由 /auth/google/status 提供）。 */
   google: { authenticated: false, expired: false, expiresAt: null },
-  /** 合併成果物：{ videos: [], subtitles: [] } */
+  /** 合併成果物：{ videos: [], subtitles: [] }（只保留目前尺寸的檔案） */
   artifacts: { videos: [], subtitles: [] },
+  /**
+   * 生成尺寸。每個尺寸是一套獨立的輸出環境（video/<WxH>/），
+   * current 決定生成／瀏覽／合併要看哪一套，enabled 決定下拉選單列出哪些。
+   */
+  sizes: {
+    presets: [],
+    enabled: [],
+    defaultSize: '',
+    current: localStorage.getItem('nve.size') || '',
+    busy: false,
+  },
   uploadOpen: false,
   uploadBusy: false,
   uploadResult: null,
@@ -173,8 +184,8 @@ const M_UPDATE_PROJECT_INFO = `
 `;
 
 const Q_PROJECT = `
-  query Project($key: ID!) {
-    project(key: $key) {
+  query Project($key: ID!, $size: String) {
+    project(key: $key, size: $size) {
       key
       data {
         references { id type prompt }
@@ -182,6 +193,7 @@ const Q_PROJECT = `
         metadata {
           name
           description
+          size
           updatedAt
           selectedRefs { targetId fileName url }
           selectedVideos { targetId fileName url }
@@ -192,24 +204,25 @@ const Q_PROJECT = `
         }
       }
       assets {
+        size
         refs { refId files urls selectedFile selectedUrl }
-        videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
+        videos { shotId size files urls selectedFile selectedUrl isIgnored isFlagged }
       }
     }
   }
 `;
 
 const M_GENERATE_REF = `
-  mutation GenerateRef($projectKey: ID!, $refId: ID!) {
-    generateRefImage(projectKey: $projectKey, refId: $refId) {
+  mutation GenerateRef($projectKey: ID!, $refId: ID!, $size: String) {
+    generateRefImage(projectKey: $projectKey, refId: $refId, size: $size) {
       success projectKey targetId message generatedFile generatedUrl
     }
   }
 `;
 
 const M_SUBMIT_VIDEO_BATCH = `
-  mutation SubmitVideoBatch($projectKey: ID!, $shotIds: [ID!]) {
-    submitVideoBatch(projectKey: $projectKey, shotIds: $shotIds) {
+  mutation SubmitVideoBatch($projectKey: ID!, $shotIds: [ID!], $size: String) {
+    submitVideoBatch(projectKey: $projectKey, shotIds: $shotIds, size: $size) {
       success projectKey message submitted failed
       items { shotId promptId seed status error }
     }
@@ -217,25 +230,25 @@ const M_SUBMIT_VIDEO_BATCH = `
 `;
 
 const M_DOWNLOAD_ALL_VIDEOS = `
-  mutation DownloadAllVideos($projectKey: ID!) {
-    downloadAllVideos(projectKey: $projectKey) {
+  mutation DownloadAllVideos($projectKey: ID!, $size: String) {
+    downloadAllVideos(projectKey: $projectKey, size: $size) {
       success projectKey message downloaded pending failed
     }
   }
 `;
 
 const Q_VIDEO_STATUS = `
-  query VideoBatchStatus($projectKey: ID!) {
-    videoBatchStatus(projectKey: $projectKey) {
-      projectKey readyCount pendingCount failedCount jobsUpdatedAt
+  query VideoBatchStatus($projectKey: ID!, $size: String) {
+    videoBatchStatus(projectKey: $projectKey, size: $size) {
+      projectKey size readyCount pendingCount failedCount jobsUpdatedAt
       shots { shotId status promptId fileName error }
     }
   }
 `;
 
 const M_GENERATE_ALL_REFS = `
-  mutation GenerateAllRefs($projectKey: ID!) {
-    generateAllRefs(projectKey: $projectKey) {
+  mutation GenerateAllRefs($projectKey: ID!, $size: String) {
+    generateAllRefs(projectKey: $projectKey, size: $size) {
       success projectKey message generatedCount failedCount
       items { id fileName error }
     }
@@ -243,48 +256,48 @@ const M_GENERATE_ALL_REFS = `
 `;
 
 const M_GENERATE_VIDEO = `
-  mutation GenerateVideo($projectKey: ID!, $shotId: ID!) {
-    generateShotVideo(projectKey: $projectKey, shotId: $shotId) {
+  mutation GenerateVideo($projectKey: ID!, $shotId: ID!, $size: String) {
+    generateShotVideo(projectKey: $projectKey, shotId: $shotId, size: $size) {
       success projectKey targetId message generatedFile generatedUrl
     }
   }
 `;
 
 const M_SELECT_REF = `
-  mutation SelectRef($projectKey: ID!, $refId: ID!, $fileName: String!) {
-    selectRefImage(projectKey: $projectKey, refId: $refId, fileName: $fileName) {
+  mutation SelectRef($projectKey: ID!, $refId: ID!, $fileName: String!, $size: String) {
+    selectRefImage(projectKey: $projectKey, refId: $refId, fileName: $fileName, size: $size) {
       success projectKey targetId selectedFile selectedUrl
     }
   }
 `;
 
 const M_SELECT_VIDEO = `
-  mutation SelectVideo($projectKey: ID!, $shotId: ID!, $fileName: String!) {
-    selectShotVideo(projectKey: $projectKey, shotId: $shotId, fileName: $fileName) {
+  mutation SelectVideo($projectKey: ID!, $shotId: ID!, $fileName: String!, $size: String) {
+    selectShotVideo(projectKey: $projectKey, shotId: $shotId, fileName: $fileName, size: $size) {
       success projectKey targetId selectedFile selectedUrl
     }
   }
 `;
 
 const M_TOGGLE_IGNORE = `
-  mutation ToggleIgnore($projectKey: ID!, $shotId: ID!, $ignored: Boolean!) {
-    setShotVideoIgnored(projectKey: $projectKey, shotId: $shotId, ignored: $ignored) {
+  mutation ToggleIgnore($projectKey: ID!, $shotId: ID!, $ignored: Boolean!, $size: String) {
+    setShotVideoIgnored(projectKey: $projectKey, shotId: $shotId, ignored: $ignored, size: $size) {
       success projectKey shotId isIgnored
     }
   }
 `;
 
 const M_TOGGLE_FLAG = `
-  mutation ToggleFlag($projectKey: ID!, $shotId: ID!, $flagged: Boolean!) {
-    setShotFlagged(projectKey: $projectKey, shotId: $shotId, flagged: $flagged) {
+  mutation ToggleFlag($projectKey: ID!, $shotId: ID!, $flagged: Boolean!, $size: String) {
+    setShotFlagged(projectKey: $projectKey, shotId: $shotId, flagged: $flagged, size: $size) {
       success projectKey shotId isFlagged
     }
   }
 `;
 
 const M_MERGE = `
-  mutation Merge($projectKey: ID!) {
-    mergeProjectVideos(projectKey: $projectKey) {
+  mutation Merge($projectKey: ID!, $size: String) {
+    mergeProjectVideos(projectKey: $projectKey, size: $size) {
       success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile
     }
   }
@@ -316,8 +329,8 @@ const M_UPDATE_SHOT = `
 `;
 
 const M_AUTO_SELECT = `
-  mutation AutoSelectLatest($projectKey: ID!) {
-    autoSelectLatest(projectKey: $projectKey) {
+  mutation AutoSelectLatest($projectKey: ID!, $size: String) {
+    autoSelectLatest(projectKey: $projectKey, size: $size) {
       success projectKey message selectedRefCount selectedVideoCount
     }
   }
@@ -351,8 +364,26 @@ const M_UPDATE_YOUTUBE_META = `
 const Q_PROJECT_ARTIFACTS = `
   query ProjectArtifacts($key: ID!) {
     projectArtifacts(projectKey: $key) {
-      videos { name url size updatedAt }
-      subtitles { name url size updatedAt }
+      videos { name url size resolution updatedAt }
+      subtitles { name url size resolution updatedAt }
+    }
+  }
+`;
+
+const Q_SIZE_PROFILES = `
+  query SizeProfiles {
+    sizeProfiles {
+      defaultSize
+      enabled
+      presets { key width height orientation isDefault enabled }
+    }
+  }
+`;
+
+const M_SET_ENABLED_SIZES = `
+  mutation SetEnabledSizes($sizes: [String!]!) {
+    setEnabledSizes(sizes: $sizes) {
+      success enabled message
     }
   }
 `;
@@ -401,6 +432,110 @@ function shortDate(value) {
   return date.toLocaleString('zh-TW', {
     month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
   });
+}
+
+/* ---------- 生成尺寸 ---------- */
+
+/** 目前操作中的尺寸；尚未取得尺寸清單時退回 localStorage 的值。 */
+function currentSize() {
+  return state.sizes.current || state.sizes.defaultSize || '';
+}
+
+/** 尺寸顯示文字：416x736 → 416 × 736（直式）。 */
+function sizeText(key) {
+  const preset = state.sizes.presets.find((item) => item.key === key);
+  if (!preset) return String(key || '');
+  return `${preset.width} × ${preset.height}（${preset.orientation === 'portrait' ? '直式' : '橫式'}）`;
+}
+
+async function loadSizes() {
+  const data = await gql(Q_SIZE_PROFILES);
+  const profiles = data?.sizeProfiles;
+  if (!profiles) return;
+  state.sizes.presets = profiles.presets || [];
+  state.sizes.enabled = profiles.enabled || [];
+  state.sizes.defaultSize = profiles.defaultSize || '';
+  // 目前尺寸必須在啟用清單內；否則退回預設尺寸或第一個啟用尺寸。
+  if (!state.sizes.enabled.includes(state.sizes.current)) {
+    state.sizes.current = state.sizes.enabled.includes(state.sizes.defaultSize)
+      ? state.sizes.defaultSize
+      : (state.sizes.enabled[0] || state.sizes.defaultSize);
+    localStorage.setItem('nve.size', state.sizes.current);
+  }
+}
+
+/** 切換目前尺寸：重新載入該尺寸的影片、選用與成果物。 */
+async function switchSize(size) {
+  if (!size || size === currentSize()) {
+    if (state.menu) {
+      state.menu = null;
+      renderProject();
+    }
+    return;
+  }
+  if (batchIsRunning()) {
+    showToast('批次生成進行中，請先等它結束再切換尺寸。', 'error');
+    return;
+  }
+  state.sizes.current = size;
+  localStorage.setItem('nve.size', size);
+  state.menu = null;
+  state.merge = null;
+  state.batch = null;
+  state.uploadForm = null;
+  state.burnForm = null;
+  state.tiktokForm = null;
+  if (!state.key) {
+    renderProject();
+    return;
+  }
+  await refreshProject().catch((error) => showToast(error.message, 'error'));
+  await maybeResumeVideoBatch();
+  showToast(`已切換生成尺寸：${size}`);
+}
+
+/** 勾選／取消勾選某個尺寸是否出現在下拉選單。 */
+async function toggleSizeEnabled(size, enabled) {
+  const next = new Set(state.sizes.enabled);
+  if (enabled) next.add(size);
+  else next.delete(size);
+  if (!next.size) {
+    showToast('至少要啟用一個尺寸', 'error');
+    renderProject();
+    return;
+  }
+
+  state.sizes.busy = true;
+  renderProject();
+  try {
+    const data = await gql(M_SET_ENABLED_SIZES, { sizes: [...next] });
+    const result = data?.setEnabledSizes;
+    if (!result) throw new Error('尺寸設定沒有回傳結果');
+    state.sizes.enabled = result.enabled;
+    if (!state.sizes.enabled.includes(currentSize())) {
+      state.sizes.current = state.sizes.enabled[0];
+      localStorage.setItem('nve.size', state.sizes.current);
+      if (state.key) await refreshProject();
+    }
+    showToast(result.message || '已更新啟用尺寸', 'ok');
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.sizes.busy = false;
+    renderProject();
+  }
+}
+
+/** 成果物只留目前尺寸的檔案；舊檔（無尺寸後綴）由後端視為預設尺寸。 */
+function filterArtifacts(payload) {
+  const empty = { videos: [], subtitles: [] };
+  if (!payload) return empty;
+  const size = currentSize();
+  const keep = (item) => !size || item.resolution === size;
+  return {
+    videos: (payload.videos || []).filter(keep),
+    subtitles: (payload.subtitles || []).filter(keep),
+  };
 }
 
 function syncGoogleUi() {
@@ -1421,9 +1556,12 @@ function renderEmptyState(title, message) {
 
 function mediaBlock(url, kind, alt) {
   if (!url) {
+    const folder = kind === 'ref'
+      ? 'refs'
+      : `video/${currentSize() || '<尺寸>'}`;
     return `
       <div class="media ${kind === 'ref' ? 'image-media' : 'video-media'}">
-        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output/&lt;劇本檔名&gt;/${kind === 'ref' ? 'refs' : 'video'} 目錄</span></div>
+        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output/&lt;劇本檔名&gt;/${esc(folder)} 目錄</span></div>
       </div>`;
   }
   if (kind === 'ref') {
@@ -1593,6 +1731,55 @@ function renderTabButtons() {
 }
 
 /**
+ * 尺寸下拉選單：上半是「目前尺寸」單選（決定生成／瀏覽／合併看哪一套環境），
+ * 下半是「啟用尺寸」多選（決定清單裡會出現哪些尺寸，存在 app-metadata.json）。
+ */
+function renderSizeMenu(menuClass, expanded) {
+  const current = currentSize();
+  const enabled = new Set(state.sizes.enabled);
+  const busy = state.sizes.busy || batchIsRunning();
+
+  const sizeRows = state.sizes.enabled.length
+    ? state.sizes.enabled.map((key) => `
+        <button type="button" class="menu-item menu-radio ${key === current ? 'active' : ''}"
+          role="menuitemradio" aria-checked="${key === current ? 'true' : 'false'}"
+          data-action="set-size" data-size="${esc(key)}"
+          title="${esc(key === current ? '目前使用的尺寸' : `切換到 ${key}`)}">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span>${esc(sizeText(key))}</span>
+        </button>`).join('')
+    : '<div class="menu-empty">尚未啟用任何尺寸</div>';
+
+  const enableRows = state.sizes.presets.length
+    ? state.sizes.presets.map((preset) => `
+        <label class="menu-check" title="${esc(preset.key)}">
+          <input type="checkbox" data-action="toggle-size" data-size="${esc(preset.key)}"
+            ${enabled.has(preset.key) ? 'checked' : ''} ${state.sizes.busy ? 'disabled' : ''}>
+          <span>${esc(sizeText(preset.key))}</span>
+        </label>`).join('')
+    : '<div class="menu-empty">讀不到尺寸清單</div>';
+
+  return `
+    <div class="${menuClass('size')}">
+      <button type="button" class="btn ghost menu-toggle" data-action="toggle-menu" data-menu="size"
+        aria-haspopup="true" aria-expanded="${expanded('size')}"
+        title="每個尺寸都有獨立的影片、render_jobs 與合併成品">
+        尺寸 ${esc(current || '—')} ▾
+      </button>
+      <div class="menu-panel menu-panel-wide" role="menu">
+        <div class="menu-panel-inner">
+          <div class="menu-section-label">目前尺寸（生成／瀏覽／合併）</div>
+          ${sizeRows}
+          <div class="menu-sep" aria-hidden="true"></div>
+          <div class="menu-section-label">啟用尺寸（清單只列啟用的）</div>
+          ${enableRows}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/**
  * 專案工具列：把所有動作收在同一列。
  * 常按的（分頁、校正時長、合併影片）直接顯示，其餘依性質分組進下拉選單。
  */
@@ -1606,6 +1793,8 @@ function renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy }) {
       <div class="toolbar-tabs">${renderTabButtons()}</div>
 
       <span class="toolbar-sep" aria-hidden="true"></span>
+
+      ${renderSizeMenu(menuClass, expanded)}
 
       <button type="button" class="btn ghost" data-action="sync-durations" ${durationBusy || mergeBusy || batchBusy ? 'disabled' : ''}
         title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
@@ -1737,7 +1926,7 @@ function renderPublishTab() {
       <div class="section-head">
         <h3>合併成果物／YouTube 上傳</h3>
         <span class="count">${(state.artifacts.videos?.length || 0) + (state.artifacts.subtitles?.length || 0)}</span>
-        <span class="hint">${googleUploadReady() ? '勾選影片與字幕即可上傳；標題與簡介取自上方「專案資訊」' : '需先登入並授權 YouTube 字幕權限'}</span>
+        <span class="hint">只顯示 ${esc(currentSize() || '目前尺寸')} 的成果物；${googleUploadReady() ? '勾選影片與字幕即可上傳，標題與簡介取自上方「專案資訊」' : '需先登入並授權 YouTube 字幕權限'}</span>
       </div>
       ${renderUploadPanel()}
     </section>
@@ -1804,6 +1993,7 @@ function renderProject() {
         <div class="crumb">${customName ? esc(key) : '專案'}</div>
         <h2>${esc(displayName)}</h2>
         <div class="meta-row">
+          <span class="pill">尺寸 ${esc(currentSize() || '—')}</span>
           <span class="pill">${data.references.length} 參考圖</span>
           <span class="pill">${data.shots.length} 分鏡</span>
           <span class="pill">metadata：${esc(formatDate(metadata.updatedAt))}</span>
@@ -1879,14 +2069,15 @@ async function loadProject(key) {
   projectView.innerHTML = '<div class="loading">載入專案…</div>';
 
   try {
+    const size = currentSize();
     const [data, artifacts] = await Promise.all([
-      gql(Q_PROJECT, { key }),
+      gql(Q_PROJECT, { key, size }),
       gql(Q_PROJECT_ARTIFACTS, { key }).catch(() => null),
     ]);
     if (token !== routeToken) return;
     if (!data.project) throw new Error(`找不到專案：${key}`);
     state.project = data.project;
-    state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
+    state.artifacts = filterArtifacts(artifacts?.projectArtifacts);
     state.uploadForm = youtubeFormForProject(state.project);
     state.tiktokForm = tiktokFormForProject(state.project);
     renderProject();
@@ -1902,14 +2093,15 @@ async function loadProject(key) {
 async function refreshProject({ keepMerge = false } = {}) {
   if (!state.key) return;
   const key = state.key;
+  const size = currentSize();
   const [data, artifacts] = await Promise.all([
-    gql(Q_PROJECT, { key }),
+    gql(Q_PROJECT, { key, size }),
     gql(Q_PROJECT_ARTIFACTS, { key }).catch(() => null),
   ]);
   if (key !== state.key) return;
   if (!data.project) throw new Error('找不到專案');
   state.project = data.project;
-  state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
+  state.artifacts = filterArtifacts(artifacts?.projectArtifacts);
   if (!state.uploadForm) state.uploadForm = youtubeFormForProject(state.project);
   if (!state.tiktokForm) state.tiktokForm = tiktokFormForProject(state.project);
   if (!keepMerge) state.merge = null;
@@ -1929,13 +2121,17 @@ async function generateAsset(kind, id) {
 
   try {
     if (kind === 'ref') {
-      const data = await gql(M_GENERATE_REF, { projectKey: state.project.key, refId: id });
+      const data = await gql(M_GENERATE_REF, {
+        projectKey: state.project.key, refId: id, size: currentSize(),
+      });
       showToast(data.generateRefImage.message || '已生成參考圖', 'ok');
     } else if (realMode) {
       // 真實模式：單鏡也走投稿 + 背景下載 + 狀態輪詢，不讓 HTTP 等到 ComfyUI 算完。
       await submitSingleShotVideo(id);
     } else {
-      const data = await gql(M_GENERATE_VIDEO, { projectKey: state.project.key, shotId: id });
+      const data = await gql(M_GENERATE_VIDEO, {
+        projectKey: state.project.key, shotId: id, size: currentSize(),
+      });
       showToast(data.generateShotVideo.message || '已生成影片', 'ok');
     }
     await refreshProject();
@@ -1956,10 +2152,14 @@ async function selectAsset(kind, id, fileName) {
 
   try {
     if (kind === 'ref') {
-      const data = await gql(M_SELECT_REF, { projectKey: state.project.key, refId: id, fileName });
+      const data = await gql(M_SELECT_REF, {
+        projectKey: state.project.key, refId: id, fileName, size: currentSize(),
+      });
       showToast(`已選用參考圖：${data.selectRefImage.selectedFile}`, 'ok');
     } else {
-      const data = await gql(M_SELECT_VIDEO, { projectKey: state.project.key, shotId: id, fileName });
+      const data = await gql(M_SELECT_VIDEO, {
+        projectKey: state.project.key, shotId: id, fileName, size: currentSize(),
+      });
       showToast(`已選用影片：${data.selectShotVideo.selectedFile}`, 'ok');
     }
     await refreshProject();
@@ -1979,7 +2179,9 @@ async function toggleFlag(shotId, flagged) {
   renderProject();
 
   try {
-    await gql(M_TOGGLE_FLAG, { projectKey: state.project.key, shotId, flagged });
+    await gql(M_TOGGLE_FLAG, {
+      projectKey: state.project.key, shotId, flagged, size: currentSize(),
+    });
     showToast(flagged ? `已標記瑕疵：${shotId}` : `已取消瑕疵標記：${shotId}`, 'ok');
     await refreshProject();
   } catch (error) {
@@ -1998,7 +2200,9 @@ async function toggleIgnore(shotId, ignored) {
   renderProject();
 
   try {
-    await gql(M_TOGGLE_IGNORE, { projectKey: state.project.key, shotId, ignored });
+    await gql(M_TOGGLE_IGNORE, {
+      projectKey: state.project.key, shotId, ignored, size: currentSize(),
+    });
     showToast(ignored ? `已忽略分鏡：${shotId}` : `已恢復分鏡：${shotId}`, 'ok');
     await refreshProject();
   } catch (error) {
@@ -2108,7 +2312,9 @@ async function autoSelectAll() {
   renderProject();
 
   try {
-    const data = await gql(M_AUTO_SELECT, { projectKey: state.project.key });
+    const data = await gql(M_AUTO_SELECT, {
+      projectKey: state.project.key, size: currentSize(),
+    });
     showToast(data.autoSelectLatest.message || '已選用最新版本', 'ok');
     await refreshProject();
   } catch (error) {
@@ -2125,7 +2331,9 @@ async function mergeProject() {
   renderProject();
 
   try {
-    const data = await gql(M_MERGE, { projectKey: state.project.key });
+    const data = await gql(M_MERGE, {
+      projectKey: state.project.key, size: currentSize(),
+    });
     state.merge = data.mergeProjectVideos;
     showToast(state.merge.message || (state.merge.success ? '合併完成' : '合併未完成'), state.merge.success ? 'ok' : 'error');
     await refreshProject({ keepMerge: true });
@@ -2145,6 +2353,7 @@ async function submitSingleShotVideo(shotId) {
     kind: 'shot',
     toolMode: false,
     asyncMode: true,
+    size: currentSize(),
     targetIds: [shotId],
     total: 1,
     processed: 0,
@@ -2188,6 +2397,7 @@ async function startBatch(kind) {
     kind,
     toolMode,
     asyncMode,
+    size: currentSize(),
     targetIds: ids,
     total: ids.length,
     processed: 0,
@@ -2219,6 +2429,7 @@ async function runVideoSubmitBatch(batch) {
     const data = await gql(M_SUBMIT_VIDEO_BATCH, {
       projectKey: state.project.key,
       shotIds: batch.targetIds,
+      size: batch.size || currentSize(),
     });
     const result = data?.submitVideoBatch;
     if (!result) throw new Error('投稿沒有回傳結果');
@@ -2246,7 +2457,9 @@ async function runVideoSubmitBatch(batch) {
 async function pollVideoStatus(batch) {
   if (!state.key || batch.finished || batch.stopRequested) return;
   try {
-    const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key });
+    const data = await gql(Q_VIDEO_STATUS, {
+      projectKey: state.key, size: batch.size || currentSize(),
+    });
     const status = data?.videoBatchStatus;
     if (!status) throw new Error('查不到影片批次狀態');
     const byId = new Map(status.shots.map((item) => [item.shotId, item]));
@@ -2294,7 +2507,9 @@ async function forceDownloadAllVideos() {
   state.busy.add('video:download-all');
   renderProject();
   try {
-    const data = await gql(M_DOWNLOAD_ALL_VIDEOS, { projectKey: state.project.key });
+    const data = await gql(M_DOWNLOAD_ALL_VIDEOS, {
+      projectKey: state.project.key, size: currentSize(),
+    });
     const result = data?.downloadAllVideos;
     if (!result) throw new Error('強制下載沒有回傳結果');
     showToast(result.message || '強制下載完成', result.failed ? 'error' : 'ok');
@@ -2323,8 +2538,9 @@ function finishVideoBatch(batch) {
 /** 頁面載入／切換專案時，若還有 pending 的投稿就恢復追蹤。 */
 async function maybeResumeVideoBatch() {
   if (!state.key) return;
+  const size = currentSize();
   try {
-    const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key });
+    const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key, size });
     const status = data?.videoBatchStatus;
     const ids = (status?.shots || [])
       .filter((item) => item.status === 'queued' || item.status === 'running')
@@ -2334,6 +2550,7 @@ async function maybeResumeVideoBatch() {
       kind: 'shot',
       toolMode: false,
       asyncMode: true,
+      size,
       targetIds: ids,
       total: ids.length,
       processed: 0,
@@ -2359,7 +2576,9 @@ async function runRefToolBatch(batch) {
   state.busy.add('ref:all');
   renderProject();
   try {
-    const data = await gql(M_GENERATE_ALL_REFS, { projectKey: state.project.key });
+    const data = await gql(M_GENERATE_ALL_REFS, {
+      projectKey: state.project.key, size: currentSize(),
+    });
     const result = data?.generateAllRefs;
     if (!result) throw new Error('生成器沒有回傳結果');
     batch.ok = result.generatedCount ?? 0;
@@ -2888,6 +3107,7 @@ projectView.addEventListener('click', (event) => {
   }
   else if (action === 'select-ref') selectAsset('ref', id, button.dataset.file);
   else if (action === 'select-video') selectAsset('video', id, button.dataset.file);
+  else if (action === 'set-size') switchSize(button.dataset.size);
   else if (action === 'merge') mergeProject();
   else if (action === 'auto-select') autoSelectAll();
   else if (action === 'save-project-info') saveProjectInfo();
@@ -2948,6 +3168,10 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-action="toggle-flag"]')) {
     toggleFlag(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-action="toggle-size"]')) {
+    toggleSizeEnabled(input.dataset.size, input.checked);
     return;
   }
   if (input.matches('[data-role="yt-playlist"]')) {
@@ -3121,10 +3345,12 @@ window.addEventListener('hashchange', () => {
 });
 
 // 點在選單外面（或選了選單項目）就收起工具列下拉選單。
-// toggle-menu 自己會切換狀態並重繪，這裡跳過避免互相覆蓋。
+// toggle-menu 自己會切換狀態並重繪，這裡跳過避免互相覆蓋；
+// 尺寸的核取方塊要能連續勾選，所以點在 .menu-check 上也不收起。
 document.addEventListener('click', (event) => {
   if (!state.menu) return;
   if (event.target.closest('[data-action="toggle-menu"]')) return;
+  if (event.target.closest('.menu-check')) return;
   state.menu = null;
   renderProject();
 });
@@ -3139,6 +3365,8 @@ document.addEventListener('keydown', (event) => {
 (async function init() {
   await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus()]);
   updateSortButton();
+  // 尺寸清單要先載入：後續 project 查詢會帶 size，成果物也要按尺寸過濾。
+  await loadSizes().catch((error) => showToast(`讀取尺寸清單失敗：${error.message}`, 'error'));
   await Promise.all([loadProjects(), loadAppMetadata()]);
   await applyRoute({ initial: true });
 })();

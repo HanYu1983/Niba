@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ensureDir, formatStamp, uniqueFileName } from '../lib/fsUtils.mjs';
 import { describeToolCall, runToolScript } from '../lib/tools.mjs';
+import { finalBaseName, normalizeSize } from '../sizes.mjs';
 
 const STAGE_PREFIX = '.merge_stage_';
 
@@ -49,16 +50,18 @@ async function stageSelection(project, candidates) {
  * 真實合併：叫用 workspace/tools/concat_videos_from_report.mjs。
  *
  *   node workspace/tools/concat_videos_from_report.mjs --jobs <stage>/render_jobs.json \
- *     --root <stage> --out <output/劇本檔名>/final_<timestamp>.mp4
+ *     --root <stage> --out <output/劇本檔名>/final_<WxH>_<timestamp>.mp4
  *
  * 工具會同時產生 <out>.<lang>.srt（台詞字幕），這裡回傳最終檔名。
+ * 檔名帶尺寸，讓不同尺寸的成品不會互相覆蓋，也方便成果物清單分辨。
  */
-export async function mergeWithTool({ project, candidates, config }) {
+export async function mergeWithTool({ project, candidates, config, sizeKey }) {
   if (!candidates.length) throw new Error('沒有可合併的影片');
 
+  const size = normalizeSize(sizeKey, config.generation.video.defaultSize);
   const { stageRoot, jobsFile } = await stageSelection(project, candidates);
   try {
-    const fileName = await uniqueFileName(project.outputDir, `final_${formatStamp()}`, '.mp4');
+    const fileName = await uniqueFileName(project.outputDir, `${finalBaseName(size.key)}_${formatStamp()}`, '.mp4');
     const outFile = path.join(project.outputDir, fileName);
     const args = ['--jobs', jobsFile, '--root', stageRoot, '--out', outFile];
 
@@ -74,7 +77,7 @@ export async function mergeWithTool({ project, candidates, config }) {
     }
 
     const subtitle = result.summary?.srt ? path.basename(result.summary.srt) : null;
-    return { fileName, filePath: outFile, subtitle, summary: result.summary };
+    return { fileName, filePath: outFile, subtitle, size: size.key, summary: result.summary };
   } finally {
     await fs.rm(stageRoot, { recursive: true, force: true });
   }

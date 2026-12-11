@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEFAULT_SIZE_KEY, normalizeSize } from './sizes.mjs';
 
 export const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const configPath = path.join(packageRoot, 'config.json');
@@ -62,6 +63,13 @@ const DEFAULTS = {
       downloadPollSec: 15,
       // 超過這個時數的投稿視為陳舊（ComfyUI history 可能已清除），不再背景重試。
       staleJobHours: 24,
+      // 預設尺寸（每個尺寸一套輸出環境）。省略時由 width/height 推算。
+      defaultSize: null,
+      // 哪個尺寸沿用舊的平鋪 video/ 路徑：
+      //   'auto'（預設）＝ 預設尺寸，讓既有專案不必搬檔就能繼續運作
+      //   null         ＝ 不使用平鋪路徑（一次性搬移完成後設成 null）
+      //   '<WxH>'      ＝ 指定某個尺寸沿用平鋪路徑
+      flatSizeKey: 'auto',
     },
     durations: {
       rate: 5,
@@ -211,6 +219,22 @@ export async function loadConfig(overrides = {}) {
     throw new Error(`config.generation.video.seed 必須是數字或 null，收到：${seedValue}`);
   }
 
+  const videoWidth = Number(merged.generation.video.width) || DEFAULTS.generation.video.width;
+  const videoHeight = Number(merged.generation.video.height) || DEFAULTS.generation.video.height;
+  // 預設尺寸：沒設定時由 width/height 推算，讓既有 config.json 不必改。
+  const defaultSize = normalizeSize(
+    merged.generation.video.defaultSize || `${videoWidth}x${videoHeight}`,
+    DEFAULT_SIZE_KEY,
+  ).key;
+  // flatSizeKey：沿用舊平鋪 video/ 路徑的尺寸。
+  // 'auto'（或省略）代表預設尺寸，維持既有專案可用；null 代表全部改用 video/<WxH>/。
+  const flatSetting = merged.generation.video.flatSizeKey;
+  const flatSizeKey = flatSetting === null || flatSetting === false
+    ? null
+    : (flatSetting === undefined || flatSetting === '' || flatSetting === 'auto'
+      ? defaultSize
+      : normalizeSize(flatSetting, defaultSize).key);
+
   return Object.freeze({
     rootDir,
     host,
@@ -246,14 +270,16 @@ export async function loadConfig(overrides = {}) {
         mode: videoMode,
         seed,
         seedStep: Number(merged.generation.video.seedStep ?? DEFAULTS.generation.video.seedStep) || 0,
-        width: Number(merged.generation.video.width) || DEFAULTS.generation.video.width,
-        height: Number(merged.generation.video.height) || DEFAULTS.generation.video.height,
+        width: videoWidth,
+        height: videoHeight,
         turbo: asBoolean(merged.generation.video.turbo, DEFAULTS.generation.video.turbo),
         force: asBoolean(merged.generation.video.force, DEFAULTS.generation.video.force),
         submitTimeoutSec: Number(merged.generation.video.submitTimeoutSec) || DEFAULTS.generation.video.submitTimeoutSec,
         downloadTimeoutSec: Number(merged.generation.video.downloadTimeoutSec) || DEFAULTS.generation.video.downloadTimeoutSec,
         downloadPollSec: Number(merged.generation.video.downloadPollSec) || DEFAULTS.generation.video.downloadPollSec,
         staleJobHours: Number(merged.generation.video.staleJobHours) || DEFAULTS.generation.video.staleJobHours,
+        defaultSize,
+        flatSizeKey,
       }),
       durations: Object.freeze({
         rate: Number(merged.generation.durations.rate) || DEFAULTS.generation.durations.rate,
@@ -345,10 +371,24 @@ export function resolveProjectKey(config, key) {
   };
 }
 
-/** 由 output 目錄與目標 id 組出安全路徑。 */
-export function resolveAssetPath(project, kind, targetId, fileName = null) {
+/**
+ * 某個尺寸的影片輸出根目錄。
+ *
+ * - 一般情況：output/<劇本>/video/<WxH>/
+ * - flatSizeKey 指定的尺寸（預設尺寸）：沿用舊的 output/<劇本>/video/
+ *   讓既有專案不必搬檔就能繼續運作；搬移完成後把 flatSizeKey 設為 null 即可統一。
+ */
+export function resolveVideoDir(config, project, sizeKey) {
+  const size = normalizeSize(sizeKey, config.generation.video.defaultSize);
+  const flat = config.generation.video.flatSizeKey;
+  if (flat && size.key === flat) return project.videoDir;
+  return assertInside(project.videoDir, path.join(project.videoDir, size.key), '尺寸輸出資料夾');
+}
+
+/** 由 output 目錄與目標 id 組出安全路徑；videoBaseDir 可指定某個尺寸的根目錄。 */
+export function resolveAssetPath(project, kind, targetId, fileName = null, videoBaseDir = null) {
   assertSafeSegment(targetId, '資產 id');
-  const base = kind === 'refs' ? project.refsDir : project.videoDir;
+  const base = kind === 'refs' ? project.refsDir : (videoBaseDir || project.videoDir);
   const dir = assertInside(base, path.join(base, targetId), '資產資料夾');
   if (fileName === null) return dir;
   assertSafeSegment(fileName, '資產檔名');

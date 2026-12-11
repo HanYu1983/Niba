@@ -2,11 +2,12 @@ import path from 'node:path';
 import { GraphQLError } from 'graphql';
 import { listMergedArtifacts } from '../artifactService.mjs';
 import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
-import { resolveAssetPath, resolveProjectKey } from '../config.mjs';
+import { resolveAssetPath, resolveProjectKey, resolveVideoDir } from '../config.mjs';
 import { readEditorState, setProjectFavorite as writeFavorite } from '../editorState.mjs';
 import {
   appMetadataPath,
   readAppMetadata,
+  setEnabledSizes as writeEnabledSizes,
   setProjectCompleted as writeCompleted,
 } from '../appMetadata.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
@@ -28,6 +29,7 @@ import {
   resolveShotReferences,
   selectRefImage,
   selectShotVideo,
+  selectedVideoFor,
   setShotFlagged as setShotFlag,
   setShotVideoIgnored,
   toGraphQLMetadata,
@@ -47,6 +49,7 @@ import {
   updateShot as writeShot,
   writeRawJson,
 } from '../projectEditor.mjs';
+import { SIZE_PRESETS, normalizeSize, sizeLabel } from '../sizes.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
 
 function toGraphQLError(error) {
@@ -64,11 +67,17 @@ function safe(fn) {
   };
 }
 
-async function buildProjectDetail(config, project) {
+/** 把請求的尺寸字串正規化；省略時用 config 的預設尺寸。 */
+function sizeOf(config, value) {
+  return normalizeSize(value, config.generation.video.defaultSize).key;
+}
+
+async function buildProjectDetail(config, project, sizeKey) {
+  const size = sizeOf(config, sizeKey);
   const metadata = await readMetadata(project);
   const [assets, graphqlMetadata] = await Promise.all([
-    buildProjectAssets(config, project, metadata),
-    toGraphQLMetadata(config, project, metadata),
+    buildProjectAssets(config, project, metadata, size),
+    toGraphQLMetadata(config, project, metadata, size),
   ]);
   return {
     key: project.key,
@@ -131,7 +140,11 @@ async function buildAppMetadata(config) {
   }
 
   completedProjects.sort((a, b) => a.key.localeCompare(b.key, 'zh-Hant'));
-  return { path: appMetadataPath(config), completedProjects };
+  return {
+    path: appMetadataPath(config),
+    completedProjects,
+    enabledSizes: metadata.enabledSizes,
+  };
 }
 
 export function createResolvers(config, videoJobs = null) {
@@ -172,10 +185,28 @@ export function createResolvers(config, videoJobs = null) {
 
       appMetadata: safe(async () => buildAppMetadata(config)),
 
-      project: safe(async (_parent, { key }) => {
+      sizeProfiles: safe(async () => {
+        const appMetadata = await readAppMetadata(config);
+        const enabled = new Set(appMetadata.enabledSizes);
+        const defaultSize = config.generation.video.defaultSize;
+        return {
+          presets: SIZE_PRESETS.map((size) => ({
+            key: size.key,
+            width: size.width,
+            height: size.height,
+            orientation: size.orientation,
+            isDefault: size.key === defaultSize,
+            enabled: enabled.has(size.key),
+          })),
+          enabled: appMetadata.enabledSizes,
+          defaultSize,
+        };
+      }),
+
+      project: safe(async (_parent, { key, size }) => {
         try {
           const project = await loadProject(config, key);
-          return await buildProjectDetail(config, project);
+          return await buildProjectDetail(config, project, size);
         } catch (error) {
           if (error instanceof ProjectNotFoundError) return null;
           throw error;
@@ -197,7 +228,9 @@ export function createResolvers(config, videoJobs = null) {
         return listMergedArtifacts(config, project);
       }),
 
-      videoBatchStatus: safe(async (_parent, { projectKey }) => readVideoStatus(config, projectKey)),
+      videoBatchStatus: safe(async (_parent, { projectKey, size }) => (
+        readVideoStatus(config, projectKey, size)
+      )),
     },
 
     Mutation: {
@@ -229,6 +262,15 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
+      setEnabledSizes: safe(async (_parent, { sizes }) => {
+        const { enabled } = await writeEnabledSizes(config, sizes);
+        return {
+          success: true,
+          enabled,
+          message: `已啟用 ${enabled.length} 個生成尺寸：${enabled.map((key) => sizeLabel(key)).join('、')}`,
+        };
+      }),
+
       updateProjectInfo: safe(async (_parent, { projectKey, name, description }) => {
         const project = await loadProject(config, projectKey);
         const metadata = await writeProjectInfo(project, { name, description });
@@ -241,7 +283,7 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      generateRefImage: safe(async (_parent, { projectKey, refId }) => {
+      generateRefImage: safe(async (_parent, { projectKey, refId, size }) => {
         const project = await loadProject(config, projectKey);
         const reference = findReference(project, refId);
 
@@ -250,7 +292,7 @@ export function createResolvers(config, videoJobs = null) {
           : await realGenerateRefImage({ project, reference, config });
 
         // 生成不寫 metadata：工具本來就會挑最新的圖，選用版本只由使用者手動點選記錄。
-        const detail = await buildProjectDetail(config, project);
+        const detail = await buildProjectDetail(config, project, size);
         const mode = config.useMock ? 'Mock ' : '';
         return {
           success: true,
@@ -264,7 +306,7 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      generateAllRefs: safe(async (_parent, { projectKey }) => {
+      generateAllRefs: safe(async (_parent, { projectKey, size }) => {
         const project = await loadProject(config, projectKey);
         const references = project.data.references;
         let items;
@@ -284,7 +326,7 @@ export function createResolvers(config, videoJobs = null) {
           items = result.items;
         }
 
-        const detail = await buildProjectDetail(config, project);
+        const detail = await buildProjectDetail(config, project, size);
         const generatedCount = items.filter((item) => item.fileName).length;
         const failedCount = items.length - generatedCount;
         return {
@@ -300,9 +342,10 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      generateShotVideo: safe(async (_parent, { projectKey, shotId }) => {
+      generateShotVideo: safe(async (_parent, { projectKey, shotId, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
         const shot = findShot(project, shotId);
+        const size = sizeOf(config, sizeArg);
         const metadata = await readMetadata(project);
 
         // 沒有手動選用時，resolveShotReferences 會取資料夾最新的圖（不寫 metadata）。
@@ -326,29 +369,30 @@ export function createResolvers(config, videoJobs = null) {
         }
 
         // 重新生成時清掉手動選用，避免舊選用擋住新結果；完成後由「工具取最新」接手。
-        await clearShotVideoSelection(project, shotId);
+        await clearShotVideoSelection(project, shotId, size);
 
         const generated = config.useMock
-          ? await generateMockShotVideo({ project, shot, config })
-          : await realGenerateShotVideo({ project, shot, references, config });
+          ? await generateMockShotVideo({ project, shot, config, sizeKey: size })
+          : await realGenerateShotVideo({ project, shot, references, config, sizeKey: size });
 
-        // 合併工具會抓 video/<shotId>/ 內最新的影片，所以生成後不需要寫 metadata。
-        const detail = await buildProjectDetail(config, project);
+        // 合併工具會抓 video[/<尺寸>]/<shotId>/ 內最新的影片，所以生成後不需要寫 metadata。
+        const detail = await buildProjectDetail(config, project, size);
         const mode = config.useMock ? 'Mock ' : '';
         return {
           success: true,
           projectKey: project.key,
           targetId: shotId,
-          message: `已生成${mode}影片：${generated.fileName}`,
+          message: `已生成${mode}影片：${generated.fileName}（${size}）`,
           generatedFile: generated.fileName,
-          generatedUrl: buildAssetUrl(config, project, 'video', shotId, generated.fileName),
+          generatedUrl: buildAssetUrl(config, project, 'video', shotId, generated.fileName, size),
           assets: detail.assets,
           metadata: detail.data.metadata,
         };
       }),
 
-      submitVideoBatch: safe(async (_parent, { projectKey, shotIds }) => {
+      submitVideoBatch: safe(async (_parent, { projectKey, shotIds, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
+        const size = sizeOf(config, sizeArg);
         const metadata = await readMetadata(project);
         const ignored = new Set(metadata.ignoredVideos || []);
         const requested = Array.isArray(shotIds) ? new Set(shotIds.map(String)) : null;
@@ -357,16 +401,16 @@ export function createResolvers(config, videoJobs = null) {
         ));
 
         // 重新投稿（含單鏡重生）時先清掉手動選用版本，避免舊選用擋住新結果。
-        // 只清本次目標分鏡；其他分鏡與 ignored 狀態不動。
+        // 只清本次目標分鏡的這個尺寸；其他分鏡與 ignored 狀態不動。
         for (const shot of targets) {
-          await clearShotVideoSelection(project, shot.id);
+          await clearShotVideoSelection(project, shot.id, size);
         }
 
         const items = [];
         for (const shot of targets) {
           try {
             if (config.useMock) {
-              await generateMockShotVideo({ project, shot, config });
+              await generateMockShotVideo({ project, shot, config, sizeKey: size });
               items.push({ shotId: shot.id, promptId: null, seed: null, status: 'ready', error: null });
               continue;
             }
@@ -379,7 +423,9 @@ export function createResolvers(config, videoJobs = null) {
               const detail = missing.map((item) => `${item.refId}（資料夾內沒有可用圖片）`).join('、');
               throw new Error(`分鏡 ${shot.id} 缺少參考圖：${detail}`);
             }
-            const submitted = await submitShotVideo({ project, shot, references, config });
+            const submitted = await submitShotVideo({
+              project, shot, references, config, sizeKey: size,
+            });
             items.push({
               shotId: shot.id,
               promptId: submitted.promptId,
@@ -393,7 +439,7 @@ export function createResolvers(config, videoJobs = null) {
         }
 
         if (videoJobs && !config.useMock && items.some((item) => item.status === 'queued')) {
-          await videoJobs.markActive(project.key);
+          await videoJobs.markActive(project.key, size);
         }
         const submitted = items.filter((item) => item.status === 'queued' || item.status === 'ready').length;
         const failed = items.length - submitted;
@@ -401,36 +447,39 @@ export function createResolvers(config, videoJobs = null) {
           success: items.length > 0 && failed === 0,
           projectKey: project.key,
           message: failed
-            ? `已投稿 ${submitted} 個分鏡，${failed} 個失敗`
-            : `已投稿 ${submitted} 個分鏡，背景將自動下載結果`,
+            ? `已投稿 ${submitted} 個分鏡（${size}），${failed} 個失敗`
+            : `已投稿 ${submitted} 個分鏡（${size}），背景將自動下載結果`,
           submitted,
           failed,
           items,
         };
       }),
 
-      downloadAllVideos: safe(async (_parent, { projectKey }) => {
+      downloadAllVideos: safe(async (_parent, { projectKey, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
+        const size = sizeOf(config, sizeArg);
         if (config.useMock) {
           for (const shot of project.data.shots) {
-            await generateMockShotVideo({ project, shot, config });
+            await generateMockShotVideo({ project, shot, config, sizeKey: size });
           }
           return {
             success: true,
             projectKey: project.key,
-            message: `已強制產生 ${project.data.shots.length} 個 Mock 影片`,
+            message: `已強制產生 ${project.data.shots.length} 個 Mock 影片（${size}）`,
             downloaded: project.data.shots.length,
             pending: 0,
             failed: 0,
           };
         }
 
-        const jobsFile = path.join(project.videoDir, 'render_jobs.json');
+        const jobsFile = path.join(resolveVideoDir(config, project, size), 'render_jobs.json');
         if (!(await pathExists(jobsFile))) {
-          throw new GraphQLError('尚無 render_jobs.json，請先投稿分鏡');
+          throw new GraphQLError(`尺寸 ${size} 尚無 render_jobs.json，請先投稿分鏡`);
         }
-        const result = await downloadVideoJobs({ project, config, wait: false, allowNonZero: true });
-        if (videoJobs) await videoJobs.markActive(project.key);
+        const result = await downloadVideoJobs({
+          project, config, wait: false, allowNonZero: true, sizeKey: size,
+        });
+        if (videoJobs) await videoJobs.markActive(project.key, size);
         const summary = result.summary || {};
         const downloaded = Number(summary.downloaded) || 0;
         const pending = Array.isArray(summary.pending) ? summary.pending.length : 0;
@@ -439,15 +488,15 @@ export function createResolvers(config, videoJobs = null) {
           success: failed === 0,
           projectKey: project.key,
           message: failed
-            ? `強制下載完成：${downloaded} 個成功，${pending} 個待處理，${failed} 個失敗`
-            : `強制下載完成：${downloaded} 個成功，${pending} 個待處理`,
+            ? `強制下載完成（${size}）：${downloaded} 個成功，${pending} 個待處理，${failed} 個失敗`
+            : `強制下載完成（${size}）：${downloaded} 個成功，${pending} 個待處理`,
           downloaded,
           pending,
           failed,
         };
       }),
 
-      selectRefImage: safe(async (_parent, { projectKey, refId, fileName }) => {
+      selectRefImage: safe(async (_parent, { projectKey, refId, fileName, size }) => {
         const project = await loadProject(config, projectKey);
         findReference(project, refId);
         const metadata = await selectRefImage(project, refId, fileName);
@@ -457,7 +506,7 @@ export function createResolvers(config, videoJobs = null) {
           targetId: refId,
           selectedFile: fileName,
           selectedUrl: buildAssetUrl(config, project, 'refs', refId, fileName),
-          metadata: await toGraphQLMetadata(config, project, metadata),
+          metadata: await toGraphQLMetadata(config, project, metadata, sizeOf(config, size)),
         };
       }),
 
@@ -508,10 +557,10 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateYoutubeMeta: safe(async (_parent, { projectKey, title, description, playlist, privacy }) => {
+      updateYoutubeMeta: safe(async (_parent, { projectKey, title, description, playlist, privacy, size }) => {
         const project = await loadProject(config, projectKey);
         const metadata = await updateYoutubeMeta(project, { title, description, playlist, privacy });
-        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata, sizeOf(config, size));
         return {
           success: true,
           projectKey: project.key,
@@ -520,10 +569,10 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateTiktokMeta: safe(async (_parent, { projectKey, title, privacy, disableComment, disableDuet, disableStitch }) => {
+      updateTiktokMeta: safe(async (_parent, { projectKey, title, privacy, disableComment, disableDuet, disableStitch, size }) => {
         const project = await loadProject(config, projectKey);
         const metadata = await updateTiktokMeta(project, { title, privacy, disableComment, disableDuet, disableStitch });
-        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
+        const graphqlMetadata = await toGraphQLMetadata(config, project, metadata, sizeOf(config, size));
         return {
           success: true,
           projectKey: project.key,
@@ -532,21 +581,22 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      selectShotVideo: safe(async (_parent, { projectKey, shotId, fileName }) => {
+      selectShotVideo: safe(async (_parent, { projectKey, shotId, fileName, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
+        const size = sizeOf(config, sizeArg);
         findShot(project, shotId);
-        const metadata = await selectShotVideo(project, shotId, fileName);
+        const metadata = await selectShotVideo(config, project, shotId, fileName, size);
         return {
           success: true,
           projectKey: project.key,
           targetId: shotId,
           selectedFile: fileName,
-          selectedUrl: buildAssetUrl(config, project, 'video', shotId, fileName),
-          metadata: await toGraphQLMetadata(config, project, metadata),
+          selectedUrl: buildAssetUrl(config, project, 'video', shotId, fileName, size),
+          metadata: await toGraphQLMetadata(config, project, metadata, size),
         };
       }),
 
-      setShotVideoIgnored: safe(async (_parent, { projectKey, shotId, ignored }) => {
+      setShotVideoIgnored: safe(async (_parent, { projectKey, shotId, ignored, size }) => {
         const project = await loadProject(config, projectKey);
         findShot(project, shotId);
         const metadata = await setShotVideoIgnored(project, shotId, ignored);
@@ -555,11 +605,11 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           shotId,
           isIgnored: ignored,
-          metadata: await toGraphQLMetadata(config, project, metadata),
+          metadata: await toGraphQLMetadata(config, project, metadata, sizeOf(config, size)),
         };
       }),
 
-      setShotFlagged: safe(async (_parent, { projectKey, shotId, flagged }) => {
+      setShotFlagged: safe(async (_parent, { projectKey, shotId, flagged, size }) => {
         const project = await loadProject(config, projectKey);
         findShot(project, shotId);
         const metadata = await setShotFlag(project, shotId, flagged);
@@ -568,21 +618,22 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           shotId,
           isFlagged: flagged,
-          metadata: await toGraphQLMetadata(config, project, metadata),
+          metadata: await toGraphQLMetadata(config, project, metadata, sizeOf(config, size)),
         };
       }),
 
-      autoSelectLatest: safe(async (_parent, { projectKey }) => {
+      autoSelectLatest: safe(async (_parent, { projectKey, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
+        const size = sizeOf(config, sizeArg);
         const metadata = await readMetadata(project);
-        await autoSelectLatestAssets(project, metadata);
+        await autoSelectLatestAssets(config, project, metadata, size);
 
-        const detail = await buildProjectDetail(config, project);
+        const detail = await buildProjectDetail(config, project, size);
         const refCount = detail.data.metadata.selectedRefs.length;
         const videoCount = detail.data.metadata.selectedVideos.length;
         const message = refCount + videoCount === 0
-          ? '沒有找到可選用的檔案，請先生成或放入 output/<劇本檔名>/refs、video'
-          : `已補選最新版本：參考圖 ${refCount} 張、影片 ${videoCount} 個`;
+          ? `沒有找到可選用的檔案，請先生成或放入 output/<劇本檔名>/refs、video/${size}`
+          : `已補選最新版本（${size}）：參考圖 ${refCount} 張、影片 ${videoCount} 個`;
 
         return {
           success: true,
@@ -630,8 +681,11 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      mergeProjectVideos: safe(async (_parent, { projectKey }) => {
+      mergeProjectVideos: safe(async (_parent, { projectKey, size: sizeArg }) => {
         const project = await loadProject(config, projectKey);
+        const size = sizeOf(config, sizeArg);
+        const flatSize = config.generation.video.flatSizeKey;
+        const videoDir = resolveVideoDir(config, project, size);
         const metadata = await readMetadata(project);
         const ignored = new Set(metadata.ignoredVideos);
 
@@ -639,7 +693,7 @@ export function createResolvers(config, videoJobs = null) {
         const candidates = [];
         const missingShotIds = [];
 
-        // metadata 只記錄「使用者手動選過的版本」與忽略清單；沒手動選過時取資料夾最新影片。
+        // metadata 只記錄「使用者手動選過的版本」與忽略清單；沒手動選過時取該尺寸資料夾最新影片。
         for (const shot of project.data.shots) {
           if (ignored.has(shot.id)) {
             skippedShotIds.push(shot.id);
@@ -647,10 +701,10 @@ export function createResolvers(config, videoJobs = null) {
           }
 
           let filePath = null;
-          const selectedFile = metadata.selectedVideos[shot.id];
+          const selectedFile = selectedVideoFor(metadata, shot.id, size, flatSize);
           if (selectedFile) {
             try {
-              const selectedPath = resolveAssetPath(project, 'video', shot.id, selectedFile);
+              const selectedPath = resolveAssetPath(project, 'video', shot.id, selectedFile, videoDir);
               if (await pathExists(selectedPath)) filePath = selectedPath;
             } catch {
               // 選用檔名不合法時退回取最新檔案。
@@ -658,7 +712,7 @@ export function createResolvers(config, videoJobs = null) {
           }
           if (!filePath) {
             try {
-              const dir = resolveAssetPath(project, 'video', shot.id);
+              const dir = resolveAssetPath(project, 'video', shot.id, null, videoDir);
               const files = await listAssetFiles(dir, 'video');
               if (files.length) filePath = path.join(dir, files[0].name);
             } catch {
@@ -676,7 +730,7 @@ export function createResolvers(config, videoJobs = null) {
           return {
             success: false,
             projectKey: project.key,
-            message: `尚有未忽略的分鏡找不到影片：${missingShotIds.join('、')}`,
+            message: `尺寸 ${size} 尚有未忽略的分鏡找不到影片：${missingShotIds.join('、')}`,
             outputUrl: null,
             mergedShotIds: [],
             skippedShotIds,
@@ -688,7 +742,7 @@ export function createResolvers(config, videoJobs = null) {
           return {
             success: false,
             projectKey: project.key,
-            message: '沒有可合併的分鏡（所有分鏡都被忽略，或劇本沒有任何 shots）',
+            message: `尺寸 ${size} 沒有可合併的分鏡（所有分鏡都被忽略，或劇本沒有任何 shots）`,
             outputUrl: null,
             mergedShotIds: [],
             skippedShotIds,
@@ -701,18 +755,22 @@ export function createResolvers(config, videoJobs = null) {
         let merged;
         let mergeWarning = null;
         if (config.useMock) {
-          merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
+          merged = await mergeVideos({
+            project, files: candidates.map((item) => item.filePath), config, sizeKey: size,
+          });
         } else {
           try {
-            merged = await mergeWithTool({ project, candidates, config });
+            merged = await mergeWithTool({ project, candidates, config, sizeKey: size });
           } catch (error) {
             mergeWarning = error.message;
             console.warn(`[merge] 工具合併失敗，改用內建 ffmpeg 合併：${error.message}`);
-            merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
+            merged = await mergeVideos({
+              project, files: candidates.map((item) => item.filePath), config, sizeKey: size,
+            });
           }
         }
 
-        const parts = [`已合併 ${candidates.length} 個分鏡`];
+        const parts = [`已合併 ${candidates.length} 個分鏡（${size}）`];
         if (skippedShotIds.length) parts.push(`跳過 ${skippedShotIds.length} 個`);
         parts.push(merged.fileName);
         if (merged.subtitle) parts.push(`字幕 ${merged.subtitle}`);

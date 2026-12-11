@@ -53,19 +53,34 @@ query Projects {
   }
 }
 
+# 可用的生成尺寸與目前啟用的清單（每個尺寸一套獨立輸出環境）
+query SizeProfiles {
+  sizeProfiles {
+    defaultSize
+    enabled
+    presets { key width height orientation isDefault enabled }
+  }
+}
+
+mutation SetEnabledSizes($sizes: [String!]!) {
+  setEnabledSizes(sizes: $sizes) { success enabled message }
+}
+
 mutation SetProjectFavorite($projectKey: ID!, $favorite: Boolean!) {
   setProjectFavorite(projectKey: $projectKey, favorite: $favorite) {
     success projectKey isFavorite message
   }
 }
 
-query Project($key: ID!) {
-  project(key: $key) {
+# size 決定看哪一套尺寸的影片；省略時用預設尺寸
+query Project($key: ID!, $size: String) {
+  project(key: $key, size: $size) {
     key
     data {
       references { id type prompt }
       shots { id prompt duration dialog ref_ids }
       metadata {
+        size
         updatedAt
         selectedRefs { targetId fileName url }
         selectedVideos { targetId fileName url }
@@ -74,8 +89,9 @@ query Project($key: ID!) {
       }
     }
     assets {
+      size
       refs { refId files urls selectedFile selectedUrl }
-      videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
+      videos { shotId size files urls selectedFile selectedUrl isIgnored isFlagged }
     }
   }
 }
@@ -92,38 +108,38 @@ mutation UpdateRawJson($projectKey: ID!, $content: String!) {
 }
 
 # 一次呼叫 workspace 工具生成全部參考圖（不帶 --id）
-mutation GenerateAllRefs($projectKey: ID!) {
-  generateAllRefs(projectKey: $projectKey) {
+mutation GenerateAllRefs($projectKey: ID!, $size: String) {
+  generateAllRefs(projectKey: $projectKey, size: $size) {
     success projectKey message generatedCount failedCount
     items { id fileName error }
   }
 }
 
 # 批次投稿分鏡（不等待生成），再查狀態
-mutation SubmitVideoBatch($projectKey: ID!) {
-  submitVideoBatch(projectKey: $projectKey) {
+mutation SubmitVideoBatch($projectKey: ID!, $size: String) {
+  submitVideoBatch(projectKey: $projectKey, size: $size) {
     success projectKey message submitted failed
     items { shotId promptId seed status error }
   }
 }
 
-mutation DownloadAllVideos($projectKey: ID!) {
-  downloadAllVideos(projectKey: $projectKey) {
+mutation DownloadAllVideos($projectKey: ID!, $size: String) {
+  downloadAllVideos(projectKey: $projectKey, size: $size) {
     success projectKey message downloaded pending failed
   }
 }
 
-query VideoBatchStatus($projectKey: ID!) {
-  videoBatchStatus(projectKey: $projectKey) {
-    projectKey readyCount pendingCount failedCount jobsUpdatedAt
+query VideoBatchStatus($projectKey: ID!, $size: String) {
+  videoBatchStatus(projectKey: $projectKey, size: $size) {
+    projectKey size readyCount pendingCount failedCount jobsUpdatedAt
     shots { shotId status promptId fileName error }
   }
 }
 
 query ProjectArtifacts($key: ID!) {
   projectArtifacts(projectKey: $key) {
-    videos { name url size updatedAt }
-    subtitles { name url size updatedAt }
+    videos { name url size resolution updatedAt }
+    subtitles { name url size resolution updatedAt }
   }
 }
 `;

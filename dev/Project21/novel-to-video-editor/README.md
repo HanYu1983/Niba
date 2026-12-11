@@ -64,7 +64,8 @@ npm test
     "video": {
       "mode": "r2v", "seed": 100, "seedStep": 1,
       "width": 416, "height": 736, "turbo": false, "force": true,
-      "submitTimeoutSec": 900, "downloadTimeoutSec": 3600, "downloadPollSec": 15
+      "submitTimeoutSec": 900, "downloadTimeoutSec": 3600, "downloadPollSec": 15,
+      "defaultSize": null, "flatSizeKey": "auto"
     },
     "durations": { "rate": 5, "minDuration": 2 }
   },
@@ -87,6 +88,8 @@ npm test
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
 | `generation.*` | 真實模式的生成參數（尺寸、seed、turbo、timeout、時長校正 rate）。 |
+| `generation.video.defaultSize` | 選填。預設生成尺寸（`<寬>x<高>`），省略時由 `width` / `height` 推算（預設 `416x736`）。 |
+| `generation.video.flatSizeKey` | 選填。哪個尺寸沿用舊的平鋪 `video/` 路徑：`"auto"`（預設，等於預設尺寸）、`null`（全部改用 `video/<寬>x<高>/`）、或指定某個尺寸。 |
 | `mock.*` | Mock 圖／影片尺寸。 |
 | `merge.*` | 內建合併的目標尺寸、fps 與工具合併逾時。 |
 
@@ -145,10 +148,16 @@ test_story9/
         ├── refs/
         │   └── ref_passerby_home/
         │       └── plate_00499_.png
-        ├── video/
+        ├── video/                            # 預設尺寸（flatSizeKey）沿用舊的平鋪路徑
         │   └── shot_01/
         │       └── shot_shot_01_00005_.mp4
-        └── final_20261207-150000-123.mp4
+        ├── video/736x416/                    # 其他尺寸各自一套獨立環境
+        │   ├── render_jobs.json
+        │   ├── download_report.json
+        │   └── shot_01/
+        │       └── shot_shot_01_00007_.mp4
+        ├── final_416x736_20261207-150000-123.mp4
+        └── final_416x736_20261207-150000-123.zh-Hant.srt
 ```
 
 對應 URL：
@@ -156,7 +165,8 @@ test_story9/
 ```text
 /assets/test_story9/output/claude_unit1/refs/ref_passerby_home/plate_00499_.png
 /assets/test_story9/output/claude_unit1/video/shot_01/shot_shot_01_00005_.mp4
-/assets/test_story9/output/claude_unit1/final_20261207-150000-123.mp4
+/assets/test_story9/output/claude_unit1/video/736x416/shot_01/shot_shot_01_00007_.mp4
+/assets/test_story9/output/claude_unit1/final_416x736_20261207-150000-123.mp4
 ```
 
 靜態服務只允許 `<子資料夾>/output/...`；劇本 JSON、`metadata.json` 不會被暴露，且有路徑穿越防護。
@@ -173,7 +183,8 @@ test_story9/
     "ref_hero": "plate_00001_.png"
   },
   "selectedVideos": {
-    "shot_01": "shot_00001_.mp4"
+    "shot_01@416x736": "shot_00001_.mp4",
+    "shot_01@736x416": "shot_00007_.mp4"
   },
   "ignoredVideos": ["shot_02"],
   "flaggedShots": ["shot_03"],
@@ -197,6 +208,7 @@ test_story9/
 - `name` 可留空：留空時左側大標與專案頁標題顯示 `key`，上傳標題改用檔名（不含 `.json`）。有名稱時，名稱就是左側大標、上傳 YouTube／TikTok 的標題。
 - `description` 上傳 YouTube 時自動帶入說明；TikTok 沒有獨立說明欄，只使用標題。
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
+- `selectedVideos` 的鍵是 **`<shotId>@<尺寸>`**（例如 `shot_01@736x416`），每個尺寸各自記錄選用版本，切換尺寸時不會互相蓋掉。舊資料的無尺寸鍵（`shot_01`）只在 `flatSizeKey` 指定的那個尺寸（預設是預設尺寸）被視為該尺寸的選用。
 - **版本清單順序固定**：參考圖／分鏡卡片上的版本 chips 一律照建立時間新→舊排列，點選版本只會加上「已選用」標記與切換預覽，**不會**把選中的檔案移到最前面，避免選完之後位置跳動。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
 - `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
@@ -212,14 +224,37 @@ test_story9/
 | 位置 | 內容 | 形式 |
 | --- | --- | --- |
 | 左 | `分鏡` / `參考圖` / `合併 · YouTube` / `Raw JSON` | 直接顯示（常按） |
+| 中 | `尺寸 416x736 ▾`：切換目前尺寸、勾選啟用尺寸 | 下拉選單 |
 | 中 | `校正時長`、`合併影片` | 直接顯示（常按） |
 | 右 | `專案 ▾`：重新載入、全部選用最新版 | 下拉選單 |
 | 右 | `工具 ▾`：GraphiQL | 下拉選單 |
 
 - `Raw JSON`、`合併 · YouTube` 已由分頁提供，工具列不再重複放捷徑。
 - 下拉選單可用**點擊**切換，滑鼠移入也會展開（觸控裝置只靠點擊）。面板緊貼按鈕、視覺間距由面板內距提供，滑鼠往下移進面板的過程不會中斷 hover。
-- 點選單外面或按 `Esc` 會收起；選了任一項目也會自動關閉。
+- 點選單外面或按 `Esc` 會收起；選了任一項目也會自動關閉。唯一的例外是尺寸選單裡的「啟用尺寸」核取方塊——點它不會收起面板，才能連續勾選多個尺寸。
 - 低頻動作不再各自佔一顆按鈕，避免標題列被擠成一團。
+
+### 生成尺寸（每個尺寸一套獨立環境）
+
+同一個劇本可以用多種解析度生成，**每個尺寸都是完全獨立的輸出環境**：自己的影片資料夾、自己的 `render_jobs.json`／`download_report.json`、自己的合併成品。切換尺寸時只會看到該尺寸的版本，合併也只會合併同尺寸的檔案。
+
+預設尺寸（`config.generation.video.defaultSize`，預設 `416x736`）**暫時沿用舊的平鋪路徑** `video/`，讓既有專案不必搬檔就能繼續運作；其他尺寸則落在 `video/<寬>x<高>/`。
+
+工具列的 `尺寸 ▾` 分成兩段：
+
+| 區塊 | 作用 | 存放位置 |
+| --- | --- | --- |
+| 目前尺寸（單選） | 決定生成、瀏覽版本、合併、成果物要看哪一套環境 | 瀏覽器 `localStorage` 的 `nve.size` |
+| 啟用尺寸（多選） | 決定下拉選單會列出哪些尺寸（預設只開預設尺寸） | `app-metadata.json` 的 `enabledSizes` |
+
+- 可選尺寸：`352x608`、`416x736`、`480x864`、`544x960`（直式）、`608x352`、`736x416`、`864x480`、`960x544`（橫式）。
+- 至少保留一個啟用尺寸；取消勾選目前尺寸時會自動退回第一個啟用尺寸。
+- 批次生成／下載進行中不能切換尺寸，避免輪詢到別的環境。
+- 後端只接受 16 的倍數、128–2048 的尺寸，所以之後要加新尺寸不一定要改程式碼（`src/sizes.mjs` 的 `SIZE_PRESETS` 只影響下拉選單列出的項目）。
+- 合併檔名會帶尺寸：`final_416x736_20261207-150000-123.mp4`（字幕同理 `.zh-Hant.srt`）。舊的 `final_<timestamp>.mp4` 沒有尺寸片段，視為預設尺寸。
+- 「合併 / YouTube」分頁的成果物清單只列**目前尺寸**的檔案。
+
+一次性搬移（把舊的平鋪 `video/` 搬到 `video/416x736/`）完成後，把 `config.json` 的 `generation.video.flatSizeKey` 設成 `null`，所有尺寸就統一在 `video/<寬>x<高>/` 底下。
 
 ### 專案名稱、搜尋與排序
 

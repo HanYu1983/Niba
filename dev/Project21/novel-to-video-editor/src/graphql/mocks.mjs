@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { resolveVideoDir } from '../config.mjs';
 import { runProcess } from '../lib/ffmpeg.mjs';
 import { ensureDir, formatStamp, uniqueFileName } from '../lib/fsUtils.mjs';
+import { normalizeSize } from '../sizes.mjs';
 
 function escapeXml(value) {
   return String(value)
@@ -84,15 +86,17 @@ export async function generateMockRefImage({ project, reference, config }) {
   return { fileName, filePath };
 }
 
-/** Mock 視頻：用 ffmpeg 產生一段帶靜音音軌的純色影片。 */
-export async function generateMockShotVideo({ project, shot, config }) {
-  const dir = path.join(project.videoDir, shot.id);
+/** Mock 視頻：用 ffmpeg 產生一段帶靜音音軌的純色影片（落在指定尺寸的資料夾）。 */
+export async function generateMockShotVideo({ project, shot, config, sizeKey }) {
+  const size = normalizeSize(sizeKey, config.generation.video.defaultSize);
+  const dir = path.join(resolveVideoDir(config, project, size.key), shot.id);
   await ensureDir(dir);
 
   const fileName = await uniqueFileName(dir, `mock_${formatStamp()}`, '.mp4');
   const filePath = path.join(dir, fileName);
-  const width = Math.max(64, Math.round(config.mock.videoWidth));
-  const height = Math.max(64, Math.round(config.mock.videoHeight));
+  // Mock 也照請求尺寸輸出，方便驗證「每個尺寸一套環境」的隔離是否正確。
+  const width = Math.max(64, Math.round(size.width || config.mock.videoWidth));
+  const height = Math.max(64, Math.round(size.height || config.mock.videoHeight));
   const duration = Math.min(60, Math.max(1, Math.round(shot.duration) || 1));
   const hue = hashString(shot.id) % 360;
   const color = `0x${Math.floor((hue / 360) * 0xffffff).toString(16).padStart(6, '0').slice(0, 6)}`;

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { concatFileLine, runProcess } from '../lib/ffmpeg.mjs';
 import { ensureDir, formatStamp, pathExists, uniqueFileName } from '../lib/fsUtils.mjs';
+import { finalBaseName, normalizeSize } from '../sizes.mjs';
 
 const FFMPEG_TIMEOUT_MS = 60 * 60 * 1000;
 
@@ -34,9 +35,9 @@ async function runConcat(config, listPath, outputPath, extraArgs) {
   ], { timeoutMs: FFMPEG_TIMEOUT_MS });
 }
 
-async function runFilterConcat(config, files, outputPath, withAudio) {
-  const width = Math.max(64, Math.round(config.merge.width));
-  const height = Math.max(64, Math.round(config.merge.height));
+async function runFilterConcat(config, files, outputPath, withAudio, size = null) {
+  const width = Math.max(64, Math.round(size?.width || config.merge.width));
+  const height = Math.max(64, Math.round(size?.height || config.merge.height));
   const fps = Math.max(1, Math.round(config.merge.fps));
 
   const args = ['-y', '-hide_banner', '-loglevel', 'error'];
@@ -76,7 +77,7 @@ async function runFilterConcat(config, files, outputPath, withAudio) {
  * 依序合併多段影片。先嘗試無損 concat（快），失敗再重新編碼，
  * 最後才用 scale/pad 的 filter_complex 處理解析度不一致的素材。
  */
-export async function mergeProjectVideos({ project, files, config }) {
+export async function mergeProjectVideos({ project, files, config, sizeKey }) {
   if (!Array.isArray(files) || files.length === 0) {
     throw new Error('沒有可合併的影片');
   }
@@ -84,8 +85,9 @@ export async function mergeProjectVideos({ project, files, config }) {
     if (!(await pathExists(filePath))) throw new Error(`找不到影片：${filePath}`);
   }
 
+  const size = normalizeSize(sizeKey, config.generation.video.defaultSize);
   await ensureDir(project.outputDir);
-  const fileName = await uniqueFileName(project.outputDir, `final_${formatStamp()}`, '.mp4');
+  const fileName = await uniqueFileName(project.outputDir, `${finalBaseName(size.key)}_${formatStamp()}`, '.mp4');
   const outputPath = path.join(project.outputDir, fileName);
   const listPath = path.join(project.outputDir, `.concat_${Date.now()}_${process.pid}.txt`);
   await fs.writeFile(listPath, `${files.map(concatFileLine).join('\n')}\n`, 'utf8');
@@ -109,7 +111,7 @@ export async function mergeProjectVideos({ project, files, config }) {
         const audioFlags = await Promise.all(files.map((filePath) => probeHasAudio(config, filePath)));
         const withAudio = audioFlags.every(Boolean);
         try {
-          await runFilterConcat(config, files, outputPath, withAudio);
+          await runFilterConcat(config, files, outputPath, withAudio, size);
         } catch (thirdError) {
           failures.push(`濾鏡合併失敗：${thirdError.message}`);
           await fs.rm(outputPath, { force: true });
@@ -121,5 +123,5 @@ export async function mergeProjectVideos({ project, files, config }) {
     await fs.rm(listPath, { force: true });
   }
 
-  return { fileName, filePath: outputPath };
+  return { fileName, filePath: outputPath, size: size.key };
 }
