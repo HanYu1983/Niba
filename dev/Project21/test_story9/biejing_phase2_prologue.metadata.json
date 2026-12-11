@@ -1,11 +1,19 @@
 {
   "projectKey": "test_story9/biejing_phase2_prologue.json",
-  "updatedAt": "2026-12-09T05:30:09.756Z",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-11T03:21:06.658Z",
   "selectedRefs": {},
   "selectedVideos": {
     "SC00_S06": "_SC00_S06_00006_.mp4"
   },
   "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false
+  },
   "youtube": {
     "title": "序章：一張臉，兩段人生",
     "description": "",

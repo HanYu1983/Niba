@@ -41,7 +41,7 @@
     },
     {
       "id": "SC09_S03",
-      "prompt": "Over-the-shoulder medium close-up past the palace maid toward the seated bride and her reflection in the candlelit bronze mirror, strong 1:8 warm red candlelight illuminating their faces against deep bridal chamber shadows. First, the maid replies stiffly in a formal, evasive low female voice: \"郡主就是郡主。\" Then the seated bride keeps her eyes fixed on the reflection and presses calmly in her clear, steady female voice: \"我問的是——像不像我。\" Audio: two female voices in tight exchange over quiet candle crackle, no music. No subtitles, no captions.",
+      "prompt": "Over-the-shoulder medium close-up past the palace maid (standing in the foreground with her back mostly turned to the camera) toward the seated bride and her reflection in the candlelit bronze mirror, strong 1:8 warm red candlelight illuminating their faces against deep bridal chamber shadows. First, while the seated bride remains completely silent with her lips firmly closed, the palace maid in the foreground speaks stiffly in a formal, evasive low female voice: \"郡主就是郡主。\" Immediately after, the maid falls silent, and the seated bride keeps her eyes fixed on the reflection, moving her lips as she speaks calmly in her clear, steady female voice: \"我問的是——像不像我。\" Audio: distinct two-person dialogue between the palace maid (first line) and the seated bride (second line) in tight exchange over quiet candle crackle, no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "郡主就是郡主。\n我問的是——像不像我。",
       "ref_ids": [
@@ -122,7 +122,8 @@
       "duration": 7,
       "dialog": "……本座會說。但本座猜，她更想聽另一句。",
       "ref_ids": [
-        "ref_cat_bridal_chamber"
+        "ref_cat_bridal_chamber",
+        "ref_anian_bridal_veiled"
       ]
     },
     {
