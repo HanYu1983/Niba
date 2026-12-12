@@ -1,30 +1,30 @@
 {
   "projectKey": "test_story9/radio_hunter_phase2_scene5.json",
-  "name": "",
-  "description": "",
-  "updatedAt": "2026-12-11T11:51:30.559Z",
+  "name": "電波獵人的荒原 第五章：【獵】絕望的最後一擊",
+  "description": "妡兒的視角：崩潰的布景\n辦公室的冷氣似乎開到了最強，我抱著雙臂，聽著耳機裡傳來梁先生接通後的呼吸聲。這是我計算好的時刻——週五晚上九點，人最疲憊、最感性，也最渴望救贖他人的時刻。\n\n我讓聲音帶著極致的壓抑，那種想哭卻強忍著的破碎感。",
+  "updatedAt": "2026-12-12T02:54:38.794Z",
   "selectedRefs": {
     "ref_mr_liang": "plate_00002_.png"
   },
-  "selectedVideos": {
-    "SC05_S04": "_SC05_S04_00003_.mp4"
-  },
-  "ignoredVideos": [],
+  "selectedVideos": {},
+  "ignoredVideos": [
+    "SC05_S12"
+  ],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true
+    "width": 480,
+    "height": 864,
+    "turbo": false
   },
   "links": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
+    "title": "電波獵人的荒原 第五章：【獵】—— 絕望的最後一擊",
+    "description": "妡兒的視角：崩潰的布景\n辦公室的冷氣似乎開到了最強，我抱著雙臂，聽著耳機裡傳來梁先生接通後的呼吸聲。這是我計算好的時刻——週五晚上九點，人最疲憊、最感性，也最渴望救贖他人的時刻。\n\n我讓聲音帶著極致的壓抑，那種想哭卻強忍著的破碎感。",
+    "playlist": "電波獵人的荒原",
     "privacy": "public"
   },
   "tiktok": {
-    "title": "",
+    "title": "電波獵人的荒原 第五章：【獵】—— 絕望的最後一擊",
     "privacy": "SELF_ONLY",
     "disableComment": false,
     "disableDuet": false,
