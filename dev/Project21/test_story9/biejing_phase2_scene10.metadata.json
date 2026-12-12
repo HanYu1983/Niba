@@ -2,10 +2,31 @@
   "projectKey": "test_story9/biejing_phase2_scene10.json",
   "name": "別境 雙生換命 第十章：一紗之隔",
   "description": "深夜的喜房內外，垂落著一道半透明的紗幕，將世界隔成兩端。\n\n阿念在紗幕裡側，雙手貼在薄紗上，仰頭望著外面；沈昭寧站在紗外，重新穿回那身十二斤重的紅金禮服與貓耳金冠，微微側著臉微笑。屋內的燭光將她頭戴貓耳冠的影子清晰地投射在紗幕上，影子抬手輕點唇邊；右側的小燈籠裡，映著兩個並肩而立的女子剪影。波斯貓大人坐在紗幕下沿的地板上，仰頭看著這對隔紗相望的姐妹。",
-  "updatedAt": "2026-12-09T13:13:29.004Z",
-  "selectedRefs": {},
+  "updatedAt": "2026-12-11T08:42:24.733Z",
+  "selectedRefs": {
+    "ref_anian_gauze_dark": "plate_00693_.png",
+    "ref_anian_gauze_inside": "plate_00683_.png",
+    "ref_zhaoning_gauze_outside": "plate_00690_.png"
+  },
   "selectedVideos": {},
   "ignoredVideos": [],
+  "flaggedShots": [
+    "SC10_S03",
+    "SC10_S07",
+    "SC10_S06",
+    "SC10_S08b",
+    "SC10_S09",
+    "SC10_S13",
+    "SC10_S10b",
+    "SC10_S11",
+    "SC10_S02"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true
+  },
+  "links": [],
   "youtube": {
     "title": "",
     "description": "",

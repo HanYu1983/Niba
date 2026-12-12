@@ -1,9 +1,18 @@
 {
   "projectKey": "test_story9/claude_unit1.json",
-  "updatedAt": "2026-12-09T05:57:49.618Z",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-12T14:24:57.432Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true
+  },
+  "links": [],
   "youtube": {
     "title": "",
     "description": "",

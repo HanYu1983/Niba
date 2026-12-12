@@ -1,0 +1,37 @@
+{
+  "projectKey": "default_story/new_story.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-11T09:20:30.218Z",
+  "selectedRefs": {
+    "ref_anian_veil": "plate_00700_.png",
+    "ref_cat_veil": "plate_00701_.png"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "S03",
+    "S10",
+    "S12",
+    "S07"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "projectKey": "test_story9/radio_hunter_phase2_scene7.json",
+  "name": "電波獵人的荒原 第七章：【結】荒原上的回聲",
+  "description": "妡兒的視角：深夜的賭徒\n凌晨三點，辦公室的燈光被系統自動切掉了一半，像是一座半塌的廢墟。我癱坐在轉椅上，看著梁先生最後那句「每一句晚安，妳都在筆記本上算好了價格？」，心口像被重物碾過。",
+  "updatedAt": "2026-12-12T19:06:39.643Z",
+  "selectedRefs": {
+    "ref_mr_liang_living_room_window": "plate_00002_.png",
+    "ref_xin_er_half_dark_office": "plate_00709_.png"
+  },
+  "selectedVideos": {
+    "shot_7_15": "_shot_7_15_00003_.mp4",
+    "shot_7_14": "_shot_7_14_00002_.mp4"
+  },
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false
+  },
+  "links": [],
+  "youtube": {
+    "title": "電波獵人的荒原 第七章：【結】荒原上的回聲",
+    "description": "妡兒的視角：深夜的賭徒\n凌晨三點，辦公室的燈光被系統自動切掉了一半，像是一座半塌的廢墟。我癱坐在轉椅上，看著梁先生最後那句「每一句晚安，妳都在筆記本上算好了價格？」，心口像被重物碾過。",
+    "playlist": "電波獵人的荒原",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

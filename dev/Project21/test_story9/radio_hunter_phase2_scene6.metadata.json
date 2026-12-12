@@ -1,0 +1,35 @@
+{
+  "projectKey": "test_story9/radio_hunter_phase2_scene6.json",
+  "name": "電波獵人的荒原 第六章：【裂】真相的極點",
+  "description": "妡兒的視角：慶功宴與空的信號\n耳機裡不再有梁先生的哭聲或安慰，只剩下系統提示「入帳成功」的清脆音效。我靠在椅背上，看著螢幕上跳出的業績達標彩帶，內心卻異常冷靜。",
+  "updatedAt": "2026-12-12T14:06:40.528Z",
+  "selectedRefs": {
+    "ref_mr_liang_living_room": "plate_00002_.png"
+  },
+  "selectedVideos": {
+    "shot_6_14": "_shot_6_14_00002_.mp4",
+    "shot_6_15": "_shot_6_15_00003_.mp4",
+    "shot_6_19": "_shot_6_19_00003_.mp4"
+  },
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false
+  },
+  "links": [],
+  "youtube": {
+    "title": "電波獵人的荒原 第六章：【裂】真相的極點",
+    "description": "妡兒的視角：慶功宴與空的信號\n耳機裡不再有梁先生的哭聲或安慰，只剩下系統提示「入帳成功」的清脆音效。我靠在椅背上，看著螢幕上跳出的業績達標彩帶，內心卻異常冷靜。",
+    "playlist": "電波獵人的荒原",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "電波獵人的荒原 第六章：【裂】真相的極點",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

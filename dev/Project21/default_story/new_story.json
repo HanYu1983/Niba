@@ -1,0 +1,161 @@
+{
+  "references": [
+    {
+      "id": "ref_zhaoning_veil",
+      "type": "character_with_env",
+      "prompt": "Front-facing upper-body portrait of a composed young East Asian woman with pale features, looking straight into the camera. She wears a heavy twelve-jin red, black, and gold phoenix-and-peony ceremonial court robe and a tall twin-peaked gold hairpin crown. Plain solid neutral grey background, no veil, no props, no environment. Even soft studio lighting, realistic, high detail, cinematic Chinese period drama costume."
+    },
+    {
+      "id": "ref_anian_veil",
+      "type": "character_with_env",
+      "prompt": "Front-facing upper-body portrait of a young East Asian woman with softer, gentler, more fragile features and large soft eyes, looking straight into the camera. She wears a plain soft red silk inner robe with no gold embroidery, and her dark hair is loosely pinned with no crown and no jewelry. Plain solid neutral grey background, no veil, no props, no environment. Even soft studio lighting, realistic, high detail, cinematic Chinese period drama costume."
+    },
+    {
+      "id": "ref_cat_veil",
+      "type": "character_with_env",
+      "prompt": "Front-facing chest-up portrait of a fluffy cream-white Persian cat with a flat regal face and amber eyes, sitting upright and looking straight into the camera, with a tiny golden bell on its collar. Plain solid neutral grey background, no veil, no props, no environment. Even soft studio lighting, realistic, high detail."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "prompt": "Wide establishing shot. Setting: deep rainy night at the doorway of a bridal chamber. A sheer translucent white gauze veil hangs from ceiling to floor and divides the frame into an INNER side (dim warm amber chamber, red wedding carpet) and an OUTER side (cold midnight-blue open veranda, rain falling, paper lanterns glowing at the right edge). On the INNER side, the uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) stands close to the gauze, looking up. On the OUTER side, the crowned woman (heavy red, black and gold phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) turns her face slightly and smiles. Warm candlelight behind her throws her shadow onto the gauze: the twin peaks of her crown read as cat ears in the shadow, and one hand is raised to her lips. The cream-white Persian cat with a golden bell collar sits on the floor below the veil. At the right edge, lantern light casts the silhouettes of two people standing shoulder to shoulder, watching the shadow. The crowned woman whispers very softly, off-screen from outside the veil, in a low, calm, intimate female voice, a half-breath murmur, saying in Chinese: \"把燈吹了。他們在看影子。\" Ambient rain and soft wind. No subtitles, no on-screen text.",
+      "duration": 6,
+      "dialog": "把燈吹了。他們在看影子。",
+      "ref_ids": [
+        "ref_zhaoning_veil",
+        "ref_anian_veil",
+        "ref_cat_veil"
+      ]
+    },
+    {
+      "id": "S02",
+      "prompt": "Setting: a bridal chamber doorway at night, a sheer translucent white gauze veil hanging between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda lit by faint candlelight (outer side). Extreme close-up of the palm of the uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown, inside the veil) pressed flat against the gauze, her teary face blurred behind it. She calls out softly in a trembling, tender young female voice, saying in Chinese: \"姊姊。\" Cut to the face of the crowned woman (red, black and gold phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) on the OUTER side of the veil, eyes lowered, a slight tremor in her expression, as if hearing the word for the first time. She replies in a low, shaken female voice with a pause before the words, saying in Chinese: \"……再叫一次。\" Soft rain ambience. No subtitles, no on-screen text.",
+      "duration": 6,
+      "dialog": "姊姊。……再叫一次。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S03",
+      "prompt": "APPEARANCE LOCK (keep identical in every frame, never swap or blend the two women): Woman A = on the OUTER side of the veil, pale composed features, hair under a TALL TWIN-PEAKED GOLD HAIRPIN CROWN, wearing a HEAVY RED, BLACK AND GOLD PHOENIX-AND-PEONY COURT ROBE. Woman B = on the INNER side of the veil, softer and more fragile face, large tearful eyes, hair LOOSELY PINNED with no crown and no jewelry, wearing a plain soft RED SILK inner robe. Only these two women appear. Setting: close-up of a sheer translucent white gauze veil in a bridal chamber doorway on a deep rainy night; warm candlelight glows yellow through the gauze; the inner side is a dim chamber with a red carpet, the outer side is a cold blue rainy veranda. Exactly two hands touch the gauze, one from each side, palm to palm and aligned exactly: Woman B's small hand in a plain soft red silk sleeve from the inner side, Woman A's hand in a heavy black-and-gold embroidered robe cuff from the outer side. Woman B (loosely pinned hair, red silk inner robe, no crown), choked with tears, calls out again in a sobbing, heartfelt young female voice, her lips moving, saying in Chinese: \"姊姊。\" Then Woman A (tall twin-peaked gold crown, phoenix-and-peony court robe, outer side of the veil), with a gentle, moved expression, replies in a warm, low, tender female voice, her lips moving, saying in Chinese: \"嗯。我在。\" Only the speaking woman's lips move at any time. Rain murmurs outside. No subtitles, no on-screen text.",
+      "duration": 6,
+      "dialog": "姊姊。嗯。我在。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S04",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil hanging floor to ceiling, dim warm red-carpeted chamber on the inner side, cold blue rainy veranda with faint candlelight and lanterns on the outer side. Medium two-shot through the gauze: the uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) inside looks up at the veil, frightened, whispering in a thin, anxious young female voice, saying in Chinese: \"他們說，今晚會有人來殺郡主。\" The crowned woman (heavy red, black and gold phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) outside stands upright, her silhouette sharp on the gauze, answering in a calm, low, steady female voice, her eyes cold and resolved, saying in Chinese: \"我知道。所以今晚，郡主不在這間房裡。\" Rain in the background. No subtitles, no on-screen text.",
+      "duration": 9,
+      "dialog": "他們說，今晚會有人來殺郡主。我知道。所以今晚，郡主不在這間房裡。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S05",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side). The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) behind the gauze asks quietly in a trembling young female voice, saying in Chinese: \"那這間房裡是誰？\" Cut to the face of the crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown), close-up through the veil from the outer side. Her features turn fierce and domineering. She answers in a low, killing-intent female voice, slow and cold, each word weighted, saying in Chinese: \"是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。\" Her shadow on the gauze straightens, the crown's twin peaks sharp like cat ears. The candle flame flickers. Rain outside. No subtitles, no on-screen text.",
+      "duration": 10,
+      "dialog": "那這間房裡是誰？是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S06",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side). The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) asks in a small, anxious young female voice, her fingers sliding on the gauze, saying in Chinese: \"那你呢？你在哪裡？\" The crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) lays her hand against the outer face of the veil, directly opposite the other woman's hand. Close-up on the aligned palms, exactly two hands in total. The crowned woman replies in a soft, steady, tender female voice, saying in Chinese: \"我在這裡。隔著一層布，我什麼都看得見。\" Warm light bleeding through the veil, faint rain. No subtitles, no on-screen text.",
+      "duration": 9,
+      "dialog": "那你呢？你在哪裡？我在這裡。隔著一層布，我什麼都看得見。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S07",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side). The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown), eyes wet, pleads in a trembling young female voice, her forehead near the gauze, saying in Chinese: \"為什麼不進來？\" The crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) outside explains in a low, quiet, calm female voice, a faint pained smile at the corner of her mouth, saying in Chinese: \"因為我進去了，他們就知道裡面有兩個。\" Her crown's silhouette on the gauze stays still. Rain ambience. No subtitles, no on-screen text.",
+      "duration": 8,
+      "dialog": "為什麼不進來？因為我進去了，他們就知道裡面有兩個。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S08",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side). Close-up of the face of the crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) on the OUTER side of the veil, stern and commanding, eyes locked on the silhouette behind the gauze. She instructs in a stern, low, firm female voice, slow and deliberate, each phrase clearly separated, saying in Chinese: \"阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。\" Cut to the hand of the uncrowned woman (soft red silk sleeve, loosely pinned dark hair, no crown) clenching on the gauze from the INNER side, her head nodding slightly. Rain. No subtitles, no on-screen text.",
+      "duration": 8,
+      "dialog": "阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。",
+      "ref_ids": [
+        "ref_zhaoning_veil",
+        "ref_anian_veil"
+      ]
+    },
+    {
+      "id": "S09",
+      "prompt": "Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side). The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown), trembling, asks in a shaky young female voice, saying in Chinese: \"要是你輸了呢？\" The crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) outside laughs lightly and answers in a confident, low, easy female voice, a proud smile on her face, saying in Chinese: \"我從十四歲開始，就沒有輸過。\" Her shadow stays upright on the gauze, the gold crown gleaming. Rain ambience. No subtitles, no on-screen text.",
+      "duration": 7,
+      "dialog": "要是你輸了呢？我從十四歲開始，就沒有輸過。",
+      "ref_ids": [
+        "ref_anian_veil",
+        "ref_zhaoning_veil"
+      ]
+    },
+    {
+      "id": "S10",
+      "prompt": "Climax. Setting: bridal chamber doorway on a rainy night, a sheer translucent white gauze veil between the dim warm red-carpeted chamber (inner side) and the cold blue rainy veranda (outer side); faint light flickers, rain murmurs. The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown, inside the veil) pierces through the bravado, asking in a direct, quivering young female voice, saying in Chinese: \"那你為什麼在發抖？\" Extreme close-up on the gauze: exactly ONE hand of the crowned woman (heavy black-and-gold embroidered robe cuff, outer side) pressed flat on the gauze, five fingers only, fingertips visibly trembling. Directly opposite it, exactly ONE hand of the uncrowned woman (plain soft red silk sleeve, inner side) pressed on the same spot, palm to palm. Strictly two hands in total in the frame, one per person, anatomically correct, no extra hands, no extra arms, no extra fingers. The crowned woman's other hand rests on the sabre at her hip, out of frame. Cut to the face of the crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) outside the veil: her smile fades and she lowers her eyes. She speaks in a low, heavy, tragic female voice, with a long pause before the words, voice cracking at the end, her lips moving, saying in Chinese: \"……因為這是最後一局。輸了，就沒有人替我站在這裡了。\" No subtitles, no on-screen text.",
+      "duration": 10,
+      "dialog": "那你為什麼在發抖？……因為這是最後一局。輸了，就沒有人替我站在這裡了。",
+      "ref_ids": [
+        "ref_zhaoning_veil",
+        "ref_anian_veil"
+      ]
+    },
+    {
+      "id": "S11",
+      "prompt": "Setting: bridal chamber doorway, rainy night, a sheer translucent white gauze veil hanging floor to ceiling. The candle is blown out; the frame drops into near darkness, with only brief blue-white lightning flashes. Silhouettes clash on the gauze. Sound-led action: a sabre scrapes from its sheath, a sharp short ring of a bell from the cream-white Persian cat with a golden bell collar sitting under the veil, a heavy body thuds to the floor, heavy rain. The crowned woman (phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) on the outer side draws her blade, her eyes deadly and cold like a killing god. Blood droplets splash along the lower hem of the veil. Far away, off-screen in the rain, a hoarse, panicked middle-aged male guard shouts in Chinese: \"有刺客！\" No subtitles, no on-screen text.",
+      "duration": 8,
+      "dialog": "有刺客！",
+      "ref_ids": [
+        "ref_zhaoning_veil",
+        "ref_cat_veil"
+      ]
+    },
+    {
+      "id": "S12",
+      "prompt": "BACKGROUND / POSITION LOCK: the entire shot takes place INSIDE the bridal chamber, on the INNER side of a sheer translucent white gauze veil. The camera stays inside the chamber behind the veil, looking at the woman from the inner side; the gauze hangs between her and the fight, and the outer side is only seen as blurred shapes through the gauze. Interior: dim bridal chamber, red wedding carpet on the floor, faint warm glow of dying candle smoke, no lit candles, dark blue rain-night light and lightning flashes coming through the gauze. The uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) is the only person on the inner side; she stands/kneels close to the veil, shaking, her hands rising toward the gauze and then forcing themselves back, never touching the edge of the veil to lift it and never going through to the outer side. She cries out in a panicked, broken young female voice, first a questioning cry then a terrified scream, her lips moving, saying in Chinese: \"姊姊？姊姊！\" Beyond the gauze, only blurred dark silhouettes fighting, with muffled thuds and clashing metal. Heavy rain outside. No other character appears in the inner space. No subtitles, no on-screen text.",
+      "duration": 5,
+      "dialog": "姊姊？姊姊！",
+      "ref_ids": [
+        "ref_anian_veil"
+      ]
+    },
+    {
+      "id": "S13",
+      "prompt": "Setting: bridal chamber doorway in a dark rainy night, a sheer translucent white gauze veil hanging floor to ceiling, red wedding carpet on the inner side, blue lightning flashes. Close-up of the solemn amber eyes of the cream-white Persian cat with a golden bell collar under the veil hem, then the uncrowned woman (soft red silk inner robe, loosely pinned dark hair, no crown) kneeling on the INNER side behind the gauze, forehead pressed to the veil, hands gripping the red carpet, sobbing. The cat's inner voice (internal monologue, slightly reverberant, not lip-synced): a deep, composed, aristocratic male voice with weary dignity, low and gravelly, stern, saying in Chinese: \"別喊。她說過，不要出聲。\" Flashes of lightning, the sound of rain and muffled fighting. No subtitles, no on-screen text.",
+      "duration": 5,
+      "dialog": "別喊。她說過，不要出聲。",
+      "ref_ids": [
+        "ref_cat_veil",
+        "ref_anian_veil"
+      ]
+    },
+    {
+      "id": "S14",
+      "prompt": "Setting: bridal chamber doorway in a dark rainy night, a sheer translucent white gauze veil hanging floor to ceiling, blue lightning flashes, rain fading. Wide shot from the outer side: the crowned woman (heavy red, black and gold phoenix-and-peony court robe, tall twin-peaked gold hairpin crown) stands in front of the veil, bleeding from a sabre wound on her shoulder, blade still in hand, shielding the veil. Blood seeps into the lower hem of the gauze. Close-up of the cream-white Persian cat with a golden bell collar staring at the blood with pained, solemn eyes. The cat's inner voice (internal monologue, slightly reverberant, not lip-synced): a deep, composed, aristocratic male voice with weary dignity, low and gravelly, trailing into a heavy pause before the final line, saying in Chinese: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" No subtitles, no on-screen text.",
+      "duration": 8,
+      "dialog": "她擋住了。本座看見了。……本座不喜歡看見這個。",
+      "ref_ids": [
+        "ref_zhaoning_veil",
+        "ref_cat_veil"
+      ]
+    }
+  ]
+}
