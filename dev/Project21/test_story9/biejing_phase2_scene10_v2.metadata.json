@@ -2,11 +2,15 @@
   "projectKey": "test_story9/biejing_phase2_scene10_v2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-12T20:18:19.236Z",
+  "updatedAt": "2026-12-12T20:40:09.172Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [],
+  "flaggedShots": [
+    "shot_12",
+    "shot_09",
+    "shot_05"
+  ],
   "generation": {
     "width": 352,
     "height": 608,
