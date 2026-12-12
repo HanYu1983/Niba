@@ -1,0 +1,205 @@
+{
+  "references": [
+    {
+      "id": "ref_xin_er_office_night",
+      "type": "character_with_env",
+      "prompt": "a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face, wearing a fitted cream-colored blouse and delicate silver earrings, sitting in a dimly lit modern telemarketing office cubicle late at night with a glowing computer monitor and dark glass window behind her"
+    },
+    {
+      "id": "ref_mr_liang_living_room",
+      "type": "character_with_env",
+      "prompt": "a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure, wearing a crisp dark navy dress shirt with the top collar button undone and silver-rimmed glasses, sitting in a dark upscale living room at night illuminated by cool moonlight through the window and the cold glow of a laptop screen"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_6_1",
+      "prompt": "Medium shot inside a dimly lit telemarketing office cubicle late at night with no subtitles, showing a young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings while leaning back in her chair as celebratory target-met confetti pops up on her glowing computer monitor, opening a dark red notebook and heavily drawing a checkmark over a name while her hand visibly trembles, accompanied by a crisp digital payment-received chime, quiet late-night office white noise, and the faint hum of air conditioning.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_2",
+      "prompt": "Continuing directly from the previous shot of the trembling hand on the dark red notebook with no subtitles, the camera pushes in slowly to a close-up on the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings while staring calmly at the glowing confetti on her monitor, accompanied by quiet late-night office white noise, her lips motionless as she thinks internally in a cool, hollow analytical female voice: 「情緒勒索的藥效通常只有四小時。等到他睡了一覺，或者跟朋友聊起這件事，他就會開始懷疑。」",
+      "duration": 9,
+      "dialog": "情緒勒索的藥效通常只有四小時。等到他睡了一覺，或者跟朋友聊起這件事，他就會開始懷疑。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_3",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera frames a medium close-up of the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings as she slowly pulls off her headset with one hand to set it quietly on the desk, then gently closes the dark red notebook shut with her other hand while turning her gaze away from the monitor toward her faint reflection in the dark glass window, her mouth firmly closed, accompanied by the low hum of office air conditioning, her voiceover sounding internally in a detached, calculating female voice: 「所以我現在不能熱情，不能讓他覺得我因為拿到單而興奮。」",
+      "duration": 6,
+      "dialog": "所以我現在不能熱情，不能讓他覺得我因為拿到單而興奮。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_4",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera shifts to a side-profile close-up of the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings resting her fingers lightly on the dark red notebook, accompanied by faint office white noise, her lips motionless as she thinks internally in a quiet, measured female voice: 「我要繼續演那個「劫後餘生」的脆弱角色，然後慢慢退場。這叫「術後隔離」。」",
+      "duration": 8,
+      "dialog": "我要繼續演那個「劫後餘生」的脆弱角色，然後慢慢退場。這叫「術後隔離」。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_5",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera tilts down to an extreme close-up of the woman's trembling hand resting on the dark red notebook before panning up to her vacant eyes, showing the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse, accompanied by quiet midnight room tone, her lips motionless as she thinks internally in a numb, empty female voice: 「但我發現自己的手在抖。不是因為愧疚，而是因為那種「獵殺完成」後的虛無感。」",
+      "duration": 8,
+      "dialog": "但我發現自己的手在抖。不是因為愧疚，而是因為那種「獵殺完成」後的虛無感。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_6",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera slowly pulls back to a medium shot of the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings as she pushes her swivel chair back slightly, clicks the mouse to minimize the celebratory confetti window leaving only cold rows of sales numbers on the monitor, and wraps her arms loosely around herself while turning toward the dark empty office window, accompanied by a soft mouse click and low office white noise, her voiceover sounding internally in a weary, hollow female voice: 「這三個月，我說了幾千句晚安，現在這一切都要變成一堆冰冷的數據了。」",
+      "duration": 7,
+      "dialog": "這三個月，我說了幾千句晚安，現在這一切都要變成一堆冰冷的數據了。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_7",
+      "prompt": "Cutting to three hours later inside a dark upscale living room at night with no subtitles, moonlight streams through the window and glints coldly off a silver fountain pen resting untouched on the wooden table; the camera tracks into a medium shot of a mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt with the top collar button undone and silver-rimmed glasses while typing her company name on a laptop and reading the internal policy page, his throat subtly swallowing and brows tightly furrowed in quiet disgust, accompanied by soft keyboard clicks and quiet late-night room tone white noise.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_8",
+      "prompt": "Continuing directly from the previous shot in the dark living room with no subtitles, framed from a three-quarter side angle in deep shadow, the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt with the top collar button undone slowly closes the laptop lid with one hand, leans back into the darkness, removes his silver-rimmed glasses, and rubs his temples silently with his eyes shut and lips tightly sealed, accompanied by the soft click of the closing laptop and quiet midnight room tone, his voiceover sounding internally in a bitter, self-deprecating deep male voice: 「我輸了。不是輸給了她的業績，是輸給了自己的虛榮心。我竟然真的以為自己是她的救世主。」",
+      "duration": 9,
+      "dialog": "我輸了。不是輸給了她的業績，是輸給了自己的虛榮心。我竟然真的以為自己是她的救世主。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_9",
+      "prompt": "Continuing directly from the previous shot with no subtitles, an over-the-shoulder close-up from behind the mature East Asian man in his late 30s with neatly combed short black hair and a crisp dark navy dress shirt focuses down on his glowing smartphone held in his hands, showing the chat window with her final thank-you message as his thumb rests motionless beside the screen and his fingers slowly tighten around the edges of the phone without typing, accompanied by quiet night room tone, his voiceover sounding internally in a cold, self-mocking deep male voice: 「我看著對話框裡她傳來的最後一聲「謝謝」，覺得那兩個字像是在嘲笑我的愚蠢。」",
+      "duration": 8,
+      "dialog": "我看著對話框裡她傳來的最後一聲「謝謝」，覺得那兩個字像是在嘲笑我的愚蠢。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_10",
+      "prompt": "Continuing directly from the previous shot with no subtitles, a tight close-up shows the man's thumb hovering motionless over the top menu of the chat window for two seconds before pulling back and locking the screen with a quiet click, then the camera pans smoothly up to his silent, unmoving reflection in the dark living room window glass bathed in cool moonlight, showing the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, and composed facial structure with his lips sealed in stillness, accompanied by deep midnight silence, his voiceover sounding internally in a quiet, fractured deep male voice: 「我沒封鎖她，我只是看著那個頭像，心裡有一塊地方徹底裂開了。」",
+      "duration": 7,
+      "dialog": "我沒封鎖她，我只是看著那個頭像，心裡有一塊地方徹底裂開了。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_11",
+      "prompt": "Continuing directly from the previous shot at two in the morning with no subtitles, the camera orbits slightly to a close-up of the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt with the top collar button undone and silver-rimmed glasses as he types calmly on his phone and taps send, accompanied by soft screen tapping and midnight room tone, his voiceover sounding in a calm yet razor-cold deep male voice: 「妡兒，剛才我去查了妳們公司的規章。其實，根本沒有補價差這回事，對吧？」",
+      "duration": 8,
+      "dialog": "妡兒，剛才我去查了妳們公司的規章。其實，根本沒有補價差這回事，對吧？",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_12",
+      "prompt": "Cutting to the dimly lit telemarketing cubicle with no subtitles, the camera pushes in quickly to a close-up of the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings while freezing for half a beat as she stares at her phone screen, then typing frantically with trembling fingers, accompanied by rapid screen clicks and quiet office white noise, her voiceover sounding in a strained, panicked pleading female voice: 「梁大哥……你竟然去查我？你還是不相信我嗎？我真的為了這件事焦慮到想跳樓……」",
+      "duration": 8,
+      "dialog": "梁大哥……你竟然去查我？你還是不相信我嗎？我真的為了這件事焦慮到想跳樓……",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_13",
+      "prompt": "Cutting back to the dark living room with no subtitles, a tight close-up shows the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt and silver-rimmed glasses staring icily at his phone with a hardened jaw as he types a short message, accompanied by midnight room tone, his voiceover sounding in an icy, cutting deep male voice: 「別演了。錢我不會退，單我也簽了。」",
+      "duration": 5,
+      "dialog": "別演了。錢我不會退，單我也簽了。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_14",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera pushes in to an extreme close-up on the face of the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt and silver-rimmed glasses illuminated by the cold phone glow, accompanied by quiet night room tone, his voiceover continuing in a low, relentless deep male voice: 「我只是想問妳一句，這三個月來，哪怕只有一分鐘，妳對我說的話裡有過一丁點真心嗎？」",
+      "duration": 8,
+      "dialog": "我只是想問妳一句，這三個月來，哪怕只有一分鐘，妳對我說的話裡有過一丁點真心嗎？",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_15",
+      "prompt": "Continuing directly from the previous shot with no subtitles, a medium close-up shows the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt and silver-rimmed glasses firmly tapping send and placing the smartphone face-down onto the wooden table beside the untouched silver fountain pen, exhaling slowly through his nose and taking off his glasses with one hand to pinch the bridge of his nose, accompanied by soft midnight white noise, his voiceover finishing in a cold, unforgiving deep male voice: 「還是每一句晚安，妳都在筆記本上算好了價格？」",
+      "duration": 5,
+      "dialog": "還是每一句晚安，妳都在筆記本上算好了價格？",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_16",
+      "prompt": "Cutting to an extreme close-up in the telemarketing cubicle with no subtitles, showing the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings staring at the words on her phone screen as her eyes genuinely flush red and glisten with real, unscripted tears of shame, accompanied by quiet office white noise, her lips motionless as she thinks internally in a shaken, stripped-bare female voice: 「我看著那句「別演了」，眼眶竟然真的熱了。這不是劇本裡的眼淚，是被人剝開皮肉後的羞恥。」",
+      "duration": 9,
+      "dialog": "我看著那句「別演了」，眼眶竟然真的熱了。這不是劇本裡的眼淚，是被人剝開皮肉後的羞恥。",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_17",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera holds a tight close-up on the glistening eyes and trembling lower lip of the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse while her fingers hover over the phone keyboard before typing slowly, accompanied by faint AC hum, her lips motionless as she thinks internally in a conflicted, defenseless female voice: 「我想反擊，我想說「這就是我的工作！」，但我打出來的字卻是：」",
+      "duration": 7,
+      "dialog": "我想反擊，我想說「這就是我的工作！」，但我打出來的字卻是：",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_18",
+      "prompt": "Continuing directly from the previous shot with no subtitles, a medium close-up shows the young East Asian woman in her mid-20s with wavy chestnut hair tied in a low ponytail, delicate facial features, almond-shaped eyes, and a soft oval face wearing a fitted cream-colored blouse and delicate silver earrings softly tapping send, setting her phone down beside the closed dark red notebook, wiping a single tear from the corner of her reddened eye with the back of her knuckle, and letting her shoulders slump back against the chair, accompanied by a faint digital send sound and quiet office white noise, her voiceover sounding in a hollow, defeated soft female voice: 「如果我說有，你也不會信了，不是嗎？」",
+      "duration": 5,
+      "dialog": "如果我說有，你也不會信了，不是嗎？",
+      "ref_ids": [
+        "ref_xin_er_office_night"
+      ]
+    },
+    {
+      "id": "shot_6_19",
+      "prompt": "Cutting back to the dark living room with no subtitles, a low side-angle medium close-up shows the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, calm deep-set eyes, and a composed facial structure wearing a crisp dark navy dress shirt with the top collar button undone and silver-rimmed glasses setting his smartphone quietly back onto the wooden table after reading her reply, his fingers reaching out to lightly touch the cold barrel of the moonlight-lit silver fountain pen and rolling it a fraction of an inch without picking it up, his lips pressed tightly together in silence, accompanied by quiet midnight room tone, his voiceover sounding internally in a desolate, resigned deep male voice: 「這句話是她今晚說過最真實的一句，也是最殘忍的一句。」",
+      "duration": 6,
+      "dialog": "這句話是她今晚說過最真實的一句，也是最殘忍的一句。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_20",
+      "prompt": "Continuing directly from the previous shot with no subtitles, framed from behind and to the side looking past him toward his faint reflection in the dark window glass, the mature East Asian man in his late 30s with neatly combed short black hair, defined jawline, and composed facial structure wearing a crisp dark navy dress shirt leans forward slightly and rests his clasped hands against his chin and mouth in deep silent contemplation while staring down at the unblocked glowing chat window on the table, accompanied by deep night room tone, his voiceover continuing internally in a quiet, disillusioned deep male voice: 「她沒有否認騙我，她只是在感嘆我們之間連「信任」的基礎都沒有。」",
+      "duration": 7,
+      "dialog": "她沒有否認騙我，她只是在感嘆我們之間連「信任」的基礎都沒有。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    },
+    {
+      "id": "shot_6_21",
+      "prompt": "Continuing directly from the previous shot with no subtitles, the camera slowly pulls back into a wide shot of the dark upscale living room, gliding past the wooden table where the untouched silver fountain pen glints in cool moonlight beside the dimming smartphone screen, showing the mature East Asian man in his late 30s with neatly combed short black hair wearing a crisp dark navy dress shirt sitting completely motionless from a distant back-three-quarter angle in the vast shadowy room, accompanied by quiet late-night white noise, his voiceover finishing internally in a hollow, accepting deep male voice: 「這段關係從一開始就是建立在流沙上的城堡，現在，潮水漲上來了。」",
+      "duration": 7,
+      "dialog": "這段關係從一開始就是建立在流沙上的城堡，現在，潮水漲上來了。",
+      "ref_ids": [
+        "ref_mr_liang_living_room"
+      ]
+    }
+  ]
+}
