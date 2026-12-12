@@ -59,7 +59,7 @@
     {
       "id": "shot_03",
       "prompt": "Medium close-up angled along the sheer gauze partition from the inner chamber side. On the left inside the dim room, A-Nian in her bright crimson-red and gold bridal robe without a crown slowly raises her palm and presses it flat against the inner side of the sheer gauze, tilting her face upward toward the veil. On the right outside the gauze in the dark lantern-lit corridor, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown stiffens slightly at the sound, turning her profile toward the fabric. Camera racks focus from A-Nian's eyes through the gauze weave to Shen Zhaoning's silhouette. A-Nian speaks softly from inside with a trembling, sincere young woman's voice: \"姊姊。\" Then Shen Zhaoning replies from outside in a slightly shaken, restrained young woman's voice muffled by the gauze: \"……再叫一次。\" Audio: intimate close female voice inside followed by muffled, emotionally stirred female voice outside, faint rain ambience. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "姊姊。……再叫一次。",
       "ref_ids": [
         "ref_sc10_split_in_to_out"
@@ -68,7 +68,7 @@
     {
       "id": "shot_04",
       "prompt": "Reverse medium close-up filmed from outside the sheer gauze looking inward. In the left soft-focus foreground in the dark corridor lit by a warm red lantern, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown faces toward the veil. Beyond the translucent gauze on the right inside the dim bridal chamber, A-Nian in her bright crimson-red and gold bridal robe without a crown appears softly diffused through the fabric, her misted eyes looking up as her fingers curl lightly against the cloth. A-Nian calls out from inside in a choked, deeply emotional young woman's voice muffled by the veil: \"姊姊。\" Shen Zhaoning answers softly in the close foreground in a gentle, steady young woman's voice: \"嗯。我在。\" Audio: muffled choked female voice from inside the gauze, followed by clear, warm close female voice outside, soft rain in the background. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "姊姊。嗯。我在。",
       "ref_ids": [
         "ref_sc10_split_out_to_in"
@@ -148,8 +148,8 @@
     },
     {
       "id": "shot_13",
-      "prompt": "Medium shot of the floor-to-ceiling sheer gauze curtain as the warm candle flame abruptly snaps out, plunging both the inside bridal chamber and outside corridor into cold dark blue rainy night. A sudden flash of lightning illuminates chaotic, lunging shadows across the outer side of the gauze and the sharp metallic glint of an unsheathed blade. At the bottom edge of the gauze, Persian Cat Master, a fluffy white-and-cream Persian cat with a red cape and golden bell, flattens its ears as its bell jingles once. Heavy thuds of bodies hitting the wet corridor floor echo outside alongside pouring rain and a distant panicked male guard's shout off-screen: \"有刺客！\" Audio: candle snuffing out, sharp metal unsheathing, single crisp cat bell chime, heavy thuds, pouring rain, and distant panicked male shout. No subtitles, no captions.",
-      "duration": 6,
+      "prompt": "Continuous close-up tracking shot in a pitch-dark palace veranda corridor under cold dark blue rainy night light. The camera starts tight on cold pouring rain slashing violently across the dark eaves, then sweeps swiftly down to the rain-slicked dark wood floor where a sudden flash of lightning illuminates chaotic, lunging shadows across the wet planks and the lower hem of the sheer gauze curtain. A sharp metallic flash of a blade swings swiftly downward as dark droplets splatter onto the wet floor near the gauze edge, followed by a heavy body crashing down just out of frame. The camera whips smoothly to settle in a close-up on Persian Cat Master, a fluffy white-and-cream Persian cat with a small dark red cape, silk ribbon bow, and golden bell, sitting at the bottom edge of the gauze; it flattens its ears sharply as its golden bell chimes once, amber eyes locked ahead in the lightning glow. Off-screen, a distant panicked male guard shouts: \"有刺客！\" Audio: candle snuffing out, slashing rain, swift metallic blade swing, heavy thud on wet wood, single crisp cat bell chime, and distant panicked male shout. No subtitles, no captions.",
+      "duration": 10,
       "dialog": "有刺客！",
       "ref_ids": [
         "ref_cat_sc10_dark"
@@ -167,8 +167,8 @@
     },
     {
       "id": "shot_15",
-      "prompt": "Medium-low shot straddling the bottom of the sheer gauze curtain in the cold dark blue rainy night. Inside the dark chamber on the left, A-Nian in her bright crimson-red and gold bridal robe without a crown kneels on the dark rug behind the veil, pressing her forehead against the sheer gauze while her trembling hands clutch the rug tightly. Outside the gauze on the right in the pouring rain, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown stands upright like an unyielding pillar with an unsheathed blade at her side, one shoulder slightly hunched. In the foreground at the base of the gauze, Persian Cat Master sits motionless facing the dark corridor, tail curling slowly around its paws, ears lowered, mouth completely closed and lips not moving. An off-screen inner monologue in a low, solemn, deeply moved aristocratic voice speaks: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" Audio: solemn off-screen inner monologue over steady pouring night rain and quiet muffled sobbing inside. No subtitles, no captions.",
-      "duration": 8,
+      "prompt": "Continuous camera movement starting in a close-up outside the sheer gauze curtain in the cold dark blue pouring rain, then transitioning inside. Outside the veil, Shen Zhaoning, wearing a deep ink-black and crimson-gold court robe and golden cat-ear crown, stands with her robe torn at the shoulder and dark blood seeping through; she winces subtly, clenching her jaw to endure the pain, grips her blood-stained unsheathed blade tightly at her side with trembling knuckles, then slowly straightens her spine like an unyielding pillar to shield the curtain. The camera then pans smoothly across the blood-spotted lower edge of the sheer gauze into the pitch-dark bridal chamber lit only by faint cold blue lightning glow. Inside on the dark floor rug, A-Nian in her bright crimson-red and gold bridal robe without a crown kneels behind the veil, pressing her forehead against the sheer gauze while her trembling fingers clutch the rug tightly. In the foreground at the base of the gauze, Persian Cat Master, a fluffy white-and-cream Persian cat with a red cape and golden bell, sits motionless facing the dark corridor, ears lowered, tail curling slowly around its paws, mouth completely closed and lips not moving. An off-screen inner monologue in a low, solemn, deeply moved aristocratic voice speaks: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" Audio: solemn off-screen inner monologue over steady pouring night rain, faint fabric rustle, and quiet muffled sobbing inside. No subtitles, no captions.",
+      "duration": 9,
       "dialog": "她擋住了。本座看見了。……本座不喜歡看見這個。",
       "ref_ids": [
         "ref_anian_sc10_dark_kneeling",
