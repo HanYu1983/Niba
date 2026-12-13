@@ -1,0 +1,93 @@
+{
+  "references": [
+    {
+      "id": "ref_linzichen_study_night",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese male journalist in his late twenties with slightly messy short black hair, tired dark circles under his eyes, wearing a dark navy casual button-down shirt over a gray crew-neck t-shirt. He is seated at a wooden desk in a dim, quiet study room at night, illuminated by the cool white-blue frontal-low glow of a desktop computer monitor, with the cluttered room and bookshelves behind him falling into deep shadow. High-contrast low-key lighting."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Medium shot in a dim study room at night. A Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy button-down shirt over a gray t-shirt sits before a glowing desktop monitor, holding a black pen suspended motionless in his hand just above a mechanical keyboard. Cool white-blue monitor light illuminates his face and hands from frontal-low angle, while the room behind him falls into deep shadow. High-contrast lighting. Continuous steady white-noise room tone filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Close-up on a desktop computer monitor screen in a dark study room at night. An encrypted email window from an anonymous sender displays alongside complex multinational financial reports and an equity swap diagram linking offshore companies and trust funds (interface text only, not a subtitle). A mouse cursor highlights overlapping ownership lines between a rival foreign corporation and a domestic semiconductor giant. Cool white-blue screen glow. Continuous steady white-noise room tone with a single faint mouse-click sound, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Close-up tracking shot in a dim study room at night under cool white-blue monitor light. The camera starts tight on a black pen being set down sharply onto the wooden desk, then pans smoothly across to the visibly trembling hands of a Taiwanese male journalist in a dark navy shirt typing rapidly on the illuminated mechanical keyboard as browser tabs flicker in reflection on the desk surface. Rapid, anxious mechanical keyboard typing sounds over continuous steady white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Close-up on the desktop computer monitor screen in a dark study room at night. Grainy, blurred surveillance-style photos of officials and corporate representatives in suits meeting inside a dimly lit private club appear next to scanned meeting minutes detailing semiconductor price-fixing and market division (interface text only, not a subtitle). Cool screen light in a dark room. Continuous steady white-noise room tone with faint digital scrolling sound, no voices, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Close-up on the face and upper torso of a Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy shirt, seated in a dim study room at night bathed in cool frontal-low monitor light. His eyes widen slightly as he reads the screen, then his body sways subtly with sudden dizziness; he squeezes his eyes shut and braces one hand firmly against the wooden desk edge to steady himself. Faint sharp exhale and subtle desk creak over continuous steady white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Over-the-shoulder medium close-up in a dim study room at night. A new encrypted message window pops up on the glowing computer monitor, casting a brief flicker of bright light across the profile of a Taiwanese male journalist in a dark navy shirt with messy short black hair. He leans forward slightly, staring intently at the screen with lips not moving. Soft encrypted notification chime, followed by a calm, measured, persuasive synthesized off-screen voice speaking in Mandarin: \"你所看到的，只是天國的冰山一角。\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你所看到的，只是天國的冰山一角。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Extreme close-up on the dark computer monitor screen in a dim study room at night, showing lines of encrypted message text appearing inside the chat window (interface text only, not a subtitle), with the faint silhouette of the journalist's eyes subtly reflected on the dark glass bezel. High-contrast cool monitor glow. Calm, measured, persuasive synthesized off-screen voice speaking in Mandarin over faint room tone: \"他們是跨越國界的統治者，他們沒有國旗，卻擁有全世界。\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "他們是跨越國界的統治者，他們沒有國旗，卻擁有全世界。",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Close-up on a Taiwanese male journalist in his late twenties with messy short black hair and a dark navy shirt, seated in a dim study room at night under harsh frontal-low monitor light. Framed to include his face and clenched fist resting beside the keyboard, his jaw tightens and knuckles whiten as suppressed anger builds, eyes fixed on the screen, lips not moving. Calm, measured, persuasive synthesized off-screen voice speaking in Mandarin over faint room tone: \"而你我，以及所有被他們利用的普通人，都是地國的公民。\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "而你我，以及所有被他們利用的普通人，都是地國的公民。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Close-up on the bottom of the encrypted message window on the computer monitor in a dark study room at night, showing the final invitation line sitting above an empty reply box with a blinking cursor (interface text only, not a subtitle). Cool white-blue screen glow. Calm, measured, persuasive synthesized off-screen voice speaking in Mandarin with an inviting cadence over faint room tone: \"你願意加入我們，揭露真相嗎？\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你願意加入我們，揭露真相嗎？",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Continuous close-up tracking shot in a dim study room at night under cool frontal-low monitor light. The camera starts on the face and shoulders of a Taiwanese male journalist in his late twenties with messy short black hair and a dark navy shirt as he takes a slow, deep breath and lowers his shoulders, his gaze turning resolute; the camera pans smoothly down to his steady hands typing \"我願意。\" on the illuminated keyboard and pressing Enter firmly. Audible deep inhale, crisp decisive keystrokes, and a quiet, firm, determined male voice speaking in Mandarin: \"我願意。\" No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "我願意。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,15 @@ function normalizeVideoSize(width, height) {
   return isSupportedVideoSize(w, h) ? { width: w, height: h } : { ...DEFAULT_VIDEO_SIZE };
 }
 
+/** 參考圖 UNET 模型檔名：不含路徑，長度上限避免 metadata 被塞爆。 */
+const REF_MODEL_RE = /^[^/\\\u0000]{1,200}$/;
+
+function normalizeRefModel(value) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  return trimmed && REF_MODEL_RE.test(trimmed) ? trimmed : '';
+}
+
 function normalizeGenerationSettings(raw) {
   const settings = isPlainObject(raw) ? raw : {};
   const size = normalizeVideoSize(settings.width, settings.height);
@@ -58,6 +67,8 @@ function normalizeGenerationSettings(raw) {
     height: size.height,
     // 預設使用 turbo。
     turbo: typeof settings.turbo === 'boolean' ? settings.turbo : true,
+    // 參考圖生成模型；空字串代表沿用 config.generation.refs.model。
+    refModel: normalizeRefModel(settings.refModel),
   };
 }
 
@@ -110,6 +121,8 @@ export function emptyMetadata(projectKey) {
       width: DEFAULT_VIDEO_SIZE.width,
       height: DEFAULT_VIDEO_SIZE.height,
       turbo: true,
+      // 參考圖模型；空字串 = 沿用 config.generation.refs.model。
+      refModel: '',
     },
     youtube: {
       title: '',
@@ -334,10 +347,11 @@ export async function updateProjectInfo(project, { name, description }) {
 }
 
 /**
- * 更新專案的分鏡生成設定（尺寸／turbo）。
- * 只傳其中一項時，另一項維持目前值；尺寸必須是支援的組合。
+ * 更新專案的分鏡生成設定（尺寸／turbo）與參考圖模型。
+ * 只傳其中一項時，其他項維持目前值；尺寸必須是支援的組合。
+ * refModel 傳空字串代表回到 config 預設模型。
  */
-export async function updateGenerationSettings(project, { width, height, turbo }) {
+export async function updateGenerationSettings(project, { width, height, turbo, refModel }) {
   const metadata = await readMetadata(project);
   const current = normalizeGenerationSettings(metadata.generation);
 
@@ -351,10 +365,23 @@ export async function updateGenerationSettings(project, { width, height, turbo }
     size = { width: nextWidth, height: nextHeight };
   }
 
+  let nextRefModel = current.refModel;
+  if (refModel !== undefined) {
+    if (refModel !== null && typeof refModel !== 'string') {
+      throw new Error('refModel 必須是模型檔名字串');
+    }
+    const trimmed = String(refModel ?? '').trim();
+    if (trimmed && !REF_MODEL_RE.test(trimmed)) {
+      throw new Error(`參考圖模型名稱不合法：${trimmed}`);
+    }
+    nextRefModel = trimmed;
+  }
+
   metadata.generation = {
     width: size.width,
     height: size.height,
     turbo: typeof turbo === 'boolean' ? turbo : current.turbo,
+    refModel: nextRefModel,
   };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
@@ -592,6 +619,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       width: generation.width,
       height: generation.height,
       turbo: generation.turbo,
+      refModel: generation.refModel,
     },
     links: await toGraphQLProjectLinks(config, metadata.links),
     youtube: {

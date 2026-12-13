@@ -8,6 +8,7 @@ import { srtToAss } from '../../workspace/lib/srt_ass.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 import { runProcess } from '../src/lib/ffmpeg.mjs';
 import { buildRefBatchArgs } from '../src/generators/refBatchGenerator.mjs';
+import { buildRefArgs } from '../src/generators/refGenerator.mjs';
 import { srtToTimedTextXml } from '../src/youtubeService.mjs';
 
 const STORY = {
@@ -106,7 +107,7 @@ async function main() {
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo } links { targetKey targetName targetExists } }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel } links { targetKey targetName targetExists } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -262,10 +263,11 @@ async function main() {
     assert(detail.data.metadata.generation.width === 352 && detail.data.metadata.generation.height === 608,
       `預設生成尺寸應為 352×608，實際 ${JSON.stringify(detail.data.metadata.generation)}`);
     assert(detail.data.metadata.generation.turbo === true, '新專案預設應使用 turbo');
+    assert(detail.data.metadata.generation.refModel === '', '新專案預設參考圖模型應為空字串（沿用 config）');
 
-    const M_GENERATION = `mutation($k: ID!, $w: Int, $h: Int, $t: Boolean) {
-      updateGenerationSettings(projectKey: $k, width: $w, height: $h, turbo: $t) {
-        success projectKey message generation { width height turbo }
+    const M_GENERATION = `mutation($k: ID!, $w: Int, $h: Int, $t: Boolean, $m: String) {
+      updateGenerationSettings(projectKey: $k, width: $w, height: $h, turbo: $t, refModel: $m) {
+        success projectKey message generation { width height turbo refModel }
       }
     }`;
     const genSaved = (await queryOk(M_GENERATION, {
@@ -292,7 +294,23 @@ async function main() {
       turboOnly.generation.width === 736 && turboOnly.generation.height === 416 && turboOnly.generation.turbo === true,
       '只更新 turbo 時尺寸應維持原值',
     );
-    checks.push('分鏡生成設定（尺寸／turbo）寫入 metadata');
+
+    // 2d. 參考圖模型：存 metadata、只改尺寸不會蓋掉、拒絕路徑字元
+    const modelSaved = (await queryOk(M_GENERATION, {
+      k: 'demo/story.json', m: 'zit_v12.safetensors',
+    })).updateGenerationSettings;
+    assert(modelSaved.generation.refModel === 'zit_v12.safetensors',
+      `參考圖模型應寫入 generation.refModel，實際 ${JSON.stringify(modelSaved.generation)}`);
+    assert(modelSaved.generation.width === 736 && modelSaved.generation.height === 416,
+      '只更新參考圖模型時尺寸應維持原值');
+    const modelRaw = JSON.parse(await fs.readFile(path.join(demoDir, 'story.metadata.json'), 'utf8'));
+    assert(modelRaw.generation?.refModel === 'zit_v12.safetensors',
+      `參考圖模型應落在專案 metadata，實際 ${JSON.stringify(modelRaw.generation)}`);
+    const sizeOnly = (await queryOk(M_GENERATION, { k: 'demo/story.json', w: 736, h: 416 })).updateGenerationSettings;
+    assert(sizeOnly.generation.refModel === 'zit_v12.safetensors', '只改尺寸時參考圖模型應保留');
+    const badModel = await mutationError(M_GENERATION, { k: 'demo/story.json', m: '../evil.safetensors' });
+    assert(badModel.includes('參考圖模型'), `含路徑字元的模型名稱應被拒絕，實際：${badModel}`);
+    checks.push('分鏡生成設定（尺寸／turbo）與參考圖模型寫入 metadata');
 
     // 3. 生成參考圖 A（autoSelect 預設 true）
     let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
@@ -1251,6 +1269,11 @@ async function main() {
       const refMessage = refError.errors?.[0]?.message ?? '';
       assert(refMessage.includes('找不到工具腳本'), `缺少工具時應回明確錯誤，實際：${refMessage}`);
 
+      const refModelFallback = (await brokenGql(`{ refModels { models defaultModel error } }`)).data.refModels;
+      assert(refModelFallback.error?.includes('找不到工具腳本'), '模型清單工具缺失時應回報 error 而不是整個查詢失敗');
+      assert(refModelFallback.defaultModel === 'moodyRealMix_zitV7.safetensors',
+        `查詢失敗時仍應帶 config 預設模型，實際 ${JSON.stringify(refModelFallback)}`);
+
       const fallbackMerge = (await brokenGql(`mutation($k: ID!) {
         mergeProjectVideos(projectKey: $k) { success message outputUrl }
       }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
@@ -1392,6 +1415,22 @@ async function main() {
     );
     assert(!batchArgs.includes('--id'), '工具批次不應帶 --id，否則只會生成單一 ref');
     assert(batchArgs.includes('--force') && batchArgs.includes('--width'), '工具批次應帶尺寸與 force');
+    assert(!batchArgs.includes('--model'), '沒有指定模型時不應帶 --model，讓工具用預設');
+    const modelArgs = buildRefBatchArgs(
+      { filePath: 'story.json', refsDir: 'output/story/refs' },
+      { generation: { refs: { width: 8, height: 9, force: true, model: 'zit_v12.safetensors' } } },
+    );
+    assert(modelArgs.includes('--model') && modelArgs[modelArgs.indexOf('--model') + 1] === 'zit_v12.safetensors',
+      '指定參考圖模型時應帶 --model <檔名>');
+    assert(instance.config.generation.refs.model === 'moodyRealMix_zitV7.safetensors',
+      `參考圖模型 config 預設應為 moodyRealMix_zitV7，實際 ${instance.config.generation.refs.model}`);
+    const singleArgs = buildRefArgs(
+      { filePath: 'story.json', refsDir: 'output/story/refs' },
+      { id: 'ref_hero' },
+      { generation: { refs: { width: 8, height: 9, force: true, model: 'moodyProMix_zitV13.safetensors' } } },
+    );
+    assert(singleArgs.includes('--model') && singleArgs[singleArgs.indexOf('--model') + 1] === 'moodyProMix_zitV13.safetensors',
+      '單筆參考圖生成也應帶 --model <檔名>');
     const batchDir = path.join(tempRoot, 'batch');
     await fs.mkdir(batchDir, { recursive: true });
     await fs.writeFile(path.join(batchDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');

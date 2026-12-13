@@ -19,6 +19,7 @@ export function buildRefBatchArgs(project, config) {
     '--width', String(cfg.width),
     '--height', String(cfg.height),
   ];
+  if (cfg.model) args.push('--model', cfg.model);
   if (cfg.force) args.push('--force');
   return args;
 }

@@ -54,6 +54,7 @@ import {
   writeRawJson,
 } from '../projectEditor.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
+import { runToolScript } from '../lib/tools.mjs';
 
 function toGraphQLError(error) {
   if (error instanceof GraphQLError) return error;
@@ -101,6 +102,7 @@ function findShot(project, shotId) {
 
 /**
  * 分鏡生成尺寸與 turbo 屬於「每個專案」的設定（存在 metadata）；
+ * 參考圖模型同樣存 metadata，空字串時沿用 config 預設。
  * 生成時用專案設定覆寫 config 的預設值，其餘（seed、timeout…）仍沿用 config。
  */
 function generationConfigFor(config, metadata) {
@@ -108,10 +110,14 @@ function generationConfigFor(config, metadata) {
   const width = Number(generation.width) || config.generation.video.width;
   const height = Number(generation.height) || config.generation.video.height;
   const turbo = typeof generation.turbo === 'boolean' ? generation.turbo : config.generation.video.turbo;
+  const refModel = typeof generation.refModel === 'string' && generation.refModel.trim()
+    ? generation.refModel.trim()
+    : config.generation.refs.model;
   return {
     ...config,
     generation: {
       ...config.generation,
+      refs: { ...config.generation.refs, model: refModel },
       video: { ...config.generation.video, width, height, turbo },
     },
     mock: { ...config.mock, videoWidth: width, videoHeight: height },
@@ -207,6 +213,31 @@ export function createResolvers(config, videoJobs = null) {
         }
       }),
 
+      refModels: safe(async () => {
+        const defaultModel = config.generation.refs.model || '';
+        try {
+          // 只讀 ComfyUI /object_info；不會送出任何生成工作。
+          const result = await runToolScript(config, 'list_zit_models.mjs', ['--json'], { timeoutMs: 30_000 });
+          const models = Array.isArray(result.summary?.models)
+            ? result.summary.models.filter((model) => typeof model === 'string' && model.trim())
+            : [];
+          return {
+            models,
+            defaultModel,
+            error: null,
+            url: typeof result.summary?.url === 'string' ? result.summary.url : null,
+          };
+        } catch (error) {
+          return {
+            // 查不到就至少讓目前專案能選到預設模型。
+            models: defaultModel ? [defaultModel] : [],
+            defaultModel,
+            error: error?.message || String(error),
+            url: null,
+          };
+        }
+      }),
+
       projectRawJson: safe(async (_parent, { key }) => {
         try {
           const project = await loadProject(config, key);
@@ -269,10 +300,13 @@ export function createResolvers(config, videoJobs = null) {
       generateRefImage: safe(async (_parent, { projectKey, refId }) => {
         const project = await loadProject(config, projectKey);
         const reference = findReference(project, refId);
+        const metadata = await readMetadata(project);
+        // 參考圖模型存在 metadata（空字串時沿用 config 預設）。
+        const generationConfig = generationConfigFor(config, metadata);
 
         const generated = config.useMock
-          ? await generateMockRefImage({ project, reference, config })
-          : await realGenerateRefImage({ project, reference, config });
+          ? await generateMockRefImage({ project, reference, config: generationConfig })
+          : await realGenerateRefImage({ project, reference, config: generationConfig });
 
         // 生成不寫 metadata：工具本來就會挑最新的圖，選用版本只由使用者手動點選記錄。
         const detail = await buildProjectDetail(config, project);
@@ -292,20 +326,22 @@ export function createResolvers(config, videoJobs = null) {
       generateAllRefs: safe(async (_parent, { projectKey }) => {
         const project = await loadProject(config, projectKey);
         const references = project.data.references;
+        const metadata = await readMetadata(project);
+        const generationConfig = generationConfigFor(config, metadata);
         let items;
 
         if (config.useMock) {
           items = [];
           for (const reference of references) {
             try {
-              const generated = await generateMockRefImage({ project, reference, config });
+              const generated = await generateMockRefImage({ project, reference, config: generationConfig });
               items.push({ id: reference.id, fileName: generated.fileName, error: null });
             } catch (error) {
               items.push({ id: reference.id, fileName: null, error: error.message || String(error) });
             }
           }
         } else {
-          const result = await generateAllRefImages({ project, config });
+          const result = await generateAllRefImages({ project, config: generationConfig });
           items = result.items;
         }
 
@@ -537,15 +573,16 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateGenerationSettings: safe(async (_parent, { projectKey, width, height, turbo }) => {
+      updateGenerationSettings: safe(async (_parent, { projectKey, width, height, turbo, refModel }) => {
         const project = await loadProject(config, projectKey);
-        const metadata = await writeGenerationSettings(project, { width, height, turbo });
+        const metadata = await writeGenerationSettings(project, { width, height, turbo, refModel });
         const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         const { generation } = graphqlMetadata;
+        const model = generation.refModel || config.generation.refs.model;
         return {
           success: true,
           projectKey: project.key,
-          message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo`,
+          message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo，參考圖模型 ${model}`,
           generation,
         };
       }),

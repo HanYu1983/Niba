@@ -49,6 +49,8 @@ const DEFAULTS = {
       width: 832,
       height: 1024,
       timeoutSec: 900,
+      // z-image turbo（zit）UNET 模型；未指定時用這個。清單見 workspace/tools/list_zit_models.mjs。
+      model: 'moodyRealMix_zitV7.safetensors',
     },
     video: {
       mode: 'r2v',
@@ -248,6 +250,7 @@ export async function loadConfig(overrides = {}) {
         width: Number(merged.generation.refs.width) || DEFAULTS.generation.refs.width,
         height: Number(merged.generation.refs.height) || DEFAULTS.generation.refs.height,
         timeoutSec: Number(merged.generation.refs.timeoutSec) || DEFAULTS.generation.refs.timeoutSec,
+        model: String(merged.generation.refs.model ?? DEFAULTS.generation.refs.model).trim(),
       }),
       video: Object.freeze({
         mode: videoMode,

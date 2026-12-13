@@ -1471,6 +1471,12 @@ body {
   padding-bottom: 6px;
 }
 
+/* 參考圖模型名稱較長，給 select 多一點寬度。 */
+.ref-model-bar .gen-field select {
+  min-width: 260px;
+  max-width: 420px;
+}
+
 /* turbo 開關：外觀是膠囊開關，底層仍是 checkbox。 */
 .gen-switch {
   display: inline-flex;

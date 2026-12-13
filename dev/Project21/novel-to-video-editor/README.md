@@ -88,7 +88,7 @@ npm test
 | `tiktok.*` | 選填。`clientSecretPath`（預設 `tiktok_client_secret.json`）、`tokenPath`（預設 `tiktok-token.json`）。兩者預設都在套件目錄且已 gitignore。 |
 | `ffmpegPath` / `ffprobePath` | 執行檔路徑；預設從 PATH 尋找。 |
 | `tools.*` | 真實模式要叫用的腳本位置與 node 執行檔。 |
-| `generation.*` | 真實模式的生成參數（seed、timeout、時長校正 rate 等）。分鏡的 `width` / `height` / `turbo` 改由每個專案的 metadata `generation` 決定（未設定時 352×608、使用 turbo）；此處同名欄位只作為程式內部後備。 |
+| `generation.*` | 真實模式的生成參數（seed、timeout、時長校正 rate 等）。分鏡的 `width` / `height` / `turbo` 與參考圖模型 `refs.model` 由每個專案的 metadata `generation` 決定（`refModel` 未設定時用 `generation.refs.model`，預設 `moodyRealMix_zitV7.safetensors`）；此處同名欄位只作為程式內部後備。 |
 | `mock.*` | Mock 圖／影片尺寸。 |
 | `merge.*` | 內建合併的目標尺寸、fps 與工具合併逾時。 |
 
@@ -182,7 +182,8 @@ test_story9/
   "generation": {
     "width": 352,
     "height": 608,
-    "turbo": true
+    "turbo": true,
+    "refModel": "moodyRealMix_zitV7.safetensors"
   },
   "links": [
     { "targetKey": "test_story9/radio_hunter_phase2_scene1.json" },
@@ -211,7 +212,7 @@ test_story9/
 - **版本清單順序固定**：參考圖／分鏡卡片上的版本 chips 一律照建立時間新→舊排列，點選版本只會加上「已選用」標記與切換預覽，**不會**把選中的檔案移到最前面，避免選完之後位置跳動。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
 - `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
-- `generation`：分鏡生成設定。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
+- `generation`：分鏡生成設定與參考圖模型。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`；`refModel` 是參考圖生成用的 z-image turbo（zit）UNET 檔名（空字串代表沿用 `config.generation.refs.model`）。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片／參考圖不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
 - `links`：專案連結（A → B，1 對多），只記在**來源** A 的 metadata，例如 `{ "targetKey": "test_story9/story.json" }` 的陣列。每個 B 的 metadata 不會自動多出反向連結；沒有連結時為空陣列。舊版單一物件 `link` 仍可讀取，會自動轉成 `links`，但寫入一律使用 `links`。單一專案最多連結 20 個目標。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
 - **生成參考圖／影片不會寫入 metadata**。workspace 工具本來就會在資料夾中挑建立時間最新的檔案，因此生成的新版會被自動使用，不需要再記錄為「已選用」。
@@ -415,6 +416,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
 - 分鏡區塊上方的「生成設定」可選尺寸（8 種，直式／橫式各 4 種）與 turbo 開關；**變更立即寫回該專案的 metadata**，之後的單筆／批次生成都照這組設定。預設 `352×608`、使用 turbo；設定只影響新生成的影片。
+- **參考圖模型**：參考圖區塊上方的「參考圖模型」下拉會呼叫唯讀的 `refModels` query → `workspace/tools/list_zit_models.mjs`（只讀 ComfyUI `/object_info/UNETLoader`，**不會送出任何生成工作**），列出可用的 z-image turbo（zit）模型。選擇後立即寫入 metadata `generation.refModel`，之後的單筆與「生成全部」都會帶 `--model <檔名>`。ComfyUI 離線時仍會保留目前值與 config 預設模型，可按「重新整理模型」重試；已生成的參考圖不受影響。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
 - 單張卡片上的「生成影片」在真實模式也改用**同一套投稿 + 背景下載 + 狀態輪詢**（等於 `submitVideoBatch(shotIds: [該分鏡])`），HTTP 立即回傳，可關閉或重整頁面；Mock 模式仍直接產生完成。需要同步等待結果的 API 呼叫者可繼續使用 `generateShotVideo` mutation。
 - 服務重啟時 `videoJobService` 會掃描所有專案的 `render_jobs.json`，自動恢復尚未完成的背景下載；`prompt_id` 與 ComfyUI 連線資訊都在該檔中。
@@ -478,7 +480,7 @@ query {
         selectedVideos { targetId fileName url }
         ignoredVideos
         flaggedShots
-        generation { width height turbo }
+        generation { width height turbo refModel }
         links { targetKey targetName targetExists }
       }
     }
@@ -537,17 +539,23 @@ mutation {
   }
 }
 
-# 更新分鏡生成尺寸與 turbo（寫入 metadata；尺寸必須是支援的組合）
+# 更新分鏡生成尺寸、turbo 與參考圖模型（寫入 metadata；尺寸必須是支援的組合）
 mutation {
   updateGenerationSettings(
     projectKey: "test_story5/story.json"
     width: 736
     height: 416
     turbo: true
+    refModel: "moodyProMix_zitV13.safetensors"
   ) {
     success projectKey message
-    generation { width height turbo }
+    generation { width height turbo refModel }
   }
+}
+
+# 列出 ComfyUI 可用的 z-image turbo 模型（唯讀查詢，不會送出工作）
+query {
+  refModels { models defaultModel error url }
 }
 
 # 新增空白專案（預設放在 config.newProjectDir，檔名可省略 .json）
@@ -766,8 +774,9 @@ mutation {
 
 | 編輯器動作 | 叫用的指令 |
 | --- | --- |
-| 生成參考圖（單張） | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --force` |
-| 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --force`（**不帶 `--id`**） |
+| 生成參考圖（單張） | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --model <模型> --force` |
+| 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --model <模型> --force`（**不帶 `--id`**） |
+| 列出可用參考圖模型 | `node workspace/tools/list_zit_models.mjs [--json] [--all]`（只讀 ComfyUI `/object_info/UNETLoader`，可加 `--url` 覆寫） |
 | 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
 | 背景下載（批次） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> [--id <shotId>...] --no-wait --force` |
@@ -790,7 +799,7 @@ mutation {
 | --- | --- |
 | `tools.nodePath` | 執行腳本的 node 執行檔，預設 `node`。 |
 | `tools.dir` | `workspace/tools` 的位置，相對 `novel-to-video-editor/`（預設 `../workspace/tools`）。 |
-| `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec`。 |
+| `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec` / `model`（z-image turbo UNET 檔名，預設 `moodyRealMix_zitV7.safetensors`）。 |
 | `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout、背景下載輪詢間隔 `downloadPollSec`（秒，下限 5），以及舊工作判定門檻 `staleJobHours`（小時，下限 1，預設 24）。 |
 | `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
 | `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |

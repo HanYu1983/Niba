@@ -70,6 +70,9 @@ const state = {
   /** creator_info：暱稱、頭像、可用隱私選項、最長影片秒數。 */
   tiktokCreator: null,
   tiktokCreatorError: null,
+  /** 參考圖模型清單：null = 還沒查；{ models, defaultModel, error, url }。 */
+  refModels: null,
+  refModelsLoading: false,
   tab: DEFAULT_TAB,
   youtubePlaylists: [],
   youtubePlaylistsLoading: false,
@@ -189,11 +192,17 @@ const M_UPDATE_PROJECT_INFO = `
 `;
 
 const M_UPDATE_GENERATION = `
-  mutation UpdateGenerationSettings($projectKey: ID!, $width: Int, $height: Int, $turbo: Boolean) {
-    updateGenerationSettings(projectKey: $projectKey, width: $width, height: $height, turbo: $turbo) {
+  mutation UpdateGenerationSettings($projectKey: ID!, $width: Int, $height: Int, $turbo: Boolean, $refModel: String) {
+    updateGenerationSettings(projectKey: $projectKey, width: $width, height: $height, turbo: $turbo, refModel: $refModel) {
       success projectKey message
-      generation { width height turbo }
+      generation { width height turbo refModel }
     }
+  }
+`;
+
+const Q_REF_MODELS = `
+  query RefModels {
+    refModels { models defaultModel error url }
   }
 `;
 
@@ -256,7 +265,7 @@ const Q_PROJECT = `
           selectedVideos { targetId fileName url }
           ignoredVideos
           flaggedShots
-          generation { width height turbo }
+          generation { width height turbo refModel }
           links { targetKey targetName targetExists }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
@@ -1748,6 +1757,65 @@ function renderGenerationSettings(metadata) {
   `;
 }
 
+/**
+ * 專案目前生效的參考圖模型：metadata 的值優先；空字串代表沿用 config 預設
+ * （後端在 refModels.defaultModel 提供），兩者都沒有時回空字串。
+ */
+function refModelValue(metadata) {
+  const stored = String(metadata?.generation?.refModel || '').trim();
+  return stored || String(state.refModels?.defaultModel || '').trim();
+}
+
+function renderRefModelBar(metadata) {
+  if (state.refModels === null && !state.refModelsLoading) loadRefModels();
+  const current = refModelValue(metadata);
+  const models = [...(state.refModels?.models || [])];
+  // metadata 指定的模型可能已不在 ComfyUI 上；仍保留在清單裡讓使用者看得到目前值。
+  if (current && !models.includes(current)) models.unshift(current);
+  const busy = isBusy('generation');
+  const loading = state.refModelsLoading && !models.length;
+  const options = models.length
+    ? models.map((model) => `<option value="${esc(model)}"${model === current ? ' selected' : ''}>${esc(model)}</option>`).join('')
+    : '<option value="">（讀取模型清單中…）</option>';
+  const hint = state.refModels?.error
+    ? `讀取 ComfyUI 模型清單失敗：${state.refModels.error}`
+    : '只影響之後生成的參考圖（單筆與「生成全部」）；已生成的圖片不受影響';
+  return `
+    <div class="generation-bar ref-model-bar">
+      <label class="gen-field">
+        <span>參考圖模型</span>
+        <select data-role="gen-ref-model" ${busy || loading ? 'disabled' : ''}>${options}</select>
+      </label>
+      <button type="button" class="btn ghost mini" data-action="reload-ref-models"
+        ${busy || state.refModelsLoading ? 'disabled' : ''}>${state.refModelsLoading ? '讀取中…' : '重新整理模型'}</button>
+      <span class="hint">${esc(hint)}</span>
+    </div>
+  `;
+}
+
+/** 背景查詢後端的參考圖模型清單；只讀 ComfyUI /object_info，不會送出工作。 */
+async function loadRefModels({ force = false } = {}) {
+  if (state.refModelsLoading || (state.refModels && !force)) return;
+  state.refModelsLoading = true;
+  if (state.tab === 'refs') renderProject();
+  try {
+    const data = await gql(Q_REF_MODELS);
+    state.refModels = data.refModels
+      ? {
+          models: Array.isArray(data.refModels.models) ? data.refModels.models : [],
+          defaultModel: data.refModels.defaultModel || '',
+          error: data.refModels.error || null,
+          url: data.refModels.url || null,
+        }
+      : { models: [], defaultModel: '', error: '後端沒有回傳模型清單', url: null };
+  } catch (error) {
+    state.refModels = { models: [], defaultModel: '', error: error.message || String(error), url: null };
+  } finally {
+    state.refModelsLoading = false;
+    if (state.tab === 'refs') renderProject();
+  }
+}
+
 function projectOptionLabel(project) {
   const name = String(project.name || '').trim();
   return name ? `${name}（${project.key}）` : project.key;
@@ -1842,6 +1910,7 @@ function renderRefsTab(project, refAssetMap, metadata, batchBusy) {
           title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考圖">${esc(refBatchLabel)}</button>
         <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
       </div>
+      ${renderRefModelBar(metadata)}
       <div class="card-grid ref-grid">
         ${refCards || '<div class="empty-note">這個專案沒有 references。</div>'}
       </div>
@@ -2210,6 +2279,27 @@ async function saveGenerationSettings() {
       turbo: Boolean(turboInput.checked),
     });
     showToast(data.updateGenerationSettings.message || '已儲存生成設定', 'ok');
+    await refreshProject({ keepMerge: true });
+  } catch (error) {
+    showToast(error.message, 'error');
+    // 失敗時重繪，把 UI 還原成 metadata 現值。
+    renderProject();
+  } finally {
+    state.busy.delete('generation');
+    renderProject();
+  }
+}
+
+async function saveRefModel(model) {
+  if (!state.project || isBusy('generation')) return;
+  state.busy.add('generation');
+  renderProject();
+  try {
+    const data = await gql(M_UPDATE_GENERATION, {
+      projectKey: state.project.key,
+      refModel: model,
+    });
+    showToast(data.updateGenerationSettings.message || '已儲存參考圖模型', 'ok');
     await refreshProject({ keepMerge: true });
   } catch (error) {
     showToast(error.message, 'error');
@@ -3228,6 +3318,7 @@ projectView.addEventListener('click', (event) => {
 
   if (action === 'generate-ref') generateAsset('ref', id);
   else if (action === 'generate-video') generateAsset('video', id);
+  else if (action === 'reload-ref-models') loadRefModels({ force: true });
   else if (action === 'generate-all-refs') startBatch('ref');
   else if (action === 'generate-all-shots') startBatch('shot');
   else if (action === 'download-all-videos') forceDownloadAllVideos();
@@ -3307,6 +3398,10 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-role="gen-size"], [data-role="gen-turbo"]')) {
     saveGenerationSettings();
+    return;
+  }
+  if (input.matches('[data-role="gen-ref-model"]')) {
+    saveRefModel(input.value);
     return;
   }
   if (input.matches('[data-role="yt-playlist"]')) {

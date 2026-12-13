@@ -11,11 +11,11 @@ import { describeToolCall, runToolScript } from '../lib/tools.mjs';
  * 產物落在 <refsDir>/<ref_id>/plate_*.png，這裡回傳新產生（或最新）的那一個檔案。
  * resolver 已負責驗證專案、reference、自動選用 metadata 與組靜態 URL。
  */
-export async function generateRefImage({ project, reference, config }) {
+/**
+ * 單筆參考圖的工具參數；模型存在 project metadata（空字串時由 resolver 帶入 config 預設）。
+ */
+export function buildRefArgs(project, reference, config) {
   const cfg = config.generation.refs;
-  const dir = path.join(project.refsDir, reference.id);
-  const before = new Set((await listAssetFiles(dir, 'refs')).map((file) => file.name));
-
   const args = [
     '--json', project.filePath,
     '--output', project.refsDir,
@@ -23,7 +23,17 @@ export async function generateRefImage({ project, reference, config }) {
     '--width', String(cfg.width),
     '--height', String(cfg.height),
   ];
+  if (cfg.model) args.push('--model', cfg.model);
   if (cfg.force) args.push('--force');
+  return args;
+}
+
+export async function generateRefImage({ project, reference, config }) {
+  const cfg = config.generation.refs;
+  const dir = path.join(project.refsDir, reference.id);
+  const before = new Set((await listAssetFiles(dir, 'refs')).map((file) => file.name));
+
+  const args = buildRefArgs(project, reference, config);
 
   let result;
   try {

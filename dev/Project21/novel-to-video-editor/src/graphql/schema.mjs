@@ -51,6 +51,20 @@ export const typeDefs = /* GraphQL */ `
     height: Int!
     "生成時是否加上 --turbo。"
     turbo: Boolean!
+    "參考圖生成模型（UNET 檔名）；空字串代表沿 config 預設。"
+    refModel: String!
+  }
+
+  "ComfyUI 可用的參考圖模型清單（唯讀查詢，不會送出工作）。"
+  type RefModelList {
+    "z-image turbo（zit）UNET 模型檔名，依字母排序。"
+    models: [String!]!
+    "config.generation.refs.model 的預設模型；即使 ComfyUI 查詢失敗也會回傳。"
+    defaultModel: String!
+    "查詢 ComfyUI 失敗時的錯誤訊息；成功時為 null。"
+    error: String
+    "實際查詢的 ComfyUI 位址；查詢失敗時仍會帶上。"
+    url: String
   }
 
   "專案連結（A → B）：只存在來源專案的 metadata。"
@@ -453,6 +467,9 @@ export const typeDefs = /* GraphQL */ `
 
     "查詢批次投稿後各分鏡的下載狀態；可供前端輪詢。"
     videoBatchStatus(projectKey: ID!): VideoBatchStatus!
+
+    "列出 ComfyUI 上的 z-image turbo（zit）模型，供參考圖生成選擇；只讀 /object_info，不送出工作。"
+    refModels: RefModelList!
   }
 
   type Mutation {
@@ -502,11 +519,12 @@ export const typeDefs = /* GraphQL */ `
     updateTiktokMeta(projectKey: ID!, title: String, privacy: String, disableComment: Boolean, disableDuet: Boolean, disableStitch: Boolean): TiktokMetaResult!
 
     """
-    更新專案的分鏡生成設定（寫入 metadata.json）。
+    更新專案的分鏡生成設定與參考圖模型（寫入 metadata.json）。
     width / height 必須是支援的尺寸組合（608×352、736×416、864×480、960×544 及其直式）；
-    只傳 turbo 時尺寸維持原值。未設定過的專案預設 352×608、使用 turbo。
+    只傳 turbo 或 refModel 時尺寸維持原值。未設定過的專案預設 352×608、使用 turbo。
+    refModel 省略時維持原值；傳空字串代表回到 config 預設模型。
     """
-    updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean): GenerationSettingsResult!
+    updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean, refModel: String): GenerationSettingsResult!
 
     """
     在 config.newProjectDir（預設 default_story）建立一份空的劇本 JSON。
