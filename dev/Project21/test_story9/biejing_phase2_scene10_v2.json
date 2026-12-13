@@ -13,7 +13,7 @@
     {
       "id": "ref_sc10_hands_gauze",
       "type": "character_with_env",
-      "prompt": "Macro close-up reference split vertically at the center by a taut, semi-transparent ivory-red sheer gauze curtain. On the left inside the dim candlelit room, A-Nian's slender hand in a bright crimson-red and gold embroidered sleeve cuff presses its palm flat against the inner surface of the sheer gauze. On the exact opposite right side outside in warm red lantern light, Shen Zhaoning's hand in a deep ink-black and crimson-gold embroidered sleeve cuff presses its palm flat against the outer surface of the gauze, visibly diffused through the fine translucent fabric weave, aligned palm-to-palm with only the thin cloth between them. Cinematic film still, realistic lighting, no subtitles, no captions."
+      "prompt": "Macro close-up of two young East Asian women's hands only, no faces, split vertically at the center by a taut, semi-transparent ivory-red sheer gauze curtain. On the left inside the dim candlelit room, a young East Asian woman's slender hand in a bright crimson-red and gold embroidered sleeve cuff presses its palm flat against the inner surface of the sheer gauze. On the exact opposite right side outside in warm red lantern light, another young East Asian woman's slender hand in a deep ink-black and crimson-gold embroidered sleeve cuff presses its palm flat against the outer surface of the gauze, visibly diffused through the fine translucent fabric weave, aligned palm-to-palm with only the thin cloth between them. Cinematic film still, realistic lighting, no subtitles, no captions."
     },
     {
       "id": "ref_cat_sc10_warm",
@@ -23,7 +23,7 @@
     {
       "id": "ref_anian_sc10_dark_kneeling",
       "type": "character_with_env",
-      "prompt": "A-Nian, a 24-year-old East Asian woman with delicate features, wearing a bright crimson-red and gold phoenix-and-peony bridal robe without any crown, hair neatly pinned up. She is kneeling on a dark rug inside a pitch-dark traditional bridal chamber illuminated only by cold dark blue rainy night light and a faint distant lightning glow, tear tracks on her cheeks, hands trembling. Cinematic film still, realistic lighting, no subtitles, no captions."
+      "prompt": "A-Nian, a 24-year-old East Asian woman with delicate features, wearing a bright crimson-red and gold phoenix-and-peony bridal robe without any crown, hair neatly pinned up. She is kneeling on a dark rug inside a pitch-dark traditional bridal chamber illuminated only by cold dark blue rainy night light, tear tracks on her cheeks, hands trembling. Cinematic film still, realistic lighting, no subtitles, no captions."
     },
     {
       "id": "ref_zhaoning_sc10_dark_standing",
@@ -76,7 +76,7 @@
     },
     {
       "id": "shot_05",
-      "prompt": "Medium shot inside the dimly lit bridal chamber looking toward the sheer gauze curtain. On the left inside, A-Nian in her bright crimson-red and gold bridal robe without a crown leans close to the veil, one hand gripping her sleeve nervously while the other rests on the fabric. Through the semi-transparent gauze on the right in the red lantern glow, Shen Zhaoning's tall silhouette in ink-black and crimson-gold court robe and golden cat-ear crown stands unmoving. A-Nian whispers anxiously in a tense young woman's voice: \"他們說，今晚會有人來殺郡主。\" Shen Zhaoning responds from outside in a cool, calm, muffled young woman's voice: \"我知道。所以今晚，郡主不在這間房裡。\" Audio: anxious close female voice inside alternating with calm, gauze-muffled female voice outside, steady night rain ambience. No subtitles, no captions.",
+      "prompt": "Medium close-up inside the dimly lit bridal chamber looking closely toward the sheer gauze curtain. On the left inside, A-Nian in her bright crimson-red and gold bridal robe without a crown leans close to the veil, gripping her sleeve nervously as her lips move while whispering anxiously in a tense young woman's voice: \"他們說，今晚會有人來殺郡主。\" The camera subtly shifts focus through the thin, highly translucent gauze on the right, where warm red lantern light clearly illuminates Shen Zhaoning's face, golden cat-ear crown, and ink-black and crimson-gold collar behind the veil; Shen Zhaoning tilts her chin slightly, her face and visibly moving lips clearly seen through the thin fabric as she responds in a cool, calm, muffled young woman's voice: \"我知道。所以今晚，郡主不在這間房裡。\" Audio: anxious close female voice inside alternating with calm, gauze-muffled female voice outside, steady night rain ambience. No subtitles, no captions.",
       "duration": 10,
       "dialog": "他們說，今晚會有人來殺郡主。我知道。所以今晚，郡主不在這間房裡。",
       "ref_ids": [
@@ -85,7 +85,7 @@
     },
     {
       "id": "shot_06",
-      "prompt": "Reverse medium shot outside the sheer gauze in the dark palace corridor. On the left in warm red lantern light, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown turns her eyes sharp and lethal toward the dark outer eaves, one hand resting near her hidden blade. Beyond the translucent gauze on the right inside the dim room, A-Nian's diffused silhouette in bright crimson-red bridal robe listens intently. A-Nian asks from inside in a muffled, worried young woman's voice: \"那這間房裡是誰？\" Shen Zhaoning speaks clearly in the foreground in a cold, commanding, fiercely protective young woman's voice: \"是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。\" Audio: muffled female voice from inside the gauze, followed by crisp, chillingly resolute female voice outside, low night wind and rain. No subtitles, no captions.",
+      "prompt": "Reverse medium close-up outside the sheer gauze in the dark palace corridor. Beyond the thin, highly translucent gauze on the right inside the dim room, warm candlelight clearly illuminates A-Nian's face and bright crimson-red collar through the fine weave; A-Nian leans slightly closer to the veil, her face and visibly moving lips clearly seen through the thin fabric as she asks in a muffled, worried young woman's voice: \"那這間房裡是誰？\" The camera racks focus sharply to the left foreground in warm red lantern light, where Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown turns her eyes sharp and lethal toward the dark outer eaves, one hand resting near her hidden blade, speaking clearly with firm lip movement in a cold, commanding, fiercely protective young woman's voice: \"是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。\" Audio: muffled female voice from inside the gauze, followed by crisp, chillingly resolute female voice outside, low night wind and rain. No subtitles, no captions.",
       "duration": 10,
       "dialog": "那這間房裡是誰？是我妹妹。誰敢動她，我就讓誰的九族，都沒機會後悔。",
       "ref_ids": [
@@ -103,7 +103,7 @@
     },
     {
       "id": "shot_08",
-      "prompt": "Over-the-shoulder medium shot from inside the dim bridal chamber behind A-Nian on the left in her bright crimson-red and gold bridal robe without a crown, looking past her shoulder through the sheer gauze toward Shen Zhaoning on the right in her ink-black and crimson-gold court robe and golden cat-ear crown standing guard in the lantern-lit dark corridor. A-Nian's fingers tighten against the veil as she asks in a pleading, quivering young woman's voice: \"為什麼不進來？\" Shen Zhaoning answers from outside in a low, sober, gauze-muffled young woman's voice: \"因為我進去了，他們就知道裡面有兩個。\" Audio: pleading close female voice inside and sober muffled female voice outside, continuous night rain. No subtitles, no captions.",
+      "prompt": "Over-the-shoulder medium close-up from inside the dim bridal chamber on the left, angled slightly past A-Nian's bright crimson-red and gold bridal robe shoulder so her three-quarter profile and moving lips are visible as she tightens her fingers against the veil and asks in a pleading, quivering young woman's voice: \"為什麼不進來？\" The camera racks focus through the thin, highly translucent sheer gauze curtain to the right, where warm red lantern light clearly illuminates Shen Zhaoning's face, golden cat-ear crown, and ink-black and crimson-gold collar behind the veil; Shen Zhaoning holds her ground and turns slightly toward the fabric, her face and visibly moving lips clearly seen through the thin weave as she answers in a low, sober, gauze-muffled young woman's voice: \"因為我進去了，他們就知道裡面有兩個。\" Audio: pleading close female voice inside and sober muffled female voice outside, continuous night rain. No subtitles, no captions.",
       "duration": 8,
       "dialog": "為什麼不進來？因為我進去了，他們就知道裡面有兩個。",
       "ref_ids": [
@@ -113,7 +113,7 @@
     {
       "id": "shot_09",
       "prompt": "Reverse medium close-up from outside the sheer gauze in the dim red lantern light. On the left outside, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown leans slightly closer to the fabric, her palm pressed firmly against the veil, jaw set in stern warning. Beyond the translucent gauze on the right inside the dim room, A-Nian in her bright crimson-red bridal robe nods stiffly. Shen Zhaoning speaks in an urgent, commanding, low young woman's voice: \"阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。\" Audio: firm, urgent female voice outside over rising night wind and rain. No subtitles, no captions.",
-      "duration": 10,
+      "duration": 9,
       "dialog": "阿念，聽好。等一下無論聽見什麼，都不要出聲，不要開門，不要掀這塊紗。",
       "ref_ids": [
         "ref_sc10_split_out_to_in"
@@ -121,7 +121,7 @@
     },
     {
       "id": "shot_10",
-      "prompt": "Medium close-up inside the dim bridal chamber looking through the sheer gauze. On the left inside, A-Nian in her bright crimson-red and gold bridal robe without a crown trembles slightly, her fingers sliding a fraction down the fabric as she looks up toward the veil. Beyond the gauze on the right in the red lantern light, Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown lifts her chin with a brief, proud smile. A-Nian asks in a shaky, fearful young woman's voice: \"要是你輸了呢？\" Shen Zhaoning laughs softly from outside in a confident, slightly muffled young woman's voice: \"我從十四歲開始，就沒有輸過。\" Audio: fearful female voice inside, soft confident chuckle and muffled female voice outside, rain pattering harder. No subtitles, no captions.",
+      "prompt": "Medium close-up inside the dim bridal chamber at eye level looking through the thin, highly translucent sheer gauze curtain. On the left inside, A-Nian in her bright crimson-red and gold bridal robe without a crown stands upright facing the veil, trembling slightly as her fingers slide a fraction down the fabric while she looks straight ahead at eye level; her face and visibly moving lips are clearly seen as she asks in a shaky, fearful young woman's voice: \"要是你輸了呢？\" The camera subtly shifts focus through the thin gauze to the right in the warm red lantern light, where Shen Zhaoning in her ink-black and crimson-gold court robe and golden cat-ear crown stands upright facing the veil with a brief, proud smile, her face and visibly moving lips clearly illuminated as she laughs softly in a confident, slightly muffled young woman's voice: \"我從十四歲開始，就沒有輸過。\" Audio: fearful female voice inside, soft confident chuckle and muffled female voice outside, rain pattering harder. No subtitles, no captions.",
       "duration": 7,
       "dialog": "要是你輸了呢？我從十四歲開始，就沒有輸過。",
       "ref_ids": [
@@ -167,13 +167,21 @@
     },
     {
       "id": "shot_15",
-      "prompt": "Continuous camera movement starting in a close-up outside the sheer gauze curtain in the cold dark blue pouring rain, then transitioning inside. Outside the veil, Shen Zhaoning, wearing a deep ink-black and crimson-gold court robe and golden cat-ear crown, stands with her robe torn at the shoulder and dark blood seeping through; she winces subtly, clenching her jaw to endure the pain, grips her blood-stained unsheathed blade tightly at her side with trembling knuckles, then slowly straightens her spine like an unyielding pillar to shield the curtain. The camera then pans smoothly across the blood-spotted lower edge of the sheer gauze into the pitch-dark bridal chamber lit only by faint cold blue lightning glow. Inside on the dark floor rug, A-Nian in her bright crimson-red and gold bridal robe without a crown kneels behind the veil, pressing her forehead against the sheer gauze while her trembling fingers clutch the rug tightly. In the foreground at the base of the gauze, Persian Cat Master, a fluffy white-and-cream Persian cat with a red cape and golden bell, sits motionless facing the dark corridor, ears lowered, tail curling slowly around its paws, mouth completely closed and lips not moving. An off-screen inner monologue in a low, solemn, deeply moved aristocratic voice speaks: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" Audio: solemn off-screen inner monologue over steady pouring night rain, faint fabric rustle, and quiet muffled sobbing inside. No subtitles, no captions.",
-      "duration": 9,
+      "prompt": "Medium-low shot inside the pitch-dark traditional bridal chamber, lit only by cold dark blue rainy night light and faint distant lightning glow through the sheer gauze curtain, with dark blood stains seeping subtly along the bottom hem of the veil. Inside on the dark floor rug, A-Nian, wearing a bright crimson-red and gold bridal robe without a crown, drops heavily to her knees behind the veil; her trembling fingers clutch the rug fabric tightly as her shoulders heave with silent sobs, and she bows forward to press her forehead firmly against the inner surface of the sheer gauze. In the foreground at the base of the gauze, Persian Cat Master, a fluffy white-and-cream Persian cat with a small dark red cape, silk ribbon bow, and golden bell, sits facing the gauze hem, lowering its ears and curling its tail slowly around its paws, its mouth completely closed and lips not moving. An off-screen inner monologue in a low, solemn, deeply moved aristocratic voice speaks: \"她擋住了。本座看見了。……本座不喜歡看見這個。\" Audio: solemn off-screen inner monologue over steady pouring night rain and quiet muffled sobbing inside. No subtitles, no captions.",
+      "duration": 8,
       "dialog": "她擋住了。本座看見了。……本座不喜歡看見這個。",
       "ref_ids": [
         "ref_anian_sc10_dark_kneeling",
-        "ref_zhaoning_sc10_dark_standing",
         "ref_cat_sc10_dark"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Medium close-up outside the sheer gauze curtain in a dark palace veranda corridor under cold dark blue pouring rain and faint lightning glow. Shen Zhaoning, wearing a deep ink-black and crimson-gold phoenix-and-peony court robe and an ornate golden cat-ear crown, stands alone in front of the outer side of the veil with her robe torn at the shoulder and dark blood seeping through. She winces subtly, raising one hand briefly to press against her bleeding shoulder while clenching her jaw, then lowers her blood-stained unsheathed blade as dark droplets fall onto the wet wood planks near the lower hem of the gauze. Slowly straightening her spine, she plants her feet firmly like an unyielding pillar to shield the curtain behind her. Continuous steady pouring night rain, sharp wind, and faint dripping droplets filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_zhaoning_sc10_dark_standing"
       ]
     }
   ]
