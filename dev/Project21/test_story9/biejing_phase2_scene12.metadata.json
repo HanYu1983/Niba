@@ -2,14 +2,25 @@
   "projectKey": "test_story9/biejing_phase2_scene12.json",
   "name": "別境 雙生換命 第十一章：重逢與水鏡 後編",
   "description": "黃昏時分，沈昭寧獨自來到荷池邊，一身白金與紅相間的衣裳在晚霞中顯得格外沉靜。波斯貓大人蹲坐在她身旁。平靜如鏡的池水裡映出了一個倒影，但那倒影卻不是此刻的她——水裡那個穿著灰藍補丁襦裙、辮子散開的女子，正仰起頭靜靜看著她。\n\n「大人，你說，水裡那個人，是我，還是她？」",
-  "updatedAt": "2026-12-09T13:18:47.292Z",
-  "selectedRefs": {},
-  "selectedVideos": {},
+  "updatedAt": "2026-12-13T15:32:35.453Z",
+  "selectedRefs": {
+    "ref_anian_water_reflection": "plate_00024_.png"
+  },
+  "selectedVideos": {
+    "SC12_S05": "_SC12_S05_00007_.mp4"
+  },
   "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 480,
+    "height": 864,
+    "turbo": false
+  },
+  "links": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
+    "title": "別境 雙生換命 第十一章：重逢與水鏡 後編",
+    "description": "黃昏時分，沈昭寧獨自來到荷池邊，一身白金與紅相間的衣裳在晚霞中顯得格外沉靜。波斯貓大人蹲坐在她身旁。平靜如鏡的池水裡映出了一個倒影，但那倒影卻不是此刻的她——水裡那個穿著灰藍補丁襦裙、辮子散開的女子，正仰起頭靜靜看著她。\n\n「大人，你說，水裡那個人，是我，還是她？」",
+    "playlist": "別境 雙生換命",
     "privacy": "public"
   },
   "tiktok": {
