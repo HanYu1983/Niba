@@ -27,6 +27,7 @@ import {
   buildLastFrame,
   buildMinimaxR2V,
   buildMinimaxT2V,
+  buildMinimaxMusic,
   buildSdxlT2I,
   buildTextGen,
   buildUpscaleVideo,
@@ -239,7 +240,7 @@ const outRoot = join(testRoot, "downloads");
 
 await check("every workflow template has a tool, and every tool has a template", () => {
   const cov = coverage();
-  assert.equal(cov.files.length, 8);
+  assert.equal(cov.files.length, 9);
   assert.deepEqual(cov.unmapped_files, []);
   assert.deepEqual(cov.missing_files, []);
   assert.deepEqual(listWorkflowFiles().sort(), cov.files);
@@ -472,6 +473,50 @@ await check("text_gen honours sampling overrides and system prompts", async () =
   assert.equal(workflow["3"].inputs["sampling_mode.seed"], 11);
   assert.equal(workflow["3"].inputs.system_prompt, "you are terse");
   assert.equal(workflow["3"].inputs.use_default_template, false);
+});
+
+/* ------------------------------------------------------------------ music builder */
+
+await check("music_gen drives the MiniMax graph: seed node, max_duration, tiled switch", () => {
+  const { workflow, summary } = buildMinimaxMusic({
+    prompt: "guzheng, rain, slow",
+    lyrics: "[Verse]\nhi",
+    duration_sec: 45,
+    seed: 7,
+    steps: 12,
+    cfg: 2,
+    tiled: false
+  });
+
+  assert.equal(workflow["37:13"].inputs.caption, "guzheng, rain, slow");
+  assert.equal(workflow["37:13"].inputs.lyrics, "[Verse]\nhi");
+  assert.equal(workflow["37:13"].inputs.max_duration, 45);
+  assert.equal(workflow["37:13"].inputs.cfg_scale, 2);
+  assert.deepEqual(workflow["37:13"].inputs.seed, ["37:38", 0], "the encode seed stays wired");
+  assert.equal(workflow["37:38"].inputs.seed, 7, "one SeedNode feeds both nodes");
+  assert.deepEqual(workflow["37:9"].inputs.seed, ["37:38", 0]);
+  assert.equal(workflow["37:9"].inputs.steps, 12);
+  assert.equal(workflow["37:9"].inputs.cfg, 2);
+  assert.equal(workflow["37:43"].inputs.switch, false, "tiled:false takes the plain decode branch");
+  assert.equal(workflow["35"].inputs["format"], "mp3");
+  assert.equal(workflow["35"].inputs["format.quality"], "V0");
+  assert.equal(summary.backend, "minimax-music-3");
+  assert.equal(summary.lyrics_chars, "[Verse]\nhi".length);
+  assertNoDanglingLinks(workflow);
+});
+
+await check("music_gen defaults to a 30 s instrumental and rejects impossible input", () => {
+  const { workflow, summary } = buildMinimaxMusic({ prompt: "lofi bed" });
+  assert.equal(summary.max_duration_sec, 30);
+  assert.equal(workflow["37:13"].inputs.lyrics, "", "no lyrics means instrumental");
+  assert.equal(summary.steps, 30);
+  assert.equal(summary.cfg, 1.7);
+  assert.equal(workflow["37:43"].inputs.switch, true, "tiled decode by default");
+
+  assert.throws(() => buildMinimaxMusic({ prompt: "x", duration_sec: 999 }), /at most 360/);
+  assert.throws(() => buildMinimaxMusic({ prompt: "x", duration_sec: -1 }), /positive number/);
+  assert.throws(() => buildMinimaxMusic({ prompt: "x", quality: "64k" }), /quality must be one of/);
+  assert.throws(() => buildMinimaxMusic({ prompt: "   " }), /prompt is required/);
 });
 
 /* ------------------------------------------------------------------ metadata */
@@ -827,7 +872,7 @@ await check("comfy_status reports url, queue, models and preflight", async () =>
 await check("comfy_workflows lists templates and their tools", async () => {
   const res = await client.callTool({ name: "comfy_workflows", arguments: {} });
   const body = JSON.parse(res.content[0].text);
-  assert.equal(body.tools.length, 8);
+  assert.equal(body.tools.length, 9);
   assert.deepEqual(body.coverage.unmapped_files, []);
   assert.match(body.workflow_dir, /workflow$/);
 });

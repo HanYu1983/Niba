@@ -30,7 +30,7 @@ ComfyUI side is HTTP, so nothing else is lost.
 | `metadata.mjs` | `metadata.json` (url, download root, timeout, client id) |
 | `jobs.mjs` | the job ledger: one `jobs/<prompt_id>.json` per submission |
 | `runner.mjs` | tool call → build → submit → record → wait → download |
-| `mcp_core.mjs` | MCP registration (14 tools) |
+| `mcp_core.mjs` | MCP registration (15 tools) |
 | `mcp_server_stdio.mjs` | stdio entry point |
 | `cli.mjs` | run any tool without MCP |
 | `test/smoke.mjs` | 40 checks against a fake ComfyUI (no GPU needed) |
@@ -74,6 +74,7 @@ Register once in `../opencode.json`:
 | `minimax_r2v` | `video_minimax_h3_r2v.json` | video + audio (up to 9 reference images) |
 | `upscale_video` | `utility-gan_upscaler.json` | video (4x) |
 | `text_gen` | `llm_qwen3_5_text_gen.json` | text (optionally about an image) |
+| `music_gen` | `audio_minimax_music_3.json` | audio (MiniMax Music 3, MP3) |
 | `comfy_status` | — | reachability, GPU, queue, models, per-tool preflight |
 | `comfy_workflows` | — | templates ↔ tools, unmapped files |
 | `comfy_job` | — | list the job ledger / inspect / re-download a job |
@@ -125,6 +126,20 @@ Every generator takes the same four run options:
   ]
 }
 ```
+
+```jsonc
+// music_gen — an instrumental bed for a cut; add lyrics: for a song
+{
+  "prompt": "Sparse solo guzheng over soft rain, melancholic, slow, cinematic, no drums, wide stereo bed",
+  "duration_sec": 45,
+  "steps": 30,
+  "cfg": 1.7,
+  "quality": "V0",
+  "filename_prefix": "audio/biejing/sc05_bgm"
+}
+```
+
+→ one MP3 in `files`, with `kind: "audio"` and the same `path` / `bytes` fields as an image.
 
 ## How paths work
 
@@ -234,6 +249,18 @@ comfy_job { "tool": "minimax_r2v", "limit": 50 }
 - **`text_gen`** — Qwen3.5 4B VL. Without `image` the LoadImage branch is dropped; with one, the
   model describes it. `system_prompt` replaces the built-in template. The answer comes back as
   `texts: [{ node, slot, text }]`.
+- **`music_gen`** — MiniMax Music 3, running on local weights
+  (`minimax_music3_dit_fp16` + `minimax_music3_text_encoder_pruned_int8_convrot` +
+  `minimax_music3_dav`). `prompt` is the production brief, `lyrics` the words with `[Verse]` /
+  `[Chorus]` / `[Instrumental]` tags — empty means an instrumental bed. `duration_sec` is only an
+  upper bound (max 360); the encode node's realised length feeds the empty latent, so the two stay
+  in sync. One `SeedNode` drives both the encode and the KSampler, `cfg` is applied to both, and
+  `tiled` (default true) picks the tiled VAE decode branch so long songs still fit in VRAM.
+  Output is MP3 with `kind: "audio"` in the file list.
+
+  Note: the parked `audio_music_gen.json` used the Sonilo 1.5 **partner** node instead. It never
+  ran here — the node returns `Unauthorized: Please login first to use this node.` (Sonilo API 401)
+  because the box is not signed in to comfy.org, and every generation is billed there.
 
 ## Preflight
 

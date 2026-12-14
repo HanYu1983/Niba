@@ -33,11 +33,14 @@ export class ComfyError extends Error {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const VIDEO_EXT = /\.(mp4|webm|mov|mkv|avi)$/i;
+const AUDIO_EXT = /\.(mp3|wav|flac|ogg|opus|m4a|aac)$/i;
 
 function kindOf(item) {
   const meta = item?.metadata ?? {};
   if (typeof meta.kind === "string") return meta.kind;
-  return VIDEO_EXT.test(item?.filename ?? "") ? "video" : "image";
+  const name = item?.filename ?? "";
+  if (VIDEO_EXT.test(name)) return "video";
+  return AUDIO_EXT.test(name) ? "audio" : "image";
 }
 
 /** Reject anything that could climb out of the download root. */

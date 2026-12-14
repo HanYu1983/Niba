@@ -20,6 +20,23 @@
       "type": "local",
       "command": ["node", "F:\\han\\Niba\\dev\\Project21\\tela_mcp\\mcp_server_stdio.mjs"],
       "enabled": false
+    },
+    "editkin": {
+      "type": "local",
+      "command": [
+        "node",
+        "F:\\han\\Editkin\\node_modules\\tsx\\dist\\cli.mjs",
+        "F:\\han\\Editkin\\src\\mcp\\server.ts"
+      ],
+      "environment": {
+        "EDITKIN_WORKSPACE": "F:\\han\\Niba\\dev\\Project21",
+        "EDITKIN_FONT_ROOT": "F:\\han\\Niba\\dev\\Project21\\.editkin\\fonts",
+        "EDITKIN_FFMPEG_PATH": "C:\\Users\\final\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+        "EDITKIN_FFPROBE_PATH": "C:\\Users\\final\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.exe",
+        "HAO_FFMPEG_PATH": "C:\\Users\\final\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+        "HAO_FFPROBE_PATH": "C:\\Users\\final\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.exe"
+      },
+      "enabled": true
     }
   }
 }

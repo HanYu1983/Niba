@@ -487,5 +487,43 @@ export function createMcpServer() {
     async (p) => guard(() => runTool("text_gen", p, p))
   );
 
+  /* ---------------------------------------------------------------- audio */
+
+  server.registerTool(
+    "music_gen",
+    {
+      title: "music_gen",
+      description:
+        "Text to music on the local MiniMax Music 3 weights (audio_minimax_music_3.json), saved as MP3 into " +
+        "output_dir. `prompt` is the production brief (genre, mood, instruments, tempo, mix); `lyrics` is the " +
+        "words with [Verse] / [Chorus] / [Instrumental] tags — leave it empty for an instrumental bed. " +
+        "duration_sec is an upper bound: the model may end the song earlier. 30 steps at cfg 1.7 is the " +
+        "template default; tiled decode (default) keeps long songs inside VRAM.",
+      inputSchema: {
+        prompt: z
+          .string()
+          .describe("production brief / caption: genre, mood, instruments, BPM, key, mix character"),
+        lyrics: z
+          .string()
+          .optional()
+          .describe('song words with [Verse] / [Chorus] / [Instrumental] tags; omit or "" for an instrumental'),
+        duration_sec: z.number().positive().optional().describe("upper bound in seconds, default 30; max 360"),
+        steps: z.number().int().positive().optional().describe("default 30"),
+        cfg: z.number().positive().optional().describe("default 1.7 (applied to both the encode and the sampler)"),
+        top_k: z.number().int().positive().optional().describe("encode top_k, default 50"),
+        sampler_name: z.string().optional().describe("default euler"),
+        scheduler: z.string().optional().describe("default simple"),
+        tiled: z.boolean().optional().describe("default true: decode through VAEDecodeAudioTiled"),
+        tile_size: z.number().int().positive().optional().describe("tiled decode tile size, default 1536"),
+        overlap: z.number().int().positive().optional().describe("tiled decode overlap, default 64"),
+        quality: z.enum(["V0", "128k", "320k"]).optional().describe('MP3 bitrate, default "V0" (highest)'),
+        seed: z.number().int().nonnegative().optional().describe("omit for a random seed"),
+        filename_prefix: z.string().optional().describe('default "audio/minimax_music3"; may contain a subfolder'),
+        ...RUN_OPTS
+      }
+    },
+    async (p) => guard(() => runTool("music_gen", p, p))
+  );
+
   return server;
 }

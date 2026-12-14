@@ -432,6 +432,82 @@ export async function buildUpscaleVideo(args, ctx) {
   };
 }
 
+/* ------------------------------------------------------------------ music */
+
+const MUSIC_DURATION_MAX = 360;
+const AUDIO_QUALITIES = ["V0", "128k", "320k"];
+
+/**
+ * audio_minimax_music_3.json — MiniMax Music 3, text (caption) + lyrics to a song, fully local.
+ *
+ * `max_duration` is an upper bound: the model may end the song earlier, and the encode node's
+ * second output (the realised length in seconds) feeds the empty latent, so the two stay in sync.
+ * One `SeedNode` drives both the encode and the sampler. `tiled` picks the tiled VAE decode branch
+ * through the template's If/Else switch — useful for long songs on a small card.
+ */
+export function buildMinimaxMusic(args) {
+  const wf = loadWorkflow("audio_minimax_music_3.json");
+  const encode = wf["37:13"].inputs;
+  const sampler = wf["37:9"].inputs;
+  const save = wf["35"].inputs;
+  const seed = clampSeed(args.seed);
+
+  encode.caption = requirePrompt(args);
+  encode.lyrics = typeof args.lyrics === "string" ? args.lyrics : "";
+  encode.seed = ["37:38", 0];
+  wf["37:38"].inputs.seed = seed;
+
+  const seconds = args.duration_sec ?? 30;
+  if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 1) {
+    throw new ComfyError("duration_sec must be a positive number of seconds", { got: args.duration_sec });
+  }
+  if (seconds > MUSIC_DURATION_MAX) {
+    throw new ComfyError(`duration_sec must be at most ${MUSIC_DURATION_MAX}`, { got: seconds });
+  }
+  encode.max_duration = seconds;
+
+  const steps = positiveInt(args.steps, 30, "steps");
+  sampler.steps = steps;
+  const cfg = args.cfg ?? 1.7;
+  if (typeof cfg !== "number" || !(cfg > 0)) throw new ComfyError("cfg must be a positive number", { got: args.cfg });
+  sampler.cfg = cfg;
+  encode.cfg_scale = cfg;
+  if (args.top_k !== undefined) encode.top_k = positiveInt(args.top_k, 50, "top_k");
+  if (args.sampler_name) sampler.sampler_name = args.sampler_name;
+  if (args.scheduler) sampler.scheduler = args.scheduler;
+
+  // Both decoders stay wired; the switch only decides which one runs.
+  const tiled = args.tiled !== false;
+  wf["37:43"].inputs.switch = tiled;
+  if (args.tile_size !== undefined) wf["37:42"].inputs.tile_size = positiveInt(args.tile_size, 1536, "tile_size");
+  if (args.overlap !== undefined) wf["37:42"].inputs.overlap = positiveInt(args.overlap, 64, "overlap");
+
+  const quality = args.quality ?? "V0";
+  if (!AUDIO_QUALITIES.includes(quality)) {
+    throw new ComfyError(`quality must be one of ${AUDIO_QUALITIES.join(", ")}`, { got: quality });
+  }
+  save["format"] = "mp3";
+  save["format.quality"] = quality;
+  save.filename_prefix = args.filename_prefix ?? "audio/minimax_music3";
+
+  return {
+    workflow: wf,
+    summary: {
+      backend: "minimax-music-3",
+      model: wf["37:6"].inputs.unet_name,
+      caption: encode.caption,
+      lyrics_chars: encode.lyrics.length,
+      max_duration_sec: seconds,
+      steps,
+      cfg,
+      tiled,
+      quality,
+      seed,
+      filename_prefix: save.filename_prefix
+    }
+  };
+}
+
 /* ------------------------------------------------------------------ text */
 
 /** llm_qwen3_5_text_gen.json — Qwen3.5 VL, optionally looking at one image. */
@@ -559,6 +635,17 @@ export const TOOLS = [
     kind: "text",
     build: buildTextGen,
     requires: { clips: ["qwen3.5_4b_bf16.safetensors"] }
+  },
+  {
+    tool: "music_gen",
+    workflow: "audio_minimax_music_3.json",
+    kind: "audio",
+    build: buildMinimaxMusic,
+    requires: {
+      unets: ["minimax_music3_dit_fp16.safetensors"],
+      clips: ["minimax_music3_text_encoder_pruned_int8_convrot.safetensors"],
+      vaes: ["minimax_music3_dav.safetensors"]
+    }
   }
 ];
 
