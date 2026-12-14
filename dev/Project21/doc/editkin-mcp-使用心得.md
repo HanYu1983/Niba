@@ -1,7 +1,8 @@
 # Editkin MCP 使用心得與踩坑記錄
 
 - 建立日期：2026-12-14
-- 對應文件：`doc/editkin-mcp-status.md`（可用性評估）
+- 最後更新：2026-12-14 16:15（補第 5–8 節：WorkBuddy 註冊、工具地圖、配樂自動化、省 token 技巧）
+- 對應文件：`doc/editkin-mcp-status.md`（可用性評估）、`doc/editkin-音樂能力.md`
 - 測試工作區：`F:\han\Niba\dev\Project21`
 - 環境：Windows / Node v24.15.0 / FFmpeg 9.1（winget Gyan build）/ Editkin 0.15.0 社群原始碼（`F:\han\Editkin`）
 
@@ -111,8 +112,14 @@ create_project
 ```
 
 - `fontSize` 要隨畫布寬度換算：1080 寬用 54（預設），720 寬用 40 左右最順眼。
+  `captionAss.ts` 的 `PlayResX/PlayResY` 就是專案寬高，所以 `fontSize` 是**實際像素**，不是相對值
+  （544×960 的豎屏實測 30 剛好、`marginV` 64）。
 - `start` / `duration` 是**時間軸秒數**（不是畫格）。
 - 中文用 `Noto Sans TC` 沒問題，沒有缺字或亂碼。
+- 文字裡的 `\n` 會被轉成 ASS 的 `\N`（真換行），多行台詞可以直接放進同一個 caption；
+  `,` 會被換成全形 `，`，`\` 會被換成 `／`。
+- **有轉場時，SRT 時間不能直接沿用**：疊化會讓時間軸每段往前移，必須逐段換算
+  （`offset = 0.5 × 段序`），並以剪點中線為字幕換手點，否則疊化區間會同時出現兩句、疊成 5 行。見 2.4.1。
 
 ### 1.5 輸出與驗證
 
@@ -170,6 +177,29 @@ ffprobePath: process.env.HAO_FFPROBE_PATH,
 2. 專案畫布改成跟素材同尺寸 416×736（排除縮放因素）→ 一樣有條紋（`overlay-native-size-test.mp4`）
 
 → 不是 keyframe、也不是 scale 造成，而是 **FFmpeg fallback 路徑的半透明多軌合成**本身有問題。要真正解決大概得靠 GPU compositor（目前沒有）。
+
+> **2026-12-14 16:30 更正：cross-dissolve 其實可行。**
+> 同一台機器、同一個 fallback planner，用 SC13 的 8 段素材重做，疊化乾淨、無條紋（`sc13_crossfade_final.mp4`）。
+> 與上面失敗案例的差異：這次是「每段一條獨立 video 軌 + 上層 clip 的 keyframes 由 opacity 0→1」，
+> 且畫布與素材同尺寸（544×960）、clip 無額外 transform。靜態 opacity 0.5 的舊測試為何失敗仍未查明。
+> 實務結論：**先照 2.10 的配方試，抽格確認沒條紋再往下做**；不要因為 2.4 就直接放棄疊化。
+
+#### 2.4.1 可用的 cross-dissolve 配方（已驗證）
+
+1. 第 i 段放第 i 條 video 軌（`add_track`，後加的在上面），8 段就需要 8 條。
+2. 每段 `timelineStart = 前段 start + 前段 duration − XFADE`（XFADE 取 0.5s；總長會縮短 7×0.5=3.5s）。
+3. 除第一段外，clip 的 `keyframes` 直接帶兩顆：`time=0` opacity 0、`time=XFADE` opacity 1，`easing: ease_in_out`。
+   **不需要**另外呼叫 `add_keyframe`，`add_clip` 一次寫進去即可。
+4. 音訊會跟著重疊（兩段同時發聲 0.5s）。若兩段都有對白，建議把 XFADE 壓到 0.3s，或先確認對白不在段頭段尾。
+
+驗收（我這次用的客觀指標）：
+
+```bash
+# 剪點突變強度：硬切 0.616 → 疊化 0.02~0.10
+ffmpeg -ss <剪點前0.6s> -t 1.2 -i out.mp4 -vf "select='gt(scene,0)',metadata=print:key=lavfi.scene_score" -f null -
+# 有無掉黑：疊化中點 YAVG 應與兩側接近（實測 90~116，無 16 附近的值）
+ffmpeg -ss <中點> -i out.mp4 -frames:v 1 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -f null -
+```
 
 ### 2.5 lens_blur_cut 直接讓 render 失敗
 
@@ -239,6 +269,11 @@ get_remote_setup_status → {"status":"BLOCK","error":"Editkin MCP 缺少受信�
 | 輸出 | `render_project`，`preferGpu: false`（反正沒有 GPU compositor） |
 | 驗收 | `ffprobe` 看 stream + `ffmpeg` 抽格開圖看字幕與剪點 |
 | 路徑 | 一律相對於 `EDITKIN_WORKSPACE`，不可用 `..` 或絕對路徑 |
+| 加配樂 | 用 `comfyui.music_gen` 生成 → `import_asset(role: background-music)` + `add_clip` 到 `audio-main`（`auto_add_music` 曲庫為空，別浪費時間） |
+| 配樂音量 | 有旁白 0.35–0.45；純畫面 0.8–1.0 |
+| render 後補響度 | `volume=2.5dB,alimiter=limit=0.72:level=disabled`，然後 `-c:v copy` |
+| 查專案狀態 | `get_project_summary`（別直接讀 `.editkin.json`） |
+| 學 command schema | 讀既有專案 JSON 抄欄位，**不要**故意觸發錯誤（會噴 386KB） |
 
 ---
 
@@ -255,3 +290,189 @@ get_remote_setup_status → {"status":"BLOCK","error":"Editkin MCP 缺少受信�
 | `test.editkin.json` / `out.mp4` / `frame.png` | 最早的字型與字幕驗證 |
 
 素材來源：`test_story9\output\biejing_phase2_scene5\video\`（14 段，416×736，皆有音軌）
+
+---
+
+## 5. 在 WorkBuddy 裡註冊（與 opencode 不同）
+
+上面 2.10 提的是 `opencode.json`。若要在 **WorkBuddy** 用同一個 server，設定檔是
+`C:\Users\final\.workbuddy-ai\mcp.json`（注意是 `.workbuddy-ai`，不是 `.workbuddy`），
+而且 schema 跟 opencode 不一樣，照抄會靜默失效。
+
+### 5.1 正確格式
+
+```json
+"editkin": {
+  "type": "stdio",
+  "command": "node",
+  "args": [
+    "F:\\han\\Editkin\\node_modules\\tsx\\dist\\cli.mjs",
+    "F:\\han\\Editkin\\src\\mcp\\server.ts"
+  ],
+  "env": { "EDITKIN_WORKSPACE": "F:\\han\\Niba\\dev\\Project21", "...": "..." }
+}
+```
+
+### 5.2 三個致命欄位差異
+
+| 欄位 | opencode / 直覺寫法 | WorkBuddy 要求 | 後果 |
+|---|---|---|---|
+| `type` | `"local"` | 只能是 `stdio` / `http` / `sse` | 非三者會**原樣放行**（等於忽略） |
+| `command` | 陣列 `["node", "x.ts"]` | **字串**，參數放 `args` | 丟 `Invalid stdio MCP command` |
+| 環境變數 | `environment` | `env` | 變數不會注入，路徑全失效 |
+
+來源：`app.asar` 內載入器只對 `type==='stdio'` 做 `typeof command === 'string'` 校驗，
+其餘 type 直接 `return entry`，不報錯也不啟動。
+
+### 5.3 驗證三步（缺一不可）
+
+```powershell
+# 1. 有沒有真的 spawn 起來（要有 stdio-connected）
+Select-String -Path "$env:USERPROFILE\.workbuddy-ai\logs\daemon.log" -Pattern "custom-mcp:editkin" | Select-Object -Last 5
+# 2. 有沒有寫入信任記錄
+Get-Content "$env:USERPROFILE\.workbuddy-ai\mcp-approvals.json"
+# 3. 工具目錄有沒有掛上（看 mcp-tool-list.json 的更新時間是否晚於改檔時間）
+```
+
+`daemon.log` 出現 `{"id":"custom-mcp:editkin","pidSpawned":...,"elapsedMs":2012}` 才算連上。
+另外 **自訂 MCP 首次必須在連接器頁按「信任」**，否則日誌完全沒有 editkin 字樣。
+
+### 5.4 冷啟動約 2 秒
+
+因為入口是 `tsx` 直譯 TypeScript（`src/mcp/server.ts`，46KB）。若嫌慢，可先 `npm run build`
+改用 `dist/` 的 js 入口；好處是啟動降到數百毫秒，代價是每次改原始碼要重編。
+實測 `elapsedMs=2012`，WorkBuddy 會記一筆 `SLOW` 警告，但不影響使用。
+
+---
+
+## 6. 工具地圖（tools/list 回 64 個）
+
+`mcp__editkin__*` 共 64 個，不要企圖一次看完 description（會吃掉大量 context）。按用途分：
+
+| 分類 | 代表工具 |
+|---|---|
+| **核心編輯（最常用）** | `create_project`、`apply_edit_commands`、`validate_project`、`render_project`、`get_project_summary`、`get_timeline_window` |
+| Autopilot 規劃 | `get_autopilot_contract`、`get_autopilot_design_brief`、`audit_autopilot_plan`、`apply_autopilot_plan`、`record_autopilot_outcome` |
+| Autopilot 批次 | `run_autopilot_batch`、`start_autopilot_batch_job`、`get_autopilot_batch_job`、`get_autopilot_batch_status`、`cancel_autopilot_batch_job` |
+| 素材智慧 | `prepare_ai_material`、`get_material_context`、`view_material_keyframes`、`record_material_semantics`、`start_ai_editing_session` |
+| 編輯部批次 | `audit_editorial_batch_plan`、`create_editorial_batch_projects`、`render_editorial_batch` |
+| 創意 preset | `list_creative_presets`、`apply_creative_preset`、`prepare_clip_motion_preset`、`prepare_floating_frame_scene`、`resolve_cinematic_recipe` |
+| 音樂 / 節拍 | `auto_add_music`、`compile_beat_montage` |
+| 素材庫 | `list_creative_assets`、`add_creative_asset_to_timeline` |
+| Skill / Plugin | `list_installed_editkin_skills`、`get_editkin_skill_pack`、`resolve_editkin_skill_workflow`、`list_installed_plugins`、`compile_plugin_application` |
+| Roto / Keyer | `inspect_roto_keyer_capabilities`、`prepare_autopilot_auto_roto`、`build_autopilot_roto_keyer_decision` |
+| 調色 | `propose_reference_white_balance`、`propose_auto_color_exposure` |
+| 遠端協作 | `get_remote_setup_status`、`list_remote_provider_connectors`、`verify_remote_access`（見 2.9，預設被擋） |
+| Podcast | `direct_podcast_speakers` |
+
+**優先看 `get_project_summary`**：它的 description 明講「不把完整 Timeline 塞進 model context」，
+回傳只有 `resolution/fps/duration/assetCount/trackCount/clipCount/captionCount`。
+要細節再用 `get_timeline_window` 取一段，不要直接讀 `.editkin.json`（幾百 KB 起跳）。
+
+---
+
+## 7. 配樂自動化：comfyui.music_gen + editkin 剪入
+
+2026-12-14 實測「按影片內容生成音樂並剪進成片」，結論：**生成與剪入可全自動，
+但「看片寫 prompt」這一步沒有工具，得靠視覺模型補**。
+
+### 7.1 誰負責什麼
+
+| 環節 | 工具 | 說明 |
+|---|---|---|
+| 生成音樂 | `comfyui.music_gen`（本地 MiniMax Music 3） | 吃文字 prompt + 可選 lyrics + `duration_sec`(≤360) |
+| 選曲（非生成） | `editkin.auto_add_music` | 從授權 BGM 曲庫按主題/長度/BPM 挑，**曲庫目前是空的** |
+| 剪入 | `apply_edit_commands` 的 `import_asset` + `add_clip` | 放 `audio-main` 軌 |
+| 輸出 | `render_project` | 混音與 ducking 都在這步 |
+
+`auto_add_music` 現階段不可用，實測 `list_installed_editkin_skills` 回
+`{"pluginCount":0}`、`candidates:[]` —— 沒有 Skill Pack / 曲庫就沒有可挑的東西。
+
+### 7.2 音樂軌的 add_clip 寫法
+
+跟影片 clip 完全一樣的必填欄位，差別只在 `trackId` 與 `volume`：
+
+```json
+{
+  "type": "add_clip",
+  "clip": {
+    "id": "clip-music-1",
+    "assetId": "asset-music-1",
+    "trackId": "audio-main",
+    "timelineStart": 0,
+    "sourceStart": 0,
+    "duration": 49.865641,
+    "volume": 0.42,
+    "transform": { "x": 0, "y": 0, "scale": 1, "rotation": 0, "opacity": 1 },
+    "color": { "brightness": 0, "contrast": 1, "saturation": 1, "hue": 0, "exposure": 0,
+               "temperature": 0, "tint": 0, "pivot": 0.5, "shadows": 0, "highlights": 0,
+               "blacks": 0, "whites": 0,
+               "whiteBalanceRed": 0, "whiteBalanceGreen": 0, "whiteBalanceBlue": 0 },
+    "keyframes": []
+  }
+}
+```
+
+要點：
+
+- 音樂 asset 的 `role` 給 `"background-music"`（`import_asset.asset.role`），讓輸出的 ducking 有依據
+- `duration` 用**影片長度**（不是音樂長度），音樂比畫面長就自然被截掉
+- 有旁白時 `volume` 抓 **0.35–0.45**；純畫面無旁白可拉到 0.8–1.0
+
+### 7.3 實測數據（49.87s / 544×960 / 24fps，已有中文旁白）
+
+| 項目 | 值 |
+|---|---|
+| 生成耗時 | 約 6 分鐘（52s 音樂、30 steps、RTX 5060 Ti 剩 7GB VRAM） |
+| 音樂規格 | 51.99s / 44.1kHz / 立體聲 / V0，mean −20.7dB |
+| 渲染 | `h264_nvenc`、1197 幀、21.4MB、`planner: typescript-fallback`、約 1 分鐘 |
+| 原片旁白 | mean −14.9dB、峰值 0.0dB |
+| 成品 | 旁白峰值 −5.6dB、音樂段 −21.8dB（差約 16dB，不搶人聲） |
+
+### 7.4 render 後整體偏小聲 → 要補一級
+
+editkin 的混音有留餘裕，實測同一段（20–24s）原片 mean −14.9dB、成品 −23.2dB，
+**整體掉了約 8dB**。要交付得自己補：
+
+```bash
+ffmpeg -i in.mp4 -af "volume=2.5dB,alimiter=limit=0.72:level=disabled:attack=3:release=80" \
+       -c:v copy -c:a aac -b:a 192k -movflags +faststart out.mp4
+```
+
+- 實測結果：−18.2 LUFS / −2.99 dBTP → −15.72 LUFS / −2.79 dBTP
+- **`alimiter` 的 `level` 預設是 `true`，會把訊號歸一化到 `limit` 電平**。不寫 `level=disabled`
+  會出現「加了限幅反而更大聲」的怪事（實測 −14.59 → −12.01 LUFS，且 true peak 衝到 +0.15 dBTP）
+- 驗收一律用 `loudnorm=print_format=json` 看 `input_i` / `input_tp`，別只看 `volumedetect`
+
+### 7.5 還缺的兩個環節
+
+1. **內容理解**：music_gen 只認文字。要「按內容」得先抽幀 → 視覺模型描述 → 寫成
+   prompt（樂器/調性/BPM/情緒）。這一步目前是人在（或 agent）迴圈裡做的，不是工具內建。
+2. **節拍對齊**：`compile_beat_montage` 需要 beat 分析結果，而 music_gen 回傳的 MP3
+   不帶 BPM/beat 元數據。所以現在是「音樂鋪滿 + 壓低音量」，不是卡點剪輯。
+
+---
+
+## 8. 省 token 的實作技巧
+
+1. **`add_clip` 缺欄位會噴 386KB 的 schema**。它把整個 oneOf 聯集（幾十種 command）
+   全部印出來，一次就燒掉幾萬 token。正確做法：先讀一個**既有專案**的 JSON
+   （如 `.editkin-test/test.editkin.json`）把 `transform` / `color` 抄下來，不要靠錯誤訊息學 schema。
+2. **`apply_edit_commands` 一次丟一批**：`import_asset` + `add_clip` 可以同一個 call 原子套用，
+   失敗會整批不生效（回 `status: GREEN` 才代表全成功，另有 `appliedCommandCount` 可核對）。
+3. **查進度用 `get_project_summary`**，不要 `Read` 整個 `.editkin.json`。
+4. **`validate_project` 很便宜**，render 前跑一次，能提早抓到軌道/片段接縫問題（回 GREEN 才輸出）。
+5. 長時間生成（如 music_gen）用 `wait:false` 拿 `prompt_id`，再用 `comfy_job` 輪詢，
+   避免一次阻塞呼叫被工具超時砍掉。
+
+---
+
+## 9. 本輪（配樂）產出
+
+| 檔案 | 說明 |
+|---|---|
+| `test_story9/output/music_test/editkin_music_test.editkin.json` | 可再編輯的專案（影片 + 配樂兩軌） |
+| `test_story9/output/music_test/biejing_scene13_with_bgm.mp4` | editkin 原始渲染（偏小聲，−18.2 LUFS） |
+| `test_story9/output/music_test/biejing_scene13_with_bgm_final.mp4` | **交付版**（補響度後 −15.72 LUFS / −2.79 dBTP） |
+| `output/audio/music_test_biejing_scene13_00001.mp3` | 生成的配樂本體（51.99s） |
+| `test_story9/output/music_test/contact_sheet.jpg` | 3×3 抽幀聯繫表（寫 prompt 的依據） |
