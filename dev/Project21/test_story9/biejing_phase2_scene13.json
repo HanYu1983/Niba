@@ -27,7 +27,7 @@
     {
       "id": "SC13_S02",
       "prompt": "Medium two-shot across the antique stone-and-wood go board in a golden autumn courtyard with red maple leaves drifting through warm late-afternoon sunlight. On the left, the young woman in a dark-blue and moon-white casual dress holds a black go stone with a relaxed smile and speaks in a cool, warm-toned, unhurried young female voice: \"這一局，你執白，我執黑。\" On the right, the identical young woman in an exquisite silk ruqun dress leans forward slightly with playful eyes and asks in a clear, bright, cheerful young female voice: \"輸的人呢？\" Audio: alternating relaxed and playful female voices over gentle autumn breeze, no music. No subtitles, no captions.",
-      "duration": 7,
+      "duration": 5,
       "dialog": "這一局，你執白，我執黑。\n輸的人呢？",
       "ref_ids": [
         "ref_zhaoning_autumn_courtyard",
@@ -75,7 +75,7 @@
     },
     {
       "id": "SC13_S07",
-      "prompt": "Medium close-up centered on the fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell sitting upright behind the center of the go board, staring straight into the camera with proud, smug eyes, mouth completely closed and lips not moving. In the soft-focus foreground edges, the two laughing sisters sit on either side of the board under warm golden autumn sunlight. Inner monologue in the aloof, haughty, slightly nasal aristocratic voice: \"可惜這兩個傻子到現在還不知道——棋子是本座擺的。\" Audio: smug inner monologue over faint distant laughter and rustling leaves, no music. No subtitles, no captions.",
+      "prompt": "Medium close-up centered on the fluffy white-and-cream Persian cat with a silk ribbon bow and gold bell sitting upright behind the center of the go board. Instead of staring at the camera, the cat casts a brief, aloof side-glance toward the soft-focus laughing sisters at the foreground edges, then lowers its gaze to the go stones on the board. Slowly lifting one fluffy front paw, the cat lightly rests and taps a single go stone while its fluffy tail swishes unhurriedly behind it. The cat tilts its chin slightly upward and gives a slow, smug half-blink with proud, half-lidded eyes, its jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Warm golden autumn sunlight illuminates the scene. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in an aloof, haughty, slightly nasal aristocratic voice: \"可惜這兩個傻子到現在還不知道——棋子是本座擺的。\" Audio: faint distant laughter and rustling leaves first, followed by the smug off-screen inner voiceover over the ambient sounds, no music. No subtitles, no captions.",
       "duration": 7,
       "dialog": "可惜這兩個傻子到現在還不知道——棋子是本座擺的。",
       "ref_ids": [
@@ -87,7 +87,7 @@
     {
       "id": "SC13_S08",
       "prompt": "Tight close-up on the fluffy white-and-cream Persian cat facing directly toward the camera in warm golden autumn sunlight behind the go board. The cat leisurely raises its left front paw and licks it once, then looks back at the camera with mouth completely closed, lips not moving, as its inner monologue speaks in an unhurried, knowing aristocratic voice: \"不過這一局，本座也還沒下完。\" At the end of the sentence, the image cuts abruptly to a solid pitch-black screen accompanied by a single crisp gold bell chime. Audio: knowing inner monologue, cut to silence with a single clear gold bell ring, no music. No subtitles, no captions.",
-      "duration": 6,
+      "duration": 4,
       "dialog": "不過這一局，本座也還沒下完。",
       "ref_ids": [
         "ref_cat_autumn_courtyard"
