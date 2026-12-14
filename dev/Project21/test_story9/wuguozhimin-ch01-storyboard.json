@@ -62,12 +62,14 @@
       "prompt": "Extreme close-up on the dark computer monitor screen in a dim study room at night, showing lines of encrypted message text appearing inside the chat window (interface text only, not a subtitle), with the faint silhouette of the journalist's eyes subtly reflected on the dark glass bezel. High-contrast cool monitor glow. Calm, measured, persuasive synthesized off-screen voice speaking in Mandarin over faint room tone: \"他們是跨越國界的統治者，他們沒有國旗，卻擁有全世界。\" No subtitles, no captions.",
       "duration": 9,
       "dialog": "他們是跨越國界的統治者，他們沒有國旗，卻擁有全世界。",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
     },
     {
       "id": "shot_08",
       "prompt": "Close-up on a Taiwanese male journalist in his late twenties with messy short black hair and a dark navy shirt, seated in a dim study room at night under harsh frontal-low monitor light. Framed to include his face and clenched fist resting beside the keyboard, his jaw tightens and knuckles whiten as suppressed anger builds, eyes fixed on the screen, lips not moving. Calm, measured, persuasive synthesized off-screen voice speaking in Mandarin over faint room tone: \"而你我，以及所有被他們利用的普通人，都是地國的公民。\" No subtitles, no captions.",
-      "duration": 9,
+      "duration": 6,
       "dialog": "而你我，以及所有被他們利用的普通人，都是地國的公民。",
       "ref_ids": [
         "ref_linzichen_study_night"

@@ -2,16 +2,18 @@
   "projectKey": "test_story9/wuguozhimin-ch01-storyboard.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-13T17:05:44.605Z",
-  "selectedRefs": {},
+  "updatedAt": "2026-12-14T02:25:33.663Z",
+  "selectedRefs": {
+    "ref_linzichen_study_night": "plate_00028_.png"
+  },
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 544,
-    "height": 960,
+    "width": 352,
+    "height": 608,
     "turbo": true,
-    "refModel": "zImageUltimateNSFW_v20.safetensors"
+    "refModel": "harukiMIX_zit2606_pruned_fp8.safetensors"
   },
   "links": [],
   "youtube": {
