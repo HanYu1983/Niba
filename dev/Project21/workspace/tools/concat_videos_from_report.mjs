@@ -13,10 +13,15 @@
  * --transition <name> adds a cut transition and always re-encodes; --transition-dur <sec>
  * overrides its length. Transitions that consume running time at a cut report it through
  * `overlapSec`, so the subtitle timeline below is built from the shifted starts and stays
- * aligned; the implemented `dip` costs no time, so the film length is unchanged.
+ * aligned; `dip` costs no time, `crossfade` eats `seconds` at every cut.
  * A bare `--transition` means the default effect (`dip`); `--transition none` is a hard cut.
  * Available names live in workspace/lib/transitions.mjs (see TRANSITIONS); the list is
  * printed on an unknown name.
+ *
+ *   --transition crossfade --transition-dur 0.5     # 交叉溶解，每個接縫吃 0.5s
+ *
+ * There is no separate "remapped SRT": cue times are derived from the transition-aware
+ * timeline below, so switching --transition rewrites the SRT correctly by construction.
  *
  * The merged file is probed after the join and its length compared with the planned
  * timeline: `duration_drift_sec` in the summary is the difference, and a warning is
@@ -228,8 +233,8 @@ if (withTransition) {
   }
 }
 // `overlapSec` is the only thing that can move the timeline: 0 (dip) keeps the film
-// exactly as long as the clips, a negative value (crossfade) shortens it at every cut.
-const timeline = timelineFromDurations(clips.map((c) => c.duration), transition.effect);
+// exactly as long as the clips, a positive value (crossfade) shortens it at every cut.
+const timeline = timelineFromDurations(clips.map((c) => c.duration), transition.effect, transition.seconds);
 const expectedTotal = timeline.total;
 const overlapTotal = Number((clipsTotal - expectedTotal).toFixed(3));
 const reencode = reencodeArg || withTransition;

@@ -282,12 +282,20 @@ node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\v
 | --- | --- | --- | --- |
 | `none` | 硬切，不處理接縫 | – | 否 |
 | `dip` | 前一段淡出黑 → 後一段淡入黑（dip to black） | 0.25s | 否 |
+| `crossfade` | 交叉溶解，兩段畫面與聲音真正疊化（`xfade` + `acrossfade`） | 0.5s | **是**，每個接縫吃 `--transition-dur` |
 
 `dip` 只對畫面尾端與頭端做 `fade`／`afade`，片段長度完全不變，所以**總片長與字幕時間軸
-都不動**（實測 15 段 154.72s → 154.71s，差 1 幀內）。新效果只要在
-`workspace/lib/transitions.mjs` 的 `TRANSITIONS` 加一個物件即可，主流程與字幕都不用改：
-`overlapSec()` 回傳 0 表示不吃片長，回傳負值（例如 crossfade）就會在每個接縫縮短影片，
-字幕時間軸由 `timelineFromDurations()` 自動跟著位移。
+都不動**（實測 15 段 154.72s → 154.71s，差 1 幀內）。
+
+`crossfade` 是真的把後一段提前、與前一段重疊疊化：8 段 × 0.5s 會讓成片比硬切短 3.5s。
+字幕不用另外處理——`overlapSec()` 回傳每個接縫吃掉的秒數，`timelineFromDurations()`
+把時間軸整體往前推，`cueEndFor()` 讓每句字幕在下一個剪點換手，所以同一份 dialog 換轉場
+就會自動得到正確的 SRT（沒有「重映射檔」這種東西，也不需要）。
+接縫長度會自動夾在相鄰兩段各一半以內，短鏡頭不會要求比自己還長的疊化。
+
+新效果只要在 `workspace/lib/transitions.mjs` 的 `TRANSITIONS` 加一個物件即可，主流程與字幕
+都不用改：`overlapSec()` 回傳 0 表示不吃片長，回傳正值（例如 crossfade 的 `seconds`）就會在
+每個接縫縮短影片。
 
 字幕仍以「實際片長」計時；有轉場時會先把每段長度對齊到 frame 邊界
 （例如 24fps 下 6.58s → 158 幀）再排時間軸，避免每段進位累積成偏移。

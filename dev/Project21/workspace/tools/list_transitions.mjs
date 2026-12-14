@@ -16,8 +16,8 @@ const transitions = Object.values(TRANSITIONS).map((effect) => ({
   id: effect.id,
   label: effect.label,
   defaultDuration: Number(effect.defaultDuration) || 0,
-  // 0 = film length unchanged, negative = each cut eats time (e.g. crossfade).
-  overlapSec: Number(effect.overlapSec(0, SAMPLE)) || 0,
+  // 0 = film length unchanged, positive = each cut eats that many seconds (crossfade).
+  overlapSec: Number(effect.overlapSec(0, SAMPLE, Number(effect.defaultDuration) || 0)) || 0,
 }));
 
 console.log(JSON.stringify({ transitions }, null, 2));

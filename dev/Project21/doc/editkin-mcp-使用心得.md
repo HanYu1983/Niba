@@ -201,6 +201,11 @@ ffmpeg -ss <剪點前0.6s> -t 1.2 -i out.mp4 -vf "select='gt(scene,0)',metadata=
 ffmpeg -ss <中點> -i out.mp4 -frames:v 1 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -f null -
 ```
 
+> 同一效果已另外實作在批次工具裡（不需要開 editkin、不需要多軌）：
+> `node workspace/tools/concat_videos_from_report.mjs --jobs ... --transition crossfade --transition-dur 0.5`
+> 走 FFmpeg 原生 `xfade` + `acrossfade`，8 段實測同樣乾淨（scene score 0.04~0.11），
+> 且字幕時間軸由 `timelineFromDurations()` 自動跟著位移。細節見 `workspace/README.md`。
+
 ### 2.5 lens_blur_cut 直接讓 render 失敗
 
 ```
