@@ -10,6 +10,18 @@
  * Order comes from the jobs' shots[] array (the order the jobs were submitted).
  * Stream copy is the default; --reencode forces H.264/AAC when a join drifts.
  *
+ * --transition <name> adds a cut transition and always re-encodes; --transition-dur <sec>
+ * overrides its length. Transitions that consume running time at a cut report it through
+ * `overlapSec`, so the subtitle timeline below is built from the shifted starts and stays
+ * aligned; the implemented `dip` costs no time, so the film length is unchanged.
+ * A bare `--transition` means the default effect (`dip`); `--transition none` is a hard cut.
+ * Available names live in workspace/lib/transitions.mjs (see TRANSITIONS); the list is
+ * printed on an unknown name.
+ *
+ * The merged file is probed after the join and its length compared with the planned
+ * timeline: `duration_drift_sec` in the summary is the difference, and a warning is
+ * printed when it is large enough to push the burned subtitles off their shots.
+ *
  * Every selected clip is probed for its real duration. Dialog timing is built from those
  * durations, so each shot's subtitle starts and ends exactly on its clip. A simple YouTube
  * SRT (`<out>.<lang>.srt`) is written next to the merged video by default; --srt <file>
@@ -21,8 +33,9 @@ import { basename, dirname, extname, resolve } from "node:path";
 
 import { boolArg, numArg, parseArgs, usage } from "../lib/args.mjs";
 import { created, newestOwnedFolder } from "../lib/folders.mjs";
-import { concat, probe } from "../lib/media.mjs";
+import { concat, concatWithTransition, probe } from "../lib/media.mjs";
 import { toSrt } from "../lib/subtitle.mjs";
+import { cueEndFor, resolveTransition, timelineFromDurations, TRANSITION_IDS } from "../lib/transitions.mjs";
 
 const VIDEO_RE = /\.(mp4|webm|mov|mkv)$/i;
 const args = parseArgs();
@@ -30,7 +43,7 @@ const args = parseArgs();
 const jobsArg = args.jobs ?? args.json ?? args.report ?? args._[0];
 if (!jobsArg || jobsArg === true) {
   usage("missing --jobs <render_jobs.json>", [
-    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode] [--srt <file>|--no-srt]"
+    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode] [--transition <name>] [--transition-dur <sec>] [--srt <file>|--no-srt]"
   ]);
 }
 
@@ -51,8 +64,22 @@ const knownShotIds = jobs.shots.map((s) => s?.id).filter(Boolean);
 const rootArg = args.root ?? args.output ?? args["output-root"];
 const outputRoot = rootArg && rootArg !== true ? resolve(String(rootArg)) : resolve(String(jobs.output ?? dirname(jobsFile)));
 const out = resolve(String(args.out ?? resolve(outputRoot, "merged.mp4")));
-const reencode = boolArg(args, "reencode", false);
+const reencodeArg = boolArg(args, "reencode", false);
 const dryRun = boolArg(args, "dry-run", false);
+
+// `--transition` alone means "the default simple effect"; `none` is an explicit hard cut.
+// Unknown names are a usage error, so a typo can never silently produce a hard cut film.
+const transitionName = args.transition === undefined
+  ? "none"
+  : args.transition === true
+    ? "dip"
+    : String(args.transition);
+let transition;
+try {
+  transition = resolveTransition(transitionName, args["transition-dur"]);
+} catch (e) {
+  usage(e.message, [`available transitions: ${TRANSITION_IDS.join(", ")}`]);
+}
 
 const lang = String(args.lang ?? "zh-Hant");
 const writeSrt = boolArg(args, "srt", true);
@@ -149,10 +176,11 @@ for (const shot of shots) {
 
 /* ------------------------------------------- real durations -> subtitle timeline */
 
-let actualTotal = 0;
+let clipsTotal = 0;
 let probeFallbacks = 0;
 for (const clip of clips) {
   const info = probe(clip.file);
+  clip.info = info;
   const actual = Number(info.duration_sec);
   if (Number.isFinite(actual) && actual > 0) {
     clip.duration = actual;
@@ -167,18 +195,56 @@ for (const clip of clips) {
         (clip.duration ? `using planned ${clip.duration}s` : "subtitle timing may be wrong")
     );
   }
-  actualTotal += clip.duration;
+  clipsTotal += clip.duration;
 }
 
-const cues = [];
-let cueAt = 0;
-for (const clip of clips) {
-  const start = cueAt;
-  cueAt += clip.duration;
-  const text = dialogFor(clip.shot);
-  if (!text) continue;
-  cues.push({ seg: clip.id, start, end: start + clip.duration, text });
+/* ------------------------------------------- transition-aware timeline */
+
+// A transition needs at least one cut; a single clip is always a plain copy/encode.
+const withTransition = clips.length > 1 && transition.effect.id !== "none";
+if (!withTransition && transition.effect.id !== "none") {
+  console.error(`warning: --transition ${transition.effect.id} ignored, there are only ${clips.length} clip(s)`);
 }
+if (withTransition && !(transition.seconds > 0)) {
+  usage(`--transition ${transition.effect.id} needs a positive --transition-dur`, [
+    `e.g. --transition ${transition.effect.id} --transition-dur 0.3`
+  ]);
+}
+// The filter graph can only cut on frame boundaries, so a 6.58s clip becomes 158 frames
+// (6.5833s). Round the durations onto the frame grid *before* timing the subtitles, or
+// every clip's rounded-up last frame accumulates and slides the cues off their shots.
+if (withTransition) {
+  const fps = Number(clips[0]?.info?.fps);
+  if (Number.isFinite(fps) && fps > 0) {
+    clipsTotal = 0;
+    for (const clip of clips) {
+      const frames = Math.round(clip.duration * fps);
+      if (frames > 0) {
+        clip.duration = frames / fps;
+        clip.info = { ...clip.info, duration_sec: clip.duration };
+      }
+      clipsTotal += clip.duration;
+    }
+  }
+}
+// `overlapSec` is the only thing that can move the timeline: 0 (dip) keeps the film
+// exactly as long as the clips, a negative value (crossfade) shortens it at every cut.
+const timeline = timelineFromDurations(clips.map((c) => c.duration), transition.effect);
+const expectedTotal = timeline.total;
+const overlapTotal = Number((clipsTotal - expectedTotal).toFixed(3));
+const reencode = reencodeArg || withTransition;
+
+const cues = [];
+clips.forEach((clip, index) => {
+  const text = dialogFor(clip.shot);
+  if (!text) return;
+  cues.push({
+    seg: clip.id,
+    start: timeline.starts[index],
+    end: cueEndFor(timeline.starts, expectedTotal, index),
+    text
+  });
+});
 
 const srt = writeSrt && cues.length ? toSrt(cues, { maxLine }) : null;
 
@@ -190,9 +256,13 @@ console.log(
       output: out,
       clips: clips.length,
       skipped: skipped.length,
-      mode: reencode ? "reencode" : "copy",
+      mode: withTransition ? `transition:${transition.effect.id}` : reencode ? "reencode" : "copy",
+      transition: withTransition
+        ? { id: transition.effect.id, seconds: transition.seconds, overlap_total_sec: overlapTotal }
+        : { id: "none", seconds: 0, overlap_total_sec: 0 },
       total_mb: Number((clips.reduce((n, c) => n + statSync(c.file).size, 0) / 1048576).toFixed(1)),
-      actual_duration_sec: Number(actualTotal.toFixed(3)),
+      clips_duration_sec: Number(clipsTotal.toFixed(3)),
+      expected_duration_sec: Number(expectedTotal.toFixed(3)),
       cues: cues.length,
       probe_fallbacks: probeFallbacks,
       story: storyFile,
@@ -213,21 +283,49 @@ if (!clips.length) {
   process.exitCode = skipped.length || probeFallbacks ? 1 : 0;
 } else {
   const list = resolve(dirname(out), `${basename(out, extname(out))}_concat.txt`);
-  const info = concat({ files: clips.map((c) => c.file), out, listFile: list, reencode });
+  // A transition cannot be expressed through the concat demuxer, so it goes through a
+  // filter_complex that rebuilds every clip at its probed length; otherwise keep the
+  // (fast) stream copy unless the caller asked for a re-encode.
+  const info = withTransition
+    ? concatWithTransition({
+        files: clips.map((c) => c.file),
+        infos: clips.map((c) => c.info),
+        out,
+        effect: transition.effect,
+        seconds: transition.seconds
+      })
+    : concat({ files: clips.map((c) => c.file), out, listFile: list, reencode });
 
   if (srt) {
     mkdirSync(dirname(srtFile), { recursive: true });
     writeFileSync(srtFile, srt, "utf8");
   }
 
+  // The subtitles were timed against `expectedTotal`; if the encoder drifted away from
+  // it, later cues slide off their shots. Report it instead of hiding it.
+  const drift = Number((Number(info.duration_sec ?? 0) - expectedTotal).toFixed(3));
+  const tolerance = Math.max(0.15, transition.seconds);
+  if (Math.abs(drift) > tolerance) {
+    console.error(
+      `warning: merged length ${info.duration_sec}s vs planned ${expectedTotal.toFixed(3)}s ` +
+        `(drift ${drift}s); subtitles may drift toward the end`
+    );
+  }
+
   console.log(
     JSON.stringify(
       {
         output: out,
-        list,
+        list: withTransition ? null : list,
         srt: srt ? srtFile : null,
         cues: cues.length,
-        clips_duration_sec: Number(actualTotal.toFixed(3)),
+        mode: withTransition ? `transition:${transition.effect.id}` : reencode ? "reencode" : "copy",
+        transition: withTransition
+          ? { id: transition.effect.id, seconds: transition.seconds, overlap_total_sec: overlapTotal }
+          : { id: "none", seconds: 0, overlap_total_sec: 0 },
+        clips_duration_sec: Number(clipsTotal.toFixed(3)),
+        expected_duration_sec: Number(expectedTotal.toFixed(3)),
+        duration_drift_sec: drift,
         mb: Number((info.bytes / 1048576).toFixed(2)),
         duration_sec: info.duration_sec,
         resolution: `${info.width}x${info.height}`,

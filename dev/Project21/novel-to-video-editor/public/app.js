@@ -16,6 +16,15 @@ const VIDEO_SIZE_OPTIONS = [
   { width: 960, height: 544, orientation: '橫式' },
 ];
 const DEFAULT_VIDEO_SIZE = { width: 352, height: 608 };
+
+/**
+ * 合併轉場的選擇存在 localStorage，換專案／重整都沿用。
+ * 可選的效果清單由 GraphQL 的 mergeTransitions 提供（來源是 workspace/lib/transitions.mjs），
+ * 前端不自己寫死名稱。
+ */
+const MERGE_TRANSITION_KEY = 'nve.mergeTransition';
+const MERGE_SECONDS_KEY = 'nve.mergeSeconds';
+const MERGE_SECONDS_RANGE = { min: 0.05, max: 3 };
 const TAB_LABELS = {
   shots: '分鏡',
   refs: '參考圖',
@@ -39,6 +48,19 @@ const state = {
   /** app-metadata.json：{ path, completedProjects: [{ key, exists, refCount, shotCount }] } */
   appMetadata: { path: '', completedProjects: [] },
   merge: null,
+  /**
+   * 合併轉場選單：null = 還沒查；{ list, error }。
+   * 使用者選擇：{ transition, seconds }；seconds = null 表示用該效果的預設長度。
+   */
+  mergeTransitions: null,
+  mergeForm: {
+    transition: localStorage.getItem(MERGE_TRANSITION_KEY) || 'none',
+    seconds: (() => {
+      const raw = localStorage.getItem(MERGE_SECONDS_KEY);
+      const value = Number(raw);
+      return raw !== null && Number.isFinite(value) && value > 0 ? value : null;
+    })(),
+  },
   busy: new Set(),
   search: '',
   /** 工具列目前展開的下拉選單：null | 'project' | 'tools' */
@@ -363,10 +385,16 @@ const M_TOGGLE_FLAG = `
 `;
 
 const M_MERGE = `
-  mutation Merge($projectKey: ID!) {
-    mergeProjectVideos(projectKey: $projectKey) {
-      success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile
+  mutation Merge($projectKey: ID!, $transition: String, $transitionSeconds: Float) {
+    mergeProjectVideos(projectKey: $projectKey, transition: $transition, transitionSeconds: $transitionSeconds) {
+      success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile transition transitionSeconds
     }
+  }
+`;
+
+const Q_MERGE_TRANSITIONS = `
+  query MergeTransitions {
+    mergeTransitions { id label defaultDuration overlapSec }
   }
 `;
 
@@ -1673,8 +1701,113 @@ function renderTabButtons() {
 }
 
 /**
+ * 合併轉場選單：效果 + 長度。
+ * 效果清單來自後端（workspace/lib/transitions.mjs），所以新增效果時這裡不用改。
+ */
+function renderMergeTransitionField(busy) {
+  const list = state.mergeTransitions?.list || [];
+  const current = state.mergeForm.transition;
+  const option = list.find((item) => item.id === current) || null;
+  const loading = !state.mergeTransitions;
+  const disabled = busy || !list.length;
+
+  const options = list.length
+    ? list.map((item) => `
+        <option value="${esc(item.id)}" ${item.id === current ? 'selected' : ''}>${esc(item.label)}</option>`).join('')
+    : `<option value="${esc(current)}" selected>${loading ? '讀取中…' : '無可用效果'}</option>`;
+
+  const seconds = state.mergeForm.seconds ?? option?.defaultDuration ?? 0;
+  const showSeconds = Boolean(option) && option.id !== 'none';
+  // 不吃片長的效果（overlapSec = 0）要講清楚，使用者才知道字幕時間軸不會被推移。
+  const keepsLength = option ? Number(option.overlapSec) === 0 : true;
+  const hint = !option || option.id === 'none'
+    ? '硬切，接縫不做處理'
+    : `每個接縫 ${seconds}s，${keepsLength ? '總長不變（字幕時間軸不動）' : '每個接縫會縮短片長（字幕時間軸自動跟著位移）'}`;
+
+  return `
+    <span class="toolbar-field" title="${esc(hint)}">
+      <span class="toolbar-field-label">轉場</span>
+      <select data-role="merge-transition" ${disabled ? 'disabled' : ''}
+        aria-label="合併轉場效果">
+        ${options}
+      </select>
+    </span>
+    ${showSeconds ? `
+      <span class="toolbar-field" title="轉場長度（秒）；太長會自動被限制在單段長度的一半以內">
+        <input type="number" data-role="merge-seconds" value="${seconds}"
+          min="${MERGE_SECONDS_RANGE.min}" max="${MERGE_SECONDS_RANGE.max}" step="0.05"
+          ${busy ? 'disabled' : ''} aria-label="轉場長度（秒）">
+        <span class="toolbar-field-unit">秒</span>
+      </span>` : ''}
+  `;
+}
+
+/** 背景查詢可用的轉場效果；只讀工具輸出的註冊表，不會動到任何影片。 */
+async function loadMergeTransitions({ force = false } = {}) {
+  if (state.mergeTransitions?.list?.length && !force) return;
+  try {
+    const data = await gql(Q_MERGE_TRANSITIONS);
+    const list = Array.isArray(data?.mergeTransitions) ? data.mergeTransitions : [];
+    state.mergeTransitions = {
+      list,
+      error: list.length ? null : '後端沒有回傳任何轉場效果',
+    };
+  } catch (error) {
+    state.mergeTransitions = {
+      list: [{ id: 'none', label: '硬切（不處理接縫）', defaultDuration: 0, overlapSec: 0 }],
+      error: error.message || String(error),
+    };
+  }
+
+  // 存下來的效果可能已經被移除（或 config 換了預設值），退回清單第一個。
+  const list = state.mergeTransitions.list;
+  if (list.length && !list.some((item) => item.id === state.mergeForm.transition)) {
+    setMergeTransition(list[0].id, { rerender: false });
+  }
+  if (state.project) renderProject();
+}
+
+/** 選了哪個轉場：寫回 state + localStorage，重繪是為了顯示／隱藏長度欄。 */
+function setMergeTransition(id, { rerender = true } = {}) {
+  const next = String(id || 'none');
+  if (next === state.mergeForm.transition) return;
+  state.mergeForm = { ...state.mergeForm, transition: next };
+  localStorage.setItem(MERGE_TRANSITION_KEY, next);
+  if (rerender) renderProject();
+}
+
+/** 轉場長度：夾在合理範圍內，留空則回到該效果的預設值。 */
+function setMergeSeconds(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) {
+    state.mergeForm = { ...state.mergeForm, seconds: null };
+    localStorage.removeItem(MERGE_SECONDS_KEY);
+    renderProject();
+    return;
+  }
+  const parsed = Number(raw);
+  const option = (state.mergeTransitions?.list || []).find((item) => item.id === state.mergeForm.transition);
+  const fallback = option?.defaultDuration > 0 ? option.defaultDuration : 0.25;
+  const clamped = Number.isFinite(parsed)
+    ? Math.min(MERGE_SECONDS_RANGE.max, Math.max(MERGE_SECONDS_RANGE.min, parsed))
+    : fallback;
+  state.mergeForm = { ...state.mergeForm, seconds: clamped };
+  localStorage.setItem(MERGE_SECONDS_KEY, String(clamped));
+  renderProject();
+}
+
+/** 送給後端的轉場參數；硬切時完全不帶，讓後端走無損 concat。 */
+function mergeTransitionPayload() {
+  const { transition, seconds } = state.mergeForm;
+  if (!transition || transition === 'none') return {};
+  const payload = { transition };
+  if (Number.isFinite(Number(seconds)) && Number(seconds) > 0) payload.transitionSeconds = Number(seconds);
+  return payload;
+}
+
+/**
  * 專案工具列：把所有動作收在同一列。
- * 常按的（分頁、校正時長、合併影片）直接顯示，其餘依性質分組進下拉選單。
+ * 常按的（分頁、校正時長、轉場、合併影片）直接顯示，其餘依性質分組進下拉選單。
  */
 function renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy }) {
   const open = state.menu;
@@ -1691,6 +1824,9 @@ function renderToolbar({ mergeBusy, batchBusy, durationBusy, autoBusy }) {
         title="依台詞字數重算每個分鏡的 duration，會改寫劇本 JSON">
         ${durationBusy ? '校正中…' : '校正時長'}
       </button>
+
+      ${renderMergeTransitionField(mergeBusy || batchBusy)}
+
       <button type="button" class="btn primary" data-action="merge" ${mergeBusy || batchBusy ? 'disabled' : ''}>
         ${mergeBusy ? '合併中…' : '合併影片'}
       </button>
@@ -2566,7 +2702,7 @@ async function mergeProject() {
   renderProject();
 
   try {
-    const data = await gql(M_MERGE, { projectKey: state.project.key });
+    const data = await gql(M_MERGE, { projectKey: state.project.key, ...mergeTransitionPayload() });
     state.merge = data.mergeProjectVideos;
     showToast(state.merge.message || (state.merge.success ? '合併完成' : '合併未完成'), state.merge.success ? 'ok' : 'error');
     await refreshProject({ keepMerge: true });
@@ -3404,6 +3540,14 @@ projectView.addEventListener('change', (event) => {
     saveRefModel(input.value);
     return;
   }
+  if (input.matches('[data-role="merge-transition"]')) {
+    setMergeTransition(input.value);
+    return;
+  }
+  if (input.matches('[data-role="merge-seconds"]')) {
+    setMergeSeconds(input.value);
+    return;
+  }
   if (input.matches('[data-role="yt-playlist"]')) {
     state.uploadForm = { ...(state.uploadForm || youtubeFormForProject(state.project)), playlist: input.value };
   }
@@ -3593,7 +3737,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 (async function init() {
-  await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus()]);
+  await Promise.all([loadHealth(), loadGoogleStatus(), loadTikTokStatus(), loadMergeTransitions()]);
   updateSortButton();
   await Promise.all([loadProjects(), loadAppMetadata()]);
   await applyRoute({ initial: true });

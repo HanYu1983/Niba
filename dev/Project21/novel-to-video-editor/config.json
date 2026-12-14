@@ -45,6 +45,8 @@
     "width": 416,
     "height": 736,
     "fps": 24,
-    "timeoutSec": 3600
+    "timeoutSec": 3600,
+    "transition": "none",
+    "transitionSeconds": null
   }
 }

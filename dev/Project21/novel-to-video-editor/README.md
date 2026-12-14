@@ -226,7 +226,7 @@ test_story9/
 | 位置 | 內容 | 形式 |
 | --- | --- | --- |
 | 左 | `分鏡` / `參考圖` / `合併 · YouTube` / `Raw JSON` | 直接顯示（常按） |
-| 中 | `校正時長`、`合併影片` | 直接顯示（常按） |
+| 中 | `校正時長`、`轉場`、`合併影片` | 直接顯示（常按） |
 | 右 | `專案 ▾`：重新載入、全部選用最新版 | 下拉選單 |
 | 右 | `工具 ▾`：GraphiQL | 下拉選單 |
 
@@ -715,8 +715,22 @@ mutation {
 # 合併最終影片（自動跳過 ignoredVideos）
 mutation {
   mergeProjectVideos(projectKey: "test_story5/story.json") {
-    success message outputUrl mergedShotIds skippedShotIds subtitleFile
+    success message outputUrl mergedShotIds skippedShotIds subtitleFile transition transitionSeconds
   }
+}
+
+# 合併並在每個接縫加轉場（省略 transitionSeconds 則用該效果的預設長度）
+mutation {
+  mergeProjectVideos(
+    projectKey: "test_story5/story.json"
+    transition: "dip"
+    transitionSeconds: 0.3
+  ) { success message outputUrl transition transitionSeconds }
+}
+
+# 可選的轉場效果（清單來自 workspace/lib/transitions.mjs）
+query {
+  mergeTransitions { id label defaultDuration overlapSec }
 }
 ```
 
@@ -759,6 +773,17 @@ mutation {
 2. 在 `ignoredVideos` 中的分鏡放入 `skippedShotIds`，不檢查是否有影片。
 3. 其餘分鏡必須在 `selectedVideos` 指定且檔案存在，否則回傳 `success: false` 與缺漏清單。
 4. 全部通過後以 ffmpeg 合併，輸出 `output/<劇本檔名>/final_<timestamp>.mp4`。
+5. `transition` 指定接縫的轉場效果（省略時用 `config.merge.transition`）；名稱寫錯會直接報錯並列出可用清單，不會默默變成硬切。
+
+### 合併轉場
+
+工具列的「轉場」選單緊接在「合併影片」左邊，選好後按合併即生效：
+
+- 選項由 `mergeTransitions` 查詢提供，來源是 `workspace/lib/transitions.mjs` 的註冊表，**前端不寫死名稱**；新增效果只要改那個檔案。
+- 選了非硬切的效果才會出現「長度」欄（秒，0.05–3），留空則用該效果的預設值。選擇存在 `localStorage`（`nve.mergeTransition` / `nve.mergeSeconds`），換專案或重整都沿用。
+- 有轉場時一律**重新編碼**（走 filter_complex），所以比無損 concat 慢；硬切則維持原本的無損路徑。
+- 目前實作 `dip`（淡出黑 → 淡入）。它不吃片長，**總長與字幕時間軸都不變**；工具在排字幕前會先把每段長度對齊 frame 邊界，避免每段進位累積成偏移，合併後再比對成品長度（`duration_drift_sec`）。
+- 內建 ffmpeg 合併（工具失敗時的退路）不支援轉場，退回時訊息會註明「這次是硬切」，`MergeResult.transition` 也會如實回報 `none`。
 
 ---
 
@@ -780,7 +805,8 @@ mutation {
 | 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
 | 背景下載（批次） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> [--id <shotId>...] --no-wait --force` |
-| 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4` |
+| 合併最終影片 | `node workspace/tools/concat_videos_from_report.mjs --jobs <暫存 jobs> --root <暫存目錄> --out <output/劇本檔名>/final_<timestamp>.mp4 [--transition <name> --transition-dur <sec>]` |
+| 列出合併轉場效果 | `node workspace/tools/list_transitions.mjs`（回傳 `workspace/lib/transitions.mjs` 的註冊表，UI 選單的來源） |
 | 燒錄 TikTok 字幕 | `node workspace/tools/burn_subtitles_into_video.mjs --video <final.mp4> --srt <final.zh-Hant.srt> --out <output/劇本檔名>/.nve_tiktok_*.mp4 --ffmpeg <ffmpeg>`（自動依畫面寬度換行） |
 | 依台詞校正時長 | `node workspace/tools/set_durations_from_dialog.mjs --json <劇本> --rate 5 --min-duration 2` |
 
@@ -803,6 +829,8 @@ mutation {
 | `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout、背景下載輪詢間隔 `downloadPollSec`（秒，下限 5），以及舊工作判定門檻 `staleJobHours`（小時，下限 1，預設 24）。 |
 | `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
 | `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |
+| `merge.transition` | 合併時的預設轉場效果（預設 `none`）；名稱需存在於 `workspace/lib/transitions.mjs`。UI 未指定時採用此值。 |
+| `merge.transitionSeconds` | 轉場長度（秒）；`null`（預設）表示用該效果的預設長度。 |
 
 ---
 
@@ -837,6 +865,7 @@ novel-to-video-editor/
 │   │   ├── videoGenerator.mjs    # 投稿 / 下載拆分，含參考圖暫存
 │   │   ├── subtitleBurner.mjs    # TikTok 硬字幕（叫用 burn_subtitles_into_video）
 │   │   ├── toolMerge.mjs         # 真實合併（叫用 concat_videos_from_report + 字幕）
+│   │   ├── transitions.mjs       # 轉場效果清單與驗證（讀 list_transitions.mjs，含快取）
 │   │   └── videoMerger.mjs       # 內建 ffmpeg 合併（無損 → 重編碼 → filter fallback）
 │   ├── videoJobService.mjs       # 背景下載服務 + videoBatchStatus 狀態組合
 │   └── lib/

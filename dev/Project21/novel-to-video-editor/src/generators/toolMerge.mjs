@@ -49,11 +49,14 @@ async function stageSelection(project, candidates) {
  * 真實合併：叫用 workspace/tools/concat_videos_from_report.mjs。
  *
  *   node workspace/tools/concat_videos_from_report.mjs --jobs <stage>/render_jobs.json \
- *     --root <stage> --out <output/劇本檔名>/final_<timestamp>.mp4
+ *     --root <stage> --out <output/劇本檔名>/final_<timestamp>.mp4 \
+ *     [--transition dip --transition-dur 0.25]
  *
  * 工具會同時產生 <out>.<lang>.srt（台詞字幕），這裡回傳最終檔名。
+ * transition 由 resolveMergeTransition() 驗證過；none 時不加任何轉場參數，
+ * 工具就會走原本的無損 concat。
  */
-export async function mergeWithTool({ project, candidates, config }) {
+export async function mergeWithTool({ project, candidates, config, transition }) {
   if (!candidates.length) throw new Error('沒有可合併的影片');
 
   const { stageRoot, jobsFile } = await stageSelection(project, candidates);
@@ -61,6 +64,9 @@ export async function mergeWithTool({ project, candidates, config }) {
     const fileName = await uniqueFileName(project.outputDir, `final_${formatStamp()}`, '.mp4');
     const outFile = path.join(project.outputDir, fileName);
     const args = ['--jobs', jobsFile, '--root', stageRoot, '--out', outFile];
+    if (transition && transition.id !== 'none' && transition.seconds > 0) {
+      args.push('--transition', transition.id, '--transition-dur', String(transition.seconds));
+    }
 
     let result;
     try {
@@ -76,6 +82,12 @@ export async function mergeWithTool({ project, candidates, config }) {
     const subtitle = result.summary?.srt ? path.basename(result.summary.srt) : null;
     return { fileName, filePath: outFile, subtitle, summary: result.summary };
   } finally {
-    await fs.rm(stageRoot, { recursive: true, force: true });
+    // 清暫存失敗（檔案被佔用、權限、防毒…）不該讓已經合併好的成品一起失敗，
+    // 否則真正的錯誤會被這裡的例外蓋掉，使用者只看到一句無關的刪除失敗。
+    try {
+      await fs.rm(stageRoot, { recursive: true, force: true });
+    } catch (error) {
+      console.warn(`[merge] 暫存目錄清除失敗（不影響成品）：${stageRoot}：${error.message}`);
+    }
   }
 }

@@ -264,12 +264,35 @@ ComfyUI history 的結果，其他列為 pending。摘要寫在 `<output>/downlo
 node workspace/tools/concat_videos_from_report.mjs .\test_story5\output\video\render_jobs.json
 node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\video\render_jobs.json --reencode
 node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\video\render_jobs.json --from shot_1_1 --to shot_2_1 --out .\final.mp4
+node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\video\render_jobs.json --transition dip --transition-dur 0.3
 ```
 
 每個 shot 會在 `<jobs.output>` 下找建立日期最新的 `<id>`（或 `<id>_...`／`<id>-...`）資料夾，
 再取該資料夾裡建立日期最新的影片檔；前綴重疊的 id 同樣以最長符合者為準。
 預設輸出 `<jobs.output>/merged.mp4`，用 ffmpeg concat demuxer 做 stream copy；
 接縫有問題時加 `--reencode`（H.264 CRF 18 + AAC 192k）。
+
+#### 轉場
+
+`--transition <name>` 在每個接縫加轉場，**一律重新編碼**（走 filter_complex，不是 demuxer）。
+不給就等同 `--transition none`（硬切）；只打 `--transition` 不帶值等於用預設效果。
+`--transition-dur <sec>` 改轉場長度（預設見下表）。名稱寫錯會直接報錯並列出可用清單。
+
+| name | 說明 | 預設長度 | 是否吃掉片長 |
+| --- | --- | --- | --- |
+| `none` | 硬切，不處理接縫 | – | 否 |
+| `dip` | 前一段淡出黑 → 後一段淡入黑（dip to black） | 0.25s | 否 |
+
+`dip` 只對畫面尾端與頭端做 `fade`／`afade`，片段長度完全不變，所以**總片長與字幕時間軸
+都不動**（實測 15 段 154.72s → 154.71s，差 1 幀內）。新效果只要在
+`workspace/lib/transitions.mjs` 的 `TRANSITIONS` 加一個物件即可，主流程與字幕都不用改：
+`overlapSec()` 回傳 0 表示不吃片長，回傳負值（例如 crossfade）就會在每個接縫縮短影片，
+字幕時間軸由 `timelineFromDurations()` 自動跟著位移。
+
+字幕仍以「實際片長」計時；有轉場時會先把每段長度對齊到 frame 邊界
+（例如 24fps 下 6.58s → 158 幀）再排時間軸，避免每段進位累積成偏移。
+合併後會再 probe 成品長度，摘要裡的 `duration_drift_sec` 是與計畫時間軸的差值，
+超過容許值會印警告。
 
 合併前會逐段 probe 實際影片長度，再用這串累計時間把 `story.json.shots[].dialog`
 寫成一個 shot 一個 cue 的 YouTube SRT（跳過的 shot 不佔時間軸）。預設寫在

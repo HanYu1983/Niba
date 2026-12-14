@@ -21,6 +21,7 @@ import {
 import { readVideoStatus } from '../videoJobService.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
 import { mergeWithTool } from '../generators/toolMerge.mjs';
+import { listMergeTransitions, resolveMergeTransition } from '../generators/transitions.mjs';
 import {
   autoSelectLatest as autoSelectLatestAssets,
   clearProjectLinks as clearProjectLinksMeta,
@@ -236,6 +237,12 @@ export function createResolvers(config, videoJobs = null) {
             url: null,
           };
         }
+      }),
+
+      // UI 的轉場選單來源；清單本身由 workspace/lib/transitions.mjs 決定。
+      mergeTransitions: safe(async () => {
+        const { transitions } = await listMergeTransitions(config);
+        return transitions;
       }),
 
       projectRawJson: safe(async (_parent, { key }) => {
@@ -835,8 +842,15 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      mergeProjectVideos: safe(async (_parent, { projectKey }) => {
+      mergeProjectVideos: safe(async (_parent, { projectKey, transition, transitionSeconds }) => {
         const project = await loadProject(config, projectKey);
+        // 先驗證轉場再挑片：名稱打錯時不必等到合併階段才失敗。
+        // 沒指定就用 config.merge 的預設值；null 代表「用該效果的預設長度」。
+        const chosen = await resolveMergeTransition(
+          config,
+          transition ?? config.merge.transition,
+          transitionSeconds ?? config.merge.transitionSeconds,
+        );
         const metadata = await readMetadata(project);
         const ignored = new Set(metadata.ignoredVideos);
 
@@ -886,6 +900,8 @@ export function createResolvers(config, videoJobs = null) {
             mergedShotIds: [],
             skippedShotIds,
             subtitleFile: null,
+            transition: chosen.id,
+            transitionSeconds: chosen.seconds,
           };
         }
 
@@ -898,20 +914,26 @@ export function createResolvers(config, videoJobs = null) {
             mergedShotIds: [],
             skippedShotIds,
             subtitleFile: null,
+            transition: chosen.id,
+            transitionSeconds: chosen.seconds,
           };
         }
 
         // 真實模式走 workspace/tools/concat_videos_from_report.mjs（同時產生字幕），
         // 失敗時退回內建 ffmpeg 合併，確保使用者的選用與忽略不會白做。
+        // 內建合併沒有轉場，退回去時會在訊息裡說明。
         let merged;
         let mergeWarning = null;
+        let transitionDropped = false;
         if (config.useMock) {
           merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
+          transitionDropped = chosen.id !== 'none';
         } else {
           try {
-            merged = await mergeWithTool({ project, candidates, config });
+            merged = await mergeWithTool({ project, candidates, config, transition: chosen });
           } catch (error) {
             mergeWarning = error.message;
+            transitionDropped = chosen.id !== 'none';
             console.warn(`[merge] 工具合併失敗，改用內建 ffmpeg 合併：${error.message}`);
             merged = await mergeVideos({ project, files: candidates.map((item) => item.filePath), config });
           }
@@ -919,9 +941,13 @@ export function createResolvers(config, videoJobs = null) {
 
         const parts = [`已合併 ${candidates.length} 個分鏡`];
         if (skippedShotIds.length) parts.push(`跳過 ${skippedShotIds.length} 個`);
+        if (chosen.id !== 'none' && !transitionDropped) {
+          parts.push(`轉場 ${chosen.id} ${chosen.seconds}s`);
+        }
         parts.push(merged.fileName);
         if (merged.subtitle) parts.push(`字幕 ${merged.subtitle}`);
         if (mergeWarning) parts.push('（工具合併失敗，已改用內建合併）');
+        if (transitionDropped) parts.push(`（內建合併不支援轉場，這次是硬切）`);
 
         return {
           success: true,
@@ -931,6 +957,8 @@ export function createResolvers(config, videoJobs = null) {
           mergedShotIds: candidates.map((item) => item.shotId),
           skippedShotIds,
           subtitleFile: merged.subtitle ?? null,
+          transition: transitionDropped ? 'none' : chosen.id,
+          transitionSeconds: transitionDropped ? 0 : chosen.seconds,
         };
       }),
     },

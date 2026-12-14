@@ -319,6 +319,23 @@ export const typeDefs = /* GraphQL */ `
     skippedShotIds: [ID!]!
     "合併時同步產生的字幕檔名（例如 final_xxx.zh-Hant.srt），沒有則為 null。"
     subtitleFile: String
+    "這次合併實際使用的轉場效果 id；none 表示硬切。"
+    transition: String!
+    "這次合併實際使用的轉場長度（秒）；硬切時為 0。"
+    transitionSeconds: Float!
+  }
+
+  """
+  一個可用的轉場效果。清單來自 workspace/lib/transitions.mjs，
+  UI 的選單直接照這份資料長出來，不必另外維護。
+  """
+  type TransitionOption {
+    id: ID!
+    label: String!
+    "這個效果的預設長度（秒）；0 表示它不吃長度（例如硬切）。"
+    defaultDuration: Float!
+    "接縫吃掉的片長（秒）：0 = 總長不變，負值 = 每個接縫會縮短影片。"
+    overlapSec: Float!
   }
 
   type SyncDurationsResult {
@@ -470,6 +487,9 @@ export const typeDefs = /* GraphQL */ `
 
     "列出 ComfyUI 上的 z-image turbo（zit）模型，供參考圖生成選擇；只讀 /object_info，不送出工作。"
     refModels: RefModelList!
+
+    "列出合併可用的轉場效果（來自 workspace/lib/transitions.mjs）。"
+    mergeTransitions: [TransitionOption!]!
   }
 
   type Mutation {
@@ -572,7 +592,17 @@ export const typeDefs = /* GraphQL */ `
       dryRun: Boolean = false
     ): SyncDurationsResult!
 
-    "依 shots 順序合併未忽略且已選定的影片，輸出 output/<劇本檔名>/final_<timestamp>.mp4。"
-    mergeProjectVideos(projectKey: ID!): MergeResult!
+    """
+    依 shots 順序合併未忽略且已選定的影片，輸出 output/<劇本檔名>/final_<timestamp>.mp4。
+
+    transition 指定接縫的轉場效果（名稱見 mergeTransitions）；省略時用 config.merge.transition。
+    transitionSeconds 省略時用該效果的預設長度。有轉場時一律重新編碼；
+    像 dip 這種不吃片長的效果不會改變總長，字幕時間軸也跟著不變。
+    """
+    mergeProjectVideos(
+      projectKey: ID!
+      transition: String
+      transitionSeconds: Float
+    ): MergeResult!
   }
 `;

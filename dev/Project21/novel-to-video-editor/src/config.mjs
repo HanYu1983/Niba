@@ -83,6 +83,10 @@ const DEFAULTS = {
     height: 736,
     fps: 24,
     timeoutSec: 3600,
+    /** 合併時每個接縫的轉場效果（名稱見 workspace/lib/transitions.mjs）；none = 硬切。 */
+    transition: 'none',
+    /** 轉場長度（秒）；null = 用該效果的預設值。 */
+    transitionSeconds: null,
   },
 };
 
@@ -281,6 +285,13 @@ export async function loadConfig(overrides = {}) {
       height: Number(merged.merge.height) || DEFAULTS.merge.height,
       fps: Number(merged.merge.fps) || DEFAULTS.merge.fps,
       timeoutSec: Number(merged.merge.timeoutSec) || DEFAULTS.merge.timeoutSec,
+      // 名稱由 workspace/lib/transitions.mjs 決定，這裡不寫死清單，避免兩邊不同步。
+      transition: String(merged.merge.transition ?? DEFAULTS.merge.transition).trim().toLowerCase() || 'none',
+      transitionSeconds: Number.isFinite(Number(merged.merge.transitionSeconds))
+        && merged.merge.transitionSeconds !== null
+        && merged.merge.transitionSeconds !== ''
+        ? Number(merged.merge.transitionSeconds)
+        : null,
     },
     publicDir: path.join(packageRoot, 'public'),
   });

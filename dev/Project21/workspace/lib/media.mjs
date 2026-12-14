@@ -9,6 +9,7 @@ import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 import { ffmpegPath } from "./comfy.mjs";
+import { buildTransitionFilter } from "./transitions.mjs";
 
 export function ffmpeg(args, { encoding = "utf8" } = {}) {
   return spawnSync(ffmpegPath(), args, { encoding, maxBuffer: 64 * 1024 * 1024 });
@@ -121,6 +122,47 @@ export function concat({ files, out, listFile, reencode = false }) {
   if (run.status !== 0) {
     const tail = (run.stderr || "").trim().split(/\r?\n/).slice(-8).join("\n");
     throw new Error(`ffmpeg concat failed (${run.status})\n${tail}`);
+  }
+  return probe(out);
+}
+
+/**
+ * Concat with a transition at every cut. Unlike `concat()` this always re-encodes, so
+ * it can run the clips through a filter_complex instead of the copy demuxer.
+ *
+ * `infos` are `probe()` results in the same order as `files`; each contributes its
+ * real duration (so every segment is trimmed to the same length the subtitle timeline
+ * used) and whether it has audio at all.
+ */
+export function concatWithTransition({ files, infos, out, effect, seconds }) {
+  for (const f of files) statSync(f);
+  mkdirSync(dirname(out), { recursive: true });
+
+  const first = infos[0] ?? {};
+  const graph = buildTransitionFilter({
+    durations: infos.map((info) => info.duration_sec),
+    hasAudio: infos.map((info) => info.hasAudio),
+    effect,
+    seconds,
+    canvas: { width: first.width, height: first.height, fps: first.fps }
+  });
+  if (!graph) throw new Error(`transition ${effect?.id ?? "?"} has no filter graph`);
+
+  const args = ["-hide_banner", "-nostdin", "-y"];
+  for (const file of files) args.push("-i", file);
+  args.push(
+    "-filter_complex", graph.filter,
+    "-map", `[${graph.video}]`,
+    "-map", `[${graph.audio}]`,
+    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+    "-movflags", "+faststart", out
+  );
+
+  const run = ffmpeg(args);
+  if (run.status !== 0) {
+    const tail = (run.stderr || "").trim().split(/\r?\n/).slice(-12).join("\n");
+    throw new Error(`ffmpeg concat with ${effect.id} failed (${run.status})\n${tail}`);
   }
   return probe(out);
 }
