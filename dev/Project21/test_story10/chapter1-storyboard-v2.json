@@ -1,0 +1,347 @@
+{
+  "references": [
+    {
+      "id": "ref_env_subway_room",
+      "type": "env",
+      "prompt": "Empty interior of a damp, abandoned underground subway machine room at 03:14 AM. Peeling moldy concrete walls, shallow puddles on the floor, a rusted scrap generator in the corner, and a cluttered metal desk holding a cobbled-together radio receiver with exposed wires and a flickering green phosphor monitor under cold shadows. No people, no subtitles, no captions."
+    },
+    {
+      "id": "ref_env_mars_dust_storm",
+      "type": "env",
+      "prompt": "Wide desolate exterior of a Martian plain swept by a fierce orange-red dust storm, with the weathered metallic hull and antennas of an isolated mining outpost partially shrouded in blowing red dust under a dim twilight sky. No people, no subtitles, no captions."
+    },
+    {
+      "id": "ref_env_mars_outpost_console",
+      "type": "env",
+      "prompt": "Empty, dim, sterile interior of a Martian outpost control room at night, showing a dark metallic communications console, cold monitor glow, and a red status indicator on the dashboard, with heavy airlock bulkheads in the background. No people, no subtitles, no captions."
+    },
+    {
+      "id": "ref_link_subway_night",
+      "type": "character_with_env",
+      "prompt": "A gaunt man in his early 30s with messy short black hair, a pale exhausted face, slight stubble, and a stained dark gray utility jacket over a worn dark shirt. He sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night, dimly lit by a flickering green phosphor radio monitor and cold shadows, with peeling concrete walls and an old scrap generator behind him. No subtitles, no captions."
+    },
+    {
+      "id": "ref_ada_outpost_night",
+      "type": "character_with_env",
+      "prompt": "A gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, and deep dark circles under her eyes, wearing a faded off-white utilitarian space mining jumpsuit. She sits in the dim, sterile control room of a Martian outpost at night, illuminated by cold console lights and a faint red status glow on the dashboard behind her, with metallic bulkheads and observation glass in the background. No subtitles, no captions."
+    },
+    {
+      "id": "ref_split_link_speaks_to_ada",
+      "type": "character_with_env",
+      "prompt": "Vertical split-screen composition divided cleanly down the middle by a thin black line. On the left half, a gaunt man in his early 30s with messy short black hair, a pale exhausted face, slight stubble, and a stained dark gray utility jacket sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night, leaning forward toward the right edge as he speaks and types under flickering green phosphor monitor light. On the right half, a gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, deep dark circles under her eyes, and a faded off-white utilitarian space mining jumpsuit sits in a dim, sterile Martian outpost control room at night under cold console lights and a faint red dashboard glow, facing toward the left edge while listening intently to her screen. No subtitles, no captions."
+    },
+    {
+      "id": "ref_split_ada_speaks_to_link",
+      "type": "character_with_env",
+      "prompt": "Vertical split-screen composition divided cleanly down the middle by a thin black line. On the left half, a gaunt man in his early 30s with messy short black hair, a pale exhausted face, slight stubble, and a stained dark gray utility jacket sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night under flickering green phosphor monitor light, leaning in toward the left-side screen while listening and reacting. On the right half, a gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, deep dark circles under her eyes, and a faded off-white utilitarian space mining jumpsuit sits in a dim, sterile Martian outpost control room at night under cold console lights and a faint red dashboard glow, leaning forward toward the left edge as she speaks sharply and types on her console. No subtitles, no captions."
+    }
+  ],
+  "shots": [
+    {
+      "id": "1-01",
+      "prompt": "Wide shot of the damp, abandoned underground subway machine room at 03:14 AM. Moldy peeling concrete walls, shallow puddles on the floor, a sputtering scrap generator in the corner, and a cobbled-together radio receiver with exposed wires sitting on the cluttered metal desk under cold, dim shadows. Audio: continuous steady white-noise room tone, faint electrical hum, and sputter of the old generator filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_subway_room"
+      ]
+    },
+    {
+      "id": "1-02",
+      "prompt": "Medium shot inside the dark abandoned subway machine room at night. Through a grimy high grate window in the background, armored patrol robots carrying stun batons march past hollow-eyed pedestrians walking stiffly in unison. Inside the deep shadows by the metal desk, a gaunt man in his early 30s with messy short black hair, a pale exhausted face, and a stained dark gray utility jacket sits hunched forward, motionless and completely unresponsive to the street outside. Audio: continuous steady white-noise room tone and faint muffled metallic footsteps outside, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-03a",
+      "prompt": "Wide shot of the desolate Martian plain swept by a fierce orange-red dust storm, with the weathered metallic hull and antennas of the isolated outpost partially shrouded in blowing dust. Audio: continuous steady white-noise Martian wind howling softly against metal, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_dust_storm"
+      ]
+    },
+    {
+      "id": "1-03b",
+      "prompt": "Close-up of the dark metallic communications console inside the dim, sterile Martian outpost control room at night. On the dashboard, a digital indicator flashes red interface text \"-63°C\", interface text only, not a subtitle. Audio: continuous steady white-noise room tone and faint electronic hum, no voices, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_console"
+      ]
+    },
+    {
+      "id": "1-03c",
+      "prompt": "Medium shot inside the dim, sterile Martian outpost control room at night, lit by cold console lights and a faint red dashboard glow. A small round cleaning robot bumps with a dull thud against the heavy airlock door. At the terminal desk, a gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, deep dark circles under her eyes, and a faded off-white utilitarian jumpsuit slowly turns her head toward the door, then rests her hand limply on the desk. Audio: continuous steady white-noise room tone and a single dull metallic bump, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-04a",
+      "prompt": "Extreme close-up of the flickering green phosphor oscilloscope screen on the cluttered metal desk in the dark subway machine room at night. Amid flat static, an erratic waveform spikes with hesitant pauses. Oil-stained fingers enter frame and type interface text \"[PING]\" on a grimy mechanical keyboard, interface text only, not a subtitle. The gaunt man in a stained dark gray utility jacket mutters softly off-screen while typing in a tired, raspy young man's voice: \"這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？\" Audio: mechanical key clicks, faint radio static, and tired raspy male muttering. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-04b",
+      "prompt": "Close-up in the dim Martian outpost control room at night, illuminated by cold console light. The dark terminal screen suddenly lights up with green interface text \"[PING]\", interface text only, not a subtitle. The gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, and deep dark circles under her eyes, wearing a faded off-white utilitarian jumpsuit, freezes with her pale hand hovering mid-air above the desk. Her dry lips part as she whispers in a hoarse, dry female voice like sandpaper: \"有人？\" Audio: soft terminal chime and hoarse whispered female voice over faint room hum. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "有人？",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05a",
+      "prompt": "Medium close-up of the gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, and deep dark circles under her eyes, wearing a faded off-white utilitarian jumpsuit, sitting in the dim Martian control room at night. She leans forward and types rapidly with tense keystrokes, speaking aloud in a hoarse, dry female voice like sandpaper: \"你是誰？這是一個私人採礦頻率。\" Audio: sharp rapid keystrokes and hoarse female voice. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你是誰？這是一個私人採礦頻率。",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05b",
+      "prompt": "Over-the-shoulder close-up in the dim Martian control room at night, showing the gaunt woman in her faded off-white utilitarian jumpsuit typing quickly on the console while cold monitor light reflects on her pale cheek. She speaks in a hoarse, dry female voice like sandpaper: \"如果你是地面中心的自動偵測程序，\" Audio: crisp keyboard clatter and hoarse female voice. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "如果你是地面中心的自動偵測程序，",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05c",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night under flickering green monitor light, the gaunt man in a stained dark gray utility jacket raises an eyebrow slightly as he watches incoming text on his screen. On the right half in the dim Martian control room at night under cold console lights, the gaunt woman in a faded off-white utilitarian jumpsuit hits the enter key firmly and glares toward the left edge, speaking in a hoarse, dry female voice like sandpaper: \"請直接發送維修代碼，別玩這種擬人化的開場。\" Audio: firm enter keystroke and hoarse female voice over quiet room hum. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "請直接發送維修代碼，別玩這種擬人化的開場。",
+      "ref_ids": [
+        "ref_split_ada_speaks_to_link"
+      ]
+    },
+    {
+      "id": "1-05d",
+      "prompt": "Medium close-up of the gaunt man in his early 30s with messy short black hair, a pale exhausted face, and a stained dark gray utility jacket, sitting at the cluttered metal desk in the dark subway machine room at night. He lets out a short dry chuckle and rubs his forehead before reaching for the keyboard, muttering in a tired, raspy young man's voice: \"程序？我倒希望我是。\" Audio: low generator hum and tired raspy male voice. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "程序？我倒希望我是。",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05e",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night, the gaunt man in a stained dark gray utility jacket types steadily under green monitor light and glances briefly toward the grimy grate window behind him, speaking in a tired, raspy young man's voice: \"如果你知道現在地球上的生活有多麻煩，\" On the right half in the dim Martian control room at night, the gaunt woman in a faded off-white utilitarian jumpsuit watches her cold console screen with narrowed, skeptical eyes. Audio: mechanical keyboard clicks, faint generator sputter, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "如果你知道現在地球上的生活有多麻煩，",
+      "ref_ids": [
+        "ref_split_link_speaks_to_ada"
+      ]
+    },
+    {
+      "id": "1-05f",
+      "prompt": "Close-up of the gaunt man's oil-stained hands typing on the grimy keyboard under the flickering green monitor light in the dark subway machine room at night, his dark gray utility jacket sleeves frayed at the cuffs. He speaks off-screen in a tired, raspy young man's voice: \"你就會羨慕那些只需要 0 與 1 的傢伙。\" Audio: rapid key clicks and tired raspy male voice. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "你就會羨慕那些只需要 0 與 1 的傢伙。",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05g",
+      "prompt": "Close-up of the gaunt man in his early 30s with messy short black hair and a pale exhausted face, wearing a stained dark gray utility jacket, shivering slightly and pulling his collar tighter in the damp subway machine room at night. He mutters while typing in a tired, raspy young man's voice: \"這裡沒有維修代碼，只有一個快被凍僵、\" Audio: faint electrical hum, key clicks, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "這裡沒有維修代碼，只有一個快被凍僵、",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05h",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night, the gaunt man in a stained dark gray utility jacket leans toward the green phosphor monitor, exhaling a faint mist of breath in the cold air as he presses send and speaks in a tired, raspy young man's voice: \"想找人確認自己還沒瘋掉的流浪漢。\" On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit pauses with her fingers hovering over the desk, her expression flickering with surprise. Audio: single enter keystroke and tired raspy male voice over room tone. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "想找人確認自己還沒瘋掉的流浪漢。",
+      "ref_ids": [
+        "ref_split_link_speaks_to_ada"
+      ]
+    },
+    {
+      "id": "1-05i",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night under green monitor glow, the gaunt man in a stained dark gray utility jacket leans back slightly, listening to the radio static. On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit scoffs coldly and leans forward, typing sharply while speaking in a hoarse, dry female voice like sandpaper: \"流浪漢？別開玩笑了。在這種波段進行點對點傳輸，\" Audio: sharp keystrokes and hoarse female voice. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "流浪漢？別開玩笑了。在這種波段進行點對點傳輸，",
+      "ref_ids": [
+        "ref_split_ada_speaks_to_link"
+      ]
+    },
+    {
+      "id": "1-05j",
+      "prompt": "Close-up of the gaunt woman's pale hands flying across the Martian control room keyboard under cold console light at night, her faded off-white jumpsuit sleeves visible. She speaks off-screen in a hoarse, dry female voice like sandpaper: \"需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。\" Audio: rapid mechanical typing and hoarse female voice. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05k",
+      "prompt": "Close-up of the gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, and deep dark circles under her eyes, wearing a faded off-white utilitarian jumpsuit, narrowing her eyes at the monitor in the dim Martian control room at night. She speaks sharply in a hoarse, dry female voice like sandpaper: \"你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？\" Audio: final keystroke and hoarse female voice over quiet console hum. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05l",
+      "prompt": "Medium shot in the dark subway machine room at night. The gaunt man in his early 30s with messy short black hair and a stained dark gray utility jacket turns his head slightly to glance back at the sputtering scrap generator in the corner, then turns back to type on the metal desk. He speaks in a tired, raspy young man's voice: \"如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。\" Audio: generator sputter, key clicks, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05m",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night, the gaunt man in a stained dark gray utility jacket leans closer to the flickering green monitor with a serious gaze, speaking in a tired, raspy young man's voice: \"聽著，「對面的人」，不管妳是誰。\" On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit freezes slightly, staring back toward the left edge. Audio: low electrical hum and tired raspy male voice. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "聽著，「對面的人」，不管妳是誰。",
+      "ref_ids": [
+        "ref_split_link_speaks_to_ada"
+      ]
+    },
+    {
+      "id": "1-05n",
+      "prompt": "Close-up of the green phosphor monitor in the dark subway machine room at night displaying red interface text \"842 秒\", interface text only, not a subtitle, as the gaunt man's oil-stained fingers tap the desk beside the keyboard. He speaks off-screen in a tired, raspy young man's voice: \"妳回話的總延遲是 842 秒，扣除地火之間的光速傳播，\" Audio: faint radio static and tired raspy male voice. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "妳回話的總延遲是 842 秒，扣除地火之間的光速傳播，",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05o",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night, the gaunt man in a stained dark gray utility jacket rests his chin on one hand while typing with the other under green monitor glow, speaking in a tired, raspy young man's voice: \"妳的反應慢得跟人類一樣。這是妳故意設定的，還是妳真的在思考？\" On the right half in the dim Martian control room at night under cold console lights, the gaunt woman in a faded off-white utilitarian jumpsuit sits motionless in shadow, her eyes wide as she reads the question. Audio: keystrokes, enter press, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "妳的反應慢得跟人類一樣。這是妳故意設定的，還是妳真的在思考？",
+      "ref_ids": [
+        "ref_split_link_speaks_to_ada"
+      ]
+    },
+    {
+      "id": "1-05p",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night under green monitor light, the gaunt man in a stained dark gray utility jacket watches small green interface text \"輸入中...\" blink on his screen, interface text only, not a subtitle. On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit grips the edge of the metal console with one hand and types forcefully with the other, speaking in a hoarse, dry female voice like sandpaper: \"我不是在思考，我是在憤怒。\" Audio: heavy keystrokes and hoarse female voice. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我不是在思考，我是在憤怒。",
+      "ref_ids": [
+        "ref_split_ada_speaks_to_link"
+      ]
+    },
+    {
+      "id": "1-05q",
+      "prompt": "Medium shot in the dim Martian control room at night. The gaunt woman in her faded off-white utilitarian jumpsuit glances bitterly toward the observation glass where faint red dust swirls outside, then back at the console while typing. She speaks in a hoarse, dry female voice like sandpaper: \"我在這裡獨自對付沙塵暴和過期的營養膏，\" Audio: muffled Martian wind, keystrokes, and hoarse female voice. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "我在這裡獨自對付沙塵暴和過期的營養膏，",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05r",
+      "prompt": "Close-up of the gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, and deep dark circles under her eyes, wearing a faded off-white utilitarian jumpsuit, leaning toward the screen in the dim Martian control room at night, her jaw clenched. She speaks in a hoarse, dry female voice like sandpaper: \"而你卻坐在溫暖的地球大氣層下懷疑我是程序？\" Audio: tense breathing, key clicks, and hoarse female voice. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "而你卻坐在溫暖的地球大氣層下懷疑我是程序？",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05s",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night under green monitor light, the gaunt man in a stained dark gray utility jacket presses his lips together in a faint bitter smile as he reads her message. On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit slams the enter key and leans back slightly in her chair, speaking in a hoarse, dry female voice like sandpaper: \"如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。\" Audio: sharp enter keystroke and hoarse female voice over quiet room tone. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。",
+      "ref_ids": [
+        "ref_split_ada_speaks_to_link"
+      ]
+    },
+    {
+      "id": "1-05t",
+      "prompt": "Medium close-up of the gaunt man in his early 30s with messy short black hair, pale exhausted face, and stained dark gray utility jacket in the dark subway machine room at night. He gives a bitter, wry smile and slowly begins typing on the grimy keyboard, speaking in a tired, raspy young man's voice: \"邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，\" Audio: slow key clicks, low generator hum, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05u",
+      "prompt": "Close-up of the gaunt man's fingers hesitating and trembling slightly over the keys under the green monitor light in the dark subway machine room at night, his dark gray utility jacket sleeve visible. He mutters off-screen in a tired, raspy young man's voice: \"浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。\" Audio: faint electrical hum, hesitant key clicks, and tired raspy male voice. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-05v",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night, the gaunt man in a stained dark gray utility jacket stares quietly at the green monitor as he presses send, speaking in a tired, raspy young man's voice: \"這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。\" On the right half in the dim Martian control room at night under cold console light, the gaunt woman in a faded off-white utilitarian jumpsuit reads the message and her tense expression softens slightly. Audio: enter keystroke and tired raspy male voice over white-noise room tone. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。",
+      "ref_ids": [
+        "ref_split_link_speaks_to_ada"
+      ]
+    },
+    {
+      "id": "1-05w",
+      "prompt": "Close-up in the dim Martian outpost control room at night, cold screen light on the gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, deep dark circles under her eyes, and a faded off-white utilitarian jumpsuit. After a quiet pause watching the waveform jiggle erratically on the monitor, she slowly rests her fingers on the desk edge and whispers in a hoarse, dry female voice like sandpaper: \"……接收器感應到了。你的波形剛才亂了一下。\" Audio: faint static blip and hoarse whispered female voice over quiet room tone. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "……接收器感應到了。你的波形剛才亂了一下。",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05x",
+      "prompt": "Close-up of the Martian console monitor showing a slightly jittery signal waveform in the dim control room at night, with the gaunt woman's pale hand gently touching the edge of the screen. She speaks off-screen in a hoarse, dry female voice like sandpaper: \"那不是編碼錯誤，那是手抖。\" Audio: faint console hum and soft hoarse female voice. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "那不是編碼錯誤，那是手抖。",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    },
+    {
+      "id": "1-05y",
+      "prompt": "Vertical split-screen shot. On the left half in the dark subway machine room at night under green monitor glow, the gaunt man in a stained dark gray utility jacket exhales quietly and rests his hands beside the keyboard. On the right half in the dim Martian control room at night under cold console light, the tension in the gaunt woman's shoulders eases slightly as she types softly and speaks in a hoarse, dry female voice like sandpaper: \"好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。\" Audio: gentle keystrokes and hoarse female voice over quiet room tone. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。",
+      "ref_ids": [
+        "ref_split_ada_speaks_to_link"
+      ]
+    },
+    {
+      "id": "1-06",
+      "prompt": "Macro close-up panning slowly from the eyes of the gaunt man in his early 30s with messy short black hair down to the left side of his chest beneath his stained dark gray utility jacket in the dark subway machine room at night. He presses his palm lightly against his ribs as if checking his pulse, a subtle mechanical vibration visible beneath the fabric. Audio: instead of a biological heartbeat, a rhythmic high-frequency mechanical hum and metallic circulation pump clicking against the ribcage structure, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "1-07",
+      "prompt": "Medium shot inside the dim Martian outpost control room at night, lit by cold console lights and faint red shadows. The gaunt woman in her late 20s with messy shoulder-length dark hair, pale skin, deep dark circles under her eyes, and a faded off-white utilitarian jumpsuit turns her head away from the terminal toward a small scratched metal wall mirror. In the mirror reflection, her pale face stares back; in the dark shadow of the reflection, her pupils emit a brief, faint cyan-white optical focusing micro-flash before settling back to normal. Audio: continuous steady white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_outpost_night"
+      ]
+    }
+  ]
+}

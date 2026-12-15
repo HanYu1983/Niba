@@ -1,0 +1,251 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting in a small dim screening room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a worn notebook with handwritten timecodes on the desk, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "ref_leo_library",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing in a quiet public library aisle between tall bookshelves, cold white fluorescent ceiling light, a book open in his hands, 16:9"
+    },
+    {
+      "id": "ref_leo_doorway",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing at the doorway of a small apartment, dim warm yellow corridor light behind him, a paper takeout bag in his hand, 16:9"
+    },
+    {
+      "id": "ref_amateur_killer_roof",
+      "type": "character_with_env",
+      "prompt": "a man in his early thirties with short brown hair, a faded black t-shirt printed with a homemade movie poster graphic, holding a selfie stick with a fake pistol prop taped to it, standing on a flat rooftop at dusk, orange-pink sky, low warm backlight, 16:9"
+    },
+    {
+      "id": "ref_delivery_courier_door",
+      "type": "character_with_env",
+      "prompt": "a man in his late twenties wearing a dark blue delivery uniform and a cap, holding a paper takeout bag, standing at an apartment doorway, dim warm yellow corridor light, 16:9"
+    },
+    {
+      "id": "ref_bodyguard_a",
+      "type": "character_with_env",
+      "prompt": "a broad-shouldered man in his forties with short cropped hair, wearing a black security uniform with a radio on his shoulder, standing in a small apartment living room, indoor warm light, 16:9"
+    },
+    {
+      "id": "ref_bodyguard_b",
+      "type": "character_with_env",
+      "prompt": "a lean man in his thirties with short dark hair, wearing a black security uniform with a radio on his shoulder, standing in a small apartment living room, indoor warm light, 16:9"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "Wide shot of a narrow corridor outside a screening room, a long line of people standing silently against the wall, each holding a USB drive, a DVD case, or a paper script, dim warm corridor light, the closed door at the end of the corridor with a thin strip of cool blue light leaking from the gap, no subtitles, no captions, Audio: continuous steady white-noise room tone filling the whole background, faint shuffling of feet, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s02",
+      "prompt": "Close-up of hands holding a USB drive, fingers nervously turning it over, a paper script with a handwritten title in the other hand, dim warm corridor light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, faint paper rustling, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s03",
+      "prompt": "Medium shot inside the small dim screening room, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie sits in front of a projector, the cool blue-white screen glow on his face, a warm yellow desk lamp on the left, he pauses the film, picks up a pen, and writes a single mark in his worn notebook, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the projector pause button, the scratch of a pen on paper, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s04",
+      "prompt": "Extreme close-up of the open notebook page, a handwritten timecode and a single short mark written beside it, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s05",
+      "prompt": "Medium shot inside the screening room, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie watches the screen, suddenly a metallic clatter from outside the window, he pauses the film and turns his head toward the window, warm yellow desk lamp light on the left, cool blue screen glow on his face, no subtitles, no captions, Audio: continuous steady white-noise room tone, a sharp metallic clatter off-screen, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s06",
+      "prompt": "Over-the-shoulder shot from behind the thin man with messy short black hair and round wire-frame glasses as he pulls the curtain slightly aside and looks out the window, across the street on a flat rooftop at dusk a dark silhouette of a man in a faded black t-shirt holds a long object, orange-pink sky, low warm backlight, no subtitles, no captions, Audio: continuous steady white-noise room tone, distant city hum, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening", "ref_amateur_killer_roof"]
+    },
+    {
+      "id": "s07",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses holding a phone to his ear, his expression calm, warm yellow desk lamp light on his face, no subtitles, no captions, Audio: continuous steady white-noise room tone, his calm voice saying \"對面屋頂有人，拿著東西，可能是槍。地址是——\", lips moving, no music",
+      "duration": 7,
+      "dialog": "對面屋頂有人，拿著東西，可能是槍。地址是——",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s08",
+      "prompt": "Medium shot on the rooftop at dusk, the man in his early thirties with short brown hair and a faded black t-shirt printed with a homemade movie poster graphic is being led away by two police officers, a selfie stick with a fake pistol prop taped to it hanging from his hand, orange-pink sky, low warm backlight, no subtitles, no captions, Audio: continuous steady white-noise room tone, footsteps on gravel, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_amateur_killer_roof"]
+    },
+    {
+      "id": "s09",
+      "prompt": "Medium shot at the apartment doorway, the man in his early thirties with short brown hair and a faded black t-shirt printed with a homemade movie poster graphic is handcuffed and turned back toward the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie, dim warm yellow corridor light, the man shouts with a cracked voice, no subtitles, no captions, Audio: continuous steady white-noise room tone, his shouting voice saying \"你給我一分！你知道我拍了多久嗎？兩年半！兩年半！你一個下午就給我一分！\", lips moving, no music",
+      "duration": 8,
+      "dialog": "你給我一分！你知道我拍了多久嗎？兩年半！兩年半！你一個下午就給我一分！",
+      "ref_ids": ["ref_leo_doorway", "ref_amateur_killer_roof"]
+    },
+    {
+      "id": "s10",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses standing at the doorway, his face still, dim warm yellow corridor light, he speaks calmly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his calm voice saying \"你的第三幕，剪接點全部提前了半秒。你自己沒發現。\", lips moving, no music",
+      "duration": 7,
+      "dialog": "你的第三幕，剪接點全部提前了半秒。你自己沒發現。",
+      "ref_ids": ["ref_leo_doorway"]
+    },
+    {
+      "id": "s11",
+      "prompt": "Close-up of the man in his early thirties with short brown hair and a faded black t-shirt printed with a homemade movie poster graphic, his mouth slightly open, stunned, dim warm yellow corridor light, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": ["ref_amateur_killer_roof"]
+    },
+    {
+      "id": "s12",
+      "prompt": "Medium shot inside the screening room, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie closes the door behind him and walks back to the projector, warm yellow desk lamp light, cool blue screen glow, he presses play, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the play button, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s13",
+      "prompt": "Medium shot inside the screening room at evening, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie sits leaning slightly forward, fully absorbed in a slow long-take documentary on the screen, warm yellow desk lamp light, cool blue screen glow, the doorbell rings off-screen, he does not move, no subtitles, no captions, Audio: continuous steady white-noise room tone, a doorbell ringing three times off-screen, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s14",
+      "prompt": "Medium shot at the apartment doorway, the man in his late twenties in a dark blue delivery uniform and cap holds out a paper takeout bag, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie takes it without looking at the courier, dim warm yellow corridor light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the rustle of a paper bag, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_leo_doorway", "ref_delivery_courier_door"]
+    },
+    {
+      "id": "s15",
+      "prompt": "Close-up of the paper takeout bag sitting on a small table near the door, condensation beads on the plastic bag, the outline of a food container inside, warm yellow desk lamp light from across the room, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s16",
+      "prompt": "Medium shot inside the screening room, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie sits in front of the projector, the documentary still playing, he pauses it, stands up, walks to the door, picks up the paper bag, opens it, glances inside, and puts the food container into the refrigerator, warm yellow desk lamp light, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, the refrigerator door opening and closing, no voices, no music",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s17",
+      "prompt": "Medium shot at the apartment doorway in the morning, two police officers stand explaining something to the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie, dim warm yellow corridor light, the thin man listens with a blank face, no subtitles, no captions, Audio: continuous steady white-noise room tone, a police officer's muffled voice off-screen, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_leo_doorway"]
+    },
+    {
+      "id": "s18",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses at the doorway, his face blank, dim warm yellow corridor light, he speaks flatly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his flat voice saying \"哦。那部紀錄片我還沒看完。\", lips moving, no music",
+      "duration": 5,
+      "dialog": "哦。那部紀錄片我還沒看完。",
+      "ref_ids": ["ref_leo_doorway"]
+    },
+    {
+      "id": "s19",
+      "prompt": "Wide shot of a small apartment building entrance in daylight, a car has crashed through the front door, the hood jammed in the doorframe, the engine still running, debris scattered on the ground, neighbors standing at a distance, cold daylight, no subtitles, no captions, Audio: continuous steady white-noise room tone, the low idle of a car engine, distant murmuring, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s20",
+      "prompt": "Medium shot inside a quiet public library aisle, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie stands between tall bookshelves, holding two books, flipping through the table of contents of one, cold white fluorescent ceiling light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft rustle of pages, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_leo_library"]
+    },
+    {
+      "id": "s21",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses in the library, a phone held to his ear, his face calm, cold white fluorescent light, he speaks briefly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his calm voice saying \"我借完書就回去。\", lips moving, no music",
+      "duration": 5,
+      "dialog": "我借完書就回去。",
+      "ref_ids": ["ref_leo_library"]
+    },
+    {
+      "id": "s22",
+      "prompt": "Medium shot inside the library, the thin man with messy short black hair and round wire-frame glasses hangs up the phone and continues flipping through the table of contents, cold white fluorescent ceiling light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft rustle of pages, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": ["ref_leo_library"]
+    },
+    {
+      "id": "s23",
+      "prompt": "Medium shot inside the apartment living room, two security guards in black uniforms stand checking the windows and door locks, one holds a radio with static crackling, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie sits at the projector, the cool blue screen glow on his face, warm indoor light, no subtitles, no captions, Audio: continuous steady white-noise room tone, radio static crackling, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening", "ref_bodyguard_a", "ref_bodyguard_b"]
+    },
+    {
+      "id": "s24",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses turning his head toward the guards, his face tight, warm indoor light, cool blue screen glow, he speaks sharply, no subtitles, no captions, Audio: continuous steady white-noise room tone, his sharp voice saying \"你能不能安靜一點？\", lips moving, no music",
+      "duration": 5,
+      "dialog": "你能不能安靜一點？",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s25",
+      "prompt": "Medium shot of the broad-shouldered guard in a black security uniform with a radio on his shoulder, he lowers his radio slightly, warm indoor light, he speaks apologetically, no subtitles, no captions, Audio: continuous steady white-noise room tone, his apologetic voice saying \"抱歉，長官，我只是在確認安全——\", lips moving, no music",
+      "duration": 6,
+      "dialog": "抱歉，長官，我只是在確認安全——",
+      "ref_ids": ["ref_bodyguard_a"]
+    },
+    {
+      "id": "s26",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses, his face calm and firm, warm indoor light, cool blue screen glow, he speaks slowly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his slow voice saying \"安全不重要。安靜才重要。\", lips moving, no music",
+      "duration": 6,
+      "dialog": "安全不重要。安靜才重要。",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s27",
+      "prompt": "Medium shot of the two security guards exchanging a glance, the lean guard opens his mouth to speak, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie raises a hand to cut him off and points to two chairs in the corner, warm indoor light, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening", "ref_bodyguard_a", "ref_bodyguard_b"]
+    },
+    {
+      "id": "s28",
+      "prompt": "Close-up of the thin man with messy short black hair and round wire-frame glasses pointing toward the corner, warm indoor light, cool blue screen glow, he speaks evenly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his even voice saying \"你們可以檢查。但不要說話。不要用對講機。不要走來走去。你們可以坐在那裡。坐在那裡，看電影。如果你們要看的話。\", lips moving, no music",
+      "duration": 10,
+      "dialog": "你們可以檢查。但不要說話。不要用對講機。不要走來走去。你們可以坐在那裡。坐在那裡，看電影。如果你們要看的話。",
+      "ref_ids": ["ref_leo_screening"]
+    },
+    {
+      "id": "s29",
+      "prompt": "Medium shot of the two security guards sitting down on two chairs in the corner, one still holding his radio with his hand resting on it but not pressing it, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie presses play on the projector, the cool blue screen glow falls on all three faces, warm indoor light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the play button, no voices, no music",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening", "ref_bodyguard_a", "ref_bodyguard_b"]
+    },
+    {
+      "id": "s30",
+      "prompt": "Wide shot of the small apartment living room, three people sitting in silence facing the projector screen, the cool blue screen glow on their faces, the warm yellow desk lamp on the left, the two guards in the corner, the thin man in the center, a long still moment, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of the projector, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": ["ref_leo_screening", "ref_bodyguard_a", "ref_bodyguard_b"]
+    }
+  ]
+}

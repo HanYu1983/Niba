@@ -2,15 +2,24 @@
   "projectKey": "test_story9/fenjidehuanghun-ch02-storyboard.json",
   "name": "分級的黃昏 第一章：剝橘子的律令 第二章：數據的影子",
   "description": "陸誠離開父親的病房時，手錶傳來輕微的震動。那不是系統的日常推播，而是一則標記為「待處理：異常數據包」的私密指令。\n\n他的職位是「系統導航員」，負責在冰冷的數據流中尋找那些「人性磨損」的裂縫，並將其填平。但他今天遇到的案例，卻像是一個無法解開的悖論。",
-  "updatedAt": "2026-12-15T15:27:21.755Z",
+  "updatedAt": "2026-12-15T18:21:54.240Z",
   "selectedRefs": {},
-  "selectedVideos": {},
-  "ignoredVideos": [],
-  "flaggedShots": [],
+  "selectedVideos": {
+    "shot_15": "_shot_15_00013_.mp4",
+    "shot_07": "_shot_07_00016_.mp4"
+  },
+  "ignoredVideos": [
+    "shot_22"
+  ],
+  "flaggedShots": [
+    "shot_07",
+    "shot_10",
+    "shot_16"
+  ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 544,
+    "height": 960,
+    "turbo": false,
     "refModel": "harukiMIX_zit2606_pruned_fp8.safetensors"
   },
   "links": [],
