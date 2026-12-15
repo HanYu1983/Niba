@@ -1,0 +1,200 @@
+{
+  "references": [
+    {
+      "id": "ref_lucheng_ward",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese man in his late twenties to early thirties with neatly combed short black hair, clean-shaven face, and a restrained, composed expression, wearing a neat dark slate-gray bureaucratic uniform jacket over a crisp white collared shirt, with a thin transparent biometric sensor band barely visible on his wrist. He is seated beside a hospital bed in a sterile, softly lit, climate-controlled white medical ward with uniform overhead soft-white clinical lighting and a sleek wall-mounted optical sensor high on the pale wall behind him."
+    },
+    {
+      "id": "ref_father_ward",
+      "type": "character_with_env",
+      "prompt": "A frail elderly Taiwanese man in his late sixties with thinning gray-white hair, sunken cheeks, and pale weathered skin, wearing light blue-gray hospital patient pajamas. He is lying flat with his head propped slightly on a white pillow in a sterile, softly lit white medical ward under uniform overhead soft-white clinical lighting."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Medium wide shot in a sterile, softly lit white medical ward under uniform overhead soft-white clinical lighting. A Taiwanese man in his late twenties with neatly combed short black hair and a neat dark slate-gray bureaucratic uniform sits beside a hospital bed holding a bright red-orange tangerine, while a frail elderly man with thinning gray-white hair in light blue-gray pajamas lies on a white pillow. High on the pale wall, a sleek optical sensor watches silently. Continuous steady white-noise clinical air-conditioning room tone filling the whole background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Continuous close-up tracking shot in a sterile white medical ward under uniform overhead soft-white clinical lighting. The camera starts tight on a sleek digital wall thermostat displaying 24.5°C (interface text only, not a subtitle), then pans smoothly up the pale wall to the cold metallic lens of a sleek wall-mounted optical sensor silently tracking the room below. Continuous steady white-noise clinical room tone with a faint electronic hum, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Tight close-up on the hands of a man in a dark slate-gray bureaucratic uniform in a softly lit white medical ward under uniform overhead soft-white clinical lighting. His fingers mechanically peel open a bright red-orange tangerine as tiny droplets of citrus juice mist into the air, revealing a thin transparent biometric sensor band on his wrist, lips not moving. Faint peeling sound over continuous steady room tone, accompanied by a calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin: \"爸，你看，這橘子多紅。系統說這批水果的維生素 C 含量比去年提高了百分之十二。\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "爸，你看，這橘子多紅。系統說這批水果的維生素 C 含量比去年提高了百分之十二。",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform seated in a softly lit white medical ward under uniform overhead soft-white clinical lighting. His jaw tightens slightly as he suppresses a cold sneer, forcing the corners of his mouth to stay flat and compliant while his eyes flick briefly toward the upper wall, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint clinical room tone: \"這就是我們集體的進步，對吧？但我現在在想什麼？\" No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "這就是我們集體的進步，對吧？但我現在在想什麼？",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Over-the-shoulder medium close-up from behind a seated man in a dark slate-gray bureaucratic uniform with neatly combed short black hair in a softly lit white medical ward under uniform overhead soft-white clinical lighting. Instead of looking toward the camera, his gaze shifts from a frail elderly man with thinning gray-white hair in light blue-gray pajamas lying still on a white pillow down to the peeled tangerine segment in his hand. His thumb slowly rotates and presses lightly along the curved edge of the tangerine segment in his lap while his shoulders rise and fall in a quiet, measured breath, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, restrained, quietly self-mocking young Taiwanese male voice speaking in Mandarin: \"我在想，如果這不是在「集體國」，如果沒有這該死的評分，我還會坐在這裡嗎？\" Audio: continuous steady white-noise clinical air-conditioning room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "我在想，如果這不是在「集體國」，如果沒有這該死的評分，我還會坐在這裡嗎？",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Extreme close-up on the fingers of a man in a dark slate-gray bureaucratic uniform in a softly lit white medical ward under uniform overhead soft-white clinical lighting, mechanically stripping away the white pith strings from a bright red-orange tangerine segment one by one with robotic precision, lips not moving. Subtle tearing sound of pith over faint room tone, with a calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin: \"我是在「愛」你，還是在「操作」一個名為「孝順」的程序？\" No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "我是在「愛」你，還是在「操作」一個名為「孝順」的程序？",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Medium close-up of a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform sitting beside a hospital bed in a softly lit white medical ward under uniform overhead soft-white clinical lighting, with a frail elderly man with thinning gray-white hair in light blue-gray pajamas visible lying motionless on the white pillow in the soft-focus background. The seated man inhales quietly through his nose, straightens his spine rigidly, and smooths a slight crease on his uniform sleeve, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"剛才那一瞬間，我想到了下班後的那場晉升面試。如果我現在表現出疲憊，\" No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "剛才那一瞬間，我想到了下班後的那場晉升面試。如果我現在表現出疲憊，",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "High-angle three-quarter profile tight close-up from the perspective of a wall-mounted optical sensor looking down at the face and shoulders of a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform in a softly lit white medical ward under uniform overhead soft-white clinical lighting. Instead of looking toward the camera or sensor, his eyes stay lowered on the tangerine in his hands, then flick briefly sideways toward the white floor before returning to the tangerine. Slowly lifting one hand a fraction of an inch, his fingers lightly pinch and turn the tangerine peel between his thumb and forefinger while his posture remains rigidly upright. He gives a slow, controlled blink and exhales silently through his nose, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, restrained, quietly self-mocking young Taiwanese male voice speaking in Mandarin: \"系統會記錄下我的「情感磨損度」。如果磨損度過高，我就會被判定為「暫時不適宜領航」。\" Audio: faint clinical air-conditioning hum first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "系統會記錄下我的「情感磨損度」。如果磨損度過高，我就會被判定為「暫時不適宜領航」。",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Continuous close-up tracking shot in a softly lit white medical ward under uniform overhead soft-white clinical lighting. The camera starts tight on a thin transparent biometric sensor band resting coldly on the wrist of a man in a dark slate-gray bureaucratic uniform, then pans smoothly up to his composed face as he softens his brow into a rehearsed, dutiful expression, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"為了我的前途——也就是為了我的利己——我必須表現出極致的利他。這就是孔子說的「節節貫串」嗎？\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "為了我的前途——也就是為了我的利己——我必須表現出極致的利他。這就是孔子說的「節節貫串」嗎？",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Rack focus three-quarter medium shot in a softly lit white medical ward under uniform overhead soft-white clinical lighting. Instead of staring at the camera, a Taiwanese man in a dark slate-gray bureaucratic uniform casts a measured, rehearsed glance toward a frail elderly man with thinning gray-white hair in light blue-gray pajamas lying motionless on a white pillow, then lowers his gaze to the peeled tangerine segment in his fingers. He gently cradles the segment between his thumb and index finger and tilts his wrist slightly as the focus racks smoothly across the clinical air from his rehearsed, gentle expression to the elderly man on the white pillow, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, restrained, quietly self-mocking young Taiwanese male voice speaking in Mandarin: \"我把對你的照顧，當成了通往權力階梯的墊腳石。如果我的自私與集體的善良在結果上是一致的，\" Audio: continuous steady white-noise clinical room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "我把對你的照顧，當成了通往權力階梯的墊腳石。如果我的自私與集體的善良在結果上是一致的，",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Three-quarter profile close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform in a softly lit white medical ward under uniform overhead soft-white clinical lighting. Instead of facing the camera, his gaze drifts slowly from the bright tangerine in his lowered hand toward the blank white wall beside him. His fingers subtly adjust his grip on the tangerine peel resting near his knee as his chest settles from a quiet silent exhale. His eyelids lower in a slow half-blink, then open with a hollow, detached clarity, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, restrained, quietly self-mocking young Taiwanese male voice speaking in Mandarin: \"那我的動機還重要嗎？系統告訴我，這叫「人性光譜的優化切換」。\" Audio: faint clinical air-conditioning room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "那我的動機還重要嗎？系統告訴我，這叫「人性光譜的優化切換」。",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Close-up on the hands of a man in a dark slate-gray bureaucratic uniform resting near his lap in a softly lit white medical ward under uniform overhead soft-white clinical lighting. His fingers align two peeled tangerine segments neatly side by side with measured, mathematical symmetry before lifting one, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"它說我不再是那個會為了逃避責任而愧疚的舊人類，而是一個能精準計算道德成本的新人類。\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "它說我不再是那個會為了逃避責任而愧疚的舊人類，而是一個能精準計算道德成本的新人類。",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform in a softly lit white medical ward under uniform overhead soft-white clinical lighting. As he lifts the peeled tangerine slightly, his nostrils flare subtly at the faint citrus scent and a flicker of genuine, unguarded ache crosses his eyes before he blinks it down, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"可是，為什麼當我剥開橘子的那一刻，聞到那股酸澀的香氣時，我卻突然想念起以前那個會對你大吼大叫、\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "可是，為什麼當我剥開橘子的那一刻，聞到那股酸澀的香氣時，我卻突然想念起以前那個會對你大吼大叫、",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Medium close-up from the side in a softly lit white medical ward under uniform overhead soft-white clinical lighting. A Taiwanese man in a dark slate-gray bureaucratic uniform with neatly combed short black hair lets his shoulders slump by a fraction of an inch and tightens his grip slightly on the tangerine, his gaze drifting down toward the white hospital blanket covering a frail elderly man with thinning gray-white hair in light blue-gray pajamas lying on the bed beside him, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"會自私地想摔門而去、卻在深夜偷偷回頭看你有沒有蓋好被子的、\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "會自私地想摔門而去、卻在深夜偷偷回頭看你有沒有蓋好被子的、",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Three-quarter profile close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform under flat, shadowless soft-white clinical lighting in a white medical ward. Instead of staring at the camera, he lowers his gaze away from the lens toward the peeled tangerine segment held just below frame, then shifts his eyes slightly toward the floor. His fingers tighten slightly around the soft tangerine segment, his thumb pressing gently into the rind as his throat swallows once slowly. His eyes glisten faintly without shedding a tear while he tilts his chin down a fraction, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, restrained, quietly self-mocking young Taiwanese male voice speaking in Mandarin: \"那個混亂又骯髒的自己？那個會「犯錯」的我，是不是才具備真實的人性？\" Audio: continuous steady white-noise clinical room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "那個混亂又骯髒的自己？那個會「犯錯」的我，是不是才具備真實的人性？",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Medium shot in a sterile, softly lit white medical ward under uniform overhead soft-white clinical lighting. A Taiwanese man in his late twenties with neatly combed short black hair sits motionless in his crisp dark slate-gray bureaucratic uniform beside the hospital bed where a frail elderly man with thinning gray-white hair in light blue-gray pajamas lies still on a white pillow, the younger man holding a peeled tangerine segment like a polished figure in a clinical frame, lips not moving. A calm, restrained, quietly self-mocking young Taiwanese male internal monologue voice off-screen speaking in Mandarin over faint room tone: \"現在的我，只是一個穿著兒子外殼的、完美的算法。\" No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "現在的我，只是一個穿著兒子外殼的、完美的算法。",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "Continuous close-up tracking shot in a softly lit white medical ward under uniform overhead soft-white clinical lighting. The camera starts on the hand of a man in a dark slate-gray bureaucratic uniform extending a peeled red-orange tangerine segment toward the bed, then pans smoothly across to a frail elderly man with thinning gray-white hair in light blue-gray pajamas lying on a white pillow as his lips tremble slightly and he takes a weak, shaky bite of the tangerine. Continuous steady white-noise clinical room tone with a faint rustle of white bedsheets, no voices, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "Close-up on the pale wall of a softly lit white medical ward under uniform overhead soft-white clinical lighting, focusing on the wall-mounted optical sensor module. A small green indicator light blinks gently once, casting a brief soft green dot glow as a minimalist translucent status readout \"+0.5 績效分\" flashes beside the sensor (interface text only, not a subtitle). Soft electronic chime over continuous steady white-noise clinical room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_19",
+      "prompt": "Close-up on the face and upper chest of a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform seated in a softly lit white medical ward under uniform overhead soft-white clinical lighting, a faint trace of green indicator light reflecting subtly on his cheek from the upper wall. His eyes lock onto the off-screen green light, his stomach visibly tightens, and his throat convulses in a suppressed swallow of nausea as he freezes with a hollow, troubled stare. Quiet suppressed swallow and sharp intake of breath over continuous steady white-noise clinical room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_ward",
+        "ref_father_ward"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "references": [
+    {
+      "id": "ref_linzichen_study_night",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese male journalist in his late twenties with slightly messy short black hair, tired dark circles under his eyes, wearing a dark navy casual button-down shirt over a gray crew-neck t-shirt. He is seated at a wooden desk in a dim, quiet study room at night, illuminated by the cool white-blue frontal-low glow of a desktop computer monitor, with the cluttered room and bookshelves behind him falling into deep shadow. High-contrast low-key lighting."
+    },
+    {
+      "id": "ref_ailiya_sunlit_study",
+      "type": "character_with_env",
+      "prompt": "A calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked neatly behind her ears, sharp intelligent eyes, wearing a simple light beige linen blouse. She is seated at a wooden desk in a bright, quiet study room lined with tall wooden bookshelves filled with books, with warm natural daylight streaming through a side window across her face and shoulders. Soft, clear natural side-lighting."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Close-up on a desktop computer monitor screen in a dim study room at night. An encrypted communication interface is open, displaying a newly entered address and an incoming video call notification from an account labeled \"艾莉亞\" with an Accept button (interface text only, not a subtitle). A mouse cursor moves across the screen and clicks the Accept button. Cool white-blue screen glow. Continuous steady white-noise room tone with a crisp encrypted notification chime and a single mouse click, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Medium close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated at a wooden desk in a bright study room lined with tall wooden bookshelves filled with books. Warm natural daylight streams through a side window across her face and shoulders in soft, clear side-lighting. She looks steadily toward the webcam, gives a slight composed nod, and pauses briefly before speaking. Continuous steady white-noise room tone with a faint digital video-call connection hum, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Medium close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated at a wooden desk in a bright study room lined with tall wooden bookshelves. Warm natural daylight streams through a side window across her face and shoulders. She leans slightly forward, resting one forearm lightly on the desk as she speaks calmly and clearly toward the webcam. Clear video-call audio of a calm, composed, analytical female voice speaking: \"天國的統治者並不在乎你是台灣人還是中國人，\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "天國的統治者並不在乎你是台灣人還是中國人，",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Medium close-up in a dim study room at night. A Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy button-down shirt over a gray t-shirt sits at his wooden desk bathed in cool white-blue frontal-low monitor light, with deep shadows behind him. His eyes narrow slightly in disbelief as he pulls his right hand back from the mouse and curls his fingers into a loose fist on the desk, jaw set, mouth completely closed, and lips not moving. Off-screen video-call audio from the monitor speakers in a calm, composed, analytical female voice over faint room tone: \"他們在乎的是你們互相仇恨，互相對抗。\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "他們在乎的是你們互相仇恨，互相對抗。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated in a bright study room lined with tall wooden bookshelves, warm natural daylight falling across her face from a side window. She makes a small, measured hand gesture as she explains steadily toward the webcam. Clear video-call audio of a calm, composed, analytical female voice speaking: \"因為當你們把目光鎖定在對方身上時，\" No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "因為當你們把目光鎖定在對方身上時，",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Continuous close-up tracking shot in a dim study room at night under harsh cool white-blue frontal-low monitor light. The camera starts on the face of a Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy button-down shirt over a gray t-shirt; his breath catches in sudden shock as his upper body sways subtly with a wave of dizziness, and he squeezes his eyes shut while bracing one trembling hand firmly against the wooden desk edge to steady himself, jaw clenched, mouth completely closed, and lips not moving. Off-screen video-call audio from the monitor speakers in a calm, composed, analytical female voice over faint room tone and a subtle desk creak: \"就不會發現他們正在暗中瓜分你們的勞動成果。\" No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "就不會發現他們正在暗中瓜分你們的勞動成果。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Medium close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated at a wooden desk before tall bookshelves bathed in warm side-window daylight. Her expression grows firmer and more resolute as she looks directly into the webcam and speaks with steady authority. Clear video-call audio of a steady, resolute, rallying female voice speaking: \"我們需要你的筆，你的影響力，\" No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我們需要你的筆，你的影響力，",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Over-the-shoulder medium shot from behind a Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy button-down shirt, seated in a dim study room at night with cool white-blue monitor light outlining his profile and shoulders against the dark room. He slowly straightens his posture, steadies his breathing, and gazes intently toward the glowing monitor, lips not moving. Off-screen video-call audio from the monitor speakers in a steady, resolute, rallying female voice over faint room tone: \"你需要用你的方式，向你的同胞揭示真相。\" No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "你需要用你的方式，向你的同胞揭示真相。",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated in a bright study room with tall bookshelves behind her and warm natural daylight from a side window. She leans slightly closer to the webcam, her gaze unwavering as she speaks with quiet conviction. Clear video-call audio of a steady, resolute, rallying female voice speaking: \"讓他們明白，真正的敵人不是對岸的普通人，\" No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "讓他們明白，真正的敵人不是對岸的普通人，",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "Medium close-up inside the video call frame of a calm, poised woman in her mid-thirties with shoulder-length dark brown hair tucked behind her ears and a light beige linen blouse, seated at her wooden desk in a bright bookshelf-lined study room with warm afternoon sunlight streaming across her shoulders. She rests her hands clasped calmly on the desk and finishes her statement firmly toward the webcam. Clear video-call audio of a steady, resolute, rallying female voice speaking: \"而是那些在檯面上高談愛國、在檯面下卻只顧利益的『天國』。\" No subtitles, no captions.",
+      "duration": 9,
+      "dialog": "而是那些在檯面上高談愛國、在檯面下卻只顧利益的『天國』。",
+      "ref_ids": [
+        "ref_ailiya_sunlit_study"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Continuous close-up tracking shot in a dim study room at night under cool white-blue frontal-low monitor light. The camera starts on the face of a Taiwanese male journalist in his late twenties with slightly messy short black hair and a dark navy button-down shirt over a gray t-shirt; his lips part slightly as if about to ask a question, then he presses them firmly shut, exhales slowly through his nose, and lowers his gaze as the camera pans smoothly down to his steady right hand picking up his black pen and resting his fingers over the illuminated mechanical keyboard, jaw relaxed and mouth completely closed. Continuous steady white-noise room tone with a quiet, decisive exhale and the faint click of a pen settling onto the desk, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_linzichen_study_night"
+      ]
+    }
+  ]
+}

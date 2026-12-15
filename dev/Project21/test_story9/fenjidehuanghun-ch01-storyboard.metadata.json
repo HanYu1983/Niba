@@ -1,0 +1,35 @@
+{
+  "projectKey": "test_story9/fenjidehuanghun-ch01-storyboard.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-15T02:22:23.736Z",
+  "selectedRefs": {
+    "ref_father_ward": "plate_00037_.png",
+    "ref_lucheng_ward": "plate_00036_.png"
+  },
+  "selectedVideos": {
+    "shot_01": "_shot_01_00007_.mp4"
+  },
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 544,
+    "height": 960,
+    "turbo": false,
+    "refModel": "moodyRealMix_zitV7.safetensors"
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

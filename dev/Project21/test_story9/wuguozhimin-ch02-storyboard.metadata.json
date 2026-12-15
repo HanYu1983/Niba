@@ -1,0 +1,30 @@
+{
+  "projectKey": "test_story9/wuguozhimin-ch02-storyboard.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-14T14:17:37.064Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": "harukiMIX_zit2606_pruned_fp8.safetensors"
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
