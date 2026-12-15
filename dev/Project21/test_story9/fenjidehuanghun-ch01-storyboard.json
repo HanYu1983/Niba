@@ -14,7 +14,7 @@
   "shots": [
     {
       "id": "shot_01",
-      "prompt": "Medium wide shot in a sterile, softly lit white medical ward under uniform overhead soft-white clinical lighting. A Taiwanese man in his late twenties with neatly combed short black hair and a neat dark slate-gray bureaucratic uniform sits beside a hospital bed holding a bright red-orange tangerine, while a frail elderly man with thinning gray-white hair in light blue-gray pajamas lies on a white pillow. High on the pale wall, a sleek optical sensor watches silently. Continuous steady white-noise clinical air-conditioning room tone filling the whole background, no voices, no music. No subtitles, no captions.",
+      "prompt": "Medium wide shot with a slow, subtle dolly-in inside a sterile, softly lit white medical ward under uniform overhead soft-white clinical lighting. A Taiwanese man in his late twenties with neatly combed short black hair and a neat dark slate-gray bureaucratic uniform sits beside a hospital bed, his fingers slowly turning a bright red-orange tangerine in his hands, while a frail elderly man with thinning gray-white hair in light blue-gray pajamas lies motionless on a white pillow; both keep their mouths closed and lips not moving. High on the pale wall, a sleek optical sensor watches silently. Audio: continuous steady low-frequency white noise from the ceiling air-conditioning vent filling the entire shot, with no voices, no breathing or groaning sounds, no medical monitor beeps, and no music. No subtitles, no captions.",
       "duration": 5,
       "dialog": "",
       "ref_ids": [

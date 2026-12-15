@@ -1,0 +1,71 @@
+{
+    "chapter": "分級的黃昏 第一章：剥橘子的律令",
+    "unit_id": "SC01_08-1_001",
+    "total_duration": 144,
+    "full_track": {
+        "start_sec": 0,
+        "end_sec": 144,
+        "prompt": "Dystopian psychological sci-fi film score, purely instrumental, no vocals, 144 seconds narrative arc. Opens (0:00–0:41) with sterile, clinical dark ambient drones and sparse cold felt-piano single notes at 60 BPM. Gradually introduces precise, mechanical ticking synth pulses and low cello tension (0:41–1:33). Shifts briefly into a fragile, bittersweet solo cello and muted piano lament (1:33–2:04) before stripping away all warmth into eerie high string harmonics and a suffocating, dissonant sub-bass hum at the ending (2:04–2:24). Restrained, spacious mix designed to sit quietly beneath Mandarin monologue."
+    },
+    "segments": [
+        {
+            "id": "bgm_01",
+            "start_sec": 0,
+            "end_sec": 41,
+            "shot_ids": [
+                "shot_01",
+                "shot_02",
+                "shot_03",
+                "shot_04",
+                "shot_05",
+                "shot_06"
+            ],
+            "theme": "冰冷監控與機械孝順",
+            "prompt": "Minimalist dark ambient cinematic underscore, sterile and clinical atmosphere, 60 BPM. Subtle low-frequency room drone with sparse, cold muted felt-piano single notes and delicate glassy synth ticks like a distant biometric monitor. Very restrained, hollow, spacious mix leaving clear headroom for voiceover. Purely instrumental, no vocals, no drums, no melody swell.",
+            "mixing_note": "10s 起進入內心獨白，建議壓低至 -18 dB 至 -24 dB 避開人聲中頻。"
+        },
+        {
+            "id": "bgm_02",
+            "start_sec": 41,
+            "end_sec": 93,
+            "shot_ids": [
+                "shot_07",
+                "shot_08",
+                "shot_09",
+                "shot_10",
+                "shot_11",
+                "shot_12"
+            ],
+            "theme": "晉升算計與道德精算",
+            "prompt": "Tense minimalist psychological thriller score, 68 BPM. Cold, precise ticking synth pulse and quiet muted pizzicato strings layered over a steady low cello drone. Clinical, analytical, and quietly anxious mood, mechanical precision without heavy percussion. Restrained dynamics, purely instrumental, no vocals.",
+            "mixing_note": "全程搭配內心獨白，維持 -18 dB 至 -24 dB 的背景鋪底音量。"
+        },
+        {
+            "id": "bgm_03",
+            "start_sec": 93,
+            "end_sec": 124,
+            "shot_ids": [
+                "shot_13",
+                "shot_14",
+                "shot_15",
+                "shot_16"
+            ],
+            "theme": "酸澀記憶與人性裂縫",
+            "prompt": "Intimate bittersweet minimalist chamber score, slow 56 BPM. Warm yet fragile muted upright piano and a lonely, expressive solo cello carrying a quiet sense of regret and suppressed grief. Gently swells in emotional warmth at first, then abruptly strips back to a cold, hollow single sustained note at the end. Purely instrumental, no vocals, no percussion.",
+            "mixing_note": "shot_15（109–117s）可微幅上推情感張力，shot_16（117–124s）抽空回歸冷調單音。"
+        },
+        {
+            "id": "bgm_04",
+            "start_sec": 124,
+            "end_sec": 144,
+            "shot_ids": [
+                "shot_17",
+                "shot_18",
+                "shot_19"
+            ],
+            "theme": "無聲餵食、綠燈閃爍與生理反胃",
+            "prompt": "Unsettling dark ambient drone for a dystopian climax, free tempo. Starts with eerie, fragile high string harmonics, drops into dead silence for a brief beat, then closes with a heavy, slowly descending dissonant sub-bass hum and cold metallic resonance evoking nausea and alienation. Purely instrumental, no vocals, no rhythm.",
+            "mixing_note": "131s（shot_18 綠燈閃爍提示音前後）留出半秒極簡空白，136–144s（shot_19）將低頻不協和音推上收尾。"
+        }
+    ]
+}

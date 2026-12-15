@@ -304,3 +304,6 @@ surfacing, path safety, the job ledger (written before waiting, updated on compl
 ComfyUI that forgot the job, label/status filters, path safety), the whole MCP surface over an
 in-memory transport, and the real stdio server. `COMFYUI_MCP_METADATA` / `COMFYUI_MCP_JOBS` point the
 test at temp files, so the real `metadata.json` and `jobs/` are never touched.
+
+# minimax music音樂提示詞格式
+https://github.com/MiniMax-AI/MiniMax-Music3

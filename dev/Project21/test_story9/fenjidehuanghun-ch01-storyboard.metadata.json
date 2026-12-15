@@ -1,14 +1,14 @@
 {
   "projectKey": "test_story9/fenjidehuanghun-ch01-storyboard.json",
-  "name": "",
-  "description": "",
-  "updatedAt": "2026-12-15T02:22:23.736Z",
+  "name": "分級的黃昏 第一章：剝橘子的律令",
+  "description": "病房裡的空氣精確地維持在 24.5°C，這是系統運算出的「最能安撫家屬情緒」的溫度。\n\n陸誠坐在父親的床邊，手指機械地撕開橘子的經絡。他能感覺到手腕上隱形傳感器的冰冷。每剥下一瓣橘子，他腦中都會浮現出《大集合體公民手冊》裡的條文。\n\n「所謂人性，即是集體利益在個體神經中的回聲。」",
+  "updatedAt": "2026-12-15T04:05:13.247Z",
   "selectedRefs": {
     "ref_father_ward": "plate_00037_.png",
     "ref_lucheng_ward": "plate_00036_.png"
   },
   "selectedVideos": {
-    "shot_01": "_shot_01_00007_.mp4"
+    "shot_01": "_shot_01_00008_.mp4"
   },
   "ignoredVideos": [],
   "flaggedShots": [],
@@ -20,9 +20,9 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
+    "title": "分級的黃昏 第一章：剝橘子的律令",
+    "description": "病房裡的空氣精確地維持在 24.5°C，這是系統運算出的「最能安撫家屬情緒」的溫度。\n\n陸誠坐在父親的床邊，手指機械地撕開橘子的經絡。他能感覺到手腕上隱形傳感器的冰冷。每剥下一瓣橘子，他腦中都會浮現出《大集合體公民手冊》裡的條文。\n\n「所謂人性，即是集體利益在個體神經中的回聲。」",
+    "playlist": "分級的黃昏",
     "privacy": "public"
   },
   "tiktok": {
