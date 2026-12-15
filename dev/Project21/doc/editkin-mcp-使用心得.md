@@ -431,8 +431,49 @@ Get-Content "$env:USERPROFILE\.workbuddy-ai\mcp-approvals.json"
 | 生成耗時 | 約 6 分鐘（52s 音樂、30 steps、RTX 5060 Ti 剩 7GB VRAM） |
 | 音樂規格 | 51.99s / 44.1kHz / 立體聲 / V0，mean −20.7dB |
 | 渲染 | `h264_nvenc`、1197 幀、21.4MB、`planner: typescript-fallback`、約 1 分鐘 |
-| 原片旁白 | mean −14.9dB、峰值 0.0dB |
-| 成品 | 旁白峰值 −5.6dB、音樂段 −21.8dB（差約 16dB，不搶人聲） |
+| 原片旁白 | mean −14.9dB、峰值 0.0dB（整體 −10.23 LUFS / +1.58 dBTP，本身已頂爆） |
+| 成品 | 旁白段 mean −17.3~−18.6dB、峰值 −5.6dB；整體 −15.72 LUFS / −2.79 dBTP |
+| 純音樂段（旁白停頓） | mean 在 **−18.1dB（2.5–4.8s）到 −52dB（7.5–8.6s）** 之間大幅跳動，見 7.3.1 |
+
+### 7.3.1 怎麼量「音樂有沒有蓋到旁白」＋ 兩個實測坑
+
+量法（三個量測，缺一不可）：
+
+```bash
+# 1) 整體響度/真峰（EBU R128）
+ffmpeg -hide_banner -i out.mp4 -af loudnorm=print_format=json -f null -
+# 2) 先用原片找出旁白停頓（silencedetect），成品在「停頓區間」= 純音樂床
+ffmpeg -hide_banner -i 原片.mp4 -af silencedetect=noise=-32dB:d=0.6 -f null -
+ffmpeg -hide_banner -ss 2.5 -t 2.3 -i out.mp4 -af volumedetect -f null -
+# 3) 旁白段同區間對比「成品 vs 原片」，差值就是音樂墊上去的量
+ffmpeg -hide_banner -ss 5.0 -t 2.3 -i out.mp4 -af volumedetect -f null -
+```
+
+**坑 1：`loudnorm` 單趟是動態增益**（`ffmpegComposite.ts` 的 `masterAudioFilter` 固定 `I=-18:LRA=11:TP=-3`，
+ffmpeg 預設 `linear=false`）。它會把安靜段拉上來：音樂源 2.5–4.8s 乘 0.42 後 mean 應約 −33dB，
+成品卻量到 **−18.1dB**（被抬了約 15dB），跟旁白 mean 同級。所以先前寫的
+「音樂段 −21.8dB vs 旁白峰值 −5.6dB 差 16dB」是 **mean 對 peak 的混比**，不成立；
+真正的床電平在 −18 ~ −52dB 之間被 loudnorm 動態拉扯。
+
+**坑 2：sidechain ducking 在本案沒生效**。`ffmpegComposite.ts:497` 只有 `voiceLabels.length > 1`
+才會掛 `sidechaincompress`；本案旁白是 base（video 自帶音軌）＋音樂 `role=background-music`，
+voice 只有 1 條 → 走 `amix` 直混，只有固定 `volume=0.42` 與音樂 1.2s `afade`。
+
+要真正保證不蓋旁白，三選一：
+1. 把旁白拆成獨立 audio clip（role 不要設 background-music）→ voiceLabels ≥ 2 → 自動 ducking；
+2. 先算旁白包絡，對音樂 clip 做預先 duck 再渲染；
+3. 音樂先正規化到一致電平並把 `volume` 壓到 0.2–0.3，驗收看「停頓段 mean 比旁白段 mean 低 ≥ 12~15dB」。
+
+**已封裝成工具**：`workspace/tools/mix_bgm.mjs`（核心在 `workspace/lib/mixing.mjs`）。
+它不走 editkin render，直接組 FFmpeg 圖：音樂 volume+afade → `sidechaincompress`（key=旁白）
+→ `amix` → 兩趟線性 `loudnorm` → AAC；影片流 copy。渲染後自動用本節的量法驗收並印 headroom。
+同一支片子（bgm-volume 0.42、目標 −15 LUFS / −1.5 dBTP）實測：
+
+| 版本 | 旁白段 mean | 停頓段（音樂）mean | headroom |
+|---|---|---|---|
+| 舊 editkin 渲染 + 補響度 | −18.22dB | −23.64dB | **5.43dB**（最糟停頓 −19.08dB） |
+| mix_bgm 關 duck | −17.1dB | −34.66dB | 17.56dB |
+| mix_bgm 開 duck（預設） | −17.20dB | −36.24dB | **19.04dB**（−14.99 LUFS / −3.14 dBTP） |
 
 ### 7.4 render 後整體偏小聲 → 要補一級
 

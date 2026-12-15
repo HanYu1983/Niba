@@ -384,6 +384,27 @@ node workspace/tools/build_subtitles.mjs --story my_story --protect 嘉年華,�
 輸出 `<film base>.<lang>.srt` 與 `.vtt`，並自我檢查：重疊、兩行、單行字數、破折號斷行。
 有問題時結束碼為 1。`narrator` / `internal_monologue` 的 cue 會包 `<i>`。
 
+### 12. 配樂混音（旁白 ducking + 線性響度）
+
+```bat
+node workspace/tools/mix_bgm.mjs --video final.mp4 --bgm bgm.mp3 --out mixed.mp4
+node workspace/tools/mix_bgm.mjs --video final.mp4 --bgm bgm.mp3 --out mixed.mp4 ^
+     --bgm-volume 0.42 --lufs -15 --tp -1.5 --report mix.json
+```
+
+把音樂床混進影片自帶的旁白軌，跟 editkin render 的差別（詳見
+`doc/editkin-mcp-使用心得.md` 7.3.1）：
+
+- **旁白 key 的 sidechaincompress ducking 預設開啟**（`--no-duck` 關閉），說話時音樂自動壓低；
+- **兩趟線性 loudnorm**（先量再套），不會像單趟動態模式那樣把安靜的音樂段抬到人聲電平；
+- 影片流 `-c:v copy` 不重編；音樂預設 1.2s 淡入淡出、音量 0.35；
+- 渲染後自動驗收：用原片旁白的停頓區間當「純音樂窗」，報 `speech_mean_db` / `bed_mean_db` /
+  `headroom_db`（≥10dB 才算不搶人聲，<10dB 會警告）。這個 headroom 是保守值——它量的是
+  音樂**未被 duck** 時的電平，說話當下只會更低。
+
+參數：`--bgm-volume`（線性，0.42≈−7.5dB）、`--fade`、`--duck-threshold/ratio/attack/release`、
+`--lufs`、`--tp`、`--loop-bgm`、`--no-normalize`、`--no-verify`、`--speech-db`、`--dry-run`。
+
 ## 端到端流程
 
 ```bat
