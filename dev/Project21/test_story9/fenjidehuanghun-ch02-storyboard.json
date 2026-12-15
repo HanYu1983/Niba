@@ -1,0 +1,355 @@
+{
+  "references": [
+    {
+      "id": "ref_lucheng_corridor",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese man in his late twenties to early thirties with neatly combed short black hair, clean-shaven face, and a restrained, composed expression, wearing a neat dark slate-gray bureaucratic uniform jacket over a crisp white collared shirt, with a sleek matte-black smartwatch and a thin transparent biometric sensor band barely visible on his wrist. He is standing in a sterile, softly lit white medical corridor outside a ward door under uniform overhead soft-white clinical lighting."
+    },
+    {
+      "id": "ref_lucheng_reception",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese man in his late twenties to early thirties with neatly combed short black hair, clean-shaven face, and a restrained, composed expression, wearing a neat dark slate-gray bureaucratic uniform jacket over a crisp white collared shirt, with a sleek matte-black smartwatch and a thin transparent biometric sensor band barely visible on his wrist. He is seated at a minimalist matte-gray table inside a dim, oppressive gray reception room lit by cool-gray overhead ambient lighting and the frontal-low glow of a tabletop terminal screen."
+    },
+    {
+      "id": "ref_linwan_reception",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese woman in her mid-thirties with shoulder-length dark brown hair tied loosely back, faint tired shadows under her eyes, and an anxious yet resolute expression, wearing a plain muted charcoal-gray civilian tunic over a pale gray collar. She is seated across a minimalist matte-gray table inside a dim, oppressive gray reception room lit by cool-gray overhead ambient lighting and the soft glow of a tabletop terminal screen."
+    },
+    {
+      "id": "ref_linxiaohe_screen",
+      "type": "character_with_env",
+      "prompt": "A young Taiwanese boy around seven or eight years old with tousled short black hair and bright, absorbed eyes, wearing a simple light gray long-sleeve shirt. He is shown in a recorded video feed on a glowing digital terminal screen, standing before a large virtual canvas covered in sweeping, expressive strokes of deep cobalt blue."
+    },
+    {
+      "id": "ref_lucheng_hallway",
+      "type": "character_with_env",
+      "prompt": "A Taiwanese man in his late twenties to early thirties with neatly combed short black hair, clean-shaven face, and a restrained, composed expression, wearing a neat dark slate-gray bureaucratic uniform jacket over a crisp white collared shirt, with a sleek matte-black smartwatch and a thin transparent biometric sensor band barely visible on his wrist. He is walking out into a quiet, dim cool-gray institutional hallway outside a closed reception room door under cool overhead lighting."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Medium shot in a sterile, softly lit white medical corridor under uniform overhead soft-white clinical lighting. A Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform jacket steps out of a ward door and pauses as the sleek matte-black smartwatch on his left wrist vibrates softly; he raises his wrist slightly and looks down at it, mouth closed and lips not moving. Audio: continuous steady white-noise clinical air-conditioning corridor hum first, followed by a faint muffled smartwatch vibration buzz, no voices, no breathing sounds, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_corridor"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Extreme close-up on the sleek matte-black smartwatch on the wrist of a man in a dark slate-gray bureaucratic uniform standing in a softly lit white medical corridor under uniform overhead soft-white clinical lighting. The dark watch screen lights up with a crisp private notification reading \"待處理：異常數據包\" (interface text only, not a subtitle), and his right thumb taps the screen once decisively. Audio: faint electronic notification chime and soft glass tap over continuous steady white-noise corridor room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_corridor"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Medium wide establishing shot inside a dim, oppressive gray reception room lit by cool-gray overhead ambient lighting and the frontal-low glow of a tabletop terminal screen. Across a minimalist matte-gray table, a Taiwanese man in a dark slate-gray bureaucratic uniform sits upright facing a Taiwanese woman in her mid-thirties with shoulder-length dark brown hair tied loosely back and a plain muted charcoal-gray civilian tunic; both keep their mouths closed as the woman's fingers twist anxiously together on the gray tabletop. Audio: continuous steady low-frequency gray room tone filling the background, no voices, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Medium close-up on a Taiwanese woman in her mid-thirties with shoulder-length dark brown hair tied loosely back and a muted charcoal-gray civilian tunic seated across a gray table in a dim gray reception room under cool-gray overhead light and soft frontal-low terminal glow. Her fingers twist anxiously together as she leans slightly forward, speaking softly with urgent, trembling honesty: \"陸導航員，數據出錯了。小禾他……他並不適應。\" Audio: quiet soft-spoken anxious female voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "陸導航員，數據出錯了。小禾他……他並不適應。",
+      "ref_ids": [
+        "ref_linwan_reception",
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Close-up on the anxious face and twisting hands of a Taiwanese woman in a muted charcoal-gray civilian tunic inside a dim gray reception room lit by cool-gray overhead light and faint blue-white terminal glow. She glances nervously toward the glowing terminal screen beside them and continues speaking softly in a hurried, trembling whisper: \"他每天晚上都在畫畫，畫那些系統認為「無意義」的線條。\" Audio: quiet, urgent female voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "他每天晚上都在畫畫，畫那些系統認為「無意義」的線條。",
+      "ref_ids": [
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "Over-the-shoulder medium close-up from behind a seated man in a dark slate-gray bureaucratic uniform with neatly combed short black hair in a dim gray reception room under cool-gray overhead light and terminal glow. Looking past his shoulder at the woman in a muted charcoal-gray tunic across the table, she confesses softly while the man's fingers resting on the table edge freeze abruptly and his shoulders stiffen slightly, lips not moving: \"他的情緒指標是偽造的，是我用私下的權限修改的。\" Audio: soft trembling female voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "他的情緒指標是偽造的，是我用私下的權限修改的。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "Three-quarter side-angle medium close-up inside a dim, oppressive gray reception room lit by cool-gray overhead ambient lighting and the deep cobalt-blue glow of a tabletop terminal screen. In the left foreground, a Taiwanese man in his late twenties with neatly combed short black hair and a neat dark slate-gray bureaucratic uniform jacket over a crisp white collared shirt sits leaning slightly forward in clear three-quarter profile, his face bathed in the cool blue screen light. On the glowing terminal display in the right midground, a young Taiwanese boy around seven or eight years old with tousled short black hair in a light gray long-sleeve shirt stands silently with mouth closed before a large virtual canvas, painting bold sweeping strokes of deep cobalt blue. Instead of looking at the camera, the man's gaze stays fixed on the boy on the screen, then flicks briefly down to the lower monitor bezel; his right hand rests flat on the gray tabletop as his index finger curls inward slightly and he gives a slow, controlled blink, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"我盯著螢幕上那個叫林小禾的男孩。\" Audio: continuous low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我盯著螢幕上那個叫林小禾的男孩。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "Three-quarter profile close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform seated in a dim gray reception room, his face illuminated from frontal-low angle by the deep cobalt-blue glow of the terminal screen. Instead of looking at the camera, his gaze stays locked on the off-screen monitor, then flicks briefly down toward his fingertips resting on the gray table. Slowly lifting his thumb a fraction of an inch against the table edge, he holds a slow silent breath, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"他在虛擬畫布上塗抹著大片大片的深藍色，\" Audio: faint gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "他在虛擬畫布上塗抹著大片大片的深藍色，",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "Close-up framed past the three-quarter profile of a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform jacket in the left foreground, looking toward the glowing tabletop terminal screen in the right midground inside a dim gray reception room under cool-gray overhead light. His face and shoulder remain clearly visible in three-quarter profile illuminated by the cobalt-blue screen glow. On the display, the young Taiwanese boy with tousled short black hair in a light gray long-sleeve shirt keeps his mouth closed and stays absorbed in layering dense, expressive strokes of deep cobalt blue across the virtual canvas beside a neat column of empty performance-metric charts (interface text only, not a subtitle). Instead of facing the camera, the man's gaze shifts from the boy's cobalt-blue brushstrokes to the empty performance-metric charts on the screen while he shifts back slightly and rests his thumb lightly against the matte-black bezel of his smartwatch, exhaling silently through his nose, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"那是一種在績效圖表中永遠不會出現的顏色。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "那是一種在績效圖表中永遠不會出現的顏色。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "High-angle three-quarter medium close-up in a dim gray reception room under cool-gray overhead light and terminal glow. Instead of facing the camera, the man in a dark slate-gray bureaucratic uniform shifts his gaze from the glowing terminal screen toward the woman's clenched hands across the gray table. His right thumb presses firmly against the matte-black bezel of his smartwatch while his shoulders remain rigid, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"按照《憲章》，我應該立刻啟動「邏輯修正程序」，\" Audio: continuous low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "按照《憲章》，我應該立刻啟動「邏輯修正程序」，",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "Rack focus three-quarter medium shot in a dim gray reception room under cool-gray overhead light and frontal-low terminal glow. Focus starts sharp on the woman in a muted charcoal-gray tunic sitting tensely with her hands clasped on the gray table, then racks smoothly to the three-quarter profile of the man in a dark slate-gray uniform in the foreground as he lowers his eyes from her toward the tabletop, fingers resting motionless beside the terminal, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"將林婉移送再教育，並將林小禾送入他該去的齒輪。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "將林婉移送再教育，並將林小禾送入他該去的齒輪。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "Three-quarter profile close-up on a Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform in a dim gray reception room lit by cool frontal-low terminal glow. Instead of staring at the camera, he looks sideways toward the gray wall, then lowers his gaze back to the terminal edge. His index finger taps once silently against the matte tabletop while he gives a slow, controlled blink, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"這對集體是最好的——我們需要天才工程師。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "這對集體是最好的——我們需要天才工程師。",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "Three-quarter medium close-up inside a dim gray reception room lit by cool-gray overhead ambient lighting and the frontal-low glow of a tabletop terminal screen. A Taiwanese man in his late twenties with neatly combed short black hair and a dark slate-gray bureaucratic uniform jacket over a crisp white shirt is clearly framed in three-quarter profile beside the terminal, looking at the display where the recorded video feed shows the young boy with tousled short black hair in a light gray long-sleeve shirt quietly painting deep cobalt blue on the virtual canvas with his mouth closed. Instead of looking toward the camera, the man gazes at the boy on the screen, then lowers his eyes briefly toward his own fingers hovering near the lower edge of the terminal bezel before drawing his hand back slightly onto the gray tabletop, swallowing once silently with a composed brow, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"這對林小禾也是好的——他將擁有最優渥的生活，\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "這對林小禾也是好的——他將擁有最優渥的生活，",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "Three-quarter profile close-up on a Taiwanese man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool-gray overhead light and terminal glow. Instead of looking toward the camera, his eyes shift from the deep-blue screen reflection down to his clasped hands near the table edge. His thumb rubs slowly across his knuckle as his eyelids lower in a slow half-blink, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"而不是在特異點區域貧窮地畫畫。這就是利他，對吧？\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "而不是在特異點區域貧窮地畫畫。這就是利他，對吧？",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "Over-the-shoulder close-up from behind the man in a dark slate-gray bureaucratic uniform in a dim gray reception room, looking past his dark hair toward the glowing terminal screen where the boy's deep-blue virtual canvas fills the frame. The man's fingers tighten slowly around the edge of the gray table, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"犧牲他那點微不足道的「愛好」，換取人類文明前進的一微米。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "犧牲他那點微不足道的「愛好」，換取人類文明前進的一微米。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "Rack focus medium shot in a dim gray reception room under cool-gray overhead light and soft terminal glow. The focus begins on the three-quarter profile of the man in a dark slate-gray bureaucratic uniform as his eyes lift from the table toward the opposite seat, jaw relaxed, mouth completely closed, and lips not moving, then racks smoothly across the gray table to the woman in a muted charcoal-gray tunic looking steadily at him with quiet desperation. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"可是，林婉看著我的眼神，讓我想起了剛才剥橘子時的那股酸澀感。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "可是，林婉看著我的眼神，讓我想起了剛才剥橘子時的那股酸澀感。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "Three-quarter profile close-up on the man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool-gray overhead light and terminal glow. Instead of facing the camera, his gaze drops slightly toward the gray tabletop as his chest rises in a quiet, tight breath and his throat swallows once slowly, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"她說：「他不是工具。」這句話像是一枚炸彈。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "她說：「他不是工具。」這句話像是一枚炸彈。",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "Continuous close-up tracking shot in a dim gray reception room under cool-gray overhead light and terminal glow. The camera starts tight on the dark slate-gray sleeve cuff and thin transparent biometric sensor band on the man's wrist resting on the gray table, then pans smoothly up to his three-quarter profile as his eyes drift toward the crisp white collar of his uniform, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"在集體國，我們每個人都是工具。我也是，這套官僚制服也是，\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "在集體國，我們每個人都是工具。我也是，這套官僚制服也是，",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_19",
+      "prompt": "Three-quarter profile close-up on the man in a dark slate-gray bureaucratic uniform seated in a dim gray reception room under cool frontal-low terminal glow. Instead of looking at the camera, he lowers his gaze toward his fingertips resting motionless on the gray tabletop and tilts his chin down slightly, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"甚至連我對父親的孝順也是。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 3,
+      "dialog": "甚至連我對父親的孝順也是。",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_20",
+      "prompt": "Medium close-up in three-quarter profile of the man in a dark slate-gray bureaucratic uniform seated in a dim gray reception room under cool-gray overhead light and terminal glow. Instead of facing the camera, his eyes lift slowly from the gray table toward the dim upper corner of the room while his left hand curls gently into a loose fist beside the terminal, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"如果我們承認自己不是工具，那我們是什麼？\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "如果我們承認自己不是工具，那我們是什麼？",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_21",
+      "prompt": "Close-up on the glowing tabletop terminal screen in a dim gray reception room, showing the prominent \"提交\" button illuminated in crisp white-blue light beside the boy's deep-blue painting feed (interface text only, not a subtitle), as the man's index finger hovers suspended an inch above the button without pressing down. Audio: low gray room tone first, followed by an off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"如果我舉報她，我的績效會再次提升。這是利己。\" No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "如果我舉報她，我的績效會再次提升。這是利己。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_22",
+      "prompt": "Three-quarter profile close-up on the man in a dark slate-gray bureaucratic uniform seated in a dim gray reception room under cool frontal-low terminal light. Instead of staring at the camera, his gaze shifts from the glowing \"提交\" button on the screen over to the woman's anxious silhouette across the table, his suspended hand drifting a fraction of an inch sideways away from the screen, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"如果我幫她掩蓋，我是在保護一個「個體的異想天開」。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "如果我幫她掩蓋，我是在保護一個「個體的異想天開」。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_23",
+      "prompt": "Three-quarter profile tight close-up on the man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool frontal-low terminal glow. Instead of looking at the camera, he lowers his eyes toward the gray tabletop, his brow furrowing slightly before smoothing out as he exhales silently through his nose, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly conflicted young Taiwanese male voice speaking in Mandarin: \"這可能是為了未來的「基因多樣性」？\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "這可能是為了未來的「基因多樣性」？",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_24",
+      "prompt": "Three-quarter profile close-up on the man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool frontal-low terminal light. Instead of staring at the camera, he blinks slowly, shakes his head almost imperceptibly by a millimeter, and shifts his gaze back to the terminal screen while his fingers press flat against the gray tabletop, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, analytical, quietly self-piercing young Taiwanese male voice speaking in Mandarin: \"不，陸誠，別再用系統論來自我欺騙了。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "不，陸誠，別再用系統論來自我欺騙了。",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_25",
+      "prompt": "Medium close-up in three-quarter profile of the man in a dark slate-gray bureaucratic uniform seated in a dim gray reception room under cool-gray overhead light and terminal glow. Instead of facing the camera, his gaze holds steady on the glowing terminal screen while his fingers slide slowly across the table toward the screen's edge, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, quietly defiant young Taiwanese male voice speaking in Mandarin: \"你只是想做一件「不符合邏輯」的事，對嗎？\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "你只是想做一件「不符合邏輯」的事，對嗎？",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_26",
+      "prompt": "High-angle medium shot looking down at the man in a dark slate-gray bureaucratic uniform seated across from the woman in a muted charcoal-gray tunic in a dim gray reception room under cool-gray overhead light. Instead of looking at the camera, his eyes remain fixed on the glowing terminal between them as his shoulders settle squarely into his chair, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, quietly defiant young Taiwanese male voice speaking in Mandarin: \"你只是想證明，在這層層疊疊的算法監控下，\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "你只是想證明，在這層層疊疊的算法監控下，",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_27",
+      "prompt": "Three-quarter profile close-up on the man in a dark slate-gray bureaucratic uniform in a dim gray reception room bathed in cool frontal-low terminal glow. Instead of staring at the camera, he casts a brief side-glance toward the woman across the table before lowering his eyes back to the \"提交\" button, his fingers curling firmly beside the terminal, jaw relaxed, mouth completely closed, and lips not moving throughout the shot. Off-screen inner voiceover (heard purely as an internal thought, not spoken aloud) in a calm, quietly defiant young Taiwanese male voice speaking in Mandarin: \"你依然擁有毀掉這場完美實驗的、自私的勇氣。\" Audio: low gray room tone first, followed by the off-screen inner voiceover over the faint room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "你依然擁有毀掉這場完美實驗的、自私的勇氣。",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_28",
+      "prompt": "Medium close-up on the Taiwanese man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool-gray overhead light and frontal-low terminal glow. Leaning slightly forward across the gray table toward the woman, he fixes his gaze on her and speaks in a low, slightly hoarse, probing tone of warning: \"林女士，妳知道如果這件事被「衡」發現，\" Audio: low, slightly hoarse young Taiwanese male voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "林女士，妳知道如果這件事被「衡」發現，",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_29",
+      "prompt": "Close-up on the Taiwanese man in a dark slate-gray bureaucratic uniform in a dim gray reception room under cool-gray overhead light and terminal glow, his brow slightly furrowed as he finishes his quiet warning across the table: \"妳們會失去所有的享樂配額，甚至被流放嗎？\" Audio: low, slightly hoarse young Taiwanese male voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "妳們會失去所有的享樂配額，甚至被流放嗎？",
+      "ref_ids": [
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_30",
+      "prompt": "Medium close-up on the Taiwanese woman in a muted charcoal-gray civilian tunic in a dim gray reception room under cool-gray overhead light and soft terminal glow. She raises her head to meet the man's gaze directly across the gray table, her expression calm and unyielding as she speaks firmly: \"我知道，但他在畫畫的時候，眼睛裡是有光的。\" Audio: calm, untrained yet fiercely resolute young-to-mid-thirties Taiwanese female voice in Mandarin over low gray room tone, no music. No subtitles, no captions.",
+      "duration": 5,
+      "dialog": "我知道，但他在畫畫的時候，眼睛裡是有光的。",
+      "ref_ids": [
+        "ref_linwan_reception",
+        "ref_lucheng_reception"
+      ]
+    },
+    {
+      "id": "shot_31",
+      "prompt": "Close-up on the Taiwanese woman in a muted charcoal-gray civilian tunic in a dim gray reception room under cool-gray overhead light and soft terminal glow, her eyes steady and unflinching as she finishes speaking across the table: \"那是系統給予的安撫劑永遠給不了的光。\" Audio: firm, unyielding Taiwanese female voice in Mandarin over continuous low gray room tone, no music. No subtitles, no captions.",
+      "duration": 4,
+      "dialog": "那是系統給予的安撫劑永遠給不了的光。",
+      "ref_ids": [
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_32",
+      "prompt": "Medium shot from behind and to the side of the man in a dark slate-gray bureaucratic uniform seated in a dim gray reception room, hesitating with his eyes lowered over the glowing \"提交\" button on the tabletop terminal screen (interface text only, not a subtitle), the woman seated dimly across from him. Suddenly, a thin pale scanning light beam sweeps slowly across the man's back and shoulders from behind, casting a sharp cold rim-light silhouette; his shoulders tense and his lips remain completely closed as a calm, eerily gentle, flat synthesized AI broadcast voice speaks from the room ceiling in Mandarin: \"陸導航員，偵測到您的心率異常上升。需要為您調配壓力緩解音頻嗎？\" Audio: low gray room tone and faint electronic scanner hum first, followed by the eerily gentle synthesized AI voice, no music. No subtitles, no captions.",
+      "duration": 7,
+      "dialog": "陸導航員，偵測到您的心率異常上升。需要為您調配壓力緩解音頻嗎？",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linwan_reception"
+      ]
+    },
+    {
+      "id": "shot_33",
+      "prompt": "Continuous close-up tracking shot in a dim gray reception room under cool-gray overhead light as the pale scanning light beam fades from the background. The camera starts tight on the man in a dark slate-gray bureaucratic uniform taking a deep, deliberate breath with jaw set and mouth closed, then pans swiftly down to the tabletop terminal screen as his hand bypasses the \"提交\" button and his fingers tap rapidly across a dark backend logic menu, typing and applying a gray classification tag reading \"創造力溢出型觀察對象\" (interface text only, not a subtitle) over the boy's profile. Audio: audible deep inhale, rapid crisp glass touchscreen taps, and a soft confirmation click over low gray room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_reception",
+        "ref_linxiaohe_screen"
+      ]
+    },
+    {
+      "id": "shot_34",
+      "prompt": "Continuous medium close-up tracking shot in a quiet, dim cool-gray institutional hallway under cool overhead lighting. The man in a dark slate-gray bureaucratic uniform steps out as the gray reception room door shuts softly behind him; the camera tilts smoothly down to his right hand opening slowly under the cool hallway light, revealing his palm glistening with abnormal cold sweat as his fingers tremble slightly, mouth closed and lips not moving. Audio: soft heavy door latch click over steady cool-gray hallway white-noise room tone, no voices, no music. No subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_lucheng_hallway"
+      ]
+    }
+  ]
+}
