@@ -2,17 +2,18 @@
   "projectKey": "test_story10/chapter1-storyboard-v3.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-15T19:27:49.840Z",
+  "updatedAt": "2026-12-15T19:44:18.237Z",
   "selectedRefs": {
-    "ref_split_earth_to_mars": "plate_00068_.png"
+    "ref_split_earth_to_mars": "plate_00068_.png",
+    "ref_split_mars_to_earth": "plate_00071_.png"
   },
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 544,
+    "height": 960,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
