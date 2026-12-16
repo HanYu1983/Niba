@@ -58,7 +58,7 @@
     {
       "id": "ref_link_under_desk_ots",
       "type": "character_with_env",
-      "prompt": "Over-the-shoulder view from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, wearing a worn dark charcoal utility jacket over a faded gray sweater, crouched underneath a cluttered metal desk in a dark abandoned subway machine room; his side profile and hands resting on an old keyboard and microphone are in the foreground, facing a dim green-glowing CRT monitor."
+      "prompt": "Low three-quarter front-angle view framed past the edge of the dim green-glowing CRT monitor in the dark abandoned subway machine room: a gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, wearing a worn dark charcoal utility jacket over a faded gray sweater, resting on one knee beside the cluttered metal computer desk and leaning forward with one forearm propped on the desk edge near an old keyboard and microphone; the blurred side edge of the CRT monitor sits in the foreground while his full face is clearly visible, illuminated by the faint green monitor glow."
     },
     {
       "id": "ref_link_under_desk_headset",
@@ -135,11 +135,12 @@
     },
     {
       "id": "2-04a",
-      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Extreme close-up on two glowing green optical sensor eyes on the flat faceplate of a cold metallic medical robot inside the Mars medical bay, its articulated metal arms descending with mechanical precision to suture a wound. Continuous steady white-noise room tone and soft servo whirring filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Extreme close-up on two glowing green optical sensor eyes on the flat faceplate of a cold white-and-gray metallic medical robot inside the Mars medical bay under warm-dim overhead lighting, its articulated metal arms holding a fine metallic surgical tool and descending smoothly toward the lower frame with mechanical precision, no human body parts in frame. Continuous steady white-noise room tone and soft servo whirring filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
-        "ref_medbot_yige"
+        "ref_medbot_yige",
+        "ref_ada_yige_suturing"
       ]
     },
     {
@@ -174,7 +175,7 @@
     },
     {
       "id": "2-05c",
-      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket underneath the dark metal desk in the subway machine room, squinting suspiciously at the fast-scrolling numbers on the dim green monitor while tapping a finger nervously against the desk edge, lips not moving. Continuous steady white-noise room tone and faint electronic hum filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low three-quarter front-angle close-up framed past the edge of the dim green-glowing CRT monitor in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, and a worn dark charcoal utility jacket resting on one knee and leaning his forearm on the desk edge, his face clearly visible in the green glow as he squints suspiciously toward the monitor while tapping a finger nervously against the desk, lips not moving. Continuous steady white-noise room tone and faint electronic hum filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -282,7 +283,7 @@
     },
     {
       "id": "2-05m",
-      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket under the dark metal desk in the subway machine room, his right fist clenching tightly beside the keyboard as his side profile speaks aloud in quiet anger with clearly moving lips: \"昨天一個小孩在找媽媽，他們只是推開他，\" Audio: tight, angry spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low three-quarter front-angle close-up framed past the edge of the dim green-glowing CRT monitor in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket resting on one knee and leaning forward on the desk edge, his face clearly visible in the green glow and his right fist clenching tightly beside the old keyboard as he speaks aloud in quiet anger with clearly moving lips: \"昨天一個小孩在找媽媽，他們只是推開他，\" Audio: tight, angry spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 4,
       "dialog": "昨天一個小孩在找媽媽，他們只是推開他，",
       "ref_ids": [
@@ -312,7 +313,7 @@
     },
     {
       "id": "2-05p",
-      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket pressing his palm lightly against the monitor frame, his side profile speaking aloud with clearly moving lips: \"反而證明了妳是我身邊唯一真實的東西。\" Audio: quiet, heartfelt spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low three-quarter front-angle close-up framed past the edge of the dim green-glowing CRT monitor in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket leaning forward on one knee beside the desk edge and pressing his palm lightly against the monitor casing, his face clearly visible in the green glow as he speaks aloud with clearly moving lips: \"反而證明了妳是我身邊唯一真實的東西。\" Audio: quiet, heartfelt spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 4,
       "dialog": "反而證明了妳是我身邊唯一真實的東西。",
       "ref_ids": [
@@ -382,7 +383,7 @@
     },
     {
       "id": "2-05w",
-      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder shot under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket pausing his fingers above the old keyboard, his side profile turning slightly toward the screen as he speaks aloud firmly with clearly moving lips: \"如果妳是程序，妳不會問這個問題。\" Audio: firm, reassuring spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low three-quarter front-angle medium close-up framed past the edge of the dim green-glowing CRT monitor in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket resting on one knee and leaning his forearm on the desk edge, pausing his fingers above the old keyboard, his face clearly visible in the green glow as he speaks aloud firmly with clearly moving lips: \"如果妳是程序，妳不會問這個問題。\" Audio: firm, reassuring spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 4,
       "dialog": "如果妳是程序，妳不會問這個問題。",
       "ref_ids": [
