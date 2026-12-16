@@ -2,7 +2,7 @@
   "projectKey": "test_story10/chapter2-storyboard.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-16T15:53:31.132Z",
+  "updatedAt": "2026-12-16T16:03:04.913Z",
   "selectedRefs": {
     "ref_split_earth_to_mars_ch2": "plate_00089_.png",
     "ref_ada_yige_suturing": "plate_00106_.png",
@@ -11,7 +11,8 @@
   },
   "selectedVideos": {
     "2-07a": "_2-07a_00002_.mp4",
-    "2-05c": "_2-05c_00003_.mp4"
+    "2-05c": "_2-05c_00003_.mp4",
+    "2-05d": "_2-05d_00004_.mp4"
   },
   "ignoredVideos": [],
   "flaggedShots": [],

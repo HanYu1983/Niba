@@ -1,0 +1,522 @@
+{
+  "references": [
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"我現在感覺到的，不只是系統為了保護硬體而運行的指令。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a gaunt man in his early thirties with messy short dark hair and patchy stubble in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"效率是機器的美德，但我們活著不是為了變成一串沒有溫度的代碼。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "ref_mars_greenhouse_ada",
+      "type": "character_with_env",
+      "prompt": "A pale, fragile-looking woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, wearing a faded off-white Mars outpost jumpsuit, inside a damaged metallic Mars greenhouse airlock with several small potted tomato plants along a metal railing, swirling dust and flashing red emergency alarm light."
+    },
+    {
+      "id": "ref_ada_injured_arm",
+      "type": "character_with_env",
+      "prompt": "Close-up detail reference of a pale woman's twisted, fractured left forearm resting on a metallic medical bay floor, wearing a torn faded off-white Mars outpost jumpsuit sleeve; thick dark-purple bionic fluid oozing from the wound rapidly oxidizes and coagulates into dry, dull dark-purple clumps rather than bright red blood, illuminated by cinematic warm-dim fleshy lighting."
+    },
+    {
+      "id": "ref_mars_medbay_ada_injured",
+      "type": "character_with_env",
+      "prompt": "A pale, fragile-looking woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, wearing a faded off-white Mars outpost jumpsuit with a torn left sleeve stained with dark-purple fluid and her unbandaged fractured left arm held carefully against her side, leaning near a communications terminal inside a cramped Mars medical bay illuminated by cinematic warm-dim fleshy lighting."
+    },
+    {
+      "id": "ref_medbot_yige",
+      "type": "character_with_env",
+      "prompt": "A cold, utilitarian medical robot with a sleek white-and-gray metallic torso, two glowing green optical sensor eyes on a flat faceplate, and articulated precision mechanical suturing arms, inside a cramped Mars medical bay under warm-dim overhead lighting."
+    },
+    {
+      "id": "ref_ada_yige_suturing",
+      "type": "character_with_env",
+      "prompt": "A pale, fragile-looking woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, wearing a faded off-white Mars outpost jumpsuit with a torn left sleeve stained with dark-purple fluid and her unbandaged fractured left arm held out, sitting on a cold metal medical bed inside a cramped Mars medical bay illuminated by cinematic warm-dim fleshy lighting; right beside her stands a cold, utilitarian medical robot with a sleek white-and-gray metallic torso, two glowing green optical sensor eyes on a flat faceplate, and articulated precision mechanical suturing arms actively cleaning and suturing the wound on her fractured left arm."
+    },
+    {
+      "id": "ref_mars_medbay_ada_bandaged",
+      "type": "character_with_env",
+      "prompt": "A pale, fragile-looking woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, wearing a faded off-white Mars outpost jumpsuit with her left forearm now wrapped in a thick white medical bandage and immobilized, half-reclining on a cold metal medical bed beside a glowing communications terminal inside a cramped Mars medical bay illuminated by cinematic warm-dim fleshy lighting."
+    },
+    {
+      "id": "ref_ada_yige_bandaged",
+      "type": "character_with_env",
+      "prompt": "Medium two-shot inside a cramped Mars medical bay under cinematic warm-dim fleshy lighting: the cold white-and-gray metallic medical robot with two glowing green optical sensor eyes stands beside a cold metal medical bed, holding surgical suture thread stained with dried dark-purple fluid, while a pale, fragile-looking woman in her late twenties with messy dark brown hair and a faded off-white jumpsuit lies still on the bed with her left arm wrapped in a thick white medical bandage and immobilized."
+    },
+    {
+      "id": "ref_link_under_desk",
+      "type": "character_with_env",
+      "prompt": "A gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, wearing a worn dark charcoal utility jacket over a faded gray sweater, crouched underneath a cluttered metal desk in a dark abandoned subway machine room illuminated by faint green monitor glow and sweeping red infrared light from a door crack."
+    },
+    {
+      "id": "ref_link_under_desk_side",
+      "type": "character_with_env",
+      "prompt": "High three-quarter diagonal angle looking slightly down inside the dark abandoned subway machine room: a gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, wearing a worn dark charcoal utility jacket over a faded gray sweater, sitting crouched on the damp concrete floor with his back leaning against the concrete wall right beside the cluttered metal computer desk, knees drawn up slightly, faint green glow from the desk monitor illuminating one side of his face while thin red infrared light seeps across the floor from a metal door crack."
+    },
+    {
+      "id": "ref_link_under_desk_ots",
+      "type": "character_with_env",
+      "prompt": "Over-the-shoulder view from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, wearing a worn dark charcoal utility jacket over a faded gray sweater, crouched underneath a cluttered metal desk in a dark abandoned subway machine room; his side profile and hands resting on an old keyboard and microphone are in the foreground, facing a dim green-glowing CRT monitor."
+    },
+    {
+      "id": "ref_link_under_desk_headset",
+      "type": "character_with_env",
+      "prompt": "A gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, wearing a worn dark charcoal utility jacket over a faded gray sweater and a worn communication headset over his ears, crouched underneath a cluttered metal desk in a dark abandoned subway machine room illuminated by faint green monitor glow."
+    },
+    {
+      "id": "ref_link_under_desk_dark",
+      "type": "character_with_env",
+      "prompt": "A gaunt man in his early thirties with messy short dark hair, patchy stubble, tired yet alert dark eyes, wearing a worn dark charcoal utility jacket over a faded gray sweater, crouched underneath a cluttered metal desk in near-total darkness inside an abandoned subway machine room, with all external warning lights switched off and only a single tiny faint green dot glowing on the monitor."
+    },
+    {
+      "id": "ref_earth_street_child_env",
+      "type": "env",
+      "prompt": "Low-angle night view of a rain-slicked post-apocalyptic Earth Gray Zone street, a towering metallic patrol soldier in dark armor with an impassive blank visor standing over a small lost crying child knocked down into a dark puddle, cold bluish-gray streetlights and mist."
+    }
+  ],
+  "shots": [
+    {
+      "id": "2-01",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Dynamic medium shot inside the Mars greenhouse airlock under flashing red emergency lights, a micrometeorite punctures the outer seal and violent air pressure hurls a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit against a metallic bulkhead, her face contorting in sudden terror and pain as several small potted tomato plants along the railing whip violently in the rushing wind. Piercing airlock depressurization alarm and rushing wind filling the background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mars_greenhouse_ada"
+      ]
+    },
+    {
+      "id": "2-02",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in cinematic warm-dim fleshy lighting inside the Mars medical bay, the twisted fractured left forearm of a pale woman in a torn faded off-white jumpsuit resting on the floor; thick liquid oozing from the torn sleeve rapidly oxidizes and coagulates in low pressure into dry, dull dark-purple clumps rather than bright red blood. Continuous steady white-noise medical bay hum and distant faint alarm filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_injured_arm"
+      ]
+    },
+    {
+      "id": "2-03a",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in cinematic warm-dim fleshy lighting inside the Mars medical bay, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with a torn dark-purple stained left sleeve clenching her jaw with a tense brow as uniform, crystal-clear sweat beads with no salt crystals slide smoothly down her brow ridge into her eye; trembling, she drags herself to the terminal and types with her right hand, lips not moving. Continuous steady white-noise room tone and frantic single-handed keystrokes filling the background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_mars_medbay_ada_injured"
+      ]
+    },
+    {
+      "id": "2-03b",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her unbandaged fractured left arm leaning weakly against the terminal edge, speaking aloud in strained gasps with clearly moving lips: \"林克... 我剛才差點變成這顆星球的一部分。溫室炸了。\" Audio: strained, breathless spoken voice over steady medical bay hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "林克... 我剛才差點變成這顆星球的一部分。溫室炸了。",
+      "ref_ids": [
+        "ref_mars_medbay_ada_injured",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05a",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal shot looking down inside the dark abandoned subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket sitting crouched on the floor with his back pressed tightly against the concrete wall beside the cluttered metal computer desk as red infrared scanner light sweeps across the damp floor and door crack, his tense face lit by faint green monitor glow, lips not moving. Heavy marching boots and sweeping scanner hum outside the door filling the background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_under_desk_side"
+      ]
+    },
+    {
+      "id": "2-05b",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket lunging forward toward the green-glowing screen despite the danger, typing urgently and speaking aloud in hushed panic with clearly moving lips: \"該死！妳受傷了嗎？艾達，回答我，損害程度多少？\" Audio: hushed, urgent spoken voice with rapid keystrokes and distant patrol footsteps. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "該死！妳受傷了嗎？艾達，回答我，損害程度多少？",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-04a",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Extreme close-up on two glowing green optical sensor eyes on the flat faceplate of a cold metallic medical robot inside the Mars medical bay, its articulated metal arms descending with mechanical precision to suture a wound. Continuous steady white-noise room tone and soft servo whirring filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_medbot_yige"
+      ]
+    },
+    {
+      "id": "2-04b",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up pushing in on a pale woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, and a faded off-white jumpsuit with a torn dark-purple stained left sleeve in three-quarter front view sitting on the cold metal medical bed inside the Mars medical bay under warm-dim fleshy lighting, while the cold white-and-gray metallic medical robot with two glowing green optical sensor eyes stands right beside her tending to her fractured left arm; her face shows physical pain yet her eyes remain eerily hollow as she recites rapidly with clearly moving lips: \"左橈骨開放性骨折。血壓九十五六十，心率一百一十。\" Audio: unusually fast, flatly precise spoken voice over faint servo whirring. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "左橈骨開放性骨折。血壓九十五六十，心率一百一十。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-04c",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium two-shot in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a cold white-and-gray metallic medical robot with two glowing green optical sensor eyes stands beside a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit; as its articulated mechanical arms precisely clean and suture the dark-purple stained wound on her fractured left arm, she flinches slightly and speaks aloud with clearly moving lips: \"醫護機器人「醫哥」正在幫我清創。它動作很死板，\" Audio: clear strained spoken voice over faint servo whirring and medical bay hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "醫護機器人「醫哥」正在幫我清創。它動作很死板，",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-04d",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, and a faded off-white jumpsuit with a torn dark-purple stained left sleeve gripping the edge of the metal bed with her right hand as the cold white-and-gray metallic medical robot's articulated arm applies antiseptic to her fractured left arm beside her; her brow furrows sharply in pain as she speaks aloud with clearly moving lips: \"消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。\" Audio: clear pained spoken voice over faint cosmic radio static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05c",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket underneath the dark metal desk in the subway machine room, squinting suspiciously at the fast-scrolling numbers on the dim green monitor while tapping a finger nervously against the desk edge, lips not moving. Continuous steady white-noise room tone and faint electronic hum filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_under_desk_ots"
+      ]
+    },
+    {
+      "id": "2-05d",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High-angle medium close-up looking down under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket leaning close to the microphone with his brow knit, speaking aloud urgently with clearly moving lips: \"艾達，聽著，別管數據了。跟我說話。\" Audio: urgent, grounded spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "艾達，聽著，別管數據了。跟我說話。",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05e",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal close-up inside the dark abandoned subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket leaning his back against the concrete wall beside the metal computer desk, rubbing his cold fingers together as he looks up toward the green-glowing monitor with anxious concern, speaking aloud with clearly moving lips: \"妳現在感覺如何？除了痛，妳在想什麼？\" Audio: earnest, worried spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "妳現在感覺如何？除了痛，妳在想什麼？",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05f",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium two-shot in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit letting out a wry, exhausted breath as the cold white-and-gray medical robot works on her torn left sleeve, speaking aloud with clearly moving lips: \"我在想... 這很划不來。為了幾株營養不良的番茄，我差點死掉。\" Audio: exhausted, wry spoken voice over console hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "我在想... 這很划不來。為了幾株營養不良的番茄，我差點死掉。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05g",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium two-shot in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit looking down sideways at the cold white-and-gray medical robot's articulated arms mechanically suturing her torn left sleeve like leather, speaking aloud with clearly moving lips: \"但我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。\" Audio: clear, detached spoken voice with faint mechanical suturing clicks. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "但我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05h",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium two-shot from an oblique side-angle in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit giving a bitter, humorless smile beside the cold metallic medical robot, speaking aloud with clearly moving lips: \"林克，它看我的眼神——喔對，它根本沒有眼神，\" Audio: bitter, quiet spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "林克，它看我的眼神——喔對，它根本沒有眼神，",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05i",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit glancing toward the two glowing green optical sensors on the medical robot's faceplate, speaking aloud with clearly moving lips: \"只有兩顆發綠光的感應器。\" Audio: clear, chilled spoken voice over faint servo hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 3,
+      "dialog": "只有兩顆發綠光的感應器。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05j",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit shivering slightly beside the cold metallic medical robot, wrapping her right hand around her shoulder as she speaks aloud with clearly moving lips: \"那種無視我痛苦的「效率」，讓我毛骨悚然。\" Audio: shivering, uneasy spoken voice over cosmic static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "那種無視我痛苦的「效率」，讓我毛骨悚然。",
+      "ref_ids": [
+        "ref_ada_yige_suturing",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05k",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal medium-wide shot inside the dark abandoned subway machine room showing the cluttered metal computer desk and damp concrete wall around a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket sitting with his back leaning against the wall beside the desk, speaking aloud darkly with clearly moving lips: \"效率是機器的美德，卻是生命的酷刑。我這裡也一樣。\" Audio: dark, quiet spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "效率是機器的美德，卻是生命的酷刑。我這裡也一樣。",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05l",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal close-up leaning against the concrete wall beside the metal computer desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket glancing sharply over his shoulder toward the red-lit metal door crack, speaking aloud grimly with clearly moving lips: \"街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。\" Audio: grim spoken voice with faint distant footsteps. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-06",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low-angle flashback shot with faded cool-blue edges on the rain-slicked Gray Zone street at night, a towering metallic patrol soldier with an impassive blank visor shoves a small lost crying child down into a dark puddle and marches mechanically onward without pausing. Continuous steady white-noise wet street ambiance and heavy mechanical footsteps filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_earth_street_child_env"
+      ]
+    },
+    {
+      "id": "2-05m",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up from behind a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket under the dark metal desk in the subway machine room, his right fist clenching tightly beside the keyboard as his side profile speaks aloud in quiet anger with clearly moving lips: \"昨天一個小孩在找媽媽，他們只是推開他，\" Audio: tight, angry spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "昨天一個小孩在找媽媽，他們只是推開他，",
+      "ref_ids": [
+        "ref_link_under_desk_ots",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05n",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High-angle medium close-up looking down under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket crouched hugging his knees, shaking his head slowly in bitter disgust as he speaks aloud with clearly moving lips: \"因為「阻礙交通」的代碼優先級更高。\" Audio: bitter, disgusted spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "因為「阻礙交通」的代碼優先級更高。",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05o",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Low-angle close-up looking slightly up at a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket under the dark metal desk in the subway machine room, his gaze softening in the green monitor glow as he speaks aloud gently with clearly moving lips: \"艾達，有時候我覺得，妳受傷流血，\" Audio: gentle, sincere spoken voice over faint radio hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "艾達，有時候我覺得，妳受傷流血，",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05p",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder close-up under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket pressing his palm lightly against the monitor frame, his side profile speaking aloud with clearly moving lips: \"反而證明了妳是我身邊唯一真實的東西。\" Audio: quiet, heartfelt spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "反而證明了妳是我身邊唯一真實的東西。",
+      "ref_ids": [
+        "ref_link_under_desk_ots",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05q",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. In-shot cross-dissolve transition between two spaces: first, a close-up under the dark metal desk in the abandoned subway machine room where a gaunt man in his early thirties with messy short dark hair, patchy stubble, a worn dark charcoal utility jacket, and a worn communication headset sits motionless with lips closed, pressing one earcup gently closer to his ear as his eyes stay fixed on the idle green screen; then the frame smoothly dissolves into a close-up inside the Mars medical bay under cinematic warm-dim fleshy lighting, where a pale woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm half-reclines on the cold metal bed, her chest rising and falling gently as she breathes softly through slightly parted lips without speaking. Audio: continuous steady white-noise room tone and faint electronic hum, layered with the soft, steady breathing sound of a weary young woman in her late twenties, no spoken words, no groans, no harsh static, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_under_desk_headset",
+        "ref_mars_medbay_ada_bandaged"
+      ]
+    },
+    {
+      "id": "2-05r",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her left arm wrapped in a thick white bandage breathing heavily as she watches an analgesic vial empty, speaking aloud quietly with clearly moving lips: \"林克，剛才「醫哥」在幫我注射鎮痛劑時，我突然有個奇怪的念頭。\" Audio: quiet, uneasy spoken voice over faint cosmic static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "林克，剛才「醫哥」在幫我注射鎮痛劑時，我突然有個奇怪的念頭。",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05s",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit staring down at her thickly bandaged left arm, speaking aloud slowly with clearly moving lips: \"如果我只是一段代碼，這陣痛覺會不會只是系統\" Audio: slow, questioning spoken voice over medical bay hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "如果我只是一段代碼，這陣痛覺會不會只是系統",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05t",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up from an oblique side-angle in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm looking up toward the terminal, speaking aloud with clearly moving lips: \"為了提醒我「結構受損」而模擬出來的干擾訊號？\" Audio: fragile, probing spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "為了提醒我「結構受損」而模擬出來的干擾訊號？",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05u",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm wrapping her right fingers tightly around the cold bed rail, speaking aloud with clearly moving lips: \"我現在感覺到的恐懼，會不會只是程式\" Audio: trembling, quiet spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "我現在感覺到的恐懼，會不會只是程式",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05v",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm swallowing hard, rack focus from her glistening eyes into the empty metal corridor behind her as she speaks aloud with clearly moving lips: \"為了保護硬體而運行的「生存指令」？\" Audio: hushed, vulnerable spoken voice over console hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "為了保護硬體而運行的「生存指令」？",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05w",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Over-the-shoulder shot under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket pausing his fingers above the old keyboard, his side profile turning slightly toward the screen as he speaks aloud firmly with clearly moving lips: \"如果妳是程序，妳不會問這個問題。\" Audio: firm, reassuring spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "如果妳是程序，妳不會問這個問題。",
+      "ref_ids": [
+        "ref_link_under_desk_ots",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05x",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal medium close-up leaning against the concrete wall beside the metal computer desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket shifting his shoulders against the wall in the faint green monitor glow, fidgeting briefly with a loose desk cable before speaking aloud with clearly moving lips: \"程序追求的是消除錯誤，而不是質疑錯誤的本質。\" Audio: clear, steady spoken voice over room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "程序追求的是消除錯誤，而不是質疑錯誤的本質。",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05y",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Extreme close-up under the dark metal desk in the subway machine room, focusing on the tired dark eyes reflecting green monitor light and the clearly moving lips of a gaunt man in his early thirties with messy short dark hair and patchy stubble, speaking aloud gently: \"艾達，妳痛是因為妳不想消失。\" Audio: gentle, resolute spoken voice over faint radio hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 3,
+      "dialog": "艾達，妳痛是因為妳不想消失。",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05z",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm tilting her head slightly, speaking aloud sharply with clearly moving lips: \"但你不覺得這兩者在邏輯上是一樣的嗎？\" Audio: sharp, probing spoken voice over console hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "但你不覺得這兩者在邏輯上是一樣的嗎？",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05aa",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm gesturing slightly with her right hand, speaking aloud with clearly moving lips: \"「不想消失」和「執行保護指令」，如果結果一樣，本質有差嗎？\" Audio: clear, intense spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "「不想消失」和「執行保護指令」，如果結果一樣，本質有差嗎？",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05ab",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm locking eyes with the terminal screen, speaking aloud candidly with clearly moving lips: \"林克，說實話，你剛才是不是在心裡偷偷計算我可能是 AI 的機率？\" Audio: candid, direct spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "林克，說實話，你剛才是不是在心裡偷偷計算我可能是 AI 的機率？",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05ac",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal medium close-up leaning against the concrete wall beside the metal computer desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket letting out a wry, honest smile while rubbing the back of his neck against the wall, speaking aloud with clearly moving lips: \"是。我算了。但我得出的結論是：\" Audio: wry, honest spoken voice over faint static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 3,
+      "dialog": "是。我算了。但我得出的結論是：",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05ad",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High-angle medium close-up looking down under the dark metal desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket leaning his elbows on his knees and shifting closer to the mic, speaking aloud warmly with clearly moving lips: \"如果妳是 AI，那妳一定是一個極度孤獨、\" Audio: warm, quiet spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "如果妳是 AI，那妳一定是一個極度孤獨、",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05ae",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Extreme close-up under the dark metal desk in the subway machine room, focusing on the earnest eyes reflecting green monitor glow and the clearly moving lips of a gaunt man in his early thirties with messy short dark hair and patchy stubble, speaking aloud tenderly: \"孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。\" Audio: earnest, tender spoken voice over faint radio hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。",
+      "ref_ids": [
+        "ref_link_under_desk",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05af",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. High three-quarter diagonal medium shot leaning against the concrete wall beside the metal computer desk in the subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket tilting his head back briefly against the cold concrete wall before looking resolutely toward the green monitor glow, speaking aloud with clearly moving lips: \"而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。\" Audio: resolute, heartfelt spoken voice over steady room tone. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 7,
+      "dialog": "而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。",
+      "ref_ids": [
+        "ref_link_under_desk_side",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "2-05ag",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm closing her eyes for a brief beat as her shoulders relax, speaking aloud softly with clearly moving lips: \"……鎮痛劑起效了。林克，謝謝你。\" Audio: soft, relieved spoken voice over faint cosmic static. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 4,
+      "dialog": "……鎮痛劑起效了。林克，謝謝你。",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-05ah",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view inside the Mars medical bay under warm-dim fleshy lighting, a pale woman in her late twenties with deep dark circles, messy dark brown hair, and a faded off-white jumpsuit with her bandaged left arm opening her eyes and gazing quietly into the deep empty space beyond the terminal, speaking aloud gently with clearly moving lips: \"不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。\" Audio: gentle, fragile spoken voice over medical bay hum. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。",
+      "ref_ids": [
+        "ref_mars_medbay_ada_bandaged",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "2-07a",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium two-shot inside the Mars medical bay under warm-dim fleshy lighting, the white-and-gray metallic medical robot with two glowing green optical sensor eyes retracts a length of surgical suture thread stained with dried dark-purple fluid, while beside it the pale woman in a faded off-white jumpsuit lies still on the cold medical bed with her thick white-bandaged left arm immobilized, lips not moving. Continuous steady white-noise room tone and a single soft mechanical click filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_yige_bandaged"
+      ]
+    },
+    {
+      "id": "2-07b",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Close-up under the dark metal desk in the abandoned subway machine room, a gaunt man in his early thirties with messy short dark hair, patchy stubble, and a worn dark charcoal utility jacket switches off all external warning indicator lights one by one, lips not moving, leaving only a single faint green dot glowing on the monitor in near-total darkness as patrol footsteps fade outside. Continuous steady white-noise room tone and fading distant footsteps filling the whole background, no voices, no music. Clean bottom frame, unobstructed image, no subtitles, no captions.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_under_desk_dark"
+      ]
+    }
+  ]
+}
