@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { resolveAssetPath, resolveProjectKey } from './config.mjs';
-import { buildAssetUrl, listAssetFiles } from './assetService.mjs';
+import { buildAssetUrl, isAudioReference, listAssetFiles, listReferenceFiles } from './assetService.mjs';
 import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 
 const corruptWarned = new Set();
@@ -493,7 +493,7 @@ export async function autoSelectLatest(project, metadata) {
 
   for (const reference of project.data.references) {
     if (metadata.selectedRefs[reference.id]) continue;
-    const files = await listAssetFiles(path.join(project.refsDir, reference.id), 'refs');
+    const files = await listReferenceFiles(path.join(project.refsDir, reference.id), reference);
     if (!files.length) continue;
     metadata.selectedRefs[reference.id] = files[0].name;
     changed = true;
@@ -521,23 +521,25 @@ export async function autoSelectLatest(project, metadata) {
 export async function resolveShotReferences(project, shot, metadata) {
   const resolved = [];
   for (const refId of shot.ref_ids) {
+    const reference = project.data.references.find((item) => item.id === refId);
+    const kind = isAudioReference(reference) ? 'audio' : 'image';
     let fileName = metadata.selectedRefs[refId];
     let fromDisk = false;
 
     if (!fileName) {
       try {
         const dir = resolveAssetPath(project, 'refs', refId);
-        const files = await listAssetFiles(dir, 'refs');
+        const files = await listReferenceFiles(dir, reference);
         fileName = files[0]?.name ?? null;
         fromDisk = true;
       } catch {
-        resolved.push({ refId, fileName: null, filePath: null, missing: 'invalid' });
+        resolved.push({ refId, kind, fileName: null, filePath: null, missing: 'invalid' });
         continue;
       }
     }
 
     if (!fileName) {
-      resolved.push({ refId, fileName: null, filePath: null, missing: 'unselected' });
+      resolved.push({ refId, kind, fileName: null, filePath: null, missing: 'unselected' });
       continue;
     }
 
@@ -545,15 +547,15 @@ export async function resolveShotReferences(project, shot, metadata) {
     try {
       filePath = resolveAssetPath(project, 'refs', refId, fileName);
     } catch {
-      resolved.push({ refId, fileName, filePath: null, missing: 'invalid' });
+      resolved.push({ refId, kind, fileName, filePath: null, missing: 'invalid' });
       continue;
     }
     if (!(await pathExists(filePath))) {
-      // 手動選的檔案被刪掉時不要偷偷改用別的圖，明確回報讓使用者重新選。
-      resolved.push({ refId, fileName, filePath: null, missing: 'missing-file' });
+      // 手動選的檔案被刪掉時不要偷偷改用別的檔，明確回報讓使用者重新選。
+      resolved.push({ refId, kind, fileName, filePath: null, missing: 'missing-file' });
       continue;
     }
-    resolved.push({ refId, fileName, filePath, missing: null, fromDisk });
+    resolved.push({ refId, kind, fileName, filePath, missing: null, fromDisk });
   }
   return resolved;
 }

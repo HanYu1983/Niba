@@ -655,7 +655,7 @@ function renderEditForm(kind, id, { prompt, duration = null }) {
   `;
 }
 
-const BATCH_LABELS = { ref: '參考圖', shot: '分鏡' };
+const BATCH_LABELS = { ref: '參考', shot: '分鏡' };
 
 /** 批次生成的目標 id；分鏡會跳過已勾選「忽略合併」的項目。 */
 function batchTargets(kind) {
@@ -1527,11 +1527,24 @@ function renderEmptyState(title, message) {
   `;
 }
 
+/** reference.type 為 audio（不分大小寫）時，這個參考產出的是音訊而非圖片。 */
+function isAudioRef(reference) {
+  return String(reference?.type ?? '').toLowerCase() === 'audio';
+}
+
 function mediaBlock(url, kind, alt) {
+  const dirName = kind === 'ref' || kind === 'audio' ? 'refs' : 'video';
+  const mediaClass = kind === 'video' ? 'video-media' : kind === 'audio' ? 'audio-media' : 'image-media';
   if (!url) {
     return `
-      <div class="media ${kind === 'ref' ? 'image-media' : 'video-media'}">
-        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output/&lt;劇本檔名&gt;/${kind === 'ref' ? 'refs' : 'video'} 目錄</span></div>
+      <div class="media ${mediaClass}">
+        <div class="media-empty">尚未產出檔案<br><span class="muted">可生成 Mock 版本，或把檔案放進 output/&lt;劇本檔名&gt;/${dirName} 目錄</span></div>
+      </div>`;
+  }
+  if (kind === 'audio') {
+    return `
+      <div class="media audio-media">
+        <audio src="${esc(url)}" controls preload="metadata"></audio>
       </div>`;
   }
   if (kind === 'ref') {
@@ -1563,6 +1576,8 @@ function versionChips(kind, targetId, files, selectedFile) {
 
 function renderRefCard(reference, asset, metadata) {
   const busy = isBusy(`ref:${reference.id}`) || isBusy(`select:ref:${reference.id}`);
+  const audio = isAudioRef(reference);
+  const noun = audio ? '參考音訊' : '參考圖';
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
@@ -1580,13 +1595,13 @@ function renderRefCard(reference, asset, metadata) {
         </div>
         <div class="card-actions">
           <button type="button" class="btn primary" data-action="generate-ref" data-id="${esc(reference.id)}" ${busy ? 'disabled' : ''}>
-            ${busy ? '生成中…' : '生成參考圖'}
+            ${busy ? '生成中…' : `生成${noun}`}
           </button>
         </div>`;
 
   return `
     <article class="card ref-card">
-      ${mediaBlock(previewUrl, 'ref', reference.id)}
+      ${mediaBlock(previewUrl, audio ? 'audio' : 'ref', reference.id)}
       <div class="card-body">
         <div class="card-title">
           <h3>${esc(reference.id)}</h3>
@@ -1615,7 +1630,7 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
     ? shot.ref_ids.map((refId) => {
       const refAsset = refAssetMap.get(refId);
       const ok = selectedRefIds.has(refId) && Boolean(refAsset?.selectedUrl);
-      return `<span class="ref-tag ${ok ? 'ok' : ''}" title="${ok ? '已選用參考圖' : '尚未選用參考圖'}">${esc(refId)}</span>`;
+      return `<span class="ref-tag ${ok ? 'ok' : ''}" title="${ok ? '已選用參考' : '尚未選用參考'}">${esc(refId)}</span>`;
     }).join('')
     : '<span class="muted">無</span>';
 
@@ -2039,11 +2054,11 @@ function renderRefsTab(project, refAssetMap, metadata, batchBusy) {
   return `
     <section class="section">
       <div class="section-head">
-        <h3>參考圖</h3>
+        <h3>參考圖／音訊</h3>
         <span class="count">${data.references.length}</span>
         <button type="button" class="btn ghost mini" data-action="generate-all-refs"
           ${batchBusy || !data.references.length ? 'disabled' : ''}
-          title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考圖">${esc(refBatchLabel)}</button>
+          title="一次呼叫 workspace/tools/generate_refs_from_json.mjs 生成全部參考（audio 類型會自動改用 t2v_prompt_to_audio.mjs 產生參考音訊）">${esc(refBatchLabel)}</button>
         <span class="hint">工具會自動使用最新版本；點擊版本才會寫入 metadata 記錄選用</span>
       </div>
       ${renderRefModelBar(metadata)}
@@ -2754,8 +2769,8 @@ async function startBatch(kind) {
   const note = skipped ? `\n另有 ${skipped} 個分鏡已勾選「忽略合併」，這次會跳過。` : '';
   const confirmed = window.confirm(
     toolMode
-      ? `要一次呼叫 workspace 工具生成全部 ${ids.length} 個參考圖嗎？\n\n${state.project.key}\n\n`
-        + '工具會不分批次一次處理所有 references，完成前請勿關閉頁面。'
+      ? `要一次呼叫 workspace 工具生成全部 ${ids.length} 個參考（含音訊）嗎？\n\n${state.project.key}\n\n`
+        + '工具會不分批次一次處理所有 references（audio 類型改用 t2v_prompt_to_audio 產生參考音訊），完成前請勿關閉頁面。'
       : `要投稿全部 ${ids.length} 個分鏡嗎？\n\n${state.project.key}${note}\n\n`
         + '投稿後立即返回，背景服務會自動下載結果；期間可以關閉或重整頁面，回到本頁會自動繼續顯示進度。',
   );

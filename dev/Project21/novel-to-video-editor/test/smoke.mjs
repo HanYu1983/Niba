@@ -43,6 +43,22 @@ const STORY = {
   ],
 };
 
+const AUDIO_STORY = {
+  references: [
+    { id: 'ref_voice', type: 'audio', prompt: 'a calm male narrator voice in the rain' },
+    { id: 'ref_scene', type: 'character', prompt: 'a rainy alley at night' },
+  ],
+  shots: [
+    {
+      id: 'shot_audio',
+      prompt: 'the narrator speaks over the rainy alley',
+      duration: 2,
+      dialog: '雨還在下。',
+      ref_ids: ['ref_voice', 'ref_scene'],
+    },
+  ],
+};
+
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -1449,6 +1465,65 @@ async function main() {
     assert(batchDetail.data.metadata.selectedRefs.length === 0, '批次生成也不應寫入 metadata');
     checks.push('generateAllRefs 一次生成全部參考圖');
 
+    // 22b. audio 類型參考：參數改用 --audio-duration，Mock 產生 WAV 並以 audio/wav 提供
+    const audioDir = path.join(tempRoot, 'audio');
+    await fs.mkdir(audioDir, { recursive: true });
+    await fs.writeFile(path.join(audioDir, 'story.json'), `${JSON.stringify(AUDIO_STORY, null, 2)}\n`, 'utf8');
+    const audioSingleArgs = buildRefArgs(
+      { filePath: 'story.json', refsDir: 'output/story/refs' },
+      { id: 'ref_voice', type: 'audio' },
+      { generation: { refs: { width: 8, height: 9, force: true, model: 'moodyProMix_zitV13.safetensors', audioDuration: 7 } } },
+    );
+    assert(audioSingleArgs.includes('--audio-duration') && audioSingleArgs[audioSingleArgs.indexOf('--audio-duration') + 1] === '7',
+      `audio 參考生成應帶 --audio-duration 7，實際：${JSON.stringify(audioSingleArgs)}`);
+    assert(!audioSingleArgs.includes('--width') && !audioSingleArgs.includes('--height') && !audioSingleArgs.includes('--model'),
+      `audio 參考生成不應帶圖片尺寸或模型，實際：${JSON.stringify(audioSingleArgs)}`);
+    const audioBatchArgs = buildRefBatchArgs(
+      { filePath: 'story.json', refsDir: 'output/story/refs' },
+      { generation: { refs: { width: 8, height: 9, force: true, audioDuration: 9 } } },
+    );
+    assert(audioBatchArgs.includes('--audio-duration') && audioBatchArgs[audioBatchArgs.indexOf('--audio-duration') + 1] === '9',
+      `批次生成應帶 --audio-duration 9，實際：${JSON.stringify(audioBatchArgs)}`);
+
+    const audioGen = (await queryOk(`mutation($k: ID!, $r: ID!) {
+      generateRefImage(projectKey: $k, refId: $r) { success message generatedFile generatedUrl }
+    }`, { k: 'audio/story.json', r: 'ref_voice' })).generateRefImage;
+    assert(audioGen.success && audioGen.generatedFile.endsWith('.wav'),
+      `audio 參考應生成 WAV，實際：${JSON.stringify(audioGen)}`);
+    assert(audioGen.message.includes('參考音訊'), `audio 參考訊息應標示參考音訊，實際：${audioGen.message}`);
+    assert(audioGen.generatedUrl.includes('/output/story/refs/ref_voice/'),
+      `audio 參考 URL 應指向 refs/ref_voice，實際：${audioGen.generatedUrl}`);
+    const audioResponse = await fetch(`${base}${audioGen.generatedUrl}`);
+    assert(audioResponse.status === 200, `audio 參考靜態 URL 應可讀取，實際 ${audioResponse.status}`);
+    assert((audioResponse.headers.get('content-type') || '').includes('audio/wav'),
+      `audio 參考 content-type 應為 audio/wav，實際：${audioResponse.headers.get('content-type')}`);
+    const wavHead = Buffer.from(await audioResponse.arrayBuffer()).subarray(0, 4).toString('ascii');
+    assert(wavHead === 'RIFF', `audio 參考應為 RIFF/WAV，實際檔頭：${wavHead}`);
+    checks.push('generateRefImage（audio）+ WAV 靜態 URL');
+
+    const audioAll = (await queryOk(`mutation($k: ID!) {
+      generateAllRefs(projectKey: $k) {
+        success generatedCount failedCount
+        items { id fileName error }
+        assets { refs { refId files } }
+      }
+    }`, { k: 'audio/story.json' })).generateAllRefs;
+    assert(audioAll.success && audioAll.generatedCount === AUDIO_STORY.references.length && audioAll.failedCount === 0,
+      `批次生成應同時處理音訊與圖片參考，實際：${JSON.stringify(audioAll.items)}`);
+    const voiceItem = audioAll.items.find((item) => item.id === 'ref_voice');
+    const sceneItem = audioAll.items.find((item) => item.id === 'ref_scene');
+    assert(voiceItem?.fileName?.endsWith('.wav'), `ref_voice 應產生 .wav，實際：${JSON.stringify(voiceItem)}`);
+    assert(sceneItem?.fileName?.endsWith('.svg'), `ref_scene 應產生 .svg，實際：${JSON.stringify(sceneItem)}`);
+    const audioAsset = audioAll.assets.refs.find((ref) => ref.refId === 'ref_voice');
+    assert(audioAsset.files.length === 2 && audioAsset.files.every((name) => name.endsWith('.wav')),
+      `assets.refs 對 audio 參考應只列出音訊檔，實際：${JSON.stringify(audioAsset)}`);
+    const audioSelect = (await queryOk(`mutation($k: ID!, $r: ID!, $f: String!) {
+      selectRefImage(projectKey: $k, refId: $r, fileName: $f) { success selectedFile selectedUrl }
+    }`, { k: 'audio/story.json', r: 'ref_voice', f: voiceItem.fileName })).selectRefImage;
+    assert(audioSelect.selectedFile === voiceItem.fileName && audioSelect.selectedUrl.includes(encodeURIComponent(voiceItem.fileName)),
+      `audio 參考應可選用版本，實際：${JSON.stringify(audioSelect)}`);
+    checks.push('generateAllRefs 混合音訊／圖片參考與選用');
+
     // 23. Mock 模式：批次投稿立即完成，狀態查詢反映已下載
     const mockSubmit = (await queryOk(`mutation($k: ID!, $ids: [ID!]) {
       submitVideoBatch(projectKey: $k, shotIds: $ids) {
@@ -1479,6 +1554,7 @@ async function main() {
       await fs.writeFile(path.join(refDir, 'plate.png'), 'fake-image');
     }
     const submitArgsLog = path.join(tempRoot, 'submit-args.json');
+    const stageFilesLog = path.join(tempRoot, 'stage-files.json');
     const downloadArgsLog = path.join(tempRoot, 'download-args.json');
     await fs.writeFile(path.join(asyncTools, 'generate_videos_from_json.mjs'), `
 import fs from 'node:fs';
@@ -1488,8 +1564,24 @@ const all = fs.existsSync(log) ? JSON.parse(fs.readFileSync(log, 'utf8')) : [];
 all.push(a);
 fs.writeFileSync(log, JSON.stringify(all));
 const get = (k) => a[a.indexOf(k) + 1];
-const out = get('--output');
 const id = get('--id');
+const refsRoot = a.includes('--refs') ? get('--refs') : null;
+if (refsRoot) {
+  const stageLog = ${JSON.stringify(stageFilesLog)};
+  const entries = fs.existsSync(stageLog) ? JSON.parse(fs.readFileSync(stageLog, 'utf8')) : [];
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = dir + '/' + entry.name;
+      if (entry.isDirectory()) walk(full);
+      else files.push(full.slice(refsRoot.length + 1));
+    }
+  };
+  walk(refsRoot);
+  entries.push({ id, files: files.sort() });
+  fs.writeFileSync(stageLog, JSON.stringify(entries));
+}
+const out = get('--output');
 const file = out + '/render_jobs.json';
 fs.mkdirSync(out, { recursive: true });
 let info = { version: 1, shots: [] };
@@ -1569,6 +1661,46 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       const idValues = String(downloadArgs[downloadArgs.indexOf('--id') + 1] || '').split(',');
       assert(idFlagCount === 1 && idValues.length === STORY.shots.length,
         'workspace 的 parseArgs 不接受重複 --id，必須合併成單一逗號參數');
+
+      // 24a. 真實模式分鏡套用 audio 參考：音訊與圖片都應被 stage 到 --refs 目錄
+      const audioStageDir = path.join(tempRoot, 'audio-live');
+      await fs.mkdir(audioStageDir, { recursive: true });
+      await fs.writeFile(path.join(audioStageDir, 'story.json'), `${JSON.stringify(AUDIO_STORY, null, 2)}\n`, 'utf8');
+      const audioRefsDir = path.join(audioStageDir, 'output', 'story', 'refs');
+      await fs.mkdir(path.join(audioRefsDir, 'ref_voice'), { recursive: true });
+      await fs.writeFile(path.join(audioRefsDir, 'ref_voice', 'voice.wav'), 'RIFFfake');
+      await fs.mkdir(path.join(audioRefsDir, 'ref_scene'), { recursive: true });
+      await fs.writeFile(path.join(audioRefsDir, 'ref_scene', 'plate.png'), 'fake-image');
+      const audioSubmitted = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) {
+          success submitted failed items { shotId promptId status error }
+        }
+      }`, { k: 'audio-live/story.json' })).submitVideoBatch;
+      assert(audioSubmitted.success && audioSubmitted.submitted === 1 && audioSubmitted.failed === 0,
+        `帶 audio 參考的分鏡應可投稿，實際：${JSON.stringify(audioSubmitted)}`);
+      const stageEntries = JSON.parse(await fs.readFile(stageFilesLog, 'utf8'));
+      const audioStage = stageEntries.find((entry) => entry.id === 'shot_audio');
+      assert(audioStage && audioStage.files.includes('ref_voice/voice.wav') && audioStage.files.includes('ref_scene/plate.png'),
+        `audio 與圖片參考都應被 stage 到 --refs 目錄，實際：${JSON.stringify(audioStage)}`);
+      checks.push('分鏡套用 audio 參考（stage 音訊檔）');
+
+      // 缺少 audio 參考檔時要明確指出是音訊
+      const missingAudioDir = path.join(tempRoot, 'audio-missing');
+      await fs.mkdir(missingAudioDir, { recursive: true });
+      await fs.writeFile(path.join(missingAudioDir, 'story.json'), `${JSON.stringify(AUDIO_STORY, null, 2)}\n`, 'utf8');
+      const missingRefsDir = path.join(missingAudioDir, 'output', 'story', 'refs');
+      await fs.mkdir(path.join(missingRefsDir, 'ref_scene'), { recursive: true });
+      await fs.writeFile(path.join(missingRefsDir, 'ref_scene', 'plate.png'), 'fake-image');
+      const missingSubmitted = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) {
+          success submitted failed items { shotId status error }
+        }
+      }`, { k: 'audio-missing/story.json' })).submitVideoBatch;
+      assert(missingSubmitted.failed === 1 && missingSubmitted.items[0].status === 'failed',
+        `缺 audio 參考檔時應失敗，實際：${JSON.stringify(missingSubmitted)}`);
+      assert(missingSubmitted.items[0].error.includes('ref_voice') && missingSubmitted.items[0].error.includes('音訊'),
+        `缺 audio 參考檔的錯誤應標示音訊，實際：${missingSubmitted.items[0].error}`);
+      checks.push('缺少 audio 參考檔的錯誤訊息');
 
       // 24b. 檔案被刪掉時，強制下載應重抓回來
       await fs.rm(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'), { force: true });

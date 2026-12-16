@@ -424,6 +424,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - 投稿超過 `generation.video.staleJobHours`（預設 24 小時，下限 1）且沒有影片檔時，狀態標為 `stale`，不再背景重試，前端會提示「強制下載全部影片」或重新投稿；這是為了避免 ComfyUI history 已清除、但本地 ledger 仍寫 `queued` 的舊工作被無限輪詢。
 - 分鏡區塊另有「強制下載全部影片」按鈕 → `downloadAllVideos`：對 `render_jobs.json` 內所有 job 重跑一次 `--no-wait --force`，用來處理 ComfyUI 已算完但先前被標為失敗、或檔案被誤刪的情況。若 ComfyUI 已清除 history/輸出檔，仍需重新投稿生成。
 - 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
+- **audio 類型參考**：劇本 `references[]` 內 `type` 為 `audio`（不分大小寫）的項目視為參考音訊。卡片預覽改為原生 `<audio controls>`、按鈕文字為「生成參考音訊」；生成時工具內部改叫 `t2v_prompt_to_audio.mjs`，產物是 `refs/<refId>/*.wav`（Mock 模式產生 1 秒 24kHz WAV）。`assets.refs` 依類型只列出音訊或圖片檔，選用版本、批次生成與 R2V 分鏡套用都與圖片參考走同一套流程：分鏡的 `ref_ids` 同時包含 audio 與圖片時，兩者都會被 stage 到 `--refs` 暫存目錄，由 `generate_videos_from_json.mjs` 分別送到 MiniMax H3 的 `ref_audios` 與 `ref_images`。缺少音訊檔時錯誤訊息會標示「資料夾內沒有可用音訊」。
 
 ### 直接編輯／下載劇本 Raw JSON
 
@@ -791,7 +792,7 @@ mutation {
 
 `useMock: true`（預設）：
 
-- `generateRefImage`：在 `output/<劇本檔名>/refs/<refId>/mock_<timestamp>.svg` 產生帶 prompt 的 SVG 佔位圖。
+- `generateRefImage`：在 `output/<劇本檔名>/refs/<refId>/mock_<timestamp>.svg` 產生帶 prompt 的 SVG 佔位圖；`type: "audio"` 的參考改為在 `refs/<refId>/mock_<timestamp>.wav` 產生 1 秒 24kHz 單聲道 WAV 提示音。
 - `generateShotVideo`：用 ffmpeg 產生 `<duration>` 秒、帶靜音音軌的純色 MP4。
 - 目的是讓前端、metadata、靜態資源與合併流程可以完整驗證。
 
@@ -799,8 +800,8 @@ mutation {
 
 | 編輯器動作 | 叫用的指令 |
 | --- | --- |
-| 生成參考圖（單張） | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --model <模型> --force` |
-| 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --model <模型> --force`（**不帶 `--id`**） |
+| 生成參考圖（單張） | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --id <refId> --width 832 --height 1024 --model <模型> --force`（audio 類型改帶 `--audio-duration <秒>`，不帶尺寸與模型） |
+| 生成全部參考圖 | `node workspace/tools/generate_refs_from_json.mjs --json <劇本> --output <output/劇本檔名/refs> --width 832 --height 1024 --model <模型> --audio-duration 7 --force`（**不帶 `--id`**；工具依 `references[].type` 自動分流圖片／音訊） |
 | 列出可用參考圖模型 | `node workspace/tools/list_zit_models.mjs [--json] [--all]`（只讀 ComfyUI `/object_info/UNETLoader`，可加 `--url` 覆寫） |
 | 生成影片（投稿） | `node workspace/tools/generate_videos_from_json.mjs --json <劇本> --output <output/劇本檔名/video> --mode r2v --width 416 --height 736 --id <shotId> --refs <暫存參考圖> --seed <n> --no-turbo --force` |
 | 生成影片（下載） | `node workspace/tools/download_videos_from_json.mjs --jobs <video>/render_jobs.json --output <video> --id <shotId>` |
@@ -812,8 +813,8 @@ mutation {
 
 細節：
 
-- **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器只回傳新產生（或最新）的檔名與 URL，不寫 metadata。
-- **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新的圖。解析器會優先用使用者手動選用的版本，沒有手動選用時取最新；再把這次實際要用的圖複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。
+- **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器只回傳新產生（或最新）的檔名與 URL，不寫 metadata。**參考音訊**（`type: "audio"`）寫進 `refs/<refId>/*.wav`，編輯器以 `audio` 類型只挑音訊檔（`listReferenceFiles`）。
+- **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新且符合類型的檔（圖片或音訊）。解析器會優先用使用者手動選用的版本，沒有手動選用時取最新；再把這次實際要用的圖／音訊複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。`resolveShotReferences` 回傳的每筆參考都帶 `kind: "image" | "audio"`。
 - **seed**：`generation.video.seed + 既有版本數 × seedStep`。同一分鏡第一次是 100，重生成會遞增，避免拿到一模一樣的結果；`seed: null` 表示交給工具隨機。
 - **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，不知道「選用／忽略」。編輯器先依 metadata 過濾忽略清單，對每個分鏡以手動選用版本優先、否則取最新影片，把檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含未忽略分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕，回傳在 `MergeResult.subtitleFile`。
 - **合併退回**：工具合併失敗（例如 `config.tools.dir` 設錯）時會自動退回內建 ffmpeg 合併，並在訊息中註明，不會讓已選好的分鏡白做。
@@ -825,7 +826,7 @@ mutation {
 | --- | --- |
 | `tools.nodePath` | 執行腳本的 node 執行檔，預設 `node`。 |
 | `tools.dir` | `workspace/tools` 的位置，相對 `novel-to-video-editor/`（預設 `../workspace/tools`）。 |
-| `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec` / `model`（z-image turbo UNET 檔名，預設 `moodyRealMix_zitV7.safetensors`）。 |
+| `generation.refs.*` | 參考圖的 `force` / `width` / `height` / `timeoutSec` / `model`（z-image turbo UNET 檔名，預設 `moodyRealMix_zitV7.safetensors`），以及 `audioDuration`（audio 參考用 t2v 影片長度，預設 7 秒，抽出 WAV 會落在建議的 6–12 秒區間）。 |
 | `generation.video.*` | 影片的 `mode`（`r2v` / `t2v`）、`seed`、`seedStep`、`width`、`height`、`turbo`、`force`、投稿與下載的 timeout、背景下載輪詢間隔 `downloadPollSec`（秒，下限 5），以及舊工作判定門檻 `staleJobHours`（小時，下限 1，預設 24）。 |
 | `generation.durations.*` | 時長校正的 `rate`（字／秒）與 `minDuration`。 |
 | `merge.timeoutSec` | 工具合併的逾時（毫秒為單位的秒數，預設 3600 秒）。 |

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { GraphQLError } from 'graphql';
 import { listMergedArtifacts } from '../artifactService.mjs';
-import { buildAssetUrl, buildOutputUrl, buildProjectAssets, listAssetFiles } from '../assetService.mjs';
+import { buildAssetUrl, buildOutputUrl, buildProjectAssets, isAudioReference, listAssetFiles } from '../assetService.mjs';
 import { resolveAssetPath, resolveProjectKey } from '../config.mjs';
 import { readEditorState, setProjectFavorite as writeFavorite } from '../editorState.mjs';
 import {
@@ -10,7 +10,7 @@ import {
   setProjectCompleted as writeCompleted,
 } from '../appMetadata.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
-import { generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
+import { generateMockRefAudio, generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
 import { generateAllRefImages } from '../generators/refBatchGenerator.mjs';
 import {
@@ -99,6 +99,13 @@ function findShot(project, shotId) {
   const shot = project.data.shots.find((item) => item.id === shotId);
   if (!shot) throw new GraphQLError(`專案 ${project.key} 沒有 shot：${shotId}`);
   return shot;
+}
+
+/** 缺少參考時給人看的細節：音訊與圖片分開講，才不會誤導。 */
+function missingRefDetail(item) {
+  if (item.missing === 'missing-file') return `${item.refId}（選用檔案不存在：${item.fileName}）`;
+  if (item.missing === 'invalid') return `${item.refId}（選用檔名不合法：${item.fileName}）`;
+  return `${item.refId}（資料夾內沒有可用${item.kind === 'audio' ? '音訊' : '圖片'}）`;
 }
 
 /**
@@ -311,18 +318,21 @@ export function createResolvers(config, videoJobs = null) {
         // 參考圖模型存在 metadata（空字串時沿用 config 預設）。
         const generationConfig = generationConfigFor(config, metadata);
 
+        const audio = isAudioReference(reference);
         const generated = config.useMock
-          ? await generateMockRefImage({ project, reference, config: generationConfig })
+          ? (audio
+            ? await generateMockRefAudio({ project, reference, config: generationConfig })
+            : await generateMockRefImage({ project, reference, config: generationConfig }))
           : await realGenerateRefImage({ project, reference, config: generationConfig });
 
-        // 生成不寫 metadata：工具本來就會挑最新的圖，選用版本只由使用者手動點選記錄。
+        // 生成不寫 metadata：工具本來就會挑最新的檔案，選用版本只由使用者手動點選記錄。
         const detail = await buildProjectDetail(config, project);
         const mode = config.useMock ? 'Mock ' : '';
         return {
           success: true,
           projectKey: project.key,
           targetId: refId,
-          message: `已生成${mode}參考圖：${generated.fileName}`,
+          message: `已生成${mode}${audio ? '參考音訊' : '參考圖'}：${generated.fileName}`,
           generatedFile: generated.fileName,
           generatedUrl: buildAssetUrl(config, project, 'refs', refId, generated.fileName),
           assets: detail.assets,
@@ -341,7 +351,9 @@ export function createResolvers(config, videoJobs = null) {
           items = [];
           for (const reference of references) {
             try {
-              const generated = await generateMockRefImage({ project, reference, config: generationConfig });
+              const generated = isAudioReference(reference)
+                ? await generateMockRefAudio({ project, reference, config: generationConfig })
+                : await generateMockRefImage({ project, reference, config: generationConfig });
               items.push({ id: reference.id, fileName: generated.fileName, error: null });
             } catch (error) {
               items.push({ id: reference.id, fileName: null, error: error.message || String(error) });
@@ -359,8 +371,8 @@ export function createResolvers(config, videoJobs = null) {
           success: failedCount === 0,
           projectKey: project.key,
           message: failedCount
-            ? `已生成 ${generatedCount} 個參考圖，${failedCount} 個失敗`
-            : `已生成全部 ${generatedCount} 個參考圖`,
+            ? `已生成 ${generatedCount} 個參考，${failedCount} 個失敗`
+            : `已生成全部 ${generatedCount} 個參考`,
           generatedCount,
           failedCount,
           items,
@@ -379,15 +391,9 @@ export function createResolvers(config, videoJobs = null) {
         if (!config.useMock) {
           const missing = references.filter((item) => item.missing);
           if (missing.length) {
-            const detail = missing
-              .map((item) => {
-                if (item.missing === 'missing-file') return `${item.refId}（選用檔案不存在：${item.fileName}）`;
-                if (item.missing === 'invalid') return `${item.refId}（選用檔名不合法：${item.fileName}）`;
-                return `${item.refId}（資料夾內沒有可用圖片）`;
-              })
-              .join('、');
+            const detail = missing.map(missingRefDetail).join('、');
             throw new GraphQLError(
-              `分鏡 ${shot.id} 缺少參考圖：${detail}。請先生成參考圖；`
+              `分鏡 ${shot.id} 缺少參考：${detail}。請先生成參考圖／音訊；`
               + '若檔案已存在但選用路徑失效，請重新選用版本。',
             );
           }
@@ -446,8 +452,8 @@ export function createResolvers(config, videoJobs = null) {
               : [];
             const missing = references.filter((item) => item.missing);
             if (missing.length) {
-              const detail = missing.map((item) => `${item.refId}（資料夾內沒有可用圖片）`).join('、');
-              throw new Error(`分鏡 ${shot.id} 缺少參考圖：${detail}`);
+              const detail = missing.map(missingRefDetail).join('、');
+              throw new Error(`分鏡 ${shot.id} 缺少參考：${detail}`);
             }
             const submitted = await submitShotVideo({ project, shot, references, config: generationConfig });
             items.push({

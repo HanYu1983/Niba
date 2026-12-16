@@ -2,7 +2,18 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 export const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.bmp', '.svg']);
+export const AUDIO_EXTENSIONS = new Set(['.wav', '.mp3', '.m4a', '.flac', '.ogg', '.aac']);
 export const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm', '.mov', '.mkv', '.m4v']);
+
+/** reference.type 為 audio（不分大小寫）時，產物是參考音訊而非圖片。 */
+export function isAudioReference(reference) {
+  return String(reference?.type ?? '').toLowerCase() === 'audio';
+}
+
+/** 依 reference 類型列出 refs/<refId>/ 內的圖片或音訊檔（新到舊）。 */
+export function listReferenceFiles(dir, reference) {
+  return listAssetFiles(dir, isAudioReference(reference) ? 'audio' : 'refs');
+}
 
 function encodePath(...segments) {
   return segments.map((segment) => encodeURIComponent(segment)).join('/');
@@ -27,7 +38,11 @@ export function buildOutputUrl(config, project, fileName) {
 }
 
 export async function listAssetFiles(dir, kind) {
-  const allowed = kind === 'refs' ? IMAGE_EXTENSIONS : VIDEO_EXTENSIONS;
+  const allowed = kind === 'refs'
+    ? IMAGE_EXTENSIONS
+    : kind === 'audio'
+      ? AUDIO_EXTENSIONS
+      : VIDEO_EXTENSIONS;
   let entries;
   try {
     entries = await fs.readdir(dir, { withFileTypes: true });
@@ -56,7 +71,7 @@ export async function listAssetFiles(dir, kind) {
  */
 export async function buildProjectAssets(config, project, metadata) {
   const refs = await Promise.all(project.data.references.map(async (reference) => {
-    const files = await listAssetFiles(path.join(project.refsDir, reference.id), 'refs');
+    const files = await listReferenceFiles(path.join(project.refsDir, reference.id), reference);
     const names = files.map((file) => file.name);
     const selectedFile = metadata.selectedRefs[reference.id];
     const selected = selectedFile && names.includes(selectedFile) ? selectedFile : null;

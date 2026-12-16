@@ -51,6 +51,8 @@ const DEFAULTS = {
       timeoutSec: 900,
       // z-image turbo（zit）UNET 模型；未指定時用這個。清單見 workspace/tools/list_zit_models.mjs。
       model: 'moodyRealMix_zitV7.safetensors',
+      // audio 類型參考：t2v 影片長度（秒），抽出的 WAV 落在 6~12 秒的建議區間。
+      audioDuration: 7,
     },
     video: {
       mode: 'r2v',
@@ -255,6 +257,7 @@ export async function loadConfig(overrides = {}) {
         height: Number(merged.generation.refs.height) || DEFAULTS.generation.refs.height,
         timeoutSec: Number(merged.generation.refs.timeoutSec) || DEFAULTS.generation.refs.timeoutSec,
         model: String(merged.generation.refs.model ?? DEFAULTS.generation.refs.model).trim(),
+        audioDuration: Number(merged.generation.refs.audioDuration) || DEFAULTS.generation.refs.audioDuration,
       }),
       video: Object.freeze({
         mode: videoMode,

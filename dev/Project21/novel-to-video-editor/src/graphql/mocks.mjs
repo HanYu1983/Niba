@@ -84,6 +84,44 @@ export async function generateMockRefImage({ project, reference, config }) {
   return { fileName, filePath };
 }
 
+/** 1 秒 24kHz 單聲道 16-bit PCM WAV（帶淡入淡出的 440Hz 提示音）。 */
+function buildMockWav({ sampleRate = 24000, seconds = 1, freq = 440, amplitude = 0.25 } = {}) {
+  const samples = Math.max(1, Math.round(sampleRate * seconds));
+  const dataBytes = samples * 2;
+  const buffer = Buffer.alloc(44 + dataBytes);
+  buffer.write('RIFF', 0);
+  buffer.writeUInt32LE(36 + dataBytes, 4);
+  buffer.write('WAVE', 8);
+  buffer.write('fmt ', 12);
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20); // PCM
+  buffer.writeUInt16LE(1, 22); // mono
+  buffer.writeUInt32LE(sampleRate, 24);
+  buffer.writeUInt32LE(sampleRate * 2, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36);
+  buffer.writeUInt32LE(dataBytes, 40);
+  const edge = Math.max(1, Math.round(sampleRate * 0.02));
+  for (let i = 0; i < samples; i += 1) {
+    const fade = Math.min(1, i / edge, (samples - i) / edge);
+    const value = Math.sin((2 * Math.PI * freq * i) / sampleRate) * amplitude * fade;
+    buffer.writeInt16LE(Math.round(value * 32767), 44 + i * 2);
+  }
+  return buffer;
+}
+
+/** Mock 參考音訊：產生一小段可播放的 WAV 佔位音。 */
+export async function generateMockRefAudio({ project, reference }) {
+  const dir = path.join(project.refsDir, reference.id);
+  await ensureDir(dir);
+
+  const fileName = await uniqueFileName(dir, `mock_${formatStamp()}`, '.wav');
+  const filePath = path.join(dir, fileName);
+  await fs.writeFile(filePath, buildMockWav());
+  return { fileName, filePath };
+}
+
 /** Mock 視頻：用 ffmpeg 產生一段帶靜音音軌的純色影片。 */
 export async function generateMockShotVideo({ project, shot, config }) {
   const dir = path.join(project.videoDir, shot.id);
