@@ -2,14 +2,16 @@
   "projectKey": "test_story10/chapter2-storyboard.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-16T13:44:06.167Z",
+  "updatedAt": "2026-12-16T15:53:31.132Z",
   "selectedRefs": {
     "ref_split_earth_to_mars_ch2": "plate_00089_.png",
-    "ref_ada_yige_suturing": "plate_00094_.png",
-    "ref_ada_injured_arm": "plate_00091_.png"
+    "ref_ada_yige_suturing": "plate_00106_.png",
+    "ref_ada_injured_arm": "plate_00091_.png",
+    "ref_mars_medbay_ada_injured": "plate_00092_.png"
   },
   "selectedVideos": {
-    "2-07a": "_2-07a_00002_.mp4"
+    "2-07a": "_2-07a_00002_.mp4",
+    "2-05c": "_2-05c_00003_.mp4"
   },
   "ignoredVideos": [],
   "flaggedShots": [],
@@ -17,7 +19,7 @@
     "width": 352,
     "height": 608,
     "turbo": true,
-    "refModel": "zImageUltimateNSFW_v20.safetensors"
+    "refModel": "moodyRealMix_zitV7.safetensors"
   },
   "links": [],
   "youtube": {
