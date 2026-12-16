@@ -522,3 +522,53 @@ ffmpeg -i in.mp4 -af "volume=2.5dB,alimiter=limit=0.72:level=disabled:attack=3:r
 | `test_story9/output/music_test/biejing_scene13_with_bgm_final.mp4` | **交付版**（補響度後 −15.72 LUFS / −2.79 dBTP） |
 | `output/audio/music_test_biejing_scene13_00001.mp3` | 生成的配樂本體（51.99s） |
 | `test_story9/output/music_test/contact_sheet.jpg` | 3×3 抽幀聯繫表（寫 prompt 的依據） |
+
+---
+
+## 10. 預告片「字卡＋特效」全 editkin 流程（2026-12-16，story10 第一章）
+
+專案：`test_story10/output/trailer/editkin/trailer_editkin.editkin.json`（544×960 / 24fps / 49.29s）
+成品：`trailer_editkin_final.mp4`（editkin 渲染畫面 + `mix_bgm` 音軌）
+
+### 10.1 呼叫方式：stdio 小客戶端（不佔 context）
+
+`apply_edit_commands` 一次要傳 32 個 command（12KB JSON），直接塞進 tool call 參數很燒 token。
+本輪改用 `test_story10/output/trailer/editkin/mcp_call.mjs`：讀 `~/.workbuddy-ai/mcp.json` 的 editkin 設定 → spawn → `initialize` → `tools/call`，參數放 JSON 檔。
+
+```bash
+node mcp_call.mjs apply_edit_commands args_cmds_clips.json
+node mcp_call.mjs apply_creative_preset args_g1.json
+node mcp_call.mjs validate_project '{"projectPath":"..."}'
+node mcp_call.mjs render_project '{"projectPath":"...","outputPath":"...","preferGpu":false}'
+```
+
+### 10.2 五步配方
+
+1. `create_project`（或沿用）→ `apply_edit_commands`：`import_asset`×16 + `add_clip`×16（14 段影片 + 2.05s 黑底 end card + 配樂 `role: background-music` volume 0.45）。
+2. `apply_edit_commands`：`set_caption_style`（Noto Sans TC 30 / outline 3.2 / marginV 150）+ `add_caption`×12。
+3. **特效**：`apply_edit_commands` 一次 14 個 `set_clip_creative`：
+   - Look：全片 `ai_cobalt_crisp`（contrast 1.08），火星外景 `cinematic_warm_soft`。
+     （look 只有 eq 的 brightness/contrast/saturation/hue 會進 `creativeFilters.ts`，其他色溫欄位目前無效。）
+   - Effects：全片 `film_grain_soft`（noise=alls=7 → 老訊號顆粒感，檔案 1.7MB→50MB）；三個螢幕/波形片段加 `scanline_focus`（其實只是 unsharp）；0.8s 閃切 `1-06` 用 `xerox_pulse`（黑白高對比）。
+   - Transitions（clip 自帶入/出場，**不需要重疊**，但要求前後片段緊鄰）：
+     `prism_flash_cut`(2.0s)、`exp26_data_shutter`(8.92s、15.47s)、`exp26_impact_flash`(19.27s、26.82s、39.02s)、`exp26_prism_bloom`(34.87s)、`luma_fade` 出場(1-06→黑底)。
+4. **字卡**：`apply_creative_preset` 帶 `motionGraphic{presetId, graphicId, text, timelineStart, duration}`（一次一張，seed 決定樣式/位置）。
+   | id | preset | 文字 | 時間 | 用途 |
+   |---|---|---|---|---|
+   | g-open-chapter | `holo_prism_scan` | 第 1 章 | 0.25–1.95 | 開場章節標（火星外景左上） |
+   | g-842-card | `holo_depth_glass` | 842 秒的延遲 | 19.50–23.90 | CRT 段落下方事實卡 |
+   | g-signal-alert | `holo_target_lock` | 訊號異常 | 35.50–38.85 | 右上紅色 HUD 警報 |
+   | g-hand-tremor | `holo_neon_extrude` | 手抖 | 39.50–41.50 | 左上大字衝擊 |
+   | g-end-title | `holo_spectral_wire` | 842 秒的延遲 | 47.42–49.18 | 黑底片名 |
+   | g-end-question | `holo_depth_glass` | 你相信對面是人嗎？ | 47.80–49.18 | 黑底提問 |
+   位置微調用 `apply_edit_commands` 的 `update_motion_graphic{patch:{x,y,fontSize,text…}}`（例如片尾兩張改 `x:0.25/0.247, y:0.33/0.46` 才置中對齊）。
+5. `validate_project` → `render_project`（`preferGpu:false`，實測 49s 片約 15 秒，libx264、無 crf 參數 → 8Mbps）。
+
+### 10.3 這輪新踩到的坑
+
+1. **v2 動態文字 preset 不能用**：`v2-word-cascade`、`travel_editorial_*`、`lower_third_*` 是 `hao.motion-composition/v2`，`captionAss.ts` 要求 `bundledFaces=true`；而 `EDITKIN_FONT_ROOT` 指向 `.editkin/fonts`（沒有 `editkin-open-fonts.json` manifest）→ `resolveAssFontRoot` 回 `bundledFaces:false`，render 直接丟「v2 動態文字輸出需要已驗證的內建字型」。**只能用 v1 preset**（`holo_*`、`studio_*`、`exp26w2_*`、`surface-track`）。
+2. **v1 字卡不是真的面板**：v1 走 ASS，只是把 `backgroundColor` 當超粗描邊色、`accentColor` 當 shadow 色（`graphicOverrides()`），`visualStyle` 只影響桌面 GPU 預覽、不影響輸出。所以它像「貼紙字」而非玻璃卡；位置/字級全部由 seed 固定，要改只能 `update_motion_graphic`。
+3. **transition-zoom 仍然壞**（見 2.5）：`lens_blur_cut`、`exp26_depth_push` 這次照樣讓 render 在 `unpremultiply` 爆掉。
+4. **whip 類可用但會露黑**：`chromatic_whip_cut`、`exp26_signal_scan` 是把進場 clip 從畫面外平移進來，前一段已結束 → 前 0.3s 只有字幕、畫面是黑的。字幕在切點就出現時會看到「字幕飄在黑畫面」，本輪因此全換成 flash / fade。
+5. **第一段不能有 transitionIn**：`set_clip_creative` 驗證要求前方有相鄰片段，index 0 會直接報錯；要開場淡入得自己前面補一段黑 clip。
+6. **editkin 原生音軌不要直接交付**：master 是單趟動態 `loudnorm I=-18`，實測整體 −17.97 LUFS、LRA 5.5；同一批素材用 `mix_bgm` 是 −14.04 LUFS / −2.43 dBTP。交付做法：editkin 渲染 → `ffmpeg -i editkin.mp4 -i trailer_mixed.mp4 -map 0:v -map 1:a -c copy`。
