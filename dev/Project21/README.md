@@ -227,3 +227,10 @@ node workspace/tools/generate_videos_from_json_tela.mjs --json .\test_story9\sym
 ```
 node workspace/tools/burn_subtitles_into_video.mjs --video .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.mp4 --srt .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.zh-Hant.srt --out .\test_story8\output\noise_alliance_stage2_full_disney3d\final_20261209-130225-526.subtitled.mp4
 ```
+
+```
+node workspace/tools/extract_audio.mjs --video input.mp4 --out ref.wa
+
+node workspace/tools/t2v_prompt_to_audio.mjs "Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: 我現在感覺到的，不只是系統為了保護硬體而運行的指令。 Clean isolated speech in a quiet room, no background noise, no music. No subtitles, no captions."
+
+```

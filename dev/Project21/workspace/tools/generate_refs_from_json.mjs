@@ -1,25 +1,35 @@
 /**
- * Generate reference plates from a plain story.json `references` list (z-image turbo).
+ * Generate references from a plain story.json `references` list.
+ *
+ *   type: "audio" (or missing) -> t2v_prompt_to_audio.mjs  → <output>/<id>/audio_00001.wav
+ *   any other type             -> z_image_t2i              → <output>/<id>/plate_00001.png
+ *
+ * Audio refs are prompts describing a person speaking; t2v generates a clip and extracts a
+ * clean WAV from it, which r2v can then attach to MiniMax H3's ref_audio slots.
  *
  *   node workspace/tools/generate_refs_from_json.mjs --json ./test_story5/story.json --output ./test_story5/output/refs
- *   node workspace/tools/generate_refs_from_json.mjs --json ./test_story5/story.json --id ref_xin_er --output ./test_story5/output/refs
- *   node workspace/tools/generate_refs_from_json.mjs --json ./test_story5/story.json --id ref_xin_er,ref_mr_liang --output ./test_story5/output/refs --force
+ *   node workspace/tools/generate_refs_from_json.mjs --json ./test_story10/chapter2-storyboard.json \
+ *        --output ./test_story10/output/refs --id ref_audio_ada
  *
  * `--id` may be repeated or comma separated. Without it every `references` entry is generated.
- * Each result is downloaded to `<output>/<reference.id>/`, e.g.
- *   ./test_story5/output/refs/ref_xin_er/plate_00001.png
+ * Existing files are skipped unless --force.
  *
  * Options: --json <file> (or the first positional arg), --id <id...>, --output <dir>,
- *          --force, --dry-run, --width, --height, --steps, --cfg, --shift, --seed,
- *          --model, --clip, --vae, --timeout_sec, --no-report.
+ *          --force, --dry-run, --audio-duration <sec>, --no-report,
+ *          (image only) --width, --height, --steps, --cfg, --shift, --seed,
+ *          --model, --clip, --vae, --timeout_sec.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { runTool } from "../../comfyui_mcp/runner.mjs";
 import { boolArg, listArg, numArg, parseArgs, usage } from "../lib/args.mjs";
 
 const IMAGE_RE = /\.(png|jpe?g|webp)$/i;
+const AUDIO_RE = /\.(wav|mp3|m4a|flac|ogg|aac)$/i;
+const T2V_SCRIPT = fileURLToPath(new URL("./t2v_prompt_to_audio.mjs", import.meta.url));
 
 const args = parseArgs();
 const jsonArg = args.json ?? args._[0];
@@ -32,7 +42,7 @@ if (!jsonArg || jsonArg === true) {
   ]);
 }
 if (!outputArg || outputArg === true) {
-  usage("missing --output <dir>", ["the download root is required; images land in <output>/<reference.id>/"]);
+  usage("missing --output <dir>", ["the download root is required; files land in <output>/<reference.id>/"]);
 }
 
 const jsonFile = resolve(String(jsonArg));
@@ -45,7 +55,7 @@ try {
   usage(`cannot read ${jsonFile}: ${e.message}`, ["--json must point to a readable JSON file"]);
 }
 if (!Array.isArray(story?.references)) {
-  usage(`${jsonFile} has no references[] array`, ["expected a top-level \"references\": [{ id, prompt }]"]);
+  usage(`${jsonFile} has no references[] array`, ["expected a top-level \"references\": [{ id, prompt, type? }]"]);
 }
 const refsConfig = story.refs ?? {}; // story.json overrides defaults; explicit CLI flags win
 
@@ -71,6 +81,10 @@ const SHIFT = numArg(args, "shift", 3);
 const TIMEOUT = numArg(args, "timeout_sec", 900);
 const SEED = args.seed === undefined ? undefined : numArg(args, "seed", null);
 const CFG = numArg(args, "cfg", 1);
+// 6-12s of clean speech is what the reference-audio checks recommend; 7s lands in that range.
+const AUDIO_DURATION = numArg(args, "audio-duration", Number(refsConfig.audioDuration ?? 7));
+
+const kindOf = (ref) => (String(ref?.type ?? "").toLowerCase() === "audio" ? "audio" : "image");
 
 /** Keep ids as simple folder names; never let a JSON id escape the output root. */
 function folderFor(id) {
@@ -79,8 +93,31 @@ function folderFor(id) {
   return resolve(outputRoot, safe);
 }
 
-const existingPlates = (dir) =>
-  existsSync(dir) ? readdirSync(dir).filter((f) => IMAGE_RE.test(f)) : [];
+const existingFiles = (dir, kind) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => (kind === "audio" ? AUDIO_RE : IMAGE_RE).test(f)) : [];
+
+/** t2v_prompt_to_audio writes into <dir>/video/; find the newest audio it produced. */
+function newestAudioRecursive(dir, depth = 0) {
+  if (depth > 2 || !existsSync(dir)) return null;
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const path = resolve(dir, name);
+    let stat;
+    try {
+      stat = statSync(path);
+    } catch {
+      continue;
+    }
+    if (stat.isDirectory()) {
+      const nested = newestAudioRecursive(path, depth + 1);
+      if (nested) found.push({ path: nested, mtime: statSync(nested).mtimeMs });
+    } else if (AUDIO_RE.test(name)) {
+      found.push({ path, mtime: stat.mtimeMs });
+    }
+  }
+  found.sort((a, b) => b.mtime - a.mtime);
+  return found[0]?.path ?? null;
+}
 
 const todo = [];
 const skipped = [];
@@ -90,12 +127,13 @@ for (const ref of targets) {
     skipped.push({ id: id ?? null, reason: "missing id or prompt" });
     continue;
   }
+  const kind = kindOf(ref);
   const destDir = folderFor(id);
-  if (!force && existingPlates(destDir).length) {
-    skipped.push({ id, reason: "already generated", dir: destDir });
+  if (!force && existingFiles(destDir, kind).length) {
+    skipped.push({ id, type: kind, reason: "already generated", dir: destDir });
     continue;
   }
-  todo.push({ ref, destDir });
+  todo.push({ ref, destDir, kind });
 }
 
 console.log(
@@ -105,9 +143,12 @@ console.log(
       output: outputRoot,
       references: targets.length,
       queued: todo.length,
+      image_refs: todo.filter((t) => t.kind === "image").length,
+      audio_refs: todo.filter((t) => t.kind === "audio").length,
       skipped: skipped.length,
       model: MODEL,
       size: `${WIDTH}x${HEIGHT}`,
+      audio_duration: AUDIO_DURATION,
       ...(dryRun ? { dry_run: true } : {})
     },
     null,
@@ -116,54 +157,93 @@ console.log(
 );
 
 if (dryRun) {
-  for (const { ref, destDir } of todo) console.log(`${ref.id} -> ${destDir}/plate`);
+  for (const { ref, destDir, kind } of todo) {
+    const target = kind === "audio" ? `${destDir}/audio_00001.wav (t2v_prompt_to_audio)` : `${destDir}/plate`;
+    console.log(`${ref.id} [${kind}] -> ${target}`);
+  }
   process.exitCode = skipped.length ? 1 : 0;
 } else {
   mkdirSync(outputRoot, { recursive: true });
 
   const report = [];
-  for (const [i, { ref, destDir }] of todo.entries()) {
+  for (const [i, { ref, destDir, kind }] of todo.entries()) {
     const tag = `[${i + 1}/${todo.length}] ${ref.id}`;
     mkdirSync(destDir, { recursive: true });
     const started = Date.now();
     try {
-      const result = await runTool(
-        "z_image_t2i",
-        {
-          prompt: ref.prompt.trim(),
-          width: WIDTH,
-          height: HEIGHT,
-          steps: STEPS,
-          cfg: CFG,
-          shift: SHIFT,
-          sampler_name: "res_multistep",
-          scheduler: "simple",
-          unet_name: MODEL,
-          clip_name: CLIP,
-          vae_name: VAE,
-          filename_prefix: "plate",
-          seed: SEED
-        },
-        {
-          label: { project: "story_refs", json: jsonFile, ref_id: ref.id, model: MODEL },
-          output_dir: destDir,
-          wait: true,
-          timeout_sec: TIMEOUT
-        }
-      );
-      const files = (result.files ?? []).map((f) => f.path);
-      const row = {
-        id: ref.id,
-        status: result.status,
-        dir: destDir,
-        seconds: Math.round((Date.now() - started) / 100) / 10,
-        files,
-        ...(result.prompt_id ? { prompt_id: result.prompt_id } : {})
-      };
+      let row;
+      if (kind === "audio") {
+        const runReport = resolve(destDir, "audio_run.json");
+        const childArgs = [
+          T2V_SCRIPT,
+          ref.prompt.trim(),
+          "--output",
+          destDir,
+          "--duration",
+          String(AUDIO_DURATION),
+          "--report",
+          runReport
+        ];
+        const child = spawnSync(process.execPath, childArgs, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+        if (child.stdout) process.stdout.write(child.stdout);
+        if (child.stderr) process.stderr.write(child.stderr);
+        if (child.status !== 0) throw new Error(`t2v_prompt_to_audio.mjs failed (${child.status})`);
+        const generated = newestAudioRecursive(destDir);
+        if (!generated) throw new Error("t2v finished but no audio file was produced");
+        // Normalise the name so r2v's refsFor() can pick it up like any other plate folder.
+        const audioFile = resolve(destDir, "audio_00001.wav");
+        if (resolve(generated) !== audioFile) copyFileSync(generated, audioFile);
+        const runInfo = existsSync(runReport) ? JSON.parse(readFileSync(runReport, "utf8")) : null;
+        row = {
+          id: ref.id,
+          type: "audio",
+          tool: "t2v_prompt_to_audio",
+          status: "success",
+          dir: destDir,
+          seconds: Math.round((Date.now() - started) / 100) / 10,
+          files: [audioFile],
+          ...(runInfo?.prompt_id ? { prompt_id: runInfo.prompt_id } : {})
+        };
+      } else {
+        const result = await runTool(
+          "z_image_t2i",
+          {
+            prompt: ref.prompt.trim(),
+            width: WIDTH,
+            height: HEIGHT,
+            steps: STEPS,
+            cfg: CFG,
+            shift: SHIFT,
+            sampler_name: "res_multistep",
+            scheduler: "simple",
+            unet_name: MODEL,
+            clip_name: CLIP,
+            vae_name: VAE,
+            filename_prefix: "plate",
+            seed: SEED
+          },
+          {
+            label: { project: "story_refs", json: jsonFile, ref_id: ref.id, model: MODEL },
+            output_dir: destDir,
+            wait: true,
+            timeout_sec: TIMEOUT
+          }
+        );
+        row = {
+          id: ref.id,
+          type: "image",
+          tool: "z_image_t2i",
+          status: result.status,
+          dir: destDir,
+          seconds: Math.round((Date.now() - started) / 100) / 10,
+          files: (result.files ?? []).map((f) => f.path),
+          ...(result.prompt_id ? { prompt_id: result.prompt_id } : {})
+        };
+      }
       report.push(row);
-      console.log(`${tag} ${result.status} ${row.seconds}s ${files[0] ?? ""}`);
+      console.log(`${tag} ${row.type} ${row.status} ${row.seconds}s ${row.files[0] ?? ""}`);
     } catch (e) {
-      report.push({ id: ref.id, status: "failed", dir: destDir, error: e.message });
+      report.push({ id: ref.id, type: kind, status: "failed", dir: destDir, error: e.message });
       console.error(`${tag} FAILED ${e.message}`);
     }
   }
@@ -174,7 +254,7 @@ if (dryRun) {
     writeFileSync(
       reportFile,
       JSON.stringify(
-        { json: jsonFile, generated_at: new Date().toISOString(), model: MODEL, skipped, runs: report },
+        { json: jsonFile, generated_at: new Date().toISOString(), model: MODEL, audio_duration: AUDIO_DURATION, skipped, runs: report },
         null,
         2
       ) + "\n",

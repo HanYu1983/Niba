@@ -310,8 +310,9 @@ export async function buildMinimaxT2V(args, ctx) {
   };
 }
 
-/** workflow_minimax_h3_r2v.json — up to nine reference images -> video+audio. */
+/** workflow_minimax_h3_r2v.json — up to nine reference images and three reference audios -> video+audio. */
 export const MAX_REF_IMAGES = 9;
+export const MAX_REF_AUDIOS = 3;
 
 export async function buildMinimaxR2V(args, ctx) {
   const wf = loadWorkflow("video_minimax_h3_r2v.json");
@@ -320,17 +321,22 @@ export async function buildMinimaxR2V(args, ctx) {
   const seed = clampSeed(args.seed);
   const turbo = Boolean(args.turbo);
 
-  const rawRefs = args.reference_images;
-  const refs = Array.isArray(rawRefs)
-    ? rawRefs
-    : typeof rawRefs === "string" && rawRefs.trim() !== ""
-      ? [rawRefs]
-      : [];
-  if (refs.length === 0) {
-    throw new ComfyError("reference_images must hold at least one local path or ComfyUI input name");
+  const asList = (value) =>
+    Array.isArray(value)
+      ? value
+      : typeof value === "string" && value.trim() !== ""
+        ? [value]
+        : [];
+  const refs = asList(args.reference_images);
+  const audios = asList(args.reference_audios);
+  if (refs.length === 0 && audios.length === 0) {
+    throw new ComfyError("reference_images or reference_audios must hold at least one local path or ComfyUI input name");
   }
   if (refs.length > MAX_REF_IMAGES) {
     throw new ComfyError(`reference_images holds at most ${MAX_REF_IMAGES} images`, { got: refs.length });
+  }
+  if (audios.length > MAX_REF_AUDIOS) {
+    throw new ComfyError(`reference_audios holds at most ${MAX_REF_AUDIOS} audio files`, { got: audios.length });
   }
 
   wf["136"].inputs.prompt = requirePrompt(args);
@@ -344,6 +350,7 @@ export async function buildMinimaxR2V(args, ctx) {
   const fps = setFps(wf, args.fps, "130");
 
   const uploaded = await setReferenceImages(wf, "136", refs, ctx);
+  const uploadedAudios = audios.length ? await setReferenceAudios(wf, "136", audios, ctx) : [];
 
   return {
     workflow: wf,
@@ -356,7 +363,8 @@ export async function buildMinimaxR2V(args, ctx) {
       seed,
       ...timing,
       filename_prefix: wf["92"].inputs.filename_prefix,
-      reference_images: uploaded
+      reference_images: uploaded,
+      reference_audios: uploadedAudios
     }
   };
 }
@@ -407,6 +415,55 @@ async function setReferenceImages(workflow, nodeId, files, ctx, max = MAX_REF_IM
     workflow[id] = { inputs: { image: remote }, class_type: "LoadImage" };
     target.inputs[`ref_images.ref_image_${index}`] = [id, 0];
     uploaded.push({ role: `ref_image_${index}`, name: remote });
+  }
+  return uploaded;
+}
+
+/**
+ * Rebuild the `ref_audios.ref_audio_N` slots of a MiniMax node. Files are uploaded to
+ * ComfyUI's input folder and loaded through LoadAudio nodes (AUDIO output). The ComfyUI node
+ * declares this as a COMFY_AUTOGROW_V3 group with prefix `ref_audio_` and max 3 entries.
+ */
+async function setReferenceAudios(workflow, nodeId, files, ctx, max = MAX_REF_AUDIOS) {
+  if (files.length > max) {
+    throw new ComfyError(`a MiniMax prompt holds at most ${max} reference audios`, { got: files.length });
+  }
+  const target = workflow[nodeId];
+  if (!target) throw new ComfyError(`workflow has no node ${nodeId}`);
+
+  const slotNodes = new Set();
+  const otherLinks = new Set();
+  for (const node of Object.values(workflow)) {
+    for (const [key, value] of Object.entries(node?.inputs ?? {})) {
+      if (!Array.isArray(value) || value.length !== 2) continue;
+      const source = String(value[0]);
+      if (key.startsWith("ref_audios.ref_audio_")) slotNodes.add(source);
+      else otherLinks.add(source);
+    }
+  }
+  for (const key of Object.keys(target.inputs)) {
+    if (key.startsWith("ref_audios.")) delete target.inputs[key];
+  }
+  dropNodes(
+    workflow,
+    [...slotNodes].filter((id) => !otherLinks.has(id) && workflow[id]?.class_type === "LoadAudio")
+  );
+
+  const used = new Set(Object.keys(workflow));
+  const nextId = () => {
+    let n = 900;
+    while (used.has(String(n))) n++;
+    used.add(String(n));
+    return String(n);
+  };
+
+  const uploaded = [];
+  for (const [index, file] of files.entries()) {
+    const remote = await ctx.upload(file);
+    const id = nextId();
+    workflow[id] = { inputs: { audio: remote }, class_type: "LoadAudio" };
+    target.inputs[`ref_audios.ref_audio_${index}`] = [id, 0];
+    uploaded.push({ role: `ref_audio_${index}`, name: remote });
   }
   return uploaded;
 }

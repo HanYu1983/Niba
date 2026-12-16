@@ -7,9 +7,11 @@
  *
  * * `--id` / `--shot` may be repeated or comma separated; without them every shot is submitted.
  * * `--mode t2v|r2v` (default r2v). r2v resolves each `shot.ref_ids` to the newest folder owned
- *   by that id under `--refs` (exact id or a non-id `_...` / `-...` take), then the newest image
+ *   by that id under `--refs` (exact id or a non-id `_...` / `-...` take), then the newest asset
  *   inside it. Overlapping ids such as `ref_kairong` / `ref_kairong_father` stay distinct.
- *   If r2v is requested but a shot has no bound reference images, that shot falls back to t2v.
+ *   A reference whose story type is `audio` resolves to a sound file and is attached to
+ *   MiniMax H3's `ref_audios.ref_audio_N` slots (up to 3); images go to `ref_images`.
+ *   If r2v is requested but a shot has neither images nor audio, that shot falls back to t2v.
  *   `--ref-types character,prop` filters shot.ref_ids by the `type` in story.references;
  *   an empty list (the default) allows every type. Filtered-out or missing refs trigger t2v.
  * * Downloads are meant to land in `<output>/<shot.id>/` (e.g. video/shot_1_1/shot_00001.mp4).
@@ -32,6 +34,7 @@ import { boolArg, listArg, numArg, parseArgs, usage } from "../lib/args.mjs";
 import { created, folderName, newestOwnedFolder } from "../lib/folders.mjs";
 
 const IMAGE_RE = /\.(png|jpe?g|webp)$/i;
+const AUDIO_RE = /\.(wav|mp3|m4a|flac|ogg|aac)$/i;
 const args = parseArgs();
 
 const jsonArg = args.json ?? args._[0];
@@ -117,10 +120,10 @@ const dirFor = (id) => resolve(outputRoot, folderName(id));
 /** Newest folder owned by this ref id, never another overlapping id. */
 const newestRefFolder = (id) => newestOwnedFolder(refsRoot, id, knownRefIds);
 
-function newestImage(dir) {
+function newestAsset(dir, re = IMAGE_RE) {
   if (!dir || !existsSync(dir)) return null;
   return readdirSync(dir)
-    .filter((f) => IMAGE_RE.test(f))
+    .filter((f) => re.test(f))
     .map((f) => {
       const path = resolve(dir, f);
       try {
@@ -133,9 +136,16 @@ function newestImage(dir) {
     .sort((a, b) => created(b.stat) - created(a.stat) || b.stat.mtimeMs - a.stat.mtimeMs)[0]?.path ?? null;
 }
 
+const isAudioType = (types) =>
+  Array.isArray(types)
+    ? types.some((t) => String(t).toLowerCase() === "audio")
+    : String(types ?? "").toLowerCase() === "audio";
+
 function refsFor(shot) {
   const refs = [];
+  const audios = [];
   const missing = [];
+  const missingAudios = [];
   const filtered = [];
   for (const rawId of shot.ref_ids ?? []) {
     const id = String(rawId);
@@ -147,11 +157,18 @@ function refsFor(shot) {
       filtered.push(id);
       continue;
     }
-    const image = newestImage(newestRefFolder(id));
-    if (image) refs.push(image);
-    else missing.push(id);
+    const dir = newestRefFolder(id);
+    if (isAudioType(types)) {
+      const audio = newestAsset(dir, AUDIO_RE);
+      if (audio) audios.push(audio);
+      else missingAudios.push(id);
+    } else {
+      const image = newestAsset(dir, IMAGE_RE);
+      if (image) refs.push(image);
+      else missing.push(id);
+    }
   }
-  return { refs, missing, filtered };
+  return { refs, audios, missing, missingAudios, filtered };
 }
 
 function durationFor(shot) {
@@ -249,17 +266,19 @@ for (const shot of targets) {
   let shotMode = mode;
   let fallbackReason = null;
   let refs = [];
+  let audios = [];
   let missing = [];
+  let missingAudios = [];
   let filtered = [];
   if (mode === "r2v") {
-    ({ refs, missing, filtered } = refsFor(shot));
-    if (refs.length) {
+    ({ refs, audios, missing, missingAudios, filtered } = refsFor(shot));
+    if (refs.length || audios.length) {
       if (missing.length) {
         missingRefs.push({ id, ref_ids: missing, refs_root: refsRoot });
         continue;
       }
     } else {
-      // No usable image after the whitelist/lookup: send this shot as t2v.
+      // No usable image or audio after the whitelist/lookup: send this shot as t2v.
       shotMode = "t2v";
       fallbackReason = missing.length ? "missing_ref_images" : "no_allowed_refs";
       t2vFallbacks.push({
@@ -279,7 +298,7 @@ for (const shot of targets) {
     invalid.push({ id, reason: e.message });
     continue;
   }
-  prepared.push({ shot, destDir: dirFor(id), refs, durationSec, shotMode, fallbackReason, filtered });
+  prepared.push({ shot, destDir: dirFor(id), refs, audios, missingAudios, durationSec, shotMode, fallbackReason, filtered });
 }
 
 console.log(
@@ -299,6 +318,8 @@ console.log(
       invalid: invalid.length,
       size: `${width}x${height}`,
       turbo,
+      audio_refs: prepared.reduce((n, p) => n + p.audios.length, 0),
+      missing_audio_refs: prepared.flatMap((p) => p.missingAudios),
       ...(dryRun ? { dry_run: true } : {})
     },
     null,
@@ -307,11 +328,13 @@ console.log(
 );
 
 if (dryRun) {
-  for (const { shot, destDir, refs, durationSec, shotMode, fallbackReason, filtered } of prepared) {
+  for (const { shot, destDir, refs, audios, missingAudios, durationSec, shotMode, fallbackReason, filtered } of prepared) {
     const modeTag = shotMode !== mode ? ` [${shotMode}:${fallbackReason ?? "fallback"}]` : "";
     const excludedTag = filtered.length ? ` excluded=${filtered.join(",")}` : "";
+    const audioTag = audios.length ? ` audio=${audios.join(", ")}` : "";
+    const missingAudioTag = missingAudios.length ? ` missing_audio=${missingAudios.join(",")}` : "";
     console.log(
-      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"}${modeTag}${excludedTag} -> ${destDir}/${prefix}`
+      `${shot.id} ${durationSec}s ${refs.length ? `refs=${refs.join(", ")}` : "no refs"}${audioTag}${missingAudioTag}${modeTag}${excludedTag} -> ${destDir}/${prefix}`
     );
   }
   process.exitCode = missingRefs.length || invalid.length ? 1 : 0;
@@ -360,7 +383,7 @@ if (dryRun) {
     saveInfo();
 
     const failures = [];
-    for (const [i, { shot, destDir, refs, durationSec, shotMode, fallbackReason, filtered }] of prepared.entries()) {
+    for (const [i, { shot, destDir, refs, audios, missingAudios, durationSec, shotMode, fallbackReason, filtered }] of prepared.entries()) {
       const tag = `[${i + 1}/${prepared.length}] ${shot.id}`;
       mkdirSync(destDir, { recursive: true });
 
@@ -373,7 +396,13 @@ if (dryRun) {
         turbo,
         ...(seed === undefined ? {} : { seed }),
         filename_prefix: `${prefix}_${shot.id}`,
-        ...(shotMode === "r2v" ? { reference_images: refs, ref_image_size: refSize } : {})
+        ...(shotMode === "r2v"
+          ? {
+              reference_images: refs,
+              ref_image_size: refSize,
+              ...(audios.length ? { reference_audios: audios } : {})
+            }
+          : {})
       };
       const label = { project: "story_videos", json: jsonFile, shot_id: shot.id, mode: shotMode, model: "minimax_h3" };
 
@@ -396,6 +425,8 @@ if (dryRun) {
           duration_sec: durationSec,
           ref_ids: shot.ref_ids ?? [],
           reference_images: refs,
+          reference_audios: audios,
+          ...(missingAudios.length ? { missing_audio_refs: missingAudios } : {}),
           requested_mode: mode,
           mode: shotMode,
           ...(fallbackReason ? { fallback_reason: fallbackReason } : {}),
@@ -441,6 +472,7 @@ if (dryRun) {
           failed: failures,
           skipped_existing: skippedExisting,
           missing_refs: missingRefs,
+          missing_audio_refs: prepared.flatMap((p) => p.missingAudios),
           t2v_fallbacks: t2vFallbacks,
           invalid,
           jobs_file: jobsFile,
