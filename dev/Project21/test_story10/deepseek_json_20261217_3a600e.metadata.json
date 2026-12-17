@@ -1,0 +1,32 @@
+{
+  "projectKey": "test_story10/deepseek_json_20261217_3a600e.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-17T10:42:39.477Z",
+  "selectedRefs": {
+    "audio_narrator": "t2v_1797503183166_00001_.wav"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

@@ -1,7 +1,7 @@
 /**
  * Generate references from a plain story.json `references` list.
  *
- *   type: "audio" (or missing) -> t2v_prompt_to_audio.mjs  → <output>/<id>/audio_00001.wav
+ *   type: "audio" (or missing) -> t2v_prompt_to_audio.mjs  → <output>/<id>/<t2v_...>.wav
  *   any other type             -> z_image_t2i              → <output>/<id>/plate_00001.png
  *
  * Audio refs are prompts describing a person speaking; t2v generates a clip and extracts a
@@ -21,7 +21,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { runTool } from "../../comfyui_mcp/runner.mjs";
@@ -158,7 +158,7 @@ console.log(
 
 if (dryRun) {
   for (const { ref, destDir, kind } of todo) {
-    const target = kind === "audio" ? `${destDir}/audio_00001.wav (t2v_prompt_to_audio)` : `${destDir}/plate`;
+    const target = kind === "audio" ? `${destDir}/<t2v_...>.wav (t2v_prompt_to_audio)` : `${destDir}/plate`;
     console.log(`${ref.id} [${kind}] -> ${target}`);
   }
   process.exitCode = skipped.length ? 1 : 0;
@@ -190,8 +190,9 @@ if (dryRun) {
         if (child.status !== 0) throw new Error(`t2v_prompt_to_audio.mjs failed (${child.status})`);
         const generated = newestAudioRecursive(destDir);
         if (!generated) throw new Error("t2v finished but no audio file was produced");
-        // Normalise the name so r2v's refsFor() can pick it up like any other plate folder.
-        const audioFile = resolve(destDir, "audio_00001.wav");
+        // Copy to the top level keeping t2v's own timestamped name, so each run adds a new
+        // version that the editor UI can list and let the user pick (never overwrite).
+        const audioFile = resolve(destDir, basename(generated));
         if (resolve(generated) !== audioFile) copyFileSync(generated, audioFile);
         const runInfo = existsSync(runReport) ? JSON.parse(readFileSync(runReport, "utf8")) : null;
         row = {

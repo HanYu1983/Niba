@@ -1,0 +1,244 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting in a small dim screening room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a worn notebook with handwritten timecodes on the desk, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "ref_leo_generating",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting at a cluttered desk in a small dark room, holding a phone with a bright generating interface glowing on his face, cool white phone light, 16:9"
+    },
+    {
+      "id": "ref_city_day",
+      "type": "env",
+      "prompt": "a sprawling futuristic city in the year 2087 in daylight, every building facade covered with glowing screens and moving thumbnails, small flying vehicles in the sky, dense crowds on the streets, each person holding a glowing phone, cold white and blue palette, 16:9"
+    },
+    {
+      "id": "ref_city_night",
+      "type": "env",
+      "prompt": "a sprawling futuristic city in the year 2087 at night, every window glowing with a different movie frame, screens stacked on every facade, a river of thumbnails flowing upward into the sky, deep blue and warm orange contrast, 16:9"
+    },
+    {
+      "id": "ref_server_farm",
+      "type": "env",
+      "prompt": "a satellite view of vast server farms covering a large portion of the Earth's surface, endless rows of dark server racks under cold white light, geometric grid patterns, 16:9"
+    },
+    {
+      "id": "ref_screening_hall",
+      "type": "env",
+      "prompt": "an empty movie theater screening hall with rows of dark seats, only one seat lit by a faint screen glow, a large screen showing a movie frame, dust particles in the projector beam, cold blue light, 16:9"
+    },
+    {
+      "id": "ref_crowd_street",
+      "type": "env",
+      "prompt": "a dense crowd on a futuristic city street in daylight, every person staring down at their own glowing phone, no one looking at each other, cold white light, 16:9"
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"安全不重要。安靜才重要。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_narrator",
+      "type": "audio",
+      "prompt": "a calm, measured, documentary-style narrator voice speaking in Mandarin, saying \"西元二○八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。\", about 8 seconds, clean studio recording, no music"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "Extreme wide shot of a sprawling futuristic city in the year 2087 in daylight, every building facade covered with glowing screens and moving thumbnails, small flying vehicles in the sky, dense crowds on the streets, each person holding a glowing phone, cold white and blue palette, no subtitles, no captions, Audio: continuous steady white-noise city tone, distant hum of flying vehicles, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_city_day"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "Medium shot of a dense crowd on a futuristic city street in daylight, every person staring down at their own glowing phone, no one looking at each other, cold white light, no subtitles, no captions, Audio: continuous steady white-noise street tone, faint overlapping phone audio, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_crowd_street"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "Close-up of a giant screen wall on a city building, thousands of tiny movie thumbnails scrolling upward in a continuous stream, a counter at the corner ticking up rapidly, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise city tone, a faint rapid ticking sound, off-screen narrator voice saying \"西元二○八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。\", no music",
+      "duration": 7,
+      "dialog": "西元二○八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。",
+      "ref_ids": [
+        "ref_city_day",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "Close-up of a phone screen held in a hand, a generating interface with a prompt box and a progress bar, the counter at the top reading 2.7, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft ticking sound, off-screen narrator voice saying \"根據世界衛生組織的統計，全球平均每人每天生成二點七部電影。\", no music",
+      "duration": 6,
+      "dialog": "根據世界衛生組織的統計，全球平均每人每天生成二點七部電影。",
+      "ref_ids": [
+        "ref_crowd_street",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "Close-up of a massive digital counter on a building facade, the number spinning rapidly upward toward seven trillion, glowing white digits against dark metal, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise city tone, a rapid mechanical ticking, off-screen narrator voice saying \"年產量突破七兆部。\", no music",
+      "duration": 2,
+      "dialog": "年產量突破七兆部。",
+      "ref_ids": [
+        "ref_city_day",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "Close-up of a glowing line graph on a dark screen, the curve rising steeply and accelerating, a percentage label at the top reading forty percent per year, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft rising tone, off-screen narrator voice saying \"這個數字還在以每年百分之四十的速度增長。\", no music",
+      "duration": 4,
+      "dialog": "這個數字還在以每年百分之四十的速度增長。",
+      "ref_ids": [
+        "ref_city_night",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "Extreme wide shot of a star map of the observable universe, countless galaxies and stars, then a river of tiny movie thumbnails flooding across the star map, the two quantities visually compared, cold blue and white, no subtitles, no captions, Audio: continuous steady white-noise cosmic tone, a deep low hum, off-screen narrator voice saying \"平台上的影片總量早就超過了可觀測宇宙的原子數量。\", no music",
+      "duration": 5,
+      "dialog": "平台上的影片總量早就超過了可觀測宇宙的原子數量。",
+      "ref_ids": [
+        "ref_city_night",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "Satellite view of vast server farms covering a large portion of the Earth's surface, endless rows of dark server racks under cold white light, geometric grid patterns, a percentage label overlay reading nine percent, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise server hum, a deep low mechanical drone, off-screen narrator voice saying \"儲存這些影片所需的伺服器農場，佔據了地球表面積的百分之九。\", no music",
+      "duration": 6,
+      "dialog": "儲存這些影片所需的伺服器農場，佔據了地球表面積的百分之九。",
+      "ref_ids": [
+        "ref_server_farm",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "Wide shot of an empty movie theater screening hall with rows of dark seats, only one seat lit by a faint screen glow, a large screen showing a movie frame, dust particles in the projector beam, cold blue light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_screening_hall"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "Close-up of a movie thumbnail on a screen, the view count below it reading zero, an anonymous author name, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_screening_hall"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "Medium shot of a person sitting at a desk in a dark room, fingers typing nonstop on a keyboard, multiple prompt windows stacking up on the screen, a clock on the wall, cold white light, no subtitles, no captions, Audio: continuous steady white-noise room tone, rapid nonstop keystrokes, off-screen narrator voice saying \"創作膨脹症——這是官方後來給出的診斷名稱——已經被列為二十一世紀最嚴重的精神疾病。\", no music",
+      "duration": 9,
+      "dialog": "創作膨脹症——這是官方後來給出的診斷名稱——已經被列為二十一世紀最嚴重的精神疾病。",
+      "ref_ids": [
+        "ref_city_night",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "Close-up of a phone screen flooded with unread message notifications and shared links, a thumb swiping them away one after another, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft swipe sounds, off-screen narrator voice saying \"症狀包括：無法停止生成作品、對自己的作品產生強烈的自戀式依戀、以及對他人作品的極度漠視。\", no music",
+      "duration": 9,
+      "dialog": "症狀包括：無法停止生成作品、對自己的作品產生強烈的自戀式依戀、以及對他人作品的極度漠視。",
+      "ref_ids": [
+        "ref_crowd_street",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s13",
+      "prompt": "Close-up of a movie frame on a screen, a character blinking once, then the frame rewinds and plays again, the same blink repeated, a hand adjusting a prompt box on the side, cold white light, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft rewinding sound, off-screen narrator voice saying \"患者會花費數十小時調整提示詞，只為了讓自己電影裡的主角多一個不經意的眨眼。\", no music",
+      "duration": 8,
+      "dialog": "患者會花費數十小時調整提示詞，只為了讓自己電影裡的主角多一個不經意的眨眼。",
+      "ref_ids": [
+        "ref_city_night",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s14",
+      "prompt": "Close-up of a clock on the wall, the hour hand moving from afternoon to midnight in a time-lapse, the room light shifting, a cold empty coffee cup on the desk, no subtitles, no captions, Audio: continuous steady white-noise room tone, a faint clock ticking, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_city_night"
+      ]
+    },
+    {
+      "id": "s15",
+      "prompt": "Close-up of a phone screen, a shared link from a friend, a thumb hovers over it, then swipes it away, the unread badge grows, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft swipe sound, off-screen narrator voice saying \"但他們從來不會點開別人發來的連結，因為「沒時間」。\", no music",
+      "duration": 5,
+      "dialog": "但他們從來不會點開別人發來的連結，因為「沒時間」。",
+      "ref_ids": [
+        "ref_crowd_street",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s16",
+      "prompt": "Medium shot inside the small dim screening room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits in front of a projector, the cool blue-white screen glow on his face, a warm yellow desk lamp on the left, he watches intently, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"李奧是這個世界上唯一一個沒有患病的人。\", no music",
+      "duration": 3,
+      "dialog": "李奧是這個世界上唯一一個沒有患病的人。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s17",
+      "prompt": "Medium shot at a cluttered desk in a small dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie holds a phone with a bright generating interface, his thumb hovers over the generate button, then he lowers the phone and puts it down, cool white phone light fading from his face, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft tap, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_generating"
+      ]
+    },
+    {
+      "id": "s18",
+      "prompt": "Close-up of a screen showing the thin man's own movie thumbnail, his hand slowly scrolling past it without clicking, cold white light, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft scroll sound, off-screen narrator voice saying \"他不是不會生成，他只是不看自己的。\", no music",
+      "duration": 3,
+      "dialog": "他不是不會生成，他只是不看自己的。",
+      "ref_ids": [
+        "ref_leo_generating",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s19",
+      "prompt": "Medium shot inside the small dim screening room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits in front of the projector, a long queue of people visible through the small window in the door, each holding a USB drive or a script, he leans forward and watches the screen intently, warm yellow desk lamp light, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"他把所有的時間，都花在看別人的。\", no music",
+      "duration": 4,
+      "dialog": "他把所有的時間，都花在看別人的。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s20",
+      "prompt": "Extreme wide shot of the futuristic city at night, every window glowing with a different movie frame, screens stacked on every facade, a river of thumbnails flowing upward into the sky, deep blue and warm orange contrast, no subtitles, no captions, Audio: continuous steady white-noise city tone, a deep low hum, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_city_night"
+      ]
+    }
+  ]
+}

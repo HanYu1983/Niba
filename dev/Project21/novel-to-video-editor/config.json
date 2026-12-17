@@ -17,7 +17,8 @@
       "force": true,
       "width": 832,
       "height": 1024,
-      "timeoutSec": 900
+      "timeoutSec": 900,
+      "audioDuration": 4
     },
     "video": {
       "mode": "r2v",

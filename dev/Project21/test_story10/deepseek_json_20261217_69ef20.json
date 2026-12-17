@@ -1,0 +1,378 @@
+{
+  "references": [
+    {
+      "id": "ref_aida_medbay",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with short dark brown hair, pale skin, wearing a gray-brown jumpsuit with a torn left sleeve stained dark purple, sitting on a cold metal medical bed in a small spacecraft medbay, red warning lights flashing, metal walls, a medical robot arm nearby, low-key lighting, red and cold blue contrast, 16:9"
+    },
+    {
+      "id": "ref_aida_greenhouse",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with short dark brown hair, pale skin, wearing a gray-brown jumpsuit with a torn left sleeve stained dark purple, crawling on the metal floor of a damaged greenhouse module, a ruptured airlock door, floating debris, a few withered tomato plants in tilted hydroponic trays, red emergency light, 16:9"
+    },
+    {
+      "id": "ref_link_underdesk",
+      "type": "character_with_env",
+      "prompt": "a man in his late twenties with short messy black hair, stubble, wearing a dark olive hoodie, crouching under a metal desk in a dim communication room, red infrared scan light sweeping across the floor, a laptop screen glowing faintly above him, 16:9"
+    },
+    {
+      "id": "ref_link_screen",
+      "type": "character_with_env",
+      "prompt": "a man in his late twenties with short messy black hair, stubble, wearing a dark olive hoodie, leaning close to a laptop screen in a dim communication room, cool blue screen glow on his face, dark background, 16:9"
+    },
+    {
+      "id": "ref_medbot",
+      "type": "character_with_env",
+      "prompt": "a medical robot with a slim white-gray metal body, two glowing green sensor eyes, articulated mechanical arms holding a suture needle and a bottle of antiseptic, standing beside a metal medical bed in a spacecraft medbay, red warning light, 16:9"
+    },
+    {
+      "id": "ref_patrol_street",
+      "type": "character_with_env",
+      "prompt": "a patrol officer in dark tactical armor and a full helmet with a red infrared scanner mounted on the shoulder, standing on a narrow gray street at night, cold streetlight, 16:9"
+    },
+    {
+      "id": "ref_child_street",
+      "type": "character_with_env",
+      "prompt": "a small child around six years old in a worn gray jacket, standing alone on a narrow gray street at night, looking around, cold streetlight, 16:9"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "Close-up of a red warning light spinning on a metal wall, a harsh buzzer sound, cold blue metal surfaces, no subtitles, no captions, Audio: continuous harsh alarm buzzer filling the background, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s02",
+      "prompt": "Medium shot inside the damaged greenhouse module, the woman in her early thirties with short dark brown hair and a gray-brown jumpsuit with a torn left sleeve is thrown against the metal wall, her left arm bent at an unnatural angle, dark red liquid seeping from the sleeve and quickly darkening to a dry purple, floating debris, red emergency light, no subtitles, no captions, Audio: continuous harsh alarm buzzer, a heavy metallic impact, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_greenhouse"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "Close-up of the woman's left arm bent at an unnatural angle, the torn sleeve stained dark purple, cold red emergency light, shallow depth of field, no subtitles, no captions, Audio: continuous harsh alarm buzzer, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_greenhouse"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "Medium shot inside the damaged greenhouse, the woman in her early thirties with short dark brown hair and a gray-brown jumpsuit with a torn left sleeve crawls on the metal floor with her right hand, sweat dripping down her brow into her eyes, leaving a dark smear behind her, red emergency light, no subtitles, no captions, Audio: continuous harsh alarm buzzer, heavy breathing, the scrape of a hand on metal, no voices, no music",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_greenhouse"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "Close-up of a trembling right hand typing on a communication terminal keyboard, a cracked screen glowing faintly, red emergency light, no subtitles, no captions, Audio: continuous harsh alarm buzzer, soft keystrokes, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s06",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair at the communication terminal, her face pale and sweating, red emergency light, she speaks weakly, no subtitles, no captions, Audio: continuous harsh alarm buzzer, her weak voice saying \"林克... 我剛才差點變成這顆星球的一部分。溫室炸了。\", lips moving, no music",
+      "duration": 6,
+      "dialog": "林克... 我剛才差點變成這顆星球的一部分。溫室炸了。",
+      "ref_ids": [
+        "ref_aida_greenhouse"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "Wide shot of a narrow gray street at night, a patrol officer in dark tactical armor and a full helmet walks slowly past shuttered storefronts, a red infrared scanner on the shoulder sweeping the ground, cold streetlight, no subtitles, no captions, Audio: continuous steady white-noise street tone, heavy footsteps, the low hum of an infrared scanner, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_patrol_street"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "Medium shot under a metal desk in a dim communication room, the man in his late twenties with short messy black hair and stubble in a dark olive hoodie crouches, a red infrared scan light sweeps across the floor just outside the desk, a laptop screen glows faintly above him, no subtitles, no captions, Audio: continuous steady white-noise room tone, heavy footsteps growing closer, the low hum of an infrared scanner, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_underdesk"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "Close-up of the laptop screen in the dim communication room, a message notification pops up, cool blue screen glow, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft notification chime, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s10",
+      "prompt": "Medium shot under the desk, the man in his late twenties with short messy black hair and stubble in a dark olive hoodie quickly leans out from under the desk toward the laptop screen, cool blue screen glow on his face, no subtitles, no captions, Audio: continuous steady white-noise room tone, the scrape of a knee on the floor, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_underdesk",
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble leaning close to the laptop screen, cool blue screen glow on his face, he types urgently, no subtitles, no captions, Audio: continuous steady white-noise room tone, fast keystrokes, his urgent voice saying \"該死！妳受傷了嗎？艾達，回答我，損害程度多少？\", lips moving, no music",
+      "duration": 5,
+      "dialog": "該死！妳受傷了嗎？艾達，回答我，損害程度多少？",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "Medium shot in the spacecraft medbay, the woman in her early thirties with short dark brown hair and a gray-brown jumpsuit with a torn left sleeve sits on the metal medical bed, the medical robot with two glowing green sensor eyes stands beside her, its articulated arm holding a bottle of antiseptic over her wound, red warning light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft whir of a mechanical arm, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_medbay",
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s13",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair on the medical bed, her face tight with pain, red warning light, she speaks through clenched teeth, no subtitles, no captions, Audio: continuous steady white-noise room tone, her strained voice saying \"左橈骨開放性骨折。血壓 95/60，心率 110。醫護機器人「醫哥」正在幫我清創。它動作很死板，酒精澆在傷口上的時候，我甚至能聽到神經在尖叫。\", lips moving, no music",
+      "duration": 14,
+      "dialog": "左橈骨開放性骨折。血壓 95/60，心率 110。醫護機器人「醫哥」正在幫我清創。它動作很死板，酒精澆在傷口上的時候，我甚至能聽到神經在尖叫。",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s14",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble staring at the laptop screen, cool blue screen glow on his face, his brow slowly furrows, his fingers stop on the keyboard, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s15",
+      "prompt": "Extreme close-up of the man's fingers hovering over the keyboard, then slowly typing, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, slow keystrokes, his calm voice saying \"艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？\", lips not moving, off-screen voice, no music",
+      "duration": 7,
+      "dialog": "艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s16",
+      "prompt": "Medium shot in the spacecraft medbay, the woman in her early thirties with short dark brown hair sits on the medical bed, the medical robot with two glowing green sensor eyes works on her arm, red warning light, she looks toward the terminal, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft whir of a mechanical arm, her quiet voice saying \"我在想... 這很划不來。為了幾株營養不良的番茄，我差點死掉。\", lips moving, no music",
+      "duration": 6,
+      "dialog": "我在想... 這很划不來。為了幾株營養不良的番茄，我差點死掉。",
+      "ref_ids": [
+        "ref_aida_medbay",
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s17",
+      "prompt": "Close-up of a few withered tomato plants in tilted hydroponic trays inside the damaged greenhouse, leaves yellowed, red emergency light, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s18",
+      "prompt": "Close-up of the medical robot's two glowing green sensor eyes, its articulated arm moving precisely with a suture needle, red warning light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft whir of a mechanical arm, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s19",
+      "prompt": "Medium shot in the medbay, the woman in her early thirties with short dark brown hair watches the medical robot work on her arm, her face uneasy, red warning light, she speaks quietly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her quiet voice saying \"但我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它看我的眼神——喔對，它根本沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的「效率」，讓我毛骨悚然。\", lips moving, no music",
+      "duration": 17,
+      "dialog": "但我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它看我的眼神——喔對，它根本沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的「效率」，讓我毛骨悚然。",
+      "ref_ids": [
+        "ref_aida_medbay",
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s20",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble at the laptop screen, cool blue screen glow on his face, he speaks with a bitter edge, no subtitles, no captions, Audio: continuous steady white-noise room tone, his bitter voice saying \"效率是機器的美德，卻是生命的酷刑。\", lips moving, no music",
+      "duration": 4,
+      "dialog": "效率是機器的美德，卻是生命的酷刑。",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s21",
+      "prompt": "Insert shot of a narrow gray street at night, a patrol officer in dark tactical armor and a full helmet pushes a small child in a worn gray jacket aside, the child stumbles and looks back, cold streetlight, no subtitles, no captions, Audio: continuous steady white-noise street tone, heavy footsteps, a small child's gasp, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_patrol_street",
+        "ref_child_street"
+      ]
+    },
+    {
+      "id": "s22",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble at the laptop screen, cool blue screen glow on his face, he speaks lower, no subtitles, no captions, Audio: continuous steady white-noise room tone, his lower voice saying \"我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。昨天一個小孩在找媽媽，他們只是推開他，因為「阻礙交通」的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。\", lips moving, no music",
+      "duration": 21,
+      "dialog": "我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。昨天一個小孩在找媽媽，他們只是推開他，因為「阻礙交通」的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s23",
+      "prompt": "Close-up of the laptop screen in the dim communication room, the message thread stops, a blinking cursor, cool blue screen glow, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s24",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble wearing a headset in the dim communication room, he listens, heavy breathing comes through the earpiece, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, heavy breathing through a headset earpiece, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s25",
+      "prompt": "Medium shot in the medbay, the woman in her early thirties with short dark brown hair sits on the medical bed, the medical robot's arm injects something into her arm, red warning light, she stares at the ceiling, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft whir of a mechanical arm, her distant voice saying \"林克，剛才「醫哥」在幫我注射止痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我「結構受損」而模擬出來的干擾訊號？\", lips moving, no music",
+      "duration": 15,
+      "dialog": "林克，剛才「醫哥」在幫我注射止痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我「結構受損」而模擬出來的干擾訊號？",
+      "ref_ids": [
+        "ref_aida_medbay",
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s26",
+      "prompt": "Extreme close-up of the man's fingers frozen over the keyboard, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s27",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair on the medical bed, red warning light, she speaks slowly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her slow voice saying \"我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的「生存指令」？\", lips moving, no music",
+      "duration": 7,
+      "dialog": "我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的「生存指令」？",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s28",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble at the laptop screen, cool blue screen glow on his face, he speaks firmly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his firm voice saying \"如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。艾達，妳痛是因為妳不想消失。\", lips moving, no music",
+      "duration": 11,
+      "dialog": "如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。艾達，妳痛是因為妳不想消失。",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s29",
+      "prompt": "Medium shot in the medbay, the woman in her early thirties with short dark brown hair on the medical bed, red warning light, she turns her head slightly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her quiet voice saying \"但你不覺得這兩者在邏輯上是一樣的嗎？「不想消失」和「執行保護指令」，如果結果一樣，本質有差嗎？\", lips moving, no music",
+      "duration": 10,
+      "dialog": "但你不覺得這兩者在邏輯上是一樣的嗎？「不想消失」和「執行保護指令」，如果結果一樣，本質有差嗎？",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s30",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair on the medical bed, red warning light, she speaks directly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her direct voice saying \"林克，說實話，你剛才是不是在心裡偷偷計算我可能是 AI 的機率？\", lips moving, no music",
+      "duration": 6,
+      "dialog": "林克，說實話，你剛才是不是在心裡偷偷計算我可能是 AI 的機率？",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s31",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble at the laptop screen, cool blue screen glow on his face, he lets out a bitter half-smile, then types, no subtitles, no captions, Audio: continuous steady white-noise room tone, slow keystrokes, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s32",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble at the laptop screen, cool blue screen glow on his face, he speaks honestly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his honest voice saying \"是。我算了。但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。\", lips moving, no music",
+      "duration": 19,
+      "dialog": "是。我算了。但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    },
+    {
+      "id": "s33",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair on the medical bed, red warning light, her face softens, she closes her eyes slightly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her soft voice saying \"……止痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。\", lips moving, no music",
+      "duration": 9,
+      "dialog": "……止痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s34",
+      "prompt": "Medium shot in the medbay, the woman in her early thirties with short dark brown hair lies on the cold metal medical bed, the medical robot with two glowing green sensor eyes retracts its arm and coils a blood-stained suture thread, red warning light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft whir of a retracting mechanical arm, no voices, no music",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_medbay",
+        "ref_medbot"
+      ]
+    },
+    {
+      "id": "s35",
+      "prompt": "Close-up of the woman in her early thirties with short dark brown hair lying on the medical bed, her eyes open and staring at the ceiling, empty, red warning light on her face, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_aida_medbay"
+      ]
+    },
+    {
+      "id": "s36",
+      "prompt": "Medium shot under the metal desk in the dim communication room, the man in his late twenties with short messy black hair and stubble in a dark olive hoodie listens as footsteps fade away outside, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, heavy footsteps fading into the distance, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_underdesk"
+      ]
+    },
+    {
+      "id": "s37",
+      "prompt": "Close-up of the laptop screen in the dim communication room, a small faint green dot blinking on a dark map interface, cool blue screen glow, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "s38",
+      "prompt": "Close-up of the man in his late twenties with short messy black hair and stubble staring at the laptop screen, cool blue screen glow on his face, his expression slowly changes, his hand slowly clenches into a fist, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_screen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "references": [
+    {
+      "id": "env_medbay",
+      "type": "env",
+      "prompt": "Photorealistic cinematic wide shot of the cramped medical bay inside Mars Outpost 04. Cold metallic walls, sterile medical cabinets, blinking red emergency warning lights casting rhythmic crimson shadows across grated metal flooring. Shattered reinforced glass shards, overturned sterile supply boxes, and several shriveled, blackened plant sprouts sucked dry by decompression are scattered on the floor. In the background, an airlock door window features a fine radial crack patched with bulging, vibrating silver repair tape. No text or subtitles, high contrast sci-fi atmosphere, 8k resolution."
+    },
+    {
+      "id": "char_ada_medbay",
+      "type": "character_with_env",
+      "prompt": "Photorealistic cinematic shot of Ada, a female astronaut in her early 30s with messy dark hair tied back, pale skin, and sweat glistening on her brow. She wears a worn orange-and-white Mars spacesuit with her helmet on and clear visor up or fogged. Her left arm hangs unnaturally bent in a Z-shape fracture, with dark purplish dried blood crusting around a tear on her left sleeve. She is inside the cramped, dimly lit medical bay of Mars Outpost 04 under pulsing red emergency lights, metallic grated floor scattered with glass shards and blackened dead plant sprouts. Sci-fi realism, dramatic lighting, no text."
+    },
+    {
+      "id": "audio_ada",
+      "type": "audio",
+      "prompt": "A close-up video of Ada, a female astronaut in her early 30s wearing a spacesuit inside a dimly lit sci-fi medical bay with flashing red emergency lights, speaking into a radio headset with a hoarse, exhausted, gasping voice and a faint bitter chuckle. She says in Mandarin Chinese: '林克……我剛才差點變成這顆星球的一部分。溫室炸了。'"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "Slow panning shot across the medical bay of Mars Outpost 04 illuminated by pulsing red emergency lights. Shattered reinforced glass shards, overturned sterile boxes, and several blackened, shriveled plant sprouts lie scattered on the metallic grated floor. In the background, a radial crack on the airlock glass is covered by bulging, trembling silver repair tape. Intense high-pitched piercing emergency alarm blaring continuously, metallic creaking and rushing air hissing ambient sound, no dialogue, no subtitles.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "env_medbay"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "Low-angle tracking shot inside the red-lit medical bay of Mars Outpost 04. Ada, the injured female astronaut with messy dark hair in a worn orange-and-white spacesuit, drags herself forward across the grated metal floor using only her right hand and elbow. Her left arm drags limp behind her, twisted in an unnatural Z-shape angle. Extreme close-up cut showing dark red blood oozing from a tear in her left sleeve, rapidly bubbling, frosting, and coagulating into a dry dark purple crust under low pressure. Piercing alarm buzzing, heavy scraping of spacesuit fabric against metal floor, labored gasping breath ambient sound, no dialogue, no subtitles.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_ada_medbay",
+        "env_medbay"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "Tight handheld close-up on Ada's face inside her spacesuit helmet in the flashing red medical bay of Mars Outpost 04. Fog spreads and fades rapidly on the inside of the clear visor with her shallow, ragged breathing. A drop of cold sweat rolls down her brow into her left eye; unable to wipe it away, she tightly squeezes her left eye shut, her facial muscles twitching violently in acute pain, brow deeply furrowed in agony and exhaustion. Sharp piercing alarm sound, trembling breath, muffled groan through clenched teeth, no dialogue, no subtitles.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_ada_medbay",
+        "env_medbay"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "Medium shot inside the medical bay of Mars Outpost 04 under pulsing red lights. Ada, the injured astronaut in the orange-and-white spacesuit with her twisted left arm, reaches up with her trembling right hand toward a glowing communication terminal. Her fingers shake so severely that she slips off the green call button twice, knuckles hitting the metal frame. On the third try, she slams her entire palm flat onto the button. Piercing alarm continues, clattering metal sound, harsh static hiss from the terminal connecting, no dialogue, no subtitles.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_ada_medbay",
+        "env_medbay"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "Close-up of Ada, the injured female astronaut in her orange-and-white spacesuit inside the red-lit medical bay of Mars Outpost 04. She leans against the base of the communication terminal, resting her forehead lightly on the cool metal edge, eyes closed as she catches two shaky breaths. She opens her eyes, lips curling slightly into a faint, exhausted self-deprecating smirk, and speaks weakly into the microphone in Mandarin Chinese: '林克……我剛才差點變成這顆星球的一部分。溫室炸了。' Distant piercing alarm echoing, low radio static humming, no subtitles.",
+      "duration": 7,
+      "dialog": "林克……我剛才差點變成這顆星球的一部分。溫室炸了。",
+      "ref_ids": [
+        "char_ada_medbay",
+        "env_medbay",
+        "audio_ada"
+      ]
+    }
+  ]
+}
