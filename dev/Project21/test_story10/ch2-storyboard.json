@@ -147,7 +147,7 @@
       "id": "2-04b",
       "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up pushing in on a pale woman in her late twenties with deep dark circles under her eyes, shoulder-length messy dark brown hair, and a faded off-white jumpsuit with a torn dark-purple stained left sleeve in three-quarter front view sitting on the cold metal medical bed inside the Mars medical bay under warm-dim fleshy lighting, while the cold white-and-gray metallic medical robot with two glowing green optical sensor eyes stands right beside her tending to her fractured left arm; her face shows physical pain yet her eyes remain eerily hollow as she recites rapidly with clearly moving lips: \"左橈骨開放性骨折。血壓九十五六十，心率一百一十。\" Audio: unusually fast, flatly precise spoken voice over faint servo whirring. Clean bottom frame, unobstructed image, no subtitles, no captions.",
       "duration": 5,
-      "dialog": "左橈骨開放性骨折。血壓九十五六十，心率一百一十。",
+      "dialog": "左橈骨開放性骨折。血壓 95/60，心率 110。",
       "ref_ids": [
         "ref_ada_yige_suturing",
         "ref_audio_ada"

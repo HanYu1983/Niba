@@ -1,24 +1,24 @@
 {
   "projectKey": "test_story10/ch2-storyboard.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢 第二章：生存的複本 (Redundancy of Survival)",
   "description": "",
-  "updatedAt": "2026-12-16T17:27:43.971Z",
+  "updatedAt": "2026-12-17T02:36:51.253Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 544,
+    "height": 960,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢 第二章：生存的複本 (Redundancy of Survival)",
     "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "playlist": "矽基的淚，碳基的夢",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",

@@ -305,6 +305,7 @@ http://localhost:4000/auth/google/callback
 - 已登入但缺少上述任一 scope（例如早期 token 沒有 `youtube.force-ssl`）→ 狀態顯示「需重新授權（缺字幕權限）」，「上傳 YT」會隱藏，必須按「重新登入 Google」重新同意。
 - 已登入且 scope 完整 → 顯示到期時間、隱藏登入並出現「登出」與專案頁的「上傳 YT」按鈕。
 - **自動續期**：access token 過期時會用 refresh token 換新並寫回 `google-token.json`；refresh token 失效或需要更新 scope 時才要重新走 OAuth。
+- **手動續期**：`node scripts/refresh_google_token.mjs [--force] [--dry-run]` 可在伺服器沒開著時先驗證 refresh token 並更新 `google-token.json`（欄位形狀與後端自動續期一致）。預設 access token 未過期會跳過，`--force` 強制刷新；`--secret` / `--token` / `--out` 可覆寫路徑。失敗時不改動原檔，並印出 Google 的 `error` / `error_description`（例如 `invalid_grant` 代表 refresh token 已被撤銷或過期，需重新登入）。
 
 HTTP 端點：
 
