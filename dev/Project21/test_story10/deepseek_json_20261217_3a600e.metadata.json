@@ -1,8 +1,8 @@
 {
   "projectKey": "test_story10/deepseek_json_20261217_3a600e.json",
-  "name": "",
+  "name": "孤島放映機 第一章：全世界都在拍，沒人在看",
   "description": "",
-  "updatedAt": "2026-12-17T10:42:39.477Z",
+  "updatedAt": "2026-12-17T11:32:43.476Z",
   "selectedRefs": {
     "audio_narrator": "t2v_1797503183166_00001_.wav"
   },
@@ -12,7 +12,7 @@
   "generation": {
     "width": 352,
     "height": 608,
-    "turbo": true,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],

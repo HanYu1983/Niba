@@ -67,7 +67,7 @@
     },
     {
       "id": "s03",
-      "prompt": "Close-up of a giant screen wall on a city building, thousands of tiny movie thumbnails scrolling upward in a continuous stream, a counter at the corner ticking up rapidly, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise city tone, a faint rapid ticking sound, off-screen narrator voice saying \"西元二○八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。\", no music",
+      "prompt": "Close-up of a giant screen wall on a city building, thousands of tiny movie thumbnails scrolling upward in a continuous stream, a counter at the corner ticking up rapidly, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise city tone, a faint rapid ticking sound, off-screen narrator voice saying \"西元二零八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。\", no music",
       "duration": 7,
       "dialog": "西元二○八七年，人類社會達成了一項前所未有的成就：每一個人都是導演。",
       "ref_ids": [
@@ -118,7 +118,7 @@
     {
       "id": "s08",
       "prompt": "Satellite view of vast server farms covering a large portion of the Earth's surface, endless rows of dark server racks under cold white light, geometric grid patterns, a percentage label overlay reading nine percent, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise server hum, a deep low mechanical drone, off-screen narrator voice saying \"儲存這些影片所需的伺服器農場，佔據了地球表面積的百分之九。\", no music",
-      "duration": 6,
+      "duration": 5,
       "dialog": "儲存這些影片所需的伺服器農場，佔據了地球表面積的百分之九。",
       "ref_ids": [
         "ref_server_farm",
@@ -166,7 +166,7 @@
     {
       "id": "s13",
       "prompt": "Close-up of a movie frame on a screen, a character blinking once, then the frame rewinds and plays again, the same blink repeated, a hand adjusting a prompt box on the side, cold white light, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft rewinding sound, off-screen narrator voice saying \"患者會花費數十小時調整提示詞，只為了讓自己電影裡的主角多一個不經意的眨眼。\", no music",
-      "duration": 8,
+      "duration": 7,
       "dialog": "患者會花費數十小時調整提示詞，只為了讓自己電影裡的主角多一個不經意的眨眼。",
       "ref_ids": [
         "ref_city_night",
