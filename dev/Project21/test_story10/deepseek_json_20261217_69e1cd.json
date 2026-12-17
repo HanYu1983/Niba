@@ -1,0 +1,242 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting on a wooden chair in a small dim room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a wall covered with sticky notes behind him, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "ref_leo_apartment_ext",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing on the rooftop of an old apartment building at dusk, orange-pink sky, weathered concrete walls, a small water tank nearby, 16:9"
+    },
+    {
+      "id": "ref_leo_young_office",
+      "type": "character_with_env",
+      "prompt": "a younger thin man in his early twenties with messy short black hair, no glasses, a plain white shirt and dark trousers, sitting at an office desk under cold white fluorescent light, a computer monitor and a phone on the desk, faded warm color grade with cold blue edge flicker, 16:9"
+    },
+    {
+      "id": "ref_leo_young_phone",
+      "type": "character_with_env",
+      "prompt": "a younger thin man in his early twenties with messy short black hair, no glasses, a plain white shirt, sitting alone in a dark room at night, holding a glowing phone, cool white phone light on his face, faded warm color grade with cold blue edge flicker, 16:9"
+    },
+    {
+      "id": "ref_apartment_room",
+      "type": "env",
+      "prompt": "a small sparsely furnished room on the top floor of an old apartment building, only a wooden chair, a projector on a small table, and a wall covered with hundreds of sticky notes, warm yellow desk lamp light, cool blue projector glow, 16:9"
+    },
+    {
+      "id": "ref_sticky_wall",
+      "type": "env",
+      "prompt": "a close-up of a wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, warm yellow desk lamp light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_apartment_building",
+      "type": "env",
+      "prompt": "an old weathered apartment building on the outskirts of a futuristic city at dusk, six floors, peeling paint, a single lit window on the top floor, orange-pink sky, 16:9"
+    },
+    {
+      "id": "ref_office_day",
+      "type": "env",
+      "prompt": "a generic open-plan office under cold white fluorescent light, rows of desks with computer monitors, faded warm color grade with cold blue edge flicker, 16:9"
+    },
+    {
+      "id": "ref_platform_warning",
+      "type": "env",
+      "prompt": "a close-up of a computer screen showing a platform warning dialog box with a red exclamation mark, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_who_letter",
+      "type": "env",
+      "prompt": "a close-up of an official white envelope and a letter on a wooden table, the letterhead reading World Health Organization, the subject line reading 關於您的創作行為模式, warm yellow desk lamp light, interface text only, not a subtitle, 16:9"
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"安全不重要。安靜才重要。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_narrator",
+      "type": "audio",
+      "prompt": "a calm, measured, documentary-style narrator voice speaking in Mandarin, saying \"李奧住在城郊一棟老舊公寓的頂樓\", about 9 seconds, clean studio recording, no music"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "Wide shot of an old weathered apartment building on the outskirts of a futuristic city at dusk, six floors, peeling paint, a single lit window on the top floor, orange-pink sky, no subtitles, no captions, Audio: continuous steady white-noise evening tone, distant city hum, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_apartment_building"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "Medium shot of a narrow stairwell inside an old apartment building, dim warm light, a single figure in a dark gray hoodie walking up the stairs, no subtitles, no captions, Audio: continuous steady white-noise room tone, slow footsteps on concrete stairs, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_apartment_building"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "Wide shot of a small sparsely furnished room on the top floor of an old apartment building, only a wooden chair, a projector on a small table, and a wall covered with hundreds of sticky notes, warm yellow desk lamp light, cool blue projector glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, off-screen narrator voice saying \"李奧住在城郊一棟老舊公寓的頂樓，房間裡只有三樣東西：一張椅子、一台播放器、和一面牆。\", no music",
+      "duration": 9,
+      "dialog": "李奧住在城郊一棟老舊公寓的頂樓，房間裡只有三樣東西：一張椅子、一台播放器、和一面牆。",
+      "ref_ids": [
+        "ref_apartment_room",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "Close-up of a wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, off-screen narrator voice saying \"那面牆上貼滿了便利貼。每一張便利貼代表一部他看過的電影。\", no music",
+      "duration": 6,
+      "dialog": "那面牆上貼滿了便利貼。每一張便利貼代表一部他看過的電影。",
+      "ref_ids": [
+        "ref_sticky_wall",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "Close-up of a single sticky note with a handwritten number seven, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, off-screen narrator voice saying \"不是那種隨手滑過的看，是從頭到尾、一個鏡頭都不跳過的看。\", no music",
+      "duration": 6,
+      "dialog": "不是那種隨手滑過的看，是從頭到尾、一個鏡頭都不跳過的看。",
+      "ref_ids": [
+        "ref_sticky_wall",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair in front of the projector, the cool blue-white screen glow on his face, he pauses the film and writes a number on a sticky note, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the projector pause button, the scratch of a pen on paper, off-screen narrator voice saying \"他會在每張便利貼上寫下一個數字：他給這部片的評分，從零到十。\", no music",
+      "duration": 6,
+      "dialog": "他會在每張便利貼上寫下一個數字：他給這部片的評分，從零到十。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "Medium shot of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting at an office desk under cold white fluorescent light, a computer monitor and a phone on the desk, faded warm color grade with cold blue edge flicker, no subtitles, no captions, Audio: continuous steady white-noise office tone, distant keyboard typing, off-screen narrator voice saying \"二十年前，他還是個普通的上班族。\", no music",
+      "duration": 4,
+      "dialog": "二十年前，他還是個普通的上班族。",
+      "ref_ids": [
+        "ref_leo_young_office",
+        "ref_office_day",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "Close-up of a younger thin man in his early twenties with messy short black hair and no glasses holding a phone, his thumb scrolling through a feed entirely filled with his own generated works, each thumbnail showing the same style, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft scrolling sounds, off-screen narrator voice saying \"某天他忽然發現，自己已經連續三個月沒有看完任何一部別人拍的東西。\", no music",
+      "duration": 7,
+      "dialog": "某天他忽然發現，自己已經連續三個月沒有看完任何一部別人拍的東西。",
+      "ref_ids": [
+        "ref_leo_young_phone",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "Close-up of a phone screen showing a sent messages list, every link sent was sent by the same user to himself, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft tapping sounds, off-screen narrator voice saying \"他滑過的每一部片，都是自己生成的；他點開的每一個連結，都是自己傳出去的。\", no music",
+      "duration": 8,
+      "dialog": "他滑過的每一部片，都是自己生成的；他點開的每一個連結，都是自己傳出去的。",
+      "ref_ids": [
+        "ref_leo_young_phone",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "Close-up of a phone screen, a single glowing arrow pointing outward labeled output, a faint grayed-out arrow pointing inward labeled input, the outward arrow pulsing bright while the inward arrow stays dim, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft low pulse, off-screen narrator voice saying \"他像所有人一樣，陷在輸出的迴圈裡，從來沒有走進輸入的那一側。\", no music",
+      "duration": 6,
+      "dialog": "他像所有人一樣，陷在輸出的迴圈裡，從來沒有走進輸入的那一側。",
+      "ref_ids": [
+        "ref_leo_young_phone",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "Close-up of a hand hovering over a generating interface, then closing the app, the screen dimming, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a soft tap, off-screen narrator voice saying \"那天晚上，他決定做一個實驗：接下來一個月，他不生成任何東西，只看別人拍的。\", no music",
+      "duration": 8,
+      "dialog": "那天晚上，他決定做一個實驗：接下來一個月，他不生成任何東西，只看別人拍的。",
+      "ref_ids": [
+        "ref_leo_young_phone",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "Close-up of a calendar on the wall, the pages flipping rapidly from day one to day thirty, faded warm color grade with cold blue edge flicker, no subtitles, no captions, Audio: continuous steady white-noise room tone, rapid paper flipping, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_office_day"
+      ]
+    },
+    {
+      "id": "s13",
+      "prompt": "Close-up of a computer screen showing a platform warning dialog box with a red exclamation mark, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, a sharp warning chime, off-screen narrator voice saying \"一個月後，他的帳號被平台標記為異常行為。\", no music",
+      "duration": 4,
+      "dialog": "一個月後，他的帳號被平台標記為異常行為。",
+      "ref_ids": [
+        "ref_platform_warning",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s14",
+      "prompt": "Close-up of an official white envelope and a letter on a wooden table, the letterhead reading World Health Organization, the subject line reading 關於您的創作行為模式, warm yellow desk lamp light, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft paper rustling, off-screen narrator voice saying \"三個月後，他收到了一封來自世界衛生組織的信，標題是「關於您的創作行為模式」。\", no music",
+      "duration": 8,
+      "dialog": "三個月後，他收到了一封來自世界衛生組織的信，標題是「關於您的創作行為模式」。",
+      "ref_ids": [
+        "ref_who_letter",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s15",
+      "prompt": "Medium shot of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting at a desk, he puts the letter aside without opening it, and turns back to the projector, faded warm color grade with cold blue edge flicker, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft paper placed on wood, off-screen narrator voice saying \"他沒有回信。他只是繼續看。\", no music",
+      "duration": 3,
+      "dialog": "他沒有回信。他只是繼續看。",
+      "ref_ids": [
+        "ref_leo_young_office",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s16",
+      "prompt": "Wide shot of a wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, warm yellow desk lamp light, the camera slowly pulls back to reveal the full wall, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sticky_wall"
+      ]
+    },
+    {
+      "id": "s17",
+      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair in front of the projector, the cool blue-white screen glow on his face, the sticky note wall behind him, he watches intently, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"二十年後，他成了這個世界上唯一一個真正的影評人。\", no music",
+      "duration": 5,
+      "dialog": "二十年後，他成了這個世界上唯一一個真正的影評人。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "audio_narrator"
+      ]
+    },
+    {
+      "id": "s18",
+      "prompt": "Extreme wide shot of the old apartment building on the outskirts of the city at dusk, the single lit window on the top floor, the sticky note wall faintly visible through the window, orange-pink sky, no subtitles, no captions, Audio: continuous steady white-noise evening tone, distant city hum, no voices, no music",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_apartment_building"
+      ]
+    }
+  ]
+}

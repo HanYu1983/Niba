@@ -138,7 +138,7 @@
       "id": "s10",
       "prompt": "Close-up of a movie thumbnail on a screen, the view count below it reading zero, an anonymous author name, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
       "duration": 4,
-      "dialog": "",
+      "dialog": "(觀看數0)",
       "ref_ids": [
         "ref_screening_hall"
       ]
@@ -224,7 +224,7 @@
     {
       "id": "s19",
       "prompt": "Medium shot inside the small dim screening room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits in front of the projector, a long queue of people visible through the small window in the door, each holding a USB drive or a script, he leans forward and watches the screen intently, warm yellow desk lamp light, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"他把所有的時間，都花在看別人的。\", no music",
-      "duration": 4,
+      "duration": 3,
       "dialog": "他把所有的時間，都花在看別人的。",
       "ref_ids": [
         "ref_leo_screening",
