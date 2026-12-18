@@ -2,13 +2,15 @@
   "projectKey": "test_story10/deepseek_json_20261218_db22ca.json",
   "name": "孤島放映機 第三章：預約名單排到三年後",
   "description": "「李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。」\n\n助理小周站在門口，手裡拿著平板。李奧坐在椅子上，沒有抬頭。\n\n「三小時四十分鐘？她不知道我一天最多看十二小時嗎？」",
-  "updatedAt": "2026-12-18T05:29:14.304Z",
+  "updatedAt": "2026-12-18T08:00:39.659Z",
   "selectedRefs": {
     "audio_narrator": "t2v_1797503183166_00001_.wav"
   },
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [],
+  "flaggedShots": [
+    "s09"
+  ],
   "generation": {
     "width": 352,
     "height": 608,

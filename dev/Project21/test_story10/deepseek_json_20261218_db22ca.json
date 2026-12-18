@@ -59,35 +59,32 @@
       "id": "audio_zhang",
       "type": "audio",
       "prompt": "a woman in her fifties with a tired, earnest voice speaking in Mandarin, saying \"李奧先生，這部片是我花了四年拍的。我把我這輩子所有重要的事情都放進去了。\", about 8 seconds, close-mic recording, quiet room tone"
-    },
-    {
-      "id": "audio_narrator",
-      "type": "audio",
-      "prompt": "a calm, measured, documentary-style narrator voice speaking in Mandarin, saying \"李奧拿起硬碟，放進播放器。牆上的投影幕亮起來。\", about 7 seconds, clean studio recording, no music"
     }
   ],
   "shots": [
     {
       "id": "s01",
-      "prompt": "Medium shot at the doorway of a small dim room, the young man in his mid-twenties with short neat black hair in a plain gray shirt stands holding a tablet, dim warm yellow corridor light behind him, he speaks politely, no subtitles, no captions, Audio: continuous steady white-noise room tone, his polite voice saying \"李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。\", lips moving, no music",
+      "prompt": "Medium shot at the doorway of a small dim room, the young man in his mid-twenties with short neat black hair in a plain gray shirt stands holding a tablet, dim warm yellow corridor light behind him, he speaks politely, no subtitles, no captions, Audio: the faint hum of a projector in the background, his polite voice saying \"李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。\", lips moving, no music",
       "duration": 8,
       "dialog": "李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。",
       "ref_ids": [
-        "ref_zhou_doorway"
+        "ref_zhou_doorway",
+        "audio_zhou"
       ]
     },
     {
       "id": "s02",
-      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair facing the projector screen, he does not turn his head, the cool blue-white screen glow on his face, warm yellow desk lamp on the left, he speaks flatly, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, his flat voice saying \"三小時四十分鐘？她不知道我一天最多看十二小時嗎？\", lips moving, no music",
+      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair facing the projector screen, he does not turn his head, the cool blue-white screen glow on his face, warm yellow desk lamp on the left, he speaks flatly, no subtitles, no captions, Audio: the faint hum of a projector, his flat voice saying \"三小時四十分鐘？她不知道我一天最多看十二小時嗎？\", lips moving, no music",
       "duration": 5,
       "dialog": "三小時四十分鐘？她不知道我一天最多看十二小時嗎？",
       "ref_ids": [
-        "ref_leo_screening"
+        "ref_leo_screening",
+        "audio_leo"
       ]
     },
     {
       "id": "s03",
-      "prompt": "Close-up of the tablet screen held in the young man's hand, a reservation queue list with numbered entries and waiting times, one entry highlighted, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, his polite voice saying \"她知道。她說她願意等。\", lips not moving, off-screen voice, no music",
+      "prompt": "Close-up of the tablet screen held in the young man's hand, a reservation queue list with numbered entries and waiting times, one entry highlighted, interface text only, not a subtitle, no subtitles, no captions, Audio: the faint hum of a projector, his polite voice saying \"她知道。她說她願意等。\", lips not moving, off-screen voice, no music",
       "duration": 3,
       "dialog": "她知道。她說她願意等。",
       "ref_ids": [
@@ -98,8 +95,8 @@
     },
     {
       "id": "s04",
-      "prompt": "Close-up of the highlighted entry on the tablet screen, the waiting time reading two years and eight months, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, his polite voice saying \"她排了兩年八個月。\", lips not moving, off-screen voice, no music",
-      "duration": 2,
+      "prompt": "Close-up of the tablet screen held in the young man's hand, a reservation queue list with numbered entries and waiting times, one entry highlighted, the waiting time reading two years and eight months, the young man's thumb and the edge of his gray shirt sleeve visible at the bottom of the frame, interface text only, not a subtitle, no subtitles, no captions, Audio: the faint hum of a projector, the young man's polite voice saying \"她排了兩年八個月。\", lips not moving, off-screen voice, no music",
+      "duration": 1,
       "dialog": "她排了兩年八個月。",
       "ref_ids": [
         "ref_queue_interface",
@@ -109,7 +106,7 @@
     },
     {
       "id": "s05",
-      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, his face lit by the cool blue screen glow, he is silent for a moment, then raises one hand slightly in a small gesture, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, his face lit by the cool blue screen glow, he is silent for a moment, then raises one hand slightly in a small gesture, the wooden chair creaks as he shifts his weight, no subtitles, no captions, Audio: the faint hum of a projector, the soft creak of a wooden chair, a quiet exhale, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -118,17 +115,18 @@
     },
     {
       "id": "s06",
-      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks flatly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his flat voice saying \"讓她進來。\", lips moving, no music",
+      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks flatly, no subtitles, no captions, Audio: the faint hum of a projector, his flat voice saying \"讓她進來。\", lips moving, no music",
       "duration": 2,
       "dialog": "讓她進來。",
       "ref_ids": [
-        "ref_leo_screening"
+        "ref_leo_screening",
+        "audio_leo"
       ]
     },
     {
       "id": "s07",
-      "prompt": "Medium shot at the doorway, the woman in her fifties with shoulder-length dark hair, a neat dark coat and a silk scarf, deep dark circles under her eyes, holds a small external hard drive in both hands carefully, dim warm yellow corridor light behind her, no subtitles, no captions, Audio: continuous steady white-noise room tone, slow footsteps, no voices, no music",
-      "duration": 6,
+      "prompt": "Medium shot at the doorway, the woman in her fifties with shoulder-length dark hair, a neat dark coat and a silk scarf, deep dark circles under her eyes, holds a small external hard drive in both hands carefully, dim warm yellow corridor light behind her, no subtitles, no captions, Audio: slow footsteps on a wooden floor, the faint hum of a projector, no voices, no music",
+      "duration": 3,
       "dialog": "",
       "ref_ids": [
         "ref_zhang_doorway"
@@ -136,7 +134,7 @@
     },
     {
       "id": "s08",
-      "prompt": "Close-up of the woman's hands holding the small external hard drive carefully, like holding something fragile, dim warm yellow corridor light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, no voices, no music",
+      "prompt": "Close-up of the woman's hands holding the small external hard drive carefully, like holding something fragile, dim warm yellow corridor light, shallow depth of field, no subtitles, no captions, Audio: the faint hum of a projector, the soft friction of fingers on metal, no voices, no music",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -145,72 +143,89 @@
       ]
     },
     {
-      "id": "s09",
-      "prompt": "Medium shot of the woman in her fifties with shoulder-length dark hair, a neat dark coat and a silk scarf standing inside the small dim room, warm yellow desk lamp light, cool blue projector glow, she speaks earnestly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her earnest voice saying \"李奧先生，這部片是我花了四年拍的。我把我這輩子所有重要的事情都放進去了，我母親的葬禮、我女兒的婚禮、我離婚那天在計程車上哭的畫面——\", lips moving, no music",
-      "duration": 14,
-      "dialog": "李奧先生，這部片是我花了四年拍的。我把我這輩子所有重要的事情都放進去了，我母親的葬禮、我女兒的婚禮、我離婚那天在計程車上哭的畫面——",
+      "id": "s09a",
+      "prompt": "Medium shot of the woman in her fifties with shoulder-length dark hair, a neat dark coat and a silk scarf standing inside the small dim room, warm yellow desk lamp light, cool blue projector glow, she holds the hard drive against her chest, pauses, then speaks earnestly, no subtitles, no captions, Audio: the faint hum of a projector, her earnest voice saying \"李奧先生，這部片是我花了四年拍的。\", lips moving, no music",
+      "duration": 4,
+      "dialog": "李奧先生，這部片是我花了四年拍的。",
       "ref_ids": [
-        "ref_zhang_room"
+        "ref_zhang_room",
+        "audio_zhang"
+      ]
+    },
+    {
+      "id": "s09b",
+      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair and deep dark circles, warm yellow desk lamp light on her face, she looks down at the hard drive in her hands, takes a breath, then looks up and continues, no subtitles, no captions, Audio: the faint hum of a projector, her earnest voice saying \"我把我這輩子所有重要的事情都放進去了，我母親的葬禮、我女兒的婚禮、我離婚那天在計程車上哭的畫面——\", lips moving, no music",
+      "duration": 9,
+      "dialog": "我把我這輩子所有重要的事情都放進去了，我母親的葬禮、我女兒的婚禮、我離婚那天在計程車上哭的畫面——",
+      "ref_ids": [
+        "ref_zhang_room",
+        "audio_zhang"
       ]
     },
     {
       "id": "s10",
-      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he cuts in flatly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his flat voice saying \"我知道。每個人都這樣說。\", lips moving, no music",
+      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he cuts in flatly, no subtitles, no captions, Audio: the faint hum of a projector, his flat voice saying \"我知道。每個人都這樣說。\", lips moving, no music",
       "duration": 3,
       "dialog": "我知道。每個人都這樣說。",
       "ref_ids": [
-        "ref_leo_screening"
+        "ref_leo_screening",
+        "audio_leo"
       ]
     },
     {
       "id": "s11",
-      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair and deep dark circles, warm yellow desk lamp light on her face, she pauses, then continues, no subtitles, no captions, Audio: continuous steady white-noise room tone, her quiet voice saying \"我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——\", lips moving, no music",
+      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair and deep dark circles, warm yellow desk lamp light on her face, she pauses, then continues, no subtitles, no captions, Audio: the faint hum of a projector, her quiet voice saying \"我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——\", lips moving, no music",
       "duration": 13,
       "dialog": "我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——",
       "ref_ids": [
-        "ref_zhang_room"
+        "ref_zhang_room",
+        "audio_zhang"
       ]
     },
     {
       "id": "s12",
-      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks calmly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his calm voice saying \"我不收錢。我只收時間。妳的片三小時四十分鐘，對吧？\", lips moving, no music",
+      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks calmly, no subtitles, no captions, Audio: the faint hum of a projector, his calm voice saying \"我不收錢。我只收時間。妳的片三小時四十分鐘，對吧？\", lips moving, no music",
       "duration": 5,
       "dialog": "我不收錢。我只收時間。妳的片三小時四十分鐘，對吧？",
       "ref_ids": [
-        "ref_leo_screening"
+        "ref_leo_screening",
+        "audio_leo"
       ]
     },
     {
       "id": "s13",
-      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair, warm yellow desk lamp light on her face, she nods slightly, no subtitles, no captions, Audio: continuous steady white-noise room tone, her quiet voice saying \"對。\", lips moving, no music",
+      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair, warm yellow desk lamp light on her face, she nods slightly, no subtitles, no captions, Audio: the faint hum of a projector, her quiet voice saying \"對。\", lips moving, no music",
       "duration": 2,
       "dialog": "對。",
       "ref_ids": [
-        "ref_zhang_room"
+        "ref_zhang_room",
+        "audio_zhang"
       ]
     },
     {
       "id": "s14",
-      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks evenly, no subtitles, no captions, Audio: continuous steady white-noise room tone, his even voice saying \"那我就要花三小時四十分鐘看它。這就是代價。\", lips moving, no music",
+      "prompt": "Close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks evenly, no subtitles, no captions, Audio: the faint hum of a projector, his even voice saying \"那我就要花三小時四十分鐘看它。這就是代價。\", lips moving, no music",
       "duration": 5,
       "dialog": "那我就要花三小時四十分鐘看它。這就是代價。",
       "ref_ids": [
-        "ref_leo_screening"
+        "ref_leo_screening",
+        "audio_leo"
       ]
     },
     {
       "id": "s15",
-      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie points to a chair beside the wall, cool blue screen glow, warm yellow desk lamp light, no subtitles, no captions, Audio: continuous steady white-noise room tone, his even voice saying \"現在，妳可以走了。我看完會通知妳。\", lips moving, no music",
+      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie points to a chair beside the wall, cool blue screen glow, warm yellow desk lamp light, no subtitles, no captions, Audio: the faint hum of a projector, his even voice saying \"現在，妳可以走了。我看完會通知妳。\", lips moving, no music",
       "duration": 4,
       "dialog": "現在，妳可以走了。我看完會通知妳。",
       "ref_ids": [
         "ref_leo_screening",
-        "ref_apartment_room"
+        "ref_apartment_room",
+        "audio_leo"
       ]
     },
     {
       "id": "s16",
-      "prompt": "Medium shot of the woman in her fifties with shoulder-length dark hair in a neat dark coat placing the small external hard drive on the wooden table, then stepping back two paces and bowing deeply, warm yellow desk lamp light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the hard drive on wood, slow footsteps, no voices, no music",
+      "prompt": "Medium shot of the woman in her fifties with shoulder-length dark hair in a neat dark coat placing the small external hard drive on the wooden table, then stepping back two paces and bowing deeply, warm yellow desk lamp light, no subtitles, no captions, Audio: the soft click of the hard drive on wood, slow footsteps, a coat rustling, no voices, no music",
       "duration": 7,
       "dialog": "",
       "ref_ids": [
@@ -220,7 +235,7 @@
     },
     {
       "id": "s17",
-      "prompt": "Close-up of the wooden table, the small black external hard drive with a tiny blue indicator light, the woman's silhouette turning away in the background, warm yellow desk lamp light, no subtitles, no captions, Audio: continuous steady white-noise room tone, footsteps fading away, a door closing softly, no voices, no music",
+      "prompt": "Close-up of the wooden table, the small black external hard drive with a tiny blue indicator light, the woman's silhouette turning away in the background, warm yellow desk lamp light, no subtitles, no captions, Audio: footsteps fading away, a door closing softly, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -229,7 +244,7 @@
     },
     {
       "id": "s18",
-      "prompt": "Close-up of the thin man's hand picking up the hard drive from the table and inserting it into a projector slot, warm yellow desk lamp light, cool blue screen glow beginning to rise, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft click of the drive slot, the projector whirring to life, no voices, no music",
+      "prompt": "Close-up of the thin man's hand picking up the hard drive from the table and inserting it into a projector slot, warm yellow desk lamp light, cool blue screen glow beginning to rise, no subtitles, no captions, Audio: the soft click of the drive slot, the projector whirring to life, no voices, no music",
       "duration": 6,
       "dialog": "",
       "ref_ids": [
@@ -239,7 +254,7 @@
     },
     {
       "id": "s19",
-      "prompt": "Wide shot of the small dim room, the projector screen on the wall lights up with a movie frame, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair facing it, the sticky note wall behind him, warm yellow desk lamp light, cool blue screen glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, the projector hum, no voices, no music",
+      "prompt": "Wide shot of the small dim room, the projector screen on the wall lights up with a movie frame, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair facing it, the sticky note wall behind him, warm yellow desk lamp light, cool blue screen glow, no subtitles, no captions, Audio: the steady hum of a projector, no voices, no music",
       "duration": 6,
       "dialog": "",
       "ref_ids": [
@@ -250,7 +265,7 @@
     },
     {
       "id": "s20",
-      "prompt": "Close-up of the window in the small dim room, the light outside shifting from dusk to deep night in a time-lapse, the room growing darker except for the projector glow, no subtitles, no captions, Audio: continuous steady white-noise room tone, the projector hum, no voices, no music",
+      "prompt": "Close-up of the window in the small dim room, the light outside shifting from dusk to deep night in a time-lapse, the room growing darker except for the projector glow, no subtitles, no captions, Audio: the steady hum of a projector, distant city hum, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -259,7 +274,7 @@
     },
     {
       "id": "s21",
-      "prompt": "Close-up of the projector screen showing the final frame of a movie, then cutting to black, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie is visible only as a dark silhouette in front of the screen, no subtitles, no captions, Audio: continuous steady white-noise room tone, the projector clicking off, no voices, no music",
+      "prompt": "Close-up of the projector screen showing the final frame of a movie, then cutting to black, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie is visible only as a dark silhouette in front of the screen, no subtitles, no captions, Audio: the projector clicking off, the room falling silent, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -268,7 +283,7 @@
     },
     {
       "id": "s22",
-      "prompt": "Close-up of a hand writing the number three on a yellow sticky note with a pen, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, the scratch of a pen on paper, no voices, no music",
+      "prompt": "Close-up of a hand writing the number three on a yellow sticky note with a pen, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: the scratch of a pen on paper, no voices, no music",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -277,7 +292,7 @@
     },
     {
       "id": "s23",
-      "prompt": "Close-up of the hand placing the sticky note on the wall among hundreds of other sticky notes, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, the soft press of paper on paper, no voices, no music",
+      "prompt": "Close-up of the hand placing the sticky note on the wall among hundreds of other sticky notes, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: the soft press of paper on paper, no voices, no music",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
@@ -286,7 +301,7 @@
     },
     {
       "id": "s24",
-      "prompt": "Close-up of the small external hard drive being lowered into the slot of a small paper shredder, metal teeth visible inside the slot, warm yellow desk lamp light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the shredder motor starting, no voices, no music",
+      "prompt": "Close-up of the small external hard drive being lowered into the slot of a small paper shredder, metal teeth visible inside the slot, warm yellow desk lamp light, no subtitles, no captions, Audio: the shredder motor starting, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -296,7 +311,7 @@
     },
     {
       "id": "s25",
-      "prompt": "Extreme close-up of the shredder slot, the hard drive casing being crushed and torn into fragments, the metal teeth grinding, warm yellow desk lamp light, no subtitles, no captions, Audio: continuous steady white-noise room tone, a loud crunching and grinding sound like chewing bones, no voices, no music",
+      "prompt": "Extreme close-up of the shredder slot, the hard drive casing being crushed and torn into fragments, the metal teeth grinding, warm yellow desk lamp light, no subtitles, no captions, Audio: a loud crunching and grinding sound like chewing bones, no voices, no music",
       "duration": 5,
       "dialog": "",
       "ref_ids": [
@@ -305,7 +320,7 @@
     },
     {
       "id": "s26",
-      "prompt": "Close-up of fragments of the hard drive casing falling into a bin below the shredder, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: continuous steady white-noise room tone, the shredder motor winding down, small fragments clattering into the bin, no voices, no music",
+      "prompt": "Close-up of fragments of the hard drive casing falling into a bin below the shredder, warm yellow desk lamp light, shallow depth of field, no subtitles, no captions, Audio: the shredder motor winding down, small fragments clattering into the bin, no voices, no music",
       "duration": 4,
       "dialog": "",
       "ref_ids": [
