@@ -2,11 +2,16 @@
   "projectKey": "test_story10/deepseek_json_20261215_4d3587.json",
   "name": "孤島放映機 第五章：暗殺與保護",
   "description": "",
-  "updatedAt": "2026-12-17T15:18:30.334Z",
+  "updatedAt": "2026-12-18T10:22:52.585Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [],
+  "flaggedShots": [
+    "s12",
+    "s15",
+    "s17",
+    "s27"
+  ],
   "generation": {
     "width": 352,
     "height": 608,

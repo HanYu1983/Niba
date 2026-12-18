@@ -128,15 +128,15 @@ integrated_multimodal_description: [Shot 1] A warm, wood-toned Taiwanese coffee 
 
 [Shot 2] At 00:02.000, the camera cuts to a medium-wide shot tracking a young Taiwanese man named Tony, 28, with short black hair, dressed in a casual blazer, carrying a laptop, as he walks into the cafe and scans the room for a seat. His eyes land on Yuki, and his expression turns bright with surprise as he quickens his pace toward her table. The camera pans with Tony as he moves.
 
-[Shot 3] At 00:04.000, the camera cuts to a close-up of Yuki's face as she looks up at the approaching footsteps, widening her eyes slightly, then breaking into a bright, shy smile. She quickly sets aside her pen and stands to greet him. The camera pushes in slightly. Yuki says, "好巧！你怎麼會在這裡？"
+[Shot 3] At 00:04.000, the camera cuts to a close-up of Yuki's face as she looks up at the approaching footsteps, widening her eyes slightly, then breaking into a bright, shy smile. She quickly sets aside her pen and stands to greet him. The camera pushes in slightly. Yuki says, "<d>[中文] 好巧！你怎麼會在這裡？</d>"
 
-[Shot 4] At 00:06.000, the camera cuts to a medium close-up of the two seated across from each other. Tony shifts a little uncomfortably, tugging at his collar, then sets down his laptop and pulls out two bags of handmade cookies, placing them on the table with a hopeful look at Yuki. The camera rocks gently with a slight handheld sway. Tony says, "我剛好在附近開會……這是順路買給你的。"
+[Shot 4] At 00:06.000, the camera cuts to a medium close-up of the two seated across from each other. Tony shifts a little uncomfortably, tugging at his collar, then sets down his laptop and pulls out two bags of handmade cookies, placing them on the table with a hopeful look at Yuki. The camera rocks gently with a slight handheld sway. Tony says, "<d>[中文] 我剛好在附近開會……這是順路買給你的。</d>"
 
-[Shot 5] At 00:09.000, the camera cuts to an overhead close-up of the cookie packaging on the table, a handwritten card attached reading "今天辛苦了！". Yuki's hand enters frame to pick up the cookies, her fingertips trembling slightly. The camera stays static.
+[Shot 5] At 00:09.000, the camera cuts to an overhead close-up of the cookie packaging on the table, a handwritten card attached reading "<d>[中文] 今天辛苦了！</d>". Yuki's hand enters frame to pick up the cookies, her fingertips trembling slightly. The camera stays static.
 
-[Shot 6] At 00:11.000, the camera cuts to a fixed close-up of Yuki's face as she holds the cookies and card, gazing at Tony with deep, focused affection, corners of her mouth lifting uncontrollably. She nods softly, her eyes shimmering with emotion. Yuki says, "謝謝你……其實我今天真的很累。"
+[Shot 6] At 00:11.000, the camera cuts to a fixed close-up of Yuki's face as she holds the cookies and card, gazing at Tony with deep, focused affection, corners of her mouth lifting uncontrollably. She nods softly, her eyes shimmering with emotion. Yuki says, "<d>[中文] 謝謝你……其實我今天真的很累。</d>"
 
-[Shot 7] At 00:13.000, the camera cuts to a medium shot of both from a slightly wider view, as they smile at each other under golden sunlight that traces warm halos around their silhouettes. Tony reaches out and gently pats Yuki's head, the scene slowly fading out. The camera pulls back slowly. Tony says, "有我在，沒事的。"
+[Shot 7] At 00:13.000, the camera cuts to a medium shot of both from a slightly wider view, as they smile at each other under golden sunlight that traces warm halos around their silhouettes. Tony reaches out and gently pats Yuki's head, the scene slowly fading out. The camera pulls back slowly. Tony says, "<d>[中文] 有我在，沒事的。</d>"
 
 overall_soundscape: Soft cafe ambience with distant chatter and the low hum of an espresso machine, spoon clinks on ceramic cups, approaching footsteps on the wooden floor, a laptop thumping gently onto the table, the crinkle of cookie packaging and rustle of a paper card, a soft exhale from Yuki, and gentle breathing from both.
 

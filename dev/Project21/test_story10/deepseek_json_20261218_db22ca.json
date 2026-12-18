@@ -65,7 +65,7 @@
     {
       "id": "s01",
       "prompt": "Medium shot at the doorway of a small dim room, the young man in his mid-twenties with short neat black hair in a plain gray shirt stands holding a tablet, dim warm yellow corridor light behind him, he speaks politely, no subtitles, no captions, Audio: the faint hum of a projector in the background, his polite voice saying \"李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。\", lips moving, no music",
-      "duration": 7,
+      "duration": 8,
       "dialog": "李奧先生，下一位是張女士，她想請您看她拍的《量子離別》，片長三小時四十分鐘。",
       "ref_ids": [
         "ref_zhou_doorway",
