@@ -174,7 +174,7 @@
     },
     {
       "id": "s11",
-      "prompt": "Close-up of the woman in her fifties with shoulder-length dark hair and deep dark circles, warm yellow desk lamp light on her face, she pauses, then continues, no subtitles, no captions, Audio: the faint hum of a projector, her quiet voice saying \"我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——\", lips moving, no music",
+      "prompt": "Close-up of the woman from the reference image, keeping the exact same outfit and hairstyle from the reference image (wearing her tailored dark blazer and inner blouse), warm yellow desk lamp light on her face, she pauses, then continues speaking quietly with lips moving, no subtitles, no captions, Audio: the faint hum of a projector, her quiet voice saying \"我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——\", no music.",
       "duration": 13,
       "dialog": "我知道您一天只能看十二小時，我知道我排了很久，我只是想拜託您，如果您覺得不好看，至少告訴我哪裡不好。我願意付錢，任何價錢——",
       "ref_ids": [

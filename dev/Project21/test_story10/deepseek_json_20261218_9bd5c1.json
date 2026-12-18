@@ -1,0 +1,211 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting on a wooden chair in a small dim room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a wall covered with sticky notes behind him, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "ref_leo_doorway",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing at the doorway of a small apartment, dim warm yellow corridor light behind him, 16:9"
+    },
+    {
+      "id": "ref_candidate_office",
+      "type": "character_with_env",
+      "prompt": "a man in his fifties with neatly combed gray hair, wearing a navy suit and a red tie, standing in a campaign office with campaign posters on the wall, cold white fluorescent light, 16:9"
+    },
+    {
+      "id": "ref_candidate_phone",
+      "type": "character_with_env",
+      "prompt": "a man in his fifties with neatly combed gray hair, wearing a navy suit and a red tie, holding a phone to his ear in a campaign office, cold white fluorescent light, 16:9"
+    },
+    {
+      "id": "ref_apartment_room",
+      "type": "env",
+      "prompt": "a small sparsely furnished room on the top floor of an old apartment building, only a wooden chair, a projector on a small table, and a wall covered with hundreds of sticky notes, warm yellow desk lamp light, cool blue projector glow, 16:9"
+    },
+    {
+      "id": "ref_sticky_wall",
+      "type": "env",
+      "prompt": "a close-up of a wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, warm yellow desk lamp light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_queue_interface",
+      "type": "env",
+      "prompt": "a close-up of a tablet screen showing a reservation queue list, numbered entries with waiting times, the top entry reading three years, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_score_interface",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a rating interface, a large handwritten-style number eight glowing on a dark background, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_fake_screenshot",
+      "type": "env",
+      "prompt": "a close-up of a phone screen showing a shared screenshot of a rating record with the number nine, a magnifying glass overlay revealing pixel errors and mismatched font, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_cash_box",
+      "type": "env",
+      "prompt": "a close-up of an open cardboard box filled with stacks of cash on an apartment doorstep, a handwritten note on top, dim warm yellow corridor light, 16:9"
+    },
+    {
+      "id": "ref_blacklist_interface",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a reservation interface with a red access denied mark and a blacklist notice, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_campaign_team",
+      "type": "env",
+      "prompt": "a close-up of several computer screens in a campaign office, a reservation queue interface with a queue number jumping forward rapidly, multiple hands typing, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_campaign_video",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a campaign video, diverse people shaking hands and a glowing globe graphic, the progress bar reading seven minutes, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_news_headline",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a news headline reading 退出競選, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"我不會給沒有觀眾的電影打分數。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_candidate",
+      "type": "audio",
+      "prompt": "a man in his fifties with a polished, practiced political voice speaking in Mandarin, saying \"李奧先生，您覺得怎麼樣？\", about 5 seconds, close-mic recording, quiet room tone"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "integrated_multimodal_description: [Shot 1] A dim apartment room, warm yellow desk lamp light on the left, cool blue projector glow on the right, a close-up of a tablet screen showing a reservation queue list, the top entry reading three years, interface text only, not a subtitle. The camera stays static. [Shot 2] At 00:03.000, the camera cuts to a wide shot of a dense crowd standing in a narrow corridor, each person holding a USB drive or a script, dim warm corridor light, the queue stretching far into the distance. The camera slowly pulls back. overall_soundscape: The faint hum of a projector, distant shuffling of feet, soft rustle of paper and plastic cases, a low murmur of a waiting crowd. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_queue_interface",
+        "ref_apartment_room"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a screen showing a rating interface, a large handwritten-style number eight glowing on a dark background. [Shot 2] At 00:03.000, the camera cuts to a screen showing the same eight-score entry highlighted, a label appearing beside it reading 大師, then a United Nations cultural heritage database interface opening with the film thumbnail being archived. [Shot 3] At 00:06.000, the camera cuts to a different screen showing a rating of five, the thumbnail turning gray and scrolling past, disappearing into a stream of ignored thumbnails. The camera stays static throughout. overall_soundscape: The faint hum of a projector, a soft digital chime as the archive entry opens, a low dull click as the grayed thumbnail scrolls away. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_score_interface"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a phone screen showing a shared screenshot of a rating record with the number nine, the screenshot spreading across multiple phones in a crowd, thumbs forwarding it rapidly. A bold graphic text card pops up over the screenshot reading 9分!?屁啦, interface text only, not a subtitle, slightly tilted and pulsing with a glitch effect. [Shot 2] At 00:04.000, the camera cuts to a magnifying glass overlay on the screenshot, revealing pixel errors and mismatched font, a red mark appearing over the fake record, the same text card 9分!?屁啦 shrinking and glitching away. [Shot 3] At 00:07.000, the camera cuts to a wide shot of a person standing alone in a crowd, heads turning away, the phone screen dimming in their hand. The camera stays static. overall_soundscape: Rapid soft tapping of thumbs on phone screens, a digital notification chime repeated, a low murmur of a crowd, then a sharp click as the screen dims. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_fake_screenshot"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a projector in the dim apartment room, a thin red light blinking on its side, a stream of code scrolling across a small connected screen, the projector lens flickering. [Shot 2] At 00:03.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, his eyes narrowing as he notices the flicker. [Shot 3] At 00:06.000, the camera cuts to a close-up of a screen showing a reservation interface with a red access denied mark and a blacklist notice, a bold red graphic text card stamps down over the screen reading 黑名單, interface text only, not a subtitle, with a heavy thud effect. The camera stays static. overall_soundscape: The faint hum of a projector, a soft irregular electronic crackle, a sharp click as the access denied mark appears, a heavy stamp thud as the text card lands. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_blacklist_interface",
+        "ref_apartment_room"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of an open cardboard box filled with stacks of cash on an apartment doorstep, a handwritten note on top reading 不用看完，看一眼就好, dim warm yellow corridor light. [Shot 2] At 00:04.000, the camera cuts to the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie at the doorway, looking down at the box, his face calm. [Shot 3] At 00:07.000, the camera cuts to the same box being pushed back out the door, the note now with one added handwritten line reading 看一眼，跟看完，是兩件事。我只看完。 The camera stays static. overall_soundscape: The soft rustle of a cardboard box, a pen scratching on paper, the box sliding across a doorstep, no voices. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_cash_box",
+        "ref_leo_doorway"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a screen showing a campaign video, diverse people shaking hands and a glowing globe graphic, the progress bar reading seven minutes. [Shot 2] At 00:03.000, the camera cuts to several computer screens in a campaign office, a reservation queue interface with a queue number jumping forward rapidly, multiple hands typing. [Shot 3] At 00:06.000, the camera cuts to a medium shot of a man in his fifties with neatly combed gray hair in a navy suit and red tie standing in a campaign office, campaign posters on the wall, cold white fluorescent light, looking satisfied. The camera stays static. overall_soundscape: The soft hum of computer fans, rapid typing on multiple keyboards, a digital queue tick sound, a low satisfied exhale. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_campaign_video",
+        "ref_campaign_team",
+        "ref_candidate_office"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the man in his fifties with neatly combed gray hair in a navy suit and red tie holding a phone to his ear in a campaign office, cold white fluorescent light, he speaks with a polished tone. The camera stays static. He says, \"李奧先生，您覺得怎麼樣？\" overall_soundscape: The soft hum of an office, a faint phone line hiss, a chair creaking slightly. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "李奧先生，您覺得怎麼樣？",
+      "ref_ids": [
+        "ref_candidate_phone",
+        "audio_candidate"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, warm yellow desk lamp on the left, he speaks flatly. [Shot 2] At 00:04.000, the camera cuts to a close-up of a hand writing the number two on a yellow sticky note, warm yellow desk lamp light, shallow depth of field. The camera stays static throughout. He says, \"兩分。\" overall_soundscape: The faint hum of a projector, the scratch of a pen on paper, a quiet exhale. non_diegetic_music: N/A",
+      "duration": 3,
+      "dialog": "兩分。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_sticky_wall",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the man in his fifties with neatly combed gray hair in a navy suit and red tie holding a phone to his ear, his expression stiffening, cold white fluorescent light. He says, \"兩分？可是我的幕僚都說這部片很感人——\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks calmly. He says, \"你的幕僚看了嗎？\" The camera stays static throughout. overall_soundscape: The soft hum of an office, a faint phone line hiss, a brief silence, the faint hum of a projector. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "兩分？可是我的幕僚都說這部片很感人—— 你的幕僚看了嗎？",
+      "ref_ids": [
+        "ref_candidate_phone",
+        "ref_leo_screening",
+        "audio_candidate",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the man in his fifties with neatly combed gray hair holding a phone to his ear, his mouth slightly open, then closing, no sound coming out, cold white fluorescent light. [Shot 2] At 00:03.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks evenly. He says, \"<d>[中文] 你的幕僚沒看，你自己也沒看。你們只是拍了。</d>\" [Shot 3] At 00:07.000, the camera cuts to a wide shot of an empty movie theater screening hall, rows of dark seats, only one seat lit by a faint screen glow, the campaign video playing on the large screen with no audience. The camera stays static throughout. overall_soundscape: A faint phone line hiss, a brief heavy silence, the low hum of a projector in an empty hall. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "你的幕僚沒看，你自己也沒看。你們只是拍了。",
+      "ref_ids": [
+        "ref_candidate_phone",
+        "ref_leo_screening",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he speaks slowly. He says, \"<d>[中文] 這部片沒有觀眾，它只是一段被生成出來的影像。我不會給沒有觀眾的電影打分數。</d>\" [Shot 2] At 00:08.000, the camera cuts to a close-up of the man in his fifties holding a phone to his ear, his expression hardening, then the phone being lowered and the call ending with a soft click. The camera stays static throughout. overall_soundscape: The faint hum of a projector, a quiet steady voice, the soft click of a call ending, a chair creaking. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "這部片沒有觀眾，它只是一段被生成出來的影像。我不會給沒有觀眾的電影打分數。",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_candidate_phone",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a screen showing a news headline reading 退出競選, interface text only, not a subtitle, cold white screen light. [Shot 2] At 00:03.000, the camera cuts to a wide shot of the campaign office, the posters on the wall being taken down, staff members standing around, cold white fluorescent light. The camera stays static throughout. overall_soundscape: A soft digital news chime, the rustle of paper posters being pulled down, quiet footsteps, a low murmur of staff. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_news_headline",
+        "ref_candidate_office"
+      ]
+    }
+  ]
+}
