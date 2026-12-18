@@ -133,7 +133,7 @@
     },
     {
       "id": "s08",
-      "prompt": "Close-up of a younger thin man in his early twenties with messy short black hair and no glasses holding a phone, his thumb scrolling through a feed entirely filled with his own generated works, each thumbnail showing the same style, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft scrolling sounds, off-screen narrator voice saying \"某天他忽然發現，自己已經連續三個月沒有看完任何一部別人拍的東西。\", no music",
+      "prompt": "Over-the-shoulder close-up of a glowing phone screen held in a hand, the feed on screen is filled entirely with generated movie thumbnails, every thumbnail showing the same visual style and the same young man's face repeated, the author name under every thumbnail is identical, the thumb slowly scrolls down, the thumbnails keep repeating the same pattern, the younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt is visible only as an out-of-focus shoulder and the side of his head at the edge of the frame, his face not visible, faded warm color grade with cold blue edge flicker, interface text only, not a subtitle, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft scrolling sounds, off-screen narrator voice saying \"某天他忽然發現，自己已經連續三個月沒有看完任何一部別人拍的東西。\", no music",
       "duration": 7,
       "dialog": "某天他忽然發現，自己已經連續三個月沒有看完任何一部別人拍的東西。",
       "ref_ids": [
@@ -202,10 +202,11 @@
     },
     {
       "id": "s15",
-      "prompt": "Medium shot of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting at a desk, he puts the letter aside without opening it, and turns back to the projector, faded warm color grade with cold blue edge flicker, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft paper placed on wood, off-screen narrator voice saying \"他沒有回信。他只是繼續看。\", no music",
+      "prompt": "Close-up of a hand placing an unopened official white envelope on a wooden table, then the hand withdraws, the camera stays on the envelope, the letterhead partially visible reading World Health Organization, warm yellow desk lamp light, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie is seen only as an out-of-focus shoulder at the edge of the frame, his face not visible, faded warm color grade with cold blue edge flicker, no subtitles, no captions, Audio: continuous steady white-noise room tone, soft paper placed on wood, off-screen narrator voice saying \"他沒有回信。他只是繼續看。\", no music",
       "duration": 3,
       "dialog": "他沒有回信。他只是繼續看。",
       "ref_ids": [
+        "ref_who_letter",
         "ref_leo_young_office",
         "audio_narrator"
       ]
@@ -221,11 +222,12 @@
     },
     {
       "id": "s17",
-      "prompt": "Medium shot inside the small dim room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie sits on the wooden chair in front of the projector, the cool blue-white screen glow on his face, the sticky note wall behind him, he watches intently, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"二十年後，他成了這個世界上唯一一個真正的影評人。\", no music",
+      "prompt": "Wide shot from behind the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, sitting on the wooden chair facing the projector screen, his back to the camera, the cool blue-white screen glow on the back of his head and shoulders, the sticky note wall behind him, the camera slowly pushes in on the screen, his face not visible, no subtitles, no captions, Audio: continuous steady white-noise room tone, the faint hum of a projector, off-screen narrator voice saying \"二十年後，他成了這個世界上唯一一個真正的影評人。\", no music",
       "duration": 5,
       "dialog": "二十年後，他成了這個世界上唯一一個真正的影評人。",
       "ref_ids": [
         "ref_leo_screening",
+        "ref_sticky_wall",
         "audio_narrator"
       ]
     },

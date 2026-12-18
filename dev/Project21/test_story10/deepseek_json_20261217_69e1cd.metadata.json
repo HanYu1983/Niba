@@ -1,12 +1,14 @@
 {
   "projectKey": "test_story10/deepseek_json_20261217_69e1cd.json",
-  "name": "",
-  "description": "",
-  "updatedAt": "2026-12-17T19:52:25.546Z",
+  "name": "孤島放映機 第二章：最後一位觀眾",
+  "description": "李奧住在城郊一棟老舊公寓的頂樓，房間裡只有三樣東西：一張椅子、一台播放器、和一面牆。\n\n那面牆上貼滿了便利貼。每一張便利貼代表一部他「看過」的電影——不是那種隨手滑過的看，是從頭到尾、一個鏡頭都不跳過的看。他會在每張便利貼上寫下一個數字：他給這部片的評分，從零到十。",
+  "updatedAt": "2026-12-18T05:10:56.680Z",
   "selectedRefs": {
     "audio_narrator": "t2v_1797503183166_00001_.wav"
   },
-  "selectedVideos": {},
+  "selectedVideos": {
+    "s17": "_s17_00008_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
@@ -17,10 +19,10 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "title": "孤島放映機 第二章：最後一位觀眾",
+    "description": "李奧住在城郊一棟老舊公寓的頂樓，房間裡只有三樣東西：一張椅子、一台播放器、和一面牆。\n\n那面牆上貼滿了便利貼。每一張便利貼代表一部他「看過」的電影——不是那種隨手滑過的看，是從頭到尾、一個鏡頭都不跳過的看。他會在每張便利貼上寫下一個數字：他給這部片的評分，從零到十。",
+    "playlist": "孤島放映機",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",
