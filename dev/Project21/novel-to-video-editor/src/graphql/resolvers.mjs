@@ -49,9 +49,11 @@ import {
 import {
   copyProjectJson,
   createEmptyProject,
+  readItemRawJson,
   readRawJson,
   updateReference as writeReference,
   updateShot as writeShot,
+  writeItemRawJson,
   writeRawJson,
 } from '../projectEditor.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
@@ -256,6 +258,16 @@ export function createResolvers(config, videoJobs = null) {
         try {
           const project = await loadProject(config, key);
           return await readRawJson(project);
+        } catch (error) {
+          if (error instanceof ProjectNotFoundError) return null;
+          throw error;
+        }
+      }),
+
+      itemRawJson: safe(async (_parent, { projectKey, kind, id }) => {
+        try {
+          const project = await loadProject(config, projectKey);
+          return await readItemRawJson(project, kind, id);
         } catch (error) {
           if (error instanceof ProjectNotFoundError) return null;
           throw error;
@@ -578,6 +590,25 @@ export function createResolvers(config, videoJobs = null) {
         return {
           success: true,
           projectKey: project.key,
+          message: parts.join('，'),
+          byteSize: result.byteSize,
+          refCount: result.refCount,
+          shotCount: result.shotCount,
+          warnings: result.warnings,
+        };
+      }),
+
+      updateItemRawJson: safe(async (_parent, { projectKey, kind, id, content }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await writeItemRawJson(project, kind, id, content);
+        const label = result.kind === 'ref' ? '參考' : '分鏡';
+        const parts = [`已更新${label} ${id} 的 RAW JSON（${result.refCount} 參考、${result.shotCount} 分鏡）`];
+        if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+        return {
+          success: true,
+          projectKey: project.key,
+          kind: result.kind,
+          targetId: id,
           message: parts.join('，'),
           byteSize: result.byteSize,
           refCount: result.refCount,

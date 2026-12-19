@@ -121,6 +121,103 @@ export async function writeRawJson(project, content) {
   };
 }
 
+/* ---------- 單一項目（reference / shot）的 raw JSON ---------- */
+
+const ITEM_KINDS = {
+  ref: { array: 'references', label: 'reference' },
+  shot: { array: 'shots', label: 'shot' },
+};
+
+/** 接受 ref / reference / references / shot / shots，回傳統一 kind 與對應陣列名稱。 */
+function resolveItemKind(kind) {
+  const key = typeof kind === 'string' ? kind.trim().toLowerCase() : '';
+  const normalized = key === 'reference' || key === 'references'
+    ? 'ref'
+    : key === 'shots'
+      ? 'shot'
+      : key;
+  const spec = ITEM_KINDS[normalized];
+  if (!spec) throw new Error(`不支援的項目類型：${kind}（只接受 ref 或 shot）`);
+  return { kind: normalized, ...spec };
+}
+
+/**
+ * 讀取單一 reference / shot 在劇本檔內的原始物件（2 空白縮排）。
+ * 只讀「原始檔案」的該筆物件，不經 scanner 正規化，未知欄位原樣呈現。
+ */
+export async function readItemRawJson(project, kind, id) {
+  const spec = resolveItemKind(kind);
+  const raw = await readRaw(project);
+  const list = requireArray(raw, spec.array, project);
+  const item = findItem(list, id, spec.label, project);
+  const content = JSON.stringify(item, null, 2);
+  let stat;
+  try {
+    stat = await fs.stat(project.filePath);
+  } catch (error) {
+    throw new Error(`無法讀取劇本 ${project.fileName}：${error.message}`);
+  }
+  return {
+    projectKey: project.key,
+    kind: spec.kind,
+    targetId: id,
+    byteSize: Buffer.byteLength(content, 'utf8'),
+    updatedAt: stat.mtime.toISOString(),
+    content,
+  };
+}
+
+/**
+ * 以單一 reference / shot 的 raw JSON 覆蓋該項目。
+ *
+ * - 只替換目標項目，其他項目與頂層未知欄位（meta、refs、render…）原樣保留。
+ * - id 不可修改：metadata 的選用紀錄、refs/<refId>/ 目錄與 shot.ref_ids 都以 id 為鍵，
+ *   要改名請改用整份 Raw JSON 編輯器。
+ * - 寫入前用 normalizeProjectData 驗證整份劇本，格式不符一律拒絕。
+ */
+export async function writeItemRawJson(project, kind, id, content) {
+  const spec = resolveItemKind(kind);
+  if (typeof content !== 'string') throw new Error('content 必須是字串');
+  if (content.trim() === '') throw new Error('內容是空的，已取消儲存');
+
+  let item;
+  try {
+    item = JSON.parse(content);
+  } catch (error) {
+    throw new Error(`JSON 解析失敗：${error.message}`);
+  }
+  if (!item || typeof item !== 'object' || Array.isArray(item)) {
+    throw new Error(`${spec.label} 的 RAW JSON 最外層必須是 JSON 物件`);
+  }
+  if (typeof item.id !== 'string' || item.id.trim() === '') {
+    throw new Error(`${spec.label}.id 必須是非空字串`);
+  }
+  if (item.id !== id) {
+    throw new Error(`不可修改 id（目前 ${id}，收到 ${item.id}）；要改名請使用整份 Raw JSON 編輯器`);
+  }
+
+  const raw = await readRaw(project);
+  const list = requireArray(raw, spec.array, project);
+  const index = list.findIndex((entry) => entry && entry.id === id);
+  if (index === -1) throw new Error(`劇本 ${project.key} 沒有 ${spec.label}：${id}`);
+  list[index] = item;
+
+  // 整份驗證：duration 非整數、prompt 非字串、id 重複、ref_ids 非陣列等都會在這裡被擋下。
+  const normalized = normalizeProjectData(raw, project.fileName);
+  const text = `${JSON.stringify(raw, null, 2)}\n`;
+  await writeFileAtomic(project.filePath, text);
+  invalidateProjectCache(project.filePath);
+
+  return {
+    kind: spec.kind,
+    targetId: id,
+    byteSize: Buffer.byteLength(text, 'utf8'),
+    refCount: normalized.data.references.length,
+    shotCount: normalized.data.shots.length,
+    warnings: normalized.warnings,
+  };
+}
+
 /** 修改某個 reference 的 prompt。 */
 export async function updateReference(project, refId, { prompt } = {}) {
   const nextPrompt = normalizePrompt(prompt);

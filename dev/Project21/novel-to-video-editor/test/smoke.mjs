@@ -711,6 +711,116 @@ async function main() {
     assert(missingRaw === null, '不存在的專案 raw 查詢應回 null');
     checks.push('projectRawJson / updateRawJson 整份覆蓋與驗證');
 
+    // 12f-1. itemRawJson / updateItemRawJson 單一參考／分鏡 raw 編輯
+    const Q_ITEM_RAW = `query($k: ID!, $kind: String!, $id: ID!) {
+      itemRawJson(projectKey: $k, kind: $kind, id: $id) { projectKey kind targetId byteSize updatedAt content }
+    }`;
+    const M_ITEM_RAW = `mutation($k: ID!, $kind: String!, $id: ID!, $c: String!) {
+      updateItemRawJson(projectKey: $k, kind: $kind, id: $id, content: $c) {
+        success projectKey kind targetId message byteSize refCount shotCount warnings
+      }
+    }`;
+
+    const refItemRaw = (await queryOk(Q_ITEM_RAW, { k: 'demo/story.json', kind: 'ref', id: 'ref_hero' })).itemRawJson;
+    assert(
+      refItemRaw.kind === 'ref' && refItemRaw.targetId === 'ref_hero' && refItemRaw.byteSize > 0 && refItemRaw.updatedAt,
+      `itemRawJson 應回傳項目資訊，實際：${JSON.stringify(refItemRaw)}`,
+    );
+    const refItem = JSON.parse(refItemRaw.content);
+    assert(
+      refItem.id === 'ref_hero' && refItem.type === 'character' && refItem.prompt === 'a rewritten hero prompt',
+      `itemRawJson 應回傳該參考目前內容，實際：${refItemRaw.content}`,
+    );
+
+    const shotItemRaw = (await queryOk(Q_ITEM_RAW, { k: 'demo/story.json', kind: 'shot', id: 'shot_02' })).itemRawJson;
+    const shotItem = JSON.parse(shotItemRaw.content);
+    assert(
+      shotItemRaw.kind === 'shot' && shotItem.id === 'shot_02' && shotItem.duration === 4
+      && shotItem.prompt === 'a rewritten shot prompt' && shotItem.ref_ids.length === 2,
+      `itemRawJson 應回傳 shot 目前欄位，實際：${shotItemRaw.content}`,
+    );
+
+    refItem.prompt = 'edited through item raw';
+    refItem.extra_flag = true;
+    const savedRef = (await queryOk(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'ref_hero', c: JSON.stringify(refItem, null, 4),
+    })).updateItemRawJson;
+    assert(
+      savedRef.success && savedRef.kind === 'ref' && savedRef.targetId === 'ref_hero'
+      && savedRef.refCount === 2 && savedRef.shotCount === 3 && savedRef.byteSize > 0,
+      `updateItemRawJson ref 應成功並回傳統計，實際：${JSON.stringify(savedRef)}`,
+    );
+
+    shotItem.dialog = '改寫後的台詞';
+    shotItem.duration = 3;
+    const savedShotItem = (await queryOk(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'shot', id: 'shot_02', c: JSON.stringify(shotItem, null, 4),
+    })).updateItemRawJson;
+    assert(savedShotItem.success && savedShotItem.kind === 'shot', `updateItemRawJson shot 應成功，實際：${JSON.stringify(savedShotItem)}`);
+
+    const afterItemEdit = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(
+      afterItemEdit.references[0].prompt === 'edited through item raw' && afterItemEdit.references[0].extra_flag === true,
+      '單一參考 raw 編輯應寫回並保留自訂欄位',
+    );
+    assert(
+      afterItemEdit.references[1].prompt === STORY.references[1].prompt,
+      '編輯 ref_hero 不應改動其他參考',
+    );
+    assert(
+      afterItemEdit.shots[1].dialog === '改寫後的台詞' && afterItemEdit.shots[1].duration === 3,
+      '單一 shot raw 編輯應寫回 dialog / duration',
+    );
+    assert(
+      afterItemEdit.shots[0].prompt === STORY.shots[0].prompt && afterItemEdit.shots[2].prompt === 'raw overwritten',
+      '編輯 shot_02 不應改動其他分鏡',
+    );
+    assert(
+      afterItemEdit.meta?.note === 'keep_me' && afterItemEdit.meta?.rawEdited === true,
+      '單一項目 raw 編輯應保留頂層自訂欄位',
+    );
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(
+      detail.data.references.find((ref) => ref.id === 'ref_hero').prompt === 'edited through item raw'
+      && detail.data.shots.find((shot) => shot.id === 'shot_02').dialog === '改寫後的台詞',
+      '專案查詢應立即反映 item raw 修改（快取需失效）',
+    );
+
+    const itemIdChanged = await mutationError(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'ref_hero', c: JSON.stringify({ ...refItem, id: 'ref_other' }),
+    });
+    assert(itemIdChanged.includes('不可修改 id'), `修改 id 應被拒絕，實際：${itemIdChanged}`);
+    const itemBadJson = await mutationError(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'ref_hero', c: '{ not json',
+    });
+    assert(itemBadJson.includes('JSON 解析失敗'), `非法 JSON 應被拒絕，實際：${itemBadJson}`);
+    const itemBadShape = await mutationError(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'shot', id: 'shot_02', c: JSON.stringify({ ...shotItem, duration: -1 }),
+    });
+    assert(itemBadShape.includes('duration'), `非法 duration 應被拒絕，實際：${itemBadShape}`);
+    const itemMissing = await mutationError(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'no_such_ref', c: JSON.stringify({ id: 'no_such_ref', prompt: 'x' }),
+    });
+    assert(itemMissing.includes('沒有 reference'), `不存在的 ref 應被拒絕，實際：${itemMissing}`);
+    const itemBadKind = await mutationError(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'video', id: 'shot_02', c: '{}',
+    });
+    assert(itemBadKind.includes('不支援'), `不支援的 kind 應被拒絕，實際：${itemBadKind}`);
+    const itemStill = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(
+      itemStill.references[0].prompt === 'edited through item raw' && itemStill.shots[1].duration === 3,
+      'item raw 驗證失敗不應改動劇本檔',
+    );
+    const missingItemRaw = (await queryOk(Q_ITEM_RAW, {
+      k: 'demo/nope.json', kind: 'ref', id: 'ref_hero',
+    })).itemRawJson;
+    assert(missingItemRaw === null, '不存在的專案 itemRaw 查詢應回 null');
+    const missingItemQuery = await mutationError(Q_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'no_such_ref',
+    });
+    assert(missingItemQuery.includes('沒有 reference'), `查詢不存在的項目應報錯，實際：${missingItemQuery}`);
+    checks.push('itemRawJson / updateItemRawJson 單一項目 raw 編輯與驗證');
+
     // 12f-2. 新增專案 + 專案連結（A → B）與同步提示詞
     const newProjectDir = instance.config.newProjectDir;
     assert(newProjectDir === 'default_story', `新專案預設資料夾應為 default_story，實際：${newProjectDir}`);

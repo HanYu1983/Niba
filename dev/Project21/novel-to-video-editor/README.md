@@ -409,6 +409,16 @@ UI 流程：
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
 - 對應 UI：每張參考圖／分鏡卡片標題右側的「編輯」，展開後可改 prompt（分鏡另有 duration）並儲存。
 
+### 編輯單一參考／分鏡的 Raw JSON
+
+每張參考（含 audio 參考）與分鏡卡片標題右側都有一顆「RAW」按鈕，會開啟該項目的原始 JSON 彈窗：
+
+- 讀取的是磁碟上劇本檔內**該筆物件的原樣內容**（2 空白縮排），不經 scanner 正規化，因此 `refs`、`render` 等自訂欄位都看得到、改得到。
+- 「儲存」呼叫 `updateItemRawJson`：只替換目標項目，其他參考／分鏡與頂層未知欄位（`meta` 等）原樣保留；寫回維持 2 空白縮排＋結尾換行並清除解析快取。
+- **`id` 不可修改**：metadata 的選用紀錄、`refs/<refId>/` 目錄與 `shot.ref_ids` 都以 id 為鍵；要改 id 請用整份「Raw JSON」分頁。
+- 寫入前會驗證 JSON 語法與整份劇本格式（`duration` 為 >= 0 整數、`prompt` 為字串、`ref_ids` 為陣列、id 不重複…），失敗時不改動原檔。
+- 編輯時即時檢查 JSON 有效性與 `id`／`duration` 等基本欄位，錯誤時儲存按鈕停用；有未儲存修改時切換／關閉／按 `Esc` 會先確認。
+
 ### 批次生成全部參考圖／分鏡
 
 UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
@@ -499,6 +509,13 @@ query {
     key fileName byteSize updatedAt content
   }
 }
+
+# 讀取單一 reference / shot 的原始 JSON 物件（kind 為 ref 或 shot）
+query {
+  itemRawJson(projectKey: "test_story5/story.json", kind: "ref", id: "ref_xin_er") {
+    projectKey kind targetId byteSize updatedAt content
+  }
+}
 ```
 
 ```graphql
@@ -511,7 +528,7 @@ query {
 }
 ```
 
-`project(key)` / `projectRawJson(key)` 找不到專案時回傳 `null`。
+`project(key)` / `projectRawJson(key)` / `itemRawJson(projectKey)` 找不到專案時回傳 `null`。
 
 ### Mutation
 
@@ -685,6 +702,16 @@ mutation UpdateRawJson($content: String!) {
   updateRawJson(projectKey: "test_story5/story.json", content: $content) {
     success message byteSize refCount shotCount warnings
   }
+}
+
+# 以單一 reference / shot 的 raw JSON 覆蓋該項目（kind 為 ref 或 shot；id 不可修改）
+mutation UpdateItemRawJson($content: String!) {
+  updateItemRawJson(
+    projectKey: "test_story5/story.json"
+    kind: "shot"
+    id: "shot_1_1"
+    content: $content
+  ) { success message kind targetId byteSize refCount shotCount warnings }
 }
 
 # 切換影片版本
@@ -892,6 +919,7 @@ novel-to-video-editor/
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
+- 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。
 - 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」與真實模式下的單張「生成影片」都走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 

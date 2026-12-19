@@ -713,6 +713,15 @@ body {
 .card-title .btn.mini { margin-left: auto; }
 .section-head .btn.mini { flex-shrink: 0; }
 
+/* 卡片標題右側按鈕組（RAW / 編輯）：由外層容器負責靠右，按鈕本身不再各自 margin-left:auto。 */
+.card-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.card-title .card-title-actions .btn.mini { margin-left: 0; }
+
 .card-title h3 {
   margin: 0;
   font-size: 14px;
@@ -1136,6 +1145,41 @@ body {
   color: var(--muted-2);
   font-size: 10px;
   line-height: 1.7;
+}
+
+/* 單一參考／分鏡的 RAW JSON 彈窗 */
+.item-raw-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 7, 13, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.item-raw-modal {
+  width: min(920px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(21, 30, 46, 0.98), rgba(15, 22, 34, 0.98));
+  box-shadow: var(--shadow);
+}
+
+.item-raw-modal .raw-editor { height: min(58vh, 560px); }
+
+.item-raw-modal .raw-hint code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: rgba(7, 10, 17, 0.6);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* ---------- Toast ---------- */
@@ -1722,6 +1766,8 @@ body {
   .batch-banner { grid-template-columns: 1fr; }
   .raw-actions { margin-left: 0; }
   .raw-status { max-width: 100%; }
+  .item-raw-backdrop { padding: 12px; }
+  .item-raw-modal { max-height: calc(100vh - 24px); padding: 12px; }
 }
 
 /* ---------- 專案工具列：分頁 + 常按動作 + 下拉選單 ---------- */

@@ -71,6 +71,8 @@ const state = {
   batch: null,
   /** raw JSON 編輯器：null = 關閉；開啟時 { content, byteSize, updatedAt, dirty, error, saving, loading } */
   raw: null,
+  /** 單一參考／分鏡的 raw JSON 彈窗：null = 關閉；開啟時 { kind, id, content, byteSize, updatedAt, preview, dirty, error, saving, loading } */
+  itemRaw: null,
   /** Google / YouTube 登入狀態（由 /auth/google/status 提供）。 */
   google: { authenticated: false, expired: false, expiresAt: null },
   /** 合併成果物：{ videos: [], subtitles: [] } */
@@ -447,6 +449,22 @@ const M_UPDATE_RAW = `
   }
 `;
 
+const Q_ITEM_RAW = `
+  query ItemRaw($projectKey: ID!, $kind: String!, $id: ID!) {
+    itemRawJson(projectKey: $projectKey, kind: $kind, id: $id) {
+      projectKey kind targetId byteSize updatedAt content
+    }
+  }
+`;
+
+const M_UPDATE_ITEM_RAW = `
+  mutation UpdateItemRawJson($projectKey: ID!, $kind: String!, $id: ID!, $content: String!) {
+    updateItemRawJson(projectKey: $projectKey, kind: $kind, id: $id, content: $content) {
+      success projectKey kind targetId message byteSize refCount shotCount warnings
+    }
+  }
+`;
+
 const M_UPDATE_YOUTUBE_META = `
   mutation UpdateYoutubeMeta($projectKey: ID!, $title: String, $description: String, $playlist: String, $privacy: String) {
     updateYoutubeMeta(projectKey: $projectKey, title: $title, description: $description, playlist: $playlist, privacy: $privacy) {
@@ -770,6 +788,54 @@ function renderRawPanel() {
         aria-label="劇本 raw JSON">${esc(raw.content)}</textarea>
       <p class="raw-hint">儲存會直接覆蓋後台劇本 JSON（寫回時統一為 2 空白縮排）。必須是合法 JSON，且保留 references / shots 陣列；下載的是目前編輯區的內容。</p>
     </section>
+  `;
+}
+
+const ITEM_KIND_LABELS = { ref: '參考', shot: '分鏡' };
+
+function describeItemRaw(kind, parsed) {
+  const keys = Object.keys(parsed);
+  const extra = kind === 'shot' && Array.isArray(parsed.ref_ids)
+    ? ` · ref_ids ${parsed.ref_ids.length} 個`
+    : '';
+  return `JSON 有效 · ${keys.length} 個欄位${extra}`;
+}
+
+/** 單一參考／分鏡的 RAW JSON 彈窗；文字內容由 state.itemRaw 提供，input 時不重繪。 */
+function renderItemRawModal() {
+  const item = state.itemRaw;
+  if (!item) return '';
+  const label = ITEM_KIND_LABELS[item.kind] || '項目';
+  const statusClass = item.error ? 'bad' : item.dirty ? 'warn' : 'ok';
+  const statusText = item.loading
+    ? '讀取中…'
+    : item.error
+      ? item.error
+      : item.dirty
+        ? (item.preview ? `尚未儲存 · ${item.preview}` : '尚未儲存 · 檢查中…')
+        : (item.preview || '與檔案一致');
+
+  return `
+    <div class="item-raw-backdrop" data-action="item-raw-backdrop">
+      <section class="item-raw-modal" role="dialog" aria-modal="true" aria-label="${esc(label)} ${esc(item.id)} 的 RAW JSON">
+        <div class="raw-head">
+          <h3>RAW JSON · ${esc(label)} ${esc(item.id)}</h3>
+          <span class="raw-file">${esc(state.project?.key || '')}</span>
+          <span class="raw-status ${statusClass}">${esc(statusText)}</span>
+          <span class="raw-meta">${item.loading ? '讀取中…' : `${item.byteSize} bytes${item.updatedAt ? ` · ${esc(formatDate(item.updatedAt))}` : ''}`}</span>
+          <div class="raw-actions">
+            <button type="button" class="btn ghost" data-action="item-raw-reload" ${item.loading || item.saving ? 'disabled' : ''}>從檔案重新載入</button>
+            <button type="button" class="btn primary" data-action="item-raw-save" ${item.loading || item.saving || !item.dirty || item.error ? 'disabled' : ''}>
+              ${item.saving ? '儲存中…' : '儲存'}
+            </button>
+            <button type="button" class="btn ghost" data-action="item-raw-close">關閉</button>
+          </div>
+        </div>
+        <textarea class="raw-editor" data-role="item-raw-editor" spellcheck="false" wrap="off"
+          aria-label="${esc(label)} ${esc(item.id)} RAW JSON" ${item.loading || item.saving ? 'disabled' : ''}>${esc(item.content)}</textarea>
+        <p class="raw-hint">只覆蓋這一個${esc(label)}物件，其他內容不動；id 必須維持 <code>${esc(item.id)}</code>，寫回統一為 2 空白縮排。儲存前會驗證整份劇本格式。</p>
+      </section>
+    </div>
   `;
 }
 
@@ -1607,7 +1673,11 @@ function renderRefCard(reference, asset, metadata) {
           <h3>${esc(reference.id)}</h3>
           <span class="badge">${esc(reference.type)}</span>
           ${assetSelectionBadge(asset, 'ref')}
-          ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="ref" data-id="${esc(reference.id)}">編輯</button>`}
+          ${editing ? '' : `
+            <div class="card-title-actions">
+              <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="ref" data-id="${esc(reference.id)}" title="編輯這個參考的原始 JSON">RAW</button>
+              <button type="button" class="btn ghost mini" data-action="edit" data-kind="ref" data-id="${esc(reference.id)}">編輯</button>
+            </div>`}
         </div>
         ${body}
       </div>
@@ -1677,7 +1747,11 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
           ${assetSelectionBadge(asset, 'video')}
           ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
           ${flagged ? '<span class="badge danger">有瑕疵</span>' : ''}
-          ${editing ? '' : `<button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>`}
+          ${editing ? '' : `
+            <div class="card-title-actions">
+              <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="shot" data-id="${esc(shot.id)}" title="編輯這個分鏡的原始 JSON">RAW</button>
+              <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>
+            </div>`}
         </div>
         ${body}
       </div>
@@ -2194,6 +2268,7 @@ function renderProject() {
     ${renderMergeBanner(state.merge)}
 
     ${tabContent}
+    ${renderItemRawModal()}
   `;
 }
 
@@ -2205,6 +2280,7 @@ function resetProjectViewState() {
   state.editing = null;
   state.batch = null;
   state.raw = null;
+  state.itemRaw = null;
   state.infoDraft = null;
   state.artifacts = { videos: [], subtitles: [] };
   state.uploadOpen = false;
@@ -3170,6 +3246,189 @@ async function saveRawJson() {
   }
 }
 
+/* ---------- 單一參考／分鏡 RAW JSON 編輯器 ---------- */
+
+async function loadItemRaw() {
+  const item = state.itemRaw;
+  if (!item) return;
+  const data = await gql(Q_ITEM_RAW, { projectKey: state.key, kind: item.kind, id: item.id });
+  const payload = data?.itemRawJson;
+  if (!payload) throw new Error('找不到這個項目的 RAW JSON');
+  let preview = null;
+  try {
+    const parsed = JSON.parse(payload.content);
+    preview = describeItemRaw(item.kind, parsed);
+  } catch {
+    // 磁碟上的內容若已不可解析，交給後端 loadProject 攔下；這裡保守留空。
+  }
+  state.itemRaw = {
+    ...item,
+    content: payload.content,
+    byteSize: payload.byteSize,
+    updatedAt: payload.updatedAt,
+    preview,
+    dirty: false,
+    error: null,
+    saving: false,
+    loading: false,
+  };
+}
+
+async function openItemRaw(kind, id) {
+  if (!state.project || !id || !ITEM_KIND_LABELS[kind]) return;
+  if (state.itemRaw?.loading) return;
+  if (state.itemRaw) {
+    if (state.itemRaw.kind === kind && state.itemRaw.id === id) return;
+    if (state.itemRaw.dirty && !window.confirm('目前有尚未儲存的項目 RAW JSON 修改，確定要切換嗎？')) return;
+  }
+  state.itemRaw = {
+    kind, id, content: '', byteSize: 0, updatedAt: null, preview: null,
+    dirty: false, error: null, saving: false, loading: true,
+  };
+  renderProject();
+  try {
+    await loadItemRaw();
+  } catch (error) {
+    state.itemRaw = null;
+    showToast(error.message, 'error');
+  } finally {
+    renderProject();
+    projectView.querySelector('[data-role="item-raw-editor"]')?.focus();
+  }
+}
+
+function closeItemRaw() {
+  const item = state.itemRaw;
+  if (!item) return;
+  if (item.dirty && !window.confirm('有尚未儲存的修改，確定要關閉嗎？')) return;
+  state.itemRaw = null;
+  renderProject();
+}
+
+async function reloadItemRaw() {
+  const item = state.itemRaw;
+  if (!item || item.loading || item.saving) return;
+  if (item.dirty && !window.confirm('重新載入會捨棄目前編輯內容，確定繼續嗎？')) return;
+  item.loading = true;
+  renderProject();
+  try {
+    await loadItemRaw();
+    showToast('已從檔案重新載入', 'ok');
+  } catch (error) {
+    if (state.itemRaw) state.itemRaw.loading = false;
+    showToast(error.message, 'error');
+  } finally {
+    renderProject();
+  }
+}
+
+function syncItemRawStatusDom() {
+  const item = state.itemRaw;
+  if (!item) return;
+  const modal = projectView.querySelector('.item-raw-modal');
+  if (!modal) return;
+
+  const statusEl = modal.querySelector('.raw-status');
+  if (statusEl) {
+    statusEl.className = `raw-status ${item.error ? 'bad' : item.dirty ? 'warn' : 'ok'}`;
+    statusEl.textContent = item.error
+      || (item.dirty ? `尚未儲存${item.preview ? ` · ${item.preview}` : ' · 檢查中…'}` : (item.preview || '與檔案一致'));
+  }
+
+  const metaEl = modal.querySelector('.raw-meta');
+  if (metaEl) {
+    metaEl.textContent = item.loading ? '讀取中…' : `${item.byteSize} bytes${item.updatedAt ? ` · ${formatDate(item.updatedAt)}` : ''}`;
+  }
+
+  const saveBtn = modal.querySelector('[data-action="item-raw-save"]');
+  if (saveBtn) {
+    saveBtn.disabled = Boolean(item.saving) || !item.dirty || Boolean(item.error);
+    saveBtn.textContent = item.saving ? '儲存中…' : '儲存';
+  }
+}
+
+let itemRawValidateTimer = null;
+
+function scheduleItemRawValidate() {
+  if (itemRawValidateTimer) clearTimeout(itemRawValidateTimer);
+  itemRawValidateTimer = setTimeout(() => {
+    itemRawValidateTimer = null;
+    const item = state.itemRaw;
+    if (!item) return;
+    item.byteSize = new TextEncoder().encode(item.content).length;
+    try {
+      const parsed = JSON.parse(item.content);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('最外層必須是 JSON 物件');
+      }
+      if (typeof parsed.id !== 'string' || parsed.id.trim() === '') {
+        throw new Error('缺少 id');
+      }
+      if (parsed.id !== item.id) {
+        throw new Error(`id 不可修改（必須維持 ${item.id}）`);
+      }
+      if (item.kind === 'shot' && (!Number.isInteger(parsed.duration) || parsed.duration < 0)) {
+        throw new Error('duration 必須是 >= 0 的整數');
+      }
+      if (item.kind === 'shot' && parsed.ref_ids !== undefined && !Array.isArray(parsed.ref_ids)) {
+        throw new Error('ref_ids 必須是字串陣列');
+      }
+      if (item.kind === 'ref' && typeof parsed.prompt !== 'string') {
+        throw new Error('prompt 必須是字串');
+      }
+      item.error = null;
+      item.preview = describeItemRaw(item.kind, parsed);
+    } catch (error) {
+      item.error = `JSON 錯誤：${error.message}`;
+      item.preview = null;
+    }
+    syncItemRawStatusDom();
+  }, 180);
+}
+
+function onItemRawInput(event) {
+  const item = state.itemRaw;
+  if (!item || !event.target.matches('[data-role="item-raw-editor"]')) return;
+  item.content = event.target.value;
+  item.dirty = true;
+  scheduleItemRawValidate();
+  syncItemRawStatusDom();
+}
+
+async function saveItemRaw() {
+  const item = state.itemRaw;
+  if (!item || item.saving || !state.project) return;
+  if (item.error) {
+    showToast(item.error, 'error');
+    return;
+  }
+  const label = ITEM_KIND_LABELS[item.kind] || '項目';
+  const confirmed = window.confirm(
+    `會直接改寫後台劇本 JSON 中「${label} ${item.id}」的內容：\n${state.project.key}\n\n`
+    + '只覆蓋這一個物件，其他參考／分鏡與頂層欄位不變；id 不可修改，寫回後統一為 2 空白縮排。確定要儲存嗎？',
+  );
+  if (!confirmed) return;
+
+  item.saving = true;
+  syncItemRawStatusDom();
+  try {
+    const data = await gql(M_UPDATE_ITEM_RAW, {
+      projectKey: state.project.key,
+      kind: item.kind,
+      id: item.id,
+      content: item.content,
+    });
+    showToast(data.updateItemRawJson.message || '已更新 RAW JSON', 'ok');
+    await loadItemRaw();
+    await refreshProject();
+  } catch (error) {
+    if (state.itemRaw) state.itemRaw.saving = false;
+    showToast(error.message, 'error');
+  } finally {
+    syncItemRawStatusDom();
+  }
+}
+
 function toggleUploadPanel() {
   state.uploadOpen = !state.uploadOpen;
   renderProject();
@@ -3520,6 +3779,13 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'raw-reload') reloadRawJson();
   else if (action === 'raw-save') saveRawJson();
   else if (action === 'raw-close') navigate({ tab: 'shots' });
+  else if (action === 'open-item-raw') openItemRaw(button.dataset.kind, id);
+  else if (action === 'item-raw-close') closeItemRaw();
+  else if (action === 'item-raw-reload') reloadItemRaw();
+  else if (action === 'item-raw-save') saveItemRaw();
+  else if (action === 'item-raw-backdrop') {
+    if (event.target === button) closeItemRaw();
+  }
   else if (action === 'edit') {
     state.editing = { kind: button.dataset.kind, id };
     renderProject();
@@ -3584,6 +3850,7 @@ projectView.addEventListener('change', (event) => {
 projectView.addEventListener('input', (event) => {
   const target = event.target;
   if (target.matches('[data-role="raw-editor"]')) onRawInput(event);
+  if (target.matches('[data-role="item-raw-editor"]')) onItemRawInput(event);
   if (target.matches('[data-role="yt-new-playlist"]')) state.newPlaylistName = target.value;
   if (target.matches('[data-role="project-name"], [data-role="project-description"]')) {
     // 只記草稿，不重繪，避免輸入時游標跳動。
@@ -3744,9 +4011,14 @@ document.addEventListener('click', (event) => {
   renderProject();
 });
 
-// Esc 也能收起選單。
+// Esc 也能收起選單或項目 RAW 彈窗。
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !state.menu) return;
+  if (event.key !== 'Escape') return;
+  if (state.itemRaw) {
+    closeItemRaw();
+    return;
+  }
+  if (!state.menu) return;
   state.menu = null;
   renderProject();
 });

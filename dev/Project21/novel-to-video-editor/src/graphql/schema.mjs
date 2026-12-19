@@ -398,6 +398,35 @@ export const typeDefs = /* GraphQL */ `
     warnings: [String!]!
   }
 
+  "單一參考或分鏡項目的原始 JSON，供 UI 直接編輯。"
+  type ItemRawJsonPayload {
+    projectKey: ID!
+    "ref 或 shot。"
+    kind: String!
+    targetId: ID!
+    "項目內容的位元組大小（UTF-8）。"
+    byteSize: Int!
+    "劇本檔最後修改時間（ISO 8601）。"
+    updatedAt: String
+    "該項目在劇本 JSON 內的原始物件（2 空白縮排）。"
+    content: String!
+  }
+
+  type UpdateItemRawJsonResult {
+    success: Boolean!
+    projectKey: ID!
+    "ref 或 shot。"
+    kind: String!
+    targetId: ID!
+    message: String
+    "寫入後的劇本檔位元組大小。"
+    byteSize: Int!
+    refCount: Int!
+    shotCount: Int!
+    "寫入成功但仍需注意的資料提醒（例如 shot 引用不存在的 ref）。"
+    warnings: [String!]!
+  }
+
   type YoutubeMetaResult {
     success: Boolean!
     projectKey: ID!
@@ -479,6 +508,9 @@ export const typeDefs = /* GraphQL */ `
     "讀取劇本檔的原始 JSON 文字（給 raw 編輯器與下載使用）。"
     projectRawJson(key: ID!): RawJsonPayload
 
+    "讀取單一 reference / shot 的原始 JSON 物件（kind 為 ref 或 shot）；專案不存在時回傳 null。"
+    itemRawJson(projectKey: ID!, kind: String!, id: ID!): ItemRawJsonPayload
+
     "列出合併後的 final_* 影片與字幕，供 YouTube 上傳頁勾選。"
     projectArtifacts(projectKey: ID!): MergedArtifacts!
 
@@ -531,6 +563,13 @@ export const typeDefs = /* GraphQL */ `
     寫回時統一為 2 空白縮排＋結尾換行。
     """
     updateRawJson(projectKey: ID!, content: String!): UpdateRawJsonResult!
+
+    """
+    以單一 reference / shot 的 raw JSON 覆蓋該項目（kind 為 ref 或 shot）。
+    只替換目標項目，其他項目與頂層未知欄位原樣保留；id 不可修改。
+    寫入前會驗證整份劇本格式，寫回統一為 2 空白縮排＋結尾換行。
+    """
+    updateItemRawJson(projectKey: ID!, kind: String!, id: ID!, content: String!): UpdateItemRawJsonResult!
 
     "更新專案的 YouTube 上傳預設資訊（寫入 metadata.json）。"
     updateYoutubeMeta(projectKey: ID!, title: String, description: String, playlist: String, privacy: String): YoutubeMetaResult!
