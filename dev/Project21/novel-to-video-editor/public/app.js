@@ -465,6 +465,14 @@ const M_UPDATE_ITEM_RAW = `
   }
 `;
 
+const M_COPY_REF_TO_PROJECT = `
+  mutation CopyReferenceToProject($projectKey: ID!, $refId: ID!, $targetKey: ID!) {
+    copyReferenceToProject(projectKey: $projectKey, refId: $refId, targetKey: $targetKey) {
+      success projectKey targetKey refId action copiedFiles copiedBytes folderExists message
+    }
+  }
+`;
+
 const M_UPDATE_YOUTUBE_META = `
   mutation UpdateYoutubeMeta($projectKey: ID!, $title: String, $description: String, $playlist: String, $privacy: String) {
     updateYoutubeMeta(projectKey: $projectKey, title: $title, description: $description, playlist: $playlist, privacy: $privacy) {
@@ -1640,8 +1648,74 @@ function versionChips(kind, targetId, files, selectedFile) {
   `).join('');
 }
 
+/** 複製參考的目標專案：未標記完成的專案（state.projects 已排除已完成）且不含目前專案。 */
+function copyRefOptionLabel(project) {
+  const name = String(project?.name || '').trim();
+  return name && name !== project.key ? `${name} (${project.key})` : project.key;
+}
+
+function copyRefTargets() {
+  const current = state.project?.key;
+  return state.projects
+    .filter((project) => project.key !== current)
+    .sort((a, b) => copyRefOptionLabel(a).localeCompare(copyRefOptionLabel(b), 'zh-Hant'));
+}
+
+function renderCopyRefRow(reference, disabled) {
+  const targets = copyRefTargets();
+  const options = targets.map((project) => `
+    <option value="${esc(project.key)}">${esc(copyRefOptionLabel(project))}</option>`).join('');
+  return `
+    <div class="copy-ref-row" title="把這個參考的 JSON 元素與 refs/${esc(reference.id)}/ 內所有檔案複製到另一個專案">
+      <span class="copy-ref-label">複製到</span>
+      <select data-action="copy-ref-target" data-id="${esc(reference.id)}"
+        aria-label="將參考 ${esc(reference.id)} 複製到其他專案"
+        ${disabled || !targets.length ? 'disabled' : ''}>
+        <option value="">${targets.length ? '選擇目標專案…' : '沒有其他專案'}</option>
+        ${options}
+      </select>
+    </div>`;
+}
+
+async function copyRefToProject(refId, targetKey, selectEl) {
+  if (!state.project || !refId || !targetKey) return;
+  const target = state.projects.find((project) => project.key === targetKey);
+  const targetLabel = target ? copyRefOptionLabel(target) : targetKey;
+  const busyKey = `copy-ref:${refId}`;
+  if (isBusy(busyKey)) return;
+
+  const confirmed = window.confirm(
+    `要將參考「${refId}」複製到專案：\n${targetLabel}\n\n`
+    + `• 目標劇本的 references：同 id 會覆蓋該筆，沒有則新增到最後（upsert）\n`
+    + `• 會把 refs/${refId}/ 內所有已生成檔案（含子目錄）複製到目標專案，同名檔案覆蓋\n\n`
+    + '確定要複製嗎？',
+  );
+  if (!confirmed) {
+    if (selectEl) selectEl.value = '';
+    return;
+  }
+
+  state.busy.add(busyKey);
+  renderProject();
+  try {
+    const data = await gql(M_COPY_REF_TO_PROJECT, {
+      projectKey: state.project.key,
+      refId,
+      targetKey,
+    });
+    const result = data?.copyReferenceToProject;
+    showToast(result?.message || '已複製參考', 'ok');
+    await loadProjects();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
 function renderRefCard(reference, asset, metadata) {
-  const busy = isBusy(`ref:${reference.id}`) || isBusy(`select:ref:${reference.id}`);
+  const busy = isBusy(`ref:${reference.id}`) || isBusy(`select:ref:${reference.id}`) || isBusy(`copy-ref:${reference.id}`);
   const audio = isAudioRef(reference);
   const noun = audio ? '參考音訊' : '參考圖';
   const files = asset?.files || [];
@@ -1663,7 +1737,8 @@ function renderRefCard(reference, asset, metadata) {
           <button type="button" class="btn primary" data-action="generate-ref" data-id="${esc(reference.id)}" ${busy ? 'disabled' : ''}>
             ${busy ? '生成中…' : `生成${noun}`}
           </button>
-        </div>`;
+        </div>
+        ${renderCopyRefRow(reference, busy)}`;
 
   return `
     <article class="card ref-card">
@@ -3811,6 +3886,10 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-action="toggle-flag"]')) {
     toggleFlag(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-action="copy-ref-target"]')) {
+    copyRefToProject(input.dataset.id, input.value, input);
     return;
   }
   if (input.matches('[data-role="gen-size"], [data-role="gen-turbo"]')) {

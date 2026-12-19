@@ -427,6 +427,26 @@ export const typeDefs = /* GraphQL */ `
     warnings: [String!]!
   }
 
+  "把單一 reference 與其生成檔案複製到另一個專案的結果。"
+  type CopyReferenceResult {
+    success: Boolean!
+    projectKey: ID!
+    targetKey: ID!
+    refId: ID!
+    "inserted（目標原本沒有同 id 參考）或 updated（目標已有同 id，覆蓋）。"
+    action: String!
+    "從 refs/<refId>/ 複製過去的檔案數（含子目錄）。"
+    copiedFiles: Int!
+    "複製的位元組總數。"
+    copiedBytes: Int!
+    "來源是否已有 refs/<refId>/ 資料夾；false 代表只複製了 JSON 元素。"
+    folderExists: Boolean!
+    refCount: Int!
+    shotCount: Int!
+    warnings: [String!]!
+    message: String
+  }
+
   type YoutubeMetaResult {
     success: Boolean!
     projectKey: ID!
@@ -607,6 +627,13 @@ export const typeDefs = /* GraphQL */ `
     單一目標失敗不會中止其他目標，逐一結果見 targets。
     """
     syncProjectLink(projectKey: ID!, targetKey: ID): SyncProjectLinkResult!
+
+    """
+    把來源專案的某個 reference 元素 upsert 到目標專案的 references[]，
+    並把 refs/<refId>/ 內所有已生成檔案（含子目錄）複製到目標專案。
+    目標已有同 id 的 reference 時覆蓋該筆，否則附加；寫入前驗證目標劇本格式。
+    """
+    copyReferenceToProject(projectKey: ID!, refId: ID!, targetKey: ID!): CopyReferenceResult!
 
     "指定某個 shot_id 使用哪個影片檔，寫入 metadata.json。"
     selectShotVideo(projectKey: ID!, shotId: ID!, fileName: String!): SelectAssetResult!

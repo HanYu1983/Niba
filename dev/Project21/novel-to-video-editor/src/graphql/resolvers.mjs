@@ -48,6 +48,7 @@ import {
 } from '../scanner.mjs';
 import {
   copyProjectJson,
+  copyReferenceToProject as copyRefToProject,
   createEmptyProject,
   readItemRawJson,
   readRawJson,
@@ -628,6 +629,25 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo，參考圖模型 ${model}`,
           generation,
+        };
+      }),
+
+      copyReferenceToProject: safe(async (_parent, { projectKey, refId, targetKey }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await copyRefToProject(config, project, refId, targetKey);
+        const parts = [
+          `已將參考 ${refId} ${result.action === 'inserted' ? '新增' : '覆蓋'}到 ${result.targetKey}`
+          + `（${result.refCount} 參考、${result.shotCount} 分鏡）`,
+          result.copiedFiles
+            ? `複製 ${result.copiedFiles} 個檔案（${result.copiedBytes} bytes）`
+            : '來源沒有已生成的檔案，只複製了 JSON 元素',
+        ];
+        if (result.warnings.length) parts.push(`提醒：${result.warnings.join('；')}`);
+        return {
+          success: true,
+          projectKey: project.key,
+          ...result,
+          message: parts.join('，'),
         };
       }),
 

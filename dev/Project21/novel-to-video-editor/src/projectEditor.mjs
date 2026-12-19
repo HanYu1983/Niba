@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { resolveProjectKey } from './config.mjs';
-import { invalidateProjectCache, normalizeProjectData } from './scanner.mjs';
+import { resolveAssetPath, resolveProjectKey } from './config.mjs';
+import { invalidateProjectCache, loadProject, normalizeProjectData } from './scanner.mjs';
 import { writeFileAtomic } from './lib/fsUtils.mjs';
 
 /**
@@ -322,4 +322,91 @@ export async function copyProjectJson(config, sourceProject, targetKey) {
   const source = await readRawJson(sourceProject);
   const result = await writeRawJson(targetProject, source.content);
   return { targetKey: targetProject.key, ...result };
+}
+
+/**
+ * 遞迴複製目錄內容到目標目錄（合併，不刪除目標既有檔案；同名檔案覆蓋）。
+ * 來源目錄不存在時回傳 missing: true，不視為錯誤。
+ */
+async function copyDirMerge(srcDir, destDir) {
+  let stat;
+  try {
+    stat = await fs.stat(srcDir);
+  } catch (error) {
+    if (error.code === 'ENOENT') return { files: 0, bytes: 0, missing: true };
+    throw new Error(`無法讀取來源資料夾 ${srcDir}：${error.message}`);
+  }
+  if (!stat.isDirectory()) throw new Error(`來源不是資料夾：${srcDir}`);
+
+  const stats = { files: 0, bytes: 0, missing: false };
+  await fs.mkdir(destDir, { recursive: true });
+  const entries = await fs.readdir(srcDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      const sub = await copyDirMerge(srcPath, destPath);
+      stats.files += sub.files;
+      stats.bytes += sub.bytes;
+    } else if (entry.isFile()) {
+      const info = await fs.stat(srcPath);
+      await fs.copyFile(srcPath, destPath);
+      stats.files += 1;
+      stats.bytes += info.size;
+    }
+  }
+  return stats;
+}
+
+/**
+ * 把來源專案的某個 reference 元素 upsert 到目標專案的 references[]，
+ * 並把 refs/<refId>/ 內所有已生成檔案（含子目錄）一併複製到目標專案。
+ *
+ * - 目標已有同 id 的 reference 時覆蓋該筆（action: 'updated'），否則附加到最後（'inserted'）。
+ * - 只動目標劇本的該筆 reference，其他內容與未知欄位原樣保留；寫入前驗證整份劇本。
+ * - 不寫入目標的 metadata；目標若已選用同名檔案會直接沿用。
+ */
+export async function copyReferenceToProject(config, sourceProject, refId, targetKey) {
+  if (typeof refId !== 'string' || refId.trim() === '') throw new Error('沒有指定要複製的 reference');
+  if (typeof targetKey !== 'string' || targetKey.trim() === '') throw new Error('沒有指定目標專案');
+  const targetProject = await loadProject(config, targetKey.trim());
+  if (targetProject.key === sourceProject.key) {
+    throw new Error('來源與目標是同一個專案，已取消複製');
+  }
+
+  const sourceRaw = await readRaw(sourceProject);
+  const sourceRefs = requireArray(sourceRaw, 'references', sourceProject);
+  const sourceItem = findItem(sourceRefs, refId, 'reference', sourceProject);
+  // 用 JSON 複製一份，避免後續操作影響讀到的物件。
+  const copiedItem = JSON.parse(JSON.stringify(sourceItem));
+
+  const targetRaw = await readRaw(targetProject);
+  const targetRefs = requireArray(targetRaw, 'references', targetProject);
+  const existingIndex = targetRefs.findIndex((entry) => entry && entry.id === refId);
+  const action = existingIndex === -1 ? 'inserted' : 'updated';
+  if (existingIndex === -1) targetRefs.push(copiedItem);
+  else targetRefs[existingIndex] = copiedItem;
+
+  // 先驗證再動檔案，格式不符時不複製任何東西。
+  const normalized = normalizeProjectData(targetRaw, targetProject.fileName);
+
+  const sourceDir = resolveAssetPath(sourceProject, 'refs', refId);
+  const targetDir = resolveAssetPath(targetProject, 'refs', refId);
+  const copied = await copyDirMerge(sourceDir, targetDir);
+
+  const text = `${JSON.stringify(targetRaw, null, 2)}\n`;
+  await writeFileAtomic(targetProject.filePath, text);
+  invalidateProjectCache(targetProject.filePath);
+
+  return {
+    targetKey: targetProject.key,
+    refId,
+    action,
+    copiedFiles: copied.files,
+    copiedBytes: copied.bytes,
+    folderExists: !copied.missing,
+    refCount: normalized.data.references.length,
+    shotCount: normalized.data.shots.length,
+    warnings: normalized.warnings,
+  };
 }

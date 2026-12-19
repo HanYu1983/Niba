@@ -419,6 +419,15 @@ UI 流程：
 - 寫入前會驗證 JSON 語法與整份劇本格式（`duration` 為 >= 0 整數、`prompt` 為字串、`ref_ids` 為陣列、id 不重複…），失敗時不改動原檔。
 - 編輯時即時檢查 JSON 有效性與 `id`／`duration` 等基本欄位，錯誤時儲存按鈕停用；有未儲存修改時切換／關閉／按 `Esc` 會先確認。
 
+### 複製參考到其他專案
+
+每張參考卡片底部有「複製到」下拉選單，選項是**未標記完成**的其他專案（`專案名稱 (key)`，未命名時只顯示 key）：
+
+- 選擇目標後會先跳出確認視窗，確認才執行 `copyReferenceToProject` mutation。
+- 目標劇本 `references[]` 採 upsert：已有同 `id` 的 reference 就整筆覆蓋，沒有就附加到最後；只動該筆，目標其他參考、分鏡與未知欄位原樣保留，寫入前驗證整份劇本格式。
+- 同時把來源 `output/<劇本檔名>/refs/<refId>/` 內**所有檔案（含子目錄，例如 audio 參考的 `video/`）**遞迴複製到目標的 `refs/<refId>/`；同名檔案覆蓋、目標其他既有版本保留。來源尚未生成檔案時只複製 JSON 元素，不建立空資料夾。
+- 不寫入目標的 metadata；目標若已選用同名檔案會直接沿用，否則由工具自動取最新。
+
 ### 批次生成全部參考圖／分鏡
 
 UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
@@ -714,6 +723,15 @@ mutation UpdateItemRawJson($content: String!) {
   ) { success message kind targetId byteSize refCount shotCount warnings }
 }
 
+# 把某個 reference upsert 到另一個專案，並複製 refs/<refId>/ 內全部檔案
+mutation {
+  copyReferenceToProject(
+    projectKey: "test_story5/story.json"
+    refId: "ref_xin_er"
+    targetKey: "test_story6/story.json"
+  ) { success targetKey refId action copiedFiles copiedBytes folderExists refCount shotCount warnings message }
+}
+
 # 切換影片版本
 mutation {
   selectShotVideo(
@@ -920,6 +938,7 @@ novel-to-video-editor/
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
 - 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。
+- 額外提供 `copyReferenceToProject`（文件未定義）：把單一 reference 元素 upsert 到目標專案並複製 `refs/<refId>/` 內全部檔案；UI 參考卡片的「複製到」下拉選單使用此 mutation。
 - 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」與真實模式下的單張「生成影片」都走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 

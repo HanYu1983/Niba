@@ -821,6 +821,137 @@ async function main() {
     assert(missingItemQuery.includes('沒有 reference'), `查詢不存在的項目應報錯，實際：${missingItemQuery}`);
     checks.push('itemRawJson / updateItemRawJson 單一項目 raw 編輯與驗證');
 
+    // 12f-1b. copyReferenceToProject：reference upsert 到目標專案 + 複製 refs/<refId>/ 全部檔案
+    const listFilesRecursive = async (dir, baseDir = dir) => {
+      let entries;
+      try {
+        entries = await fs.readdir(dir, { withFileTypes: true });
+      } catch (error) {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+      }
+      const files = [];
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) files.push(...await listFilesRecursive(full, baseDir));
+        else if (entry.isFile()) files.push(path.relative(baseDir, full).replace(/\\/g, '/'));
+      }
+      return files.sort();
+    };
+    const M_COPY_REF = `mutation($k: ID!, $r: ID!, $t: ID!) {
+      copyReferenceToProject(projectKey: $k, refId: $r, targetKey: $t) {
+        success projectKey targetKey refId action copiedFiles copiedBytes folderExists refCount shotCount warnings message
+      }
+    }`;
+
+    const copyDstDir = path.join(tempRoot, 'copy_dst');
+    await fs.mkdir(copyDstDir, { recursive: true });
+    await fs.writeFile(path.join(copyDstDir, 'story.json'), `${JSON.stringify({
+      meta: { keep: 'dst' },
+      references: [{ id: 'ref_other', type: 'character', prompt: 'other prompt' }],
+      shots: [],
+    }, null, 2)}\n`, 'utf8');
+
+    const srcRefDir = path.join(demoDir, 'output', 'story', 'refs', 'ref_hero');
+    const srcRefFiles = await listFilesRecursive(srcRefDir);
+    assert(srcRefFiles.length >= 2, `來源 ref_hero 應已有生成檔案，實際：${srcRefFiles.length}`);
+
+    const firstCopy = (await queryOk(M_COPY_REF, {
+      k: 'demo/story.json', r: 'ref_hero', t: 'copy_dst/story.json',
+    })).copyReferenceToProject;
+    assert(
+      firstCopy.success && firstCopy.projectKey === 'demo/story.json' && firstCopy.targetKey === 'copy_dst/story.json'
+      && firstCopy.refId === 'ref_hero' && firstCopy.action === 'inserted'
+      && firstCopy.refCount === 2 && firstCopy.shotCount === 0 && firstCopy.folderExists === true,
+      `copyReferenceToProject 首次應新增到目標，實際：${JSON.stringify(firstCopy)}`,
+    );
+    assert(
+      firstCopy.copiedFiles === srcRefFiles.length && firstCopy.copiedBytes > 0,
+      `應複製來源資料夾全部檔案，實際：${firstCopy.copiedFiles}/${srcRefFiles.length}`,
+    );
+    const dstRefDir = path.join(copyDstDir, 'output', 'story', 'refs', 'ref_hero');
+    const dstRefFiles = await listFilesRecursive(dstRefDir);
+    assert(JSON.stringify(dstRefFiles) === JSON.stringify(srcRefFiles), `目標檔案清單應與來源一致，實際：${JSON.stringify(dstRefFiles)}`);
+    for (const rel of srcRefFiles) {
+      const [srcBuf, dstBuf] = await Promise.all([
+        fs.readFile(path.join(srcRefDir, rel)),
+        fs.readFile(path.join(dstRefDir, rel)),
+      ]);
+      assert(srcBuf.equals(dstBuf), `複製的檔案內容應一致：${rel}`);
+    }
+    const dstRaw1 = JSON.parse(await fs.readFile(path.join(copyDstDir, 'story.json'), 'utf8'));
+    assert(
+      dstRaw1.references.length === 2 && dstRaw1.references[0].id === 'ref_other'
+      && dstRaw1.references[1].id === 'ref_hero' && dstRaw1.references[1].prompt === 'edited through item raw'
+      && dstRaw1.references[1].extra_flag === true,
+      `目標應附加來源 reference 並保留自訂欄位，實際：${JSON.stringify(dstRaw1.references)}`,
+    );
+    assert(dstRaw1.meta?.keep === 'dst' && Array.isArray(dstRaw1.shots), '目標原有頂層欄位與 shots 應保留');
+
+    // 再次複製：同 id 應覆蓋（updated），檔案同名覆蓋
+    await fs.writeFile(path.join(dstRefDir, srcRefFiles[0]), 'stale-content');
+    const refHeroRaw = (await queryOk(Q_ITEM_RAW, { k: 'demo/story.json', kind: 'ref', id: 'ref_hero' })).itemRawJson;
+    const refHeroUpdated = { ...JSON.parse(refHeroRaw.content), prompt: 'copy updated prompt' };
+    await queryOk(M_ITEM_RAW, {
+      k: 'demo/story.json', kind: 'ref', id: 'ref_hero', c: JSON.stringify(refHeroUpdated),
+    });
+    const secondCopy = (await queryOk(M_COPY_REF, {
+      k: 'demo/story.json', r: 'ref_hero', t: 'copy_dst/story.json',
+    })).copyReferenceToProject;
+    assert(
+      secondCopy.success && secondCopy.action === 'updated' && secondCopy.refCount === 2,
+      `同 id 再次複製應為 updated 且不重複新增，實際：${JSON.stringify(secondCopy)}`,
+    );
+    const dstRaw2 = JSON.parse(await fs.readFile(path.join(copyDstDir, 'story.json'), 'utf8'));
+    assert(
+      dstRaw2.references.length === 2 && dstRaw2.references[1].prompt === 'copy updated prompt'
+      && dstRaw2.references[1].extra_flag === true,
+      'upsert 應覆蓋目標同 id 的 reference',
+    );
+    const [srcFirstBuf, dstFirstBuf] = await Promise.all([
+      fs.readFile(path.join(srcRefDir, srcRefFiles[0])),
+      fs.readFile(path.join(dstRefDir, srcRefFiles[0])),
+    ]);
+    assert(srcFirstBuf.equals(dstFirstBuf), '再次複製應覆蓋目標的同名舊檔');
+
+    // 來源沒有 refs/<refId>/ 資料夾：只複製 JSON 元素，不建立空資料夾
+    const plainSrcDir = path.join(tempRoot, 'copy_plain');
+    await fs.mkdir(plainSrcDir, { recursive: true });
+    await fs.writeFile(path.join(plainSrcDir, 'story.json'), `${JSON.stringify({
+      references: [{ id: 'ref_plain', type: 'character', prompt: 'no files yet' }],
+      shots: [],
+    }, null, 2)}\n`, 'utf8');
+    const plainCopy = (await queryOk(M_COPY_REF, {
+      k: 'copy_plain/story.json', r: 'ref_plain', t: 'copy_dst/story.json',
+    })).copyReferenceToProject;
+    assert(
+      plainCopy.success && plainCopy.action === 'inserted' && plainCopy.refCount === 3
+      && plainCopy.folderExists === false && plainCopy.copiedFiles === 0,
+      `沒有來源資料夾時應只複製 JSON，實際：${JSON.stringify(plainCopy)}`,
+    );
+    const plainTargetFolder = await fs.stat(path.join(copyDstDir, 'output', 'story', 'refs', 'ref_plain')).catch(() => null);
+    assert(plainTargetFolder === null, '沒有來源資料夾時不應建立目標空資料夾');
+    const dstDetail = (await queryOk(Q_PROJECT, { key: 'copy_dst/story.json' })).project;
+    assert(
+      JSON.stringify(dstDetail.data.references.map((ref) => ref.id)) === JSON.stringify(['ref_other', 'ref_hero', 'ref_plain']),
+      `專案查詢應立即反映 upsert 後的 references，實際：${JSON.stringify(dstDetail.data.references.map((ref) => ref.id))}`,
+    );
+
+    const copySame = await mutationError(M_COPY_REF, { k: 'demo/story.json', r: 'ref_hero', t: 'demo/story.json' });
+    assert(copySame.includes('同一個專案'), `複製到自己是應被拒絕，實際：${copySame}`);
+    const copyMissingRef = await mutationError(M_COPY_REF, { k: 'demo/story.json', r: 'no_such_ref', t: 'copy_dst/story.json' });
+    assert(copyMissingRef.includes('沒有 reference'), `來源缺少 ref 應被拒絕，實際：${copyMissingRef}`);
+    const copyMissingTarget = await mutationError(M_COPY_REF, { k: 'demo/story.json', r: 'ref_hero', t: 'no_such/story.json' });
+    assert(copyMissingTarget.includes('找不到專案'), `目標不存在應被拒絕，實際：${copyMissingTarget}`);
+    const copyEmptyRef = await mutationError(M_COPY_REF, { k: 'demo/story.json', r: '', t: 'copy_dst/story.json' });
+    assert(copyEmptyRef.includes('沒有指定'), `空 refId 應被拒絕，實際：${copyEmptyRef}`);
+    const appSourceForCopy = await (await fetch(`${base}/app.js`)).text();
+    assert(
+      appSourceForCopy.includes('data-action="copy-ref-target"') && appSourceForCopy.includes('複製到'),
+      '前端應有參考卡片的「複製到」下拉選單',
+    );
+    checks.push('copyReferenceToProject：reference upsert + 複製生成資料夾全部檔案');
+
     // 12f-2. 新增專案 + 專案連結（A → B）與同步提示詞
     const newProjectDir = instance.config.newProjectDir;
     assert(newProjectDir === 'default_story', `新專案預設資料夾應為 default_story，實際：${newProjectDir}`);

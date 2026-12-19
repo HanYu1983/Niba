@@ -1442,7 +1442,8 @@ body {
 /* 下拉選單（YouTube / TikTok 面板共用）：外觀對齊 .edit-field input */
 .upload-panel select,
 .edit-field select,
-.gen-field select {
+.gen-field select,
+.copy-ref-row select {
   width: 100%;
   box-sizing: border-box;
   padding: 8px 32px 8px 10px;
@@ -1467,11 +1468,13 @@ body {
 
 .upload-panel select:hover:not(:disabled),
 .edit-field select:hover:not(:disabled),
-.gen-field select:hover:not(:disabled) { border-color: rgba(109, 140, 255, 0.5); }
+.gen-field select:hover:not(:disabled),
+.copy-ref-row select:hover:not(:disabled) { border-color: rgba(109, 140, 255, 0.5); }
 
 .upload-panel select:focus,
 .edit-field select:focus,
-.gen-field select:focus {
+.gen-field select:focus,
+.copy-ref-row select:focus {
   outline: none;
   border-color: rgba(109, 140, 255, 0.7);
   box-shadow: 0 0 0 2px rgba(109, 140, 255, 0.18);
@@ -1479,7 +1482,8 @@ body {
 
 .upload-panel select:disabled,
 .edit-field select:disabled,
-.gen-field select:disabled {
+.gen-field select:disabled,
+.copy-ref-row select:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -1487,9 +1491,31 @@ body {
 /* Windows Chromium 的原生下拉清單也會吃這兩行，避免白底 */
 .upload-panel select option,
 .edit-field select option,
-.gen-field select option {
+.gen-field select option,
+.copy-ref-row select option {
   background: #111827;
   color: var(--text);
+}
+
+/* 參考卡片底部的「複製到」目標專案下拉 */
+.copy-ref-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-ref-row select {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.copy-ref-label {
+  flex-shrink: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
 }
 
 /* ---------- 分鏡生成設定（尺寸 / turbo） ---------- */
