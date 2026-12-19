@@ -1,0 +1,222 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting on a wooden chair in a small dim room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a wall covered with sticky notes behind him, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "ref_leo_window",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing by a window in a dark room, looking out at a city night view, cool blue city light on his face, 16:9"
+    },
+    {
+      "id": "ref_leo_doorway_exit",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, seen from behind walking out of an apartment doorway into a dim warm yellow corridor, 16:9"
+    },
+    {
+      "id": "ref_leo_young_memory",
+      "type": "character_with_env",
+      "prompt": "a younger thin man in his early twenties with messy short black hair, no glasses, a plain white shirt, sitting alone in a dark room at night, writing on a sticky note under a warm desk lamp, faded warm color grade with cold blue edge flicker, 16:9"
+    },
+    {
+      "id": "ref_apartment_room",
+      "type": "env",
+      "prompt": "a small sparsely furnished room on the top floor of an old apartment building, only a wooden chair, a projector on a small table, and a wall covered with hundreds of sticky notes, warm yellow desk lamp light, cool blue projector glow, 16:9"
+    },
+    {
+      "id": "ref_sticky_wall",
+      "type": "env",
+      "prompt": "a close-up of a wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, warm yellow desk lamp light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_sticky_seven",
+      "type": "env",
+      "prompt": "a close-up of a single yellow sticky note with a handwritten number seven, warm yellow desk lamp light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_queue_interface",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a reservation queue list, the top entry grayed out reading 已完成——張女士《量子離別》：三分，已銷毀, the entry below flashing with the name 林先生, waiting time two years and nine months, film title 《黃昏的數據》, runtime four hours twenty minutes, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_cancel_dialog",
+      "type": "env",
+      "prompt": "a close-up of a screen showing a confirmation dialog box reading 您確定要取消嗎？取消後，該預約將永久失效。, two buttons reading 確定 and 取消, interface text only, not a subtitle, cold white screen light, 16:9"
+    },
+    {
+      "id": "ref_city_night",
+      "type": "env",
+      "prompt": "a city night view from a high window, countless lights flickering, every window glowing with a faint screen light, deep blue and warm orange contrast, 16:9"
+    },
+    {
+      "id": "ref_phone_message",
+      "type": "env",
+      "prompt": "a close-up of a phone screen showing a messaging thread, one outgoing message reading 明天，圖書館，最後一排。我想跟妳一起看一部電影。, one incoming reply reading 好。但我沒有放映機。, interface text only, not a subtitle, cold white phone light, 16:9"
+    },
+    {
+      "id": "ref_playback_interface",
+      "type": "env",
+      "prompt": "a close-up of a projector interface screen in a dark room, the screen dark and powered down, a faint reflection on the glass, 16:9"
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"不用放映機。我們看同一本書就好。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_amo",
+      "type": "audio",
+      "prompt": "a woman in her early thirties with a quiet, even, slightly amused voice speaking in Mandarin, saying \"好。但我沒有放映機。\", about 4 seconds, close-mic recording, quiet room tone"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "integrated_multimodal_description: [Shot 1] A wide shot of an old apartment building at night, the single lit window on the top floor, deep blue night sky, city lights in the distance. The camera slowly tilts up to the lit window. [Shot 2] At 00:04.000, the camera cuts to a medium shot inside the dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie enters and does not turn on the light, he sits down on the wooden chair facing the sticky note wall, the faint cool blue glow from the projector screen on his face, the wall of sticky notes dimly lit behind him. The camera stays static. overall_soundscape: The soft click of a door closing, slow footsteps on a wooden floor, the creak of a wooden chair, the faint hum of a projector in standby, near silence. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_city_night",
+        "ref_leo_screening",
+        "ref_apartment_room"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the wall densely covered with hundreds of colorful sticky notes, each with a handwritten number from zero to ten, dim cool blue light, the camera slowly pans across the wall. The camera stays static. overall_soundscape: The faint hum of a projector in standby, near silence, a quiet breath. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sticky_wall"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting alone at a desk at night, a movie playing on a small screen in front of him, the film title blurred and unreadable, faded warm color grade with cold blue edge flicker. [Shot 2] At 00:04.000, the camera cuts to a close-up of his hand writing the number seven on a yellow sticky note, faded warm color grade with cold blue edge flicker. [Shot 3] At 00:07.000, the camera cuts back to the present, the thin man in his thirties with messy short black hair and round wire-frame glasses sitting in the dark room, the cool blue screen glow on his face, his eyes fixed on the sticky note wall. The camera stays static throughout. overall_soundscape: The faint audio of an old movie playing softly, the scratch of a pen on paper, then the faint hum of a projector in standby in the present, near silence. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_young_memory",
+        "ref_sticky_seven",
+        "ref_leo_screening"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie stands up from the chair and walks to the projector, the screen still showing the reservation queue interface, cool blue screen glow. [Shot 2] At 00:04.000, the camera cuts to a close-up of the reservation queue interface, the top entry grayed out reading 已完成——張女士《量子離別》：三分，已銷毀, the entry below flashing with the name 林先生, waiting time two years and nine months, film title 《黃昏的數據》, runtime four hours twenty minutes, interface text only, not a subtitle. The camera stays static throughout. overall_soundscape: The creak of a wooden chair, slow footsteps on a wooden floor, the faint hum of a projector, a soft digital flicker sound from the interface. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_queue_interface",
+        "ref_apartment_room"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue screen glow on his face, he stares at the screen for a long moment without moving, his expression unreadable. The camera stays static. overall_soundscape: The faint hum of a projector, near silence, a quiet breath. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_screening"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a hand reaching toward the screen and pressing the cancel button, the screen shifting to a confirmation dialog box reading 您確定要取消嗎？取消後，該預約將永久失效。, two buttons reading 確定 and 取消, interface text only, not a subtitle. [Shot 2] At 00:04.000, the camera cuts to a close-up of the same hand pressing the 確定 button. The camera stays static throughout. overall_soundscape: The soft tap of a finger on glass, a sharp digital click as the confirmation appears, a second soft tap as the button is pressed, a low digital power-down tone. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_cancel_dialog",
+        "ref_leo_screening"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the projector screen going dark, the cool blue glow fading out, the dark room now lit only by the faint city light from the window. The camera stays static. overall_soundscape: A low digital power-down tone, the projector fan winding down, near silence. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_playback_interface",
+        "ref_apartment_room"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie walks to the window and stands looking out, cool blue city light on his face. [Shot 2] At 00:04.000, the camera cuts to a view from the window onto a city night view, countless lights flickering, every window glowing with a faint screen light, deep blue and warm orange contrast. The camera slowly pans across the city. overall_soundscape: Slow footsteps on a wooden floor, the faint hum of the city at night, distant traffic, near silence inside the room. non_diegetic_music: N/A",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_window",
+        "ref_city_night"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a hand holding a phone, typing a message, the screen showing a messaging thread, the outgoing message reading 明天，圖書館，最後一排。我想跟妳一起看一部電影。, interface text only, not a subtitle, cold white phone light. [Shot 2] At 00:04.000, the camera cuts to a close-up of the phone screen, an incoming reply appears reading 好。但我沒有放映機。, interface text only, not a subtitle. The camera stays static throughout. overall_soundscape: Soft tapping on a phone screen, a soft message sent tone, a soft message received tone, near silence. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "明天，圖書館，最後一排。我想跟妳一起看一部電影。 好。但我沒有放映機。",
+      "ref_ids": [
+        "ref_phone_message",
+        "ref_leo_window",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue city light on his face, he reads the reply and breaks into a small, genuine smile, then types a reply. The camera stays static. He says, \"<d>[中文] 不用放映機。我們看同一本書就好。</d>\" overall_soundscape: Soft tapping on a phone screen, a quiet amused exhale, a soft message sent tone, near silence. non_diegetic_music: N/A",
+      "duration": 4,
+      "dialog": "不用放映機。我們看同一本書就好。",
+      "ref_ids": [
+        "ref_leo_window",
+        "ref_phone_message",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie puts down the phone and walks to the sticky note wall, cool blue city light from the window behind him. [Shot 2] At 00:04.000, the camera cuts to a close-up of his hand peeling the first sticky note off the wall, the note with the handwritten number seven, warm faint city light, shallow depth of field. [Shot 3] At 00:07.000, the camera cuts to a close-up of the same hand flipping the sticky note over and writing a line on the back reading 第一部被記住的電影。, warm faint city light, shallow depth of field. The camera stays static throughout. overall_soundscape: Soft footsteps on a wooden floor, the gentle peel of paper from a wall, the scratch of a pen on paper, near silence. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_sticky_seven",
+        "ref_sticky_wall"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the hand pressing the flipped sticky note back onto the wall among hundreds of other sticky notes, the back side now showing the handwritten line 第一部被記住的電影。, warm faint city light, shallow depth of field. The camera stays static. overall_soundscape: The soft press of paper on paper, near silence, a quiet breath. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_sticky_wall",
+        "ref_sticky_seven"
+      ]
+    },
+    {
+      "id": "s13",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the dark room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie turns away from the sticky note wall and walks toward the door, the projector screen stays dark and powered down, he does not touch it. [Shot 2] At 00:05.000, the camera cuts to a close-up of the projector screen in the dark, untouched, faint reflection on the glass. [Shot 3] At 00:07.000, the camera cuts to the apartment doorway, the thin man seen from behind walking out into the dim warm yellow corridor, the door closing behind him. The camera stays static throughout. overall_soundscape: Slow footsteps on a wooden floor, the soft click of a door opening, footsteps in a corridor, the soft click of a door closing, near silence. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_screening",
+        "ref_playback_interface",
+        "ref_leo_doorway_exit"
+      ]
+    },
+    {
+      "id": "s14",
+      "prompt": "integrated_multimodal_description: [Shot 1] A wide shot of the dark room, the projector screen powered down, the sticky note wall faintly lit by city light from the window, the chair empty, the room still. The camera slowly pulls back toward the window. overall_soundscape: The faint hum of the city at night, near silence, a single distant car passing. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_apartment_room",
+        "ref_sticky_wall",
+        "ref_city_night"
+      ]
+    }
+  ]
+}
