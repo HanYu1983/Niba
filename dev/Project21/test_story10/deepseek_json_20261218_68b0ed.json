@@ -1,0 +1,186 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_library",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, standing in a narrow aisle between tall old bookshelves in a quiet public library, holding an old hardcover book, cold white fluorescent ceiling light, 16:9"
+    },
+    {
+      "id": "ref_amo_library",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with shoulder-length straight black hair, wearing a plain gray coat and dark trousers, no devices on her wrists or hands, holding an old worn paperback novel, standing in a narrow aisle between tall old bookshelves in a quiet public library, cold white fluorescent ceiling light, 16:9"
+    },
+    {
+      "id": "ref_library_aisle",
+      "type": "env",
+      "prompt": "a narrow aisle between tall bookshelves in a quiet public library, cold white fluorescent ceiling light, 16:9"
+    },
+    {
+      "id": "ref_old_book",
+      "type": "env",
+      "prompt": "a close-up of an old hardcover book with a faded French author name and a twentieth-century publication year on the cover, worn cloth binding, cold white library light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_book_page",
+      "type": "env",
+      "prompt": "a close-up of an old book page with a single underlined sentence in French, the line reading 電影不是導演的藝術，是觀眾的藝術, yellowed paper, cold white library light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_other_readers",
+      "type": "env",
+      "prompt": "a close-up of several library readers' wrists and hands, each wearing a glowing generation device or holding a tablet, cold white library light, 16:9"
+    },
+    {
+      "id": "ref_amo_old_novel",
+      "type": "env",
+      "prompt": "a close-up of an old worn paperback novel held in a woman's hand, faded cover, creased spine, cold white library light, shallow depth of field, 16:9"
+    },
+    {
+      "id": "ref_footprint",
+      "type": "env",
+      "prompt": "A close-up of a single, blurred footprint on worn wooden flooring within a narrow library aisle; dust particles float in the air, illuminated by dim, cool-white light. Shallow depth of field, 16:9 aspect ratio."
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"妳不看電影嗎？\", about 4 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_amo",
+      "type": "audio",
+      "prompt": "a woman in her early thirties with a quiet, even, slightly amused voice speaking in Mandarin, saying \"我不拍。我只看看。\", about 4 seconds, close-mic recording, quiet room tone"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "integrated_multimodal_description: [Shot 1] A narrow aisle between tall old bookshelves in a quiet public library, dim cold white fluorescent light, dust particles in the air, worn wooden floor. The camera slowly tracks forward along the aisle toward the last row. [Shot 2] At 00:04.000, the camera cuts to a close-up of a hand pulling an old hardcover book from a low shelf, the faded French author name and publication year on the cover visible. The camera stays static. overall_soundscape: The low hum of library ventilation, soft footsteps on a wooden floor, the dry scrape of a book being pulled from a shelf, a faint distant page turn. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_library_aisle",
+        "ref_old_book"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of an old book page, yellowed paper, a single underlined sentence reading 電影不是導演的藝術，是觀眾的藝術. A finger traces along the underlined line and stops at the end. The camera stays static. overall_soundscape: The low hum of library ventilation, the soft rustle of a page, a quiet breath. non_diegetic_music: N/A",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_library"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot in the narrow library aisle, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie holds the old hardcover book, cold white fluorescent light. He glances to his side and notices a woman standing beside him. [Shot 2] At 00:04.000, the camera cuts to a medium shot of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, holding an old worn paperback novel, her wrists and hands empty, no devices, cold white fluorescent light. The camera stays static throughout. overall_soundscape: The low hum of library ventilation, a faint page turn, the soft creak of a floorboard as someone shifts weight. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_library",
+        "ref_amo_library",
+        "ref_library_aisle"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the empty wrists and hands of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, holding an old worn paperback novel, no devices, no wristband, no phone, cold white fluorescent light. [Shot 2] At 00:03.000, the camera cuts to a close-up of several other library readers' wrists and hands, each wearing a glowing generation device or holding a tablet. The camera stays static throughout. overall_soundscape: The low hum of library ventilation, faint digital notification sounds from nearby devices, a soft page turn. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_amo_library",
+        "ref_other_readers",
+        "ref_amo_old_novel"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot in the narrow library aisle, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie looks at the woman in the plain gray coat, cold white fluorescent light. He says, \"<d>[中文] 妳不看電影嗎？</d>\" [Shot 2] At 00:04.000, the camera cuts to a close-up of the woman in her early thirties with shoulder-length straight black hair, she looks up from her book, meets his eyes, cold white fluorescent light. She says, \"<d>[中文] 看。但我只看別人拍的。</d>\" The camera stays static throughout. overall_soundscape: The low hum of library ventilation, a soft page turn, a brief quiet pause. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "妳不看電影嗎？ 看。但我只看別人拍的。",
+      "ref_ids": [
+        "ref_leo_library",
+        "ref_amo_library",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cold white fluorescent light on his face, he frowns slightly. He says, \"<d>[中文] 什麼意思？</d>\" [Shot 2] At 00:03.000, the camera cuts to a close-up of the woman in her early thirties with shoulder-length straight black hair, her expression calm, she speaks evenly. She says, \"<d>[中文] 我不拍。我只看看。</d>\" The camera stays static throughout. overall_soundscape: The low hum of library ventilation, a faint page turn, a quiet breath. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "什麼意思？ 我不拍。我只看看。",
+      "ref_ids": [
+        "ref_leo_library",
+        "ref_amo_library",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cold white fluorescent light, his fingers stop on the old book page, his eyes widen slightly, he goes still, a long pause. The camera stays static. overall_soundscape: The low hum of library ventilation, a faint distant page turn, complete stillness from the two characters, a quiet breath. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_library"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot in the narrow library aisle, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie speaks, cold white fluorescent light. He says, \"<d>[中文] 妳叫什麼名字？</d>\" [Shot 2] At 00:03.000, the camera cuts to a close-up of the woman in her early thirties with shoulder-length straight black hair, she answers quietly. She says, \"<d>[中文] 阿莫。</d>\" [Shot 3] At 00:05.000, the camera cuts back to a close-up of the thin man, he repeats the name slowly. He says, \"<d>[中文] 阿莫。</d>\" [Shot 4] At 00:07.000, the camera cuts to a close-up of the thin man speaking again. He says, \"<d>[中文] 妳知道我是誰嗎？</d>\" The camera stays static throughout. overall_soundscape: The low hum of library ventilation, a faint page turn, a quiet breath, a soft footstep on the wooden floor. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "妳叫什麼名字？ 阿莫。 阿莫。 妳知道我是誰嗎？",
+      "ref_ids": [
+        "ref_leo_library",
+        "ref_amo_library",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the woman in her early thirties with shoulder-length straight black hair, cold white fluorescent light, she speaks calmly. She says, \"<d>[中文] 知道，你是那個一天看十二小時的人。</d>\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses, he asks. He says, \"<d>[中文] 妳排過我的預約名單嗎？</d>\" [Shot 3] At 00:08.000, the camera cuts to a close-up of the woman, she answers simply. She says, \"<d>[中文] 沒有。</d>\" The camera stays static throughout. overall_soundscape: The low hum of library ventilation, a faint page turn, a quiet breath. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "知道，你是那個一天看十二小時的人。 妳排過我的預約名單嗎？ 沒有。",
+      "ref_ids": [
+        "ref_amo_library",
+        "ref_leo_library",
+        "audio_amo",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses, cold white fluorescent light, he asks quietly. He says, \"<d>[中文] 為什麼？</d>\" [Shot 2] At 00:03.000, the camera cuts to a medium shot of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, she closes the old novel and places it back on the shelf, cold white fluorescent light. [Shot 3] At 00:07.000, the camera cuts to a close-up of the woman, she speaks evenly. She says, \"<d>[中文] 因為我不需要你看我的作品。我沒有作品。</d>\" The camera stays static throughout. overall_soundscape: The low hum of library ventilation, the soft thump of a book being placed back on a shelf, a quiet breath. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "為什麼？ 因為我不需要你看我的作品。我沒有作品。",
+      "ref_ids": [
+        "ref_leo_library",
+        "ref_amo_library",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses, cold white fluorescent light on his face, he stands still, his chest rises and falls slightly, his eyes fixed on the empty space where the woman stood, a long quiet pause. The camera stays static. overall_soundscape: The low hum of library ventilation, a faint distant page turn, a quiet unsteady breath from the man. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_library"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot in the narrow library aisle, the woman in her early thirties with shoulder-length straight black hair in a plain gray coat stands by the shelf, holding the old worn paperback novel, she turns a page slowly, cold white fluorescent light, dust particles in the air. [Shot 2] At 00:03.000, a slow dissolve transitions the same woman in the same gray coat into a warm golden beach on a deserted island at sunset, she continues turning the page of the same novel, soft sand under her feet, gentle waves in the background, warm golden light, the edges of the frame flickering with a faint cold blue pixel shimmer marking it as an imagined space. [Shot 3] At 00:06.000, the camera cuts to an extreme close-up of the man's eye, the sandy beach scene reflected inside his dark pupil, the reflection slowly shrinking to a tiny point of light at the center of the pupil, then the frame fades to black. The camera stays static. overall_soundscape: The low hum of library ventilation, a soft page turn, then a gentle distant ocean wave sound fading in, a quiet unsteady breath from the man, the wave sound fading out into silence. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_library_aisle",
+        "ref_amo_library",
+        "ref_leo_library"
+      ]
+    }
+  ]
+}

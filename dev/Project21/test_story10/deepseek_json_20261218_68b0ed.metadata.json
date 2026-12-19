@@ -1,0 +1,36 @@
+{
+  "projectKey": "test_story10/deepseek_json_20261218_68b0ed.json",
+  "name": "孤島放映機 第六章：沉默者",
+  "description": "遇見沉默者的那天，李奧正在圖書館找一本早就絕版的書。\n\n那本書是二十世紀的影評集，作者是個沒沒無聞的法國人，寫過一句話：「電影不是導演的藝術，是觀眾的藝術。」李奧想再看看那句話，確認自己沒有記錯。",
+  "updatedAt": "2026-12-19T10:51:20.745Z",
+  "selectedRefs": {
+    "audio_leo": "t2v_1797536847752_00001_.wav",
+    "ref_library_aisle": "plate_00184_.png",
+    "ref_footprint": "plate_00179_.png"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [
+    "s11"
+  ],
+  "flaggedShots": [],
+  "generation": {
+    "width": 480,
+    "height": 864,
+    "turbo": false,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "孤島放映機 第六章：沉默者",
+    "description": "遇見沉默者的那天，李奧正在圖書館找一本早就絕版的書。\n\n那本書是二十世紀的影評集，作者是個沒沒無聞的法國人，寫過一句話：「電影不是導演的藝術，是觀眾的藝術。」李奧想再看看那句話，確認自己沒有記錯。",
+    "playlist": "孤島放映機",
+    "privacy": "private"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
