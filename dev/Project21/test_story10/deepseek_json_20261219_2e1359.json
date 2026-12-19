@@ -1,0 +1,227 @@
+{
+  "references": [
+    {
+      "id": "ref_leo_stairwell",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie with the zipper pulled halfway open and black trousers, standing in a narrow old apartment stairwell, dim warm yellow light, peeling paint on the walls, 16:9"
+    },
+    {
+      "id": "ref_leo_amo_room",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie removed and a light beige t-shirt visible, black trousers, standing in a small simple room with a bed, a table, and a window, warm afternoon light, 16:9"
+    },
+    {
+      "id": "ref_amo_stairwell",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with shoulder-length straight black hair, wearing a plain gray coat and dark trousers, standing in a narrow old apartment stairwell, dim warm yellow light, peeling paint on the walls, 16:9"
+    },
+    {
+      "id": "ref_amo_room",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with shoulder-length straight black hair, wearing a plain gray coat and dark trousers, standing in a small simple room with a bed, a table, and a window, warm afternoon light, 16:9"
+    },
+    {
+      "id": "ref_amo_window",
+      "type": "character_with_env",
+      "prompt": "a woman in her early thirties with shoulder-length straight black hair, wearing a plain gray coat and dark trousers, standing by a window with her back to the camera, looking out at an old residential neighborhood, warm afternoon light, 16:9"
+    },
+    {
+      "id": "ref_stairwell",
+      "type": "env",
+      "prompt": "a narrow old apartment stairwell with no elevator, peeling paint on the walls, dim warm yellow light, worn concrete steps, 16:9"
+    },
+    {
+      "id": "ref_amo_room_env",
+      "type": "env",
+      "prompt": "a small simple room with only a bed, a table, and a window, a few books on the table, a potted plant on the windowsill, no projector, no screen, no hard drive, warm afternoon light, 16:9"
+    },
+    {
+      "id": "ref_window_view",
+      "type": "env",
+      "prompt": "a view from a window onto an old residential neighborhood, laundry hanging on balconies, a person walking a dog, a person smoking on a balcony, warm afternoon light, 16:9"
+    },
+    {
+      "id": "ref_leo_screening",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, a dark gray hoodie and black trousers, sitting on a wooden chair in a small dim room, a warm yellow desk lamp on the left, a cool blue-white glow from a projector screen in front of him, a wall covered with sticky notes behind him, low-key lighting, warm-cool contrast, 16:9"
+    },
+    {
+      "id": "audio_leo",
+      "type": "audio",
+      "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"我想看妳。不是那種看，是那種看。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "audio_amo",
+      "type": "audio",
+      "prompt": "a woman in her early thirties with a quiet, even, slightly amused voice speaking in Mandarin, saying \"我看了三百部，但我記得全部。\", about 5 seconds, close-mic recording, quiet room tone"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "prompt": "integrated_multimodal_description: [Shot 1] A wide shot of an old apartment building in the north of the city, no elevator, weathered facade, warm afternoon light. The camera slowly tilts up the building. [Shot 2] At 00:04.000, the camera cuts to a narrow old apartment stairwell, the camera positioned behind the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie with the zipper pulled halfway open, we see his back as he climbs upward, ahead of him on the same upward path is the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, also climbing upward, her back to the camera, she glances back over her shoulder at him once, both moving up the stairs in the same direction, the man's gaze fixed on her back, dim warm yellow light. The camera follows them upward from behind. overall_soundscape: The echo of footsteps on concrete stairs moving upward, heavy breathing from the man, the faint rustle of a coat, distant street sounds through a window. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_stairwell",
+        "ref_amo_stairwell",
+        "ref_leo_stairwell"
+      ]
+    },
+    {
+      "id": "s02",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot on the stairwell landing, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie with the zipper pulled halfway open leans against the wall, panting, wiping sweat from his forehead, dim warm yellow light. The woman in the plain gray coat stands a few steps above, looking down at him. She says, \"<d>[中文] 你體力很差。看電影不能只看，要運動。</d>\" [Shot 2] At 00:06.000, the camera cuts to a close-up of the man, still catching his breath, he answers. He says, \"<d>[中文] 我知道。但我沒時間。</d>\" The camera stays static throughout. overall_soundscape: The echo of footsteps on concrete stairs, heavy panting from the man, the faint rustle of a coat, a quiet amused exhale from the woman. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "你體力很差。看電影不能只看，要運動。 我知道。但我沒時間。",
+      "ref_ids": [
+        "ref_leo_stairwell",
+        "ref_amo_stairwell",
+        "audio_amo",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s03",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot at the door of an apartment, the woman in her early thirties with shoulder-length straight black hair in a plain gray coat turns the key and opens the door, warm afternoon light spilling out from inside, dim warm yellow corridor light behind them. [Shot 2] At 00:04.000, the camera cuts to a wide shot of a small simple room with only a bed, a table, and a window, a few books on the table, a potted plant on the windowsill, no projector, no screen, no hard drive, warm afternoon light. The camera slowly pans across the empty table and the bare wall. overall_soundscape: The click of a key in a lock, a door creaking open, soft footsteps entering a room. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_amo_room",
+        "ref_amo_room_env"
+      ]
+    },
+    {
+      "id": "s04",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the small simple room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie stands by the table, he pulls the zipper open, takes off the hoodie, and drapes it over the back of a chair, a light beige t-shirt visible underneath, warm afternoon light. [Shot 2] At 00:05.000, the camera cuts to a close-up of the empty table surface, only a few books, no projector, no screen, no hard drive, warm afternoon light. The camera stays static throughout. overall_soundscape: The soft rustle of fabric being taken off, the hoodie draping over a chair, a quiet exhale, the faint distant sound of the neighborhood outside. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room_env"
+      ]
+    },
+    {
+      "id": "s05",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the small simple room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt looks around the room, then asks, warm afternoon light. He says, \"<d>[中文] 你的放映機呢？</d>\" [Shot 2] At 00:04.000, the camera cuts to a close-up of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, she answers calmly. She says, \"<d>[中文] 我沒有放映機。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, a soft footstep on the wooden floor. non_diegetic_music: N/A",
+      "duration": 3,
+      "dialog": "你的放映機呢？ 我沒有放映機。",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s06",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light on his face, he asks. He says, \"<d>[中文] 那妳怎麼看電影？</d>\" [Shot 2] At 00:04.000, the camera cuts to a close-up of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, she raises one finger and points to her own temple, warm afternoon light. [Shot 3] At 00:06.000, the camera cuts to a close-up of her face, she speaks evenly. She says, \"<d>[中文] 我用這裡看。我在圖書館看，在公園看，在公車上看。我不需要一台機器，我只需要眼睛。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, a soft rustle of fabric as she raises her hand. non_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "那妳怎麼看電影？ 我用這裡看。我在圖書館看，在公園看，在公車上看。我不需要一台機器，我只需要眼睛。",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s07",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he is silent for a long moment, his eyes fixed on her, his fingers loosely clasped, the room quiet. The camera stays static. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, a faint creak of the floorboard, near silence. non_diegetic_music: N/A",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_amo_room"
+      ]
+    },
+    {
+      "id": "s08",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he asks quietly. He says, \"<d>[中文] 妳知道這個世界有多少部電影嗎？</d>\" [Shot 2] At 00:04.000, the camera cuts to a close-up of the woman, she answers immediately. She says, \"<d>[中文] 知道。大概七兆部。</d>\" [Shot 3] At 00:06.000, the camera cuts back to the man, he asks. He says, \"<d>[中文] 妳看過幾部？</d>\" [Shot 4] At 00:08.000, the camera cuts to the woman, she answers. She says, \"<d>[中文] 大概三百部。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, a faint creak of the floorboard. non_diegetic_music: N/A",
+      "duration": 8,
+      "dialog": "妳知道這個世界有多少部電影嗎？ 知道。大概七兆部。 妳看過幾部？ 大概三百部。",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s09",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he leans forward slightly, his voice rising. He says, \"<d>[中文] 三百部？那連兆億分之一都不到——</d>\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the woman, she interrupts calmly, raising one hand slightly. She says, \"<d>[中文] 對。但我記得每一部。我看得慢，我一次只看一部，看完之後我會想很久。我不需要看很多，我只需要看得很深。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, the soft rustle of a hand being raised. non_diegetic_music: N/A",
+      "duration": 14,
+      "dialog": "三百部？那連兆億分之一都不到—— 對。但我記得每一部。我看得慢，我一次只看一部，看完之後我會想很久。我不需要看很多，我只需要看得很深。",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s10",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he lowers his head and looks at his own hands, a faint bitter half-smile on his face, his fingers slowly curling. A translucent digital counter flickers briefly beside his head reading eight hundred thousand hours, then fades, interface text only, not a subtitle. The camera stays static. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet unsteady breath, near silence. non_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_leo_amo_room"
+      ]
+    },
+    {
+      "id": "s11",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he looks up at her, his voice quiet. He says, \"<d>[中文] 阿莫。妳願意讓我看妳嗎？</d>\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the woman, she smiles slightly. She says, \"<d>[中文] 我又沒有作品。</d>\" [Shot 3] At 00:07.000, the camera cuts back to the man, he speaks earnestly. He says, \"<d>[中文] 不是作品。是妳。我想看妳。不是那種看，是那種看。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet breath, a soft footstep on the wooden floor. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "阿莫。妳願意讓我看妳嗎？ 我又沒有作品。 不是作品。是妳。我想看妳。不是那種看，是那種看。",
+      "ref_ids": [
+        "ref_leo_amo_room",
+        "ref_amo_room",
+        "audio_leo",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s12",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the small simple room, the woman in her early thirties with shoulder-length straight black hair in a plain gray coat does not answer, she walks to the window and stands with her back to the camera, looking out, warm afternoon light. The camera stays static. [Shot 2] At 00:05.000, the camera cuts to a view from the window onto an old residential neighborhood, laundry hanging on balconies, a person walking a dog, a person smoking on a balcony, warm afternoon light. The camera slowly pans across the neighborhood. overall_soundscape: Soft footsteps on the wooden floor, the faint distant sounds of the neighborhood, a dog barking far away, laundry flapping in the wind, near silence inside the room. non_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_amo_window",
+        "ref_window_view",
+        "ref_amo_room"
+      ]
+    },
+    {
+      "id": "s13",
+      "prompt": "integrated_multimodal_description: [Shot 1] A medium shot of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat standing by the window, her back to the camera, warm afternoon light, she speaks quietly. She says, \"<d>[中文] 李奧，你知道為什麼這個世界變成這樣嗎？</d>\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he answers quietly. He says, \"<d>[中文] 為什麼？</d>\" The camera stays static throughout. overall_soundscape: The faint distant sounds of the neighborhood, laundry flapping in the wind, a quiet breath. non_diegetic_music: N/A",
+      "duration": 5,
+      "dialog": "李奧，你知道為什麼這個世界變成這樣嗎？ 為什麼？",
+      "ref_ids": [
+        "ref_amo_window",
+        "ref_leo_amo_room",
+        "audio_amo",
+        "audio_leo"
+      ]
+    },
+    {
+      "id": "s14",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the woman in her early thirties with shoulder-length straight black hair in a plain gray coat, still by the window with her back to the camera, warm afternoon light, she speaks slowly. She says, \"<d>[中文] 因為每個人都想被看見，但沒有人想看見別人。每個人都想當作者，但沒有人想當觀眾。所以我們拍了七兆部電影，卻沒有一部真正被看完。</d>\" [Shot 2] At 00:09.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he is silent, his eyes lowered. The camera stays static throughout. overall_soundscape: The faint distant sounds of the neighborhood, laundry flapping in the wind, a quiet breath, near silence. non_diegetic_music: N/A",
+      "duration": 13,
+      "dialog": "因為每個人都想被看見，但沒有人想看見別人。每個人都想當作者，但沒有人想當觀眾。所以我們拍了七兆部電影，卻沒有一部真正被看完。",
+      "ref_ids": [
+        "ref_amo_window",
+        "ref_leo_amo_room",
+        "audio_amo"
+      ]
+    },
+    {
+      "id": "s15",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the woman in her early thirties with shoulder-length straight black hair, she turns her head to look back over her shoulder at the man, warm afternoon light on her face. She says, \"<d>[中文] 你看了八萬個小時，但你記得幾部？</d>\" [Shot 2] At 00:05.000, the camera cuts to a close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he says nothing, his jaw tightens, his eyes lowered. [Shot 3] At 00:08.000, the camera cuts back to the woman, still looking over her shoulder, she speaks evenly. She says, \"<d>[中文] 我看了三百部。但我記得全部。</d>\" The camera stays static throughout. overall_soundscape: The faint distant sounds of the neighborhood, laundry flapping in the wind, a quiet breath, near silence. non_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "你看了八萬個小時，但你記得幾部？ 我看了三百部。但我記得全部。",
+      "ref_ids": [
+        "ref_amo_window",
+        "ref_leo_amo_room",
+        "audio_amo"
+      ]
+    }
+  ]
+}

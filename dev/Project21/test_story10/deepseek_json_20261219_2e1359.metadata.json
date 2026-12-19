@@ -1,0 +1,32 @@
+{
+  "projectKey": "test_story10/deepseek_json_20261219_2e1359.json",
+  "name": "孤島放映機 第七章：沒有放映機的房間",
+  "description": "阿莫的住處在城北一棟沒有電梯的老公寓裡。李奧跟著她走上去，爬了五層樓，喘得不行。\n\n「你體力很差，」阿莫說，「看電影不能只看，要運動。」\n\n「我知道，」李奧說，「但我沒時間。」",
+  "updatedAt": "2026-12-19T15:17:38.261Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [
+    "s04"
+  ],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
