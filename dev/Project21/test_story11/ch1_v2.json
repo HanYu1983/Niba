@@ -1,0 +1,272 @@
+{
+  "references": [
+    {
+      "id": "ref_env_mars_outpost_console",
+      "type": "env",
+      "prompt": "Empty, dim, sterile interior of a Martian outpost control room at night, showing a dark metallic communications console, cold monitor glow, and a red status indicator on the dashboard, with heavy airlock bulkheads in the background. No people, no subtitles, no captions."
+    },
+    {
+      "id": "ref_link_subway_night",
+      "type": "character_with_env",
+      "prompt": "A handsome yet weathered man in his early 30s with a sharp jawline, tousled short black hair, intense calm eyes with slight fatigue, light stubble, and a worn dark gray tactical utility jacket over a dark shirt. He sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night, dimly lit by a flickering green phosphor radio monitor and cold shadows, with peeling concrete walls and an old scrap generator behind him. No subtitles, no captions."
+    },
+    {
+      "id": "ref_ada_mars_outpost",
+      "type": "character_with_env",
+      "prompt": "A pale, striking woman in her late 20s with sharp delicate features, slightly tousled shoulder-length dark hair, faint dark circles under her expressive melancholic eyes, wearing a weathered off-white fitted utilitarian space mining jumpsuit. She sits in the dim, sterile control room of a Martian outpost at night, illuminated by cold console lights and a faint red status glow on the dashboard behind her, with metallic bulkheads and observation glass in the background. No subtitles, no captions."
+    },
+    {
+      "id": "audio_link",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a gaunt man in his early thirties with messy short dark hair and patchy stubble in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"效率是機器的美德。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "audio_ada",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"我現在感覺到的，不只是系統為了保護硬體而運行的指令。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium shot of Link, weathered man in worn dark gray tactical jacket, curled at a cluttered metal desk in the damp subway machine room, green phosphor radio monitor flickering, flat white-noise waveform, scrap generator behind him, an empty chair beside him. A patrol robot light sweeps under the door and Link presses lower, still watching the screen. The camera pushes in slowly. Clean unobstructed frame.\n\noverall_soundscape: Harsh radio white noise, dripping water, distant patrol robot servos and a repeated muffled command outside the door, Link breathing shallowly.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Insert close-up, only hands and equipment, no face: Link oil-stained fingers hovering over a grimy keyboard beside the green phosphor waveform screen, flat noise giving one hesitant irregular pulse, then another, his fingers trembling slightly before touching the keys. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: White noise thinning around two soft irregular electronic pulses, a held breath, faint keyboard plastic creaks.\n\nnon_diegetic_music: A single low piano note, sparse and uncertain, fading into silence.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, typing at the metal desk, green monitor light on his face, sending the message then staring at the empty reply space to his right. The camera rocks gently handheld. Link whispers, \"<d>[中文] 這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Uneven keystrokes, a soft send tone, white noise returning, scrap generator creaking behind him.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "[Reference lock] @Image1 is only for the Mars console environment and direction, no people in the reference. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Insert shot of the empty Mars outpost console, cold monitor glow, red status indicator, heavy airlock bulkheads behind, a small cleaning robot bumping repeatedly against the door at frame edge, expired nutrition paste tubes beside an empty chair. The dark screen suddenly lights up. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Low life-support hum, cleaning robot bumping the door in a dull rhythm, dust wind against metal, then a soft terminal chime.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_console"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, hand freezing in mid-air above the console keyboard, cold monitor light washing her face as she looks left at the lit screen. The camera pushes in slightly. Ada murmurs, \"<d>[中文] 有人？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Terminal chime fading, life-support hum, a sharp small inhale, cleaning robot stopping against the door.\n\nnon_diegetic_music: A single low piano note answering the earlier pulse, sparse and uncertain.",
+      "duration": 5,
+      "dialog": "有人？",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, typing fast and hard at the Mars console, jaw tight, glancing left at the private mining frequency indicator. The camera tracks slightly with her hands. Ada says, \"<d>[中文] 你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Fast hard keystrokes, terminal hum, dust wind outside the metal wall, her irritated exhale.\n\nnon_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_07L_split",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Split-screen material, left half only: Link occupies the left half of frame in medium close-up, eyes at fixed height, gaze toward off-screen right toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, reading the reply, bitter smile, shaking his head, scrap generator squeaking behind him. The camera stays static. Link says, \"<d>[中文] 程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Scrap generator squeaking unevenly, white noise low, a dry bitter chuckle, dripping water.\n\nnon_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_07R_split",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Split-screen material, right half only: Ada occupies the right half of frame in medium close-up, eyes at the same fixed height as Link, gaze toward off-screen left toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, listening to the incoming message, eyes narrowing, fingertip tapping the console once, not typing yet. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Terminal hum, fingertip tapping metal, dust wind outside, her controlled breathing.\n\nnon_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_mars_outpost"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Close-up of Link, weathered man in worn dark gray tactical jacket, rubbing his freezing hands before typing again, breath fogging faintly in green monitor light. The camera pushes in slowly. Link says, \"<d>[中文] 這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Hands rubbing fabric, slower keystrokes, generator sputtering.\n\nnon_diegetic_music: Soft low strings, tired and restrained, barely rising.",
+      "duration": 8,
+      "dialog": "這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, scoffing and pointing left at power and satellite protocol indicators on the console. The camera rocks gently handheld. Ada says, \"<d>[中文] 流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。</d>\" Clean unobstructed frame.\n\noverall_soundscape: A short scoff, fingertip tapping metal dashboard, terminal hum, dust wind rising.\n\nnon_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, leaning toward the screen on her left, suspicion sharpening. The camera stays static. Ada says, \"<d>[中文] 你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Chair creak, terminal hum, controlled breathing, dust impacts on metal.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium shot of Link, weathered man in worn dark gray tactical jacket, gesturing back at the squeaking scrap generator, then turning right to the delay counter climbing on his monitor. The camera pans from generator to his face. Link says, \"<d>[中文] 如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Generator squeaking loudly, soft electronic counting tick, his dry laugh.\n\nnon_diegetic_music: N/A",
+      "duration": 8,
+      "dialog": "如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_12L_split",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Split-screen material, left half only: Link occupies the left half of frame in medium close-up, eyes at fixed height, gaze toward off-screen right toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, waiting through a long pause, fingertip tapping the desk once, delay counter reflected in the green monitor. The camera stays static. Link says, \"<d>[中文] 聽著，對面的人，不管妳是誰。妳回話的總延遲是八百四十二秒，扣除地火之間的光速傳播，妳的反應慢得跟人類一樣。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Counting ticks slowing, white noise, long silence between pulses.\n\nnon_diegetic_music: Sparse piano notes with long gaps, mirroring the delay.",
+      "duration": 11,
+      "dialog": "聽著，對面的人，不管妳是誰。妳回話的總延遲是八百四十二秒，扣除地火之間的光速傳播，妳的反應慢得跟人類一樣。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_12R_split",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Split-screen material, right half only: Ada occupies the right half of frame in medium close-up, eyes at the same fixed height as Link, gaze toward off-screen left toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, frozen mid-thought, hand hovering over the keyboard, blinking slowly as the message arrives late. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Life-support hum, a delayed soft terminal chime, her slow breath.\n\nnon_diegetic_music: Sparse piano notes with long gaps, mirroring the delay.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_mars_outpost"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Close-up of Link, weathered man in worn dark gray tactical jacket, tilting his head toward the screen on his right, half teasing, half afraid. The camera pushes in slightly. Link says, \"<d>[中文] 這是妳故意設定的，還是妳真的在思考？</d>\" Clean unobstructed frame.\n\noverall_soundscape: White noise, generator creak, his breath catching after the question.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "這是妳故意設定的，還是妳真的在思考？",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, typing, stopping, deleting, typing again, typing indicator blinking through a long pause, expired nutrition paste tube knocked aside. The camera stays static. Ada says, \"<d>[中文] 我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Keystrokes starting and stopping, delete key taps, nutrition tube rolling on metal, dust storm buffeting the module.\n\nnon_diegetic_music: Low tense strings, restrained, rising with her anger.",
+      "duration": 11,
+      "dialog": "我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, staring left into the screen as if challenging a person. The camera pushes in slowly. Ada says, \"<d>[中文] 如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Terminal hum, dust storm outside, her steady challenging breath.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium shot of Link, weathered man in worn dark gray tactical jacket, bitter laugh as patrol light sweeps under the door again, and he still does not switch the receiver off. The camera rocks gently handheld. Link says, \"<d>[中文] 邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Bitter laugh, patrol robot passing outside, generator sputtering, white noise swelling then settling.\n\nnon_diegetic_music: Soft piano and low strings, wry and lonely.",
+      "duration": 11,
+      "dialog": "邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Link is always on the left side of frame, gaze toward off-screen right. Ada is always on the right side of frame, gaze toward off-screen left. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Insert close-up, only hand and equipment, no face: Link trembling hand over the keyboard, green waveform wavering irregularly with his shaking fingers. The camera stays static. Link says off-screen, \"<d>[中文] 這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Trembling fingertips brushing keys, irregular electronic pulse wavering, uneven breath.\n\nnon_diegetic_music: Piano notes wavering in timing, then holding.",
+      "duration": 8,
+      "dialog": "這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "[Reference lock] @Image1 is only for the Mars console environment and direction, no people in the reference. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Insert extreme close-up of the Mars console waveform, pulse line wavering irregularly, red status indicator reflected in the dark metal, no face. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Long silence under life-support hum, one wavering electronic pulse, a slow exhale off-screen.\n\nnon_diegetic_music: A warm low string tone entering very quietly.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_console"
+      ]
+    },
+    {
+      "id": "shot_19L_split",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Split-screen material, left half only: Link occupies the left half of frame in medium close-up, eyes at fixed height, gaze toward off-screen right toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, listening, hand slowly pressing to his chest, expression changing from defense to stunned relief. The camera pushes in slowly. Ada voice continues over his reaction, \"<d>[中文] 接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Heartbeat beginning under white noise, his breath catching, generator fading low.\n\nnon_diegetic_music: Soft piano returning, warmer than before.",
+      "duration": 9,
+      "dialog": "接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_19R_split",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Split-screen material, right half only: Ada occupies the right half of frame in medium close-up, eyes at the same fixed height as Link, gaze toward off-screen left toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, typing slowly now, almost smiling despite herself, then resting her hand beside the keyboard. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Slow gentle keystrokes, terminal hum, dust storm easing outside.\n\nnon_diegetic_music: Soft piano returning, warmer than before.",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_mars_outpost"
+      ]
+    },
+    {
+      "id": "shot_20",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Ada is always on the right side of frame, gaze toward off-screen left. Link is always on the left side of frame, gaze toward off-screen right. Their positions never swap, camera never crosses the axis. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, looking left at the glowing screen, then at the empty chair beside the console. The camera stays static. Ada says, \"<d>[中文] 好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。</d>\" Clean unobstructed frame.\n\noverall_soundscape: A faint almost-laugh, hand settling on metal desk, life-support hum steady.\n\nnon_diegetic_music: Warm piano and strings, understated, holding.",
+      "duration": 8,
+      "dialog": "好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_21L_split",
+      "prompt": "[Reference lock] @Image1 is only for Link identity, costume and room direction, do not copy the reference expression. Split-screen material, left half only: Link occupies the left half of frame in medium close-up, eyes at fixed height, gaze toward off-screen right toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, hand on his chest, green screen pulse and heartbeat falling into the same rhythm, empty chair beside him lit by monitor glow. The camera pushes in slowly. Clean unobstructed frame.\n\noverall_soundscape: Heartbeat thumping syncing with soft electronic pulses, white noise fading low, breath steadying.\n\nnon_diegetic_music: Piano pulse matching the heartbeat, gentle and swelling slightly.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "shot_21R_split",
+      "prompt": "[Reference lock] @Image1 is only for Ada identity, costume and room direction, do not copy the reference expression. Split-screen material, right half only: Ada occupies the right half of frame in medium close-up, eyes at the same fixed height as Link, gaze toward off-screen left toward the center line. Lighting matches the reference, light source direction unchanged.\n\nintegrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, turning from the console to a small mirror, seeing her pale face and dark circles, then glancing back left at the glowing screen, shoulders relaxing. The camera pulls back slowly. Clean unobstructed frame.\n\noverall_soundscape: Chair turning on metal floor, life-support hum, dust wind now distant, breathing calm.\n\nnon_diegetic_music: Warm tender piano and strings, slow, fading out quietly without resolving.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_ada_mars_outpost"
+      ]
+    }
+  ]
+}

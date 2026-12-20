@@ -1,0 +1,33 @@
+{
+  "projectKey": "test_story11/ch1_v3.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-20T16:17:05.071Z",
+  "selectedRefs": {
+    "ref_link_subway_night": "plate_00063_.png",
+    "ref_split_link_to_ada": "plate_00239_.png"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

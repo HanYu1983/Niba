@@ -34,6 +34,16 @@
       "id": "ref_split_mars_to_earth",
       "type": "character_with_env",
       "prompt": "Seamless split-composition character reference sheet with no black border, no hard dividing line, and a soft atmospheric transition at the center representing vast interplanetary distance. On the left side, a pale, striking woman in her late 20s with sharp delicate features, slightly tousled shoulder-length dark hair, faint dark circles under her expressive melancholic eyes, wearing a weathered off-white fitted utilitarian space mining jumpsuit sits in a dim, sterile Martian outpost control room at night under cold console lights and a faint red dashboard glow, in three-quarter profile facing toward the center as she speaks sharply and types on her console. On the right side, a handsome yet weathered man in his early 30s with a sharp jawline, tousled short black hair, intense calm eyes with slight fatigue, light stubble, and a worn dark gray tactical utility jacket over a dark shirt sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night under flickering green phosphor monitor light, in three-quarter profile facing toward the center while listening and reacting across the distance. No subtitles, no captions."
+    },
+    {
+      "id": "audio_link",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a gaunt man in his early thirties with messy short dark hair and patchy stubble in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"效率是機器的美德。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "audio_ada",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"我現在感覺到的，不只是系統為了保護硬體而運行的指令。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
     }
   ],
   "shots": [

@@ -2,7 +2,7 @@
   "projectKey": "test_story10/deepseek_json_20261217_69ef20.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-17T15:18:21.590Z",
+  "updatedAt": "2026-12-20T14:00:35.423Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
@@ -11,7 +11,7 @@
     "width": 352,
     "height": 608,
     "turbo": true,
-    "refModel": "zImageUltimateNSFW_v20.safetensors"
+    "refModel": "moodyRealMix_zitV7.safetensors"
   },
   "links": [],
   "youtube": {

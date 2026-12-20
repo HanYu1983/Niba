@@ -1,0 +1,33 @@
+{
+  "projectKey": "test_story11/ch1_v2.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-20T16:41:47.648Z",
+  "selectedRefs": {
+    "audio_link": "t2v_1797783841906_00001_.wav",
+    "audio_ada": "t2v_1797783737887_00001_.wav"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

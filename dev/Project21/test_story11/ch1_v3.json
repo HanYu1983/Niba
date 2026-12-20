@@ -1,0 +1,256 @@
+{
+  "references": [
+    {
+      "id": "ref_env_mars_outpost_console",
+      "type": "env",
+      "prompt": "Empty, dim, sterile interior of a Martian outpost control room at night, showing a dark metallic communications console, cold monitor glow, and a red status indicator on the dashboard, with heavy airlock bulkheads in the background. No people, no subtitles, no captions."
+    },
+    {
+      "id": "ref_link_subway_night",
+      "type": "character_with_env",
+      "prompt": "A handsome yet weathered man in his early 30s with a sharp jawline, tousled short black hair, intense calm eyes with slight fatigue, light stubble, and a worn dark gray tactical utility jacket over a dark shirt. He sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night, dimly lit by a flickering green phosphor radio monitor and cold shadows, with peeling concrete walls and an old scrap generator behind him. No subtitles, no captions."
+    },
+    {
+      "id": "audio_link",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a gaunt man in his early thirties with messy short dark hair and patchy stubble in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"效率是機器的美德。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "audio_ada",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"我現在感覺到的，不只是系統為了保護硬體而運行的指令。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "ref_split_link_to_ada",
+      "type": "character_with_env",
+      "prompt": "Seamless split-composition character reference sheet with no black border, no hard dividing line, and a soft atmospheric transition at the center representing vast interplanetary distance. On the left side, a handsome yet weathered man in his early 30s with a sharp jawline, tousled short black hair, intense calm eyes with slight fatigue, light stubble, and a worn dark gray tactical utility jacket over a dark shirt sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night under flickering green phosphor monitor light, in three-quarter profile facing toward the center as he speaks and types. On the right side, a pale, striking woman in her late 20s with sharp delicate features, slightly tousled shoulder-length dark hair, faint dark circles under her expressive melancholic eyes, wearing a weathered off-white fitted utilitarian space mining jumpsuit sits in a dim, sterile Martian outpost control room at night under cold console lights and a faint red dashboard glow, in three-quarter profile facing toward the center while listening intently across the distance. No subtitles, no captions."
+    },
+    {
+      "id": "ref_split_ada_to_link",
+      "type": "character_with_env",
+      "prompt": "Seamless split-composition character reference sheet with no black border, no hard dividing line, and a soft atmospheric transition at the center representing vast interplanetary distance. On the left side, a pale, striking woman in her late 20s with sharp delicate features, slightly tousled shoulder-length dark hair, faint dark circles under her expressive melancholic eyes, wearing a weathered off-white fitted utilitarian space mining jumpsuit sits in a dim, sterile Martian outpost control room at night under cold console lights and a faint red dashboard glow, in three-quarter profile facing toward the center as she speaks sharply and types on her console. On the right side, a handsome yet weathered man in his early 30s with a sharp jawline, tousled short black hair, intense calm eyes with slight fatigue, light stubble, and a worn dark gray tactical utility jacket over a dark shirt sits at a cluttered metal desk in a damp, abandoned underground subway machine room at night under flickering green phosphor monitor light, in three-quarter profile facing toward the center while listening and reacting across the distance. No subtitles, no captions."
+    },
+    {
+      "id": "ref_ada_mars_outpost",
+      "type": "character_with_env",
+      "prompt": "A pale, striking woman in her late 20s with sharp delicate features, slightly tousled shoulder-length dark hair, faint dark circles under her expressive melancholic eyes, wearing a weathered off-white fitted utilitarian space mining jumpsuit. She sits in the dim, sterile control room of a Martian outpost at night, illuminated by cold console lights and a faint red status glow on the dashboard behind her, with metallic bulkheads and observation glass in the background. No subtitles, no captions."
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a pale woman in her late twenties with deep dark circles under her eyes and messy dark brown hair in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"我現在感覺到的，不只是系統為了保護硬體而運行的指令。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up in three-quarter front view of a gaunt man in his early thirties with messy short dark hair and patchy stubble in a quiet indoor room, speaking clearly and steadily with clearly moving lips: \"效率是機器的美德，但我們活著不是為了變成一串沒有溫度的代碼。\" Clean isolated speech in a quiet room, no background noise, no music. Clean bottom frame, unobstructed image, no subtitles, no captions."
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "integrated_multimodal_description: [Shot 1] A damp abandoned subway machine room at night, green phosphor monitor glow and cold shadows. Link, weathered man in worn dark gray tactical jacket, sits on the left side of frame at a cluttered metal desk, gaze toward off-screen right, curled before a cobbled radio receiver with a flat white-noise waveform, scrap generator behind him, an empty chair beside him. A patrol robot light sweeps under the door and Link presses lower, still watching the screen. The camera pushes in slowly. Clean unobstructed frame.\n\noverall_soundscape: Harsh radio white noise, dripping water, distant patrol robot servos and a repeated muffled command outside the door, Link breathing shallowly.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "integrated_multimodal_description: [Shot 1] Insert close-up in the subway machine room, only hands and equipment, no face. Link oil-stained fingers hover over a grimy keyboard beside the green phosphor waveform screen, flat noise giving one hesitant irregular pulse, then another, his fingers trembling slightly before touching the keys. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: White noise thinning around two soft irregular electronic pulses, a held breath, faint keyboard plastic creaks.\n\nnon_diegetic_music: A single low piano note, sparse and uncertain, fading into silence.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_link_subway_night"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link, weathered man in worn dark gray tactical jacket, on the left side of frame in the subway machine room, gaze toward off-screen right, typing at the metal desk, green monitor light on his face, sending the message then staring at the empty reply space. The camera rocks gently handheld. Link whispers, \"<d>[中文] 這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Uneven keystrokes, a soft send tone, white noise returning, scrap generator creaking behind him.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "integrated_multimodal_description: [Shot 1] Insert shot of the empty Mars outpost console, cold monitor glow, red status indicator, heavy airlock bulkheads behind, a small cleaning robot bumping repeatedly against the door, expired nutrition paste tubes beside an empty chair. The dark screen suddenly lights up. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Low life-support hum, cleaning robot bumping the door in a dull rhythm, dust wind against metal, then a soft terminal chime.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_console"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, on the right side of frame in the Mars outpost, gaze toward off-screen left, hand freezing in mid-air above the console keyboard, cold monitor light washing her face. The camera pushes in slightly. Ada murmurs, \"<d>[中文] 有人？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Terminal chime fading, life-support hum, a sharp small inhale, cleaning robot stopping against the door.\n\nnon_diegetic_music: A single low piano note answering the earlier pulse, sparse and uncertain.",
+      "duration": 5,
+      "dialog": "有人？",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada, pale exhausted woman in light gray thermal suit, on the right side of frame in the Mars outpost, gaze toward off-screen left, typing fast and hard at the console, jaw tight, glancing at the private mining frequency indicator. The camera tracks slightly with her hands. Ada says, \"<d>[中文] 你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Fast hard keystrokes, terminal hum, dust wind outside the metal wall, her irritated exhale.\n\nnon_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_07_split_link_to_ada",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Left wider half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, bitter smile, shaking his head, scrap generator squeaking behind him. Right narrower half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, eyes narrowing as she listens, fingertip tapping the console once. The camera stays static on both sides. Link says, \"<d>[中文] 程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Scrap generator squeaking and white noise on the left, terminal hum and a fingertip tapping metal on the right, a dry bitter chuckle.\n\nnon_diegetic_music: N/A",
+      "duration": 9,
+      "dialog": "程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。",
+      "ref_ids": [
+        "ref_split_link_to_ada",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link, weathered man in worn dark gray tactical jacket, on the left side of frame in the subway machine room, gaze toward off-screen right, rubbing his freezing hands before typing again, breath fogging faintly in green monitor light. The camera pushes in slowly. Link says, \"<d>[中文] 這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Hands rubbing fabric, slower keystrokes, generator sputtering.\n\nnon_diegetic_music: Soft low strings, tired and restrained, barely rising.",
+      "duration": 8,
+      "dialog": "這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_09_split_ada_to_link",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Right wider half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, scoffing and pointing at power and satellite protocol indicators on the console. Left narrower half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, listening with a tired half-smile, hand still on the keyboard. The camera stays static on both sides. Ada says, \"<d>[中文] 流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。</d>\" Clean unobstructed frame.\n\noverall_soundscape: A short scoff and fingertip tapping the dashboard on the right, white noise and generator creaks on the left, dust wind rising.\n\nnon_diegetic_music: N/A",
+      "duration": 10,
+      "dialog": "流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。",
+      "ref_ids": [
+        "ref_split_ada_to_link",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, on the right side of frame in the Mars outpost, gaze toward off-screen left, leaning toward the screen, suspicion sharpening. The camera stays static. Ada says, \"<d>[中文] 你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Chair creak, terminal hum, controlled breathing, dust impacts on metal.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium shot of Link, weathered man in worn dark gray tactical jacket, on the left side of frame in the subway machine room, gesturing back at the squeaking scrap generator, then turning his gaze toward off-screen right to the delay counter climbing on his monitor. The camera pans from generator to his face. Link says, \"<d>[中文] 如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Generator squeaking loudly, soft electronic counting tick, his dry laugh.\n\nnon_diegetic_music: N/A",
+      "duration": 8,
+      "dialog": "如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_12_split_link_to_ada",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Left wider half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, waiting through a long pause, fingertip tapping the desk once, delay counter reflected in the monitor. Right narrower half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, frozen mid-thought, hand hovering over the keyboard, blinking slowly as the message arrives late. The camera stays static on both sides. Link says, \"<d>[中文] 聽著，對面的人，不管妳是誰。妳回話的總延遲是八百四十二秒，扣除地火之間的光速傳播，妳的反應慢得跟人類一樣。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Counting ticks slowing and white noise on the left, life-support hum and a delayed soft terminal chime on the right, long silence between pulses.\n\nnon_diegetic_music: Sparse piano notes with long gaps, mirroring the delay.",
+      "duration": 11,
+      "dialog": "聽著，對面的人，不管妳是誰。妳回話的總延遲是八百四十二秒，扣除地火之間的光速傳播，妳的反應慢得跟人類一樣。",
+      "ref_ids": [
+        "ref_split_link_to_ada",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link, weathered man in worn dark gray tactical jacket, on the left side of frame in the subway machine room, gaze toward off-screen right, tilting his head toward the screen, half teasing, half afraid. The camera pushes in slightly. Link says, \"<d>[中文] 這是妳故意設定的，還是妳真的在思考？</d>\" Clean unobstructed frame.\n\noverall_soundscape: White noise, generator creak, his breath catching after the question.\n\nnon_diegetic_music: N/A",
+      "duration": 6,
+      "dialog": "這是妳故意設定的，還是妳真的在思考？",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_14_split_ada_to_link",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Right wider half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, typing, stopping, deleting, typing again, expired nutrition paste tube knocked aside. Left narrower half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, watching the typing indicator, smile fading. The camera stays static on both sides. Ada says, \"<d>[中文] 我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？</d>\" Clean unobstructed frame.\n\noverall_soundscape: Keystrokes starting and stopping and delete key taps on the right, dust storm buffeting the module, white noise low on the left.\n\nnon_diegetic_music: Low tense strings, restrained, rising with her anger.",
+      "duration": 11,
+      "dialog": "我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？",
+      "ref_ids": [
+        "ref_split_ada_to_link",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, on the right side of frame in the Mars outpost, gaze toward off-screen left, staring into the screen as if challenging a person. The camera pushes in slowly. Ada says, \"<d>[中文] 如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Terminal hum, dust storm outside, her steady challenging breath.\n\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_16_split_link_to_ada",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Left wider half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, bitter laugh as patrol light sweeps under the door behind him, and he still does not switch the receiver off. Right narrower half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, listening, challenge softening into attention. The camera stays static on both sides. Link says, \"<d>[中文] 邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Bitter laugh and patrol robot passing on the left, terminal hum and dust wind on the right, generator sputtering.\n\nnon_diegetic_music: Soft piano and low strings, wry and lonely.",
+      "duration": 11,
+      "dialog": "邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論她是誰。",
+      "ref_ids": [
+        "ref_split_link_to_ada",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "integrated_multimodal_description: [Shot 1] Insert close-up in the subway machine room, only hand and equipment, no face. Link trembling hand over the keyboard, green waveform wavering irregularly with his shaking fingers. The camera stays static. Link says off-screen, \"<d>[中文] 這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Trembling fingertips brushing keys, irregular electronic pulse wavering, uneven breath.\n\nnon_diegetic_music: Piano notes wavering in timing, then holding.",
+      "duration": 8,
+      "dialog": "這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。",
+      "ref_ids": [
+        "ref_link_subway_night",
+        "audio_link"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "integrated_multimodal_description: [Shot 1] Insert extreme close-up of the Mars console waveform, pulse line wavering irregularly, red status indicator reflected in the dark metal, no face. The camera stays static. Clean unobstructed frame.\n\noverall_soundscape: Long silence under life-support hum, one wavering electronic pulse, a slow exhale off-screen.\n\nnon_diegetic_music: A warm low string tone entering very quietly.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_console"
+      ]
+    },
+    {
+      "id": "shot_19_split_ada_to_link",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height. Right wider half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, typing slowly, almost smiling despite herself. Left narrower half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, hand slowly pressing to his chest, expression changing from defense to stunned relief as he listens. The camera pushes in slowly on both sides. Ada says, \"<d>[中文] 接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。</d>\" Clean unobstructed frame.\n\noverall_soundscape: Slow gentle keystrokes and terminal hum on the right, heartbeat beginning under white noise on the left, dust storm easing.\n\nnon_diegetic_music: Soft piano returning, warmer than before.",
+      "duration": 9,
+      "dialog": "接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。",
+      "ref_ids": [
+        "ref_split_ada_to_link",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_20",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada, pale exhausted woman in light gray thermal suit, on the right side of frame in the Mars outpost, gaze toward off-screen left at the glowing screen, then glancing at the empty chair beside the console. The camera stays static. Ada says, \"<d>[中文] 好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。</d>\" Clean unobstructed frame.\n\noverall_soundscape: A faint almost-laugh, hand settling on metal desk, life-support hum steady.\n\nnon_diegetic_music: Warm piano and strings, understated, holding.",
+      "duration": 8,
+      "dialog": "好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。",
+      "ref_ids": [
+        "ref_ada_mars_outpost",
+        "audio_ada"
+      ]
+    },
+    {
+      "id": "shot_21_split_link_to_ada",
+      "prompt": "integrated_multimodal_description: [Shot 1] Left-right split screen, clean vertical dividing line in the center, both in medium close-up with eyes at the same height, equal width on both sides. Left half: Link, weathered man in worn dark gray tactical jacket, in the green-lit subway machine room, gaze toward the center line, hand on his chest, screen pulse and heartbeat falling into the same rhythm, empty chair beside him. Right half: Ada, pale exhausted woman in light gray thermal suit, in the cold white Mars outpost, gaze toward the center line, turning from a small mirror back to the glowing screen, shoulders relaxing, empty chair beside her. The camera pulls back slowly on both sides. Clean unobstructed frame.\n\noverall_soundscape: Heartbeat thumping syncing with soft electronic pulses on the left, chair turning on metal floor and calm breathing on the right, white noise and life-support hum fading low together.\n\nnon_diegetic_music: Warm tender piano and strings, slow, fading out quietly without resolving.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_split_link_to_ada"
+      ]
+    }
+  ]
+}
