@@ -2,15 +2,18 @@
   "projectKey": "test_story10/deepseek_json_20261219_33c959.json",
   "name": "孤島放映機 第八章：尾聲——他按下了播放鍵",
   "description": "李奧回到家的時候，天已經黑了。他沒有開燈，坐在那張椅子上，看著牆上的便利貼。那些數字，從零到十，密密麻麻地貼滿了整面牆。\n\n他忽然想起自己二十年前第一次看別人電影的那個晚上。那部片叫什麼名字？他忘了。他只記得自己看完之後，在便利貼上寫了一個數字：七。",
-  "updatedAt": "2026-12-19T15:49:54.139Z",
+  "updatedAt": "2026-12-20T08:55:42.474Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "s10": "_s10_00023_.mp4",
+    "s09": "_s09_00024_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 480,
+    "height": 864,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],

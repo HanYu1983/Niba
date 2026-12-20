@@ -54,6 +54,11 @@
       "id": "audio_amo",
       "type": "audio",
       "prompt": "a woman in her early thirties with a quiet, even, slightly amused voice speaking in Mandarin, saying \"我看了三百部，但我記得全部。\", about 5 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "ref_leo_amo_room2",
+      "type": "character_with_env",
+      "prompt": "a thin man in his thirties with messy short black hair, round wire-frame glasses, wearing only a light beige t-shirt and black trousers, no hoodie, no jacket, standing in a small simple room with a bed, a table, and a window, warm afternoon light, 16:9"
     }
   ],
   "shots": [
@@ -93,7 +98,7 @@
     {
       "id": "s04",
       "prompt": "integrated_multimodal_description: [Shot 1] A medium shot inside the small simple room, the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie stands by the table, he pulls the zipper open, takes off the hoodie, and drapes it over the back of a chair, a light beige t-shirt visible underneath, warm afternoon light. [Shot 2] At 00:05.000, the camera cuts to a close-up of the empty table surface, only a few books, no projector, no screen, no hard drive, warm afternoon light. The camera stays static throughout. overall_soundscape: The soft rustle of fabric being taken off, the hoodie draping over a chair, a quiet exhale, the faint distant sound of the neighborhood outside. non_diegetic_music: N/A",
-      "duration": 5,
+      "duration": 3,
       "dialog": "",
       "ref_ids": [
         "ref_leo_amo_room",
@@ -139,7 +144,7 @@
       "duration": 8,
       "dialog": "妳知道這個世界有多少部電影嗎？ 知道。大概七兆部。 妳看過幾部？ 大概三百部。",
       "ref_ids": [
-        "ref_leo_amo_room",
+        "ref_leo_amo_room2",
         "ref_amo_room",
         "audio_leo",
         "audio_amo"
@@ -151,7 +156,7 @@
       "duration": 14,
       "dialog": "三百部？那連兆億分之一都不到—— 對。但我記得每一部。我看得慢，我一次只看一部，看完之後我會想很久。我不需要看很多，我只需要看得很深。",
       "ref_ids": [
-        "ref_leo_amo_room",
+        "ref_leo_amo_room2",
         "ref_amo_room",
         "audio_leo",
         "audio_amo"
@@ -160,7 +165,7 @@
     {
       "id": "s10",
       "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a light beige t-shirt, warm afternoon light, he lowers his head and looks at his own hands, a faint bitter half-smile on his face, his fingers slowly curling. A translucent digital counter flickers briefly beside his head reading eight hundred thousand hours, then fades, interface text only, not a subtitle. The camera stays static. overall_soundscape: The faint distant sound of the neighborhood outside, a quiet unsteady breath, near silence. non_diegetic_music: N/A",
-      "duration": 7,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "ref_leo_amo_room"
@@ -172,7 +177,7 @@
       "duration": 9,
       "dialog": "阿莫。妳願意讓我看妳嗎？ 我又沒有作品。 不是作品。是妳。我想看妳。不是那種看，是那種看。",
       "ref_ids": [
-        "ref_leo_amo_room",
+        "ref_leo_amo_room2",
         "ref_amo_room",
         "audio_leo",
         "audio_amo"

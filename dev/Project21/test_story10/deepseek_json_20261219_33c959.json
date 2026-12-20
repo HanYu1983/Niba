@@ -94,8 +94,8 @@
     },
     {
       "id": "s03",
-      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting alone at a desk at night, a movie playing on a small screen in front of him, the film title blurred and unreadable, faded warm color grade with cold blue edge flicker. [Shot 2] At 00:04.000, the camera cuts to a close-up of his hand writing the number seven on a yellow sticky note, faded warm color grade with cold blue edge flicker. [Shot 3] At 00:07.000, the camera cuts back to the present, the thin man in his thirties with messy short black hair and round wire-frame glasses sitting in the dark room, the cool blue screen glow on his face, his eyes fixed on the sticky note wall. The camera stays static throughout. overall_soundscape: The faint audio of an old movie playing softly, the scratch of a pen on paper, then the faint hum of a projector in standby in the present, near silence. non_diegetic_music: N/A",
-      "duration": 10,
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a younger thin man in his early twenties with messy short black hair and no glasses in a plain white shirt sitting alone at a desk at night, a movie playing on a small screen in front of him, the film title blurred and unreadable; memory VFX: vintage 16mm film grain, soft halation around the screen highlights, subtle chromatic aberration, heavy vignette breathing, faded warm amber color grade with cold blue edge flicker and faint horizontal scanline drift. [Shot 2] At 00:04.000, the camera cuts to a close-up of his hand writing the number seven on a yellow sticky note, retaining the same memory VFX with heavy film grain, slight frame jitter, soft edge blur, faded warm amber color grade, and cold blue edge flicker; a brief translucent double-exposure dissolve pulls at the cut. [Shot 3] At 00:07.000, the camera snaps back to the present with a brief cold blue shutter flash and vignette contraction, revealing the thin man in his thirties with messy short black hair and round wire-frame glasses sitting in the dark room, clean sharp focus, cool blue screen glow on his face, his eyes fixed on the sticky note wall. The camera stays static throughout. overall_soundscape: The faint muffled audio of an old movie playing softly with subtle tape flutter, the crisp scratch of a pen on paper, a brief low-pass whoosh at the transition, then the steady faint hum of a projector in standby in the present. non_diegetic_music: N/A",
+      "duration": 8,
       "dialog": "",
       "ref_ids": [
         "ref_leo_young_memory",
@@ -157,21 +157,19 @@
       "id": "s09",
       "prompt": "integrated_multimodal_description: [Shot 1] A close-up of a hand holding a phone, typing a message, the screen showing a messaging thread, the outgoing message reading 明天，圖書館，最後一排。我想跟妳一起看一部電影。, interface text only, not a subtitle, cold white phone light. [Shot 2] At 00:04.000, the camera cuts to a close-up of the phone screen, an incoming reply appears reading 好。但我沒有放映機。, interface text only, not a subtitle. The camera stays static throughout. overall_soundscape: Soft tapping on a phone screen, a soft message sent tone, a soft message received tone, near silence. non_diegetic_music: N/A",
       "duration": 7,
-      "dialog": "明天，圖書館，最後一排。我想跟妳一起看一部電影。 好。但我沒有放映機。",
+      "dialog": "(李奧: 明天，圖書館，最後一排。我想跟妳一起看一部電影。) (阿莫: 好。但我沒有放映機。)",
       "ref_ids": [
-        "ref_phone_message",
         "ref_leo_window",
         "audio_amo"
       ]
     },
     {
       "id": "s10",
-      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue city light on his face, he reads the reply and breaks into a small, genuine smile, then types a reply. The camera stays static. He says, \"<d>[中文] 不用放映機。我們看同一本書就好。</d>\" overall_soundscape: Soft tapping on a phone screen, a quiet amused exhale, a soft message sent tone, near silence. non_diegetic_music: N/A",
+      "prompt": "integrated_multimodal_description: [Shot 1] A close-up of the thin man in his thirties with messy short black hair and round wire-frame glasses in a dark gray hoodie, cool blue city light on his face, he reads the reply and breaks into a small, genuine smile, lips closed, then types a reply silently. The camera stays static. His warm, quiet inner monologue voiceover says, \"<d>[中文] 不用放映機。我們看同一本書就好。</d>\" overall_soundscape: Soft tapping on a phone screen, a soft message sent tone, quiet indoor room ambience, no spoken lip movement. non_diegetic_music: N/A",
       "duration": 4,
-      "dialog": "不用放映機。我們看同一本書就好。",
+      "dialog": "(不用放映機。我們看同一本書就好。)",
       "ref_ids": [
         "ref_leo_window",
-        "ref_phone_message",
         "audio_leo"
       ]
     },

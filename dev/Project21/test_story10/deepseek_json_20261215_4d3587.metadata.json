@@ -1,28 +1,29 @@
 {
   "projectKey": "test_story10/deepseek_json_20261215_4d3587.json",
   "name": "孤島放映機 第五章：暗殺與保護",
-  "description": "",
-  "updatedAt": "2026-12-19T15:50:58.915Z",
+  "description": "李奧的命很值錢。\n\n不是因為他本身有多少財富，而是因為他的「注意力」太稀缺。在這個所有人都在瘋狂輸出的世界裡，一個願意認真看別人作品的人，等於一座孤島上的放映機——所有人都想把自己的電影送到那座島上，哪怕只能放映一次。\n\n於是，有人開始想殺他。",
+  "updatedAt": "2026-12-20T05:03:19.866Z",
   "selectedRefs": {},
   "selectedVideos": {
-    "s15": "_s15_00015_.mp4"
+    "s15": "_s15_00015_.mp4",
+    "s16": "_s16_00017_.mp4"
   },
   "ignoredVideos": [
     "s15"
   ],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
+    "width": 480,
+    "height": 864,
     "turbo": true,
     "refModel": ""
   },
   "links": [],
   "youtube": {
-    "title": "",
-    "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "title": "孤島放映機 第五章：暗殺與保護",
+    "description": "李奧的命很值錢。\n\n不是因為他本身有多少財富，而是因為他的「注意力」太稀缺。在這個所有人都在瘋狂輸出的世界裡，一個願意認真看別人作品的人，等於一座孤島上的放映機——所有人都想把自己的電影送到那座島上，哪怕只能放映一次。\n\n於是，有人開始想殺他。",
+    "playlist": "孤島放映機",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",

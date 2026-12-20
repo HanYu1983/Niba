@@ -39,6 +39,11 @@
       "id": "audio_leo",
       "type": "audio",
       "prompt": "a thin man in his thirties with messy short black hair and round wire-frame glasses speaking in a calm, low, slightly detached voice, saying \"安全不重要。安靜才重要。\", about 6 seconds, close-mic recording, quiet room tone"
+    },
+    {
+      "id": "ref_car_hit_house",
+      "type": "env",
+      "prompt": "Vertical 9:16 portrait wide shot looking at the entrance of a weathered urban apartment building under overcast cold daylight. Tall concrete facade rising above the doorway. At the bottom center, a dark sedan has crashed straight through the glass front entrance, its crumpled hood jammed into the bent metal doorframe with faint white smoke drifting upward from the engine. Shattered glass and broken metal debris scatter across the steps and foreground sidewalk. A few neighbors in dark casual coats stand back at a distance watching silently. Cold natural daylight, muted realistic colors, cinematic film still photography, 35mm lens, no text, no watermarks"
     }
   ],
   "shots": [
@@ -75,7 +80,7 @@
     {
       "id": "s05",
       "prompt": "Medium shot inside the screening room, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie watches the screen, suddenly a metallic clatter from outside the window, he pauses the film and turns his head toward the window, warm yellow desk lamp light on the left, cool blue screen glow on his face, no subtitles, no captions, Audio: continuous steady white-noise room tone, a sharp metallic clatter off-screen, no voices, no music",
-      "duration": 5,
+      "duration": 6,
       "dialog": "",
       "ref_ids": [
         "ref_leo_screening"
@@ -103,8 +108,8 @@
     },
     {
       "id": "s08",
-      "prompt": "Medium shot on the rooftop at dusk, the man in his early thirties with short brown hair and a faded black t-shirt printed with a homemade movie poster graphic is being led away by two police officers, a selfie stick with a fake pistol prop taped to it hanging from his hand, orange-pink sky, low warm backlight, no subtitles, no captions, Audio: continuous steady white-noise room tone, footsteps on gravel, no voices, no music",
-      "duration": 6,
+      "prompt": "Medium shot on the rooftop at dusk, the man in his early thirties with short brown hair and a faded black t-shirt printed with a homemade movie poster graphic is being led away by two police officers. Hanging from one officer's gloved hand is a clumsy homemade prop: a long black selfie stick with a bright orange-tipped plastic toy blaster clumsily taped to the end with messy gray duct tape. As they escort him, the man turns his head back with a panicked, desperate expression and shouts clearly with expressive lip sync while the two officers remain silent with closed lips. Orange-pink sky, low warm backlight, no subtitles, no captions, Audio: gentle rooftop evening breeze and footsteps crunching on gravel, the man shouting desperately in Mandarin: \"槍是假的！槍是假的！\", no music.",
+      "duration": 5,
       "dialog": "",
       "ref_ids": [
         "ref_amateur_killer_roof"
@@ -151,7 +156,7 @@
     {
       "id": "s13",
       "prompt": "Medium shot inside the screening room at evening, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie sits leaning slightly forward, fully absorbed in a slow long-take documentary on the screen, warm yellow desk lamp light, cool blue screen glow, the doorbell rings off-screen, he does not move, no subtitles, no captions, Audio: continuous steady white-noise room tone, a doorbell ringing three times off-screen, no voices, no music",
-      "duration": 7,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "ref_leo_screening"
@@ -160,7 +165,7 @@
     {
       "id": "s14",
       "prompt": "Medium shot at the apartment doorway, the man in his late twenties in a dark blue delivery uniform and cap holds out a paper takeout bag, the thin man with messy short black hair and round wire-frame glasses in a dark gray hoodie takes it without looking at the courier, dim warm yellow corridor light, no subtitles, no captions, Audio: continuous steady white-noise room tone, the rustle of a paper bag, no voices, no music",
-      "duration": 6,
+      "duration": 4,
       "dialog": "",
       "ref_ids": [
         "ref_leo_doorway",
@@ -211,7 +216,9 @@
       "prompt": "Wide shot of a small apartment building entrance in daylight, a car has crashed through the front door, the hood jammed in the doorframe, the engine still running, debris scattered on the ground, neighbors standing at a distance, cold daylight, no subtitles, no captions, Audio: continuous steady white-noise room tone, the low idle of a car engine, distant murmuring, no voices, no music",
       "duration": 7,
       "dialog": "",
-      "ref_ids": []
+      "ref_ids": [
+        "ref_car_hit_house"
+      ]
     },
     {
       "id": "s20",
