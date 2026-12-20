@@ -1,0 +1,226 @@
+{
+  "references": [
+    {
+      "id": "ref_char_link_earth_room",
+      "type": "character_with_env",
+      "prompt": "Link, a 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting on the left side of the frame facing right toward a makeshift radio terminal in a damp, dimly lit abandoned subway server room in Earth's Gray Zone. Exposed rusted circuit boards, dripping water, and a sputtering scrap generator behind him; cool cyan-green CRT glow contrasting with deep shadows. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_char_ada_mars_outpost",
+      "type": "character_with_env",
+      "prompt": "Ada, a 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with worn-through elbows, sitting on the right side of the frame facing left toward a communications terminal inside cramped, cold-lit Mars Outpost 04. Swirling orange-red Martian dust storm visible through a reinforced porthole window, -63°C gauge on the console. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_env_earth_corridor",
+      "type": "env",
+      "prompt": "Damp, abandoned subway corridor and server room in Earth's Gray Zone, cracked concrete walls with a half-sprayed warning stencil reading '通訊即叛國', dripping water puddles, exposed scorched wiring, dim cool blue-gray industrial lighting. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_env_mars_outpost",
+      "type": "env",
+      "prompt": "Cramped metallic interior of Mars Outpost 04, cold sterile lighting, 500 horizontal tally marks scratched on the wall, a faded '聯合金屬' company plaque, a dusty evacuation sign-in ledger, and a reinforced window showing an orange-red Martian dust storm outside. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 這裡有人嗎？</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit, sitting in a cold outpost and speaking in a normal tone: <d>[中文] 有人？這是一個私人頻率。</d>"
+    },
+    {
+      "id": "ref_audio_patrol_bot",
+      "type": "audio",
+      "prompt": "A dark-gray metallic wheeled patrol robot with a glowing blue stun-baton and a single sensor eye, moving along a dim concrete subway corridor and speaking in a normal tone: <d>[中文] 禁止未授權通訊，請配合檢查。</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_establishing",
+      "prompt": "integrated_multimodal_description: [Shot 1] A minimalist title card with subtle white text reading '灰區 03:14' fades in briefly over black, clean frame with no subtitles. [Shot 2] At 00:02.000, the camera cuts to a wide shot of a damp, abandoned subway server room on Earth. Water drips from rusted pipes onto scorched circuit boards while thin smoke rises from a generator in the corner under cool cyan-green CRT light. The camera pushes forward slowly.\noverall_soundscape: Echoing water droplets hitting concrete puddles, low electrical hum, faint metallic creaks.\nnon_diegetic_music: Deep, sparse low-register synth drone, cold and desolate, holding steady.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_earth_corridor"
+      ]
+    },
+    {
+      "id": "shot_02_earth_warning_and_patrol",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of a damp concrete wall showing a half-sprayed, peeling red stencil warning reading '通訊即叛國', water trickling down the paint. [Shot 2] At 00:02.500, the camera cuts to a medium shot of a dim subway corridor outside the server room as a dark-gray metallic patrol robot glides past, blue stun-baton light sweeping across the ventilation grate. It repeats in an unchanging monotone, '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' Clean frame with no subtitles.\noverall_soundscape: Dripping water, heavy mechanical whirring of patrol robot wheels, faint electrical buzz of the blue stun-baton.\nnon_diegetic_music: N/A",
+      "duration": 7,
+      "dialog": "禁止未授權通訊，請配合檢查。",
+      "ref_ids": [
+        "ref_env_earth_corridor",
+        "ref_audio_patrol_bot"
+      ]
+    },
+    {
+      "id": "shot_03_link_state_and_receiver",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium shot of Link, 32, gaunt with messy dark hair and a worn dark-gray jacket, curled on the left side of the frame facing right. One hand rests tensely on a heavy generator breaker switch; behind him, 21 tally marks are scratched into the wall beside an opened, untouched tin can. [Shot 2] At 00:04.000, close-up of his makeshift radio receiver built from a speaker-cone antenna, taped knobs, and a broken television screen serving as an oscilloscope, emitting harsh white noise. Clean frame with no subtitles.\noverall_soundscape: Harsh radio white noise static, faint breathing from Link, gentle hum of the scrap generator.\nnon_diegetic_music: Faint, tense low cello sustain, understated and cold.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_room"
+      ]
+    },
+    {
+      "id": "shot_04_earth_dead_world_street",
+      "prompt": "integrated_multimodal_description: [Shot 1] Point-of-view shot looking out through a rusted subway ventilation grate onto a gloomy gray street. Hollow-eyed pedestrians walk past abandoned train tracks in synchronized formation, chanting monotonous slogans without looking at one another. [Shot 2] At 00:03.500, medium close-up of Link on the left side of the frame facing right, glancing briefly toward the vent with an expressionless, numb gaze before turning back to his screen. Clean frame with no subtitles.\noverall_soundscape: Muffled synchronized chanting of distant pedestrians, faint city wind through the grate, steady radio static.\nnon_diegetic_music: Low ambient drone fading into the background.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_earth_corridor",
+        "ref_char_link_earth_room"
+      ]
+    },
+    {
+      "id": "shot_05_hesitant_pulse_and_ping",
+      "prompt": "integrated_multimodal_description: [Shot 1] Extreme close-up of the broken-TV oscilloscope screen showing steady military square waves, then displaying sequence '0417', skipping a beat with an empty gap, and jumping to '0419'. [Shot 2] At 00:03.000, close-up of Link on the left side of the frame facing right, holding his breath, fingers hovering over a grease-stained keyboard. [Shot 3] At 00:05.000, close-up of his fingers typing and deleting three times before sending the line as Link whispers hoarsely to himself, '<d>[中文] 這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？</d>' Clean frame with no subtitles.\noverall_soundscape: Sharp oscilloscope static blip, sudden intake of breath from Link, hesitant mechanical keystrokes and backspace clicks.\nnon_diegetic_music: A single high, fragile piano note rings out over a quiet pulsing synth.",
+      "duration": 10,
+      "dialog": "這裡有人嗎？還是我抓到了哪顆老衛星的自言自語？",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_06_mars_establishing_and_500_sols",
+      "prompt": "integrated_multimodal_description: [Shot 1] Minimalist title card reading '艾西達利亞平原 前哨站 04' over black. [Shot 2] At 00:02.000, medium shot inside Mars Outpost 04: orange-red dust storm rages outside a porthole window; a dashboard gauge reads '-63°C' beside an unopened nutrition paste tube. [Shot 3] At 00:05.000, slow pan across 500 horizontal tally marks scratched on the wall, a faded '聯合金屬' plaque, and a dusty evacuation sign-in ledger. Clean frame with no subtitles.\noverall_soundscape: Howling Martian dust storm muffled by thick metal walls, sterile life-support air circulation hum, soft metallic creaks.\nnon_diegetic_music: Sparse, melancholic cello motif over glassy ambient pads.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost"
+      ]
+    },
+    {
+      "id": "shot_07_mars_robot_and_ada_wake",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium shot of a small round cleaning robot bumping heavily against a metal door three times in Mars Outpost 04. [Shot 2] At 00:03.000, Ada, 30, pale with dark circles and a faded jumpsuit with worn-through elbows, lies motionless in a sleeping bag on the right side of the frame; on the third thud, she opens her eyes slowly. [Shot 3] At 00:05.500, she sits up, nods mechanically at the passing robot, and glances at her rigid wall schedule. Clean frame with no subtitles.\noverall_soundscape: Three dull metallic thuds of the cleaning robot hitting the door, rustle of the sleeping bag, soft tired exhale from Ada.\nnon_diegetic_music: N/A",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost"
+      ]
+    },
+    {
+      "id": "shot_08_mars_beacon_gap_and_ping",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada's hand over her terminal keyboard transmitting her nightly blank beacon; her hand pauses mid-air, causing the sequence to skip from '0417' to '0419'. [Shot 2] At 00:03.000, the dark screen suddenly flashes bright with Link's incoming PING. [Shot 3] At 00:04.500, medium close-up of Ada on the right side of the frame facing left; she freezes, clears her throat with a dry cough, and whispers hoarsely, '<d>[中文] 有人？</d>' Clean frame with no subtitles.\noverall_soundscape: Soft terminal beep, sudden chime of incoming message, Ada's dry cough and hoarse whisper, ventilation hum.\nnon_diegetic_music: A sudden suspended string harmonic, tense and fragile.",
+      "duration": 8,
+      "dialog": "有人？",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_09_ada_work_order_reply",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left toward the glowing terminal, her expression guarded and rigid. She types rapidly with practiced, mechanical efficiency, eyes locked on the screen as she speaks her typed reply, '<d>[中文] 你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。</d>' Clean frame with no subtitles.\noverall_soundscape: Rapid, crisp mechanical keyboard typing, steady life-support hum, distant Martian wind.\nnon_diegetic_music: Subtle pulsing electronic bass, restrained and analytical.",
+      "duration": 10,
+      "dialog": "你是誰？這是一個私人採礦頻率。如果你是地面中心的自動偵測程序，請直接發送維修代碼，別玩這種擬人化的開場。",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_10_link_patrol_blackout",
+      "prompt": "integrated_multimodal_description: [Shot 1] In one continuous, unbroken camera movement with no cuts, the camera begins in a dim concrete subway corridor following a dark-gray metallic wheeled patrol robot as it glides past a rusted ventilation grate, its blue stun-baton casting cold light on the wall while it speaks in a flat monotone, '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' As the robot finishes speaking and rolls away down the corridor, the camera smoothly tracks sideways and pushes inward through the ventilation grate into the darkened server room, revealing Link—gaunt with messy dark hair and a worn dark-gray jacket—crouched on the left side of the frame facing right, already holding the generator breaker switch down in stillness. Streaks of cold blue light sweep across his motionless face and gradually fade away. Once the room falls dark and quiet, Link flips the breaker switch up, and the makeshift CRT terminal softly flickers back to life, illuminating his face in cool cyan-green glow. Clean frame with no subtitles.\noverall_soundscape: Soft mechanical whirring of the patrol robot's wheels rolling over damp concrete, faint electrical buzz of the blue baton fading into the distance, quiet breathing from Link in the dark room, a soft mechanical click as he flips the breaker switch up, and the gentle low hum of the CRT terminal powering back on.\nnon_diegetic_music: N/A",
+      "duration": 11,
+      "dialog": "禁止未授權通訊，請配合檢查。",
+      "ref_ids": [
+        "ref_env_earth_corridor",
+        "ref_char_link_earth_room",
+        "ref_audio_patrol_bot"
+      ]
+    },
+    {
+      "id": "shot_11_link_vagrant_reply",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right. He clears his cracked throat, glances briefly at a broken mirror shard on his desk, then quickly looks away. He begins typing rapidly, speaking softly, '<d>[中文] 程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。</d>' Clean frame with no subtitles.\noverall_soundscape: Raspy throat-clearing, rhythmic keystrokes, faint shivering breath, sputtering generator hum.\nnon_diegetic_music: Sparse, melancholic piano notes over quiet static.",
+      "duration": 12,
+      "dialog": "程序？我倒希望我是。如果你知道現在地球上的生活有多麻煩，你就會羨慕那些只需要零與一的傢伙。這裡沒有維修代碼，只有一個快被凍僵、想找人確認自己還沒瘋掉的流浪漢。",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_12_ada_power_calculation_and_reply",
+      "prompt": "integrated_multimodal_description: [Shot 1] Over-the-shoulder close-up of Ada on the right side of the frame facing left, scribbling power-consumption equations on scrap paper, circling a figure and underlining '不合理', then crossing out '人？' to write '測試' and crossing it back. [Shot 2] At 00:03.500, medium close-up of Ada on the right side of the frame facing left, typing skeptically, '<d>[中文] 流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？</d>' Clean frame with no subtitles.\noverall_soundscape: Scratching of pen on rough paper, soft nervous exhale, crisp mechanical keyboard typing, muffled wind outside.\nnon_diegetic_music: Quiet ticking synth rhythm reflecting growing suspicion.",
+      "duration": 13,
+      "dialog": "流浪漢？別開玩笑了。在這種波段進行點對點傳輸，需要消耗極大的電力和衛星協議。你背後一定有一台伺服器陣列。你是哪個國家的心理戰程序？試圖測試我的心理耐受度嗎？",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_13_link_generator_array",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link's smoking, sputtering scrap generator secured to the damp wall with twisted iron wire. [Shot 2] At 00:02.500, medium close-up of Link on the left side of the frame facing right, gesturing slightly toward the smoking machine as he types with a dry smirk, '<d>[中文] 如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。</d>' Clean frame with no subtitles.\noverall_soundscape: Sputtering generator rattle, electrical crackle, steady keystrokes.\nnon_diegetic_music: Subtle pulsing strings building quiet tension.",
+      "duration": 7,
+      "dialog": "如果你是指我身後那台吱吱作響的報廢發電機，那確實算個陣列。",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_14_link_delay_residual",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link's terminal displaying '發出 → 收到 = 1731 秒' and a note line reading '光速往返 1684 / 殘差 47'. [Shot 2] At 00:03.000, medium close-up of Link on the left side of the frame facing right, leaning forward intently toward the screen as he types, '<d>[中文] 聽著，對面的人，不管你是誰。單程光速八百四十二秒，往返一千六百八十四秒，你的總延遲是一千七百三十一秒，扣掉光速，你的反應慢了四十七秒，像人類一樣。這是你故意設定的，還是你真的在思考？</d>' Clean frame with no subtitles.\noverall_soundscape: Soft terminal hum, steady mechanical keystrokes, Link's quiet focused breathing.\nnon_diegetic_music: Subtle pulsing strings tightening in tempo.",
+      "duration": 13,
+      "dialog": "聽著，對面的人，不管你是誰。單程光速八百四十二秒，往返一千六百八十四秒，你的總延遲是一千七百三十一秒，扣掉光速，你的反應慢了四十七秒，像人類一樣。這是你故意設定的，還是你真的在思考？",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_15_ada_anger_and_logic_test",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left. She slams her palm onto the metal desk, making her water cup jump, and aggressively tears open a nutrition paste packet. She glances toward the howling orange dust storm and the '-63°C' gauge, pauses her fingertips over the keyboard for a beat, then types fiercely, '<d>[中文] 我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。</d>' Clean frame with no subtitles.\noverall_soundscape: Sharp slam on metal desk, clatter of water cup, loud rip of foil packet, howling dust storm outside, forceful keystrokes.\nnon_diegetic_music: Sharp, tense low strings swelling with Ada's anger.",
+      "duration": 13,
+      "dialog": "我不是在思考，我是在憤怒。我在這裡獨自對付沙塵暴和過期的營養膏，而你卻坐在溫暖的地球大氣層下懷疑我是程序？如果你真的是人，說個只有人類才會犯的邏輯錯誤給我聽。",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_16_link_fatal_logic_error",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right. He bursts into a dry, bitter laugh that turns into a cough, one hand still resting firmly on the generator breaker switch. Looking steadily at the screen, he types his reply, '<d>[中文] 邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論他是誰。這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。</d>' Clean frame with no subtitles.\noverall_soundscape: Dry laughter turning into a cough, heavy breathing, keystrokes, faint generator hum.\nnon_diegetic_music: Warm, bittersweet piano chord breaking softly through the cold synth drone.",
+      "duration": 13,
+      "dialog": "邏輯錯誤？我在這場即將毀滅世界的邊緣，冒著被逮捕的風險，浪費珍貴的電力，只為了跟一個素未謀面的影子爭論他是誰。這本身就是地球上最典型的、毫無意義的、致命的邏輯錯誤。",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_17_ada_trembling_stream_reveal",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada's terminal screen receiving Link's real-time character stream: letters appear at erratic intervals, one word is backspaced and retyped twice. [Shot 2] At 00:03.500, medium close-up of Ada on the right side of the frame facing left, staring silently at the screen as the corners of her mouth lift into a faint, genuine smile, '<d>[中文] 接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。</d>' Clean frame with no subtitles.\noverall_soundscape: Irregular soft terminal character clicks, gentle sigh from Ada, distant Martian wind softening.\nnon_diegetic_music: Tender, understated piano melody and warm soft strings entering gently.",
+      "duration": 11,
+      "dialog": "接收器感應到了。你的波形剛才亂了一下。那不是編碼錯誤，那是手抖。好吧，流浪漢。你是第一個在這種頻率跟我說廢話的人。",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_18_link_pulse_closing",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right, eye-level aligned for split-screen compositing, pressing his palm flat against his chest over his heart as he stares at Ada's reply on the glowing CRT screen. [Shot 2] At 00:03.500, he types '你是誰' into the draft box, pauses, then slowly deletes it and turns his chair squarely toward the screen light. Clean frame with no subtitles.\noverall_soundscape: Deep rhythmic heartbeat overlapping with soft radio white noise, gentle keystrokes, quiet exhale.\nnon_diegetic_music: Warm, resonant cello and piano motif sustaining softly.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_room"
+      ]
+    },
+    {
+      "id": "shot_19_ada_mirror_closing",
+      "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left, eye-level aligned for split-screen compositing, the darkened glass of her terminal reflecting her pale, hollow-eyed face as the harsh outpost hum softens around her. [Shot 2] At 00:03.500, she types '你是誰' into her draft box, pauses, deletes it, and turns her chair toward the softly glowing screen before the image cuts to black. Clean frame with no subtitles.\noverall_soundscape: Softening life-support hum, quiet breathing, final gentle keystroke fading into silence.\nnon_diegetic_music: The warm piano and strings fade out slowly into a peaceful, lingering silence.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_outpost"
+      ]
+    }
+  ]
+}
