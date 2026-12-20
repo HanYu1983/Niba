@@ -443,6 +443,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - 注意：`workspace/lib/args.mjs` 的 `parseArgs` **不保留重複 flag**（後面的會覆蓋前面的）。背景下載有多個 pending id 時，必須合併成單一 `--id=id1,id2,...`（工具用 `listArg` 以逗號拆分），不能重複傳 `--id`。此限制已內建在 `downloadVideoJobs()`。
 - 投稿超過 `generation.video.staleJobHours`（預設 24 小時，下限 1）且沒有影片檔時，狀態標為 `stale`，不再背景重試，前端會提示「強制下載全部影片」或重新投稿；這是為了避免 ComfyUI history 已清除、但本地 ledger 仍寫 `queued` 的舊工作被無限輪詢。
 - 分鏡區塊另有「強制下載全部影片」按鈕 → `downloadAllVideos`：對 `render_jobs.json` 內所有 job 重跑一次 `--no-wait --force`，用來處理 ComfyUI 已算完但先前被標為失敗、或檔案被誤刪的情況。若 ComfyUI 已清除 history/輸出檔，仍需重新投稿生成。
+- 分鏡區塊還有「清除待下載狀態」按鈕 → `resetVideoJobs`：把 `render_jobs.json` 內所有分鏡標記為 `status: "ready"`、清除 `prompt_id`／`error`／佇列資訊，並從 `download_report.json` 移除對應的 `shots`／`pending`／`failed` 紀錄；同時把該專案移出背景下載佇列、停止前端輪詢。之後 `videoBatchStatus` 對這些分鏡回報 `idle`（除非已有影片檔則為 `ready`），頁面載入不再自動恢復「背景下載分鏡」橫幅，背景服務也不再偵測。`readVideoStatus` 對 `entry.status === "ready"` 視為已結案，即使稍後 `download_report.json` 又寫入舊失敗紀錄也不會被判為 `failed`。此操作**不會取消 ComfyUI 上已投稿的工作，也不會刪除已下載的影片**。
 - 單張卡片上的「生成」仍走 `generateRefImage --id <refId>`；API 使用者可依需求選單筆或全批次。`generateAllRefs` 的逾時為 `generation.refs.timeoutSec × 參考圖數量`（上限 6 小時），工具在部分失敗時會以 exit code 1 結束但仍回傳 JSON 摘要。
 - **audio 類型參考**：劇本 `references[]` 內 `type` 為 `audio`（不分大小寫）的項目視為參考音訊。卡片預覽改為原生 `<audio controls>`、按鈕文字為「生成參考音訊」；生成時工具內部改叫 `t2v_prompt_to_audio.mjs`，產物是 `refs/<refId>/*.wav`（Mock 模式產生 1 秒 24kHz WAV）。`assets.refs` 依類型只列出音訊或圖片檔，選用版本、批次生成與 R2V 分鏡套用都與圖片參考走同一套流程：分鏡的 `ref_ids` 同時包含 audio 與圖片時，兩者都會被 stage 到 `--refs` 暫存目錄，由 `generate_videos_from_json.mjs` 分別送到 MiniMax H3 的 `ref_audios` 與 `ref_images`。缺少音訊檔時錯誤訊息會標示「資料夾內沒有可用音訊」。
 
@@ -660,6 +661,13 @@ mutation SubmitVideoBatch($projectKey: ID!) {
 mutation DownloadAllVideos($projectKey: ID!) {
   downloadAllVideos(projectKey: $projectKey) {
     success projectKey message downloaded pending failed
+  }
+}
+
+# 清除待下載狀態：render_jobs.json 全部分鏡標記 ready、清 prompt_id，並移除 download_report 對應紀錄
+mutation ResetVideoJobs($projectKey: ID!) {
+  resetVideoJobs(projectKey: $projectKey) {
+    success projectKey message resetCount reportCleared
   }
 }
 
@@ -939,6 +947,7 @@ novel-to-video-editor/
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
 - 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。
 - 額外提供 `copyReferenceToProject`（文件未定義）：把單一 reference 元素 upsert 到目標專案並複製 `refs/<refId>/` 內全部檔案；UI 參考卡片的「複製到」下拉選單使用此 mutation。
+- 額外提供 `resetVideoJobs` mutation（文件未定義）：把 `render_jobs.json` 內所有分鏡標記為 `ready`、清除 `prompt_id`，並移除 `download_report.json` 對應紀錄，讓過期／不再關心的投稿不再被背景下載與頁面載入偵測；UI 分鏡區塊的「清除待下載狀態」按鈕使用此 mutation。
 - 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」與真實模式下的單張「生成影片」都走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。
 

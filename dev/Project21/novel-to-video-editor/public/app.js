@@ -328,6 +328,14 @@ const M_DOWNLOAD_ALL_VIDEOS = `
   }
 `;
 
+const M_RESET_VIDEO_JOBS = `
+  mutation ResetVideoJobs($projectKey: ID!) {
+    resetVideoJobs(projectKey: $projectKey) {
+      success projectKey message resetCount reportCleared
+    }
+  }
+`;
+
 const Q_VIDEO_STATUS = `
   query VideoBatchStatus($projectKey: ID!) {
     videoBatchStatus(projectKey: $projectKey) {
@@ -2185,6 +2193,11 @@ function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy
           title="對 render_jobs.json 內所有分鏡重跑一次下載，忽略既有檔案與先前失敗紀錄">
           ${isBusy('video:download-all') ? '下載中…' : '強制下載全部影片'}
         </button>
+        <button type="button" class="btn ghost mini" data-action="reset-video-jobs"
+          ${isBusy('video:reset') || !data.shots.length ? 'disabled' : ''}
+          title="把 render_jobs.json 內所有分鏡標記為 ready 並清除 prompt_id，之後不再被背景下載或頁面載入偵測（不取消 ComfyUI 工作，也不刪除已下載影片）">
+          ${isBusy('video:reset') ? '清除中…' : '清除待下載狀態'}
+        </button>
         <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
       </div>
       ${renderGenerationSettings(metadata)}
@@ -2990,6 +3003,8 @@ async function pollVideoStatus(batch) {
   if (!state.key || batch.finished || batch.stopRequested) return;
   try {
     const data = await gql(Q_VIDEO_STATUS, { projectKey: state.key });
+    // 等待期間若使用者已清除狀態／關閉橫幅，這次回應直接丟棄。
+    if (batch.finished || state.batch !== batch) return;
     const status = data?.videoBatchStatus;
     if (!status) throw new Error('查不到影片批次狀態');
     const byId = new Map(status.shots.map((item) => [item.shotId, item]));
@@ -3047,6 +3062,40 @@ async function forceDownloadAllVideos() {
     showToast(error.message || String(error), 'error');
   } finally {
     state.busy.delete('video:download-all');
+    renderProject();
+  }
+}
+
+/** 清除 render_jobs.json 的投稿狀態：全部標記 ready、清 prompt_id，停止自動追蹤。 */
+async function resetVideoJobs() {
+  if (!state.project || isBusy('video:reset')) return;
+  const running = batchIsRunning();
+  const confirmed = window.confirm(
+    `要把 ${state.project.key} 的 render_jobs.json 內所有分鏡標記為 ready 並清除 prompt_id 嗎？\n\n`
+    + '・之後頁面載入與背景下載服務都不再偵測這些投稿（不會再跳出「背景下載分鏡」）。\n'
+    + '・不會取消 ComfyUI 上已投稿的工作，也不會刪除已下載的影片。\n'
+    + (running ? '・目前正在追蹤的背景下載會立即停止追蹤。\n' : ''),
+  );
+  if (!confirmed) return;
+  state.busy.add('video:reset');
+  renderProject();
+  try {
+    const data = await gql(M_RESET_VIDEO_JOBS, { projectKey: state.project.key });
+    const result = data?.resetVideoJobs;
+    if (!result) throw new Error('清除沒有回傳結果');
+    if (state.batch?.asyncMode && !state.batch.finished) {
+      clearTimeout(state.batch.pollTimer);
+      state.batch.pollTimer = null;
+      state.batch.stopRequested = true;
+      state.batch.finished = true;
+    }
+    state.batch = null;
+    showToast(result.message || '已清除待下載狀態', 'ok');
+    await refreshProject({ keepMerge: true });
+  } catch (error) {
+    showToast(error.message || String(error), 'error');
+  } finally {
+    state.busy.delete('video:reset');
     renderProject();
   }
 }
@@ -3807,6 +3856,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'generate-all-refs') startBatch('ref');
   else if (action === 'generate-all-shots') startBatch('shot');
   else if (action === 'download-all-videos') forceDownloadAllVideos();
+  else if (action === 'reset-video-jobs') resetVideoJobs();
   else if (action === 'stop-batch') stopBatch();
   else if (action === 'dismiss-batch') {
     if (state.batch?.pollTimer) clearTimeout(state.batch.pollTimer);

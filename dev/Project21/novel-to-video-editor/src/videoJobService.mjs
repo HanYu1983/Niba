@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { listAssetFiles } from './assetService.mjs';
 import { downloadVideoJobs } from './generators/videoGenerator.mjs';
-import { pathExists } from './lib/fsUtils.mjs';
+import { pathExists, writeFileAtomic } from './lib/fsUtils.mjs';
 import { loadProject, scanProjectCatalog } from './scanner.mjs';
 
 async function readJson(file) {
@@ -68,6 +68,9 @@ export async function readVideoStatus(config, projectKey) {
     let status = 'idle';
     let staleError = null;
     if (isFreshVideo(files, submittedMs)) status = 'ready';
+    // 人工結案（resetVideoJobs 把 status 設為 ready 並清掉 prompt_id）後，
+    // 即使 download_report.json 還留著舊的失敗紀錄，也不再回報失敗或待下載。
+    else if (entry?.status === 'ready') status = 'idle';
     else if (entry?.status === 'failed' || entry?.error || failedIds.has(shot.id)) status = 'failed';
     else if (entry?.prompt_id) {
       if (Number.isFinite(submittedMs) && submittedMs < staleBefore) {
@@ -97,6 +100,66 @@ export async function readVideoStatus(config, projectKey) {
     failedCount: shots.filter((item) => item.status === 'failed').length,
     jobsUpdatedAt: jobs?.submitted_at || null,
   };
+}
+
+/**
+ * 人工結案：把 render_jobs.json 內所有分鏡標記為 ready、清除 prompt_id，
+ * 並從 download_report.json 移除對應的失敗／待處理紀錄，之後不會再被
+ * readVideoStatus / findPendingShotIds 偵測為 queued、running、stale 或 failed。
+ * 只改這兩個狀態檔，不會取消 ComfyUI 上的工作，也不會動已下載的影片。
+ */
+export async function resetVideoJobs(project) {
+  const jobsFile = path.join(project.videoDir, 'render_jobs.json');
+  if (!(await pathExists(jobsFile))) {
+    return { fileExists: false, resetCount: 0, reportCleared: 0 };
+  }
+
+  let jobs;
+  try {
+    jobs = JSON.parse(await fs.readFile(jobsFile, 'utf8'));
+  } catch (error) {
+    throw new Error(`render_jobs.json 不是合法 JSON：${error.message}`);
+  }
+  if (!Array.isArray(jobs?.shots)) {
+    throw new Error('render_jobs.json 缺少 shots 陣列');
+  }
+
+  const stamp = new Date().toISOString();
+  let resetCount = 0;
+  for (const shot of jobs.shots) {
+    if (!shot || typeof shot !== 'object') continue;
+    if (shot.status !== 'ready' || shot.prompt_id || shot.error) resetCount += 1;
+    shot.status = 'ready';
+    shot.prompt_id = null;
+    delete shot.error;
+    shot.queue_number = null;
+    shot.queue_position = null;
+    shot.dismissed_at = stamp;
+  }
+  jobs.dismissed_at = stamp;
+  await writeFileAtomic(jobsFile, `${JSON.stringify(jobs, null, 2)}\n`);
+
+  let reportCleared = 0;
+  const reportFile = path.join(project.videoDir, 'download_report.json');
+  if (await pathExists(reportFile)) {
+    try {
+      const report = JSON.parse(await fs.readFile(reportFile, 'utf8'));
+      if (report && typeof report === 'object') {
+        const resetIds = new Set(jobs.shots.map((shot) => shot?.id).filter(Boolean));
+        for (const field of ['shots', 'pending', 'failed']) {
+          if (!Array.isArray(report[field])) continue;
+          const kept = report[field].filter((row) => !resetIds.has(row?.id));
+          reportCleared += report[field].length - kept.length;
+          report[field] = kept;
+        }
+        await writeFileAtomic(reportFile, `${JSON.stringify(report, null, 2)}\n`);
+      }
+    } catch {
+      // report 損壞時略過；readVideoStatus 本身也會忽略無法解析的檔案。
+    }
+  }
+
+  return { fileExists: true, resetCount, reportCleared };
 }
 
 /** 仍有 prompt_id、但尚未下載檔案、且未被回報失敗的分鏡 id。 */
@@ -176,5 +239,10 @@ export function createVideoJobService(config, { quiet = false } = {}) {
     setTimeout(() => { sweepProject(projectKey).catch(() => {}); }, 500).unref?.();
   }
 
-  return { start, stop, sweep, markActive, isActive: (key) => active.has(key) };
+  /** 人工結案後立即把專案移出背景下載佇列（下一次 sweep 也會因沒有 pending 自動移除）。 */
+  function deactivate(projectKey) {
+    if (projectKey) active.delete(projectKey);
+  }
+
+  return { start, stop, sweep, markActive, deactivate, isActive: (key) => active.has(key) };
 }

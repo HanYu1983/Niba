@@ -18,7 +18,7 @@ import {
   submitShotVideo,
   downloadVideoJobs,
 } from '../generators/videoGenerator.mjs';
-import { readVideoStatus } from '../videoJobService.mjs';
+import { readVideoStatus, resetVideoJobs as resetVideoJobsStatus } from '../videoJobService.mjs';
 import { mergeProjectVideos as mergeVideos } from '../generators/videoMerger.mjs';
 import { mergeWithTool } from '../generators/toolMerge.mjs';
 import { listMergeTransitions, resolveMergeTransition } from '../generators/transitions.mjs';
@@ -535,6 +535,35 @@ export function createResolvers(config, videoJobs = null) {
           downloaded,
           pending,
           failed,
+        };
+      }),
+
+      resetVideoJobs: safe(async (_parent, { projectKey }) => {
+        const project = await loadProject(config, projectKey);
+        if (config.useMock) {
+          return {
+            success: true,
+            projectKey: project.key,
+            message: 'Mock 模式沒有背景下載狀態需要清除',
+            resetCount: 0,
+            reportCleared: 0,
+          };
+        }
+        const result = await resetVideoJobsStatus(project);
+        if (videoJobs) videoJobs.deactivate(project.key);
+        let message;
+        if (!result.fileExists) message = '尚無 render_jobs.json，無需清除';
+        else if (!result.resetCount && !result.reportCleared) message = 'render_jobs.json 內沒有需要清除的投稿狀態';
+        else {
+          message = `已將 ${result.resetCount} 個分鏡標記為 ready 並停止追蹤`
+            + (result.reportCleared ? `（清除 ${result.reportCleared} 筆下載紀錄）` : '');
+        }
+        return {
+          success: true,
+          projectKey: project.key,
+          message,
+          resetCount: result.resetCount,
+          reportCleared: result.reportCleared,
         };
       }),
 

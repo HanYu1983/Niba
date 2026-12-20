@@ -265,6 +265,16 @@ export const typeDefs = /* GraphQL */ `
     failed: Int!
   }
 
+  type ResetVideoJobsResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String!
+    "被改寫為 ready 的分鏡數。"
+    resetCount: Int!
+    "從 download_report.json 移除的失敗／待處理紀錄數。"
+    reportCleared: Int!
+  }
+
   type VideoBatchStatus {
     projectKey: ID!
     shots: [VideoStatusItem!]!
@@ -568,6 +578,13 @@ export const typeDefs = /* GraphQL */ `
 
     "強制重抓 render_jobs.json 內所有影片（忽略既有檔案與先前的失敗紀錄）。"
     downloadAllVideos(projectKey: ID!): DownloadVideosResult!
+
+    """
+    把 render_jobs.json 內所有分鏡標記為 ready 並清除 prompt_id，
+    同時從 download_report.json 移除對應紀錄，之後不再被背景下載或頁面載入偵測。
+    不會取消 ComfyUI 上已投稿的工作，也不會刪除已下載的影片。
+    """
+    resetVideoJobs(projectKey: ID!): ResetVideoJobsResult!
 
     "指定某個 ref_id 使用哪個圖片檔，寫入 metadata.json。"
     selectRefImage(projectKey: ID!, refId: ID!, fileName: String!): SelectAssetResult!

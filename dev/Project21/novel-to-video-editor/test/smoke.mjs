@@ -1970,6 +1970,56 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       assert(staleStatus.shots[0].status === 'stale' && staleStatus.shots[0].error.includes('強制下載'),
         `舊 job 應標為 stale 並提示強制下載，實際：${JSON.stringify(staleStatus.shots[0])}`);
 
+      // 24c-2. 清除待下載狀態：render_jobs 全部標記 ready、清 prompt_id，download_report 失敗紀錄也移除
+      await fs.writeFile(path.join(staleVideoDir, 'download_report.json'), JSON.stringify({
+        shots: [{ id: 'shot_01', status: 'failed', error: 'old' }],
+        pending: [{ id: 'shot_01' }],
+        failed: [{ id: 'shot_01', status: 'failed' }],
+      }, null, 2));
+      const resetResult = (await asyncGql(`mutation($k: ID!) {
+        resetVideoJobs(projectKey: $k) { success message resetCount reportCleared }
+      }`, { k: 'stale/story.json' })).resetVideoJobs;
+      assert(resetResult.success && resetResult.resetCount === 1 && resetResult.reportCleared === 3,
+        `resetVideoJobs 應標記 1 個分鏡並清除 3 筆 report 紀錄，實際：${JSON.stringify(resetResult)}`);
+      const resetJobs = JSON.parse(await fs.readFile(path.join(staleVideoDir, 'render_jobs.json'), 'utf8'));
+      assert(resetJobs.shots[0].status === 'ready' && resetJobs.shots[0].prompt_id === null && !resetJobs.shots[0].error,
+        `render_jobs 分鏡應為 ready 且無 prompt_id／error，實際：${JSON.stringify(resetJobs.shots[0])}`);
+      const resetReport = JSON.parse(await fs.readFile(path.join(staleVideoDir, 'download_report.json'), 'utf8'));
+      assert(resetReport.shots.length === 0 && resetReport.pending.length === 0 && resetReport.failed.length === 0,
+        `download_report 的相關紀錄應被移除，實際：${JSON.stringify(resetReport)}`);
+      const resetStatus = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount readyCount failedCount shots { shotId status promptId } }
+      }`, { k: 'stale/story.json' })).videoBatchStatus;
+      assert(resetStatus.pendingCount === 0 && resetStatus.failedCount === 0
+        && resetStatus.shots[0].status === 'idle' && resetStatus.shots[0].promptId === null,
+        `清除後分鏡應為 idle，不再被偵測，實際：${JSON.stringify(resetStatus)}`);
+
+      // 即使 download_report 之後又被寫入舊失敗紀錄，entry.status = ready 仍應視為已結案
+      await fs.writeFile(path.join(staleVideoDir, 'download_report.json'), JSON.stringify({
+        shots: [{ id: 'shot_01', status: 'failed' }], pending: [], failed: [{ id: 'shot_01' }],
+      }, null, 2));
+      const afterLateReport = (await asyncGql(`query($k: ID!) {
+        videoBatchStatus(projectKey: $k) { pendingCount failedCount shots { shotId status } }
+      }`, { k: 'stale/story.json' })).videoBatchStatus;
+      assert(afterLateReport.failedCount === 0 && afterLateReport.shots[0].status === 'idle',
+        `已標記 ready 的分鏡不應再被舊失敗紀錄判為 failed，實際：${JSON.stringify(afterLateReport)}`);
+
+      // 重複清除應為 0，且沒有 render_jobs.json 的專案也要正常回應
+      const resetAgain = (await asyncGql(`mutation($k: ID!) {
+        resetVideoJobs(projectKey: $k) { success message resetCount reportCleared }
+      }`, { k: 'stale/story.json' })).resetVideoJobs;
+      assert(resetAgain.success && resetAgain.resetCount === 0,
+        `重複清除不應再改寫分鏡數，實際：${JSON.stringify(resetAgain)}`);
+      const noJobsDir = path.join(tempRoot, 'nojobs');
+      await fs.mkdir(noJobsDir, { recursive: true });
+      await fs.writeFile(path.join(noJobsDir, 'story.json'), `${JSON.stringify(STORY, null, 2)}\n`, 'utf8');
+      const noJobs = (await asyncGql(`mutation($k: ID!) {
+        resetVideoJobs(projectKey: $k) { success message resetCount reportCleared }
+      }`, { k: 'nojobs/story.json' })).resetVideoJobs;
+      assert(noJobs.success && noJobs.resetCount === 0 && noJobs.message.includes('render_jobs.json'),
+        `沒有 render_jobs.json 應回傳提示，實際：${JSON.stringify(noJobs)}`);
+      checks.push('resetVideoJobs 清除待下載狀態');
+
       // 24d. 同一分鏡已有舊影片時，重新投稿後不可被舊檔誤判為 ready
       const oldFileDir = path.join(tempRoot, 'old-file');
       await fs.mkdir(oldFileDir, { recursive: true });
