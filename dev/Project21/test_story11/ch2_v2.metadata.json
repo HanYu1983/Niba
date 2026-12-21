@@ -1,0 +1,38 @@
+{
+  "projectKey": "test_story11/ch2_v2.json",
+  "name": "矽基的淚，碳基的夢 第二章：生存的複本",
+  "description": "",
+  "updatedAt": "2026-12-21T08:03:40.047Z",
+  "selectedRefs": {
+    "ref_avatar_ada_screen": "plate_00277_.png",
+    "ref_comp_ada_to_link": "plate_00276_.png",
+    "ref_audio_link": "t2v_1797786768108_00001_.wav",
+    "ref_audio_ada": "t2v_1797786770778_00001_.wav",
+    "ref_audio_patrol_bot": "t2v_1797786915626_00001_.wav",
+    "ref_comp_link_to_ada": "plate_00272_.png",
+    "ref_char_link_earth_room": "plate_00256_.png"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

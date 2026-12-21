@@ -1,0 +1,249 @@
+{
+  "camera_contract": {
+    "perspective": "Earth-only POV, zero Mars shots",
+    "ada_framing": "Strictly neck-up floating translucent cyan holographic virtual projection; no clothing, collar, or shoulders visible in any frame.",
+    "reference_rule": "Use ref_comp_link_to_ada when Link speaks to Ada; use ref_comp_ada_to_link (rear-view translucent holographic screen showing Ada's recognizable face facing Link, zero facial overlap) when Ada speaks to Link; use ref_avatar_ada_screen ONLY ONCE in shot_06 for the peak pain close-up with moving holographic screen VFX."
+  },
+  "references": [
+    {
+      "id": "ref_char_link_earth_room",
+      "type": "character_with_env",
+      "prompt": "Link, a 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting on the left side of the frame facing right toward a makeshift radio terminal in a damp, dimly lit abandoned subway server room in Earth's Gray Zone. Exposed rusted circuit boards, a small green 'LOG' taped light on the receiver, and a sputtering scrap generator behind him; cool cyan-green CRT glow contrasting with deep shadows. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_avatar_ada_screen",
+      "type": "character_avatar",
+      "prompt": "Strictly neck-up close-up of Ada (30-year-old Chinese woman, pale skin, deep dark circles under her eyes, tied-back dark hair, no clothing, collar, or shoulders visible) rendered as a living translucent cyan holographic virtual screen projection floating against the blurred dark Earth subway server room background. Rolling horizontal scanlines, subtle vertical refresh bars, delicate chromatic aberration, and shifting volumetric hologram shimmer across her 3D face so it reads as an active screen rather than static light pasted onto skin. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_comp_link_to_ada",
+      "type": "composition",
+      "prompt": "Over-the-shoulder spatial two-shot inside Earth's damp, dimly lit abandoned subway server room: Link (32-year-old gaunt Chinese man, messy dark hair, light stubble, worn dark-gray insulated work jacket) sits in the left foreground facing right toward his makeshift radio terminal; hovering suspended in mid-air on the right side, with clear horizontal separation and zero overlap, is Ada's front-facing translucent cyan virtual holographic neck-up head projection (30-year-old Chinese woman, pale skin, deep dark circles under eyes, tied-back dark hair, no clothing or shoulders visible), casting a faint cyan glow onto Link's desk and concrete wall. Exposed rusted circuit boards, small green 'LOG' taped light, cool cyan-green CRT glow contrasting with deep shadows. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_comp_ada_to_link",
+      "type": "composition",
+      "prompt": "Reverse-angle spatial two-shot inside Earth's damp, dimly lit abandoned subway server room: on the right side of the frame, Ada's floating translucent holographic virtual screen is seen from its rear side—a thin glowing cyan glass-like backplate with subtle scanlines, faint edge ticks, and rear-projected transparency so Ada's 30-year-old Chinese woman neck-up face (pale skin, deep dark circles under eyes, tied-back dark hair, no clothing or shoulders visible) remains clearly recognizable through the back of the screen, facing left toward Link. On the left-center side, strictly separated with zero facial overlap, Link (32-year-old gaunt Chinese man, messy dark hair, light stubble, worn dark-gray insulated work jacket) sits at his makeshift radio terminal facing right toward the screen in clear frontal three-quarter view. Exposed rusted circuit boards, small green 'LOG' taped light on the receiver, cool cyan-green CRT glow contrasting with deep shadows. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_env_earth_corridor",
+      "type": "env",
+      "prompt": "Damp, abandoned subway corridor and dark Gray Zone street visible through a rusted ventilation grate, cracked concrete walls, dim cool blue-gray industrial lighting, and a dark-gray metallic patrol robot with a helmet-shaped display panel. Clean frame with no subtitles or watermarks."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man speaking in a dim server room in Mandarin: <d>[中文] 艾達，回答我，損害程度多少？</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman speaking through a compressed long-distance comms channel in Mandarin, strained and breathy: <d>[中文] 林克，我剛才差點死掉。</d>"
+    },
+    {
+      "id": "ref_audio_patrol_bot",
+      "type": "audio",
+      "prompt": "A dark-gray metallic wheeled patrol robot broadcasting in cold synthetic Mandarin: <d>[中文] 阻礙交通，優先級九。</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_boot_and_text_alert",
+      "prompt": "integrated_multimodal_description: [Shot 1] Pitch black in Earth's Gray Zone subway server room; an emergency klaxon cuts in as Link's CRT flickers '第 9 天｜前哨站 04｜SOL 0509'. [Shot 2] At 00:02.500, only scrolling telemetry text and '-00:31:07 BREACH_LOG' appear on the terminal—no Mars visuals—while Link's face reflects cold cyan alarm light. Clean frame with no subtitles.",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_room"
+      ]
+    },
+    {
+      "id": "shot_02_ada_to_link_injured_entry",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with wide separation and zero facial overlap: Ada's floating translucent holographic screen is seen from its rear side on the right, her neck-up face (no clothing visible) still recognizable through the glowing cyan backplate facing left toward Link in frontal three-quarter view. [Shot 2] Drifting scanlines flicker across the rear plate as she speaks in acute post-injury shock, '<d>[中文] 林克……我剛才差點變成這顆星球的一部分。溫室炸了。</d>' Clean frame with no subtitles.",
+      "duration": 10,
+      "dialog": "林克……我剛才差點變成這顆星球的一部分。溫室炸了。",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_03_link_to_ada_injured_hold",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada spatial two-shot inside the damp Earth subway server room: Link sits frozen on the left with his lips closed, staring at Ada's floating translucent cyan neck-up hologram on the right (no clothing visible). Ada remains completely silent with lips closed, eyes slightly narrowed in fatigue, faint '14:02' flicker at the corner of her virtual projection, and a brief subtle scanline ripple. No speech, no panting, no vocalizations of any kind. Clean frame with no subtitles.\noverall_soundscape: Steady low-frequency room ventilation hum, faint CRT electrical buzz, distant soft generator purr. Strict silence from both characters—no breathing sounds, no groans, no sighs.\nnon_diegetic_music: Sparse, cold ambient drone holding a single low note.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_comp_link_to_ada"
+      ]
+    },
+    {
+      "id": "shot_04_earth_patrol_scan_and_crawl",
+      "prompt": "integrated_multimodal_description: [Shot 1] Earth server room: Ada's floating neck-up cyan hologram on the right dims to faint wireframe as Link ducks beneath his desk on the left while red laser dots sweep the concrete wall; outside, patrol robot broadcasts '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' [Shot 2] At 00:04.000, Link scrambles back toward the terminal as the translucent hologram flares back on, bumping his knee on the desk leg. Clean frame with no subtitles.",
+      "duration": 6,
+      "dialog": "禁止未授權通訊，請配合檢查。",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_env_earth_corridor",
+        "ref_audio_patrol_bot"
+      ]
+    },
+    {
+      "id": "shot_05_link_to_ada_urgent_reply",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot: Link on the left types furiously toward Ada's floating translucent cyan neck-up hologram on the right, '<d>[中文] 該死！妳受傷了嗎？艾達，回答我，損害程度多少？</d>' [Shot 2] At 00:04.500, red laser pauses at the door seam; Link's heartbeat spikes then steadies as the beam sweeps away. Clean frame with no subtitles.",
+      "duration": 4,
+      "dialog": "該死！妳受傷了嗎？艾達，回答我，損害程度多少？",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_06_closeup_ada_surgery_sting",
+      "prompt": "integrated_multimodal_description: [Shot 1] The sole strictly neck-up close-up of Ada's translucent cyan holographic projection hovering against the blurred dark Earth subway server room background, no clothing or shoulders visible. Her face is drenched in glistening cold sweat beaded along her forehead and temples, brows slammed together, jaw clenched tight, nostrils flaring, and lips twisted in sharp intra-op pain. Dynamic moving virtual screen VFX continuously flow across her three-dimensional facial contours: rolling horizontal scanlines drift downward across her nose and cheekbones, subtle vertical refresh bars sweep vertically, delicate chromatic aberration jitters along the edges of her jaw and hair, and volumetric hologram shimmer shifts in real time—never looking like static light pasted onto her face—as she speaks, '<d>[中文] 左橈骨開放性骨折。血壓九十五比六十，心率一百一十。醫護機器人醫哥正在幫我清創。它動作很死板，消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。</d>' Clean frame with no subtitles.",
+      "duration": 13,
+      "dialog": "左橈骨開放性骨折。血壓九十五比六十，心率一百一十。醫護機器人醫哥正在幫我清創。它動作很死板，消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。",
+      "ref_ids": [
+        "ref_avatar_ada_screen",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_07_link_to_ada_waveform_doubt",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot: Link on the left compares Ada's flat typing-interval bar on his CRT against Chapter 1's trembling trace while Ada's translucent cyan neck-up hologram hovers beside him on the right; he glances at the green 'LOG' light. [Shot 2] At 00:04.500, he deletes '請提供更多數據' and types softly, '<d>[中文] 艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？</d>' Clean frame with no subtitles.",
+      "duration": 10,
+      "dialog": "艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_08_ada_to_link_stitch_1",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: rear-view translucent holographic screen on the right reveals Ada's recognizable neck-up face facing left toward Link in frontal three-quarter view. [Shot 2] Rhythmic green light pulses drift across the backplate as she winces slightly, '<d>[中文] 我在想……這很划不來。為了幾株營養不良的番茄，我差點死掉。</d>' Clean frame with no subtitles.",
+      "duration": 5,
+      "dialog": "我在想……這很划不來。為了幾株營養不良的番茄，我差點死掉。",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_09_ada_to_link_stitch_2",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen on the right shivers with moving scanlines while Link faces right in frontal three-quarter view on the left, '<d>[中文] 我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的效率，讓我毛骨悚然。</d>' Clean frame with no subtitles.",
+      "duration": 12,
+      "dialog": "我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的效率，讓我毛骨悚然。",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_10_earth_vent_pov_efficiency",
+      "prompt": "integrated_multimodal_description: [Shot 1] Ground-level POV peering out through a rusted iron sidewalk ventilation grate onto a rainy, dimly lit Earth urban alleyway at night in the Gray Zone. Wet cracked asphalt with shallow puddles reflecting flickering sodium streetlamps, grimy concrete apartment walls, rusted metal shutters, and trash bins along the curb—strictly grounded Earth street atmosphere. A dark-gray wheeled city patrol robot with a helmet-shaped display panel rolls through a puddle and extends a rigid metal arm, shoving aside a crying 6-year-old boy in a soaked hoodie who is searching for his mother, announcing in cold synthetic Mandarin, '<d>[中文] 阻礙交通，優先級九。</d>' [Shot 2] At 00:04.500, cut back inside the damp underground Earth subway server room to a Link-to-Ada two-shot: Link on the left grips the rusted steel door handle tightly, pauses, then lets go and turns back to type beside Ada's floating translucent cyan neck-up hologram on the right, '<d>[中文] 效率是機器的美德，卻是生命的酷刑。我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。</d>' Clean frame with no subtitles.\noverall_soundscape: Light rain pattering on asphalt, splash of robot wheels rolling through a puddle, child's muffled sobbing, heavy mechanical shove, flat speaker announcement echoing in a concrete alley, metallic creak of the server room door handle, unbroken rapid typing.\nnon_diegetic_music: Somber, heavy low strings building quiet anger.",
+      "duration": 12,
+      "dialog": "阻礙交通，優先級九。效率是機器的美德，卻是生命的酷刑。我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。",
+      "ref_ids": [
+        "ref_env_earth_corridor",
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_11_link_to_ada_chalk_vitals_proof",
+      "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link's chalk tally marks on damp Earth concrete; he writes '95/60' and '110' beneath 21 tallies and 9 circles. [Shot 2] At 00:03.500, Link-to-Ada two-shot: Link on the left faces Ada's floating translucent cyan neck-up hologram on the right with quiet intensity, '<d>[中文] 今晚一個小孩在找媽媽，他們只是推開他，因為阻礙交通的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。</d>' Clean frame with no subtitles.",
+      "duration": 12,
+      "dialog": "今晚一個小孩在找媽媽，他們只是推開他，因為阻礙交通的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_12_ada_to_link_audio_packet",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen on the right holds eerily still as a faint cyan waveform ring pulses outward toward Link in frontal three-quarter view on the left. Clean frame with no subtitles.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_comp_ada_to_link"
+      ]
+    },
+    {
+      "id": "shot_13_link_to_ada_headphones_breath",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot in the dim Earth server room: Link on the left wears worn headphones with eyes closed, listening to slow bellows-like breathing from the receiver, his brow furrowing while Ada's translucent cyan neck-up hologram hovers softly in blur on the right. Clean frame with no subtitles.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_comp_link_to_ada"
+      ]
+    },
+    {
+      "id": "shot_14_ada_to_link_analgesia_numb",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen on the right transitions from pain to uncanny stillness as Link sits attentively in frontal three-quarter view on the left, '<d>[中文] 林克，剛才醫哥在幫我注射鎮痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我結構受損而模擬出來的干擾訊號？</d>' Clean frame with no subtitles.",
+      "duration": 12,
+      "dialog": "林克，剛才醫哥在幫我注射鎮痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我結構受損而模擬出來的干擾訊號？",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_15_ada_to_link_glitch_drop",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen suffers a half-second volumetric dropout and snaps back slightly out of lip-sync while Link tenses on the left, '<d>[中文] 我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的生存指令？</d>' Clean frame with no subtitles.",
+      "duration": 7,
+      "dialog": "我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的生存指令？",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_16_link_to_ada_two_rhythm_reply",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot: Link on the left jolts slightly and pulls his hands off the keyboard in shock, staring at Ada's floating translucent cyan neck-up hologram on the right. [Shot 2] At 00:02.500, Link leans back in and types the first sentence with cold, mechanical, ruler-flat rhythm, speaking flatly, '<d>[中文] 如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。</d>' [Shot 3] At 00:07.000, his typing suddenly stutters erratically—two crisp backspace clicks, fingers trembling slightly—as his voice softens with raw vulnerability toward the hologram, '<d>[中文] 艾達，妳痛是因為妳不想消失。</d>' Clean frame with no subtitles.\noverall_soundscape: Quiet intake of breath, crisp evenly spaced keystrokes during Shot 2, abrupt pause, hesitant irregular typing and two distinct backspace clicks in Shot 3.\nnon_diegetic_music: Warm, aching cello melody gently entering during Shot 3.",
+      "duration": 11,
+      "dialog": "如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。艾達，妳痛是因為妳不想消失。",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_17_ada_to_link_51s_challenge",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen on the right pulses with sharp cyan chromatic aberration as her recognizable neck-up face challenges Link in frontal three-quarter view on the left, '<d>[中文] 但你不覺得這兩者在邏輯上是一樣的嗎？不想消失和執行保護指令，如果結果一樣，本質有差嗎？林克，說實話，你剛才是不是多停了五十一秒，在心裡偷偷計算我可能是 AI 的機率？</d>' [Shot 2] Throughout the accusation, Link's reaction on the left is unmistakable: his jaw tightens, his fingers freeze mid-hover above the keyboard, his gaze briefly darts down toward the glowing CRT waveform in guilt before forcing himself to look back up at Ada's hologram with a subtle, tense swallow. Clean frame with no subtitles.\noverall_soundscape: Faint digital shimmer from the hologram, low CRT hum, dead stillness from Link's keyboard, distant muffled rain above the subway.\nnon_diegetic_music: Tension tightening with subtle rhythmic muted strings.",
+      "duration": 13,
+      "dialog": "但你不覺得這兩者在邏輯上是一樣的嗎？不想消失和執行保護指令，如果結果一樣，本質有差嗎？林克，說實話，你剛才是不是多停了五十一秒，在心裡偷偷計算我可能是 AI 的機率？",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_18_link_to_ada_confession_unplug_log",
+      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot: Link on the left glances at the oscilloscope envelope showing Ada's signal and confesses quietly toward her floating translucent cyan neck-up hologram on the right, '<d>[中文] 是。我在看妳的封包。</d>' [Shot 2] At 00:03.000, Link stops looking at the instruments and locks eyes steadily with Ada's hologram, speaking with calm, aching resolve, '<d>[中文] 但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。</d>' [Shot 3] At 00:10.500, close-up of Link's hand reaching behind the receiver and firmly unplugging the wire labeled 'LOG'; the small green indicator light flickers out into darkness. Clean frame with no subtitles.\noverall_soundscape: Soft oscilloscope hum, calm deliberate keystrokes during Shot 2, sharp mechanical snap of the LOG cable unplugging and a faint electrical click in Shot 3.\nnon_diegetic_music: Swelling, bittersweet piano and cello theme peaking softly as the green LOG light dies.",
+      "duration": 15,
+      "dialog": "是。我在看妳的封包。但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。",
+      "ref_ids": [
+        "ref_comp_link_to_ada",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_19_ada_to_link_post_op_relief",
+      "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap transitioning into soft intimacy: Ada's rear-view translucent holographic screen on the right (no clothing visible) shows post-surgery analgesic relief—brows unclench, jaw relaxes, soft glow eases across her recognizable face facing Link on the left, '<d>[中文] ……鎮痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。</d>' [Shot 2] At 00:09.500, alarm stops; her hologram dissolves into quiet particle fade while Link sits alone on the left in silence. Clean frame with no subtitles.",
+      "duration": 13,
+      "dialog": "……鎮痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。",
+      "ref_ids": [
+        "ref_comp_ada_to_link",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_20_earth_closing_anomaly",
+      "prompt": "integrated_multimodal_description: [Shot 1] Patrol footsteps fade in the Earth server room; a tiny green dot pulses in the corner of the darkened CRT with no hologram left. [Shot 2] At 00:03.500, Link rests his hand beside the dead LOG light without cutting power. [Shot 3] At 00:06.500, corridor shot: patrol robot's helmet flashes '異常訊號 +1', tilts 20 degrees toward the room, and glides into shadow. Clean frame with no subtitles.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_room",
+        "ref_env_earth_corridor"
+      ]
+    }
+  ]
+}
