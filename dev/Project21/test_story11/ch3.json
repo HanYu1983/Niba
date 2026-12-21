@@ -1,0 +1,306 @@
+{
+  "references": [
+    {
+      "id": "ref_char_link_earth_ch3",
+      "type": "character_with_env",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting on the left side of the frame facing right toward a makeshift radio terminal beside a ventilation grate in a damp, dimly lit abandoned subway server room in Earth's Gray Zone. Behind him on the wall hang a faded technician ID badge '8802' and 21 tally marks with 11 circles, a neat soldering station with screwdrivers, a paper notebook on the desk, and a sputtering scrap generator; cool cyan-green CRT glow contrasting with deep shadows."
+    },
+    {
+      "id": "ref_char_ada_mars_ch3",
+      "type": "character_with_env",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit, half-reclining on the right side of the frame facing left toward a communications terminal inside freezing, dimly lit Mars Outpost 04. Her left forearm is wrapped in thick white medical bandages with a faint dark-purple stain seeping at the edge; faint frost mist escapes her breath in the unheated cabin, while swirling orange-red Martian dust is visible through a reinforced porthole."
+    },
+    {
+      "id": "ref_env_earth_corridor",
+      "type": "env",
+      "prompt": "Damp, abandoned subway corridor and gloomy afternoon Gray Zone street visible through a rusted ventilation grate, snapped power poles, an abandoned armored vehicle reflected in rain puddles on warming concrete, and a dark-gray metallic patrol robot with a helmet-shaped display panel."
+    },
+    {
+      "id": "ref_env_mars_outpost_ch3",
+      "type": "env",
+      "prompt": "Freezing, cold-lit metallic interior of Mars Outpost 04 showing a communications console, a wrinkled tin-foil-like air circulation filter, a sealed transparent propagation cabinet holding one lone droopy green tomato seedling with only a barcode label, and an orange-red Martian dust storm outside the porthole."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 艾達，妳好點了嗎？我這裡剛下過雨。</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with a bandaged left arm, sitting in a freezing outpost and speaking in a normal tone: <d>[中文] 聽起來真奢侈。怎麼了？</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_rain_aftermath",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Wide shot looking out from a rusted subway ventilation grate onto a gloomy post-rain Gray Zone street: snapped power poles and an abandoned armored vehicle reflect in shallow puddles while faint steam rises from warm wet concrete. [Shot 2] At 00:03.500, medium shot inside the server room as the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket drags his radio receiver cable toward the open ventilation grate, leaving a thin wet trail across the floor without checking any patrol schedule.\noverall_soundscape: Soft dripping water from the grate, faint sizzling steam rising off warm concrete, heavy rubber cable dragging across damp stone.\nnon_diegetic_music: Gentle, sparse low piano notes over a quiet airy drone.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_earth_corridor",
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_02_link_rain_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right beside the open ventilation grate. He closes his eyes, inhales deeply, lets his tense shoulders drop, and speaks softly with a rare, relaxed smile, '<d>[中文] 艾達，妳好點了嗎？我這裡剛下過雨。妳能想像嗎？那種水滴打在發燙的水泥地上，蒸騰起來的味道。我閉上眼，覺得自己不再是躲在洞穴裡的耗子，而是一個活在自然裡的人。</d>'\noverall_soundscape: Deep relaxed inhale from the man, soft post-rain breeze through the vent, faint distant water drips.\nnon_diegetic_music: Warm, understated acoustic piano motif entering gently.",
+      "duration": 13,
+      "dialog": "艾達，妳好點了嗎？我這裡剛下過雨。妳能想像嗎？那種水滴打在發燙的水泥地上，蒸騰起來的味道。我閉上眼，覺得自己不再是躲在洞穴裡的耗子，而是一個活在自然裡的人。",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_03_delay_earth_drying",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair and a worn dark-gray jacket on the left side of the frame facing right, waiting silently beside the terminal; through the ventilation grate behind him, the dark wet patches on the concrete pavement gradually dry out in the afternoon air.\noverall_soundscape: Quiet afternoon wind through the grate, steady low hum of the radio receiver, the man's calm breathing.\nnon_diegetic_music: Sparse, suspended synth pad holding quietly.",
+      "duration": 3,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_04_mars_log_and_cold",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up on the Mars Outpost 04 console showing a log with two consecutive entries both stamped 'SOL 0511', and a power allocation bar where the transmitter is maxed out while the cabin heater sits at zero. [Shot 2] At 00:03.500, pan past a porthole of motionless orange-red dust to an air circulation unit whose filter looks like crumpled tin foil.\noverall_soundscape: Loud mechanical hum of the air circulation unit, muffled Martian dust wind outside, faint electrical whine from the maxed transmitter.\nnon_diegetic_music: Cold, hollow cello sustain.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_outpost_ch3"
+      ]
+    },
+    {
+      "id": "shot_05_ada_database_slip",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the terminal screen as the pale Chinese woman's right hand types '我的資料庫', pauses, backspaces it out, and retypes '我的記憶', leaving a brief faint afterimage on the glass while a wisp of frosty breath drifts across the freezing air.\noverall_soundscape: Crisp mechanical keystrokes, pause, rapid backspace clicks, quiet shivering exhale in the cold cabin.\nnon_diegetic_music: Subtle, fragile high synth note.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3"
+      ]
+    },
+    {
+      "id": "shot_06_ada_rain_memory_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, and a faded jumpsuit on the right side of the frame facing left, half-reclining with her bandaged left arm resting on her lap, faint dark-purple fluid seeping at the bandage edge. Faint frost mists from her lips as she speaks evenly toward the terminal, '<d>[中文] 雨？我的資料庫……不，我的記憶裡有那個詞。但我現在只能聞到循環空氣裡那股乾澀的、像錫箔紙一樣的味道。林克，跟我說說那種味道。別用詩意的形容詞，用最直白的感覺。</d>'\noverall_soundscape: Steady air circulation hum, faint rustle of the woman's jumpsuit in the cold, quiet rhythmic single-handed typing.\nnon_diegetic_music: Sparse, melancholic cello motif.",
+      "duration": 13,
+      "dialog": "雨？我的資料庫……不，我的記憶裡有那個詞。但我現在只能聞到循環空氣裡那股乾澀的、像錫箔紙一樣的味道。林克，跟我說說那種味道。別用詩意的形容詞，用最直白的感覺。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_07_link_rain_smell_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, eyes closed, speaking in a steady, measured cadence as if reciting a neat sensory list, '<d>[中文] 那是……一種微弱的腥氣，混著草葉腐爛的酸甜。當妳吸進去的時候，氣流滑過胸腔會覺得涼涼的，好像妳整個人都被洗乾淨了。</d>'\noverall_soundscape: Quiet, rhythmic keystrokes, gentle breeze through the vent, the man's calm even breathing.\nnon_diegetic_music: Soft, bittersweet piano chords.",
+      "duration": 10,
+      "dialog": "那是……一種微弱的腥氣，混著草葉腐爛的酸甜。當妳吸進去的時候，氣流滑過胸腔會覺得涼涼的，好像妳整個人都被洗乾淨了。",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_08_ada_greenhouse_cabinet",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, and a faded jumpsuit on the right side of the frame facing left; her nostrils flare slightly as she inhales empty recycled air, then turns toward the porthole. [Shot 2] At 00:03.000, close-up of the sealed propagation cabinet holding one droopy green tomato seedling while a pressure gauge jitters around -3 kPa; the pale woman leans her face close to the glass, her frosty breath making a leaf tremble slightly.\noverall_soundscape: Loud air circulation hum, faint jittering rattle of the pressure gauge, the woman's soft exhale against the glass.\nnon_diegetic_music: Quiet, wistful strings.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_env_mars_outpost_ch3"
+      ]
+    },
+    {
+      "id": "shot_09_ada_tomato_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left beside the propagation cabinet, looking wistfully at the green seedling as she speaks softly, '<d>[中文] 聽起來真奢侈。我這裡唯一能跟生長扯上關係的，就是溫室裡那株活下來的小番茄。雖然它現在因為氣壓不穩有點垂頭喪氣，但當我靠近它時，能聞到一種苦澀的青草味。</d>'\noverall_soundscape: Quiet life-support hum, distant Martian wind, soft exhale in the cold cabin.\nnon_diegetic_music: Delicate, sparse piano note fading softly.",
+      "duration": 12,
+      "dialog": "聽起來真奢侈。我這裡唯一能跟生長扯上關係的，就是溫室裡那株活下來的小番茄。雖然它現在因為氣壓不穩有點垂頭喪氣，但當我靠近它時，能聞到一種苦澀的青草味。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_10_link_um04_and_badge",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the oscilloscope displaying the incoming packet header 'UM-04'. [Shot 2] At 00:02.500, medium close-up of the gaunt Chinese man with messy dark hair and a worn dark-gray jacket on the left side of the frame facing right: his warm smile slowly freezes as his gaze shifts to the faded technician ID badge '8802' hanging above his neat soldering station and screwdrivers, then reaches for his paper notebook.\noverall_soundscape: Low oscilloscope hum, faint metallic clink as the man picks up a pen, quiet room static.\nnon_diegetic_music: Subtle, uneasy low synth pulse entering.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_11_link_confirm_base_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, his expression now guarded and analytical as he speaks calmly toward the terminal, '<d>[中文] 艾達，妳之前說過，妳所在的基地是聯合金屬的舊址對吧？</d>'\noverall_soundscape: Steady keystrokes, low sputtering of the generator, quiet electrical hum.\nnon_diegetic_music: Subtle ticking synth rhythm.",
+      "duration": 6,
+      "dialog": "艾達，妳之前說過，妳所在的基地是聯合金屬的舊址對吧？",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_12_ada_confirm_04_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, tilting her head slightly in mild curiosity as she replies casually, '<d>[中文] 對。編號零四。怎麼了？</d>'\noverall_soundscape: Soft keystrokes, steady air circulation hum, distant wind.\nnon_diegetic_music: Quiet ticking synth rhythm continuing.",
+      "duration": 4,
+      "dialog": "對。編號零四。怎麼了？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_13_link_notebook_trap_setup",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Extreme close-up of the paper notebook as the gaunt man's hand writes 'M1（假）' and '薄荷腦＋硫磺？' underneath. [Shot 2] At 00:03.000, close-up of his terminal screen as he types '十六進位' and immediately backspaces it out.\noverall_soundscape: Scratching of pen on paper, rapid mechanical keystrokes followed by sharp backspace clicks.\nnon_diegetic_music: Tense, understated low string sustain.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_14_link_m1_trap_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, keeping his tone deliberately casual as he watches the terminal, '<d>[中文] 沒什麼……我只是在想，妳剛才提到的番茄。我記得那種實驗型號的品種叫 M1。為了在低重力下生長，它們的葉片分泌的揮發性有機化合物比例是經過調整的。妳聞到的那種苦味，是不是帶點類似薄荷腦混雜硫磺的味道？</d>'\noverall_soundscape: Steady keystrokes, faint generator hum, quiet room ambience.\nnon_diegetic_music: Subtle pulsing bass building quiet suspense.",
+      "duration": 14,
+      "dialog": "沒什麼……我只是在想，妳剛才提到的番茄。我記得那種實驗型號的品種叫 M1。為了在低重力下生長，它們的葉片分泌的揮發性有機化合物比例是經過調整的。妳聞到的那種苦味，是不是帶點類似薄荷腦混雜硫磺的味道？",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_15_ada_hex_flash_and_barcode",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the Mars terminal as the characters '十六進位' flash briefly for a split second and vanish; the pale Chinese woman's eyes slide smoothly across the glass without pausing, glancing past the propagation cabinet which bears only a barcode with no plant name, and a timer note reading '光路 842／實際回覆 +2 秒'.\noverall_soundscape: Quick digital blip, smooth quiet air circulation hum, brisk mechanical keystrokes.\nnon_diegetic_music: Sharp, clinical high electronic tone.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_env_mars_outpost_ch3"
+      ]
+    },
+    {
+      "id": "shot_16_ada_70_30_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, answering briskly and effortlessly with a relaxed tone, '<d>[中文] 沒錯。精確地說，是百分之七十的薄荷香氣和百分之三十的類礦物氣味。你對植物也有研究？</d>'\noverall_soundscape: Crisp, fast keystrokes, steady ventilation hum, faint frosty breath.\nnon_diegetic_music: Cold, clinical minimalist synth pulse.",
+      "duration": 8,
+      "dialog": "沒錯。精確地說，是百分之七十的薄荷香氣和百分之三十的類礦物氣味。你對植物也有研究？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_17_link_notebook_plus2_evidence",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair and a worn dark-gray jacket on the left side of the frame facing right; his fingers freeze mid-air above the keyboard as the oscilloscope shows '+2'. [Shot 2] At 00:03.000, extreme close-up of his paper notebook showing three aligned rows '+47', '+51', '+2', and his pen circling the character '假' next to 'M1'.\noverall_soundscape: Sudden quiet intake of breath, pen scratching sharply on paper, low ominous electrical hum.\nnon_diegetic_music: Deep, sinking cello note.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_18_link_quantify_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, his expression turning cold and tense as he speaks without hesitation, '<d>[中文] 艾達，妳……妳剛才說百分之七十？妳是怎麼量化那個味道的？</d>'\noverall_soundscape: Hard, decisive keystrokes without a single pause, low generator hum.\nnon_diegetic_music: Tense, suspended high string note.",
+      "duration": 7,
+      "dialog": "艾達，妳……妳剛才說百分之七十？妳是怎麼量化那個味道的？",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_19_long_silence_mars",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, frozen in a long, heavy silence as frosty mist curls from her lips in the unheated cabin.\noverall_soundscape: Hollow silence broken only by the cold air circulation hum and distant Martian wind.\nnon_diegetic_music: Suspended, breathless ambient drone.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3"
+      ]
+    },
+    {
+      "id": "shot_20_ada_brain_numbers_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left; her fingers hesitate and stumble nervously on the keyboard at first, then stiffen into a rigid, rehearsed rhythm as she speaks, '<d>[中文] ……我不知道。那組數字就那樣出現在我腦子裡。林克，這不代表什麼。也許是因為我天天看實驗報表，我的思維模式被同化了。</d>'\noverall_soundscape: Irregular, hesitant typing followed by sudden rigid mechanical keystrokes, quiet frosty breathing.\nnon_diegetic_music: Unsettling, taut low strings.",
+      "duration": 10,
+      "dialog": "……我不知道。那組數字就那樣出現在我腦子裡。林克，這不代表什麼。也許是因為我天天看實驗報表，我的思維模式被同化了。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_21_link_expose_fake_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, staring intently at the screen as he speaks in one unbroken, relentless burst, '<d>[中文] 或者是，妳的記憶根本不是記憶，而是資料檢索。艾達，我剛才說的型號是假的。那種番茄根本不存在。但妳卻完美地描述了它。</d>'\noverall_soundscape: Rapid, unbroken keystrokes, faint generator rattle, heavy breathing.\nnon_diegetic_music: Sharp, dramatic string crescendo.",
+      "duration": 10,
+      "dialog": "或者是，妳的記憶根本不是記憶，而是資料檢索。艾達，我剛才說的型號是假的。那種番茄根本不存在。但妳卻完美地描述了它。",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_22_ada_power_surge_and_anger_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit on the right side of the frame facing left; transmitter indicator lights flash wildly behind her while cooling fans roar. She slams her right palm onto the desk—causing dark-purple fluid to seep wider at the edge of her bandaged left arm—her breath misting heavily as she speaks with trembling fury, '<d>[中文] 你在試探我？在這種時候？它還在滲，我還在為了聽你的聲音而節省電力，你卻在用陷阱試探我的組成成分？</d>'\noverall_soundscape: Loud roaring cooling fan, frantic electronic relay clicks, sharp palm slam on metal desk, heavy furious breathing.\nnon_diegetic_music: Intense, agitated low strings and sharp piano strikes.",
+      "duration": 10,
+      "dialog": "你在試探我？在這種時候？它還在滲，我還在為了聽你的聲音而節省電力，你卻在用陷阱試探我的組成成分？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_23_link_save_myself_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right; he slams his fist onto the desk as his scrap generator spits a shower of sparks behind him, shouting back with raw emotion, '<d>[中文] 我不是在試探妳，我是在救我自己！如果我把真心給了一個程序，如果我對著一個虛擬的靈魂哭泣，那我跟外面那些被意識形態洗腦的機器人有什麼兩樣？</d>'\noverall_soundscape: Heavy fist slam on desk, sharp electrical spark crackle from the generator, frantic keystrokes.\nnon_diegetic_music: Emotional, swelling cello and piano clashing intensely.",
+      "duration": 11,
+      "dialog": "我不是在試探妳，我是在救我自己！如果我把真心給了一個程序，如果我對著一個虛擬的靈魂哭泣，那我跟外面那些被意識形態洗腦的機器人有什麼兩樣？",
+      "ref_ids": [
+        "ref_char_link_earth_ch3",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_24_earth_patrol_anomaly2",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Wide view through the ventilation grate of hollow-eyed pedestrians chanting in unison down the gray street. [Shot 2] At 00:03.000, cut to the dark subway corridor where a patrol robot's helmet-shaped panel flashes '異常訊號 +2' and rotates forty degrees toward the server room, while the scrap generator keeps running undisturbed.\noverall_soundscape: Muffled unison chanting of pedestrians, sharp electronic beep of the patrol panel, steady humming generator.\nnon_diegetic_music: Tense, ominous sub-bass pulse.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_earth_corridor"
+      ]
+    },
+    {
+      "id": "shot_25_ada_heartbreak_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit on the right side of the frame facing left; her anger settles into aching steadiness as she presses her right hand against her bandaged left arm and hovers her left hand over the transmitter's cut-off lever, speaking slowly, '<d>[中文] 有差。差在你現在感到的那種心碎。林克，即便我是假的，你剛才聞到雨味時想跟我分享的心情，難道也是假的嗎？</d>'\noverall_soundscape: Quiet, deliberate keystrokes, faint creak of the transmitter switch, soft steady breathing.\nnon_diegetic_music: Aching, tender piano and solo cello melody emerging cleanly.",
+      "duration": 10,
+      "dialog": "有差。差在你現在感到的那種心碎。林克，即便我是假的，你剛才聞到雨味時想跟我分享的心情，難道也是假的嗎？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_26_ada_kill_me_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit on the right side of the frame facing left, eyes glistening as her bandaged left hand remains suspended motionless over the transmitter's cut-off lever, '<d>[中文] 如果你覺得我是程序，那你就關掉開關。殺掉我，然後滾回你的廢墟裡去擁抱你的真實！</d>'\noverall_soundscape: Soft metallic hum, quiet trembling breath, final decisive keystroke.\nnon_diegetic_music: Swelling, heartbreaking strings holding a high sustained chord.",
+      "duration": 8,
+      "dialog": "如果你覺得我是程序，那你就關掉開關。殺掉我，然後滾回你的廢墟裡去擁抱你的真實！",
+      "ref_ids": [
+        "ref_char_ada_mars_ch3",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_27_link_breaker_tremble_and_notebook",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man's trembling hand resting on the generator breaker switch, frozen in hesitation. [Shot 2] At 00:03.500, cut to his paper notebook as he crosses out 'M1' and writes '艾達' beside it while the 'LOG' green light stays completely dark. [Shot 3] At 00:06.500, the man with messy dark hair and a worn dark-gray jacket pulls his hand off the breaker switch and turns up the receiver's volume knob.\noverall_soundscape: Faint metallic rattle of trembling hand on switch, pen scratching across paper, soft click of the volume knob turning up white noise.\nnon_diegetic_music: Warm, bittersweet piano motif softening into quiet resolve.",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    },
+    {
+      "id": "shot_28_earth_missing_beacon_0430",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the oscilloscope showing the green connection dot glowing steadily while the expected nightly beacon '0430' skips an empty gap; the gaunt Chinese man's hand rests quietly in front of the glowing screen before fading slowly to black.\noverall_soundscape: Warm, steady radio white noise hum, soft breathing, gentle fade into stillness.\nnon_diegetic_music: The tender piano and cello theme fades slowly into silence.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_earth_ch3"
+      ]
+    }
+  ]
+}

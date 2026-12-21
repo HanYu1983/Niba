@@ -160,7 +160,7 @@
     {
       "id": "shot_12_ada_to_link_audio_packet",
       "prompt": "integrated_multimodal_description: [Shot 1] Reverse-angle two-shot with zero facial overlap: Ada's rear-view translucent holographic screen on the right holds eerily still as a faint cyan waveform ring pulses outward toward Link in frontal three-quarter view on the left. Clean frame with no subtitles.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "",
       "ref_ids": [
         "ref_comp_ada_to_link"
@@ -169,7 +169,7 @@
     {
       "id": "shot_13_link_to_ada_headphones_breath",
       "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot in the dim Earth server room: Link on the left wears worn headphones with eyes closed, listening to slow bellows-like breathing from the receiver, his brow furrowing while Ada's translucent cyan neck-up hologram hovers softly in blur on the right. Clean frame with no subtitles.",
-      "duration": 5,
+      "duration": 3,
       "dialog": "",
       "ref_ids": [
         "ref_comp_link_to_ada"
