@@ -1,25 +1,27 @@
 {
   "projectKey": "test_story11/ch1_v4.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢 第一章：序號與脈搏",
   "description": "",
-  "updatedAt": "2026-12-20T18:29:47.552Z",
+  "updatedAt": "2026-12-21T01:53:37.425Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "shot_07_mars_robot_and_ada_wake": "_shot_07_mars_robot_and_ada_wake_00002_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [
     "shot_11_link_patrol_blackout"
   ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 480,
+    "height": 864,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢 第一章：序號與脈搏",
     "description": "",
-    "playlist": "",
+    "playlist": "矽基的淚，碳基的夢",
     "privacy": "public"
   },
   "tiktok": {

@@ -1,0 +1,249 @@
+{
+    "references": [
+        {
+            "id": "ref_char_link_earth_room",
+            "type": "character_with_env",
+            "prompt": "Link, a 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting on the left side of the frame facing right toward a makeshift radio terminal in a damp, dimly lit abandoned subway server room in Earth's Gray Zone. Exposed rusted circuit boards, a small green 'LOG' taped light on the receiver, and a sputtering scrap generator behind him; cool cyan-green CRT glow contrasting with deep shadows. Clean frame with no subtitles or watermarks."
+        },
+        {
+            "id": "ref_char_ada_mars_medbay",
+            "type": "character_with_env",
+            "prompt": "Ada, a 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with an automatic tourniquet on her injured left arm and dried dark-purple cracks around the left cuff, sitting on the right side of the frame facing left toward a medbay communications terminal inside cold-lit Mars Outpost 04. Dual A/B vital monitors on the sterile metal wall behind her, and swirling orange-red Martian dust visible through a porthole. Clean frame with no subtitles or watermarks."
+        },
+        {
+            "id": "ref_env_mars_medbay",
+            "type": "env",
+            "prompt": "Cold, sterile metallic medbay interior of Mars Outpost 04 with three neat, unused empty medical beds, dual A/B channel vital monitors on the wall, an IV stand, and a compact wheeled medical robot with a handwritten tag reading '醫哥' on its chest and two glowing green optical sensors. Clean frame with no subtitles or watermarks."
+        },
+        {
+            "id": "ref_env_mars_greenhouse",
+            "type": "env",
+            "prompt": "Security camera monitor view of Mars Outpost 04 Greenhouse 2 showing a tiny pinhole puncture in the airlock with harsh sunlight streaming in, five blackened dead seedlings, and one lone green tomato plant surviving inside a sealed transparent propagation cabinet under a grow light. Clean frame with no subtitles or watermarks."
+        },
+        {
+            "id": "ref_env_earth_corridor",
+            "type": "env",
+            "prompt": "Damp, abandoned subway corridor and dark Gray Zone street visible through a rusted ventilation grate, cracked concrete walls, dim cool blue-gray industrial lighting, and a dark-gray metallic patrol robot with a helmet-shaped display panel. Clean frame with no subtitles or watermarks."
+        },
+        {
+            "id": "ref_audio_link",
+            "type": "audio",
+            "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 艾達，回答我，損害程度多少？</d>"
+        },
+        {
+            "id": "ref_audio_ada",
+            "type": "audio",
+            "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit, sitting in a cold medbay and speaking in a normal tone: <d>[中文] 林克，我剛才差點死掉。</d>"
+        },
+        {
+            "id": "ref_audio_patrol_bot",
+            "type": "audio",
+            "prompt": "A dark-gray metallic wheeled patrol robot with a helmet-shaped display panel and glowing blue stun-baton, moving along a dim concrete street and speaking in a normal tone: <d>[中文] 阻礙交通，優先級九。</d>"
+        }
+    ],
+    "shots": [
+        {
+            "id": "shot_01_mars_alarm_and_replay",
+            "prompt": "integrated_multimodal_description: [Shot 1] Over a pitch-black screen, a piercing emergency alarm blares before a minimalist title card fades in reading '第 9 天｜前哨站 04｜SOL 0509', accompanied by a brief scrolling comms log line establishing the names Link and Ada. [Shot 2] At 00:02.500, the camera cuts to a grainy security monitor replay timestamped '-00:31:07' inside Greenhouse 2: a tiny pinhole pierces the airlock, shooting a sharp beam of light as soil and seedlings are violently sucked toward the breach. [Shot 3] At 00:06.000, the replay ends on five blackened, dead seedlings, while one lone green tomato plant survives inside a sealed propagation cabinet under a grow light. Clean frame with no subtitles.\noverall_soundscape: Piercing red-alert alarm klaxon, sudden whoosh of air decompression in the replay, static crackle of the security monitor.\nnon_diegetic_music: Tense, pulsing low synth bass, urgent and cold.",
+            "duration": 9,
+            "dialog": "",
+            "ref_ids": [
+                "ref_env_mars_greenhouse"
+            ]
+        },
+        {
+            "id": "shot_02_ada_injured_drag_and_ping",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up inside the Mars medbay on Ada, 30, pale with dark circles and a faded jumpsuit, lying on the floor. Her left arm is twisted at an unnatural angle as an automatic tourniquet tightens around it; her sleeve cuff is dark red at the center with dried, cracked dark-purple residue along the edge. [Shot 2] At 00:03.500, she props herself up with her right hand, wiping cold sweat stinging her eyes with her sleeve, and drags herself along a dry scuff trail toward the medbay terminal. [Shot 3] At 00:06.500, on the right side of the frame facing left, she types steadily with her right hand, speaking hoarsely as characters appear one by one, '<d>[中文] 林克……我剛才差點變成這顆星球的一部分。溫室炸了。</d>' Clean frame with no subtitles.\noverall_soundscape: Sharp alarm klaxon continuing, motorized whir of the tightening tourniquet, fabric dragging across metal floor, heavy panting, steady even keystrokes.\nnon_diegetic_music: Anxious, high-pitched string tremolo building beneath the alarm.",
+            "duration": 11,
+            "dialog": "林克……我剛才差點變成這顆星球的一部分。溫室炸了。",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_03_light_delay_mars_waiting",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left, eye-level aligned for split-screen compositing, slumped motionless beside the glowing terminal. A small corner timer on the screen counts down '光路 14:02'. Clean frame with no subtitles.\noverall_soundscape: Distant muffled alarm fading into steady sterile ventilation hum, soft irregular breathing.\nnon_diegetic_music: Sparse, cold ambient drone holding a suspended note.",
+            "duration": 4,
+            "dialog": "",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay"
+            ]
+        },
+        {
+            "id": "shot_04_earth_patrol_and_crawl",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium shot in the dark Earth server room: Link, 32, gaunt with messy dark hair, hides beneath his metal desk as a sweeping red infrared laser dot scans the concrete wall. Outside the door, a dark-gray metallic patrol robot with a helmet-shaped display panel glides past, repeating '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' [Shot 2] At 00:04.000, Link's hand reaches toward the generator breaker switch, stops one centimeter short as the terminal screen lights up with Ada's characters, then pulls back. He crawls quickly toward the screen, bumping his knee against the desk leg. Clean frame with no subtitles.\noverall_soundscape: Heavy mechanical patrol footsteps and whirring wheels outside, faint infrared scanner hum, fabric rustle, sharp thud of knee hitting metal desk leg.\nnon_diegetic_music: Low, tense pulsing sub-bass.",
+            "duration": 8,
+            "dialog": "禁止未授權通訊，請配合檢查。",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_env_earth_corridor",
+                "ref_audio_patrol_bot"
+            ]
+        },
+        {
+            "id": "shot_05_link_urgent_reply_heartbeat",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right, typing furiously without deleting a single character, speaking urgently, '<d>[中文] 該死！妳受傷了嗎？艾達，回答我，損害程度多少？</d>' [Shot 2] At 00:04.500, a red infrared dot pauses right at the door crack; Link's rapid heartbeat spikes loudly, then suddenly steadies into a calm, controlled rhythm one second before the red dot sweeps harmlessly over the wall. Clean frame with no subtitles.\noverall_soundscape: Rapid urgent keystrokes, loud racing heartbeat that abruptly slows and steadies, faint infrared scanner hum receding.\nnon_diegetic_music: Sharp, tense cello sustain cutting off as the heartbeat steadies.",
+            "duration": 8,
+            "dialog": "該死！妳受傷了嗎？艾達，回答我，損害程度多少？",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_06_mars_medbot_and_vital_data",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of the '光路' timer hitting zero beside a half-empty IV bag as Link's message arrives. Beside Ada stands the wheeled medical robot with a handwritten tag reading '醫哥' on its chest and two glowing green optical sensors moving at a rigid pace. [Shot 2] At 00:03.500, shot of the wall's dual A/B channel monitors showing identical, abnormally clean waveforms. Ada glances up at the monitors, typing with a ruler-flat character-interval bar even as disinfectant splashes onto her wound and her face contorts, '<d>[中文] 左橈骨開放性骨折。血壓九十五比六十，心率一百一十。醫護機器人醫哥正在幫我清創。它動作很死板，消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。</d>' Clean frame with no subtitles.\noverall_soundscape: Soft arrival chime, robotic servo whirs, liquid antiseptic splash and hiss, steady unwavering mechanical keystrokes.\nnon_diegetic_music: Cold, clinical minimalist synth pulse.",
+            "duration": 13,
+            "dialog": "左橈骨開放性骨折。血壓九十五比六十，心率一百一十。醫護機器人醫哥正在幫我清創。它動作很死板，消毒液澆在傷口上的時候，我甚至能聽到神經在尖叫。",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_env_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_07_link_doubt_and_log_light",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right, staring at the word '尖叫' on his screen while comparing Ada's ruler-flat typing interval bar against his saved trembling waveform from Chapter 1. He frowns, glancing down at a small glowing green light taped with a label reading 'LOG' on his receiver. [Shot 2] At 00:04.500, he types '請提供更多數據', pauses, deletes it all, and retypes softly, '<d>[中文] 艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？</d>' Clean frame with no subtitles.\noverall_soundscape: Soft CRT hum, rhythmic keystrokes, pause, rapid backspace clicks, then softer deliberate typing.\nnon_diegetic_music: Sparse, questioning piano notes over a faint low drone.",
+            "duration": 10,
+            "dialog": "艾達，聽著，別管數據了。跟我說話。妳現在感覺如何？除了痛，妳在想什麼？",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_08_mars_stitching_leather_1",
+            "prompt": "integrated_multimodal_description: [Shot 1] Extreme close-up of Ada's left forearm as the medical robot's needle pierces the skin and pulls suture thread through cleanly without bleeding, moving like a machine stitching leather. Two green optical sensors stay locked onto the wound while Ada's pale face is pushed to the edge of the frame. [Shot 2] At 00:04.000, Ada glances sideways at the security monitor showing the lone surviving tomato plant in the greenhouse cabinet and types, '<d>[中文] 我在想……這很划不來。為了幾株營養不良的番茄，我差點死掉。</d>' Clean frame with no subtitles.\noverall_soundscape: Precise mechanical clicks of the suturing arm, faint thread pull, steady life-support hum, soft single-handed typing.\nnon_diegetic_music: Bleak, hollow cello sustain.",
+            "duration": 9,
+            "dialog": "我在想……這很划不來。為了幾株營養不良的番茄，我差點死掉。",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_env_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_09_mars_stitching_efficiency_2",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left; she reaches her right hand up to block the medical robot's two green optical sensors. Without a millisecond of hesitation, the robot smoothly pivots its head sideways to re-aim its green lights directly back at her wound. [Shot 2] At 00:03.500, Ada pulls her hand back, shivering slightly as she types, '<d>[中文] 我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的效率，讓我毛骨悚然。</d>' Clean frame with no subtitles.\noverall_soundscape: Smooth, emotionless servo swivel of the robot head, steady keystrokes, quiet shuddering exhale from Ada.\nnon_diegetic_music: Unsettling, cold metallic harmonic drone.",
+            "duration": 12,
+            "dialog": "我看著那具機器人幫我縫合，它的動作精確得像是在縫一塊皮革。林克，它沒有眼神，只有兩顆發綠光的感應器。那種無視我痛苦的效率，讓我毛骨悚然。",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_env_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_10_earth_child_pushed_efficiency",
+            "prompt": "integrated_multimodal_description: [Shot 1] Point-of-view shot looking out through the rusted subway vent onto a gloomy night street: a helmet-paneled patrol robot extends a rigid metal arm, shoving aside a crying child searching for his mother, as its speaker announces, '<d>[中文] 阻礙交通，優先級九。</d>' [Shot 2] At 00:04.500, Link grips the server room door handle tightly, pauses, then slowly lets go. He turns back to his terminal and types smoothly without deleting a single character, '<d>[中文] 效率是機器的美德，卻是生命的酷刑。我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。</d>' Clean frame with no subtitles.\noverall_soundscape: Child's muffled crying outside, heavy mechanical shove, flat speaker announcement, metallic creak of door handle, unbroken rapid typing.\nnon_diegetic_music: Somber, heavy low strings building quiet anger.",
+            "duration": 12,
+            "dialog": "阻礙交通，優先級九。效率是機器的美德，卻是生命的酷刑。我這裡也一樣。街上那些巡邏兵，他們戴著頭盔，接收著中央處理器的指令。",
+            "ref_ids": [
+                "ref_env_earth_corridor",
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_11_earth_blood_proof",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of the damp concrete wall beneath Link's 21 tally marks and 9 circles; Link uses a piece of chalk to write '95/60' and '110' neatly underneath. [Shot 2] At 00:03.500, medium close-up of Link on the left side of the frame facing right, looking at the glowing screen with quiet intensity as he types, '<d>[中文] 今晚一個小孩在找媽媽，他們只是推開他，因為阻礙交通的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。</d>' Clean frame with no subtitles.\noverall_soundscape: Chalk scratching on damp concrete, steady keystrokes, low sputtering of the generator.\nnon_diegetic_music: Warm, fragile piano note cutting softly through the dark drone.",
+            "duration": 12,
+            "dialog": "今晚一個小孩在找媽媽，他們只是推開他，因為阻礙交通的代碼優先級更高。艾達，有時候我覺得，妳受傷流血，反而證明了妳是我身邊唯一真實的東西。",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_12_breathing_audio_packet",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada's terminal screen showing the '光路 14:02' timer and a prompt reading '[附加環境音 4 秒？]'. Her cursor hovers hesitantly over '送出' before clicking it. [Shot 2] At 00:04.000, cut to medium close-up of Link on the left side of the frame facing right in the dim Earth server room: he puts on his worn headphones, closes his eyes, and listens intently to the incoming 4-second packet—deep, slow, mechanically even breathing like bellows. Clean frame with no subtitles.\noverall_soundscape: Soft mouse click, static hiss giving way to 4 seconds of deep, slow, metronome-even breathing through headphones.\nnon_diegetic_music: N/A",
+            "duration": 8,
+            "dialog": "",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay"
+            ]
+        },
+        {
+            "id": "shot_13_link_listens_to_breath",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right, wearing worn headphones in the dim server room, his eyes closed as he listens to the slow, evenly spaced breathing coming from the receiver, his brow furrowing slightly. Clean frame with no subtitles.\noverall_soundscape: Deep, slow, bellows-like breathing through headphones overlapping with faint room static and generator hum.\nnon_diegetic_music: Faint, eerie high harmonic.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "ref_char_link_earth_room"
+            ]
+        },
+        {
+            "id": "shot_14_ada_pain_zero_block_text_1",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of a painkiller syringe needle piercing Ada's arm; on the wall monitor, the pain curve drops instantaneously to a flat zero. [Shot 2] At 00:03.000, medium close-up of Ada on the right side of the frame facing left, typing rapidly. On her terminal, characters appear one by one until the four characters '結構受損' arrive simultaneously as a single solid block—while the wall monitor label reads '組織損傷', '<d>[中文] 林克，剛才醫哥在幫我注射鎮痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我結構受損而模擬出來的干擾訊號？</d>' Clean frame with no subtitles.\noverall_soundscape: Sharp medical injector hiss, sudden silence of the monitor's pain tone, steady rapid keystrokes.\nnon_diegetic_music: Subtle, unsettling digital shimmer.",
+            "duration": 12,
+            "dialog": "林克，剛才醫哥在幫我注射鎮痛劑時，我突然有個奇怪的念頭。如果我只是一段代碼，這陣痛覺會不會只是系統為了提醒我結構受損而模擬出來的干擾訊號？",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_env_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_15_ada_glitch_survival_2",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left; the video frame briefly glitches and drops out for half a second, cutting back seamlessly to Ada having already finished typing the rest of her sentence as her voice reads, '<d>[中文] 我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的生存指令？</d>' Clean frame with no subtitles.\noverall_soundscape: Brief half-second digital audio drop, steady life-support hum, soft final keystroke.\nnon_diegetic_music: Cold, suspended piano note.",
+            "duration": 7,
+            "dialog": "我現在感覺到的恐懼，會不會只是程式為了保護硬體而運行的生存指令？",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_16_link_two_rhythm_reply",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right; he pulls his hands off the keyboard in shock after reading Ada's message, then leans back in. His first sentence types out with cold, ruler-flat intervals, while his second sentence stutters erratically with two backspaces as his fingers tremble, '<d>[中文] 如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。艾達，妳痛是因為妳不想消失。</d>' Clean frame with no subtitles.\noverall_soundscape: Sudden quiet intake of breath, crisp flat mechanical typing for the first half, then irregular hesitant typing and two backspace clicks.\nnon_diegetic_music: Warm, aching cello melody gently entering underneath.",
+            "duration": 11,
+            "dialog": "如果妳是程序，妳不會問這個問題。程序追求的是消除錯誤，而不是質疑錯誤的本質。艾達，妳痛是因為妳不想消失。",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_17_ada_51_seconds_question",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Ada's terminal showing Link's flat-then-scattered interval bar, and a small calculation note reading '光路 842／實際回覆 +51 秒'. [Shot 2] At 00:03.500, medium close-up of Ada on the right side of the frame facing left, staring sharply at the calculation as she types, '<d>[中文] 但你不覺得這兩者在邏輯上是一樣的嗎？不想消失和執行保護指令，如果結果一樣，本質有差嗎？林克，說實話，你剛才是不是多停了五十一秒，在心裡偷偷計算我可能是 AI 的機率？</d>' Clean frame with no subtitles.\noverall_soundscape: Soft terminal beep, sharp mechanical keystrokes, quiet Martian wind against the hull.\nnon_diegetic_music: Tension tightening with subtle rhythmic strings.",
+            "duration": 13,
+            "dialog": "但你不覺得這兩者在邏輯上是一樣的嗎？不想消失和執行保護指令，如果結果一樣，本質有差嗎？林克，說實話，你剛才是不是多停了五十一秒，在心裡偷偷計算我可能是 AI 的機率？",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_18_link_confession_and_unplug_log",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of Link's oscilloscope displaying Ada's signal envelope; Link's hand freezes mid-air, then drops to the keyboard as he speaks quietly, '<d>[中文] 是。我在看妳的封包。</d>' [Shot 2] At 00:03.500, medium close-up of Link on the left side of the frame facing right, typing with quiet resolve, '<d>[中文] 但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。</d>' [Shot 3] At 00:11.000, close-up of Link's hand reaching behind the receiver and firmly unplugging the wire labeled 'LOG'; the small green light flickers out. Clean frame with no subtitles.\noverall_soundscape: Oscilloscope hum, quiet keystrokes, distinct mechanical snap of the LOG cable being unplugged, faint electrical click.\nnon_diegetic_music: Swelling, bittersweet piano and cello theme peaking softly as the LOG light goes out.",
+            "duration": 13,
+            "dialog": "是。我在看妳的封包。但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_audio_link"
+            ]
+        },
+        {
+            "id": "shot_19_ada_painkiller_and_empty_beds",
+            "prompt": "integrated_multimodal_description: [Shot 1] Close-up of the wall's A/B dual-channel monitors as Ada's heart rate drops synchronously from 110 to 84, while her terminal's interval bar begins trembling gently again. She types softly, '<d>[中文] ……鎮痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。</d>' [Shot 2] At 00:07.500, the medical robot picks up the dark-purple stained suture thread, drops it into a disposal box, and rolls back to its charging dock as its green lights dim. [Shot 3] At 00:10.500, wide shot of Ada in the silent medbay with her left arm in a splint, staring up at the ceiling beside three neat, unused empty beds as the alarm stops. Clean frame with no subtitles.\noverall_soundscape: Soft monitor chime, gentle trembling keystrokes, metal click of the disposal box, quiet whir of the robot docking, alarm cutting off into deep silence with only Ada's even breathing.\nnon_diegetic_music: Tender, sparse piano melody fading gently into stillness.",
+            "duration": 13,
+            "dialog": "……鎮痛劑起效了。林克，謝謝你。不管我是什麼，至少這一刻，我感覺自己沒那麼碎裂了。",
+            "ref_ids": [
+                "ref_char_ada_mars_medbay",
+                "ref_env_mars_medbay",
+                "ref_audio_ada"
+            ]
+        },
+        {
+            "id": "shot_20_earth_closing_anomaly_foreshadow",
+            "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right in the server room: outside patrol footsteps fade away while his generator keeps running uninterrupted. A tiny weak green dot glows in the corner of his dark CRT screen. [Shot 2] At 00:03.500, Link places his hand back onto the generator breaker switch, pauses without pressing it, and rests his hand calmly on the desk beside the darkened LOG light. [Shot 3] At 00:06.500, cut to the dark subway corridor outside: at the far end, a patrol robot's helmet-shaped display panel flashes '異常訊號 +1', tilts its head twenty degrees toward the server room, and glides away into the shadows. Clean frame with no subtitles.\noverall_soundscape: Receding patrol footsteps, steady low hum of the running generator, quiet resting hand on metal desk, faint electronic beep of the patrol robot's panel fading into darkness.\nnon_diegetic_music: Low, ominous cello note lingering softly before cutting to silence.",
+            "duration": 10,
+            "dialog": "",
+            "ref_ids": [
+                "ref_char_link_earth_room",
+                "ref_env_earth_corridor"
+            ]
+        }
+    ]
+}

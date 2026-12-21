@@ -127,7 +127,7 @@
       "id": "shot_10_link_patrol_blackout",
       "prompt": "integrated_multimodal_description: [Shot 1] In one continuous, unbroken camera movement with no cuts, the camera begins in a dim concrete subway corridor following a dark-gray metallic wheeled patrol robot as it glides past a rusted ventilation grate, its blue stun-baton casting cold light on the wall while it speaks in a flat monotone, '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' As the robot finishes speaking and rolls away down the corridor, the camera smoothly tracks sideways and pushes inward through the ventilation grate into the darkened server room, revealing Link—gaunt with messy dark hair and a worn dark-gray jacket—crouched on the left side of the frame facing right, already holding the generator breaker switch down in stillness. Streaks of cold blue light sweep across his motionless face and gradually fade away. Once the room falls dark and quiet, Link flips the breaker switch up, and the makeshift CRT terminal softly flickers back to life, illuminating his face in cool cyan-green glow. Clean frame with no subtitles.\noverall_soundscape: Soft mechanical whirring of the patrol robot's wheels rolling over damp concrete, faint electrical buzz of the blue baton fading into the distance, quiet breathing from Link in the dark room, a soft mechanical click as he flips the breaker switch up, and the gentle low hum of the CRT terminal powering back on.\nnon_diegetic_music: N/A",
       "duration": 11,
-      "dialog": "禁止未授權通訊，請配合檢查。",
+      "dialog": "(禁止未授權通訊，請配合檢查。)",
       "ref_ids": [
         "ref_env_earth_corridor",
         "ref_char_link_earth_room",
@@ -208,7 +208,7 @@
       "id": "shot_18_link_pulse_closing",
       "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Link on the left side of the frame facing right, eye-level aligned for split-screen compositing, pressing his palm flat against his chest over his heart as he stares at Ada's reply on the glowing CRT screen. [Shot 2] At 00:03.500, he types '你是誰' into the draft box, pauses, then slowly deletes it and turns his chair squarely toward the screen light. Clean frame with no subtitles.\noverall_soundscape: Deep rhythmic heartbeat overlapping with soft radio white noise, gentle keystrokes, quiet exhale.\nnon_diegetic_music: Warm, resonant cello and piano motif sustaining softly.",
       "duration": 7,
-      "dialog": "",
+      "dialog": "(你是誰?)",
       "ref_ids": [
         "ref_char_link_earth_room"
       ]
@@ -217,7 +217,7 @@
       "id": "shot_19_ada_mirror_closing",
       "prompt": "integrated_multimodal_description: [Shot 1] Medium close-up of Ada on the right side of the frame facing left, eye-level aligned for split-screen compositing, the darkened glass of her terminal reflecting her pale, hollow-eyed face as the harsh outpost hum softens around her. [Shot 2] At 00:03.500, she types '你是誰' into her draft box, pauses, deletes it, and turns her chair toward the softly glowing screen before the image cuts to black. Clean frame with no subtitles.\noverall_soundscape: Softening life-support hum, quiet breathing, final gentle keystroke fading into silence.\nnon_diegetic_music: The warm piano and strings fade out slowly into a peaceful, lingering silence.",
       "duration": 7,
-      "dialog": "",
+      "dialog": "(你是誰?)",
       "ref_ids": [
         "ref_char_ada_mars_outpost"
       ]
