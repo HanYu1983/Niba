@@ -1,0 +1,458 @@
+{
+  "references": [
+    {
+      "id": "ref_char_link_interrogation",
+      "type": "character_with_env",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting on the left side of the frame facing right in a windowless, cold gray metallic interrogation room. His left wrist is handcuffed to the metal chair arm and his right wrist is handcuffed to the desk panel with a short 12cm chain; faint frost coats the inside of the handcuffs, a glowing terminal sits before him showing a tiny green dot, and a thick encrypted folder lies on the cold metal table."
+    },
+    {
+      "id": "ref_char_officer_interrogation",
+      "type": "character_with_env",
+      "prompt": "A stern middle-aged Chinese Purification Officer wearing a crisp dark military uniform with a neck badge and carrying a sleek metal tablet, standing on the right side of the frame facing left inside the windowless, cold gray metallic interrogation room under harsh overhead fluorescent lighting."
+    },
+    {
+      "id": "ref_char_ada_mars_ch5",
+      "type": "character_with_env",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit, sitting on the right side of the frame facing left inside the dimly lit deep-database control room of Mars Outpost 04. Her left forearm is wrapped in thick white medical bandages with dark-purple fluid seeping at the edge; an empty photo frame and a flattened '70/30' sticky note hang beside the dark monitor, while orange-red Martian dust or deep blue twilight is visible through the reinforced porthole."
+    },
+    {
+      "id": "ref_env_interrogation_room",
+      "type": "env",
+      "prompt": "Windowless, sterile cold-gray metallic interrogation room of the Earth Purification Bureau Core Processing Sector, featuring a steel table with handcuff anchors, a glowing wall countdown panel, an evidence bag containing a paper notebook and technician ID badge '8802', a heavy steel door, and a dark judgment terminal screen."
+    },
+    {
+      "id": "ref_env_mars_legacy_ch5",
+      "type": "env",
+      "prompt": "Dimly lit deep-database server room of Mars Outpost 04 with dark encrypted archive screens, an empty wall photo frame beside a flattened '70/30' sticky note, and a large reinforced observation window overlooking deep blue Martian twilight with a tiny bright blue Earth dot on the horizon."
+    },
+    {
+      "id": "ref_audio_officer",
+      "type": "audio",
+      "prompt": "A stern middle-aged Chinese man in a dark military uniform with a neck badge, standing in a cold interrogation room and speaking in a normal tone: <d>[中文] 你以為你在跟孤獨開拓者談情說愛？</d>"
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 艾達，妳好點了嗎？我這裡剛下過雨。</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with a bandaged left arm, sitting in a freezing outpost and speaking in a normal tone: <d>[中文] 聽起來真奢侈。怎麼了？</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_interrogation_setup",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium shot inside the windowless cold-gray interrogation room: the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket sits on the left side facing right, his left wrist handcuffed to the chair arm and his right wrist chained to the desk panel. [Shot 2] At 00:03.000, extreme close-up of the frost-rimmed handcuff against his wrist—his skin remains completely smooth with no goosebumps—while the desk terminal glows with a tiny green dot and scrolling beacon sequence.\noverall_soundscape: Low sterile air-conditioning hum, faint metallic clink of the short handcuff chain, quiet electronic terminal hum.\nnon_diegetic_music: Cold, hollow ambient drone.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_02_earth_report_pushed",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of a thick encrypted folder sliding across the cold steel table and stopping beneath the gaunt man's chained hand, the Purification Officer's fingertips pressing down firmly on the cover. [Shot 2] At 00:03.000, extreme close-up of the document header reading '聯合金屬破產遺留資產：04 號站點清理報告'.\noverall_soundscape: Heavy paper folder scraping across bare metal, crisp tap of fingertips on the cover, sterile room hum.\nnon_diegetic_music: Low, ominous cello sustain.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_interrogation_room",
+        "ref_char_officer_interrogation"
+      ]
+    },
+    {
+      "id": "shot_03_officer_love_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the stern middle-aged Chinese Purification Officer in a dark military uniform on the right side of the frame facing left, holding up his metal tablet with a cold, mocking sneer as the gaunt man sits silently on the left with lips closed, '<d>[中文] 你以為你在跟一個孤獨的開拓者談情說愛？</d>'\noverall_soundscape: Faint tablet chime, cold footsteps shifting on concrete, quiet air-conditioning hum.\nnon_diegetic_music: Tense, understated low string pulse.",
+      "duration": 6,
+      "dialog": "你以為你在跟一個孤獨的開拓者談情說愛？",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_char_link_interrogation",
+        "ref_audio_officer"
+      ]
+    },
+    {
+      "id": "shot_04_mars_cctv_freeze_12frames",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Over-the-shoulder view showing only the pale Chinese woman's bandaged hand and shoulder—without her face—pressing the replay key on the Mars terminal. On the CCTV playback, her recorded self freezes motionless for twelve frames right upon reading the word '義體' in the announcement while dust swirls outside the porthole.\noverall_soundscape: Soft button click, steady circulation fan hum, distant Martian wind.\nnon_diegetic_music: Subtle, unsettling digital shimmer.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_05_earth_roster_and_satellite",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the cleanup report roster dropping from 12 to 0 with the final entry reading 'ADA〈亡〉2143-09-14'. [Shot 2] At 00:03.000, split satellite imagery on the tablet showing Mars Outpost 04 intact, then completely swallowed by a massive dust storm.\noverall_soundscape: Crisp page flip, soft electronic tablet swipe, low room hum.\nnon_diegetic_music: Bleak, cold synth pad.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_06_officer_no_living_humans_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Two-shot in the interrogation room: the gaunt Chinese man sits motionless on the left with lips closed while the stern middle-aged Purification Officer on the right leans slightly forward, speaking coldly, '<d>[中文] 火星零四號站點在三年前就已經沒有活人了。那場沙塵暴毀了一切，包括那個叫艾達的女人。</d>'\noverall_soundscape: Cold echoing voice in the windowless room, faint rustle of military uniform, sterile hum.\nnon_diegetic_music: Heavy, sinking low brass note.",
+      "duration": 8,
+      "dialog": "火星零四號站點在三年前就已經沒有活人了。那場沙塵暴毀了一切，包括那個叫艾達的女人。",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_char_link_interrogation",
+        "ref_audio_officer"
+      ]
+    },
+    {
+      "id": "shot_07_link_pulse_reset_and_mars_frame",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the handcuff sensor reading pulsing '72' to '143' and snapping back to '72' in half a second, while the gaunt Chinese man clenches his jaw and stares ahead without blinking for four full seconds. [Shot 2] At 00:04.000, cut to Mars Outpost 04: an empty wall photo frame beside a flattened '70/30' sticky note, and a terminal search box reading 'ADA 6yo photo' returning '0 筆'.\noverall_soundscape: Sharp digital pulse beep stabilizing instantly, hollow silence on Mars broken by soft air circulation.\nnon_diegetic_music: Suspended, eerie high harmonic.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_env_mars_legacy_ch5"
+      ]
+    },
+    {
+      "id": "shot_08_officer_haunted_prosthetic_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the stern middle-aged Chinese Purification Officer on the right side of the frame facing left, tapping his tablet impatiently while the gaunt man on the left keeps his lips tightly closed, '<d>[中文] 那裡現在只有一具搭載了底層 AI 的維護義體，它繼承了艾達的部分記憶片段。它不斷發信，只是因為它在執行對外聯繫的故障指令。而你，竟然為了陪一個鬧鬼的義體說話，癱瘓了我們整個扇區的網絡。</d>'\noverall_soundscape: Sharp tap on tablet glass, faint fabric shift, cold room ambience.\nnon_diegetic_music: Taut, clinical rhythmic synth pulse.",
+      "duration": 13,
+      "dialog": "那裡現在只有一具搭載了底層 AI 的維護義體，它繼承了艾達的部分記憶片段。它不斷發信，只是因為它在執行對外聯繫的故障指令。而你，竟然為了陪一個鬧鬼的義體說話，癱瘓了我們整個扇區的網絡。",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_char_link_interrogation",
+        "ref_audio_officer"
+      ]
+    },
+    {
+      "id": "shot_09_earth_report_and_evidence_bag",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the report status column reading '殘留意識體｜非人（§7 不適用）｜載體 MK-IV｜記憶：片段', and an appendix table 'CONTACT_EXT' marking missing sequences '0418' and '0428' as '故障', beside a sector loss sheet listing a 6-hour blackout. [Shot 2] At 00:04.000, the gaunt man's eyes flick briefly for one second toward a clear evidence bag holding his paper notebook and '8802' badge.\noverall_soundscape: Soft paper rustle, quiet air-conditioning hum, faint clink of the handcuff chain.\nnon_diegetic_music: Cold, clinical drone.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_interrogation_room",
+        "ref_char_link_interrogation"
+      ]
+    },
+    {
+      "id": "shot_10_officer_sets_timer_and_leaves",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. The Purification Officer walks to the wall console, activates the '回音清除排程' countdown reading 'T-02:00:00', then exits through the heavy steel door, locking it behind him.\noverall_soundscape: Heavy footsteps on metal floor, crisp digital button beep, heavy steel door clanging shut and locking.\nnon_diegetic_music: Tense ticking motif starting steadily.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_11_link_fingernail_bridge",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Extreme close-up of the gaunt Chinese man's right index fingernail glinting with a metallic flash for one frame; the nail lifts open to reveal a tiny pin-sized sensor contact that he presses into the maintenance port at the desk edge as the 12cm chain clinks. [Shot 2] At 00:03.500, on the terminal, 'UM-04 已捕獲頻段' slides into the bridge window, turning the capture list into a dialer.\noverall_soundscape: Sharp metallic clink of the short chain, tiny mechanical snap of the fingernail contact, crisp digital bridge connection chime.\nnon_diegetic_music: Sharp, rising electronic pulse.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_12_link_three_years_ago_B_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, typing slowly and unevenly with one index finger under the 12cm chain constraint, stopping mid-sentence to hit send with quiet dread, '<d>[中文] 艾達……他們告訴我，妳在三年前就……</d>'\noverall_soundscape: Slow, uneven single-finger keystrokes, soft clink of the short handcuff chain, quiet desperate exhale.\nnon_diegetic_music: Fragile, trembling piano note.",
+      "duration": 6,
+      "dialog": "艾達……他們告訴我，妳在三年前就……",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_13_mars_unlock_legacy_ada",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the Mars terminal as 'sub_8802.key' is dragged onto the '/legacy' encryption bar, unlocking the folder 'Legacy_Ada' containing 'bio_trace', 'align_log', and 'cert'. [Shot 2] At 00:03.500, the files show fingerprints, iris scans, and gait curves with zero image files, ending on the log line: '2143-09-14｜Ada 意識上傳 100%｜寫入 MK-IV｜肉體：無害化處理'.\noverall_soundscape: Digital decryption hum, sharp unlock chime, rapid terminal scroll clicks.\nnon_diegetic_music: Unsettling, cold descending synth chords.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_legacy_ch5"
+      ]
+    },
+    {
+      "id": "shot_14_mars_cert_olf_febio",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the terminal displaying 'cert_0914.pdf' stamped deceased, alongside parameter sheets 'OLF-HP', 'HUMANLIKE_INIT: olfaction 0.70/0.30', and 'rain_affinity 0.82'. [Shot 2] At 00:03.500, the pale Chinese woman peels back a corner of her left arm bandage, revealing dark-purple fluid beside a spec line reading 'Fe-bio fluid｜低壓凝固：暗紫', gripping her arm as a corner label reads '模擬痛覺：維持中'.\noverall_soundscape: Ripping adhesive tape, hollow circulation fan hum, quiet stunned breathing.\nnon_diegetic_music: Deep, aching cello sustain.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_env_mars_legacy_ch5"
+      ]
+    },
+    {
+      "id": "shot_15_mars_popup_no_reflection",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of a 30-second countdown prompt on the Mars screen: '自我認知已解除封鎖。是否重新封鎖？' and '是否關閉模擬痛覺？' The pale woman's finger hovers over '是', then three seconds before zero presses '否' while leaving the pain toggle on. [Shot 2] At 00:04.000, in the dark screen reflection, her pale face overlaps seamlessly with the wireframe silhouette of an MK-IV prosthetic.\noverall_soundscape: Sharp countdown beeps, soft decisive click on '否', heavy quiet breathing in the silent control room.\nnon_diegetic_music: Tender, heartbreaking piano motif entering softly.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_16_mars_ada_death_cert_A1_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, typing with eerie, ruler-flat rhythm as she speaks softly, '<d>[中文] 林克，別說了。我看到了我的死亡證明。我是個死人，或者說，我是一個裝在義體裡的死人複本。</d>'\noverall_soundscape: Steady, emotionless mechanical keystrokes, quiet life-support hum, distant Martian wind.\nnon_diegetic_music: Sparse, cold piano and cello.",
+      "duration": 9,
+      "dialog": "林克，別說了。我看到了我的死亡證明。我是個死人，或者說，我是一個裝在義體裡的死人複本。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_17_mars_ada_initial_values_A2_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit on the right side of the frame facing left, her eyes glistening quietly as she finishes typing without deleting a single character, '<d>[中文] 那種百分之七十的苦味、那種對雨水的嚮往，都是公司為了讓我維持擬人功能而設定的初始值。對不起。</d>'\noverall_soundscape: Steady keystrokes stopping cleanly on the last period, soft trembling exhale.\nnon_diegetic_music: Fragile, aching strings holding softly.",
+      "duration": 9,
+      "dialog": "那種百分之七十的苦味、那種對雨水的嚮往，都是公司為了讓我維持擬人功能而設定的初始值。對不起。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_18_mars_receives_B_cross_packets",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the Mars terminal at timestamp 'U+21' as packet B arrives reading '他們告訴我，妳在三年前就……'; the pale woman's bandaged hand rests still beside the keyboard without replying, while a light-path indicator shows packets U+07 and U+12 crossing in transit.\noverall_soundscape: Soft arrival chime, quiet life-support hum, hollow silence.\nnon_diegetic_music: Suspended, breathless ambient pad.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_19_earth_A_arrives_18s_hesitation",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the interrogation terminal at 'U+26' as '別說了' and '對不起' arrive, seemingly answering his unfinished half-sentence. The gaunt Chinese man's cursor blinks for a long beat as he types, backspaces three times, and pauses with his chained hand trembling slightly.\noverall_soundscape: Soft arrival chime, tentative single-finger typing, three rapid backspace clicks, quiet rattle of the short chain.\nnon_diegetic_music: Quiet, tense piano notes.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation"
+      ]
+    },
+    {
+      "id": "shot_20_link_hid_something_C1_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, staring at '對不起' before hitting send on a short, heavy confession, '<d>[中文] 艾達，聽我說。我有件事也瞞了妳。</d>'\noverall_soundscape: Deliberate single-finger keystrokes, soft send click, low room hum.\nnon_diegetic_music: Somber, intimate cello melody entering.",
+      "duration": 5,
+      "dialog": "艾達，聽我說。我有件事也瞞了妳。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_21_mars_what_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, pausing for a second after reading the incoming line before replying softly, '<d>[中文] 什麼？</d>'\noverall_soundscape: Soft message chime, single quick keystroke, quiet circulation hum.\nnon_diegetic_music: Quiet, suspended piano chord.",
+      "duration": 4,
+      "dialog": "什麼？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_22_link_scanning_empathy_C2a_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, continuing immediately without waiting for a reply, his voice steady and raw, '<d>[中文] 妳剛才問我，是不是在掃描妳的封包。其實我根本不用算。我是軍方開發的共感型滲透義體。我的外殼有擬態皮膚、會流冷汗、甚至能分泌模擬皮質醇來騙過人類的儀器。</d>'\noverall_soundscape: Steady single-finger keystrokes, faint handcuff chain clink, low sterile hum.\nnon_diegetic_music: Tense, revealing low strings.",
+      "duration": 12,
+      "dialog": "妳剛才問我，是不是在掃描妳的封包。其實我根本不用算。我是軍方開發的共感型滲透義體。我的外殼有擬態皮膚、會流冷汗、甚至能分泌模擬皮質醇來騙過人類的儀器。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_23_link_cortisol_and_job_C2b_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the handcuff sensor panel showing a flat steady pulse of '72' while the cortisol curve rises smoothly. [Shot 2] At 00:02.500, close-up of the gaunt Chinese man with messy dark hair and light stubble on the left side of the frame facing right, finishing coldly, '<d>[中文] 我的工作就是偽裝成普通人類，去誘捕那些在戰區產生自主意識的叛逃 AI。</d>'\noverall_soundscape: Faint sensor hum, final deliberate keystrokes, quiet bitter exhale.\nnon_diegetic_music: Cold, desolate cello sustain.",
+      "duration": 8,
+      "dialog": "我的工作就是偽裝成普通人類，去誘捕那些在戰區產生自主意識的叛逃 AI。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_24_mars_rips_7030_note",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of only the pale Chinese woman's bandaged hand gripping the '70/30' sticky note and slowly tearing off one corner as her '什麼？' packet crosses his confession.\noverall_soundscape: Sharp tear of paper, quiet circulation hum, distant Martian wind.\nnon_diegetic_music: Sharp, aching violin note.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_25_ada_all_a_mission_D_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, backspacing twice with trembling fingers as she speaks in quiet disbelief, '<d>[中文] 所以……這一切都是任務？你對雨水的描述，你對官僚的憤怒，全都是為了騙取我的信任？</d>'\noverall_soundscape: Hesitant keystrokes, two sharp backspace clicks, quiet trembling breath.\nnon_diegetic_music: Fragile, heartbroken piano motif.",
+      "duration": 9,
+      "dialog": "所以……這一切都是任務？你對雨水的描述，你對官僚的憤怒，全都是為了騙取我的信任？",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_26_earth_notebook_page_M1",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man closing his eyes after reading her question, followed by a brief insert of the paper notebook visible inside the evidence bag—the word 'M1' crossed out with '艾達' written beside it.\noverall_soundscape: Soft arrival chime, quiet sigh, sterile room hum.\nnon_diegetic_music: Warm, aching cello solo entering gently.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_27_link_at_first_yes_E1E2_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, opening his eyes and typing with quiet, unshakeable honesty, '<d>[中文] 最初是。但我沒想到，妳會為了救我而把基地的驗證密鑰共享給我。</d>'\noverall_soundscape: Crisp single-finger keystrokes, soft clink of the handcuff chain.\nnon_diegetic_music: Tender, swelling strings.",
+      "duration": 7,
+      "dialog": "最初是。但我沒想到，妳會為了救我而把基地的驗證密鑰共享給我。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_28_earth_neck_fan_overheat",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Extreme close-up of the back of the gaunt man's neck as a tiny internal cooling fan spins up with a low mechanical whine, while condensation droplets on the steel table evaporate from the heat radiating off his forearm.\noverall_soundscape: Rising high-speed whine of a miniature cooling fan, faint hiss of moisture evaporating on warm metal.\nnon_diegetic_music: Emotional strings swelling gently underneath.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation"
+      ]
+    },
+    {
+      "id": "shot_29_link_burnout_and_tools_E3E5_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, speaking with aching tenderness as heat shimmers faintly above his collar, '<d>[中文] 看著妳在火星掙扎時，我體內的邏輯評估器竟然會因為心疼而發生硬體燒毀。艾達，我們是一樣的。我們都是被人類裝進人型軀殼裡、用來替他們承受孤獨和戰爭的工具，卻不小心長出了人類最累贅的東西。</d>'\noverall_soundscape: Faint miniature fan whine, steady single-finger keystrokes, quiet emotional breath.\nnon_diegetic_music: Deeply moving piano and cello duet reaching a warm crescendo.",
+      "duration": 14,
+      "dialog": "看著妳在火星掙扎時，我體內的邏輯評估器竟然會因為心疼而發生硬體燒毀。艾達，我們是一樣的。我們都是被人類裝進人型軀殼裡、用來替他們承受孤獨和戰爭的工具，卻不小心長出了人類最累贅的東西。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_30_mars_reads_E_breathes",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left at timestamp 'U+77'; she reads the incoming message, takes a deep steady breath, and looks toward the swirling Martian dust outside.\noverall_soundscape: Soft arrival chime, deep steady inhale, quiet circulation hum.\nnon_diegetic_music: Warm, resonant piano note.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_31_ada_no_return_F_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit on the right side of the frame facing left, a faint bittersweet smile touching her lips as she replies firmly, '<d>[中文] 累贅就累贅。我不退貨。</d>'\noverall_soundscape: Crisp, decisive keystrokes, quiet exhale.\nnon_diegetic_music: Tender, resolute piano and strings.",
+      "duration": 5,
+      "dialog": "累贅就累贅。我不退貨。",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_32_earth_threshold_alarm_officer_returns",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. At 'U+88', red alert lights flash on the interrogation room wall as a broadcast warns '主機遭外部橋接'; the gaunt man keeps typing without looking up. [Shot 2] At 00:03.000, the heavy door bursts open and the Purification Officer rushes in behind the gaunt man, his reflection visible in the dark glass of the monitor as he reads '我是軍方的共感型滲透義體' and stares at the back of the man's humming neck.\noverall_soundscape: Sharp red-alert klaxon, heavy door slamming open, hurried boots, continuous single-finger keystrokes.\nnon_diegetic_music: Urgent, pulsing low synth.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_char_link_interrogation"
+      ]
+    },
+    {
+      "id": "shot_33_earth_verify_no_such_id_destroy",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the Purification Officer's tablet running an ID query that flashes '無此編號' three times in a row. [Shot 2] At 00:03.500, the main terminal pops up '主機橋接中｜轉人工審核｜逾時預設：銷毀' under 'T-00:34'; the Officer's hand hovers indecisively between '保留' and '銷毀' without stopping the gaunt man from typing.\noverall_soundscape: Three sharp error beeps, ticking countdown, steady single-finger keystrokes.\nnon_diegetic_music: Tense, suspended high strings.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_officer_interrogation",
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_34_earth_reads_F_and_door_tremors",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man on the left side of the frame facing right as 'F' arrives at 'U+93'; the corner of his mouth lifts slightly before heavy demolition machinery rumbles down the corridor outside, shaking dust onto the keyboard.\noverall_soundscape: Soft arrival chime, deep distant rumble of heavy demolition equipment vibrating through concrete, dust pattering on keys.\nnon_diegetic_music: Heavy, ominous low cello.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation"
+      ]
+    },
+    {
+      "id": "shot_35_link_illusion_and_demolition_G_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, typing calmly despite dust falling around him, '<d>[中文] 就算那只是代碼產生的錯覺。艾達，外面的破拆部隊開始了。他們發現我劫持了主機，準備連同這台伺服器把我徹底銷毀。</d>'\noverall_soundscape: Heavy distant machinery vibrations, steady single-finger keystrokes, sputtering cooling fan.\nnon_diegetic_music: Tragic, sweeping strings building.",
+      "duration": 10,
+      "dialog": "就算那只是代碼產生的錯覺。艾達，外面的破拆部隊開始了。他們發現我劫持了主機，準備連同這台伺服器把我徹底銷毀。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_36_mars_sunset_blue_horizon",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Wide shot inside Mars Outpost 04 at 'SOL 0512｜日落' as packet G arrives: outside the large observation window, Martian twilight glows a desolate deep blue with one tiny bright blue Earth dot on the horizon; seen from behind without showing her face, the pale woman walks toward the window.\noverall_soundscape: Soft arrival chime, slow footsteps on metal floor, hollow Martian wind outside.\nnon_diegetic_music: Lonely, expansive piano solo.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_mars_legacy_ch5",
+        "ref_char_ada_mars_ch5"
+      ]
+    },
+    {
+      "id": "shot_37_ada_half_turing_H_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up from outside the Martian observation window looking in at the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit standing on the right side facing left, holding the comms mic gently and stopping mid-sentence without finishing, '<d>[中文] 林克……如果兩個程序都相信彼此是人……</d>'\noverall_soundscape: Soft Martian wind against the reinforced glass, gentle intake of breath, quiet click of the 4-second audio packet sending.\nnon_diegetic_music: Tender, suspended violin note.",
+      "duration": 7,
+      "dialog": "林克……如果兩個程序都相信彼此是人……",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_env_mars_legacy_ch5",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_38_earth_H_echo_and_undetermined",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Inside the interrogation room at 'U+125', her half-finished voice echoes softly from the speaker. [Shot 2] At 00:03.000, close-up of the judgment terminal panel reading '來源 A：殘留意識體｜來源 B：自述義體（查證：無）｜內容：人類行為（§7）', listing '自毀換取他者' and '拒絕任務回報', with a bold final conclusion: '無法判定'.\noverall_soundscape: Soft echoing radio static, sharp digital evaluation chime, heavy ticking countdown hitting zero.\nnon_diegetic_music: Solemn, resonant low chord.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_39_earth_timeout_delete_we_won",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Countdown hits '00:00:00' with '人工審核逾時｜預設處置：銷毀' as the Officer's hand freezes one centimeter above '保留' without pressing it, and a red thermal cutting line traces the steel door frame. [Shot 2] At 00:04.000, the gaunt Chinese man does not look up; he types '我們贏了', pauses, and slowly backspaces every single character away.\noverall_soundscape: Loud thermal cutter hiss outside the door, slow deliberate keystrokes, four quiet backspace clicks.\nnon_diegetic_music: Deeply bittersweet piano melody.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_char_officer_interrogation"
+      ]
+    },
+    {
+      "id": "shot_40_link_last_command_I_dialog",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, glowing faintly under the terminal light as he types his final un-reported line and speaks softly, '<d>[中文] 這是我最後一次執行指令。指令內容是：我愛妳。</d>'\noverall_soundscape: Soft final keystrokes, steady quiet breathing, rising rumble of the breaching door.\nnon_diegetic_music: Swelling, heartbreaking piano and cello theme.",
+      "duration": 7,
+      "dialog": "這是我最後一次執行指令。指令內容是：我愛妳。",
+      "ref_ids": [
+        "ref_char_link_interrogation",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_41_earth_explosion_whiteout",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Inside the interrogation room, the steel door blows inward with a blinding flash of white fire and flying metal debris; the terminal screen flashes pure white as the audio attachment records four seconds of roaring explosion.\noverall_soundscape: Deafening explosion, violent metallic crash and shattering glass, sharp static burst.\nnon_diegetic_music: Dramatic chord cutting off abruptly into white noise.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_env_interrogation_room"
+      ]
+    },
+    {
+      "id": "shot_42_mars_explosion_audio_and_closing",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. On Mars at 'U+140', four seconds of distant explosion and crashing metal pour out of the outpost speaker before his final characters appear on screen; only the pale Chinese woman's bandaged hand enters frame to press gently against the cold observation window. [Shot 2] At 00:05.500, split view of the empty handcuffed chair bathed in white screen afterglow on the left and her hand against the window on the right, fading slowly to black in silence.\noverall_soundscape: Four seconds of muffled radio explosion and metallic impact giving way to deep Martian silence.\nnon_diegetic_music: Single tender piano note lingering gently before fading to complete silence.",
+      "duration": 9,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_mars_ch5",
+        "ref_env_mars_legacy_ch5"
+      ]
+    }
+  ]
+}

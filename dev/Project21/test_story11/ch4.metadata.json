@@ -1,0 +1,42 @@
+{
+  "projectKey": "test_story11/ch4.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-22T10:39:38.230Z",
+  "selectedRefs": {
+    "ref_audio_link": "t2v_1797786768108_00001_.wav",
+    "ref_audio_ada": "t2v_1797786770778_00001_.wav",
+    "ref_char_link_earth_ch4": "plate_00289_.png",
+    "ref_char_ada_mars_ch4": "plate_00290_.png",
+    "ref_env_earth_street_freeze": "plate_00297_.png"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "shot_02_earth_purification_announcement",
+    "shot_03_earth_sweep_and_warrant",
+    "shot_11_mars_scrap_tag_countdown",
+    "shot_26_mars_snapshots_no_blink",
+    "shot_27_mars_snapshot_freeze_text"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

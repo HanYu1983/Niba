@@ -1,0 +1,301 @@
+{
+  "references": [
+    {
+      "id": "ref_char_link_earth_ch4",
+      "type": "character_with_env",
+      "prompt": "Upper-body portrait of a 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, neutral expression, plain solid medium-gray studio backdrop, no environment, no props, no text."
+    },
+    {
+      "id": "ref_char_ada_mars_ch4",
+      "type": "character_with_env",
+      "prompt": "Upper-body portrait of a 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with white medical bandages on her left forearm, neutral expression, plain solid medium-gray studio backdrop, no environment, no props, no text."
+    },
+    {
+      "id": "ref_env_earth_breach",
+      "type": "env",
+      "prompt": "Damp, abandoned subway corridor outside a heavy metal blast door in Earth's Gray Zone, a frequency-sweep vehicle dish aimed at a cable emerging from a ventilation grate beside a puddle, backlit helmet-paneled patrol units lined up, and a stern middle-aged Chinese Purification Officer in a dark military uniform holding a tablet."
+    },
+    {
+      "id": "ref_env_earth_street_freeze",
+      "type": "env",
+      "prompt": "Gloomy night street in Earth's Gray Zone seen through a rusted subway ventilation grate, concrete loudspeaker towers, hollow-eyed pedestrians standing along abandoned train tracks under dim blue-gray industrial streetlights."
+    },
+    {
+      "id": "ref_env_mars_control_ch4",
+      "type": "env",
+      "prompt": "Cold metallic control room of Mars Outpost 04 bathed in sharp red alert light from an asset management console, a core maintenance cabinet marked 'MK-IV' in the corner, a propagation cabinet with one green tomato seedling, and an orange-red Martian sky outside the porthole."
+    },
+    {
+      "id": "ref_audio_purification_unit",
+      "type": "audio",
+      "prompt": "A dark-gray metallic helmet-paneled patrol unit standing outside a steel blast door in a dim concrete subway corridor and speaking in a normal tone: <d>[中文] 編號八八零二，請開門檢查。</d>"
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 艾達，妳好點了嗎？我這裡剛下過雨。</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit with a bandaged left arm, sitting in a freezing outpost and speaking in a normal tone: <d>[中文] 聽起來真奢侈。怎麼了？</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_knock_and_dust",
+      "duration": 7,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nMedium shot of <Subject 1> in a dim server room as heavy pounding shakes a metal blast door and dust falls.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, cool cyan-green CRT glow contrasting with deep shadows.\n[Shot 1]\n00:00-00:03\nAction: Medium shot of <Subject 1> sitting on the left side of the frame facing right in a damp, dimly lit abandoned subway server room, one hand resting on a generator breaker switch while a CRT screen shows a stalled log.\n[Shot 2]\n00:03-00:07\nAction: Heavy pounding shakes the metal blast door behind <Subject 1>; dust rains down from the ceiling onto a tin can as the overhead fluorescent tube sways and an '8802' badge trembles on the wall.\n\noverall_soundscape:\nLow humming of the scrap generator, sudden heavy metallic pounding on the blast door, rattling fluorescent fixture, soft dust pattering onto metal.\n\nnon_diegetic_music:\nTense, low-register pulsing synth bass entering sharply."
+    },
+    {
+      "id": "shot_02_earth_purification_announcement",
+      "duration": 8,
+      "ref_ids": [
+        "ref_env_earth_breach",
+        "ref_audio_purification_unit",
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nMedium shot outside a blast door in a dim subway corridor with patrol units broadcasting a Mandarin warning.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, clean bottom frame, unobstructed image.\n[Shot 1]\n00:00-00:08\nAction: Medium shot outside the heavy metal blast door in the dim subway corridor; dark-gray helmet-paneled patrol units stand beside the door with the Purification Officer holding a tablet, while <Subject 1> inside remains unseen and silent with lips closed as the cold metallic broadcast echoes.\nDialogue:\nBroadcast says:\n<d>\n[中文]\n編號八八零二，林克！開門！\n我們偵測到該區域有未授權的亞軌道頻率外流。\n</d>\n\noverall_soundscape:\nA clear, echoing cold low-pitched male synthetic metallic robotic Mandarin voice, flat monotone delivery, heavy metallic footsteps, low electronic scanner hum.\n\nnon_diegetic_music:\nN/A"
+    },
+    {
+      "id": "shot_03_earth_sweep_and_warrant",
+      "duration": 7,
+      "ref_ids": [],
+      "prompt": "subject_definitions:\n<Subject 1> is the subway corridor environment from <Picture 1>: damp abandoned subway corridor, frequency-sweep vehicle dish, patrol units, Purification Officer.\n\nsummary:\nFrequency-sweep dish locking onto a cable and a printed warrant sliding under a blast door.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, cold industrial lighting.\n[Shot 1]\n00:00-00:03\nAction: Outside the ventilation grate, a frequency-sweep vehicle dish antenna locks onto an un-retracted cable beside a rainwater puddle while a patrol panel flashes red.\n[Shot 2]\n00:03-00:07\nAction: A printed warrant slides under the blast door bearing a biohazard icon while behind the units the Purification Officer checks a tablet.\n\noverall_soundscape:\nElectronic dish servo whine, sharp red-alert beep, paper scraping across concrete under the door.\n\nnon_diegetic_music:\nCold, clinical ticking synth rhythm."
+    },
+    {
+      "id": "shot_04_earth_cold_sweat_flat_bar",
+      "duration": 7,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nClose-up of <Subject 1> sweating on a keyboard with steady hands while a thermal cutter ignites outside.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, cyan-green CRT glow.\n[Shot 1]\n00:00-00:07\nAction: Close-up of <Subject 1> on the left side of the frame facing right; beads of cold sweat slide down his temple onto the keyboard as his hands move with steady precision, adjusting console controls while a glowing red thermal cutter ignites along the door seam.\n\noverall_soundscape:\nCrisp steady mechanical keystrokes, sizzle of the thermal cutter igniting against steel outside, faint dripping sweat, humming generator.\n\nnon_diegetic_music:\nTight, urgent low strings building underneath."
+    },
+    {
+      "id": "shot_05_link_warning_dialog",
+      "duration": 12,
+      "ref_ids": [
+        "ref_char_link_earth_ch4",
+        "ref_audio_link"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nMedium close-up of <Subject 1> typing rapidly and delivering an urgent warning.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, urgent lighting.\n[Shot 1]\n00:00-00:12\nAction: Medium close-up of <Subject 1> on the left side of the frame facing right; he glances at the generator plug, reaches toward it, pulls back, and types rapidly with active lip-sync and clear mouth articulation as sparks hiss behind the door.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n艾達，聽著，我沒時間解釋了。\n他們來了。\n如果我的訊號中斷，那是因為我被拔了插頭。\n妳必須立刻進入隱匿模式，關掉妳的發信器！\n</d>\n\noverall_soundscape:\nRapid unbroken keystrokes, muffled thermal cutter hiss through the steel door, sputtering generator hum, urgent grounded male tone.\n\nnon_diegetic_music:\nUrgent, driving electronic pulse."
+    },
+    {
+      "id": "shot_06_delay_earth_cutting_18",
+      "duration": 4,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nMedium close-up of <Subject 1> waiting tensely beside a CRT screen as cutting advances.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, split-screen eye-level framing.\n[Shot 1]\n00:00-00:04\nAction: Medium close-up of <Subject 1> on the left side of the frame facing right, eye-level aligned, waiting tensely beside the glowing CRT screen while a red thermal cutting line progresses along the blast door behind him.\n\noverall_soundscape:\nSteady hiss of the thermal torch cutting steel, quiet radio white noise, steady ticking clock.\n\nnon_diegetic_music:\nSuspended, tense low string sustain."
+    },
+    {
+      "id": "shot_07_mars_waiting_and_red_alert",
+      "duration": 7,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_env_mars_control_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMedium shot of <Subject 1> in Mars Outpost 04 as a red alert flashes.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, cold metallic control room.\n[Shot 1]\n00:00-00:03\nAction: Medium shot of <Subject 1> on the right side of the frame facing left, staring at an empty beacon slot with her bandaged left hand hovering above a cut-off lever.\n[Shot 2]\n00:03-00:07\nAction: Incoming message arrives, frosting her breath at the screen edge; suddenly the asset terminal flashes bright red, bathing the metal walls in crimson light.\n\noverall_soundscape:\nHollow circulation fan hum, sudden sharp incoming chime, soft gasp, loud crimson system alert chime.\n\nnon_diegetic_music:\nCold, ominous low brass swell."
+    },
+    {
+      "id": "shot_08_mars_announcement_details",
+      "duration": 8,
+      "ref_ids": [
+        "ref_env_mars_control_ch4",
+        "ref_char_ada_mars_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nClose-up of a red-lit Mars terminal displaying countdowns and <Subject 1> scanning the list.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, crimson alert glow.\n[Shot 1]\n00:00-00:04\nAction: Close-up of the red-lit asset terminal showing bandwidth graphs and a countdown.\n[Shot 2]\n00:04-00:08\nAction: Terminal lists maintenance rows while <Subject 1>'s eyes scan and jump-cut across the expanded list in the cold metallic control room.\n\noverall_soundscape:\nSharp digital scroll clicks, steady countdown ticks, faint hum of the propagation cabinet light.\n\nnon_diegetic_music:\nUnsettling, clinical high-pitched harmonic."
+    },
+    {
+      "id": "shot_09_ada_snap_lever_and_dont_go_1",
+      "duration": 9,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\n<Subject 1> snapping a cut-off lever and delivering an urgent desperate plea.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, crimson glow.\n[Shot 1]\n00:00-00:03\nAction: Close-up of <Subject 1>'s trembling fingers gripping the transmitter cut-off lever, snapping it clean off and dropping the handle.\n[Shot 2]\n00:03-00:09\nAction: Medium close-up of <Subject 1> on the right side of the frame facing left, speaking urgently with active lip-sync and uneven desperate emotion.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n林克，別走。\n就算你那邊只剩下幾分鐘，也別把我一個人丟在這種寂靜裡。\n</d>\n\noverall_soundscape:\nSharp metallic snap of the lever breaking, clatter on the metal floor, irregular frantic keystrokes, trembling breath, fragile resolute female voice.\n\nnon_diegetic_music:\nFragile, aching piano notes cutting through the cold alert hum."
+    },
+    {
+      "id": "shot_10_ada_scrap_part_2",
+      "duration": 10,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMedium close-up of <Subject 1> speaking bitterly under crimson light.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, crimson glow.\n[Shot 1]\n00:00-00:10\nAction: Medium close-up of <Subject 1> on the right side of the frame facing left under crimson light, tone turning bitter and rigid with clear lip-sync.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n我也被盯上了……不是人，是那套該死的管理算法。\n它說我不具備生產力。\n在它眼裡，我只是個會消耗電力卻產不出礦石的壞零件。\n</d>\n\noverall_soundscape:\nSteady circulation hum, bitter exhale, keystrokes turning cold and metronome-even, exhausted female tone.\n\nnon_diegetic_music:\nSomber, heavy cello sustain."
+    },
+    {
+      "id": "shot_11_mars_scrap_tag_countdown",
+      "duration": 4,
+      "ref_ids": [
+        "ref_env_mars_control_ch4",
+        "ref_char_ada_mars_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nClose-up of a countdown terminal shifting to <Subject 1>'s view of a seedling.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, red alert lighting.\n[Shot 1]\n00:00-00:04\nAction: Close-up of the red asset terminal countdown, shifting to <Subject 1>'s view of the propagation cabinet holding one green tomato seedling.\n\noverall_soundscape:\nSteady countdown tick, quiet life-support hum, distant Martian wind.\n\nnon_diegetic_music:\nSparse, cold ambient drone."
+    },
+    {
+      "id": "shot_12_earth_protocol_and_cam_tape",
+      "duration": 8,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\n<Subject 1> pulling back from a keyboard, inserting a module, and peeling camera tape.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, cyan-green CRT glow.\n[Shot 1]\n00:00-00:04\nAction: Medium close-up of <Subject 1> on the left side of the frame facing right, pulling his hands off the keyboard in shock.\n[Shot 2]\n00:04-00:08\nAction: Close-up of his hands opening the receiver panel, inserting a module, peeling tape off the camera lens as a dim red light blinks, and sliding a notebook into the generator grate.\n\noverall_soundscape:\nLoud hiss of the thermal torch outside, crisp snap of the back panel, rip of tape, soft rustle of notebook sliding into metal grate.\n\nnon_diegetic_music:\nRising, resolute low strings."
+    },
+    {
+      "id": "shot_13_link_bureaucrats_protocol_dialog",
+      "duration": 13,
+      "ref_ids": [
+        "ref_char_link_earth_ch4",
+        "ref_audio_link"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nMedium close-up of <Subject 1> typing furiously and delivering a defiant protocol speech.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, sparks showering behind.\n[Shot 1]\n00:00-00:13\nAction: Medium close-up of <Subject 1> on the left side of the frame facing right, typing furiously with active lip-sync and raw defiance as orange sparks shower down from the door seam.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n媽的，這些官僚……不管是碳基還是矽基，他們都想讓我們變回數據。\n艾達，妳聽我說，我現在要把我這台接收器的底層協議發給妳。\n妳把它寫入妳的維生系統核心，它能欺騙你們的格式化程序。\n</d>\n\noverall_soundscape:\nFurious keystrokes, roaring thermal torch hiss outside the door, sputtering generator, urgent male voice.\n\nnon_diegetic_music:\nDriving, urgent cello and synth rhythm."
+    },
+    {
+      "id": "shot_14_link_die_together_dialog",
+      "duration": 10,
+      "ref_ids": [
+        "ref_char_link_earth_ch4",
+        "ref_audio_link"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nClose-up of <Subject 1> slamming a send key and speaking urgently.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, tight focus.\n[Shot 1]\n00:00-00:10\nAction: Close-up of <Subject 1> on the left side of the frame facing right, eyes locked onto the screen with clear lip-sync as he slams the send key.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n反正他們已經在砸門了！\n如果我們注定要消失，至少我們要死在彼此的對話裡，而不是死在他們的格式化清單裡。\n快，接收它！\n</d>\n\noverall_soundscape:\nScattered, urgent keystrokes, sharp decisive press of the send key, heavy banging and torch hiss at the door.\n\nnon_diegetic_music:\nEmotional, swelling strings peaking cleanly."
+    },
+    {
+      "id": "shot_15_mars_protocol_arrives_eye_reflection",
+      "duration": 4,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nExtreme close-up of <Subject 1>'s eyes reflecting arriving code.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, tight eye framing.\n[Shot 1]\n00:00-00:04\nAction: Extreme close-up of only <Subject 1>'s eyes as streams of arriving code reflect across her pupils.\n\noverall_soundscape:\nSoft digital data stream clicks, ticking countdown, quiet breathless pause.\n\nnon_diegetic_music:\nSuspended, shimmering piano chord."
+    },
+    {
+      "id": "shot_16_ada_you_crazy_dialog",
+      "duration": 8,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMedium close-up of <Subject 1> typing in disbelief and speaking.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, dim outpost lighting.\n[Shot 1]\n00:00-00:08\nAction: Medium close-up of <Subject 1> on the right side of the frame facing left, typing with scattered intervals and active lip-sync.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n你瘋了？那是最高權限。\n如果你發過來，你的設備會留下無法抹除的痕跡，他們會直接定你的罪！\n</d>\n\noverall_soundscape:\nScattered, anxious keystrokes, steady circulation hum, countdown ticks, fragile female voice.\n\nnon_diegetic_music:\nTense, questioning strings."
+    },
+    {
+      "id": "shot_17_mars_7030_blue_dot_jaw",
+      "duration": 6,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_env_mars_control_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nClose-up of a sticky note flip, Martian porthole view, and <Subject 1>'s clenched jaw.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, orange-red sky.\n[Shot 1]\n00:00-00:03\nAction: Close-up of <Subject 1>'s hand turning a sticky note face down beside a porthole showing a tiny blue dot in the Martian sky.\n[Shot 2]\n00:03-00:06\nAction: Extreme close-up of only the lower half of <Subject 1>'s face as her jawline clenches tightly.\n\noverall_soundscape:\nSoft paper flip, faint Martian wind against the reinforced glass, quiet resolute breath.\n\nnon_diegetic_music:\nWarm, determined cello melody entering softly."
+    },
+    {
+      "id": "shot_18_mars_palm_auth_mk4",
+      "duration": 6,
+      "ref_ids": [
+        "ref_env_mars_control_ch4",
+        "ref_char_ada_mars_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\n<Subject 1> authenticating on an MK-IV panel and dragging keys into a transfer window.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, metallic control room.\n[Shot 1]\n00:00-00:03\nAction: Close-up of the MK-IV cabinet as <Subject 1> presses her right palm onto the scanner.\n[Shot 2]\n00:03-00:06\nAction: Surveillance access and verification keys are dragged into a dual-color progress bar targeting the remote host.\n\noverall_soundscape:\nElectronic palm-scanner chime, crisp interface drag clicks, humming power relays.\n\nnon_diegetic_music:\nBuilding, layered piano and strings."
+    },
+    {
+      "id": "shot_19_ada_reverse_bind_dialog",
+      "duration": 11,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMedium close-up of <Subject 1> typing with fierce determination and speaking.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, dramatic lighting.\n[Shot 1]\n00:00-00:11\nAction: Medium close-up of <Subject 1> on the right side of the frame facing left, typing firmly with clear lip-sync and steady resolve.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n代碼已接收。\n林克……既然他們要定你的罪，那我就把這座基地的監控權限和最高驗證密鑰一起反綁進你的主機裡，讓我的公司協議去跟你們軍方的系統對撞。\n</d>\n\noverall_soundscape:\nFirm, decisive keystrokes, steady control room hum, resolute female voice.\n\nnon_diegetic_music:\nSweeping, resolute orchestral strings."
+    },
+    {
+      "id": "shot_20_ada_stay_with_you_dialog",
+      "duration": 9,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nClose-up of <Subject 1> finishing typing and speaking calmly.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, unafraid gaze.\n[Shot 1]\n00:00-00:09\nAction: Close-up of <Subject 1> on the right side of the frame facing left, eyes steady with active lip-sync as she finishes typing.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n門破了也沒關係，他們只要敢動你的主機，整個區域網路就會鎖死。\n我不會讓你一個人被帶走，我會在這裡陪著你。\n</d>\n\noverall_soundscape:\nSoft final keystrokes, quiet exhale, distant Martian wind, warm resolute female voice.\n\nnon_diegetic_music:\nWarm, deeply moving piano and cello theme."
+    },
+    {
+      "id": "shot_21_mars_format_aborted",
+      "duration": 5,
+      "ref_ids": [
+        "ref_env_mars_control_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the Mars control room environment from <Picture 1>: cold metallic control room, red alert console, MK-IV cabinet, tomato seedling.\n\nsummary:\nClose-up of a countdown hitting zero as formatting aborts and red light fades.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, fading crimson light.\n[Shot 1]\n00:00-00:05\nAction: Close-up of the asset terminal as the countdown hits zero, status flips to retained, and the crimson alert light fades.\n\noverall_soundscape:\nDistinct system lock chime, sudden cessation of the red-alert tone, quiet life-support hum.\n\nnon_diegetic_music:\nTense chord resolving into quiet, breathy stillness."
+    },
+    {
+      "id": "shot_22_earth_breach_and_fingernail",
+      "duration": 7,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nBlast door breach followed by <Subject 1> raising both hands calmly.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, backlit units.\n[Shot 1]\n00:00-00:03\nAction: Heavy steel blast door crashes to the floor as backlit helmet-paneled units pour in with the Purification Officer.\n[Shot 2]\n00:03-00:07\nAction: Medium close-up of <Subject 1> on the left side of the frame facing right, calmly raising both hands off the keyboard with a brief glint on his fingernail.\n\noverall_soundscape:\nDeafening crash of the heavy steel door hitting concrete, heavy synchronized boots entering, quiet beep, calm silence.\n\nnon_diegetic_music:\nSudden silence dropping out as the man raises his hands."
+    },
+    {
+      "id": "shot_23_link_look_at_me_dialog",
+      "duration": 4,
+      "ref_ids": [
+        "ref_char_link_earth_ch4",
+        "ref_audio_link"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nClose-up of <Subject 1> looking into the camera lens and speaking softly.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, dim red lens glow.\n[Shot 1]\n00:00-00:04\nAction: Close-up of <Subject 1> looking straight into the glowing red-lit camera lens with calm eyes and clear lip-sync.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n艾達，看著我。\n</d>\n\noverall_soundscape:\nQuiet room hum, faint metallic footsteps behind him, soft steady breathing, intimate male whisper.\n\nnon_diegetic_music:\nSingle pure, resonant piano note ringing out."
+    },
+    {
+      "id": "shot_24_earth_sync_lock_interlock",
+      "duration": 6,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n<Subject 2> is the first patrol officer: dark-gray helmet-paneled patrol unit wearing tactical armor, visor display, utility harness, and heavy combat boots.\n<Subject 3> is the second patrol officer: dark-gray helmet-paneled patrol unit wearing tactical armor, visor display, utility harness, and heavy combat boots.\n\nsummary:\n<Subject 2> and <Subject 3> grabbing <Subject 1> as dual interlock lights trigger and displays turn white.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, sharp interlock flash.\n[Shot 1]\n00:00-00:03\nAction: Inside the server room, <Subject 2> grabs <Subject 1> by the collar while <Subject 3> reaches out and touches the host panel as dual orange and blue lights interlock.\n[Shot 2]\n00:03-00:06\nAction: <Subject 2>'s and <Subject 3>'s helmet displays, along with every other unit display and the Purification Officer's tablet, turn pure white simultaneously.\n\noverall_soundscape:\nRough grab of jacket fabric, sharp electrical interlock clunk, simultaneous high-pitched system chime across all tablets.\n\nnon_diegetic_music:\nSharp, dramatic electronic harmonic freeze."
+    },
+    {
+      "id": "shot_25_earth_street_freeze_and_loop",
+      "duration": 7,
+      "ref_ids": [],
+      "prompt": "subject_definitions:\n<Subject 1> is the Gray Zone street and corridor scene from <Picture 1>: gloomy night street through a ventilation grate, loudspeaker towers, frozen pedestrians, patrol units.\n\nsummary:\nFrozen street pedestrians followed by a looping screen cascade in the server room.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, eerie stillness.\n[Shot 1]\n00:00-00:03\nAction: View through the ventilation grate onto the gloomy street where loudspeaker broadcasts stop and pedestrians freeze mid-stride.\n[Shot 2]\n00:03-00:07\nAction: Close-up of the server room monitor flooding line by line as the unit's hand freezes mid-air and the officer stares at a blank white tablet.\n\noverall_soundscape:\nLoudspeaker slogan cutting off abruptly into eerie outdoor silence, rapid digital text cascade on the CRT monitor.\n\nnon_diegetic_music:\nEerie, suspended string chord holding motionless."
+    },
+    {
+      "id": "shot_26_mars_snapshots_no_blink",
+      "duration": 8,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n<Subject 2> is the male technician from <Picture 2>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nLow-resolution snapshots of <Subject 2> without blinking beside <Subject 1>'s motionless bandaged hand.\n\nretention_analysis:\n<Subject 1>: fully_preserved.     <Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, terminal snapshot grid.\n[Shot 1]\n00:00-00:08\nAction: Close-up of the Mars terminal displaying periodic low-resolution snapshots of <Subject 2> never blinking while <Subject 1>'s bandaged hand pauses motionless at the edge of the screen.\n\noverall_soundscape:\nSoft two-second snapshot shutter clicks, quiet circulation hum, soft stunned intake of breath.\n\nnon_diegetic_music:\nDelicate, fragile piano motif entering over quiet silence."
+    },
+    {
+      "id": "shot_27_mars_snapshot_freeze_text",
+      "duration": 5,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nClose-up of a Mars terminal showing frozen snapshots of <Subject 1> and looping text.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, red-tinted console.\n[Shot 1]\n00:00-00:05\nAction: Close-up of the Mars terminal displaying frozen still snapshots of <Subject 1> grabbed by the collar with hands raised as repeated text fills the screen.\n\noverall_soundscape:\nSoft snapshot clicks, quiet electronic hum, distant Martian wind.\n\nnon_diegetic_music:\nWarm, bittersweet strings swelling softly."
+    },
+    {
+      "id": "shot_28_ada_you_won_temporarily_dialog",
+      "duration": 10,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_audio_ada"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMedium close-up of <Subject 1> typing gently and speaking softly.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, quiet pause.\n[Shot 1]\n00:00-00:10\nAction: Medium close-up of <Subject 1> on the right side of the frame facing left, gazing at the frozen snapshot as she types gently, pauses for a quiet beat, and speaks with active lip-sync.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n林克，我看到了。\n他們不敢動你。\n他們被自己的邏輯困住了。\n你贏了……暫時。\n</d>\n\noverall_soundscape:\nSoft keystrokes, long quiet pause, single gentle final keystroke, steady breathing, tender female voice.\n\nnon_diegetic_music:\nTender, aching piano solo fading softly."
+    },
+    {
+      "id": "shot_29_earth_dragged_away_darkness",
+      "duration": 8,
+      "ref_ids": [
+        "ref_char_link_earth_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the male technician from <Picture 1>: 32-year-old Chinese man, gaunt face, messy dark hair, light stubble, worn dark-gray insulated work jacket.\n\nsummary:\nPatrol units dragging <Subject 1> away as the server room plunges into darkness.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, area lock darkness.\n[Shot 1]\n00:00-00:04\nAction: Helmet-paneled units grip <Subject 1> by both arms and drag him away without touching the host computer.\n[Shot 2]\n00:04-00:08\nAction: Purification Officer exits; the room plunges into darkness leaving an empty chair, faint sweat marks, and a blinking green receiver light.\n\noverall_soundscape:\nScuffing boots dragging the man out, heavy footsteps receding, deep quiet hum of the generator in the dark room.\n\nnon_diegetic_music:\nLow, mournful cello sustain fading into darkness."
+    },
+    {
+      "id": "shot_30_mars_core_write_and_closing",
+      "duration": 8,
+      "ref_ids": [
+        "ref_char_ada_mars_ch4",
+        "ref_env_mars_control_ch4"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the female operator from <Picture 1>: 30-year-old Chinese woman, pale skin, dark circles, tied-back dark hair, faded industrial jumpsuit, bandaged left forearm.\n\nsummary:\nMars core write confirmation and <Subject 1> resting her palm on the screen before fade to black.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nClean, raw unedited film frame, completely free of text or overlays, slow fade to black.\n[Shot 1]\n00:00-00:04\nAction: Close-up of the Mars core terminal showing permanent write status and a trembling green tomato seedling.\n[Shot 2]\n00:04-00:08\nAction: <Subject 1>'s right palm rests flat against the screen above the snapped-off lever on the floor before fading slowly to black.\n\noverall_soundscape:\nSoft core-write confirmation chime, quiet circulation hum fading into complete silence.\n\nnon_diegetic_music:\nFinal tender piano chord fading out completely into silence."
+    }
+  ]
+}

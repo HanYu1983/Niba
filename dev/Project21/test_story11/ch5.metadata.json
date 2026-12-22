@@ -1,0 +1,35 @@
+{
+  "projectKey": "test_story11/ch5.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-22T12:26:09.607Z",
+  "selectedRefs": {
+    "ref_audio_link": "t2v_1797786768108_00001_.wav",
+    "ref_audio_ada": "t2v_1797786770778_00001_.wav"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "shot_37_ada_half_turing_H_dialog"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}
