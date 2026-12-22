@@ -1,29 +1,31 @@
 {
   "projectKey": "test_story11/ch3.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢  第三章：數據中的香氣",
   "description": "",
-  "updatedAt": "2026-12-21T11:19:27.422Z",
+  "updatedAt": "2026-12-22T07:36:51.236Z",
   "selectedRefs": {
     "ref_audio_ada": "t2v_1797786770778_00001_.wav",
     "ref_audio_link": "t2v_1797786768108_00001_.wav"
   },
   "selectedVideos": {
-    "shot_02_link_rain_dialog": "_shot_02_link_rain_dialog_00002_.mp4"
+    "shot_01_earth_rain_aftermath": "_shot_01_earth_rain_aftermath_00002_.mp4",
+    "shot_15_ada_hex_flash_and_barcode": "_shot_15_ada_hex_flash_and_barcode_00003_.mp4",
+    "shot_19_long_silence_mars": "_shot_19_long_silence_mars_00002_.mp4"
   },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢  第三章：數據中的香氣",
     "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "playlist": "矽基的淚，碳基的夢",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",

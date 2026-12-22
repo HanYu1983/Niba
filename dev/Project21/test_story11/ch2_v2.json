@@ -79,7 +79,7 @@
       "id": "shot_04_earth_patrol_scan_and_crawl",
       "prompt": "integrated_multimodal_description: [Shot 1] Earth server room: Ada's floating neck-up cyan hologram on the right dims to faint wireframe as Link ducks beneath his desk on the left while red laser dots sweep the concrete wall; outside, patrol robot broadcasts '<d>[中文] 禁止未授權通訊，請配合檢查。</d>' [Shot 2] At 00:04.000, Link scrambles back toward the terminal as the translucent hologram flares back on, bumping his knee on the desk leg. Clean frame with no subtitles.",
       "duration": 6,
-      "dialog": "禁止未授權通訊，請配合檢查。",
+      "dialog": "(禁止未授權通訊，請配合檢查。)",
       "ref_ids": [
         "ref_comp_link_to_ada",
         "ref_env_earth_corridor",
@@ -217,7 +217,7 @@
     },
     {
       "id": "shot_18_link_to_ada_confession_unplug_log",
-      "prompt": "integrated_multimodal_description: [Shot 1] Link-to-Ada two-shot: Link on the left glances at the oscilloscope envelope showing Ada's signal and confesses quietly toward her floating translucent cyan neck-up hologram on the right, '<d>[中文] 是。我在看妳的封包。</d>' [Shot 2] At 00:03.000, Link stops looking at the instruments and locks eyes steadily with Ada's hologram, speaking with calm, aching resolve, '<d>[中文] 但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。</d>' [Shot 3] At 00:10.500, close-up of Link's hand reaching behind the receiver and firmly unplugging the wire labeled 'LOG'; the small green indicator light flickers out into darkness. Clean frame with no subtitles.\noverall_soundscape: Soft oscilloscope hum, calm deliberate keystrokes during Shot 2, sharp mechanical snap of the LOG cable unplugging and a faint electrical click in Shot 3.\nnon_diegetic_music: Swelling, bittersweet piano and cello theme peaking softly as the green LOG light dies.",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Two-shot: the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray insulated work jacket on the left glances at the oscilloscope envelope showing the incoming signal, and confesses quietly in a calm, low male Mandarin voice toward the floating translucent cyan neck-up hologram of a pale Chinese woman with dark circles and tied-back dark hair on the right, who listens silently with her lips closed, \"<d>[中文] 是。我在看妳的封包。</d>\" [Shot 2] At 00:03.000, the gaunt Chinese man stops looking at the instruments and locks eyes steadily with the silent female hologram, speaking with calm, aching resolve in a low male Mandarin voice, \"<d>[中文] 但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。</d>\" [Shot 3] At 00:10.500, close-up of the gaunt man's hand reaching behind the receiver and firmly unplugging the wire labeled 'LOG'; the small green indicator light flickers out into darkness.\noverall_soundscape: Soft oscilloscope hum, calm deliberate keystrokes during Shot 2, sharp mechanical snap of the LOG cable unplugging and a faint electrical click in Shot 3.\nnon_diegetic_music: Swelling, bittersweet piano and cello theme peaking softly as the green LOG light dies.",
       "duration": 15,
       "dialog": "是。我在看妳的封包。但我得出的結論是：如果妳是 AI，那妳一定是一個極度孤獨、孤獨到需要給自己編造一個受傷場景來換取關注的瘋狂 AI。而我，比起那些正常卻殘酷的人類，我更願意選擇妳這個瘋狂的同類。",
       "ref_ids": [
