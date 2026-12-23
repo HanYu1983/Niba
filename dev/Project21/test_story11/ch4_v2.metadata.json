@@ -2,14 +2,12 @@
   "projectKey": "test_story11/ch4_v2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-23T06:39:17.468Z",
+  "updatedAt": "2026-12-23T07:03:18.699Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
-  "selectedVideos": {
-    "shot_24_earth_sync_lock_interlock": "_shot_24_earth_sync_lock_interlock_00007_.mp4"
-  },
+  "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [
     "shot_22_earth_breach_and_fingernail",
