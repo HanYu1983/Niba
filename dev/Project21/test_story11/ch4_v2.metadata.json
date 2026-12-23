@@ -2,7 +2,7 @@
   "projectKey": "test_story11/ch4_v2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-23T07:03:18.699Z",
+  "updatedAt": "2026-12-23T07:49:51.724Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
@@ -20,7 +20,11 @@
     "shot_23_link_look_at_me_dialog",
     "shot_28_ada_you_won_temporarily_dialog",
     "shot_07_mars_waiting_and_red_alert",
-    "shot_26_mars_snapshots_no_blink"
+    "shot_26_mars_snapshots_no_blink",
+    "shot_09_ada_snap_lever_and_dont_go_1",
+    "shot_10_ada_scrap_part_2",
+    "shot_16_ada_you_crazy_dialog",
+    "shot_27_mars_snapshot_freeze_text"
   ],
   "generation": {
     "width": 352,

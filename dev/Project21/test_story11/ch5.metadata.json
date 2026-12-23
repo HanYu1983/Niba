@@ -2,7 +2,7 @@
   "projectKey": "test_story11/ch5.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-22T12:26:09.607Z",
+  "updatedAt": "2026-12-23T07:33:24.203Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
@@ -10,7 +10,9 @@
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [
-    "shot_37_ada_half_turing_H_dialog"
+    "shot_37_ada_half_turing_H_dialog",
+    "shot_11_link_fingernail_bridge",
+    "shot_28_earth_neck_fan_overheat"
   ],
   "generation": {
     "width": 352,

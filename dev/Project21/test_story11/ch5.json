@@ -397,13 +397,13 @@
     },
     {
       "id": "shot_37_ada_half_turing_H_dialog",
-      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up from outside the Martian observation window looking in at the pale Chinese woman with dark circles, tied-back dark hair, and faded jumpsuit standing on the right side facing left, holding the comms mic gently and stopping mid-sentence without finishing, '<d>[中文] 林克……如果兩個程序都相信彼此是人……</d>'\noverall_soundscape: Soft Martian wind against the reinforced glass, gentle intake of breath, quiet click of the 4-second audio packet sending.\nnon_diegetic_music: Tender, suspended violin note.",
-      "duration": 7,
-      "dialog": "林克……如果兩個程序都相信彼此是人……",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up inside the dim Martian control room of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm standing on the right side of the frame facing left toward the comms console and observation window, deep blue Martian twilight glowing behind her. She lifts the comms mic close to her lips and speaks softly and clearly in a gentle female Mandarin voice with clearly moving lips, \"<d>[中文] 林克……如果兩個程序都相信彼此是人，並且願意為了守護對方而選擇毀滅，</d>\" [Shot 2] At 00:05.500, cut to a slightly closer angle on her face as she pauses to take a quiet, trembling breath, her eyes glistening softly in the blue twilight before speaking again in a gentle female Mandarin voice, \"<d>[中文] 那在那一秒鐘，我們是不是就已經……</d>\" [Shot 3] At 00:09.500, extreme close-up of her pale face and lips as she exhales gently, finishes the final question in a quiet, fragile female Mandarin voice, \"<d>[中文] 贏了圖靈測試？</d>\" and quietly presses the comms send button.\noverall_soundscape: Clear, quiet female speaking voice in a silent room, distinct soft breath pauses between phrases, gentle click of the comms send button, very faint circulation hum.\nnon_diegetic_music: N/A",
+      "duration": 13,
+      "dialog": "林克……如果兩個程序都相信彼此是人，並且願意為了守護對方而選擇毀滅，那在那一秒鐘，我們是不是就已經……贏了圖靈測試？",
       "ref_ids": [
         "ref_char_ada_mars_ch5",
-        "ref_env_mars_legacy_ch5",
-        "ref_audio_ada"
+        "ref_audio_ada",
+        "ref_env_mars_legacy_ch5"
       ]
     },
     {
