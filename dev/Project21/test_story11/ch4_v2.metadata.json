@@ -2,34 +2,20 @@
   "projectKey": "test_story11/ch4_v2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-23T07:49:51.724Z",
+  "updatedAt": "2026-12-23T10:17:02.856Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
-  "selectedVideos": {},
+  "selectedVideos": {
+    "shot_07_mars_waiting_and_red_alert": "_shot_07_mars_waiting_and_red_alert_00005_.mp4"
+  },
   "ignoredVideos": [],
-  "flaggedShots": [
-    "shot_22_earth_breach_and_fingernail",
-    "shot_03_earth_sweep_and_warrant",
-    "shot_24_earth_sync_lock_interlock",
-    "shot_02_earth_purification_announcement",
-    "shot_01_earth_knock_and_dust",
-    "shot_14_link_die_together_dialog",
-    "shot_12_earth_protocol_and_cam_tape",
-    "shot_23_link_look_at_me_dialog",
-    "shot_28_ada_you_won_temporarily_dialog",
-    "shot_07_mars_waiting_and_red_alert",
-    "shot_26_mars_snapshots_no_blink",
-    "shot_09_ada_snap_lever_and_dont_go_1",
-    "shot_10_ada_scrap_part_2",
-    "shot_16_ada_you_crazy_dialog",
-    "shot_27_mars_snapshot_freeze_text"
-  ],
+  "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],

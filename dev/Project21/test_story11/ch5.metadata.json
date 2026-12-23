@@ -2,17 +2,21 @@
   "projectKey": "test_story11/ch5.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-23T07:33:24.203Z",
+  "updatedAt": "2026-12-23T10:33:43.508Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
-  "selectedVideos": {},
-  "ignoredVideos": [],
+  "selectedVideos": {
+    "shot_42_mars_explosion_audio_and_closing": "_shot_42_mars_explosion_audio_and_closing_00002_.mp4"
+  },
+  "ignoredVideos": [
+    "shot_28_earth_neck_fan_overheat",
+    "shot_42_mars_explosion_audio_and_closing"
+  ],
   "flaggedShots": [
-    "shot_37_ada_half_turing_H_dialog",
-    "shot_11_link_fingernail_bridge",
-    "shot_28_earth_neck_fan_overheat"
+    "shot_28_earth_neck_fan_overheat",
+    "shot_42_mars_explosion_audio_and_closing"
   ],
   "generation": {
     "width": 352,
