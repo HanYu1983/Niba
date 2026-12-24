@@ -1,8 +1,8 @@
 {
   "projectKey": "test_story11/ch4_v2.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢  第四章：官僚與寂靜",
   "description": "",
-  "updatedAt": "2026-12-23T10:17:02.856Z",
+  "updatedAt": "2026-12-23T11:31:17.131Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
@@ -10,7 +10,9 @@
   "selectedVideos": {
     "shot_07_mars_waiting_and_red_alert": "_shot_07_mars_waiting_and_red_alert_00005_.mp4"
   },
-  "ignoredVideos": [],
+  "ignoredVideos": [
+    "shot_06_delay_earth_cutting_18"
+  ],
   "flaggedShots": [],
   "generation": {
     "width": 416,
@@ -20,10 +22,10 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢  第四章：官僚與寂靜",
     "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "playlist": "矽基的淚，碳基的夢",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",

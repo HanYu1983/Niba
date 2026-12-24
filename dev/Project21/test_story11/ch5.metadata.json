@@ -1,27 +1,41 @@
 {
   "projectKey": "test_story11/ch5.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢  第五章：最後的圖靈測試",
   "description": "",
-  "updatedAt": "2026-12-23T10:33:43.508Z",
+  "updatedAt": "2026-12-24T08:27:01.775Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
   "selectedVideos": {
-    "shot_42_mars_explosion_audio_and_closing": "_shot_42_mars_explosion_audio_and_closing_00002_.mp4"
+    "shot_42_mars_explosion_audio_and_closing": "_shot_42_mars_explosion_audio_and_closing_00002_.mp4",
+    "shot_19_earth_A_arrives_18s_hesitation": "_shot_19_earth_A_arrives_18s_hesitation_00002_.mp4",
+    "shot_30_mars_reads_E_breathes": "_shot_30_mars_reads_E_breathes_00002_.mp4",
+    "shot_21_mars_what_dialog": "_shot_21_mars_what_dialog_00002_.mp4",
+    "shot_24_mars_rips_7030_note": "_shot_24_mars_rips_7030_note_00002_.mp4"
   },
   "ignoredVideos": [
     "shot_28_earth_neck_fan_overheat",
-    "shot_42_mars_explosion_audio_and_closing"
+    "shot_42_mars_explosion_audio_and_closing",
+    "shot_18_mars_receives_B_cross_packets",
+    "shot_19_earth_A_arrives_18s_hesitation",
+    "shot_32_earth_threshold_alarm_officer_returns",
+    "shot_33_earth_verify_no_such_id_destroy",
+    "shot_41_earth_explosion_whiteout",
+    "shot_30_mars_reads_E_breathes",
+    "shot_21_mars_what_dialog"
   ],
   "flaggedShots": [
     "shot_28_earth_neck_fan_overheat",
-    "shot_42_mars_explosion_audio_and_closing"
+    "shot_42_mars_explosion_audio_and_closing",
+    "shot_30_mars_reads_E_breathes",
+    "shot_32_earth_threshold_alarm_officer_returns",
+    "shot_41_earth_explosion_whiteout"
   ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],

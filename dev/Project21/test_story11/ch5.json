@@ -64,7 +64,7 @@
     },
     {
       "id": "shot_03_officer_love_dialog",
-      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the stern middle-aged Chinese Purification Officer in a dark military uniform on the right side of the frame facing left, holding up his metal tablet with a cold, mocking sneer as the gaunt man sits silently on the left with lips closed, '<d>[中文] 你以為你在跟一個孤獨的開拓者談情說愛？</d>'\noverall_soundscape: Faint tablet chime, cold footsteps shifting on concrete, quiet air-conditioning hum.\nnon_diegetic_music: Tense, understated low string pulse.",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the stern middle-aged Chinese Purification Officer in a dark military uniform on the right side of the frame facing left, holding up his metal tablet with a cold, mocking sneer while the gaunt man sits silently on the left with lips closed. The Purification Officer speaks with clear lip-sync, sharp authoritative articulation, and a disdainful curl of the lip, '<d>[中文] 你以為你在跟一個孤獨的開拓者談情說愛？</d>'\noverall_soundscape: Faint tablet chime, cold footsteps shifting on concrete, quiet air-conditioning hum, sharp authoritative male voice with cold disdain.\nnon_diegetic_music: Tense, understated low string pulse.",
       "duration": 6,
       "dialog": "你以為你在跟一個孤獨的開拓者談情說愛？",
       "ref_ids": [
@@ -242,7 +242,7 @@
     {
       "id": "shot_21_mars_what_dialog",
       "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, pausing for a second after reading the incoming line before replying softly, '<d>[中文] 什麼？</d>'\noverall_soundscape: Soft message chime, single quick keystroke, quiet circulation hum.\nnon_diegetic_music: Quiet, suspended piano chord.",
-      "duration": 4,
+      "duration": 2,
       "dialog": "什麼？",
       "ref_ids": [
         "ref_char_ada_mars_ch5",
@@ -280,7 +280,7 @@
     },
     {
       "id": "shot_25_ada_all_a_mission_D_dialog",
-      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm on the right side of the frame facing left, backspacing twice with trembling fingers as she speaks in quiet disbelief, '<d>[中文] 所以……這一切都是任務？你對雨水的描述，你對官僚的憤怒，全都是為了騙取我的信任？</d>'\noverall_soundscape: Hesitant keystrokes, two sharp backspace clicks, quiet trembling breath.\nnon_diegetic_music: Fragile, heartbroken piano motif.",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Medium close-up of the pale Chinese woman with dark circles, tied-back dark hair, faded jumpsuit, and bandaged left arm inside the dim Mars control room. Her head is bowed down, eyes fixed on her own chest as her bandaged hand presses gently and hesitantly over her heart, fingers trembling softly against the worn fabric. [Shot 2] She slowly lifts her head toward the left side of the frame, facing the console with glistening eyes filled with quiet heartbreak, backspacing twice with trembling fingers as she speaks in quiet disbelief with clear lip-sync, '<d>[中文] 所以……這一切都是任務？你對雨水的描述，你對官僚的憤怒，全都是為了騙取我的信任？</d>'\noverall_soundscape: Faint rustle of fabric as her hand touches her chest, quiet shaky breath, hesitant keystrokes, two sharp backspace clicks, fragile trembling female voice.\nnon_diegetic_music: Fragile, heartbroken piano motif.",
       "duration": 9,
       "dialog": "所以……這一切都是任務？你對雨水的描述，你對官僚的憤怒，全都是為了騙取我的信任？",
       "ref_ids": [
@@ -388,7 +388,7 @@
     {
       "id": "shot_36_mars_sunset_blue_horizon",
       "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Wide shot inside Mars Outpost 04 at 'SOL 0512｜日落' as packet G arrives: outside the large observation window, Martian twilight glows a desolate deep blue with one tiny bright blue Earth dot on the horizon; seen from behind without showing her face, the pale woman walks toward the window.\noverall_soundscape: Soft arrival chime, slow footsteps on metal floor, hollow Martian wind outside.\nnon_diegetic_music: Lonely, expansive piano solo.",
-      "duration": 6,
+      "duration": 3,
       "dialog": "",
       "ref_ids": [
         "ref_env_mars_legacy_ch5",
@@ -417,18 +417,19 @@
     },
     {
       "id": "shot_39_earth_timeout_delete_we_won",
-      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Countdown hits '00:00:00' with '人工審核逾時｜預設處置：銷毀' as the Officer's hand freezes one centimeter above '保留' without pressing it, and a red thermal cutting line traces the steel door frame. [Shot 2] At 00:04.000, the gaunt Chinese man does not look up; he types '我們贏了', pauses, and slowly backspaces every single character away.\noverall_soundscape: Loud thermal cutter hiss outside the door, slow deliberate keystrokes, four quiet backspace clicks.\nnon_diegetic_music: Deeply bittersweet piano melody.",
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Countdown hits '00:00:00' with '人工審核逾時｜預設處置：銷毀' as the Officer's hand freezes one centimeter above '保留' without pressing it, and a red thermal cutting line traces the steel door frame. [Shot 2] At 00:04.000, the gaunt Chinese man does not look up; glowing faintly under the terminal light, he types '我們贏了' while speaking softly with clear lip-sync and quiet, exhausted relief, '<d>[中文] 艾達...我想我們贏了</d>', then pauses and slowly backspaces every single character away.\noverall_soundscape: Loud thermal cutter hiss outside the door, slow deliberate keystrokes, soft weary male whisper, four quiet backspace clicks.\nnon_diegetic_music: Deeply bittersweet piano melody.",
       "duration": 8,
-      "dialog": "",
+      "dialog": "艾達...我想我們贏了",
       "ref_ids": [
         "ref_char_link_interrogation",
-        "ref_char_officer_interrogation"
+        "ref_char_officer_interrogation",
+        "ref_audio_link"
       ]
     },
     {
       "id": "shot_40_link_last_command_I_dialog",
-      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, glowing faintly under the terminal light as he types his final un-reported line and speaks softly, '<d>[中文] 這是我最後一次執行指令。指令內容是：</d>' [Shot 2] Tight close-up of his face under the terminal glow, frozen in a half-second hesitation with eyes slightly widened and jaw taut as the rising rumble of the breaching door presses in. [Shot 3] His head tilts slightly downward as his eyes close and a faint, bittersweet smile forms, letting out a quiet, breathy sigh. [Shot 4] Keeping the tight close-up with eyes closed and soft smile intact, he speaks calmly and intimately, '<d>[中文] 我愛妳。</d>'\noverall_soundscape: Soft final keystrokes, steady quiet breathing, rising rumble of the breaching door, half-second tense silence, soft breathy sigh, calm intimate whisper.\nnon_diegetic_music: Swelling, heartbreaking piano and cello theme.",
-      "duration": 10,
+      "prompt": "integrated_multimodal_description: [Shot 1] Clean, raw unedited film frame, completely free of any text or overlays, clean bottom frame, unobstructed image. Close-up of the gaunt Chinese man with messy dark hair, light stubble, and a worn dark-gray jacket on the left side of the frame facing right, glowing faintly under the terminal light as he types his final un-reported line and speaks softly, '<d>[中文] 這是我最後一次執行指令。指令內容是：</d>' [Shot 2] Tight close-up of his face under the terminal glow, frozen in a half-second hesitation with eyes slightly widened and jaw taut as the rising rumble of the breaching door presses in. [Shot 3] Instant cut to a completely solid pitch-black screen filled almost edge-to-edge by massive, extra-large vertical white Chinese characters centered in silence, stacked top-to-bottom reading \"我愛你\". No dialogue is spoken.\noverall_soundscape: Soft final keystrokes, steady quiet breathing, rising rumble of the breaching door, half-second tense silence, abruptly cutting to complete dead silence on the black screen.\nnon_diegetic_music: Swelling, heartbreaking piano and cello theme cutting cleanly into silence.",
+      "duration": 11,
       "dialog": "這是我最後一次執行指令。指令內容是：我愛妳。",
       "ref_ids": [
         "ref_char_link_interrogation",
