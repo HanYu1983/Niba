@@ -2,7 +2,7 @@
   "projectKey": "test_story11/ch5.json",
   "name": "矽基的淚，碳基的夢  第五章：最後的圖靈測試",
   "description": "",
-  "updatedAt": "2026-12-24T08:27:01.775Z",
+  "updatedAt": "2026-12-24T08:36:50.144Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
@@ -23,7 +23,8 @@
     "shot_33_earth_verify_no_such_id_destroy",
     "shot_41_earth_explosion_whiteout",
     "shot_30_mars_reads_E_breathes",
-    "shot_21_mars_what_dialog"
+    "shot_21_mars_what_dialog",
+    "shot_36_mars_sunset_blue_horizon"
   ],
   "flaggedShots": [
     "shot_28_earth_neck_fan_overheat",
@@ -40,10 +41,10 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢  第五章：最後的圖靈測試",
     "description": "",
-    "playlist": "",
-    "privacy": "public"
+    "playlist": "矽基的淚，碳基的夢",
+    "privacy": "private"
   },
   "tiktok": {
     "title": "",

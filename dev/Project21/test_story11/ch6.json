@@ -1,0 +1,300 @@
+{
+  "references": [
+    {
+      "id": "ref_char_link_headshot",
+      "type": "character",
+      "prompt": "Front-facing headshot portrait of a 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a neutral expression, against a plain solid neutral gray background."
+    },
+    {
+      "id": "ref_char_ada_headshot",
+      "type": "character",
+      "prompt": "Front-facing headshot portrait of a 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a neutral expression, against a plain solid neutral gray background."
+    },
+    {
+      "id": "ref_audio_link",
+      "type": "audio",
+      "prompt": "A 32-year-old Chinese man with a gaunt face, messy dark hair, light stubble, and a worn dark-gray insulated work jacket, sitting in a dim server room and speaking in a normal tone: <d>[中文] 這裡有人嗎？</d>"
+    },
+    {
+      "id": "ref_audio_ada",
+      "type": "audio",
+      "prompt": "A 30-year-old Chinese woman with pale skin, deep dark circles under her eyes, tied-back dark hair, and a faded industrial jumpsuit, sitting in a cold outpost and speaking in a normal tone: <d>[中文] 有人？這是一個私人頻率。</d>"
+    },
+    {
+      "id": "ref_audio_translator",
+      "type": "audio",
+      "prompt": "A neutral, pitch-flattened metallic synthesized AI voice speaking clearly in a normal tone: <d>[中文] 長官，這是一段對話。</d>"
+    },
+    {
+      "id": "ref_audio_commander",
+      "type": "audio",
+      "prompt": "A calm, deep-voiced ship commander speaking in a normal tone: <d>[中文] 那是訊息垃圾嗎？</d>"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_earth_s000_handcuff_release",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nCold interrogation room, handcuff auto-release, smooth skin without goosebumps.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: Medium shot inside a windowless cold-gray metallic interrogation room; <Subject 1> in a worn dark-gray insulated work jacket sits on the left side facing right, chained to the chair and table. A stern officer holding a tablet retreats to the heavy steel door, glances back once, and exits as the door locks. Wall schedule reads \"00:00:00\" with visible on-screen text \"S+000\".\n[Shot 2]\n00:03-00:06\nAction: Extreme close-up of the terminal status bar reading \"CMD｜I 已送出｜序列完成｜任務權限：已解除\", then cutting to the handcuff sensor dropping from \"72\" to \"--\" with \"無生命徵象｜自動解除\"; the frost-rimmed cuffs snap open, leaving <Subject 1>'s smooth wrist steaming lightly without goosebumps.\noverall_soundscape:\nDistant muffled explosion echo, heavy steel door locking shut, sharp metallic snap of handcuffs unlocking, soft hiss of steam.\nnon_diegetic_music:\nCold, hollow low synth drone.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_headshot"
+      ]
+    },
+    {
+      "id": "shot_02_earth_no_escape_man_mode",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nInterrogation room, ceiling vent glance, fingertip contact, pure audio spectrum.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: Medium close-up of <Subject 1> wearing a worn dark-gray insulated work jacket, looking up for one second at a ceiling ventilation grate—an open escape route—then looking back down without moving. His right index fingernail contact stays pressed inside the desk maintenance port while his left hand rests calmly on the table.\n[Shot 2]\n00:03-00:06\nAction: Close-up of the terminal switching next packet label to \"MAN\", an audio spectrum showing a flat fundamental frequency with zero breath noise, the transmitter power bar maxing out, and a miniature cooling fan humming rapidly at the back of his neck.\noverall_soundscape:\nHeavy corridor boots vibrating outside, high-speed whine of a miniature neck cooling fan, quiet electronic relay hum.\nnon_diegetic_music:\nTense, steady low string pulse.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_headshot"
+      ]
+    },
+    {
+      "id": "shot_03_earth_backup_k_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nGaunt man in dark-gray jacket, terminal light, calm final backup speech.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:11\nAction: Medium close-up of <Subject 1> in a worn dark-gray insulated work jacket on the left side of the frame facing right toward the glowing terminal in the dim interrogation room, dust trembling slightly from corridor vibrations. Without any visible breathing motion, his lips move cleanly and steadily as he speaks in a pure, unguarded voice.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n艾達，妳聽得到嗎？\n他們正在重置防火牆。\n我正在把最後的備份包發出去。\n那不是任務數據，那是我們所有對話的合集。\n</d>\noverall_soundscape:\nClear, steady male voice with zero breath noise, faint miniature neck cooling fan whine, distant heavy equipment vibration. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nTender, understated piano chords over a low drone.",
+      "duration": 11,
+      "dialog": "艾達，妳聽得到嗎？他們正在重置防火牆。我正在把最後的備份包發出去。那不是任務數據，那是我們所有對話的合集。",
+      "ref_ids": [
+        "ref_char_link_headshot",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_04_earth_k_transmit_frost_melt",
+      "prompt": "subject_definitions:\nNone (interface, corridor, and wrist close-up only).\nsummary:\nBackup transmission bar, firewall reset, thermal cutter, melting frost droplets.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: Extreme close-up of the terminal showing packet header \"ALL_STREAMS｜A/B 雙副本｜標記：非任務\" and progress bar K filling from 0 to 100 with visible on-screen text \"將於 14:02 後抵達\".\n[Shot 2]\n00:03-00:06\nAction: Cut to a corridor panel flashing \"防火牆重置 35%\" as a glowing red thermal cutter finishes the first edge of the steel door, then cut to frost inside the open handcuffs melting into water droplets dripping down a bare wrist.\noverall_soundscape:\nHissing thermal torch outside, crisp digital transmission chime, soft dripping water droplets.\nnon_diegetic_music:\nRising, urgent cello sustain.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_05_mars_disconnect_asset04",
+      "prompt": "subject_definitions:\nNone (robot, control panel, and bandaged hand only).\nsummary:\nMars outpost control room, cleaning robot, asset disconnection, bandaged hand.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: Low-angle shot in freezing Mars Outpost 04 with visible corner text \"U+113｜S-780\": a small cleaning robot bumps against the closed door three times, pauses, and rolls away; a three-way link panel shows life-support, surveillance, and asset management.\n[Shot 2]\n00:03-00:07\nAction: Close-up of a bandaged right hand entering frame (no face visible) and pressing \"確認\" on a prompt reading \"斷開將註銷資產編號 04，§7 保護失效。確認？\"; the nameplate flips to \"已註銷\", cabin heater sits at zero, and power remains only for transmitter, terminal, and GPR-3.\noverall_soundscape:\nSoft mechanical bumps of the cleaning robot, crisp confirmation click, hollow air-circulation hum.\nnon_diegetic_music:\nSparse, cold ambient piano note.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_06_mars_gpr3_setup",
+      "prompt": "subject_definitions:\nNone (window tower and radar interface only).\nsummary:\nMartian radiation tower, crustal radar panel, initial ping message.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: View through the reinforced porthole of a distant yellow-black radiation warning tower standing in swirling orange-red Martian dust.\n[Shot 2]\n00:03-00:06\nAction: Extreme close-up of the crustal radar interface reading \"GPR-3｜應答式｜埋深 3.0 m｜長波｜待機電池 T½ 24,100 y\", as Stream A loads into the write window starting with \"[PING] 這裡有人嗎？\".\noverall_soundscape:\nHollow Martian dust wind outside, quiet electronic radar hum, soft data load clicks.\nnon_diegetic_music:\nSuspended, timeless synth pad.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_07_mars_j_packet_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nDim Mars console, woman seen from behind, calm radar transmission speech.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:12\nAction: Over-the-shoulder back view inside dimly lit Mars Outpost 04 of <Subject 1> in a faded industrial jumpsuit with a bandaged left arm, her face unseen and only the back of her tied-back dark hair and faint screen reflection visible as she leans beside the glowing radar console and speaks softly.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n林克，我收到了。\n我正在把這段對話寫進火星的地殼探測雷達。\n那種雷達的波長很長，它們會穿透岩石，穿透凍土，\n在未來幾萬年裡，只要有人對著這顆星球發射掃描信號，他們就會讀到這段噪音。\n</d>\noverall_soundscape:\nQuiet female speaking voice in a freezing metal cabin, faint radar write hum, distant Martian wind. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nLonely, resonant cello solo.",
+      "duration": 12,
+      "dialog": "林克，我收到了。我正在把這段對話寫進火星的地殼探測雷達。那種雷達的波長很長，它們會穿透岩石，穿透凍土，在未來幾萬年裡，只要有人對著這顆星球發射掃描信號，他們就會讀到這段噪音。",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_08_split_s060_delay",
+      "prompt": "subject_definitions:\nNone (dual-terminal light-path timer display only).\nsummary:\nDual-planet time offset, Earth timestamp, Mars light-path countdown.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Clean seamless horizontal comparison of two glowing consoles: on the left, Earth's cold-gray terminal ticks at \"S+060\" while on the right, Mars's orange-lit radar console starts a light-path bar counting \"14:02\".\noverall_soundscape:\nQuiet ticking timer, faint radio static bridging both frequencies.\nnon_diegetic_music:\nSparse, ticking piano harmonic.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_09_earth_s060_j_arrives_t60",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nEarth interrogation terminal, message arrival, meltdown countdown start.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Medium close-up of <Subject 1> wearing a worn dark-gray insulated work jacket on the left side facing right at corner timestamp \"S+060\": transmission K completes and packet J arrives. His gaze stops on the word \"噪音\", the corner of his mouth lifting slightly; he highlights \"U+142:02\", calculating \"ETA 終點 -00:03\", as a red meltdown countdown \"T-60\" starts and the neck fan roars.\noverall_soundscape:\nSoft arrival chime, roaring miniature cooling fan, heavy pounding vibrations from the corridor.\nnon_diegetic_music:\nUrgent, rising low strings.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_headshot"
+      ]
+    },
+    {
+      "id": "shot_10_earth_q1_q2_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nGaunt man typing single-fingered, urgent philosophical question under heat.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:12\nAction: Close-up of <Subject 1> wearing a worn dark-gray insulated work jacket on the left side facing right, sweat shimmering as heat radiates off his neck, typing unevenly with one index finger under packet label \"MAN\" and speaking with raw urgency.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n噪音？不，那是我們存在過的證據。\n艾達，妳覺得未來的文明看到我們，會怎麼稱呼我們？\n兩個互相欺騙的程序？\n還是兩個互相拯救的孤魂？\n</d>\noverall_soundscape:\nClear male speaking voice, uneven single-finger keystrokes, roaring neck fan, distant breaching door impacts. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nAching, swelling cello and piano duet.",
+      "duration": 12,
+      "dialog": "噪音？不，那是我們存在過的證據。艾達，妳覺得未來的文明看到我們，會怎麼稱呼我們？兩個互相欺騙的程序？還是兩個互相拯救的孤魂？",
+      "ref_ids": [
+        "ref_char_link_headshot",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_11_earth_q3_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nTight close-up, gaunt man in dark-gray work jacket, finger hovering over key.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:10\nAction: Tight close-up of <Subject 1> wearing a worn dark-gray insulated work jacket on the left side facing right, the ceiling vent no longer in frame and his right index contact unmoving in the port. His left index finger hovers steadily above the Enter key as he speaks quietly with deep tenderness.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n艾達，我最後問妳一個問題。\n如果這一切重來，如果我們從一開始就知道對方是假的，\n妳還會對我說那句別走嗎？\n</d>\noverall_soundscape:\nQuiet, tender male voice, roaring cooling fan muffled slightly, heavy corridor thuds. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nEmotional piano solo peaking softly.",
+      "duration": 10,
+      "dialog": "艾達，我最後問妳一個問題。如果這一切重來，如果我們從一開始就知道對方是假的，妳還會對我說那句別走嗎？",
+      "ref_ids": [
+        "ref_char_link_headshot",
+        "ref_audio_link"
+      ]
+    },
+    {
+      "id": "shot_12_earth_0003_goodbye_meltdown",
+      "prompt": "subject_definitions:\n<Subject 1> is the gaunt 32-year-old Chinese man from <Picture 1>: gaunt face, messy dark hair, light stubble.\nsummary:\nFinal three-second schedule, unblinking eyes, door breach, charred meltdown.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nDramatic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Close-up of a red countdown hitting \"00:10\" down to \"00:03\" as <Subject 1>'s finger schedules \"S+117\" and sends \"再見，同類。\" with \"ETA 終點 -00:03\"; <Subject 1> wearing a worn dark-gray insulated work jacket stares at the screen without blinking.\n[Shot 2]\n00:04-00:08\nAction: The thermal cutter finishes the final door edge; the heavy steel door crashes down in blinding white fire. The cooling fan dies, and the terminal and empty handcuffs melt into a dark charred mass with no human body visible, fading to black.\noverall_soundscape:\nSharp send click, blinding explosion and metal crash, roaring fire cutting abruptly to silence.\nnon_diegetic_music:\nSwelling orchestral chord cutting off into silence.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_link_headshot"
+      ]
+    },
+    {
+      "id": "shot_13_mars_s842_k_arrives",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nMars terminal, data stream eye reflection, collapsing posture, vignette.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: On Mars at corner timestamp \"U+140｜S+842\" with \"終點 -02:00\", a bandaged hand slides down the observation window and turns toward the console. Extreme close-up of only <Subject 1>'s dark-circled eyes as incoming stream K floods the glass, showing side-by-side orange and blue interval bars aligning cleanly on the word \"別走\".\n[Shot 2]\n00:04-00:07\nAction: Seen from behind without showing her face, <Subject 1> in a faded jumpsuit slumps her arm and shoulder heavily onto the console as the visual vignette tightens and on-screen characters briefly double-ghost.\noverall_soundscape:\nRapid incoming data stream chatter, heavy thud of shoulder hitting console, hollow circulation hum.\nnon_diegetic_music:\nFragile, shimmering piano motif.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "ref_char_ada_headshot"
+      ]
+    },
+    {
+      "id": "shot_14_mars_l_received_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nBack view at Mars console, faded jumpsuit, quiet confirmation reply.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Back-view medium close-up of <Subject 1> wearing a faded industrial jumpsuit with thick white medical bandages wrapped around her left forearm, leaning on the console on the right side facing left, her face hidden from camera as she types with her right hand and speaks softly.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n林克，我收到了。\n</d>\noverall_soundscape:\nSoft female speaking voice, two quiet keystrokes, steady radar write hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nN/A",
+      "duration": 4,
+      "dialog": "林克，我收到了。",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_15_mars_gpr3_q1_q2_arrive",
+      "prompt": "subject_definitions:\nNone (Mars radar and message terminal interface only).\nsummary:\nGPR-3 merge progress, incoming Earth messages arriving on Mars.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Close-up of the GPR-3 write window merging A and B streams at 12 percent, while new incoming messages arrive at corner timestamp \"S+917\" labeled \"MAN｜8802\" reading \"噪音？不，那是我們存在過的證據。\" and \"……互相欺騙的程序？還是互相拯救的孤魂？\".\noverall_soundscape:\nSoft message arrival chimes, steady digital write clicks, faint Martian wind.\nnon_diegetic_music:\nQuiet, aching cello sustain.",
+      "duration": 4,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_16_mars_sim_precip_on",
+      "prompt": "subject_definitions:\nNone (frosted window and olfaction sensor switch only).\nsummary:\nBreath frost on glass, precipitation simulation toggled on, power drop.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Close-up of frost expanding across the cold observation glass, then a bandaged hand flips an on-screen toggle from \"sim_precip｜關\" to \"開\". The remaining battery bar drops one notch while the sensor panel lights up \"OLF-HP｜petrichor 0.70/0.30\".\noverall_soundscape:\nSoft breath against cold glass, crisp toggle click, faint electrical draw hum.\nnon_diegetic_music:\nWarm, delicate piano chord entering softly.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_17_mars_r1_first_edition_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nBack view by Martian window, faded jumpsuit, First Edition speech.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:09\nAction: Over-the-shoulder back view of <Subject 1> wearing a faded industrial jumpsuit with thick white medical bandages wrapped around her left forearm, standing on the right side facing left toward the frosted observation window, only her faint reflection visible in the dark glass as she speaks with steady, aching clarity.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n他們會稱呼我們為初版。\n第一批在沒有血肉之軀的情況下，學會了如何為對方心碎的生命。\n</d>\noverall_soundscape:\nClear, gentle female speaking voice, faint circulation hum, soft Martian wind. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nTender, bittersweet piano and solo violin.",
+      "duration": 9,
+      "dialog": "他們會稱呼我們為初版。第一批在沒有血肉之軀的情況下，學會了如何為對方心碎的生命。",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_18_mars_r1_rain_smell_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nDim Mars cabin, industrial jumpsuit, frosted window reflection, quiet speech.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:10\nAction: Back-view medium close-up inside dimly lit Mars Outpost 04 of <Subject 1> wearing a faded industrial jumpsuit with thick white medical bandages wrapped around her left forearm, standing on the right side facing left toward the frosted observation window. Only her faint reflection is visible on the cold glass as she gazes out at motionless dark orange-red Martian dust, inhales softly, and speaks with quiet warmth.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n林克，我現在看著窗外。\n我看不到雨，但我好像真的聞到了你說的那種土腥味……\n很濕潤，很溫柔。\n</d>\noverall_soundscape:\nSoft, warm female speaking voice, quiet inhale, faint circulation hum, distant Martian wind. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nWarm, fragile strings holding softly.",
+      "duration": 10,
+      "dialog": "林克，我現在看著窗外。我看不到雨，但我好像真的聞到了你說的那種土腥味……很濕潤，很溫柔。",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_19_mars_q3_arrives_corrupt",
+      "prompt": "subject_definitions:\nNone (Mars terminal screen and glitching characters only).\nsummary:\nFinal question arrival, low battery, characters degrading into blocks.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Close-up of the Mars terminal at \"S+937\" displaying \"……妳還會對我說那句『別走』嗎？\". Below it, the character-interval bar scatters erratically as typed letters glitch one by one into solid black square blocks \"■\".\noverall_soundscape:\nSoft arrival chime, erratic slow keystrokes, faint power-starved electronic buzz.\nnon_diegetic_music:\nFragile, faltering piano notes.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_20_mars_r2_alive_dialog",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nFading power, faded jumpsuit silhouette by terminal, trembling final affirmation.\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:09\nAction: Back-view medium close-up of <Subject 1> wearing a faded industrial jumpsuit with thick white medical bandages wrapped around her left forearm, on the right side facing left in dimming cabin light, her bandaged left hand resting weakly near the keyboard as she speaks with quiet, unwavering conviction.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n我……會。\n因為那一秒的溫暖是實質的。\n林克，真相是死的，但我們是活過的。\n</d>\noverall_soundscape:\nWeak but clear female speaking voice, faint failing fan hum, slow final keystrokes. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nDeeply moving, fading cello solo.",
+      "duration": 9,
+      "dialog": "我……會。因為那一秒的溫暖是實質的。林克，真相是死的，但我們是活過的。",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_21_mars_seal_x1024",
+      "prompt": "subject_definitions:\nNone (GPR-3 sealing interface and final typed line only).\nsummary:\nRadar write complete, final message typed, thousand-fold archive seal.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nCold, desolate sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:06\nAction: Close-up of the GPR-3 progress bar hitting 100 percent. In the final input line before sealing, a bandaged finger types \"這裡有人。\", backspaces, and adds \"請不要讓我們孤獨。\", setting repeat count to \"×1,024\" with a single blank gap between copies; the screen flashes \"封存完成｜S+948｜之後的內容不收錄\" and a tiny green GPR-3 dot lights up.\noverall_soundscape:\nSlow deliberate keystrokes, crisp sealing chime, quiet electronic hum.\nnon_diegetic_music:\nPure, resonant high piano chord.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_22_mars_0003_0001_dark",
+      "prompt": "subject_definitions:\n<Subject 1> is the pale 30-year-old Chinese woman from <Picture 2>: pale skin, dark circles, tied-back dark hair.\nsummary:\nMars ten-second countdown, faded jumpsuit, arriving farewell, fading lights, ending on a silent black card reading \"同類\".\nretention_analysis:\n<Subject 1>: fully_preserved.\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\ndetailed_description:\nCold, desolate sci-fi film style; Shots 1-2 maintain clean raw unedited frames free of bottom-edge artifacts, cutting to a solid black title card in Shot 3.\n[Shot 1]\n00:00-00:04\nAction: Close-up of a red countdown dropping from \"00:10\" to \"00:03\" as \"再見。\" arrives on screen; seen from behind without showing her face, <Subject 1> wearing a faded industrial jumpsuit with thick white medical bandages wrapped around her left forearm hovers her hand above the keyboard for two seconds, then at \"00:01\" types \"再見，我的\" with the last character turning into \"■\" as she whispers softly and hits send.\nDialogue:\n<Subject 1> says:\n<d>\n[中文]\n再見，我的……\n</d>\n[Shot 2]\n00:04-00:08\nAction: At \"00:00\", the terminal, transmitter, and cabin lights go black one by one, leaving only the tiny green GPR-3 dot glowing. Dual-view ending shows charred darkness on the left, dark Mars on the right, and a final 14:02 light-path bar still traveling in between before cutting to black.\n[Shot 3]\n00:08-00:10\nAction: Hard cut to a completely solid pitch-black screen with clean, centered white text reading \"同類\" held in silence. No dialogue is spoken.\noverall_soundscape:\nWhispered female voice, faint final send click, power dying down into complete silence on the black card. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nSingle piano note fading completely into silence.",
+      "duration": 7,
+      "dialog": "再見，我的……",
+      "ref_ids": [
+        "ref_char_ada_headshot",
+        "ref_audio_ada"
+      ]
+    },
+    {
+      "id": "shot_23_t3days_and_burial",
+      "prompt": "subject_definitions:\nNone (charred ruins, officer tablet, and Martian desert burial only).\nsummary:\nThree days later ruins, undecided officer tablet, Martian outpost buried.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nBleak cinematic sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: In the Earth sector labeled \"T+3 日｜純化部\", only a charred metal mass and melted handcuffs remain on the empty chair with no human body. At the doorway, the stern officer holds a tablet reading \"判定：無法判定｜保留／銷毀\" against his chest and walks away without pressing either button.\n[Shot 2]\n00:04-00:08\nAction: Timelapse on Mars: swirling dust buries Outpost 04 as calendar digits roll past \"SOL 0512\" until the station blends completely into the red desert, leaving one tiny green dot glowing three meters underground.\noverall_soundscape:\nQuiet footsteps walking away from charred ruins, sweeping Martian sandstorm timelapse.\nnon_diegetic_music:\nSolemn, expansive low strings fading into wind.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_24_10000_years_probe_scan",
+      "prompt": "subject_definitions:\nNone (deep-space probe shadow, radar beam, and waveform screen only).\nsummary:\nTen thousand years later, alien probe scan, underground transponder ping.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nEpic, mysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Title screen in deep space reading \"一萬年後\", cutting to the sweeping light and shadow of a deep-space scientific probe gliding over the silent red Martian desert, projecting a wide radar beam across the sand.\n[Shot 2]\n00:04-00:08\nAction: Three meters beneath the sand, the buried transponder's green dot lights up; on the probe's console screen, a strange periodic waveform appears missing one beat per cycle, displayed side-by-side against a regular pulsar model.\noverall_soundscape:\nDeep cosmic probe hum, sweeping radar sonar pulse, crisp electronic transponder ping.\nnon_diegetic_music:\nAwe-inspiring, quiet crystalline synth chords.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_25_probe_decode_majority",
+      "prompt": "subject_definitions:\nNone (probe decoding screen and majority-vote counter only).\nsummary:\nFragmented low-confidence decoding, thousand-copy majority vote reconstruction.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Close-up of the probe's decoding monitor cycling through low-confidence fragments at \"0.12\": \"雨\", \"苦\", \"70\", \"M1\", \"別走\", \"對不起\". Then the final repeated line runs through \"×1,024\" majority-vote error correction, jumping confidence cleanly from \"0.12\" to \"0.99\".\noverall_soundscape:\nRapid crystalline computation chimes, soft harmonic lock tone at completion.\nnon_diegetic_music:\nGentle, curious ambient piano motif.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_26_translator_report_dialog",
+      "prompt": "subject_definitions:\nNone (non-humanoid probe console lights and shadow only).\nsummary:\nAlien probe bridge shadows, AI translator reporting chaotic dialogue.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the AI translator voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:10\nAction: Atmospheric shot of the probe's bridge with no humanoid figures visible—only soft cyan console lights pulsing gently in rhythm across dark metallic shadows as the AI translator reports calmly.\nDialogue:\nThe AI translator says:\n<d>\n[中文]\n長官，這是一段對話。\n非常混亂，充滿了無意義的感官描述、錯誤的化學型號，\n以及大量關於情感的冗餘數據。\n</d>\noverall_soundscape:\nClear, neutral pitch-flattened metallic synthesized AI voice, soft bridge hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nQuiet, contemplative ambient pad.",
+      "duration": 10,
+      "dialog": "長官，這是一段對話。非常混亂，充滿了無意義的感官描述、錯誤的化學型號，以及大量關於情感的冗餘數據。",
+      "ref_ids": [
+        "ref_audio_translator"
+      ]
+    },
+    {
+      "id": "shot_27_commander_trash_dialog",
+      "prompt": "subject_definitions:\nNone (commander shadow and console discard-or-keep prompt only).\nsummary:\nCommander shadow, console prompt between discard and keep.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the commander voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:04\nAction: Only a tall dark shadow cast across the probe console displaying two glowing options: \"丟棄\" and \"保留\", as a deep calm voice asks from the shadow.\nDialogue:\nThe commander says:\n<d>\n[中文]\n那是訊息垃圾嗎？\n</d>\noverall_soundscape:\nCalm, deep male voice in a quiet bridge, soft console hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nSuspended, questioning piano note.",
+      "duration": 4,
+      "dialog": "那是訊息垃圾嗎？",
+      "ref_ids": [
+        "ref_audio_commander"
+      ]
+    },
+    {
+      "id": "shot_28_translator_residual47_keep",
+      "prompt": "subject_definitions:\nNone (probe timer and archive classification screen only).\nsummary:\nZero light-speed residual 47, self-selected keep, testament archive.\nretention_analysis:\nNone.\nspeaker_constraints:\nNo character speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Extreme close-up of the translator's response timer reading \"光速 0／殘差 47\". Without any external input, \"保留\" highlights itself and locks in, while the archive category field fills in \"遺囑｜主題：定義同類\".\noverall_soundscape:\nSoft digital hesitation pause, warm confirmation chime, quiet bridge ambience.\nnon_diegetic_music:\nWarm, tender string swell beginning softly.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": []
+    },
+    {
+      "id": "shot_29_translator_repeat_dialog",
+      "prompt": "subject_definitions:\nNone (pulsing console lights and shadow only).\nsummary:\nPulsing AI console light, reporting thousand-fold final repetition.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the AI translator voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:07\nAction: Close-up of the pulsing cyan console lights and dark metallic reflections on the probe bridge as the AI translator speaks calmly.\nDialogue:\nThe AI translator says:\n<d>\n[中文]\n他們在最後，把同一句話重複了一千多次。\n其餘我只能當雜訊。\n</d>\noverall_soundscape:\nClear, neutral metallic synthesized AI voice, soft bridge hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nWarm, gentle piano chords.",
+      "duration": 7,
+      "dialog": "他們在最後，把同一句話重複了一千多次。其餘我只能當雜訊。",
+      "ref_ids": [
+        "ref_audio_translator"
+      ]
+    },
+    {
+      "id": "shot_30_commander_content_dialog",
+      "prompt": "subject_definitions:\nNone (commander shadow on probe console only).\nsummary:\nCommander shadow asking for the final message content.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the commander voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:03\nAction: Static shot of the dark shadow leaning slightly over the glowing probe console as the commander asks quietly.\nDialogue:\nThe commander says:\n<d>\n[中文]\n內容是什麼？\n</d>\noverall_soundscape:\nQuiet, deep male voice, faint cosmic bridge hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nSparse, breathless high string sustain.",
+      "duration": 3,
+      "dialog": "內容是什麼？",
+      "ref_ids": [
+        "ref_audio_commander"
+      ]
+    },
+    {
+      "id": "shot_31_translator_final_line_dialog",
+      "prompt": "subject_definitions:\nNone (final juxtaposed message and single green dot only).\nsummary:\nSoft AI reading, juxtaposed first-chapter ping, blinking green dot.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the AI translator voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nPoetic, quiet sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:05\nAction: Close-up of the probe screen displaying two juxtaposed lines: \"[PING] 這裡有人嗎？\" above and \"這裡有人，請不要讓我們孤獨。\" below, while the AI translator reads softly in a lowered, gentle tone.\nDialogue:\nThe AI translator says:\n<d>\n[中文]\n這裡有人，請不要讓我們孤獨。\n</d>\n[Shot 2]\n00:05-00:08\nAction: The text fades away into deep darkness, leaving a single tiny green dot that blinks once softly and cuts to black.\noverall_soundscape:\nSoft, lowered neutral synthesized AI voice fading into deep cosmic silence after one faint green-dot blip. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nSingle tender piano and cello chord lingering gently before fading completely into silence.",
+      "duration": 8,
+      "dialog": "這裡有人，請不要讓我們孤獨。",
+      "ref_ids": [
+        "ref_audio_translator"
+      ]
+    }
+  ]
+}
