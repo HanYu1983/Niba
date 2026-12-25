@@ -1,0 +1,323 @@
+{
+  "references": [
+    {
+      "id": "char_investigator",
+      "type": "character",
+      "prompt": "Photorealistic cinematic headshot of an East Asian face: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes. Large close-up with the head filling most of the frame, facing the camera straight on, neutral expression, mouth closed, soft even studio light, plain solid neutral gray background, natural skin texture, sharp focus, clean unmarked image."
+    },
+    {
+      "id": "char_boss",
+      "type": "character",
+      "prompt": "Photorealistic cinematic headshot of an East Asian face: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines. Large close-up with the head filling most of the frame, facing the camera straight on, neutral expression, mouth closed, soft even studio light, plain solid neutral gray background, natural skin texture, sharp focus, clean unmarked image."
+    },
+    {
+      "id": "char_enforcer",
+      "type": "character",
+      "prompt": "Photorealistic cinematic headshot of an East Asian face: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows. Large close-up with the head filling most of the frame, facing the camera straight on, neutral expression, mouth closed, soft even studio light, plain solid neutral gray background, natural skin texture, sharp focus, clean unmarked image."
+    },
+    {
+      "id": "audio_investigator",
+      "type": "audio",
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action footage, a static medium close-up of a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes, facing the camera in a quiet room with a plain gray wall. The speaker (S1) talks in a calm, clear, normal everyday manner, delivering one complete sentence smoothly in a single breath with continuous pacing, \"<d>[中文] 今天晚上風有點大我們早點出發吧</d>\" The picture stays clean and unobstructed.\n\noverall_soundscape: Very quiet indoor room tone and a clear close voice. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music: N/A"
+    },
+    {
+      "id": "audio_boss",
+      "type": "audio",
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action footage, a static medium close-up of a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines, facing the camera in a quiet room with a plain gray wall. The speaker (S1) talks in a low, measured, normal everyday manner, delivering one complete sentence smoothly in a single breath with continuous pacing, \"<d>[中文] 這件事情交給我處理你不用擔心</d>\" The picture stays clean and unobstructed.\n\noverall_soundscape: Very quiet indoor room tone and a clear close voice. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music: N/A"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nRooftop surveillance of a rainy night container harbor, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Wide shot sliding into a medium close-up. <Subject 1> crouches on the edge of a rusty warehouse roof at night in heavy rain, above a harbor yard of stacked red and blue containers lit by orange sodium lamps, a white cargo ship moored behind. She lowers compact binoculars, wipes rain from her chin and speaks quietly to herself, eyes locked on the yard. The camera pushes in slowly.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n三個月了，今晚一定找到證據。\n\n</d>\n\noverall_soundscape:\nHeavy rain on corrugated metal, distant ship horn, low harbor machinery. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "三個月了，今晚一定找到證據。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n\nsummary:\nSilent drainpipe descent into the container yard, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Low-angle tracking shot. <Subject 1> swings over the roof edge, slides down a wet steel drainpipe and drops into a shallow puddle, landing in a low crouch. Water bursts outward in a crown of droplets glowing orange under the lamps. The camera tilts down with her and holds as she darts into the shadow between two containers.\n\noverall_soundscape:\nGloves squeaking on wet metal, a splash on landing, quick light footsteps, steady rain.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nDockside loading order from the smuggling boss, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Medium tracking shot. <Subject 1> walks along a wet concrete pier under a black umbrella, a phone at his ear, while forklifts carry sealed wooden crates toward the white cargo ship behind him. He stops, checks his wristwatch and gives a cold order into the phone. Glasses reflect the orange lamps. The camera tracks backward, then halts with him.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n天亮之前，全部裝上船。\n\n</d>\n\noverall_soundscape:\nRain drumming on the umbrella, forklift motors, reverse beeper, leather shoes on wet concrete. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "天亮之前，全部裝上船。",
+      "ref_ids": [
+        "char_boss",
+        "audio_boss"
+      ]
+    },
+    {
+      "id": "shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the bald bearded man from <Picture 1>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n<Subject 2> is the short-black-haired woman with a scarred left eyebrow from <Picture 2>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n\nsummary:\nPatrol passing beneath a hidden intruder, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: High-angle shot. <Subject 1> sweeps a flashlight along a narrow aisle between containers. Above him <Subject 2> lies flat and motionless on top of a container, holding her breath. The beam climbs the steel wall, stops just below her fingers, then moves away as he walks on. The camera cranes slowly upward from him to her.\n\noverall_soundscape:\nHeavy boots splashing, rain ticking on steel, a faint held breath and slow exhale.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_enforcer",
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n\nsummary:\nUltraviolet inspection of a counterfeit medicine vial, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:07\nAction: Close-up inside an open container. <Subject 1> pries the lid off a wooden crate filled with rows of identical vials, lifts a small amber glass vial with a crooked silver foil label and passes a violet UV penlight over it. A translucent holographic security seal effect appears beside the vial as the expected pattern, then shatters into grey particles because the real label stays completely dull. She slides that same vial into her left chest pocket and zips it shut. Macro push-in.\n\noverall_soundscape:\nWood creaking, glass clinking, a soft electric buzz from the UV light, a crisp zipper, muffled rain outside.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 7,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nGrim realization beside the open crate, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Medium close-up inside the dim container lit from below by the violet penlight. <Subject 1> rests a hand on her zippered left chest pocket, looks across the rows of vials in the open crate, jaw tight, and speaks in a low firm voice. Slow arc around her face.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n標籤是假的，整批都是假藥。\n\n</d>\n\noverall_soundscape:\nMuffled rain on the container roof, faint buzz of the UV light. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "標籤是假的，整批都是假藥。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n\nsummary:\nData copy from the yard office computer, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Over-the-shoulder shot in a cramped portable office with a window, a desk, a metal cabinet and a glowing monitor showing visible on-screen text \"SHIPPING MANIFEST\". <Subject 1> plugs a small silver metal USB drive on a red cord into the computer. Thin ribbons of blue light stream out of the screen rows and pour into the drive as a visual effect. She pulls it out, loops the red cord around her neck and tucks the drive inside her collar. The camera pushes toward the drive.\n\noverall_soundscape:\nComputer fan hum, soft keyboard taps, a rising digital shimmer, a small click as the drive is removed.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_08",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nDiscovery of a matching blank drive in the desk drawer, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Close shot. <Subject 1> slides open the desk drawer in the same office and finds an identical silver metal USB drive with no cord, holds it up beside the red cord at her collar, gives a small knowing smile and murmurs to herself, then slips the blank drive into the right pocket of her cargo pants. Static camera with a slight push-in.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n剛好同款，借用一下。\n\n</d>\n\noverall_soundscape:\nDrawer sliding, small metal items rattling, rain on the window. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "剛好同款，借用一下。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_09",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a fresh thin scratch on her right cheek.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nAlarm and violent break-in at the yard office, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Medium wide shot. Red alarm lights flash across the portable office. <Subject 2> kicks the door off its latch and the door window bursts into flying glass, shown in slow motion with glittering shards. One shard grazes the right cheek of <Subject 1>, leaving a thin red scratch as she turns her face away. Handheld shake on impact.\n\noverall_soundscape:\nPiercing alarm, a door cracking open, glass shattering, a sharp intake of breath.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_10",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nClose-quarters dodge of a steel pipe, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Dynamic medium shot in the red-lit office. <Subject 2> swings a steel pipe in a wide arc. <Subject 1> ducks under it; the jagged pipe end catches and rips her left sleeve, then slams into the metal cabinet with a burst of sparks. A short motion-blur trail follows the pipe. The camera whips with the swing.\n\noverall_soundscape:\nA heavy whoosh, fabric ripping, a loud metallic clang, grunts, alarm.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_11",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nRolling chair counterattack and window escape, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Wide shot in the red-lit office. <Subject 1> kicks a wheeled office chair hard into the shins of <Subject 2>, who topples over the desk in a shower of paper. She plants one hand on the windowsill and vaults out into the rain. The camera follows her through the window frame in one smooth move.\n\noverall_soundscape:\nChair wheels racing, a heavy body hitting the desk, papers fluttering, boots on the sill, a splash outside.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_12",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nRooftop sprint across stacked containers, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Side tracking shot. <Subject 1> sprints along the tops of stacked containers and leaps a wide gap, her body suspended in slow motion as raindrops freeze around her, then lands in a forward roll and keeps running. Searchlight beams sweep behind her.\n\noverall_soundscape:\nBoots pounding hollow steel, a rush of wind in the slowed leap, a booming landing, distant alarm.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_13",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nManhunt order from the security monitor room, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Medium close-up in a dark monitor room. <Subject 1> leans over a wall of security screens showing rainy container aisles, blue screen light on his glasses. He grips a handheld radio, presses the button and issues a command through clenched teeth. A red marker effect locks onto a running figure on one screen. Slow push-in.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n給我找到她，隨身碟拿回來。\n\n</d>\n\noverall_soundscape:\nElectrical hum of monitors, radio click and static, muffled alarm outside. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "給我找到她，隨身碟拿回來。",
+      "ref_ids": [
+        "char_boss",
+        "audio_boss"
+      ]
+    },
+    {
+      "id": "shot_14",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nMotorcycle ignition beneath the warehouse awning, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Low shot. <Subject 1> swings onto a black sport motorcycle parked under a warehouse awning, the key still in the ignition, turns it and speaks dryly to herself as the headlight blazes and the exhaust blows a swirl of mist. The camera rises from the front wheel to her face.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n車鑰匙沒拔，謝啦。\n\n</d>\n\noverall_soundscape:\nKey click, engine starting and revving, rain dripping from the awning. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 5,
+      "dialog": "車鑰匙沒拔，謝啦。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_15",
+      "prompt": "subject_definitions:\n<Subject 1> is the bald bearded man from <Picture 1>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nPickup truck pursuit launch, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Tight shot through a rain-streaked windshield into a medium exterior. <Subject 1> grips the wheel of a black pickup truck, stamps the accelerator and the truck lunges forward, headlights flaring into long streaks, tires throwing sheets of water. The camera pulls back fast ahead of the bumper.\n\noverall_soundscape:\nWipers slapping, a deep engine roar, tires hissing through water.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_16",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nHigh-speed chase through a narrow container lane, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Front-facing tracking shot. <Subject 1> rides the black motorcycle flat out down a narrow lane between containers. Close behind, <Subject 2> drives the black pickup truck, visible through its windshield, scraping one side along a steel wall in a long fan of orange sparks. Speed-line motion blur, the camera retreating low to the ground.\n\noverall_soundscape:\nScreaming motorcycle engine, roaring truck, shrieking metal on metal, water spray.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_17",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nMotorcycle slide under a lowering crane load, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Low side shot. A gantry crane lowers a yellow container across the lane. <Subject 1> lays the motorcycle nearly flat and slides through the shrinking gap, a knee pad and footpeg throwing sparks, then pulls upright on the far side. Extreme slow motion at the tightest point, then snap back to full speed.\n\noverall_soundscape:\nCrane motor whine, metal scraping pavement, a deep slowed whoosh, the engine surging again.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_18",
+      "prompt": "subject_definitions:\n<Subject 1> is the bald bearded man from <Picture 1>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nTruck stopped short and pursuit on foot, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Medium wide shot. The black pickup truck slams its brakes and stops with its hood inches from the lowered yellow container, steam rising. <Subject 1> throws open the door, jumps out and sprints around the container toward the stern gangway of the white cargo ship. The camera pans with him.\n\noverall_soundscape:\nScreeching tires, hissing steam, a slamming door, running boots splashing.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_19",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nDeparture order on the ship gangway, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Low-angle shot. <Subject 1> climbs the gangway of the white cargo ship, stops halfway, looks down at the last crates being strapped onto the deck and barks an order into his handheld radio. His coat tails snap in the wind. Slow tilt up.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n開船，出了外海就丟貨。\n\n</d>\n\noverall_soundscape:\nWind and rain, chains rattling, a deep ship engine starting to rumble, radio static. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "開船，出了外海就丟貨。",
+      "ref_ids": [
+        "char_boss",
+        "audio_boss"
+      ]
+    },
+    {
+      "id": "shot_20",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nArrival at the pier as the ship pulls away, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Medium shot. <Subject 1> skids the black motorcycle to a stop on the pier as mooring ropes splash into the water and a widening strip of churning sea opens between the dock and the white cargo ship. She narrows her eyes, speaks with quiet defiance and revs the engine. Push-in to her face.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n想跑？\n沒那麼容易。\n\n</d>\n\noverall_soundscape:\nIdling engine rising to a rev, churning water, a long ship horn. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "想跑？沒那麼容易。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_21",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nMotorcycle leap from the pier onto the moving ship, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Wide side shot. <Subject 1> accelerates up a tilted cargo loading ramp and launches the black motorcycle across the gap, rider and machine hanging in slow motion against a flash of lightning, then slams onto the low rear deck of the ship, lets the motorcycle skid away and rolls to her feet. The camera follows the full arc.\n\noverall_soundscape:\nFull-throttle roar, a sudden hush mid-air, a thunderclap, a crashing landing and scraping metal.\n\nnon_diegetic_music:\nFast driving percussion, distorted synth bass and short brass stabs building momentum.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_22",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nDeck brawl in the storm, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Handheld medium shot on the wet steel deck among strapped crates. <Subject 2> charges and throws two heavy punches. <Subject 1> parries with her forearms, slips aside and drives a knee into his midsection, water bursting off his jacket with each impact. The camera circles the fighters.\n\noverall_soundscape:\nWaves crashing, rain lashing the deck, heavy thuds, hard breathing and grunts.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_23",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the bald bearded man from <Picture 2>: a man about 40 with a shaved head, a thick black beard, a broad square face and heavy eyebrows; wearing an olive-green bomber jacket, black gloves and dark work pants.\n\nsummary:\nMooring rope takedown of the enforcer, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Medium wide shot on the same deck. <Subject 1> snatches a thick mooring rope, loops it around the outstretched wrist of <Subject 2>, pivots behind him and yanks him into the steel rail, then knots the rope tight so he sits bound to the post. A glowing arc traces the path of the rope as a visual effect.\n\noverall_soundscape:\nRope whipping and creaking taut, a body hitting the rail, waves, a defeated groan.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_enforcer"
+      ]
+    },
+    {
+      "id": "shot_24",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Subject 2> is the short-black-haired woman with a scarred left eyebrow from <Picture 2>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nSilent standoff outside the bridge, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Wide symmetrical shot under flickering floodlights. <Subject 1> stands at the foot of the bridge stairs and extends an open palm, waiting. Facing him, <Subject 2> stands still in the rain, a small silver metal USB drive on a red cord hidden inside her collar, her right hand moving to her cargo pants pocket. Lightning freezes both silhouettes. Very slow push-in. Both mouths stay closed.\n\noverall_soundscape:\nWind, rain, a low groan of the hull, distant thunder.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_boss",
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_25",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Subject 2> is the silver-haired man with gold-rimmed glasses from <Picture 2>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n\nsummary:\nDecoy drive thrown to the boss, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:05\nAction: Medium shot. <Subject 1> draws an identical silver metal USB drive with no cord from her right cargo pocket and flicks it through the air. The drive spins in slow motion, scattering raindrops and catching a glint of floodlight, and <Subject 2> snatches it with one hand. The camera tracks the drive from her fingers to his fist. Both mouths stay closed.\n\noverall_soundscape:\nA soft metallic flick, a slowed whistling spin, a sharp catch, rain.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_investigator",
+        "char_boss"
+      ]
+    },
+    {
+      "id": "shot_26",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nBoss discarding the decoy into the sea, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Medium close-up at the ship rail. <Subject 1> holds an identical silver metal USB drive with no cord up, hurls it into the black waves, then turns toward the camera with a thin contemptuous smile and speaks. The tiny splash is marked by a ring of pale light that sinks and fades. Static camera, slight push-in.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n沒有證據，看誰會信妳。\n\n</d>\n\noverall_soundscape:\nWind, crashing waves, a tiny splash. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 6,
+      "dialog": "沒有證據，看誰會信妳。",
+      "ref_ids": [
+        "char_boss",
+        "audio_boss"
+      ]
+    },
+    {
+      "id": "shot_27",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nUpload of the real drive at the bridge console, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:07\nAction: Close-up on the ship bridge with rain-covered windows and radar screens. <Subject 1> pulls a small silver metal USB drive on a red cord out from her collar, plugs it into the console and hits one key. A screen shows visible on-screen text \"UPLOAD COMPLETE\" as a beam of blue light particles shoots up through the roof antenna into the storm clouds. She looks up and speaks with steady satisfaction.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n真的那一支，在這裡。\n\n</d>\n\noverall_soundscape:\nConsole beeps, a rising digital surge, a confirmation chime, rain on glass. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nLow pulsing synth bass with tight taiko hits, restrained and tense.",
+      "duration": 7,
+      "dialog": "真的那一支，在這裡。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    },
+    {
+      "id": "shot_28",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Subject 2> is the short-black-haired woman with a scarred left eyebrow from <Picture 2>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nDesperate lunge as police boats arrive, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Wide shot on the bridge wing. <Subject 1> lunges at <Subject 2> with both hands. She steps aside, catches his wrist and pins him chest-first against the rail. Blue and red lights and white searchlights of approaching police patrol boats sweep across the two of them and light up the sea below. Camera arcs outward to reveal the boats. Both mouths stay closed.\n\noverall_soundscape:\nScuffling shoes, a grunt, police sirens growing closer, patrol boat engines, waves.\n\nnon_diegetic_music:\nAggressive hybrid percussion with sharp accented hits synced to the blows.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_boss",
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_29",
+      "prompt": "subject_definitions:\n<Subject 1> is the silver-haired man with gold-rimmed glasses from <Picture 1>: a man about 55 with slicked-back silver hair, thin gold-rimmed glasses, a narrow clean-shaven face and deep nasolabial lines; wearing a long camel wool overcoat over a black turtleneck.\n<Subject 2> is the short-black-haired woman with a scarred left eyebrow from <Picture 2>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n\nsummary:\nArrest and evidence handover on deck, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Subject 2>: fully_preserved.\n\nspeaker_constraints:\nNo one speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:06\nAction: Medium shot on deck as the rain eases. <Subject 1> kneels with wrists handcuffed behind his back, glasses askew, between police officers seen from behind. In the foreground <Subject 2> unzips her left chest pocket, takes out a small amber glass vial with a crooked silver foil label and seals it in a clear evidence bag held by an officer's gloved hand. Rack focus from the vial to the kneeling man. Both mouths stay closed.\n\noverall_soundscape:\nHandcuffs ratcheting, a zipper, crinkling plastic, idling boat engines, light rain.\n\nnon_diegetic_music:\nWarm slow strings with a single piano line, gently resolving.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_boss",
+        "char_investigator"
+      ]
+    },
+    {
+      "id": "shot_30",
+      "prompt": "subject_definitions:\n<Subject 1> is the short-black-haired woman with a scarred left eyebrow from <Picture 1>: a woman about 30 with a chin-length black bob, side-swept bangs, a thin scar through her left eyebrow and sharp dark eyes; wearing a charcoal tactical windbreaker with a zippered left chest pocket, black cargo pants and black boots, a thin scratch on her right cheek and a ripped left sleeve.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nDawn over the harbor after the arrest, photorealistic action thriller, referenced character identity.\n\nretention_analysis:\n<Subject 1>: fully_preserved.\n<Audio 1>: reference - vocal timbre guides the voice of <Subject 1>, speaking the new line written below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks.\nNo narration. No voice-over.\nNo off-screen voice.\n\ndetailed_description:\nPhotorealistic cinematic action thriller, anamorphic lens, teal and orange night grade, fine film grain, clean unobstructed picture.\n\n[Shot 1]\n00:00-00:08\nAction: Medium close-up drifting into a wide shot. <Subject 1> stands at the bow of the white cargo ship as the rain stops and golden dawn breaks behind the harbor cranes. She touches the scratch on her cheek, exhales, gives a tired small smile and speaks softly. The camera pulls back and rises high above the ship and police boats.\n\nDialogue:\n\n<Subject 1> says:\n\n<d>\n\n[中文]\n\n天亮了，這次誰都跑不掉。\n\n</d>\n\noverall_soundscape:\nGentle waves, gulls, dripping water, a long relieved exhale. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nWarm slow strings with a single piano line, gently resolving.",
+      "duration": 8,
+      "dialog": "天亮了，這次誰都跑不掉。",
+      "ref_ids": [
+        "char_investigator",
+        "audio_investigator"
+      ]
+    }
+  ]
+}

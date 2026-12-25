@@ -1,0 +1,30 @@
+{
+  "projectKey": "test_story12/零點貨櫃_30shots.json",
+  "name": "claude動作電影測試",
+  "description": "",
+  "updatedAt": "2026-12-24T19:11:00.616Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "claude動作電影測試",
+    "description": "",
+    "playlist": "測試",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

@@ -2,26 +2,23 @@
   "projectKey": "test_story11/ch6.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-24T10:49:31.868Z",
+  "updatedAt": "2026-12-24T14:12:29.064Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
-  "selectedVideos": {
-    "shot_18_mars_r1_rain_smell_dialog": "_shot_18_mars_r1_rain_smell_dialog_00002_.mp4",
-    "shot_17_mars_r1_first_edition_dialog": "_shot_17_mars_r1_first_edition_dialog_00002_.mp4",
-    "shot_11_earth_q3_dialog": "_shot_11_earth_q3_dialog_00002_.mp4"
-  },
+  "selectedVideos": {},
   "ignoredVideos": [
     "shot_12_earth_0003_goodbye_meltdown"
   ],
   "flaggedShots": [
-    "shot_12_earth_0003_goodbye_meltdown"
+    "shot_12_earth_0003_goodbye_meltdown",
+    "shot_11_earth_q3_dialog"
   ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
