@@ -1,0 +1,219 @@
+{
+  "references": [
+    {
+      "id": "char_f",
+      "type": "character",
+      "prompt": "Frontal head-and-shoulders close-up portrait of a 27-year-old Taiwanese woman, shoulder-length straight black hair tucked behind one ear, a small mole under her left eye, clear calm eyes, natural makeup, neutral gentle expression, facing the camera, even soft studio light, plain neutral grey background, photorealistic, clean image."
+    },
+    {
+      "id": "char_m",
+      "type": "character",
+      "prompt": "Frontal head-and-shoulders close-up portrait of a 29-year-old Taiwanese man, short slightly wavy black hair, thin round metal glasses, straight brows, quiet reserved expression, facing the camera, even soft studio light, plain neutral grey background, photorealistic, clean image."
+    },
+    {
+      "id": "aud_f",
+      "type": "audio",
+      "prompt": "integrated_multimodal_description: [Shot 1] A static medium close-up of a 27-year-old Taiwanese woman with shoulder-length black hair and a small mole under her left eye against a plain grey backdrop, with a natural, expressive face. The speaker (S1) talks with a soft, clear voice. Her tone is tender and delighted, with a smile in it and clearly rising and falling pitch. Her rhythm is lively and flowing: a quick bright start, a gentle stress on the key word, then a slightly stretched, soft ending. In one continuous breath without any pause, (S1) says: <d>[中文] 你看今天的雨好溫柔喔</d>\n\noverall_soundscape: Quiet studio room tone. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music: N/A"
+    },
+    {
+      "id": "aud_m",
+      "type": "audio",
+      "prompt": "integrated_multimodal_description: [Shot 1] A static medium close-up of a 29-year-old Taiwanese man with short wavy black hair and thin round metal glasses against a plain grey backdrop, with a natural, expressive face. The speaker (S1) talks with a low, warm voice. His tone is moved and quietly surprised, restrained yet full of feeling, with clear changes in pitch. His rhythm is relaxed and uneven like real talk: a slow soft start, a slight quickening in the middle, then a warm falling ending. In one continuous breath without any pause, (S1) says: <d>[中文] 原來你一直都在這裡啊</d>\n\noverall_soundscape: Quiet studio room tone. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music: N/A"
+    }
+  ],
+  "shots": [
+    {
+      "id": "ch1_s01",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nrainy morning, bookshop window, woman gazing outside\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:09\nAction: Slow push-in from the rainy lane toward the window of a narrow old bookshop and paper restoration studio in a Tainan lane, floor-to-ceiling wooden shelves, a wooden workbench with a brass desk lamp beside a wood-framed window whose lower left pane has a small crack sealed with a strip of cream paper, a blue ceramic cup on the sill. Behind the glass <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, sits and watches the rain, both hands around the blue ceramic cup. Raindrops slide down the pane past the paper-sealed crack.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n台南的雨，總是下得很慢。\n慢到足夠讓人想起一些，沒有發生過的事。\n</d>\n\noverall_soundscape:\nSteady light rain on tiles and glass, drips from the eaves. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nSparse slow piano, a few notes with long rests.",
+      "duration": 7,
+      "dialog": "台南的雨，總是下得很慢。慢到足夠讓人想起一些，沒有發生過的事。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s02",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nstudio opening, desk lamp lighting up, floating dust\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:05\nAction: Inside a narrow old bookshop and paper restoration studio in a Tainan lane, floor-to-ceiling wooden shelves, a wooden workbench with a brass desk lamp beside a wood-framed window whose lower left pane has a small crack sealed with a strip of cream paper, a blue ceramic cup on the sill, <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, ties her apron and pulls the chain of the brass lamp. A wave of amber light spreads across the workbench, and dust motes turn into tiny golden specks drifting around her hands, over neatly laid bone folders, brushes and blotting paper.\n\noverall_soundscape:\nLamp chain click, cloth rustle, muffled rain. Ambient and action sounds only.\n\nnon_diegetic_music:\nSoft piano continues.",
+      "duration": 5,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s03",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nrestorer at work, close-up of hands mending paper\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:07\nAction: Close-up on the workbench, camera slowly tilting up from the fingers of <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, as she brushes paste onto a torn old page and lays a thin strip of repair paper over the tear; the tear visibly closes. Tilt ends on her focused face.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n我修書。\n紙張受過的傷，我大多都能撫平。\n</d>\n\noverall_soundscape:\nBrush strokes on paper, soft rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nGentle piano with a faint cello note.",
+      "duration": 4,
+      "dialog": "我修書。紙張受過的傷，我大多都能撫平。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s04",
+      "prompt": "subject_definitions:\n<Subject 1> is the young man with short wavy black hair and thin round metal glasses from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nman walking in rain, parcel sheltered under coat\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: In the rainy old lane, <Subject 1>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, walks without an umbrella, hunched forward, holding a brown kraft paper parcel tied with white cotton string inside his coat to shield it. Slow motion: raindrops burst into fine silver spray off his shoulders while the parcel stays covered. Tracking shot from the front.\n\noverall_soundscape:\nHurried footsteps on wet stone, rain on coat fabric. Ambient and action sounds only.\n\nnon_diegetic_music:\nCello enters, low and warm.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_m"
+      ]
+    },
+    {
+      "id": "ch1_s05",
+      "prompt": "subject_definitions:\n<Subject 1> is the young man with short wavy black hair and thin round metal glasses from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Subject 2> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 2>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\ndoorway, customer handing over a damp parcel\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Subject 2>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly <Subject 1> speaks, on screen with synchronized lips. Everyone else stays silent with closed lips.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:07\nAction: At the wooden door of a narrow old bookshop and paper restoration studio in a Tainan lane, floor-to-ceiling wooden shelves, a wooden workbench with a brass desk lamp beside a wood-framed window whose lower left pane has a small crack sealed with a strip of cream paper, a blue ceramic cup on the sill, <Subject 1>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, holds out the damp kraft paper parcel tied with white cotton string with both hands and speaks while looking down at it. <Subject 2>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, listens in the foreground seen from behind her shoulder, lips closed. Medium shot, static.\n\nDialogue:\n<Subject 1>, in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n麻煩你，它淋到雨了。\n週五我再來拿。\n</d>\n\noverall_soundscape:\nBrass doorbell settling, rain through the open door. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nMusic drops to a single held note.",
+      "duration": 4,
+      "dialog": "麻煩你，它淋到雨了。週五我再來拿。",
+      "ref_ids": [
+        "char_m",
+        "char_f",
+        "aud_m"
+      ]
+    },
+    {
+      "id": "ch1_s06",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Subject 2> is the young man with short wavy black hair and thin round metal glasses from <Picture 2>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nparcel exchange, departing figure, swinging doorbell\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Subject 2>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, receives the parcel and gives a small nod, lips closed. <Subject 2>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, turns and steps back into the rain; through the doorway his figure dissolves softly into the grey curtain of water while the brass bell above the door swings and leaves faint rippling light rings in the air. Rack focus from the bell to her face.\n\noverall_soundscape:\nDoor closing, brass bell chime fading, rain. Ambient and action sounds only.\n\nnon_diegetic_music:\nSingle piano notes answering the bell.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f",
+        "char_m"
+      ]
+    },
+    {
+      "id": "ch1_s07",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nunwrapping parcel, teal poetry book revealed\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: Top-down close-up on the workbench: the hands of <Subject 1>, in an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, pull the white cotton string loose and open the wet kraft paper to reveal the dark teal cloth-bound poetry book with water-warped pages. A faint cool mist rises from the damp cover and curls in the lamp light.\n\noverall_soundscape:\nString sliding, wet paper crinkling. Ambient and action sounds only.\n\nnon_diegetic_music:\nQuiet strings, very soft.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s08",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nwarped book edge like waves\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: Macro shot gliding along the rippled page edge of the dark teal cloth-bound poetry book with water-warped pages; the wrinkles rise and fall like small ocean waves with tiny glints of water. Focus pulls up to <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, bending close to inspect it.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n一本舊詩集。\n書口起了浪，像剛哭過。\n</d>\n\noverall_soundscape:\nFingertips on damp paper, rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nTender piano phrase.",
+      "duration": 4,
+      "dialog": "一本舊詩集。書口起了浪，像剛哭過。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s09",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nblotting pages, moisture blooming, time passing\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: At the workbench, <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, slips white blotting sheets between the pages of the dark teal cloth-bound poetry book with water-warped pages and presses gently with her palm. Water marks bloom outward across each white sheet like pale watercolor flowers, in quick time-lapse, as the pages slowly flatten.\n\noverall_soundscape:\nSoft page turns, blotting paper rustle. Ambient and action sounds only.\n\nnon_diegetic_music:\nLight repeating piano figure.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s10",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nfaint pencil note in page margin\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:08\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, turns a dried page of the dark teal cloth-bound poetry book with water-warped pages and stops. Close-up of the margin where a line of very fine pencil handwriting, soft and indistinct, catches the lamp light with a delicate silver sheen. Her fingertip halts just beside it.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n第三十七頁，有一行鉛筆字。\n字很輕，像怕被誰聽見。\n</d>\n\noverall_soundscape:\nPage turn, a small held breath, distant rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nStrings fade in quietly.",
+      "duration": 5,
+      "dialog": "第三十七頁，有一行鉛筆字。字很輕，像怕被誰聽見。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s11",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nwoman reading margin note silently\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:07\nAction: Tight close-up of <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, reading the margin of the dark teal cloth-bound poetry book with water-warped pages with lips closed, eyes moving slowly left to right. A reflection of rain streaks drifts across her face and her eyelashes lift slightly.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n今天有雨。\n窗邊的人，在看書。\n</d>\n\noverall_soundscape:\nRain softening, faint clock tick. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nSolo piano, hushed.",
+      "duration": 3,
+      "dialog": "今天有雨。窗邊的人，在看書。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s12",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nginkgo leaf slipping from pages\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: As <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, lifts the next page of the dark teal cloth-bound poetry book with water-warped pages, a flat dried golden ginkgo leaf slips out. Slow motion: it spins in the air leaving a thin trail of warm light and lands softly in her open palm.\n\noverall_soundscape:\nDelicate paper whisper, a soft chime-like shimmer. Ambient and action sounds only.\n\nnon_diegetic_music:\nHarp-like piano arpeggio.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s13",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nginkgo leaf against lamp, glowing veins\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, holds the dried golden ginkgo leaf by its stem up to the brass lamp. The light passes through, its veins glow like a small map, and golden reflections of falling raindrops float across her face.\n\noverall_soundscape:\nLow lamp hum, rain. Ambient and action sounds only.\n\nnon_diegetic_music:\nWarm strings swell slightly.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s14",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nturning pages, repeating pencil notes, rainy days\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:09\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, turns page after page of the dark teal cloth-bound poetry book with water-warped pages; on each margin a similar small line of indistinct pencil writing glimmers, and behind every turning page a brief translucent image of rain on the window appears and fades. Over-the-shoulder shot with slow push-in.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n我翻下去。\n每一則，都是雨天。\n每一則，都寫著窗邊的人。\n</d>\n\noverall_soundscape:\nRhythmic page turning, rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nPiano and cello building gently.",
+      "duration": 6,
+      "dialog": "我翻下去。每一則，都是雨天。每一則，都寫著窗邊的人。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s15",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nday turning to night, woman still reading\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: Fixed wide shot of a narrow old bookshop and paper restoration studio in a Tainan lane, floor-to-ceiling wooden shelves, a wooden workbench with a brass desk lamp beside a wood-framed window whose lower left pane has a small crack sealed with a strip of cream paper, a blue ceramic cup on the sill. <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, stays seated at the workbench reading the dark teal cloth-bound poetry book with water-warped pages while the window light shifts in time-lapse from grey day to deep blue night; rain streaks become long silver lines and the lamp becomes the only warm island.\n\noverall_soundscape:\nRain, clock ticking faster then slowing. Ambient and action sounds only.\n\nnon_diegetic_music:\nSlow flowing strings.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_f"
+      ]
+    },
+    {
+      "id": "ch1_s16",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\npencil sketch of the window on last page\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:08\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, opens the last page of the dark teal cloth-bound poetry book with water-warped pages. Top-down close-up of a delicate pencil sketch with no lettering: a wood-framed window, a small crack with a paper strip on the lower left pane, a ceramic cup on the sill, and a woman with shoulder-length hair reading behind the glass.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n最後一頁，是一幅畫。\n畫裡那扇窗，我每天都坐在它旁邊。\n</d>\n\noverall_soundscape:\nPage settling, her breath catching, rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nMusic pauses, then one low cello note.",
+      "duration": 6,
+      "dialog": "最後一頁，是一幅畫。畫裡那扇窗，我每天都坐在它旁邊。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s17",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nsketch matching real window, realization\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:08\nAction: <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, raises the open the dark teal cloth-bound poetry book with water-warped pages beside the real window. The pencil lines of the sketch lift off the page as faint silver threads and align exactly with the window frame, the paper-sealed crack and the blue ceramic cup. She turns her eyes to the dark lane outside.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n裂掉的那一角，是三年前的颱風。\n原來那時候，就有人看見了。\n</d>\n\noverall_soundscape:\nA soft shimmering tone, rain on glass. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nStrings open wide and tender.",
+      "duration": 6,
+      "dialog": "裂掉的那一角，是三年前的颱風。原來那時候，就有人看見了。",
+      "ref_ids": [
+        "char_f",
+        "aud_f"
+      ]
+    },
+    {
+      "id": "ch1_s18",
+      "prompt": "subject_definitions:\n<Subject 1> is the young man with short wavy black hair and thin round metal glasses from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nman under eaves across lane, watching lit window\n\nretention_analysis:\n<Subject 1>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:06\nAction: Night, across the rainy lane, <Subject 1>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, stands under a narrow eave looking toward the warm lit window of the bookshop. He lifts the film camera, hesitates, and slowly lowers it without pressing the shutter. The window's amber glow ripples in the puddle at his feet.\n\noverall_soundscape:\nRain dripping from eave, leather strap creak. Ambient and action sounds only.\n\nnon_diegetic_music:\nQuiet solo cello.",
+      "duration": 6,
+      "dialog": "",
+      "ref_ids": [
+        "char_m"
+      ]
+    },
+    {
+      "id": "ch1_s19",
+      "prompt": "subject_definitions:\n<Subject 1> is the young man with short wavy black hair and thin round metal glasses from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Audio 1> is the voice-timbre reference for <Subject 1>.\n\nsummary:\nclose-up of man, second ginkgo leaf in camera case\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Audio 1>: reference - timbre only, new words come from the dialogue below.\n\nspeaker_constraints:\nOnly the inner voice of <Subject 1> is heard, as an off-screen voice-over. All on-screen lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:07\nAction: Close-up of <Subject 1>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, lips closed, opening the leather back flap of his camera case where a second dried golden ginkgo leaf is tucked. The leaf gives off a faint warm glow that lights his glasses.\n\nDialogue:\n<Subject 1> (voice-over, lips closed), in the voice timbre referenced from <Audio 1>, says:\n<d>\n[中文]\n三年了。\n我終於找到一個，走進去的理由。\n</d>\n\noverall_soundscape:\nLeather flap, rain. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\n\nnon_diegetic_music:\nCello joined by soft piano.",
+      "duration": 4,
+      "dialog": "三年了。我終於找到一個，走進去的理由。",
+      "ref_ids": [
+        "char_m",
+        "aud_m"
+      ]
+    },
+    {
+      "id": "ch1_s20",
+      "prompt": "subject_definitions:\n<Subject 1> is the young woman with shoulder-length black hair and a small mole under her left eye from <Picture 1>: facial features and hairstyle taken from the picture, clothing and background as described below.\n<Subject 2> is the young man with short wavy black hair and thin round metal glasses from <Picture 2>: facial features and hairstyle taken from the picture, clothing and background as described below.\n\nsummary:\nwindow between two people, suspended raindrops\n\nretention_analysis:\n<Subject 1>: fully_preserved identity. <Subject 2>: fully_preserved identity.\n\nspeaker_constraints:\nSilent shot. No speech, no narration, no voice-over. All lips stay closed.\n\ndetailed_description:\nCinematic literary romance, 35mm film grain, soft rainy daylight mixed with warm tungsten lamp light, muted teal and amber palette, shallow depth of field. Clean frame showing only the physical scene.\n[Shot 1]\n00:00-00:08\nAction: From inside, <Subject 1>, wearing an oatmeal knit cardigan over a white linen shirt, a dark brown canvas apron and a long indigo skirt, holds her dried ginkgo leaf against the window glass and looks out. In the lane beyond, <Subject 2>, wearing a charcoal grey trench coat with rain-darkened shoulders over a black turtleneck, a vintage film camera on a brown leather strap, small and slightly out of focus under the eave, raises his head. All the falling raindrops stop in mid-air and glow gold between them, then the camera slowly pulls back and fades to black.\n\noverall_soundscape:\nRain fading into silence, one distant drip. Ambient and action sounds only.\n\nnon_diegetic_music:\nTheme swells softly and resolves on a single piano note.",
+      "duration": 8,
+      "dialog": "",
+      "ref_ids": [
+        "char_f",
+        "char_m"
+      ]
+    }
+  ]
+}
