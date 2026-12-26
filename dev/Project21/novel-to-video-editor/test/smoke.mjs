@@ -670,6 +670,52 @@ async function main() {
     assert(unknownShot.includes('沒有 shot'), `不存在的 shot 應被拒絕，實際：${unknownShot}`);
     checks.push('updateReference / updateShot 改寫劇本 JSON');
 
+    // 12e-1. moveShot 調整分鏡順序（前移／後移一格）
+    const M_MOVE_SHOT = `mutation($k: ID!, $s: ID!, $d: String!) {
+      moveShot(projectKey: $k, shotId: $s, direction: $d) {
+        success projectKey targetId direction message shots { id prompt duration }
+      }
+    }`;
+    const shotOrder = async () => JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8')).shots.map((shot) => shot.id);
+    assert(JSON.stringify(await shotOrder()) === JSON.stringify(['shot_01', 'shot_02', 'shot_03']), `測試前分鏡順序應為 01/02/03，實際 ${await shotOrder()}`);
+
+    const movedUp = (await queryOk(M_MOVE_SHOT, { k: 'demo/story.json', s: 'shot_02', d: 'up' })).moveShot;
+    assert(movedUp.success === true && movedUp.direction === 'up' && movedUp.targetId === 'shot_02', 'moveShot up 應成功');
+    assert(
+      JSON.stringify(movedUp.shots.map((shot) => shot.id)) === JSON.stringify(['shot_02', 'shot_01', 'shot_03']),
+      `moveShot up 後回傳順序應為 02/01/03，實際 ${movedUp.shots.map((shot) => shot.id)}`,
+    );
+    assert(JSON.stringify(await shotOrder()) === JSON.stringify(['shot_02', 'shot_01', 'shot_03']), 'moveShot up 應寫回劇本 JSON');
+    assert(movedUp.message.includes('前移'), `moveShot 訊息應說明前移，實際：${movedUp.message}`);
+
+    const movedDisk = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(movedDisk.meta?.note === 'keep_me', '調整順序應保留頂層未知欄位');
+    assert(
+      movedDisk.shots.find((shot) => shot.id === 'shot_02').prompt === 'a rewritten shot prompt'
+      && movedDisk.shots.find((shot) => shot.id === 'shot_02').duration === 4,
+      '調整順序不應改動分鏡內容',
+    );
+    detail = (await queryOk(Q_PROJECT, { key: 'demo/story.json' })).project;
+    assert(
+      JSON.stringify(detail.data.shots.map((shot) => shot.id)) === JSON.stringify(['shot_02', 'shot_01', 'shot_03']),
+      '專案查詢應立即反映新的分鏡順序（快取需失效）',
+    );
+
+    const movedDown = (await queryOk(M_MOVE_SHOT, { k: 'demo/story.json', s: 'shot_02', d: 'down' })).moveShot;
+    assert(movedDown.success === true && movedDown.direction === 'down', 'moveShot down 應成功');
+    assert(JSON.stringify(await shotOrder()) === JSON.stringify(['shot_01', 'shot_02', 'shot_03']), 'moveShot down 應還原順序');
+
+    const firstUpErr = await mutationError(M_MOVE_SHOT, { k: 'demo/story.json', s: 'shot_01', d: 'up' });
+    assert(firstUpErr.includes('最前面'), `第一個分鏡前移應被拒絕，實際：${firstUpErr}`);
+    const lastDownErr = await mutationError(M_MOVE_SHOT, { k: 'demo/story.json', s: 'shot_03', d: 'down' });
+    assert(lastDownErr.includes('最後面'), `最後一個分鏡後移應被拒絕，實際：${lastDownErr}`);
+    const badDirErr = await mutationError(M_MOVE_SHOT, { k: 'demo/story.json', s: 'shot_02', d: 'left' });
+    assert(badDirErr.includes('up 或 down'), `非法 direction 應被拒絕，實際：${badDirErr}`);
+    const moveUnknownErr = await mutationError(M_MOVE_SHOT, { k: 'demo/story.json', s: 'no_such_shot', d: 'up' });
+    assert(moveUnknownErr.includes('沒有 shot'), `不存在的 shot 應被拒絕，實際：${moveUnknownErr}`);
+    assert(JSON.stringify(await shotOrder()) === JSON.stringify(['shot_01', 'shot_02', 'shot_03']), '越界或非法移動不應改動劇本順序');
+    checks.push('moveShot 分鏡前移／後移');
+
     // 12f. projectRawJson 讀原檔 / updateRawJson 整份覆蓋
     const rawBefore = (await queryOk(`query($k: ID!) {
       projectRawJson(key: $k) { key fileName byteSize updatedAt content }
@@ -1499,6 +1545,32 @@ async function main() {
     assert(frontFlag.isFlagged === true, '前端標記瑕疵 document 應可標記分鏡');
     await queryOk(flagDocMatch[1], { projectKey: 'demo/story.json', shotId: 'shot_01', flagged: false });
     checks.push('分鏡標記瑕疵開關');
+    // 分鏡順序前移／後移：卡片標題要有 ↑／↓ 按鈕，事件接上 moveShot，document 要宣告 $direction。
+    const moveDocMatch = appJsText.match(/const M_MOVE_SHOT = `([\s\S]*?)`;/);
+    assert(moveDocMatch && moveDocMatch[1].includes('$direction'), '前端 M_MOVE_SHOT 必須宣告 $direction');
+    assert(
+      appJsText.includes('data-action="move-shot"') && appJsText.includes('data-dir="up"') && appJsText.includes('data-dir="down"'),
+      '分鏡卡片應有前移／後移按鈕',
+    );
+    assert(
+      appJsText.includes("action === 'move-shot'") && appJsText.includes('function moveShot('),
+      'move-shot 需有對應處理與 moveShot 函式',
+    );
+    const frontMoveUp = (await queryOk(moveDocMatch[1], {
+      projectKey: 'demo/story.json',
+      shotId: 'shot_03',
+      direction: 'up',
+    })).moveShot;
+    assert(frontMoveUp.success === true && frontMoveUp.direction === 'up', '前端 moveShot document 應可前移分鏡');
+    const frontMoveDown = (await queryOk(moveDocMatch[1], {
+      projectKey: 'demo/story.json',
+      shotId: 'shot_03',
+      direction: 'down',
+    })).moveShot;
+    assert(frontMoveDown.success === true && frontMoveDown.direction === 'down', '前端 moveShot document 應可後移分鏡');
+    const restoredOrder = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8')).shots.map((shot) => shot.id);
+    assert(JSON.stringify(restoredOrder) === JSON.stringify(['shot_01', 'shot_02', 'shot_03']), '前移後再後移應還原分鏡順序');
+    checks.push('分鏡前移／後移按鈕');
     // 版本順序固定：選用版本只改標記，不可把選中的檔案移到 chips 最前面。
     assert(!appJsText.includes('sortFiles('), '版本 chips 不可依選用狀態重排（sortFiles 應已移除）');
     const versionChipsBody = appJsText.match(/function versionChips\([\s\S]*?\n\}/);
@@ -1533,6 +1605,21 @@ async function main() {
     assert(/padding-top:/.test(menuPanelRule[1]), '視覺間距要用面板自身的 padding-top，維持 hover 連續');
     assert(!/calc\(100% \+/.test(menuPanelRule[1]), '不可用 calc(100% + N) 製造空隙，會讓 hover 斷鏈');
     checks.push('下拉選單 hover 不斷鏈');
+    // 同時「忽略合併」與「有瑕疵」時，卡片以忽略合併的黃色為準（不可被紅色 .shot-card.flagged 蓋掉）。
+    assert(
+      /\.shot-card\.ignored\.flagged \{[\s\S]*?border-color: rgba\(251, 191, 36/.test(cssText),
+      '同時忽略＋瑕疵時卡片邊框應顯示忽略的黃色',
+    );
+    assert(
+      /\.shot-card\.ignored\.flagged \.media-wrap::after \{[\s\S]*?rgba\(251, 191, 36/.test(cssText),
+      '同時忽略＋瑕疵時媒體外框應顯示忽略的黃色',
+    );
+    assert(
+      /\.shot-card\.ignored\.flagged \.flagged-flag \{[\s\S]*?var\(--warn\)/.test(cssText)
+      && /\.shot-card\.ignored\.flagged \.badge\.danger \{[\s\S]*?var\(--warn\)/.test(cssText),
+      '同時忽略＋瑕疵時「有瑕疵」標籤與 badge 應改為忽略的黃色',
+    );
+    checks.push('瑕疵＋忽略同時顯示忽略黃色');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),

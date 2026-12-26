@@ -372,6 +372,20 @@ export const typeDefs = /* GraphQL */ `
     references: [ReferenceItem!]!
   }
 
+  "調整分鏡順序的結果。"
+  type MoveShotResult {
+    success: Boolean!
+    projectKey: ID!
+    targetId: ID!
+    "實際移動的方向：up（前移）或 down（後移）。"
+    direction: String!
+    message: String
+    "移動後的完整分鏡順序。"
+    shots: [ShotItem!]!
+    "改寫後的參考圖清單。"
+    references: [ReferenceItem!]!
+  }
+
   type AutoSelectResult {
     success: Boolean!
     projectKey: ID!
@@ -674,6 +688,12 @@ export const typeDefs = /* GraphQL */ `
 
     "修改某個分鏡的 prompt / duration（可只傳其中一個），直接寫回劇本 JSON。"
     updateShot(projectKey: ID!, shotId: ID!, prompt: String, duration: Int): UpdateItemResult!
+
+    """
+    將某個分鏡在 shots[] 中的順序前移或後移一格（direction 為 up 或 down），
+    直接改寫劇本 JSON；第一個分鏡前移、最後一個分鏡後移會回傳錯誤。
+    """
+    moveShot(projectKey: ID!, shotId: ID!, direction: String!): MoveShotResult!
 
     """
     以整份 raw JSON 覆蓋劇本檔（會先驗證 JSON 語法與 references / shots 格式）。

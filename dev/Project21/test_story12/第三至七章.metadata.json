@@ -1,0 +1,33 @@
+{
+  "projectKey": "test_story12/第三至七章.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-26T14:20:32.227Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "ch4_s03",
+    "ch4_s05"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

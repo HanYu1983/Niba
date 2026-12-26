@@ -211,7 +211,7 @@ test_story9/
 - `selectedRefs` / `selectedVideos`：目前選用的檔案名稱。
 - **版本清單順序固定**：參考圖／分鏡卡片上的版本 chips 一律照建立時間新→舊排列，點選版本只會加上「已選用」標記與切換預覽，**不會**把選中的檔案移到最前面，避免選完之後位置跳動。
 - `ignoredVideos`：不參與最終合併的 `shot_id`；取消忽略後原本選用的影片仍保留。
-- `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。
+- `flaggedShots`：被標記「有瑕疵、待重做」的 `shot_id`。**純註記**，不影響合併、生成與選用，只是讓分鏡卡片顯示紅框與「有瑕疵」標記，方便回頭重做。若同一個分鏡同時勾選「忽略合併」與「標記瑕疵」，卡片以**忽略合併的黃色**為準（黃框、黃色媒體外框與黃色標籤），不再顯示紅色外框。
 - `generation`：分鏡生成設定與參考圖模型。`width` / `height` 只接受 `608×352`、`736×416`、`864×480`、`960×544` 及其直式（`352×608`、`416×736`、`480×864`、`544×960`）；`turbo` 對應工具的 `--turbo` / `--no-turbo`；`refModel` 是參考圖生成用的 z-image turbo（zit）UNET 檔名（空字串代表沿用 `config.generation.refs.model`）。**新專案與未設定過的專案預設 `352×608`、使用 turbo**。設定只影響之後的生成，已生成的影片／參考圖不會重做。`config.generation.video` 的同名欄位保留作為後備，實際生成以這裡為準。
 - `links`：專案連結（A → B，1 對多），只記在**來源** A 的 metadata，例如 `{ "targetKey": "test_story9/story.json" }` 的陣列。每個 B 的 metadata 不會自動多出反向連結；沒有連結時為空陣列。舊版單一物件 `link` 仍可讀取，會自動轉成 `links`，但寫入一律使用 `links`。單一專案最多連結 20 個目標。
 - `youtube` / `tiktok`：各平台上傳設定的落檔位置；標題與簡介由 `name` / `description` 自動帶入，播放清單、隱私與互動選項仍可在面板調整。
@@ -408,6 +408,15 @@ UI 流程：
 - `duration` 必須是 `0-60` 的整數（UI 也照此驗證），`prompt` 可為空字串。
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
 - 對應 UI：每張參考圖／分鏡卡片標題右側的「編輯」，展開後可改 prompt（分鏡另有 duration）並儲存。
+
+### 調整分鏡順序（前移／後移）
+
+每張分鏡卡片標題右側有 `↑`／`↓` 按鈕，用來調整 `shots[]` 在劇本 JSON 中的順序（也就是最終合併與批次處理的順序）：
+
+- 呼叫 `moveShot(projectKey, shotId, direction)`，`direction` 只接受 `up`（前移一格）或 `down`（後移一格）。
+- 直接改寫**劇本 JSON**：只交換 `shots[]` 中的位置，分鏡內容、其他分鏡與頂層未知欄位（`meta` 等）原樣保留；寫回維持 2 空白縮排與結尾換行並清除解析快取。
+- 第一個分鏡再前移、最後一個分鏡再後移會回傳錯誤，不會改動檔案；UI 對應的按鈕會停用。
+- metadata（選用版本、忽略、瑕疵）以 `shot_id` 為鍵，調整順序不影響這些狀態。
 
 ### 編輯單一參考／分鏡的 Raw JSON
 
@@ -736,6 +745,15 @@ mutation {
   ) { success message targetId shots { id prompt duration } }
 }
 
+# 調整分鏡順序：前移（up）或後移（down）一格（直接寫回劇本 JSON 的 shots 陣列）
+mutation {
+  moveShot(
+    projectKey: "test_story5/story.json"
+    shotId: "shot_1_2"
+    direction: "up"
+  ) { success message targetId direction shots { id } }
+}
+
 # 以整份 raw JSON 覆蓋劇本（會先驗證格式，寫回統一 2 空白縮排）
 mutation UpdateRawJson($content: String!) {
   updateRawJson(projectKey: "test_story5/story.json", content: $content) {
@@ -992,6 +1010,7 @@ novel-to-video-editor/
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
 - 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
+- 額外提供 `moveShot` mutation（文件未定義）：把指定分鏡在 `shots[]` 中前移或後移一格（`direction: "up" | "down"`），直接改寫劇本 JSON；UI 分鏡卡片的 `↑`／`↓` 按鈕即使用此 API。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
 - 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。
 - 額外提供 `copyReferenceToProject`（文件未定義）：把單一 reference 元素 upsert 到目標專案並複製 `refs/<refId>/` 內全部檔案；UI 參考卡片的「複製到」下拉選單使用此 mutation。

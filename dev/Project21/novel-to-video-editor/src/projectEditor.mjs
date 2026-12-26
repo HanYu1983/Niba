@@ -250,6 +250,33 @@ export async function updateShot(project, shotId, { prompt, duration } = {}) {
   return { shotId, prompt: shot.prompt, duration: shot.duration };
 }
 
+/**
+ * 把某個 shot 在 shots[] 中的順序前移或後移一格（direction: up / down）。
+ *
+ * 只交換陣列中的位置，其他欄位、其他分鏡與頂層未知欄位原樣保留；
+ * 第一個分鏡再前移或最後一個分鏡再後移會丟出錯誤，不會改動檔案。
+ */
+export async function moveShot(project, shotId, direction) {
+  const dir = typeof direction === 'string' ? direction.trim().toLowerCase() : '';
+  if (dir !== 'up' && dir !== 'down') {
+    throw new Error(`direction 只能是 up 或 down，收到：${direction}`);
+  }
+
+  const raw = await readRaw(project);
+  const shots = requireArray(raw, 'shots', project);
+  const from = shots.findIndex((entry) => entry && entry.id === shotId);
+  if (from === -1) throw new Error(`劇本 ${project.key} 沒有 shot：${shotId}`);
+
+  const to = dir === 'up' ? from - 1 : from + 1;
+  if (to < 0) throw new Error(`分鏡 ${shotId} 已經在最前面，無法前移`);
+  if (to >= shots.length) throw new Error(`分鏡 ${shotId} 已經在最後面，無法後移`);
+
+  const [moved] = shots.splice(from, 1);
+  shots.splice(to, 0, moved);
+  await writeRaw(project, raw);
+  return { shotId, direction: dir, from, to };
+}
+
 /* ---------- 新增專案 / 專案連結同步 ---------- */
 
 const EMPTY_PROJECT = { references: [], shots: [] };

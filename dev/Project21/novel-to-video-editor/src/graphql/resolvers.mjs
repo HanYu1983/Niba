@@ -50,6 +50,7 @@ import {
   copyProjectJson,
   copyReferenceToProject as copyRefToProject,
   createEmptyProject,
+  moveShot as moveShotInFile,
   readItemRawJson,
   readRawJson,
   updateReference as writeReference,
@@ -610,6 +611,22 @@ export function createResolvers(config, videoJobs = null) {
           projectKey: project.key,
           targetId: shotId,
           message: `已更新 ${shotId} 的 ${parts.join('、') || '欄位'}`,
+          shots: refreshed.data.shots,
+          references: refreshed.data.references,
+        };
+      }),
+
+      moveShot: safe(async (_parent, { projectKey, shotId, direction }) => {
+        const project = await loadProject(config, projectKey);
+        const result = await moveShotInFile(project, shotId, direction);
+        const refreshed = await loadProject(config, projectKey);
+        const label = result.direction === 'up' ? '前移' : '後移';
+        return {
+          success: true,
+          projectKey: project.key,
+          targetId: shotId,
+          direction: result.direction,
+          message: `已將 ${shotId} ${label}（第 ${result.from + 1} → 第 ${result.to + 1} 個分鏡）`,
           shots: refreshed.data.shots,
           references: refreshed.data.references,
         };

@@ -470,6 +470,14 @@ const M_UPDATE_SHOT = `
   }
 `;
 
+const M_MOVE_SHOT = `
+  mutation MoveShot($projectKey: ID!, $shotId: ID!, $direction: String!) {
+    moveShot(projectKey: $projectKey, shotId: $shotId, direction: $direction) {
+      success projectKey targetId direction message
+    }
+  }
+`;
+
 const M_AUTO_SELECT = `
   mutation AutoSelectLatest($projectKey: ID!) {
     autoSelectLatest(projectKey: $projectKey) {
@@ -2275,8 +2283,9 @@ function renderRefCard(reference, asset, metadata) {
   `;
 }
 
-function renderShotCard(shot, asset, metadata, refAssetMap) {
-  const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`) || isBusy(`flag:${shot.id}`);
+function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0) {
+  const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`)
+    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`);
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
@@ -2339,6 +2348,12 @@ function renderShotCard(shot, asset, metadata, refAssetMap) {
           ${flagged ? '<span class="badge danger">有瑕疵</span>' : ''}
           ${editing ? '' : `
             <div class="card-title-actions">
+              <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="up" data-id="${esc(shot.id)}"
+                title="將這個分鏡往前移一格（改寫劇本 shots 順序）" aria-label="分鏡前移"
+                ${busy || index <= 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="down" data-id="${esc(shot.id)}"
+                title="將這個分鏡往後移一格（改寫劇本 shots 順序）" aria-label="分鏡後移"
+                ${busy || index >= total - 1 ? 'disabled' : ''}>↓</button>
               <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="shot" data-id="${esc(shot.id)}" title="編輯這個分鏡的原始 JSON">RAW</button>
               <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>
             </div>`}
@@ -2686,7 +2701,7 @@ function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy
   const { data } = project;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
   const shotBatchLabel = shotBatch && !shotBatch.finished ? `下載中 ${shotBatch.processed}/${shotBatch.total}` : '生成全部';
-  const shotCards = data.shots.map((shot) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap)).join('');
+  const shotCards = data.shots.map((shot, index) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap, index, data.shots.length)).join('');
   return `
     <section class="section">
       <div class="section-head">
@@ -2705,7 +2720,7 @@ function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy
           title="把 render_jobs.json 內所有分鏡標記為 ready 並清除 prompt_id，之後不再被背景下載或頁面載入偵測（不取消 ComfyUI 工作，也不刪除已下載影片）">
           ${isBusy('video:reset') ? '清除中…' : '清除待下載狀態'}
         </button>
-        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過</span>
+        <span class="hint">勾選「忽略合併」的分鏡會保留檔案，但不會進入最終影片，批次生成也會跳過；分鏡卡片的 ↑／↓ 可調整順序（會改寫劇本 shots 陣列）</span>
       </div>
       ${renderGenerationSettings(metadata)}
       <div class="card-grid">
@@ -3049,6 +3064,26 @@ async function toggleIgnore(shotId, ignored) {
   try {
     await gql(M_TOGGLE_IGNORE, { projectKey: state.project.key, shotId, ignored });
     showToast(ignored ? `已忽略分鏡：${shotId}` : `已恢復分鏡：${shotId}`, 'ok');
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
+async function moveShot(shotId, direction) {
+  if (!state.project) return;
+  const busyKey = `move:${shotId}`;
+  if (isBusy(busyKey)) return;
+  state.busy.add(busyKey);
+  renderProject();
+
+  try {
+    const data = await gql(M_MOVE_SHOT, { projectKey: state.project.key, shotId, direction });
+    const fallback = direction === 'up' ? `已將 ${shotId} 前移` : `已將 ${shotId} 後移`;
+    showToast(data?.moveShot?.message || fallback, 'ok');
     await refreshProject();
   } catch (error) {
     showToast(error.message, 'error');
@@ -4470,6 +4505,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'raw-save') saveRawJson();
   else if (action === 'raw-close') navigate({ tab: 'shots' });
   else if (action === 'open-item-raw') openItemRaw(button.dataset.kind, id);
+  else if (action === 'move-shot') moveShot(id, button.dataset.dir);
   else if (action === 'item-raw-close') closeItemRaw();
   else if (action === 'item-raw-reload') reloadItemRaw();
   else if (action === 'item-raw-save') saveItemRaw();
