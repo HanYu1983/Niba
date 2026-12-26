@@ -2,9 +2,12 @@
   "projectKey": "test_story12/第二章_週五.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-25T14:37:52.047Z",
+  "updatedAt": "2026-12-26T12:30:59.187Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "ch2_s03": "_ch2_s03_00004_.mp4",
+    "ch2_s05": "_ch2_s05_00006_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {

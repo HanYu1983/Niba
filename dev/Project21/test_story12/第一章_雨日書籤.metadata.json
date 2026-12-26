@@ -1,26 +1,29 @@
 {
   "projectKey": "test_story12/第一章_雨日書籤.json",
-  "name": "",
+  "name": "雨停之前 第一章 雨日書籤",
   "description": "",
-  "updatedAt": "2026-12-25T16:38:47.490Z",
+  "updatedAt": "2026-12-26T05:54:24.429Z",
   "selectedRefs": {
     "aud_f": "t2v_1798208549620_00001_.wav",
     "aud_m": "t2v_1798208551982_00001_.wav"
   },
-  "selectedVideos": {},
+  "selectedVideos": {
+    "ch1_s04": "_ch1_s04_00002_.mp4",
+    "ch1_s05": "_ch1_s05_00002_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "雨停之前 第一章 雨日書籤",
     "description": "",
-    "playlist": "",
+    "playlist": "單集",
     "privacy": "public"
   },
   "tiktok": {
