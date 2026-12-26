@@ -2,16 +2,14 @@
   "projectKey": "test_story12/第三至七章.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-26T14:27:16.433Z",
+  "updatedAt": "2026-12-26T16:56:49.709Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "ch6_s03": "_ch6_s03_00002_.mp4",
+    "ch7_s03": "_ch7_s03_00002_.mp4"
+  },
   "ignoredVideos": [],
-  "flaggedShots": [
-    "ch4_s03",
-    "ch4_s05",
-    "ch4_s07",
-    "ch4_s06"
-  ],
+  "flaggedShots": [],
   "generation": {
     "width": 352,
     "height": 608,
