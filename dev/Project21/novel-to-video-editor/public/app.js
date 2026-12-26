@@ -137,16 +137,33 @@ function parseRoute() {
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : DEFAULT_TAB;
   const viewParam = params.get('view');
   const view = viewParam === 'completed' ? 'completed' : viewParam === 'merge' ? 'merge' : 'project';
-  return { project, tab, view };
+  // 左側篩選（q）與排序（sort）也放在 hash，方便分享／重新整理時還原；
+  // 沒帶 sort 時回空字串，由呼叫端沿用 localStorage 的設定。
+  const q = params.get('q') || '';
+  const sortParam = params.get('sort');
+  const sort = SORT_ORDER.includes(sortParam) ? sortParam : '';
+  return { project, tab, view, q, sort };
 }
 
-function buildHash({ project = state.key || '', tab = state.tab || DEFAULT_TAB, view = state.view || 'project' } = {}) {
-  if (view === 'completed') return '#view=completed';
-  if (view === 'merge') return '#view=merge';
+function buildHash({
+  project = state.key || '',
+  tab = state.tab || DEFAULT_TAB,
+  view = state.view || 'project',
+  q = state.search || '',
+  sort = state.sort || 'name',
+} = {}) {
   const params = new URLSearchParams();
-  if (project) params.set('project', project);
-  const safeTab = TABS.includes(tab) ? tab : DEFAULT_TAB;
-  if (project || safeTab !== DEFAULT_TAB) params.set('tab', safeTab);
+  if (view === 'completed' || view === 'merge') {
+    params.set('view', view);
+  } else {
+    if (project) params.set('project', project);
+    const safeTab = TABS.includes(tab) ? tab : DEFAULT_TAB;
+    if (project || safeTab !== DEFAULT_TAB) params.set('tab', safeTab);
+  }
+  const keyword = String(q || '').trim();
+  if (keyword) params.set('q', keyword);
+  const safeSort = SORT_ORDER.includes(sort) ? sort : 'name';
+  if (safeSort !== 'name') params.set('sort', safeSort);
   const query = params.toString();
   return query ? `#${query}` : '';
 }
@@ -2918,7 +2935,7 @@ async function openProject(key, { syncRoute = true, force = false } = {}) {
     navigate({ project: key, tab: state.tab });
     // hashchange 會觸發實際載入；若 hash 沒變（同 key）則繼續往下載。
     const route = parseRoute();
-    if (route.project === key && location.hash === buildHash({ project: key, tab: state.tab })) {
+    if (route.project === key && location.hash === buildHash({ project: key, tab: state.tab, view: 'project' })) {
       // 可能是同 hash（不會觸發 hashchange），仍需載入。
     } else {
       return;
@@ -4594,6 +4611,8 @@ projectView.addEventListener('input', (event) => {
 
 searchInput.addEventListener('input', () => {
   state.search = searchInput.value;
+  // 同步到網址 hash（replaceState，不觸發 hashchange、不塞滿瀏覽器歷史）
+  syncHash({}, { replace: true });
   renderProjectList();
   if (state.view === 'merge') renderJsonMergeView();
 });
@@ -4621,6 +4640,7 @@ document.getElementById('sort-toggle').addEventListener('click', () => {
   const index = SORT_ORDER.indexOf(state.sort);
   state.sort = SORT_ORDER[(index + 1) % SORT_ORDER.length] || 'name';
   localStorage.setItem('nve.sort', state.sort);
+  syncHash({}, { replace: true });
   updateSortButton();
   renderProjectList();
   if (state.view === 'merge') renderJsonMergeView();
@@ -4659,6 +4679,15 @@ async function applyRoute({ initial = false } = {}) {
   const route = parseRoute();
   const nextTab = TABS.includes(route.tab) ? route.tab : DEFAULT_TAB;
   const nextKey = route.project || '';
+
+  // 左側篩選與排序以 hash 為準：有帶 q 就套用（沒帶代表清空）；有帶 sort 就套用並記回 localStorage。
+  state.search = route.q;
+  if (searchInput.value !== state.search) searchInput.value = state.search;
+  if (route.sort) {
+    state.sort = route.sort;
+    localStorage.setItem('nve.sort', state.sort);
+  }
+  updateSortButton();
 
   // app-metadata.json 管理頁：不需要專案，直接渲染清單。
   if (route.view === 'completed') {

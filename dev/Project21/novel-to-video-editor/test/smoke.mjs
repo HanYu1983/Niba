@@ -1679,6 +1679,21 @@ async function main() {
     );
     checks.push('專案名稱／排序與上傳標題自動代入');
 
+    // 15c. 左側篩選（q）與排序（sort）同步到網址 hash
+    const parseRouteBody = appJsText.match(/function parseRoute\(\) \{[\s\S]*?\n\}/);
+    const buildHashBody = appJsText.match(/function buildHash\([\s\S]*?\r?\n\}\r?\n\r?\nfunction syncHash/);
+    assert(parseRouteBody && parseRouteBody[0].includes("params.get('q')") && parseRouteBody[0].includes("params.get('sort')"),
+      'parseRoute 應讀取 hash 的 q 與 sort');
+    assert(buildHashBody && buildHashBody[0].includes("params.set('q'") && buildHashBody[0].includes("params.set('sort'"),
+      'buildHash 應把篩選 q 與排序 sort 寫進 hash');
+    assert(appJsText.includes('state.search = route.q') && appJsText.includes('state.sort = route.sort'),
+      'applyRoute 應把 hash 的 q／sort 套回左側篩選與排序');
+    assert(/searchInput\.addEventListener\('input',[\s\S]*?syncHash\(\{\}, \{ replace: true \}\)/.test(appJsText),
+      '輸入搜尋時應以 replaceState 同步 hash');
+    assert(/getElementById\('sort-toggle'\)\.addEventListener\('click',[\s\S]*?syncHash\(\{\}, \{ replace: true \}\)/.test(appJsText),
+      '切換排序時應以 replaceState 同步 hash');
+    checks.push('左側篩選／排序同步網址 hash');
+
     const graphiql = await fetch(`${base}/graphql`, { headers: { accept: 'text/html' } });
     assert(graphiql.status === 200 && (await graphiql.text()).includes('GraphiQL'), 'GraphiQL 應可讀取');
     checks.push('Web UI 與 GraphiQL');

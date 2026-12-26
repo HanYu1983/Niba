@@ -244,6 +244,7 @@ test_story9/
   - `Key`：按 `projectKey`
   - `建立時間`：依劇本 JSON 的建立時間新→舊（`birthtime`，檔案系統不支援時退回 `ctime`）
 - 「我的最愛」永遠排在前面，其餘再依所選模式排序。
+- **篩選與排序會同步到網址列的 hash**：搜尋字串是 `q`、排序模式是 `sort`（例如 `#project=story/story.json&tab=shots&q=abc&sort=key`）；`sort=name` 為預設值時省略、`q` 為空時省略。重新整理或分享網址時會還原同樣的篩選與排序（`sort` 也會寫回 `localStorage` 的 `nve.sort`）；在 `#view=merge`／`#view=completed` 頁面同樣會帶上這兩個參數。輸入搜尋或切換排序時以 `replaceState` 更新網址，不會新增瀏覽器歷史紀錄。
 
 ### 我的最愛（editor-state.json）
 
