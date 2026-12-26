@@ -943,6 +943,18 @@ function sortProjectList(items) {
   });
 }
 
+/** 左側專案列表與合併頁共用的篩選＋排序：套用搜尋字串（名稱／key）與目前排序模式。 */
+function visibleProjects() {
+  const query = state.search.trim().toLowerCase();
+  return sortProjectList(
+    (state.projects || []).filter((project) => {
+      if (!query) return true;
+      return String(project.key || '').toLowerCase().includes(query)
+        || String(project.name || '').toLowerCase().includes(query);
+    }),
+  );
+}
+
 function updateSortButton() {
   const button = document.getElementById('sort-toggle');
   if (!button) return;
@@ -1419,14 +1431,7 @@ function renderTikTokPanel() {
 /* ---------- Sidebar ---------- */
 
 function renderProjectList() {
-  const query = state.search.trim().toLowerCase();
-  const items = sortProjectList(
-    state.projects.filter((project) => {
-      if (!query) return true;
-      return String(project.key || '').toLowerCase().includes(query)
-        || String(project.name || '').toLowerCase().includes(query);
-    }),
-  );
+  const items = visibleProjects();
   const completedTotal = state.appMetadata?.completedProjects?.length || 0;
   updateSortButton();
 
@@ -1614,26 +1619,9 @@ function renderCompletedView() {
 
 /* ---------- 合併專案 JSON ---------- */
 
-/** 可選來源：左側進行中專案 + 已標記完成但檔案仍存在的專案。 */
+/** 可選來源：與左側專案列表相同（套用搜尋與排序；已完成專案不會出現）。 */
 function mergeSourceProjects() {
-  const active = state.projects || [];
-  const activeKeys = new Set(active.map((project) => project.key));
-  const completed = (state.appMetadata?.completedProjects || [])
-    .filter((entry) => entry.exists && !activeKeys.has(entry.key))
-    .map((entry) => ({
-      key: entry.key,
-      folderName: entry.folderName,
-      fileName: entry.fileName,
-      name: '',
-      displayName: entry.key,
-      refCount: entry.refCount ?? 0,
-      shotCount: entry.shotCount ?? 0,
-      completed: true,
-    }));
-  return [
-    ...active.map((project) => ({ ...project, completed: false })),
-    ...completed,
-  ];
+  return visibleProjects();
 }
 
 function resetJsonMergeState() {
@@ -1681,8 +1669,8 @@ function renderJsonMergeSelected(selectedProjects, busy) {
   `;
 }
 
-function renderJsonMergePickList(allProjects, selectedKeys, busy) {
-  if (!allProjects.length) return '<div class="empty-note">沒有可選的專案 JSON。</div>';
+function renderJsonMergePickList(allProjects, selectedKeys, busy, emptyText = '沒有可選的專案 JSON。') {
+  if (!allProjects.length) return `<div class="empty-note">${esc(emptyText)}</div>`;
   return `
     <div class="merge-pick-list">
       ${allProjects.map((project) => {
@@ -1698,7 +1686,6 @@ function renderJsonMergePickList(allProjects, selectedKeys, busy) {
                 ${label !== project.key ? `<span class="project-sub-key">${esc(project.key)}</span>` : ''}
                 <span>${project.refCount} 參考</span>
                 <span>${project.shotCount} 分鏡</span>
-                ${project.completed ? '<span class="status-tag warn">已完成</span>' : ''}
               </span>
             </span>
             <span class="merge-pick-state">${picked ? `第 ${order + 1} 順位` : '點選加入'}</span>
@@ -1710,8 +1697,13 @@ function renderJsonMergePickList(allProjects, selectedKeys, busy) {
 
 function renderJsonMergeSelect(merge) {
   const allProjects = mergeSourceProjects();
-  const byKey = new Map(allProjects.map((project) => [project.key, project]));
-  const selectedProjects = merge.selected.map((key) => byKey.get(key)).filter(Boolean);
+  // 已選清單不受搜尋篩選影響：即使搜尋隱藏了某個已選專案，它仍留在順序清單中。
+  const activeByKey = new Map((state.projects || []).map((project) => [project.key, project]));
+  const selectedProjects = merge.selected.map((key) => activeByKey.get(key)).filter(Boolean);
+  // 專案若已在別處被標記完成或刪除，就從已選清單移除，避免合併到不在列表中的專案。
+  if (selectedProjects.length !== merge.selected.length) {
+    merge.selected = selectedProjects.map((project) => project.key);
+  }
   const busy = merge.loading;
   return `
     <section class="section">
@@ -1734,9 +1726,14 @@ function renderJsonMergeSelect(merge) {
       <div class="section-head">
         <h3>可選專案</h3>
         <span class="count">${allProjects.length}</span>
-        <span class="hint">已完成但檔案仍在的專案也會列在這裡</span>
+        <span class="hint">與左側列表同步：套用左側搜尋與排序；已完成的專案不會出現</span>
       </div>
-      ${renderJsonMergePickList(allProjects, merge.selected, busy)}
+      ${renderJsonMergePickList(
+        allProjects,
+        merge.selected,
+        busy,
+        (state.projects || []).length ? '沒有符合搜尋的專案（與左側搜尋同步）。' : '沒有可選的專案 JSON。',
+      )}
     </section>
   `;
 }
@@ -4562,6 +4559,7 @@ projectView.addEventListener('input', (event) => {
 searchInput.addEventListener('input', () => {
   state.search = searchInput.value;
   renderProjectList();
+  if (state.view === 'merge') renderJsonMergeView();
 });
 
 document.getElementById('google-login').addEventListener('click', loginGoogle);
@@ -4589,6 +4587,7 @@ document.getElementById('sort-toggle').addEventListener('click', () => {
   localStorage.setItem('nve.sort', state.sort);
   updateSortButton();
   renderProjectList();
+  if (state.view === 'merge') renderJsonMergeView();
 });
 
 document.getElementById('create-project').addEventListener('click', createProject);

@@ -1211,6 +1211,10 @@ async function main() {
     assert(appSourceForMerge.includes('merge-json-next') && appSourceForMerge.includes('mergeProjectsPreview')
       && appSourceForMerge.includes('重名元素'),
     '前端應有合併 JSON 的精靈頁與重名版本選擇');
+    assert(appSourceForMerge.includes('function visibleProjects()')
+      && appSourceForMerge.includes('return visibleProjects();')
+      && appSourceForMerge.includes('沒有符合搜尋的專案'),
+    '合併頁可選專案清單應與左側列表共用 visibleProjects 的搜尋與排序');
     checks.push('mergeProjectsPreview / mergeProjects 合併專案 JSON 與複製 output');
 
     // 12f-2. 新增專案 + 專案連結（A → B）與同步提示詞
