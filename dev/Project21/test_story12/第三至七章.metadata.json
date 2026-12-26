@@ -2,18 +2,15 @@
   "projectKey": "test_story12/第三至七章.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-26T16:56:49.709Z",
+  "updatedAt": "2026-12-26T17:40:06.062Z",
   "selectedRefs": {},
-  "selectedVideos": {
-    "ch6_s03": "_ch6_s03_00002_.mp4",
-    "ch7_s03": "_ch7_s03_00002_.mp4"
-  },
+  "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": ""
   },
   "links": [],
