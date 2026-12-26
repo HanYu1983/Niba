@@ -487,6 +487,80 @@ export const typeDefs = /* GraphQL */ `
     message: String
   }
 
+  "合併 JSON 的來源專案摘要。"
+  type MergeProjectSource {
+    key: ID!
+    "使用者選擇的順序（1 起算，越前面優先權越高）。"
+    order: Int!
+    name: String!
+    displayName: String!
+    refCount: Int!
+    shotCount: Int!
+    "來源專案是否已有 output/<劇本檔名>/ 資料夾。"
+    outputExists: Boolean!
+  }
+
+  "同 id 元素在合併時的一個候選版本。"
+  type MergeConflictVersion {
+    projectKey: ID!
+    order: Int!
+    projectName: String!
+    "元素原始 JSON（2 空白縮排），保留未知欄位。"
+    rawJson: String!
+    "reference 才有：type。"
+    type: String
+    prompt: String!
+    "shot 才有：duration。"
+    duration: Int
+    "shot 才有：dialog。"
+    dialog: String
+    "shot 才有：ref_ids。"
+    refIds: [String!]
+  }
+
+  "合併時同 id 的元素（reference 或 shot）衝突。"
+  type MergeConflict {
+    id: ID!
+    "ref 或 shot。"
+    kind: String!
+    "預設版本來源（順序最前面的專案）。"
+    defaultProjectKey: ID!
+    versions: [MergeConflictVersion!]!
+  }
+
+  "合併預覽：扁平化後的數量與重名衝突清單。"
+  type MergePreview {
+    sources: [MergeProjectSource!]!
+    totalReferences: Int!
+    totalShots: Int!
+    conflicts: [MergeConflict!]!
+    warnings: [String!]!
+  }
+
+  "合併時對某個同 id 元素指定要採用的來源專案。"
+  input MergeConflictChoiceInput {
+    "ref 或 shot。"
+    kind: String!
+    id: ID!
+    "要採用哪個來源專案的版本（必須是該元素的候選版本之一）。"
+    projectKey: ID!
+  }
+
+  "合併多個專案 JSON 的結果。"
+  type MergeProjectsResult {
+    success: Boolean!
+    projectKey: ID!
+    message: String!
+    refCount: Int!
+    shotCount: Int!
+    conflictCount: Int!
+    copiedFiles: Int!
+    copiedBytes: Int!
+    "沒有 output 資料夾可複製的來源專案 key。"
+    missingOutputs: [ID!]!
+    warnings: [String!]!
+  }
+
   "設定或解除專案連結的結果。"
   type ProjectLinkResult {
     success: Boolean!
@@ -546,6 +620,12 @@ export const typeDefs = /* GraphQL */ `
 
     "查詢批次投稿後各分鏡的下載狀態；可供前端輪詢。"
     videoBatchStatus(projectKey: ID!): VideoBatchStatus!
+
+    """
+    預覽合併多個專案 JSON：依 projectKeys 順序扁平化合併 references / shots，
+    回傳扁平後數量與同 id 衝突清單（預設版本為順序最前面的專案）。不會寫入任何檔案。
+    """
+    mergeProjectsPreview(projectKeys: [ID!]!): MergePreview!
 
     "列出 ComfyUI 上的 z-image turbo（zit）模型，供參考圖生成選擇；只讀 /object_info，不送出工作。"
     refModels: RefModelList!
@@ -627,6 +707,19 @@ export const typeDefs = /* GraphQL */ `
     fileName 可省略 .json；已存在時回傳錯誤，不會覆蓋。
     """
     createProject(fileName: String!): CreateProjectResult!
+
+    """
+    合併多個專案 JSON 成新專案（不可覆蓋既有專案）：
+    references / shots 依 projectKeys 順序扁平合併，同 id 元素依 choices 選擇版本（預設最前面的專案）；
+    寫入 <targetFolder>/<fileName> 後，把各來源 output/<劇本檔名>/ 內對應的生成檔案
+    （refs/<refId>/、video/<shotId>/ 及其他輸出檔）複製到新專案 output 中。
+    """
+    mergeProjects(
+      projectKeys: [ID!]!
+      targetFolder: String!
+      fileName: String!
+      choices: [MergeConflictChoiceInput!]
+    ): MergeProjectsResult!
 
     "新增專案連結 A → B（1 對多；只寫入 A 的 metadata，B 不會自動連回）。"
     setProjectLink(projectKey: ID!, targetKey: ID!): ProjectLinkResult!

@@ -428,6 +428,28 @@ UI 流程：
 - 同時把來源 `output/<劇本檔名>/refs/<refId>/` 內**所有檔案（含子目錄，例如 audio 參考的 `video/`）**遞迴複製到目標的 `refs/<refId>/`；同名檔案覆蓋、目標其他既有版本保留。來源尚未生成檔案時只複製 JSON 元素，不建立空資料夾。
 - 不寫入目標的 metadata；目標若已選用同名檔案會直接沿用，否則由工具自動取最新。
 
+### 合併多個專案 JSON
+
+左側「合併專案 JSON」按鈕會開啟專用頁（`#view=merge`），用三步精靈把多個劇本 JSON 合成一份：
+
+1. **選擇來源與順序**：點選專案（含已標記完成但檔案仍存在的專案）加入清單，清單上的編號就是優先權（1 最前面）；可用 ↑／↓ 調整順序或移除。點「下一步」呼叫 `mergeProjectsPreview`，只讀不寫。
+2. **決定重名元素的版本與輸出位置**：預覽會把各專案的 `references`、`shots` 依選擇順序扁平合併，同 `id` 只保留第一次出現的位置（由最前面的專案決定位置），並列出所有同 `id` 的重名衝突。每個衝突可選一個來源版本，**預設為順序最前面的版本**，也可按「全部改用最優先版本」還原；版本卡片顯示專案順序、prompt、type／duration／台詞／ref_ids 與原始 JSON。此頁同時填寫新專案的資料夾與檔名。
+3. **確認合併**：呼叫 `mergeProjects`，建立新專案 JSON（**不可覆蓋既有專案**，已存在會報錯）並複製生成檔案。
+
+合併規則：
+
+- `references`／`shots` 依專案順序扁平合併；同 `id` 只留一筆，位置固定在第一次出現的位置（即使選了後面專案的版本，位置也不變）。
+- 元素整筆沿用原始 JSON（保留 `custom` 等未知欄位）；頂層其他欄位（例如 `meta`）沿用順序最前面的專案。
+- 寫入前用 `normalizeProjectData` 驗證整份合併結果，失敗不建立檔案。
+- 複製檔案到新專案的 `output/<新檔名>/`：
+  - 每個合併後採用的 reference → 只從「被選用版本」的來源複製 `refs/<refId>/`（含子目錄）。
+  - 每個合併後採用的 shot → 只從「被選用版本」的來源複製 `video/<shotId>/`。
+  - 其他輸出檔（例如 `final_*.mp4`、字幕）一併複製，同名時以順序較前面的專案為準。
+  - `render_jobs.json`、`download_report.json`、`.refs_stage_*` 屬於背景下載狀態／暫存，不複製；`refs/refs_report.json` 也不複製。
+  - 複製時保留檔案原 mtime，讓編輯器「自動取最新版本」的順序和來源一致。
+  - 來源沒有 `output` 資料夾時仍會合併 JSON，結果的 `missingOutputs` 會列出該來源。
+- 不複製來源的 metadata（名稱、選用版本、忽略／瑕疵、專案連結等）；新專案從乾淨的 metadata 開始，合併後可再自行選用版本。
+
 ### 批次生成全部參考圖／分鏡
 
 UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部」按鈕：
@@ -740,6 +762,31 @@ mutation {
   ) { success targetKey refId action copiedFiles copiedBytes folderExists refCount shotCount warnings message }
 }
 
+# 預覽合併多個專案 JSON（順序即優先權；只讀不寫）
+query {
+  mergeProjectsPreview(projectKeys: ["test_story10/ch1.json", "test_story10/ch2.json"]) {
+    totalReferences totalShots warnings
+    sources { key order name displayName refCount shotCount outputExists }
+    conflicts {
+      id kind defaultProjectKey
+      versions { projectKey order projectName rawJson type prompt duration dialog refIds }
+    }
+  }
+}
+
+# 合併成新專案（choices 省略時全部採用最優先版本）
+mutation {
+  mergeProjects(
+    projectKeys: ["test_story10/ch1.json", "test_story10/ch2.json"]
+    targetFolder: "test_story10"
+    fileName: "merged.json"
+    choices: [{ kind: "ref", id: "ref_shared", projectKey: "test_story10/ch2.json" }]
+  ) {
+    success projectKey message refCount shotCount conflictCount
+    copiedFiles copiedBytes missingOutputs warnings
+  }
+}
+
 # 切換影片版本
 mutation {
   selectShotVideo(
@@ -901,6 +948,7 @@ novel-to-video-editor/
 │   ├── scanner.mjs               # 掃描／驗證劇本 JSON（含解析快取）
 │   ├── metadataService.mjs       # metadata.json 讀寫、名稱／簡介、選用、忽略、R2V 參考圖解析
 │   ├── projectEditor.mjs         # 就地改寫劇本 JSON 的 prompt / duration / raw
+│   ├── projectMerger.mjs         # 合併多個專案 JSON：扁平合併、重名版本選擇、複製 output 檔案
 │   ├── editorState.mjs           # editor-state.json 讀寫（我的最愛）
 │   ├── appMetadata.mjs           # app-metadata.json 讀寫（已完成專案）
 │   ├── googleAuth.mjs            # Google OAuth URL、token 讀寫與效期檢查
@@ -947,6 +995,7 @@ novel-to-video-editor/
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
 - 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。
 - 額外提供 `copyReferenceToProject`（文件未定義）：把單一 reference 元素 upsert 到目標專案並複製 `refs/<refId>/` 內全部檔案；UI 參考卡片的「複製到」下拉選單使用此 mutation。
+- 額外提供 `mergeProjectsPreview` query 與 `mergeProjects` mutation（文件未定義）：依順序扁平合併多個專案 JSON、處理同 id 重名版本選擇，建立新專案並複製各來源 output 內對應的生成檔案；UI 左側「合併專案 JSON」頁使用這兩個 API。
 - 額外提供 `resetVideoJobs` mutation（文件未定義）：把 `render_jobs.json` 內所有分鏡標記為 `ready`、清除 `prompt_id`，並移除 `download_report.json` 對應紀錄，讓過期／不再關心的投稿不再被背景下載與頁面載入偵測；UI 分鏡區塊的「清除待下載狀態」按鈕使用此 mutation。
 - 「生成全部參考圖」走 `generateAllRefs` + 工具原生批次（一次呼叫、不帶 `--id`）；「生成全部分鏡」與真實模式下的單張「生成影片」都走 `submitVideoBatch` + 背景下載 + `videoBatchStatus` 輪詢，不綁長時間 HTTP。兩者都不寫 metadata。
 - 卡片內的參考圖與影片都用 `object-fit: contain` 完整顯示（不裁切），容器以 grid `minmax(0, 1fr)` 軌道 + `place-content: center` 定位。

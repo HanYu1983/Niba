@@ -73,6 +73,19 @@ const state = {
   raw: null,
   /** 單一參考／分鏡的 raw JSON 彈窗：null = 關閉；開啟時 { kind, id, content, byteSize, updatedAt, preview, dirty, error, saving, loading } */
   itemRaw: null,
+  /** 合併專案 JSON 頁（view === 'merge'）：選擇來源順序 → 決定重名版本與目標 → 結果。 */
+  jsonMerge: {
+    step: 'select',
+    selected: [],
+    preview: null,
+    choices: {},
+    targetFolder: '',
+    fileName: '',
+    loading: false,
+    submitting: false,
+    error: null,
+    result: null,
+  },
   /** Google / YouTube 登入狀態（由 /auth/google/status 提供）。 */
   google: { authenticated: false, expired: false, expiresAt: null },
   /** 合併成果物：{ videos: [], subtitles: [] } */
@@ -106,6 +119,7 @@ const state = {
 
 const projectView = document.getElementById('project-view');
 const completedView = document.getElementById('completed-view');
+const mergeView = document.getElementById('merge-view');
 const projectList = document.getElementById('project-list');
 const emptyView = document.getElementById('empty');
 const searchInput = document.getElementById('search');
@@ -121,12 +135,14 @@ function parseRoute() {
   const params = new URLSearchParams(raw);
   const project = params.get('project') || '';
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : DEFAULT_TAB;
-  const view = params.get('view') === 'completed' ? 'completed' : 'project';
+  const viewParam = params.get('view');
+  const view = viewParam === 'completed' ? 'completed' : viewParam === 'merge' ? 'merge' : 'project';
   return { project, tab, view };
 }
 
 function buildHash({ project = state.key || '', tab = state.tab || DEFAULT_TAB, view = state.view || 'project' } = {}) {
   if (view === 'completed') return '#view=completed';
+  if (view === 'merge') return '#view=merge';
   const params = new URLSearchParams();
   if (project) params.set('project', project);
   const safeTab = TABS.includes(tab) ? tab : DEFAULT_TAB;
@@ -195,6 +211,27 @@ const Q_APP_METADATA = `
     appMetadata {
       path
       completedProjects { key folderName fileName exists refCount shotCount }
+    }
+  }
+`;
+
+const Q_MERGE_PREVIEW = `
+  query MergeProjectsPreview($projectKeys: [ID!]!) {
+    mergeProjectsPreview(projectKeys: $projectKeys) {
+      totalReferences totalShots warnings
+      sources { key order name displayName refCount shotCount outputExists }
+      conflicts {
+        id kind defaultProjectKey
+        versions { projectKey order projectName rawJson type prompt duration dialog refIds }
+      }
+    }
+  }
+`;
+
+const M_MERGE_PROJECTS = `
+  mutation MergeProjects($projectKeys: [ID!]!, $targetFolder: String!, $fileName: String!, $choices: [MergeConflictChoiceInput!]) {
+    mergeProjects(projectKeys: $projectKeys, targetFolder: $targetFolder, fileName: $fileName, choices: $choices) {
+      success projectKey message refCount shotCount conflictCount copiedFiles copiedBytes missingOutputs warnings
     }
   }
 `;
@@ -1470,6 +1507,12 @@ async function completeProject(key) {
       renderCompletedView();
       return;
     }
+    if (state.view === 'merge') {
+      state.jsonMerge.selected = state.jsonMerge.selected.filter((item) => item !== key);
+      state.jsonMerge.preview = null;
+      renderJsonMergeView();
+      return;
+    }
     if (state.key !== key) {
       renderProjectList();
       return;
@@ -1512,6 +1555,7 @@ function renderCompletedView() {
   state.view = 'completed';
   emptyView.classList.add('hidden');
   projectView.classList.add('hidden');
+  mergeView.classList.add('hidden');
   completedView.classList.remove('hidden');
 
   const entries = state.appMetadata?.completedProjects || [];
@@ -1568,6 +1612,471 @@ function renderCompletedView() {
   `;
 }
 
+/* ---------- 合併專案 JSON ---------- */
+
+/** 可選來源：左側進行中專案 + 已標記完成但檔案仍存在的專案。 */
+function mergeSourceProjects() {
+  const active = state.projects || [];
+  const activeKeys = new Set(active.map((project) => project.key));
+  const completed = (state.appMetadata?.completedProjects || [])
+    .filter((entry) => entry.exists && !activeKeys.has(entry.key))
+    .map((entry) => ({
+      key: entry.key,
+      folderName: entry.folderName,
+      fileName: entry.fileName,
+      name: '',
+      displayName: entry.key,
+      refCount: entry.refCount ?? 0,
+      shotCount: entry.shotCount ?? 0,
+      completed: true,
+    }));
+  return [
+    ...active.map((project) => ({ ...project, completed: false })),
+    ...completed,
+  ];
+}
+
+function resetJsonMergeState() {
+  Object.assign(state.jsonMerge, {
+    step: 'select',
+    selected: [],
+    preview: null,
+    choices: {},
+    targetFolder: state.health?.newProjectDir || '',
+    fileName: '',
+    loading: false,
+    submitting: false,
+    error: null,
+    result: null,
+  });
+}
+
+function renderJsonMergeSelected(selectedProjects, busy) {
+  if (!selectedProjects.length) {
+    return '<div class="empty-note">尚未選擇專案。從下方清單點選，點選順序就是編號（1 最前面）。</div>';
+  }
+  return `
+    <div class="merge-selected-list">
+      ${selectedProjects.map((project, index) => {
+        const label = project.displayName || project.name || project.key;
+        return `
+          <div class="merge-selected-row">
+            <span class="merge-order-badge" title="合併優先權">${index + 1}</span>
+            <span class="merge-selected-main">
+              <span class="project-key">${esc(label)}</span>
+              <span class="project-sub">
+                ${label !== project.key ? `<span class="project-sub-key">${esc(project.key)}</span>` : ''}
+                <span>${project.refCount} 參考</span>
+                <span>${project.shotCount} 分鏡</span>
+              </span>
+            </span>
+            <span class="merge-selected-actions">
+              <button type="button" class="btn ghost mini" data-action="merge-json-up" data-key="${esc(project.key)}" ${index === 0 || busy ? 'disabled' : ''} title="往前移（提高優先權）">↑</button>
+              <button type="button" class="btn ghost mini" data-action="merge-json-down" data-key="${esc(project.key)}" ${index === selectedProjects.length - 1 || busy ? 'disabled' : ''} title="往後移（降低優先權）">↓</button>
+              <button type="button" class="btn ghost mini danger" data-action="merge-json-remove" data-key="${esc(project.key)}" ${busy ? 'disabled' : ''}>移除</button>
+            </span>
+          </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderJsonMergePickList(allProjects, selectedKeys, busy) {
+  if (!allProjects.length) return '<div class="empty-note">沒有可選的專案 JSON。</div>';
+  return `
+    <div class="merge-pick-list">
+      ${allProjects.map((project) => {
+        const order = selectedKeys.indexOf(project.key);
+        const picked = order !== -1;
+        const label = project.displayName || project.name || project.key;
+        return `
+          <button type="button" class="merge-pick-row ${picked ? 'picked' : ''}" data-action="merge-json-toggle" data-key="${esc(project.key)}" ${busy ? 'disabled' : ''}>
+            <span class="merge-order-badge ${picked ? '' : 'empty'}">${picked ? order + 1 : '＋'}</span>
+            <span class="merge-selected-main">
+              <span class="project-key">${esc(label)}</span>
+              <span class="project-sub">
+                ${label !== project.key ? `<span class="project-sub-key">${esc(project.key)}</span>` : ''}
+                <span>${project.refCount} 參考</span>
+                <span>${project.shotCount} 分鏡</span>
+                ${project.completed ? '<span class="status-tag warn">已完成</span>' : ''}
+              </span>
+            </span>
+            <span class="merge-pick-state">${picked ? `第 ${order + 1} 順位` : '點選加入'}</span>
+          </button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderJsonMergeSelect(merge) {
+  const allProjects = mergeSourceProjects();
+  const byKey = new Map(allProjects.map((project) => [project.key, project]));
+  const selectedProjects = merge.selected.map((key) => byKey.get(key)).filter(Boolean);
+  const busy = merge.loading;
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h3>1. 選擇要合併的專案 JSON 與順序</h3>
+        <span class="count">${selectedProjects.length}</span>
+        <span class="hint">點選順序就是編號：編號越前面，它的 references / shots 在扁平合併後越前面，重名元素也預設採用它的版本</span>
+      </div>
+      ${renderJsonMergeSelected(selectedProjects, busy)}
+      <div class="merge-next-row">
+        <button type="button" class="btn primary" data-action="merge-json-next" ${selectedProjects.length < 2 || busy ? 'disabled' : ''}>
+          ${busy ? '檢查合併中…' : '下一步：檢查重名元素'}
+        </button>
+        <button type="button" class="btn ghost" data-action="merge-json-clear" ${!selectedProjects.length || busy ? 'disabled' : ''}>清空選擇</button>
+        ${selectedProjects.length < 2 ? '<span class="hint">至少選擇 2 個專案</span>' : ''}
+      </div>
+      ${merge.error ? `<div class="upload-result bad">${esc(merge.error)}</div>` : ''}
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h3>可選專案</h3>
+        <span class="count">${allProjects.length}</span>
+        <span class="hint">已完成但檔案仍在的專案也會列在這裡</span>
+      </div>
+      ${renderJsonMergePickList(allProjects, merge.selected, busy)}
+    </section>
+  `;
+}
+
+function renderMergeConflictCard(conflict, choices, busy) {
+  const choiceKey = `${conflict.kind}:${conflict.id}`;
+  const selectedKey = choices[choiceKey] || conflict.defaultProjectKey;
+  const kindLabel = conflict.kind === 'ref' ? '參考' : '分鏡';
+  const versions = conflict.versions.map((version) => {
+    const checked = version.projectKey === selectedKey;
+    const meta = conflict.kind === 'ref'
+      ? `<span class="status-tag">${esc(version.type || 'character_with_env')}</span>`
+      : `<span class="status-tag">${version.duration ?? 0} 秒</span>`
+        + (version.refIds?.length ? `<span class="hint">refs：${esc(version.refIds.join(', '))}</span>` : '');
+    return `
+      <label class="merge-version-option ${checked ? 'selected' : ''}">
+        <input type="radio" name="merge-choice-${esc(choiceKey)}" data-role="merge-choice"
+          data-kind="${esc(conflict.kind)}" data-id="${esc(conflict.id)}"
+          value="${esc(version.projectKey)}" ${checked ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+        <span class="merge-version-body">
+          <span class="merge-version-head">
+            <span class="merge-order-badge small">${version.order}</span>
+            <span class="project-key">${esc(version.projectName)}</span>
+            <span class="project-sub-key">${esc(version.projectKey)}</span>
+            ${version.order === 1 ? '<span class="status-tag ok">最優先（預設）</span>' : ''}
+            ${meta}
+          </span>
+          <span class="merge-version-prompt">${esc(version.prompt)}</span>
+          ${conflict.kind === 'shot' && version.dialog ? `<span class="merge-version-dialog">台詞：${esc(version.dialog)}</span>` : ''}
+        </span>
+      </label>`;
+  }).join('');
+  return `
+    <article class="merge-conflict-card">
+      <div class="merge-conflict-head">
+        <span class="badge">${kindLabel}</span>
+        <b class="project-key">${esc(conflict.id)}</b>
+        <span class="hint">${conflict.versions.length} 個版本，選 1 個</span>
+      </div>
+      <div class="merge-version-list">${versions}</div>
+    </article>
+  `;
+}
+
+function renderJsonMergeResolve(merge) {
+  const preview = merge.preview;
+  const busy = merge.submitting;
+  const conflicts = preview?.conflicts || [];
+  const refConflicts = conflicts.filter((conflict) => conflict.kind === 'ref');
+  const shotConflicts = conflicts.filter((conflict) => conflict.kind === 'shot');
+  const sources = preview?.sources || [];
+  const folders = [...new Set([
+    ...(state.projects || []).map((project) => project.folderName),
+    state.health?.newProjectDir,
+  ].filter(Boolean))];
+  const folder = merge.targetFolder || state.health?.newProjectDir || 'default_story';
+  const rawFile = (merge.fileName || '').trim();
+  const fileName = /\.json$/i.test(rawFile) ? rawFile : `${rawFile || '…'}.json`;
+  const customized = conflicts.filter((conflict) => {
+    const picked = merge.choices[`${conflict.kind}:${conflict.id}`];
+    return picked && picked !== conflict.defaultProjectKey;
+  }).length;
+
+  const conflictSection = conflicts.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h3>2. 決定重名元素的版本</h3>
+          <span class="count">${conflicts.length}</span>
+          <button type="button" class="btn ghost mini" data-action="merge-json-default-choices" ${customized === 0 || busy ? 'disabled' : ''}>全部改用最優先版本</button>
+          <span class="hint">預設為順序最前面的版本；已自訂 ${customized} 個</span>
+        </div>
+        ${refConflicts.length ? `
+          <h4 class="merge-conflict-group">參考（${refConflicts.length}）</h4>
+          <div class="merge-conflict-list">${refConflicts.map((conflict) => renderMergeConflictCard(conflict, merge.choices, busy)).join('')}</div>
+        ` : ''}
+        ${shotConflicts.length ? `
+          <h4 class="merge-conflict-group">分鏡（${shotConflicts.length}）</h4>
+          <div class="merge-conflict-list">${shotConflicts.map((conflict) => renderMergeConflictCard(conflict, merge.choices, busy)).join('')}</div>
+        ` : ''}
+      </section>`
+    : `
+      <section class="section">
+        <div class="section-head">
+          <h3>2. 重名元素</h3>
+          <span class="hint">沒有重名的 id，所有元素直接依順序扁平合併</span>
+        </div>
+        <div class="empty-note">沒有重名元素，可直接確認合併。</div>
+      </section>`;
+
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h3>合併摘要</h3>
+        <span class="hint">${sources.map((source) => `#${source.order} ${source.displayName}`).join(' → ')}</span>
+      </div>
+      <div class="merge-summary-grid">
+        <div class="merge-summary-card"><b>${preview?.totalReferences ?? 0}</b><span>合併後參考</span></div>
+        <div class="merge-summary-card"><b>${preview?.totalShots ?? 0}</b><span>合併後分鏡</span></div>
+        <div class="merge-summary-card"><b>${conflicts.length}</b><span>重名元素</span></div>
+        <div class="merge-summary-card"><b>${sources.filter((source) => source.outputExists).length}/${sources.length}</b><span>來源有 output</span></div>
+      </div>
+      ${preview?.warnings?.length ? `<div class="upload-result bad">資料提醒：${esc(preview.warnings.join('；'))}</div>` : ''}
+    </section>
+    ${conflictSection}
+    <section class="section">
+      <div class="section-head">
+        <h3>3. 合併後專案位置</h3>
+        <span class="hint">建立新專案 JSON（不覆蓋既有專案），並把各來源 output 內對應的生成檔案複製到新專案 output</span>
+      </div>
+      <div class="merge-target-grid">
+        <label class="edit-field"><span>資料夾（rootDir 底下第一層）</span>
+          <input type="text" data-role="merge-target-folder" list="merge-folder-options" value="${esc(folder)}" placeholder="例如 default_story" ${busy ? 'disabled' : ''}>
+          <datalist id="merge-folder-options">${folders.map((name) => `<option value="${esc(name)}"></option>`).join('')}</datalist>
+        </label>
+        <label class="edit-field"><span>檔名（可省略 .json）</span>
+          <input type="text" data-role="merge-target-file" value="${esc(merge.fileName || '')}" placeholder="例如 merged_story" ${busy ? 'disabled' : ''}>
+        </label>
+      </div>
+      <p class="merge-target-preview">合併後 key：<code data-role="merge-target-preview">${esc(`${folder}/${fileName}`)}</code></p>
+      <p class="hint merge-copy-note">會複製：每個採用的 reference 的 <code>refs/&lt;refId&gt;/</code>、每個採用的 shot 的 <code>video/&lt;shotId&gt;/</code>，以及其他輸出檔（例如 final_*.mp4、字幕）；<code>render_jobs.json</code>、<code>download_report.json</code> 不複製。頂層其他欄位沿用 #1 專案。</p>
+      ${merge.error ? `<div class="upload-result bad">${esc(merge.error)}</div>` : ''}
+      <div class="merge-next-row">
+        <button type="button" class="btn primary" data-action="merge-json-submit" ${busy || !rawFile || !folder.trim() ? 'disabled' : ''}>${busy ? '合併中…' : '確認合併'}</button>
+        <button type="button" class="btn ghost" data-action="merge-json-back" ${busy ? 'disabled' : ''}>上一步</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderJsonMergeDone(merge) {
+  const result = merge.result;
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h3>合併完成</h3>
+      </div>
+      <div class="upload-result ok">${esc(result.message)}</div>
+      <div class="merge-summary-grid">
+        <div class="merge-summary-card"><b>${result.refCount}</b><span>參考</span></div>
+        <div class="merge-summary-card"><b>${result.shotCount}</b><span>分鏡</span></div>
+        <div class="merge-summary-card"><b>${result.conflictCount}</b><span>重名元素</span></div>
+        <div class="merge-summary-card"><b>${result.copiedFiles}</b><span>複製檔案（${esc(formatSize(result.copiedBytes))}）</span></div>
+      </div>
+      ${result.missingOutputs?.length ? `<div class="upload-result bad">以下來源沒有 output 資料夾，未複製檔案：${esc(result.missingOutputs.join('、'))}</div>` : ''}
+      ${result.warnings?.length ? `<div class="upload-result bad">資料提醒：${esc(result.warnings.join('；'))}</div>` : ''}
+      <p class="merge-target-preview">新專案：<code>${esc(result.projectKey)}</code></p>
+      <div class="merge-next-row">
+        <button type="button" class="btn primary" data-action="merge-json-open" data-key="${esc(result.projectKey)}">開啟新專案</button>
+        <button type="button" class="btn ghost" data-action="merge-json-reset">再合併一次</button>
+        <button type="button" class="btn ghost" data-action="merge-json-close">回專案</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderJsonMergeView() {
+  state.view = 'merge';
+  emptyView.classList.add('hidden');
+  projectView.classList.add('hidden');
+  completedView.classList.add('hidden');
+  mergeView.classList.remove('hidden');
+
+  const merge = state.jsonMerge;
+  const stepIndex = merge.step === 'resolve' ? 2 : merge.step === 'done' ? 3 : 1;
+  const steps = ['選擇專案順序', '重名版本與輸出位置', '完成'];
+  const stepsHtml = `
+    <ol class="merge-steps">
+      ${steps.map((label, index) => {
+        const cls = index + 1 === stepIndex ? 'active' : index + 1 < stepIndex ? 'done' : '';
+        return `<li class="${cls}"><span>${index + 1}</span>${esc(label)}</li>`;
+      }).join('')}
+    </ol>`;
+
+  let body;
+  if (merge.step === 'resolve' && merge.preview) body = renderJsonMergeResolve(merge);
+  else if (merge.step === 'done' && merge.result) body = renderJsonMergeDone(merge);
+  else body = renderJsonMergeSelect(merge);
+
+  mergeView.innerHTML = `
+    <header class="project-header">
+      <div>
+        <div class="crumb">專案 JSON 合併</div>
+        <h2>合併多個專案 JSON</h2>
+        <div class="meta-row">
+          <span class="pill">已選 ${merge.selected.length} 個來源</span>
+          ${merge.preview ? `<span class="pill">${merge.preview.totalReferences} 參考 / ${merge.preview.totalShots} 分鏡</span>` : ''}
+          <span class="pill">${merge.step === 'done' ? '完成' : merge.step === 'resolve' ? '待確認' : '選擇來源'}</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn ghost" data-action="merge-json-reload" ${merge.loading || merge.submitting ? 'disabled' : ''}>重新掃描</button>
+        <button type="button" class="btn ghost" data-action="merge-json-close">回專案</button>
+      </div>
+    </header>
+    ${stepsHtml}
+    ${body}
+  `;
+}
+
+function jsonMergeToggle(key) {
+  const merge = state.jsonMerge;
+  const index = merge.selected.indexOf(key);
+  if (index === -1) merge.selected.push(key);
+  else merge.selected.splice(index, 1);
+  merge.preview = null;
+  merge.error = null;
+  renderJsonMergeView();
+}
+
+function jsonMergeMove(key, delta) {
+  const merge = state.jsonMerge;
+  const index = merge.selected.indexOf(key);
+  const next = index + delta;
+  if (index === -1 || next < 0 || next >= merge.selected.length) return;
+  [merge.selected[index], merge.selected[next]] = [merge.selected[next], merge.selected[index]];
+  merge.preview = null;
+  merge.error = null;
+  renderJsonMergeView();
+}
+
+async function jsonMergeNext() {
+  const merge = state.jsonMerge;
+  if (merge.loading) return;
+  if (merge.selected.length < 2) {
+    showToast('請至少選擇 2 個專案 JSON', 'error');
+    return;
+  }
+  merge.loading = true;
+  merge.error = null;
+  renderJsonMergeView();
+  try {
+    const data = await gql(Q_MERGE_PREVIEW, { projectKeys: merge.selected });
+    const preview = data?.mergeProjectsPreview;
+    if (!preview) throw new Error('預覽沒有回傳結果');
+    merge.preview = preview;
+    merge.choices = {};
+    for (const conflict of preview.conflicts || []) {
+      merge.choices[`${conflict.kind}:${conflict.id}`] = conflict.defaultProjectKey;
+    }
+    merge.targetFolder = merge.targetFolder || state.health?.newProjectDir || 'default_story';
+    if (!merge.fileName) {
+      const now = new Date();
+      const pad = (value) => String(value).padStart(2, '0');
+      merge.fileName = `merged_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+    }
+    merge.step = 'resolve';
+  } catch (error) {
+    merge.error = error.message || String(error);
+    showToast(merge.error, 'error');
+  } finally {
+    merge.loading = false;
+    renderJsonMergeView();
+  }
+}
+
+async function jsonMergeSubmit() {
+  const merge = state.jsonMerge;
+  if (merge.submitting) return;
+  const folder = (merge.targetFolder || '').trim();
+  const file = (merge.fileName || '').trim();
+  if (!folder) {
+    showToast('請輸入資料夾名稱', 'error');
+    return;
+  }
+  if (!file) {
+    showToast('請輸入檔名', 'error');
+    return;
+  }
+  const conflicts = merge.preview?.conflicts || [];
+  const choices = conflicts.map((conflict) => ({
+    kind: conflict.kind,
+    id: conflict.id,
+    projectKey: merge.choices[`${conflict.kind}:${conflict.id}`] || conflict.defaultProjectKey,
+  }));
+  const customized = choices.filter((choice, index) => choice.projectKey !== conflicts[index].defaultProjectKey).length;
+  const targetKey = `${folder}/${/\.json$/i.test(file) ? file : `${file}.json`}`;
+  const confirmed = window.confirm(
+    `要把 ${merge.selected.length} 個專案 JSON 合併成新專案嗎？\n\n`
+    + `輸出位置：${targetKey}\n`
+    + `合併後：${merge.preview?.totalReferences ?? 0} 個參考、${merge.preview?.totalShots ?? 0} 個分鏡\n`
+    + `重名元素：${conflicts.length} 個${customized ? `（其中 ${customized} 個改用非預設版本）` : '（全部採用最優先版本）'}\n\n`
+    + '會建立新劇本 JSON，並把各來源 output 內對應的生成檔案複製到新專案的 output；不會覆蓋既有專案。',
+  );
+  if (!confirmed) return;
+
+  merge.submitting = true;
+  merge.error = null;
+  renderJsonMergeView();
+  try {
+    const data = await gql(M_MERGE_PROJECTS, {
+      projectKeys: merge.selected,
+      targetFolder: folder,
+      fileName: file,
+      choices,
+    });
+    const result = data?.mergeProjects;
+    if (!result) throw new Error('合併沒有回傳結果');
+    merge.result = result;
+    merge.step = 'done';
+    showToast(result.message || '合併完成', 'ok');
+    await loadProjects();
+  } catch (error) {
+    merge.error = error.message || String(error);
+    showToast(merge.error, 'error');
+  } finally {
+    merge.submitting = false;
+    renderJsonMergeView();
+  }
+}
+
+async function jsonMergeReload() {
+  const merge = state.jsonMerge;
+  if (merge.loading) return;
+  merge.loading = true;
+  renderJsonMergeView();
+  try {
+    await Promise.all([loadProjects(), loadAppMetadata()]);
+  } catch (error) {
+    showToast(error.message || String(error), 'error');
+  } finally {
+    merge.loading = false;
+    renderJsonMergeView();
+  }
+}
+
+function closeJsonMergeView() {
+  const next = state.key && state.projects.some((project) => project.key === state.key)
+    ? state.key
+    : state.projects[0]?.key;
+  if (next) {
+    navigate({ project: next, tab: state.tab, view: 'project' });
+  } else {
+    navigate({ view: 'project' }, { replace: true });
+    state.view = 'project';
+    renderProjectList();
+    renderEmptyState('選擇一個專案', '目前沒有進行中的專案；可從左側選擇或建立新專案。');
+  }
+}
+
 async function loadProjects() {
   try {
     const data = await gql(Q_PROJECTS);
@@ -1602,6 +2111,7 @@ function renderEmptyState(title, message) {
   emptyView.classList.remove('hidden');
   projectView.classList.add('hidden');
   completedView.classList.add('hidden');
+  mergeView.classList.add('hidden');
   emptyView.innerHTML = `
     <div class="empty-art">◫</div>
     <h2>${esc(title)}</h2>
@@ -2307,7 +2817,7 @@ function renderJsonTab() {
 }
 
 function renderProject() {
-  if (state.view === 'completed') return;
+  if (state.view === 'completed' || state.view === 'merge') return;
   if (!state.project) {
     renderEmptyState('選擇一個專案', '左側會列出 rootDir 第一層子資料夾中，符合 references / shots 格式的劇本 JSON。');
     return;
@@ -2315,6 +2825,7 @@ function renderProject() {
 
   emptyView.classList.add('hidden');
   completedView.classList.add('hidden');
+  mergeView.classList.add('hidden');
   projectView.classList.remove('hidden');
 
   const { key, data, assets } = state.project;
@@ -2415,6 +2926,7 @@ async function loadProject(key) {
 
   emptyView.classList.add('hidden');
   completedView.classList.add('hidden');
+  mergeView.classList.add('hidden');
   projectView.classList.remove('hidden');
   projectView.innerHTML = '<div class="loading">載入專案…</div>';
 
@@ -3836,6 +4348,62 @@ completedView.addEventListener('click', (event) => {
   }
 });
 
+mergeView.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const action = button.dataset.action;
+  const key = button.dataset.key;
+
+  if (action === 'merge-json-toggle' || action === 'merge-json-remove') jsonMergeToggle(key);
+  else if (action === 'merge-json-up') jsonMergeMove(key, -1);
+  else if (action === 'merge-json-down') jsonMergeMove(key, 1);
+  else if (action === 'merge-json-clear') {
+    state.jsonMerge.selected = [];
+    state.jsonMerge.preview = null;
+    state.jsonMerge.error = null;
+    renderJsonMergeView();
+  } else if (action === 'merge-json-next') jsonMergeNext();
+  else if (action === 'merge-json-back') {
+    state.jsonMerge.step = 'select';
+    state.jsonMerge.error = null;
+    renderJsonMergeView();
+  } else if (action === 'merge-json-default-choices') {
+    for (const conflict of state.jsonMerge.preview?.conflicts || []) {
+      state.jsonMerge.choices[`${conflict.kind}:${conflict.id}`] = conflict.defaultProjectKey;
+    }
+    renderJsonMergeView();
+  } else if (action === 'merge-json-submit') jsonMergeSubmit();
+  else if (action === 'merge-json-open') navigate({ project: key, tab: 'shots', view: 'project' });
+  else if (action === 'merge-json-reset') {
+    resetJsonMergeState();
+    renderJsonMergeView();
+  } else if (action === 'merge-json-close') closeJsonMergeView();
+  else if (action === 'merge-json-reload') jsonMergeReload();
+});
+
+mergeView.addEventListener('input', (event) => {
+  const target = event.target;
+  const merge = state.jsonMerge;
+  if (!target.matches('[data-role="merge-target-folder"], [data-role="merge-target-file"]')) return;
+  if (target.matches('[data-role="merge-target-folder"]')) merge.targetFolder = target.value;
+  else merge.fileName = target.value;
+
+  const folder = (merge.targetFolder || '').trim();
+  const rawFile = (merge.fileName || '').trim();
+  const fileName = /\.json$/i.test(rawFile) ? rawFile : `${rawFile || '…'}.json`;
+  const preview = mergeView.querySelector('[data-role="merge-target-preview"]');
+  if (preview) preview.textContent = `${folder || '…'}/${fileName}`;
+  const submit = mergeView.querySelector('[data-action="merge-json-submit"]');
+  if (submit) submit.disabled = merge.submitting || !rawFile || !folder;
+});
+
+mergeView.addEventListener('change', (event) => {
+  const input = event.target;
+  if (!input.matches('[data-role="merge-choice"]')) return;
+  state.jsonMerge.choices[`${input.dataset.kind}:${input.dataset.id}`] = input.value;
+  renderJsonMergeView();
+});
+
 projectView.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
@@ -4007,6 +4575,14 @@ document.getElementById('open-completed').addEventListener('click', () => {
   navigate({ view: 'completed' });
 });
 
+document.getElementById('open-merge').addEventListener('click', () => {
+  if (state.view === 'merge') {
+    renderJsonMergeView();
+    return;
+  }
+  navigate({ view: 'merge' });
+});
+
 document.getElementById('sort-toggle').addEventListener('click', () => {
   const index = SORT_ORDER.indexOf(state.sort);
   state.sort = SORT_ORDER[(index + 1) % SORT_ORDER.length] || 'name';
@@ -4021,6 +4597,10 @@ document.getElementById('refresh-projects').addEventListener('click', async () =
   const [projects] = await Promise.all([loadProjects(), loadAppMetadata()]);
   if (state.view === 'completed') {
     renderCompletedView();
+    return;
+  }
+  if (state.view === 'merge') {
+    renderJsonMergeView();
     return;
   }
   if (state.key && !projects.some((project) => project.key === state.key)) {
@@ -4052,6 +4632,18 @@ async function applyRoute({ initial = false } = {}) {
     renderProjectList();
     await loadAppMetadata();
     renderCompletedView();
+    return;
+  }
+
+  // 合併專案 JSON 頁：不需要目前專案，直接渲染合併精靈。
+  if (route.view === 'merge') {
+    state.view = 'merge';
+    state.tab = nextTab;
+    if (!state.jsonMerge.targetFolder) {
+      state.jsonMerge.targetFolder = state.health?.newProjectDir || '';
+    }
+    renderProjectList();
+    renderJsonMergeView();
     return;
   }
 

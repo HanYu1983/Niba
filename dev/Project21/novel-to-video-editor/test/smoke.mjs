@@ -952,6 +952,267 @@ async function main() {
     );
     checks.push('copyReferenceToProject：reference upsert + 複製生成資料夾全部檔案');
 
+    // 12f-1c. mergeProjectsPreview / mergeProjects：多專案 JSON 扁平合併 + 重名版本 + 複製 output
+    const writeMergeFixture = async (folder, fileName, data, files = []) => {
+      const dir = path.join(tempRoot, folder);
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, fileName), `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+      for (const file of files) {
+        const full = path.join(dir, 'output', fileName.replace(/\.json$/i, ''), file.path);
+        await fs.mkdir(path.dirname(full), { recursive: true });
+        await fs.writeFile(full, file.content, 'utf8');
+        if (file.mtime) await fs.utimes(full, file.mtime, file.mtime);
+      }
+    };
+    const mergeA = {
+      meta: { note: 'from_a' },
+      references: [
+        { id: 'ref_shared', type: 'character', prompt: 'A shared prompt', custom: 'keepA' },
+        { id: 'ref_a', type: 'character', prompt: 'only A' },
+      ],
+      shots: [
+        { id: 'shot_shared', prompt: 'A shared shot', duration: 3, dialog: 'A line', ref_ids: ['ref_shared', 'ref_a'], extra: 1 },
+        { id: 'shot_a', prompt: 'only A shot', duration: 2, dialog: '', ref_ids: ['ref_a'] },
+      ],
+    };
+    const mergeB = {
+      meta: { note: 'from_b' },
+      references: [
+        { id: 'ref_shared', type: 'character', prompt: 'B shared prompt', custom: 'keepB' },
+        { id: 'ref_b', type: 'audio', prompt: 'only B audio' },
+      ],
+      shots: [
+        { id: 'shot_shared', prompt: 'B shared shot', duration: 5, dialog: 'B line', ref_ids: ['ref_shared', 'ref_b'], extra: 2 },
+        { id: 'shot_b', prompt: 'only B shot', duration: 2, dialog: '', ref_ids: ['ref_b'] },
+      ],
+    };
+    const mergeC = {
+      references: [
+        { id: 'ref_shared', type: 'character', prompt: 'C shared prompt', custom: 'keepC' },
+        { id: 'ref_c', type: 'character', prompt: 'only C' },
+      ],
+      shots: [
+        { id: 'shot_shared', prompt: 'C shared shot', duration: 4, dialog: 'C line', ref_ids: ['ref_shared', 'ref_c'], extra: 3 },
+        { id: 'shot_c', prompt: 'only C shot', duration: 2, dialog: '', ref_ids: ['ref_c'] },
+      ],
+    };
+    const mergeD = {
+      references: [{ id: 'ref_d', type: 'character', prompt: 'only D' }],
+      shots: [{ id: 'shot_d', prompt: 'only D shot', duration: 2, dialog: '', ref_ids: ['ref_d'] }],
+    };
+    const oldMergeTime = new Date('2020-01-02T03:04:05.000Z');
+    await writeMergeFixture('merge_a', 'part1.json', mergeA, [
+      { path: 'refs/ref_shared/plate_a1.png', content: 'A-ref-shared' },
+      { path: 'refs/ref_a/plate_a.png', content: 'A-ref-a', mtime: oldMergeTime },
+      { path: 'video/shot_shared/clip_a.mp4', content: 'A-shot-shared' },
+      { path: 'video/shot_a/clip_a.mp4', content: 'A-shot-a' },
+      { path: 'final_a.mp4', content: 'final-a' },
+      { path: 'refs/refs_report.json', content: '{"refs":[]}' },
+      { path: 'video/render_jobs.json', content: '{"shots":[{"id":"shot_a","status":"queued","prompt_id":"x"}]}' },
+      { path: 'video/download_report.json', content: '{"shots":[],"pending":[],"failed":[]}' },
+    ]);
+    await writeMergeFixture('merge_b', 'part2.json', mergeB, [
+      { path: 'refs/ref_shared/plate_b1.png', content: 'B-ref-shared' },
+      { path: 'refs/ref_b/voice.wav', content: 'B-audio' },
+      { path: 'video/shot_shared/clip_b.mp4', content: 'B-shot-shared' },
+      { path: 'video/shot_b/clip_b.mp4', content: 'B-shot-b' },
+      { path: 'final_b.mp4', content: 'final-b' },
+      { path: 'video/render_jobs.json', content: '{"shots":[{"id":"shot_b","status":"queued","prompt_id":"y"}]}' },
+      { path: 'video/download_report.json', content: '{"shots":[],"pending":[],"failed":[]}' },
+    ]);
+    await writeMergeFixture('merge_c', 'part3.json', mergeC, [
+      { path: 'refs/ref_shared/plate_c.png', content: 'C-ref-shared' },
+      { path: 'refs/ref_c/plate_c.png', content: 'C-ref-c' },
+      { path: 'video/shot_shared/clip_c.mp4', content: 'C-shot-shared' },
+      { path: 'video/shot_c/clip_c.mp4', content: 'C-shot-c' },
+    ]);
+    await writeMergeFixture('merge_d', 'part4.json', mergeD, []);
+
+    const Q_MERGE_PREVIEW = `query($keys: [ID!]!) {
+      mergeProjectsPreview(projectKeys: $keys) {
+        totalReferences totalShots warnings
+        sources { key order name displayName refCount shotCount outputExists }
+        conflicts {
+          id kind defaultProjectKey
+          versions { projectKey order projectName rawJson type prompt duration dialog refIds }
+        }
+      }
+    }`;
+    const M_MERGE = `mutation($keys: [ID!]!, $folder: String!, $file: String!, $choices: [MergeConflictChoiceInput!]) {
+      mergeProjects(projectKeys: $keys, targetFolder: $folder, fileName: $file, choices: $choices) {
+        success projectKey message refCount shotCount conflictCount copiedFiles copiedBytes missingOutputs warnings
+      }
+    }`;
+    const mergeKeys = ['merge_a/part1.json', 'merge_b/part2.json', 'merge_c/part3.json'];
+    const mergePreview = (await queryOk(Q_MERGE_PREVIEW, { keys: mergeKeys })).mergeProjectsPreview;
+    assert(
+      mergePreview.sources.map((source) => `${source.key}:${source.order}:${source.outputExists}`).join('|')
+        === 'merge_a/part1.json:1:true|merge_b/part2.json:2:true|merge_c/part3.json:3:true',
+      `合併預覽來源順序或 output 狀態不正確，實際：${JSON.stringify(mergePreview.sources)}`,
+    );
+    assert(mergePreview.totalReferences === 4 && mergePreview.totalShots === 4,
+      `扁平合併後應為 4 參考 / 4 分鏡，實際：${mergePreview.totalReferences}/${mergePreview.totalShots}`);
+    assert(mergePreview.conflicts.length === 2, `應有 2 個重名衝突，實際：${mergePreview.conflicts.length}`);
+    const refConflict = mergePreview.conflicts.find((item) => item.kind === 'ref' && item.id === 'ref_shared');
+    assert(refConflict && refConflict.defaultProjectKey === 'merge_a/part1.json' && refConflict.versions.length === 3,
+      `ref_shared 衝突應有 3 個版本且預設為 #1，實際：${JSON.stringify(refConflict)}`);
+    assert(refConflict.versions.map((version) => version.order).join(',') === '1,2,3'
+      && refConflict.versions[1].prompt === 'B shared prompt' && refConflict.versions[1].rawJson.includes('keepB'),
+    '衝突版本應保留順序與原始 JSON 未知欄位');
+    const shotConflict = mergePreview.conflicts.find((item) => item.kind === 'shot' && item.id === 'shot_shared');
+    assert(shotConflict && shotConflict.versions.length === 3
+      && shotConflict.versions[2].duration === 4 && shotConflict.versions[2].dialog === 'C line'
+      && shotConflict.versions[2].refIds.join(',') === 'ref_shared,ref_c',
+    `shot_shared 衝突版本內容不正確，實際：${JSON.stringify(shotConflict)}`);
+
+    const defaultMerge = (await queryOk(M_MERGE, {
+      keys: mergeKeys, folder: 'merged', file: 'all', choices: [],
+    })).mergeProjects;
+    assert(defaultMerge.success && defaultMerge.projectKey === 'merged/all.json',
+      `合併應建立 merged/all.json，實際：${JSON.stringify(defaultMerge)}`);
+    assert(defaultMerge.refCount === 4 && defaultMerge.shotCount === 4 && defaultMerge.conflictCount === 2,
+      `合併統計不正確，實際：${JSON.stringify(defaultMerge)}`);
+    assert(defaultMerge.copiedFiles === 10, `預設合併應複製 10 個檔案，實際：${defaultMerge.copiedFiles}`);
+
+    const mergedPath = path.join(tempRoot, 'merged', 'all.json');
+    const mergedJson = JSON.parse(await fs.readFile(mergedPath, 'utf8'));
+    assert(mergedJson.meta?.note === 'from_a', '頂層其他欄位應沿用順序最前面的專案');
+    assert(mergedJson.references.map((item) => item.id).join(',') === 'ref_shared,ref_a,ref_b,ref_c',
+      `references 扁平順序不正確：${mergedJson.references.map((item) => item.id).join(',')}`);
+    assert(mergedJson.shots.map((item) => item.id).join(',') === 'shot_shared,shot_a,shot_b,shot_c',
+      `shots 扁平順序不正確：${mergedJson.shots.map((item) => item.id).join(',')}`);
+    assert(mergedJson.references[0].prompt === 'A shared prompt' && mergedJson.references[0].custom === 'keepA',
+      '預設應採用最優先（A）版本並保留未知欄位');
+    assert(mergedJson.shots[0].prompt === 'A shared shot' && mergedJson.shots[0].extra === 1,
+      '預設分鏡應採用最優先（A）版本並保留未知欄位');
+    assert(mergedJson.references.find((item) => item.id === 'ref_b').type === 'audio', 'audio 參考類型應保留');
+
+    const mergedOut = path.join(tempRoot, 'merged', 'output', 'all');
+    const mergeFileExists = async (rel, baseDir = mergedOut) => {
+      try {
+        await fs.stat(path.join(baseDir, rel));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    assert(await mergeFileExists('refs/ref_shared/plate_a1.png')
+      && !(await mergeFileExists('refs/ref_shared/plate_b1.png'))
+      && !(await mergeFileExists('refs/ref_shared/plate_c.png')),
+    '重名參考只應複製被選用版本（A）的檔案');
+    assert(await mergeFileExists('refs/ref_a/plate_a.png')
+      && await mergeFileExists('refs/ref_b/voice.wav')
+      && await mergeFileExists('refs/ref_c/plate_c.png'),
+    '各來源未衝突的參考檔案都應複製');
+    assert(await mergeFileExists('video/shot_shared/clip_a.mp4')
+      && !(await mergeFileExists('video/shot_shared/clip_b.mp4'))
+      && !(await mergeFileExists('video/shot_shared/clip_c.mp4')),
+    '重名分鏡只應複製被選用版本（A）的檔案');
+    assert(await mergeFileExists('video/shot_a/clip_a.mp4')
+      && await mergeFileExists('video/shot_b/clip_b.mp4')
+      && await mergeFileExists('video/shot_c/clip_c.mp4'),
+    '各來源未衝突的分鏡影片都應複製');
+    assert(await mergeFileExists('final_a.mp4') && await mergeFileExists('final_b.mp4'),
+      '其他輸出檔（例如 final_*.mp4）應複製到新專案 output');
+    assert(!(await mergeFileExists('video/render_jobs.json'))
+      && !(await mergeFileExists('video/download_report.json'))
+      && !(await mergeFileExists('refs/refs_report.json')),
+    '背景下載狀態檔與報告不應複製');
+    const sourceOldStat = await fs.stat(path.join(tempRoot, 'merge_a', 'output', 'part1', 'refs', 'ref_a', 'plate_a.png'));
+    const copiedOldStat = await fs.stat(path.join(mergedOut, 'refs', 'ref_a', 'plate_a.png'));
+    assert(Math.abs(sourceOldStat.mtimeMs - copiedOldStat.mtimeMs) < 2000,
+      '複製檔案應保留原 mtime，讓編輯器自動取最新的順序和來源一致');
+
+    const mergedDetail = (await queryOk(Q_PROJECT, { key: 'merged/all.json' })).project;
+    assert(mergedDetail && mergedDetail.data.references.length === 4 && mergedDetail.data.shots.length === 4,
+      '合併後專案應可被編輯器載入並看到 4 參考 / 4 分鏡');
+    assert(mergedDetail.assets.refs.find((asset) => asset.refId === 'ref_shared')?.files.join(',') === 'plate_a1.png',
+      '合併後 ref_shared 應只看到被選用版本的檔案');
+    assert(mergedDetail.assets.videos.find((asset) => asset.shotId === 'shot_shared')?.files.join(',') === 'clip_a.mp4',
+      '合併後 shot_shared 應只看到被選用版本的影片');
+    const projectsAfterMerge = (await queryOk(Q_PROJECTS)).projects.map((project) => project.key);
+    assert(projectsAfterMerge.includes('merged/all.json'), '專案列表應出現合併後的新專案');
+
+    const pickedMerge = (await queryOk(M_MERGE, {
+      keys: mergeKeys,
+      folder: 'merged',
+      file: 'picked.json',
+      choices: [
+        { kind: 'ref', id: 'ref_shared', projectKey: 'merge_b/part2.json' },
+        { kind: 'shot', id: 'shot_shared', projectKey: 'merge_c/part3.json' },
+      ],
+    })).mergeProjects;
+    assert(pickedMerge.success && pickedMerge.projectKey === 'merged/picked.json' && pickedMerge.conflictCount === 2,
+      `指定版本合併應成功，實際：${JSON.stringify(pickedMerge)}`);
+    const pickedJson = JSON.parse(await fs.readFile(path.join(tempRoot, 'merged', 'picked.json'), 'utf8'));
+    assert(pickedJson.references[0].id === 'ref_shared'
+      && pickedJson.references[0].prompt === 'B shared prompt'
+      && pickedJson.references[0].custom === 'keepB',
+    '選擇 B 版本後內容應來自 B，且位置仍在最前面');
+    assert(pickedJson.shots[0].id === 'shot_shared'
+      && pickedJson.shots[0].prompt === 'C shared shot'
+      && pickedJson.shots[0].extra === 3,
+    '選擇 C 版本後分鏡內容應來自 C，且位置仍在最前面');
+    const pickedOut = path.join(tempRoot, 'merged', 'output', 'picked');
+    assert(await mergeFileExists('refs/ref_shared/plate_b1.png', pickedOut)
+      && !(await mergeFileExists('refs/ref_shared/plate_a1.png', pickedOut))
+      && !(await mergeFileExists('refs/ref_shared/plate_c.png', pickedOut)),
+    'ref_shared 只應複製被選用（B）版本的檔案');
+    assert(await mergeFileExists('video/shot_shared/clip_c.mp4', pickedOut)
+      && !(await mergeFileExists('video/shot_shared/clip_a.mp4', pickedOut))
+      && !(await mergeFileExists('video/shot_shared/clip_b.mp4', pickedOut)),
+    'shot_shared 只應複製被選用（C）版本的檔案');
+
+    const partialMerge = (await queryOk(M_MERGE, {
+      keys: ['merge_a/part1.json', 'merge_d/part4.json'],
+      folder: 'merged',
+      file: 'partial.json',
+    })).mergeProjects;
+    assert(partialMerge.success && partialMerge.refCount === 3 && partialMerge.shotCount === 3,
+      `缺少 output 的來源仍應完成 JSON 合併，實際：${JSON.stringify(partialMerge)}`);
+    assert(partialMerge.missingOutputs.length === 1 && partialMerge.missingOutputs[0] === 'merge_d/part4.json',
+      `missingOutputs 應標出來源，實際：${JSON.stringify(partialMerge.missingOutputs)}`);
+    assert(partialMerge.copiedFiles === 5, `只應複製有 output 來源的 5 個檔案，實際：${partialMerge.copiedFiles}`);
+
+    const mergeDupErr = await mutationError(
+      'query($keys: [ID!]!) { mergeProjectsPreview(projectKeys: $keys) { totalReferences } }',
+      { keys: ['merge_a/part1.json', 'merge_a/part1.json'] },
+    );
+    assert(mergeDupErr.includes('重複'), `重複選取專案應被拒絕，實際：${mergeDupErr}`);
+    const mergeFewErr = await mutationError(
+      'query($keys: [ID!]!) { mergeProjectsPreview(projectKeys: $keys) { totalReferences } }',
+      { keys: ['merge_a/part1.json'] },
+    );
+    assert(mergeFewErr.includes('至少選擇 2 個'), `少於 2 個專案應被拒絕，實際：${mergeFewErr}`);
+    const mergeExistsErr = await mutationError(M_MERGE, { keys: mergeKeys, folder: 'merged', file: 'all' });
+    assert(mergeExistsErr.includes('已存在'), `目標已存在應被拒絕，實際：${mergeExistsErr}`);
+    const mergeBadChoiceErr = await mutationError(M_MERGE, {
+      keys: mergeKeys,
+      folder: 'merged',
+      file: 'bad_choice',
+      choices: [{ kind: 'ref', id: 'ref_a', projectKey: 'merge_b/part2.json' }],
+    });
+    assert(mergeBadChoiceErr.includes('沒有來自'), `不合法的版本來源應被拒絕，實際：${mergeBadChoiceErr}`);
+    assert(!(await mergeFileExists('bad_choice.json', path.join(tempRoot, 'merged'))), '驗證失敗不應建立專案檔');
+    const mergeUnknownChoiceErr = await mutationError(M_MERGE, {
+      keys: mergeKeys,
+      folder: 'merged',
+      file: 'bad_choice2',
+      choices: [{ kind: 'ref', id: 'nope', projectKey: 'merge_a/part1.json' }],
+    });
+    assert(mergeUnknownChoiceErr.includes('找不到要套用選擇的元素'), `不存在的元素選擇應被拒絕，實際：${mergeUnknownChoiceErr}`);
+    const mergeBadFileErr = await mutationError(M_MERGE, { keys: mergeKeys, folder: 'merged', file: '../evil' });
+    assert(mergeBadFileErr.includes('不合法的檔名'), `非法檔名應被拒絕，實際：${mergeBadFileErr}`);
+
+    const appSourceForMerge = await (await fetch(`${base}/app.js`)).text();
+    const htmlSourceForMerge = await (await fetch(`${base}/`)).text();
+    assert(htmlSourceForMerge.includes('id="open-merge"') && htmlSourceForMerge.includes('id="merge-view"'),
+      '首頁應有合併專案 JSON 入口與專用頁面容器');
+    assert(appSourceForMerge.includes('merge-json-next') && appSourceForMerge.includes('mergeProjectsPreview')
+      && appSourceForMerge.includes('重名元素'),
+    '前端應有合併 JSON 的精靈頁與重名版本選擇');
+    checks.push('mergeProjectsPreview / mergeProjects 合併專案 JSON 與複製 output');
+
     // 12f-2. 新增專案 + 專案連結（A → B）與同步提示詞
     const newProjectDir = instance.config.newProjectDir;
     assert(newProjectDir === 'default_story', `新專案預設資料夾應為 default_story，實際：${newProjectDir}`);

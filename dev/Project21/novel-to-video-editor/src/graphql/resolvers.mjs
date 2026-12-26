@@ -57,6 +57,7 @@ import {
   writeItemRawJson,
   writeRawJson,
 } from '../projectEditor.mjs';
+import { buildMergePreview, mergeProjects as runMergeProjects } from '../projectMerger.mjs';
 import { pathExists } from '../lib/fsUtils.mjs';
 import { runToolScript } from '../lib/tools.mjs';
 
@@ -281,6 +282,8 @@ export function createResolvers(config, videoJobs = null) {
       }),
 
       videoBatchStatus: safe(async (_parent, { projectKey }) => readVideoStatus(config, projectKey)),
+
+      mergeProjectsPreview: safe(async (_parent, { projectKeys }) => buildMergePreview(config, projectKeys)),
     },
 
     Mutation: {
@@ -690,6 +693,10 @@ export function createResolvers(config, videoJobs = null) {
           message: `已在 ${created.folderName}/ 建立 ${created.fileName}`,
         };
       }),
+
+      mergeProjects: safe(async (_parent, { projectKeys, targetFolder, fileName, choices }) => (
+        runMergeProjects(config, { projectKeys, targetFolder, fileName, choices })
+      )),
 
       setProjectLink: safe(async (_parent, { projectKey, targetKey }) => {
         const project = await loadProject(config, projectKey);
