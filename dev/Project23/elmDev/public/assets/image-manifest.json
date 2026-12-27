@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "description": "角色立繪／大頭像與場景背景的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
+  "conventions": {
+    "stand": "去背透明 PNG、9:16 直幅（720x1280）全身立繪",
+    "avatar": "去背透明 PNG、3:4 直幅（768x1024）大頭像",
+    "scene": "16:9 橫屏（1280x720）背景圖、無人物",
+    "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度"
+  },
+  "heroines": [
+    {
+      "id": "h_lin",
+      "name": "林詩涵",
+      "stand": {
+        "path": "characters/h_lin/stand.png",
+        "prompt": "anime visual novel character illustration, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      },
+      "avatar": {
+        "path": "characters/h_lin/avatar.png",
+        "prompt": "anime visual novel portrait bust, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      }
+    },
+    {
+      "id": "h_yuxi",
+      "name": "江宥希",
+      "stand": {
+        "path": "characters/h_yuxi/stand.png",
+        "prompt": "anime visual novel character illustration, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      },
+      "avatar": {
+        "path": "characters/h_yuxi/avatar.png",
+        "prompt": "anime visual novel portrait bust, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      }
+    },
+    {
+      "id": "h_su",
+      "name": "蘇語桐",
+      "stand": {
+        "path": "characters/h_su/stand.png",
+        "prompt": "anime visual novel character illustration, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      },
+      "avatar": {
+        "path": "characters/h_su/avatar.png",
+        "prompt": "anime visual novel portrait bust, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "loc_library",
+      "name": "圖書館",
+      "prompt": "anime visual novel background art, school library in afternoon, tall wooden bookshelves filled with books, large sunlit window with warm dust motes, quiet reading tables by the window, soft golden light, serene scholarly atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    },
+    {
+      "id": "loc_gym",
+      "name": "健身房",
+      "prompt": "anime visual novel background art, school gymnasium and fitness room in afternoon, weight training equipment, stretching mats, wooden floor, tall windows with bright daylight, running track visible beyond, energetic athletic atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    },
+    {
+      "id": "loc_cafe",
+      "name": "咖啡廳",
+      "prompt": "anime visual novel background art, cozy corner cafe, wooden counter and espresso machine, warm yellow pendant lamps, window seats with checkered tablecloths, coffee cups and pastries, warm inviting atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    },
+    {
+      "id": "loc_mall",
+      "name": "商店街",
+      "prompt": "anime visual novel background art, sunny shopping street, colorful storefronts and awnings, umbrella shop and boutique displays, paved pedestrian walkway, bright blue sky with soft clouds, lively daytime town atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    },
+    {
+      "id": "loc_park",
+      "name": "公園",
+      "prompt": "anime visual novel background art, neighbourhood park in morning, lush green grass, leafy trees, wooden bench, winding footpath, gentle sunlight filtering through foliage, peaceful fresh atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    },
+    {
+      "id": "loc_home",
+      "name": "家裡",
+      "prompt": "anime visual novel background art, tidy student bedroom at home, wooden desk with books and notebook, bed with soft blankets, window with curtains, warm lamp light, calm personal atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    }
+  ]
+}
