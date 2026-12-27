@@ -30,10 +30,10 @@ ComfyUI side is HTTP, so nothing else is lost.
 | `metadata.mjs` | `metadata.json` (url, download root, timeout, client id) |
 | `jobs.mjs` | the job ledger: one `jobs/<prompt_id>.json` per submission |
 | `runner.mjs` | tool call → build → submit → record → wait → download |
-| `mcp_core.mjs` | MCP registration (15 tools) |
+| `mcp_core.mjs` | MCP registration (16 tools) |
 | `mcp_server_stdio.mjs` | stdio entry point |
 | `cli.mjs` | run any tool without MCP |
-| `test/smoke.mjs` | 40 checks against a fake ComfyUI (no GPU needed) |
+| `test/smoke.mjs` | 57 checks against a fake ComfyUI (no GPU needed) |
 
 ## Setup
 
@@ -75,6 +75,7 @@ Register once in `../opencode.json`:
 | `upscale_video` | `utility-gan_upscaler.json` | video (4x) |
 | `text_gen` | `llm_qwen3_5_text_gen.json` | text (optionally about an image) |
 | `music_gen` | `audio_minimax_music_3.json` | audio (MiniMax Music 3, MP3) |
+| `image_segment` | `utility_image_segment_wevisone_vl.json` | image (text-prompted cutout: foreground + background RGBA) |
 | `comfy_status` | — | reachability, GPU, queue, models, per-tool preflight |
 | `comfy_workflows` | — | templates ↔ tools, unmapped files |
 | `comfy_job` | — | list the job ledger / inspect / re-download a job |
@@ -261,6 +262,16 @@ comfy_job { "tool": "minimax_r2v", "limit": 50 }
   Note: the parked `audio_music_gen.json` used the Sonilo 1.5 **partner** node instead. It never
   ran here — the node returns `Unauthorized: Please login first to use this node.` (Sonilo API 401)
   because the box is not signed in to comfy.org, and every generation is billed there.
+- **`image_segment`** — WeVisOne-VL 2B text-prompted segmentation (`utility_image_segment_wevisone_vl.json`).
+  `query` names what to keep as the foreground, e.g. `"human"` or `"the red car"`; `image` is a local
+  path to upload or a name in ComfyUI's `input/`. `WeVisOneDetect` (task `segmentation`) produces a
+  mask; node `51` saves the foreground cutout (image + **inverted** mask as alpha, so the query
+  subject is opaque and the rest transparent) and node `52` saves the background (image + **raw**
+  mask as alpha). So one call returns two RGBA PNGs in `files`, ready for background removal.
+  `filename_prefix` (e.g. `"cutout/char_a"`) sets both SaveImage prefixes as `<base>_foreground` and
+  `<base>_background`; `foreground_prefix` / `background_prefix` override either one directly.
+  Omitting them keeps the template's `utility_image_segment_wevisone_vl/foreground_image` and
+  `.../background_image`. `max_length` defaults to 4096.
 
 ## Preflight
 
@@ -283,6 +294,7 @@ node cli.mjs --status
 node cli.mjs --workflows
 node cli.mjs sdxl_t2i --prompt "…" --width 832 --height 1216 --filename_prefix refs/char_x/plate
 node cli.mjs minimax_r2v --prompt "…" --reference_images out/a.png --reference_images out/b.png --turbo
+node cli.mjs image_segment --image out/portrait.png --query "human" --filename_prefix cutout/char_a
 node cli.mjs --jobs                              # the job ledger, newest first
 node cli.mjs --jobs --status timeout             # everything still owed
 node cli.mjs --job --prompt_id <id>              # status only
@@ -298,7 +310,7 @@ Flags parse numbers/booleans/JSON; repeating a flag builds an array (handy for
 node test/smoke.mjs
 ```
 
-49 checks: template coverage, every builder (including dropped branches and dangling links),
+57 checks: template coverage, every builder (including dropped branches and dangling links),
 duration quantisation, metadata rules, upload/download round-trips against a fake ComfyUI, error
 surfacing, path safety, the job ledger (written before waiting, updated on completion, surviving a
 ComfyUI that forgot the job, label/status filters, path safety), the whole MCP surface over an

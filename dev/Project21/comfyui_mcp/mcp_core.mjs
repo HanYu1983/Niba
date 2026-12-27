@@ -376,6 +376,40 @@ export function createMcpServer() {
     async (p) => guard(() => runTool("last_frame", p, p))
   );
 
+  server.registerTool(
+    "image_segment",
+    {
+      title: "image_segment",
+      description:
+        "Text-prompted foreground/background separation on WeVisOne-VL " +
+        "(utility_image_segment_wevisone_vl.json), i.e. cutout / background removal. `query` names what " +
+        "to keep as the foreground; everything else becomes the background. Returns two RGBA PNGs: " +
+        "the transparent foreground cutout and the remaining background.",
+      inputSchema: {
+        image: z.string().describe("local image path to upload, or a name already in ComfyUI's input folder"),
+        query: z
+          .string()
+          .describe('what to cut out as the foreground, e.g. "human", "the red car", "a white cat"'),
+        clip_name: z.string().optional().describe("default wevisone_vl_2b_int8_convrot.safetensors"),
+        max_length: z.number().int().positive().max(32768).optional().describe("default 4096"),
+        filename_prefix: z
+          .string()
+          .optional()
+          .describe('base prefix for both outputs, e.g. "cutout/char_a" -> ..._foreground and ..._background'),
+        foreground_prefix: z
+          .string()
+          .optional()
+          .describe('override the foreground SaveImage prefix (default "utility_image_segment_wevisone_vl/foreground_image")'),
+        background_prefix: z
+          .string()
+          .optional()
+          .describe('override the background SaveImage prefix (default "utility_image_segment_wevisone_vl/background_image")'),
+        ...RUN_OPTS
+      }
+    },
+    async (p) => guard(() => runTool("image_segment", p, p))
+  );
+
   /* ---------------------------------------------------------------- video */
 
   server.registerTool(

@@ -24,6 +24,7 @@ import { inspectJob, runTool } from "../runner.mjs";
 import {
   TOOLS,
   buildFirstFrame,
+  buildImageSegment,
   buildLastFrame,
   buildMinimaxR2V,
   buildMinimaxT2V,
@@ -123,6 +124,7 @@ function createFakeComfy({ historyPolls = 1, failExecution = false } = {}) {
       const submitted = state.submitted.find((s) => s.id === id);
       if (!submitted) return send(200, {});
       const wantVideo = Object.values(submitted.body.prompt).some((n) => n.class_type === "SaveVideo");
+      const wantSegment = Object.values(submitted.body.prompt).some((n) => n.class_type === "WeVisOneDetect");
       const outputs = wantVideo
         ? {
             92: {
@@ -136,14 +138,37 @@ function createFakeComfy({ historyPolls = 1, failExecution = false } = {}) {
               ]
             }
           }
-        : {
-            7: {
-              images: [
-                { filename: "sdxl_00001_.png", subfolder: "", type: "output", metadata: { width: 832, height: 1216 } }
-              ]
-            },
-            4: { text: ["a generated description"] }
-          };
+        : wantSegment
+          ? {
+              51: {
+                images: [
+                  {
+                    filename: "foreground_image_00001_.png",
+                    subfolder: "utility_image_segment_wevisone_vl",
+                    type: "output",
+                    metadata: { width: 832, height: 1216 }
+                  }
+                ]
+              },
+              52: {
+                images: [
+                  {
+                    filename: "background_image_00001_.png",
+                    subfolder: "utility_image_segment_wevisone_vl",
+                    type: "output",
+                    metadata: { width: 832, height: 1216 }
+                  }
+                ]
+              }
+            }
+          : {
+              7: {
+                images: [
+                  { filename: "sdxl_00001_.png", subfolder: "", type: "output", metadata: { width: 832, height: 1216 } }
+                ]
+              },
+              4: { text: ["a generated description"] }
+            };
       return send(200, {
         [id]: {
           prompt: [151, id, submitted.body.prompt, {}, ["7"]],
@@ -188,7 +213,15 @@ function createFakeComfy({ historyPolls = 1, failExecution = false } = {}) {
       const node = url.pathname.slice("/object_info/".length);
       const combos = {
         UNETLoader: { unet_name: ["zImageUltimateNSFW_v20.safetensors", "minimax_h3_ref2va_pruned_int8_convrot.safetensors"] },
-        CLIPLoader: { clip_name: ["qwen_3_4b.safetensors", "qwen3.5_4b_bf16.safetensors"] },
+        CLIPLoader: {
+          clip_name: [
+            [
+              "qwen_3_4b.safetensors",
+              "qwen3.5_4b_bf16.safetensors",
+              "wevisone_vl_2b_int8_convrot.safetensors"
+            ]
+          ]
+        },
         VAELoader: { vae_name: ["ae.safetensors"] },
         LoraLoaderModelOnly: { lora_name: ["minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors"] },
         UpscaleModelLoader: { model_name: [["RealESRGAN_x4plus.safetensors"]] }
@@ -240,7 +273,7 @@ const outRoot = join(testRoot, "downloads");
 
 await check("every workflow template has a tool, and every tool has a template", () => {
   const cov = coverage();
-  assert.equal(cov.files.length, 9);
+  assert.equal(cov.files.length, 10);
   assert.deepEqual(cov.unmapped_files, []);
   assert.deepEqual(cov.missing_files, []);
   assert.deepEqual(listWorkflowFiles().sort(), cov.files);
@@ -519,6 +552,53 @@ await check("music_gen defaults to a 30 s instrumental and rejects impossible in
   assert.throws(() => buildMinimaxMusic({ prompt: "   " }), /prompt is required/);
 });
 
+/* ------------------------------------------------------------------ segmentation builder */
+
+await check("image_segment wires the WeVisOne-VL cutout graph", async () => {
+  const { workflow, summary } = await buildImageSegment(
+    { image: "C:/portrait.png", query: "the woman in red", max_length: 2048, filename_prefix: "cutout/char_a" },
+    { upload: noUpload }
+  );
+  assert.equal(workflow["10"].inputs.image, "uploaded:C:/portrait.png");
+  assert.equal(workflow["36:1"].inputs.clip_name, "wevisone_vl_2b_int8_convrot.safetensors");
+  assert.equal(workflow["36:11"].inputs.task, "segmentation");
+  assert.equal(workflow["36:11"].inputs.query, "the woman in red");
+  assert.equal(workflow["36:11"].inputs.individual_masks, false);
+  assert.equal(workflow["36:11"].inputs.max_length, 2048);
+  assert.deepEqual(workflow["36:11"].inputs.image, ["10", 0]);
+  assert.deepEqual(workflow["36:11"].inputs.clip, ["36:1", 0]);
+  assert.deepEqual(workflow["36:37"].inputs.mask, ["36:11", 0]);
+  assert.deepEqual(workflow["36:38"].inputs.alpha, ["36:37", 0], "foreground uses the inverted mask");
+  assert.deepEqual(workflow["36:39"].inputs.alpha, ["36:11", 0], "background uses the raw mask");
+  assert.equal(workflow["51"].inputs.filename_prefix, "cutout/char_a_foreground");
+  assert.equal(workflow["52"].inputs.filename_prefix, "cutout/char_a_background");
+  assert.equal(summary.query, "the woman in red");
+  assert.equal(summary.image, "uploaded:C:/portrait.png");
+  assert.equal(summary.foreground_prefix, "cutout/char_a_foreground");
+  assertNoDanglingLinks(workflow);
+});
+
+await check("image_segment keeps template prefixes by default and guards required inputs", async () => {
+  const { workflow } = await buildImageSegment({ image: "C:/a.png", query: "human" }, { upload: noUpload });
+  assert.equal(workflow["51"].inputs.filename_prefix, "utility_image_segment_wevisone_vl/foreground_image");
+  assert.equal(workflow["52"].inputs.filename_prefix, "utility_image_segment_wevisone_vl/background_image");
+  assert.equal(workflow["36:11"].inputs.max_length, 4096);
+
+  const custom = await buildImageSegment(
+    { image: "C:/a.png", query: "cat", foreground_prefix: "fg/cat", background_prefix: "bg/room" },
+    { upload: noUpload }
+  );
+  assert.equal(custom.workflow["51"].inputs.filename_prefix, "fg/cat");
+  assert.equal(custom.workflow["52"].inputs.filename_prefix, "bg/room");
+
+  await assert.rejects(() => buildImageSegment({ query: "human" }, { upload: noUpload }), /image is required/);
+  await assert.rejects(() => buildImageSegment({ image: "C:/a.png", query: "  " }, { upload: noUpload }), /query is required/);
+  await assert.rejects(
+    () => buildImageSegment({ image: "C:/a.png", query: "human", max_length: 99999 }, { upload: noUpload }),
+    /at most 32768/
+  );
+});
+
 /* ------------------------------------------------------------------ metadata */
 
 await check("metadata: missing file means unconfigured, not broken", () => {
@@ -755,6 +835,29 @@ await check("text outputs come back as texts, not files", async () => {
   assert.deepEqual(readJob(result.prompt_id).texts, result.texts, "text lives in the ledger too");
 });
 
+await check("image_segment uploads the image and downloads both cutout and background", async () => {
+  const asset = join(testRoot, "portrait.png");
+  writeFileSync(asset, "not-really-a-png");
+  const result = await runTool("image_segment", { image: asset, query: "human" });
+  assert.equal(result.status, "success");
+  assert.equal(result.summary.query, "human");
+  assert.equal(result.files.length, 2);
+  assert.deepEqual(
+    result.files.map((f) => f.filename).sort(),
+    ["background_image_00001_.png", "foreground_image_00001_.png"]
+  );
+  for (const f of result.files) {
+    assert.equal(f.kind, "image");
+    assert.equal(f.subfolder, "utility_image_segment_wevisone_vl");
+    assert.equal(f.path, join(outRoot, "utility_image_segment_wevisone_vl", f.filename));
+    assert.equal(existsSync(f.path), true);
+  }
+  const sent = fake.state.submitted.at(-1).body.prompt;
+  assert.equal(sent["10"].inputs.image, "mcp_uploaded.png");
+  assert.equal(sent["36:11"].inputs.query, "human");
+  assert.equal(fake.state.uploads.at(-1).body.includes("not-really-a-png"), true);
+});
+
 await check("a rejected workflow surfaces the node errors", async () => {
   await assert.rejects(
     () => runTool("sdxl_t2i", { prompt: "x", ckpt_name: "missing.safetensors" }),
@@ -867,12 +970,14 @@ await check("comfy_status reports url, queue, models and preflight", async () =>
   const t2v = status.preflight.find((p) => p.tool === "minimax_t2v");
   assert.equal(t2v.ready, false);
   assert.ok(t2v.missing.includes("unets:minimax_h3_fl2va_pruned_int8_convrot.safetensors"));
+  const segment = status.preflight.find((p) => p.tool === "image_segment");
+  assert.equal(segment.ready, true);
 });
 
 await check("comfy_workflows lists templates and their tools", async () => {
   const res = await client.callTool({ name: "comfy_workflows", arguments: {} });
   const body = JSON.parse(res.content[0].text);
-  assert.equal(body.tools.length, 9);
+  assert.equal(body.tools.length, 10);
   assert.deepEqual(body.coverage.unmapped_files, []);
   assert.match(body.workflow_dir, /workflow$/);
 });
@@ -890,6 +995,22 @@ await check("a generator runs end to end over MCP", async () => {
   const sent = fake.state.submitted.at(-1).body.prompt;
   assert.equal(sent["6"].inputs.text, "a rainy street");
   assert.equal(sent["8"].inputs.seed, 3);
+});
+
+await check("image_segment runs end to end over MCP", async () => {
+  const res = await client.callTool({
+    name: "image_segment",
+    arguments: { image: "portrait.png", query: "the red car", filename_prefix: "cutout/car" }
+  });
+  assert.equal(res.isError, undefined);
+  const body = JSON.parse(res.content[0].text);
+  assert.equal(body.status, "success");
+  assert.equal(body.tool, "image_segment");
+  assert.equal(body.files.length, 2);
+  const sent = fake.state.submitted.at(-1).body.prompt;
+  assert.equal(sent["36:11"].inputs.query, "the red car");
+  assert.equal(sent["51"].inputs.filename_prefix, "cutout/car_foreground");
+  assert.equal(sent["52"].inputs.filename_prefix, "cutout/car_background");
 });
 
 await check("validation errors come back as isError, not a crash", async () => {

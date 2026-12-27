@@ -616,6 +616,62 @@ export async function buildTextGen(args, ctx) {
   };
 }
 
+/* ------------------------------------------------------------------ segmentation */
+
+/**
+ * utility_image_segment_wevisone_vl.json — WeVisOne-VL text-prompted foreground/background split.
+ *
+ * `query` describes the foreground (what to cut out); the WeVisOneDetect segmentation mask marks
+ * the complement, so node 51 joins the image with the inverted mask as alpha (transparent cutout)
+ * and node 52 joins it with the raw mask as alpha (the remaining background). Both are saved as
+ * RGBA PNGs. `filename_prefix`, when given, drives both SaveImage nodes as `<base>_foreground` and
+ * `<base>_background`; the individual prefixes can also be set directly.
+ */
+export async function buildImageSegment(args, ctx) {
+  if (typeof args.image !== "string" || args.image.trim() === "") {
+    throw new ComfyError("image is required: a local path to upload, or a name already in ComfyUI's input folder");
+  }
+  if (typeof args.query !== "string" || args.query.trim() === "") {
+    throw new ComfyError("query is required: describe the foreground to cut out, e.g. 'human'");
+  }
+
+  const wf = loadWorkflow("utility_image_segment_wevisone_vl.json");
+  const image = await ctx.upload(args.image);
+  wf["10"].inputs.image = image;
+  wf["36:1"].inputs.clip_name = args.clip_name ?? wf["36:1"].inputs.clip_name;
+
+  const detect = wf["36:11"].inputs;
+  detect.task = "segmentation";
+  detect.query = args.query;
+  detect.individual_masks = false;
+  const maxLength = positiveInt(args.max_length, detect.max_length, "max_length");
+  if (maxLength > 32768) throw new ComfyError("max_length must be at most 32768", { got: maxLength });
+  detect.max_length = maxLength;
+
+  const base = args.filename_prefix;
+  if (base !== undefined && base !== null) {
+    const prefix = String(base).trim();
+    if (prefix === "") throw new ComfyError("filename_prefix must be a non-empty string");
+    wf["51"].inputs.filename_prefix = args.foreground_prefix ?? `${prefix}_foreground`;
+    wf["52"].inputs.filename_prefix = args.background_prefix ?? `${prefix}_background`;
+  } else {
+    if (args.foreground_prefix) wf["51"].inputs.filename_prefix = args.foreground_prefix;
+    if (args.background_prefix) wf["52"].inputs.filename_prefix = args.background_prefix;
+  }
+
+  return {
+    workflow: wf,
+    summary: {
+      model: wf["36:1"].inputs.clip_name,
+      query: detect.query,
+      image,
+      max_length: detect.max_length,
+      foreground_prefix: wf["51"].inputs.filename_prefix,
+      background_prefix: wf["52"].inputs.filename_prefix
+    }
+  };
+}
+
 /* ------------------------------------------------------------------ manifest */
 
 /**
@@ -703,6 +759,13 @@ export const TOOLS = [
       clips: ["minimax_music3_text_encoder_pruned_int8_convrot.safetensors"],
       vaes: ["minimax_music3_dav.safetensors"]
     }
+  },
+  {
+    tool: "image_segment",
+    workflow: "utility_image_segment_wevisone_vl.json",
+    kind: "image",
+    build: buildImageSegment,
+    requires: { clips: ["wevisone_vl_2b_int8_convrot.safetensors"] }
   }
 ];
 
