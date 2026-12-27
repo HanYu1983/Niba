@@ -1,8 +1,13 @@
 module Main exposing (..)
+
 import Browser
 import Browser.Navigation as Nav
+import Contract.ViewModel as VM
+import Domain.Engine as Engine
+import Domain.Types exposing (ActionId, ActionResult(..), EventId, HeroineId, ItemId, LocationId, NextScreen(..), PlayerStats)
 import Html exposing (..)
 import Html.Attributes exposing (..)
+import Html.Events exposing (onClick)
 import Url
 
 
@@ -12,29 +17,64 @@ import Url
 
 main : Program () Model Msg
 main =
-  Browser.application
-    { init = init
-    , view = view
-    , update = update
-    , subscriptions = subscriptions
-    , onUrlChange = UrlChanged
-    , onUrlRequest = LinkClicked
-    }
+    Browser.application
+        { init = init
+        , view = view
+        , update = update
+        , subscriptions = subscriptions
+        , onUrlChange = UrlChanged
+        , onUrlRequest = LinkClicked
+        }
 
 
 
 -- MODEL
 
 
+type Tab
+    = MapTab
+    | FocusTab
+    | ProfileTab
+    | InventoryTab
+
+
+type Mode
+    = NormalMode
+    | LocationMode LocationId
+    | DialogueMode
+    | SettlementMode
+    | EndingMode
+
+
+type alias RevokePrompt =
+    { eventId : EventId
+    , message : String
+    }
+
+
 type alias Model =
-  { key : Nav.Key
-  , url : Url.Url
-  }
+    { key : Nav.Key
+    , url : Url.Url
+    , state : Domain.Types.GameState
+    , tab : Tab
+    , mode : Mode
+    , pendingRevoke : Maybe RevokePrompt
+    , toast : Maybe String
+    }
 
 
 init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
-init flags url key =
-  ( Model key url, Cmd.none )
+init _ url key =
+    ( { key = key
+      , url = url
+      , state = Engine.newGame
+      , tab = MapTab
+      , mode = NormalMode
+      , pendingRevoke = Nothing
+      , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
+      }
+    , Cmd.none
+    )
 
 
 
@@ -42,25 +82,184 @@ init flags url key =
 
 
 type Msg
-  = LinkClicked Browser.UrlRequest
-  | UrlChanged Url.Url
+    = LinkClicked Browser.UrlRequest
+    | UrlChanged Url.Url
+    | SwitchTab Tab
+    | OpenLocation LocationId
+    | BackToMap
+    | ExecuteAction LocationId ActionId
+    | BuyItem ItemId Int
+    | UseSupplyItem ItemId
+    | SwitchFocus Int HeroineId
+    | StartEvent EventId
+    | ConfirmRevoke
+    | CancelRevoke
+    | AdvanceDialogue
+    | SelectChoice Int
+    | AcknowledgeSettlement
+    | RestartGame
+    | ClearToast
+
+
+modeFor : NextScreen -> Mode -> Mode
+modeFor nextScreen currentMode =
+    case nextScreen of
+        StayMap ->
+            currentMode
+
+        EnterDialogue ->
+            DialogueMode
+
+        ShowSettlement ->
+            SettlementMode
+
+        ShowEnding ->
+            EndingMode
+
+
+applyResult : Model -> ( Domain.Types.GameState, ActionResult ) -> ( Model, Cmd Msg )
+applyResult model ( newState, result ) =
+    case result of
+        ActionSuccess { nextScreen, toastMessage } ->
+            ( { model
+              | state = newState
+              , mode = modeFor nextScreen model.mode
+              , toast = toastMessage
+              , pendingRevoke = Nothing
+              }
+            , Cmd.none
+            )
+
+        ActionFailure { reason, message } ->
+            let
+                prompt =
+                    if reason == Domain.Types.RequireRevokeConfirm then
+                        model.pendingRevoke
+
+                    else
+                        Nothing
+            in
+            ( { model | toast = Just message, pendingRevoke = prompt }
+            , Cmd.none
+            )
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
-  case msg of
-    LinkClicked urlRequest ->
-      case urlRequest of
-        Browser.Internal url ->
-          ( model, Nav.pushUrl model.key (Url.toString url) )
+    case msg of
+        LinkClicked urlRequest ->
+            case urlRequest of
+                Browser.Internal url ->
+                    ( model, Nav.pushUrl model.key (Url.toString url) )
 
-        Browser.External href ->
-          ( model, Nav.load href )
+                Browser.External href ->
+                    ( model, Nav.load href )
 
-    UrlChanged url ->
-      ( { model | url = url }
-      , Cmd.none
-      )
+        UrlChanged url ->
+            ( { model | url = url }, Cmd.none )
+
+        SwitchTab tab ->
+            ( { model | tab = tab, mode = NormalMode, toast = Nothing }, Cmd.none )
+
+        OpenLocation locationId ->
+            let
+                ( newState, result ) =
+                    Engine.enterLocation locationId model.state
+            in
+            case result of
+                ActionSuccess _ ->
+                    ( { model
+                      | state = newState
+                      , mode = LocationMode locationId
+                      , toast = Nothing
+                      }
+                    , Cmd.none
+                    )
+
+                ActionFailure { message } ->
+                    ( { model | toast = Just message }, Cmd.none )
+
+        BackToMap ->
+            ( { model | mode = NormalMode, tab = MapTab, toast = Nothing }, Cmd.none )
+
+        ExecuteAction locationId actionId ->
+            applyResult { model | toast = Nothing } (Engine.executeMapAction model.state locationId actionId)
+
+        BuyItem itemId quantity ->
+            applyResult { model | toast = Nothing } (Engine.buyItem model.state itemId quantity)
+
+        UseSupplyItem itemId ->
+            applyResult { model | toast = Nothing } (Engine.useSupplyItem model.state itemId)
+
+        SwitchFocus slotIndex heroineId ->
+            applyResult { model | toast = Nothing } (Engine.switchFocus model.state slotIndex heroineId)
+
+        StartEvent eventId ->
+            let
+                prompt =
+                    { eventId = eventId, message = "" }
+
+                ( newState, result ) =
+                    Engine.startEvent model.state eventId False
+            in
+            case result of
+                ActionFailure { reason, message } ->
+                    if reason == Domain.Types.RequireRevokeConfirm then
+                        ( { model
+                          | state = newState
+                          , pendingRevoke = Just { prompt | message = message }
+                          , toast = Nothing
+                          }
+                        , Cmd.none
+                        )
+
+                    else
+                        ( { model | state = newState, toast = Just message, pendingRevoke = Nothing }
+                        , Cmd.none
+                        )
+
+                ActionSuccess _ ->
+                    applyResult { model | pendingRevoke = Nothing } ( newState, result )
+
+        ConfirmRevoke ->
+            case model.pendingRevoke of
+                Nothing ->
+                    ( model, Cmd.none )
+
+                Just prompt ->
+                    applyResult
+                        { model | pendingRevoke = Nothing }
+                        (Engine.startEvent model.state prompt.eventId True)
+
+        CancelRevoke ->
+            ( { model | pendingRevoke = Nothing, toast = Just "已取消，可先處理尚未完成的主動事件。" }
+            , Cmd.none
+            )
+
+        AdvanceDialogue ->
+            applyResult { model | toast = Nothing } (Engine.advanceDialogue model.state)
+
+        SelectChoice choiceIndex ->
+            applyResult { model | toast = Nothing } (Engine.selectChoice model.state choiceIndex)
+
+        AcknowledgeSettlement ->
+            applyResult
+                { model | mode = NormalMode, tab = MapTab, toast = Nothing }
+                (Engine.acknowledgeSettlement model.state)
+
+        RestartGame ->
+            ( { model
+              | state = Engine.newGame
+              , tab = MapTab
+              , mode = NormalMode
+              , pendingRevoke = Nothing
+              , toast = Just "新的三週開始了。"
+              }
+            , Cmd.none
+            )
+
+        ClearToast ->
+            ( { model | toast = Nothing }, Cmd.none )
 
 
 
@@ -69,7 +268,7 @@ update msg model =
 
 subscriptions : Model -> Sub Msg
 subscriptions _ =
-  Sub.none
+    Sub.none
 
 
 
@@ -78,22 +277,1058 @@ subscriptions _ =
 
 view : Model -> Browser.Document Msg
 view model =
-  { title = "URL Interceptor"
-  , body =
-      [ text "The current URL is: "
-      , b [] [ text (Url.toString model.url) ]
-      , ul []
-          [ viewLink "/home"
-          , viewLink "/home?page=abc&user=20"
-          , viewLink "/profile"
-          , viewLink "/reviews/the-century-of-the-self" -- not work
-          , viewLink "/reviews/public-opinion" -- not work
-          , viewLink "/reviews/shah-of-shahs" -- not work
-          ]
-      ]
-  }
+    let
+        hud =
+            VM.getHudState model.state
+    in
+    { title = "三週物語｜戀愛文字時間管理"
+    , body =
+        [ node "style" [] [ text styles ]
+        , div [ class "app" ]
+            [ viewHud hud
+            , viewNav model
+            , div [ class "content" ] [ viewBody model ]
+            , viewToast model.toast
+            , viewRevokePrompt model.pendingRevoke
+            , viewDialogue (VM.getCurrentDialogueState model.state) model.mode
+            , viewSettlement (VM.getLastEventSettlement model.state) model.mode
+            , viewEnding (VM.getEndingResult model.state) model.mode
+            ]
+        ]
+    }
 
 
-viewLink : String -> Html msg
-viewLink path =
-  li [] [ a [ href path ] [ text path ] ]
+viewHud : VM.HudViewModel -> Html Msg
+viewHud hud =
+    div [ class "hud" ]
+        [ div [ class "hud-top" ]
+            [ div [ class "hud-brand" ]
+                [ span [ class "brand-mark" ] [ text "✿" ]
+                , span [ class "brand-title" ] [ text "三週物語" ]
+                ]
+            , div [ class "hud-time" ]
+                [ span [ class "pill pill-day" ] [ text ("第 " ++ String.fromInt hud.day ++ " / " ++ String.fromInt hud.maxDay ++ " 天") ]
+                , span [ class "pill pill-slot" ] [ text hud.slotText ]
+                , span [ class "pill pill-weather" ] [ text (hud.weatherText ++ "・傍晚降雨 " ++ String.fromInt hud.eveningRainChance ++ "%") ]
+                , if hud.isHoliday then
+                    span [ class "pill pill-holiday" ] [ text "假日" ]
+
+                  else
+                    span [ class "pill pill-weekday" ] [ text "平日" ]
+                ]
+            ]
+        , div [ class "hud-resources" ]
+            [ div [ class "stamina-block" ]
+                [ div [ class "resource-label" ]
+                    [ text ("體力 " ++ String.fromInt hud.stamina ++ " / " ++ String.fromInt hud.maxStamina) ]
+                , div [ class "stamina-track" ]
+                    [ div
+                        [ class "stamina-fill"
+                        , style "width" (String.fromInt (hud.stamina * 100 // hud.maxStamina) ++ "%")
+                        ]
+                        []
+                    ]
+                , div [ class "stamina-hint" ] [ text "跨日睡眠固定 +65，不回滿" ]
+                ]
+            , div [ class "resource-chip" ]
+                [ span [ class "chip-label" ] [ text "金錢" ]
+                , span [ class "chip-value money" ] [ text ("¥" ++ String.fromInt hud.money) ]
+                ]
+            , div [ class "resource-chip" ]
+                [ span [ class "chip-label" ] [ text "知性" ]
+                , span [ class "chip-value" ] [ text (String.fromInt hud.stats.intelligence) ]
+                ]
+            , div [ class "resource-chip" ]
+                [ span [ class "chip-label" ] [ text "體格" ]
+                , span [ class "chip-value" ] [ text (String.fromInt hud.stats.physique) ]
+                ]
+            , div [ class "resource-chip" ]
+                [ span [ class "chip-label" ] [ text "魅力" ]
+                , span [ class "chip-value" ] [ text (String.fromInt hud.stats.charm) ]
+                ]
+            ]
+        ]
+
+
+viewNav : Model -> Html Msg
+viewNav model =
+    div [ class "nav" ]
+        [ navButton MapTab "地圖" model.tab
+        , navButton FocusTab "傾心清單" model.tab
+        , navButton ProfileTab "角色檔案" model.tab
+        , navButton InventoryTab "背包" model.tab
+        ]
+
+
+navButton : Tab -> String -> Tab -> Html Msg
+navButton tab label activeTab =
+    button
+        [ class "nav-btn"
+        , classList [ ( "active", tab == activeTab ) ]
+        , onClick (SwitchTab tab)
+        ]
+        [ text label ]
+
+
+viewBody : Model -> Html Msg
+viewBody model =
+    case model.mode of
+        NormalMode ->
+            case model.tab of
+                MapTab ->
+                    viewMap (VM.getMapLocations model.state)
+
+                FocusTab ->
+                    viewFocus model.state
+
+                ProfileTab ->
+                    viewProfiles (VM.getHeroineProfiles model.state)
+
+                InventoryTab ->
+                    viewInventory (VM.getInventory model.state)
+
+        LocationMode locationId ->
+            viewLocationDetail (VM.getLocationDetail model.state locationId)
+
+        DialogueMode ->
+            div [ class "panel" ] [ div [ class "muted-center" ] [ text "對話進行中……" ] ]
+
+        SettlementMode ->
+            div [ class "panel" ] [ div [ class "muted-center" ] [ text "結算中……" ] ]
+
+        EndingMode ->
+            div [ class "panel" ] [ div [ class "muted-center" ] [ text "三週結束" ] ]
+
+
+viewMap : List VM.LocationSummaryVM -> Html Msg
+viewMap locations =
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "校園與街景" ]
+            , span [ class "subtitle" ] [ text "選擇地點，查看在場角色、常駐行動與商店" ]
+            ]
+        , div [ class "location-grid" ] (List.map viewLocationCard locations)
+        ]
+
+
+viewLocationCard : VM.LocationSummaryVM -> Html Msg
+viewLocationCard loc =
+    div [ class "card location-card" ]
+        [ div [ class "card-title-row" ]
+            [ h3 [] [ text loc.name ]
+            , if loc.triggerableEventCount > 0 then
+                span [ class "badge badge-event" ] [ text ("事件 ×" ++ String.fromInt loc.triggerableEventCount) ]
+
+              else
+                text ""
+            ]
+        , div [ class "card-meta" ]
+            [ if List.isEmpty loc.presentHeroineNames then
+                span [ class "muted" ] [ text "目前沒有人在場" ]
+
+              else
+                div [ class "heroine-tags" ]
+                    (List.map (\n -> span [ class "heroine-tag" ] [ text n ]) loc.presentHeroineNames)
+            , if loc.hasShop then
+                span [ class "badge badge-shop" ] [ text "商店" ]
+
+              else
+                text ""
+            ]
+        , button [ class "btn btn-primary btn-sm", onClick (OpenLocation loc.locationId) ] [ text "進入地點" ]
+        ]
+
+
+viewLocationDetail : VM.LocationDetailVM -> Html Msg
+viewLocationDetail detail =
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ div [ class "header-left" ]
+                [ button [ class "btn btn-ghost btn-sm", onClick BackToMap ] [ text "← 返回地圖" ]
+                , h2 [] [ text detail.locationName ]
+                ]
+            ]
+        , div [ class "detail-grid" ]
+            [ div [ class "detail-col" ]
+                [ h3 [ class "section-title" ] [ text "常駐行動（消耗 1 格時間）" ]
+                , div [ class "stack" ] (List.map (viewAction detail.locationId) detail.actions)
+                , if List.isEmpty detail.shopItems then
+                    text ""
+
+                  else
+                    div []
+                        [ h3 [ class "section-title" ] [ text "商店（不消耗時間格）" ]
+                        , div [ class "stack" ] (List.map viewShopItem detail.shopItems)
+                        ]
+                ]
+            , div [ class "detail-col" ]
+                [ h3 [ class "section-title" ] [ text "在場角色與可觸發事件" ]
+                , if List.isEmpty detail.presentHeroines then
+                    div [ class "card empty-note" ] [ text "此刻沒有攻略對象在場。" ]
+
+                  else
+                    div [ class "stack" ] (List.map viewPresentHeroine detail.presentHeroines)
+                ]
+            ]
+        ]
+
+
+viewAction : LocationId -> VM.ActionVM -> Html Msg
+viewAction locationId action =
+    let
+        effects =
+            [ if action.staminaDelta /= 0 then
+                Just ("體力 " ++ signed action.staminaDelta)
+
+              else
+                Nothing
+            , if action.moneyDelta /= 0 then
+                Just ("金錢 +" ++ String.fromInt action.moneyDelta)
+
+              else
+                Nothing
+            , statSummary action.statRewards
+            ]
+                |> List.filterMap identity
+                |> String.join "・"
+    in
+    div [ class "card row-card" ]
+        [ div [ class "row-info" ]
+            [ div [ class "row-title" ] [ text action.label ]
+            , div [ class "row-desc" ] [ text effects ]
+            , case action.disableReason of
+                Just reason ->
+                    div [ class "row-warn" ] [ text reason ]
+
+                Nothing ->
+                    text ""
+            ]
+        , button
+            [ class "btn btn-primary btn-sm"
+            , disabled (not action.canExecute)
+            , onClick (ExecuteAction locationId action.actionId)
+            ]
+            [ text "執行" ]
+        ]
+
+
+viewPresentHeroine : VM.PresentHeroineVM -> Html Msg
+viewPresentHeroine present =
+    div [ class "card heroine-card" ]
+        [ div [ class "card-title-row" ]
+            [ h3 [] [ text present.name ]
+            , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt present.trust) ]
+            ]
+        , if List.isEmpty present.triggerableEvents then
+            div [ class "muted" ] [ text "此刻沒有可觸發的事件，可先查看傾心清單或從事常駐行動。" ]
+
+          else
+            div [ class "stack-sm" ]
+                (List.map (viewTriggerableEvent present.heroineId) present.triggerableEvents)
+        ]
+
+
+viewTriggerableEvent : HeroineId -> VM.TriggerableEventVM -> Html Msg
+viewTriggerableEvent heroineId ev =
+    div [ class "event-row" ]
+        [ div [ class "event-row-head" ]
+            [ span [ class ("badge " ++ badgeForType ev.eventType) ] [ text (VM.eventTypeLabel ev.eventType) ]
+            , strong [] [ text ev.title ]
+            ]
+        , if List.isEmpty ev.revokeWarnings then
+            text ""
+
+          else
+            div [ class "revoke-warn" ]
+                [ text
+                    ("⚠ 完成後將撤銷："
+                        ++ (ev.revokeWarnings |> List.map .title |> String.join "、")
+                    )
+                ]
+        , button
+            [ class "btn btn-romance btn-sm"
+            , onClick (StartEvent ev.eventId)
+            ]
+            [ text "開始事件" ]
+        ]
+
+
+badgeForType : Domain.Types.EventType -> String
+badgeForType eventType =
+    case eventType of
+        Domain.Types.Passive ->
+            "badge-passive"
+
+        Domain.Types.Active ->
+            "badge-active"
+
+
+viewShopItem : VM.ShopItemVM -> Html Msg
+viewShopItem item =
+    div [ class "card row-card" ]
+        [ div [ class "row-info" ]
+            [ div [ class "row-title" ]
+                [ text item.name
+                , span [ class "price-tag" ] [ text ("¥" ++ String.fromInt item.price) ]
+                ]
+            , div [ class "row-desc" ] [ text item.description ]
+            , case item.dailyUseLimit of
+                Just limit ->
+                    div [ class "row-meta" ] [ text ("今日已用 " ++ String.fromInt item.dailyUsed ++ " / " ++ String.fromInt limit) ]
+
+                Nothing ->
+                    text ""
+            , case item.disableReason of
+                Just reason ->
+                    div [ class "row-warn" ] [ text reason ]
+
+                Nothing ->
+                    text ""
+            ]
+        , button
+            [ class "btn btn-outline btn-sm"
+            , disabled (not item.canBuy)
+            , onClick (BuyItem item.itemId 1)
+            ]
+            [ text "購買" ]
+        ]
+
+
+viewFocus : Domain.Types.GameState -> Html Msg
+viewFocus state =
+    let
+        overview =
+            VM.getFocusOverview state
+
+        profiles =
+            VM.getHeroineProfiles state
+
+        focusedIds =
+            overview.slots
+                |> List.filterMap .heroineId
+                |> dedupe
+    in
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "傾心系統" ]
+            , span [ class "subtitle" ] [ text "切換瞬間生效並重置 6 格冷卻；每次消耗 1 格時間的行動使冷卻 -1" ]
+            ]
+        , div [ class "focus-slots" ]
+            (List.map (\slot -> viewFocusSlot slot profiles) overview.slots)
+        , div [ class "focus-details" ]
+            (List.map (\id -> viewHeroineFocus (VM.getHeroineFocusList state id)) focusedIds)
+        ]
+
+
+dedupe : List HeroineId -> List HeroineId
+dedupe list =
+    List.foldl
+        (\item acc ->
+            if List.member item acc then
+                acc
+
+            else
+                acc ++ [ item ]
+        )
+        []
+        list
+
+
+viewFocusSlot : VM.FocusSlotVM -> List VM.HeroineProfileVM -> Html Msg
+viewFocusSlot slot profiles =
+    div [ class "card focus-slot" ]
+        [ div [ class "card-title-row" ]
+            [ span [ class "slot-index" ] [ text ("欄位 " ++ String.fromInt (slot.slotIndex + 1)) ]
+            , case slot.heroineName of
+                Just name ->
+                    strong [ class "slot-heroine" ] [ text name ]
+
+                Nothing ->
+                    span [ class "muted" ] [ text "尚未傾心" ]
+            , span [ class ("badge " ++ (if slot.canSwitch then "badge-ready" else "badge-cool")) ]
+                [ text (if slot.canSwitch then "可切換" else ("冷卻 " ++ String.fromInt slot.cooldownRemaining ++ " 格")) ]
+            ]
+        , if slot.canSwitch then
+            div [ class "switch-row" ]
+                (List.map
+                    (\p ->
+                        button
+                            [ class "btn btn-outline btn-xs"
+                            , disabled (Just p.heroineId == slot.heroineId)
+                            , onClick (SwitchFocus slot.slotIndex p.heroineId)
+                            ]
+                            [ text ("切換 → " ++ p.name) ]
+                    )
+                    profiles
+                )
+
+          else
+            text ""
+        ]
+
+
+viewHeroineFocus : VM.HeroineFocusDetailVM -> Html Msg
+viewHeroineFocus detail =
+    div [ class "card focus-detail" ]
+        [ div [ class "card-title-row" ]
+            [ h3 [] [ text (detail.heroineName ++ "・潛在事件") ]
+            , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt detail.trust) ]
+            ]
+        , div [ class "stack-sm" ]
+            (List.map viewPotentialEvent detail.potentialEvents)
+        ]
+
+
+viewPotentialEvent : VM.PotentialEventVM -> Html Msg
+viewPotentialEvent ev =
+    div [ class "potential-event" ]
+        [ div [ class "potential-head" ]
+            [ span [ class ("badge " ++ badgeForType ev.eventType) ] [ text (VM.eventTypeLabel ev.eventType) ]
+            , strong [] [ text ev.displayTitle ]
+            , span [ class ("status-tag status-" ++ statusClass ev.status) ] [ text (VM.eventStatusLabel ev.status) ]
+            ]
+        , case ev.timeWindowHint of
+            Just hint ->
+                div [ class "time-hint" ] [ text ("⏱ " ++ hint) ]
+
+            Nothing ->
+                text ""
+        , if List.isEmpty ev.conditions then
+            text ""
+
+          else
+            ul [ class "condition-list" ]
+                (List.map
+                    (\c ->
+                        li [ classList [ ( "met", c.isMet ), ( "unmet", not c.isMet ) ] ]
+                            [ text ((if c.isMet then "✓ " else "○ ") ++ c.description) ]
+                    )
+                    ev.conditions
+                )
+        ]
+
+
+statusClass : Domain.Types.EventStatus -> String
+statusClass status =
+    case status of
+        Domain.Types.Locked ->
+            "locked"
+
+        Domain.Types.Available ->
+            "available"
+
+        Domain.Types.Completed ->
+            "completed"
+
+        Domain.Types.Expired ->
+            "expired"
+
+        Domain.Types.Revoked ->
+            "revoked"
+
+
+viewProfiles : List VM.HeroineProfileVM -> Html Msg
+viewProfiles profiles =
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "角色檔案" ]
+            , span [ class "subtitle" ] [ text "所有角色的已取得情報與關係階段皆可隨時檢視" ]
+            ]
+        , div [ class "profile-grid" ] (List.map viewProfile profiles)
+        ]
+
+
+viewProfile : VM.HeroineProfileVM -> Html Msg
+viewProfile profile =
+    div [ class "card profile-card" ]
+        [ div [ class "card-title-row" ]
+            [ h3 [] [ text profile.name ]
+            , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt profile.trust) ]
+            ]
+        , p [ class "bio" ] [ text profile.bio ]
+        , div [ class "stage-tags" ]
+            [ span [ class ("badge " ++ (if profile.icebreakerDone then "badge-ready" else "badge-muted")) ] [ text "破冰" ]
+            , span [ class ("badge " ++ (if profile.finalDone then "badge-ready" else "badge-muted")) ] [ text "最終關係" ]
+            , if profile.unresolvedNegativeFlag then
+                span [ class "badge badge-danger" ] [ text "未消除的心結" ]
+
+              else
+                text ""
+            ]
+        , h4 [ class "intel-title" ] [ text ("已取得情報（" ++ String.fromInt (List.length profile.unlockedIntel) ++ "）") ]
+        , if List.isEmpty profile.unlockedIntel then
+            div [ class "muted" ] [ text "尚無情報，可透過「打聽情報」或情報刊物取得。" ]
+
+          else
+            ul [ class "intel-list" ]
+                (List.map
+                    (\intel ->
+                        li []
+                            [ span [ class "intel-cat" ] [ text (intel.categoryText ++ "：") ]
+                            , text intel.summary
+                            ]
+                    )
+                    profile.unlockedIntel
+                )
+        ]
+
+
+viewInventory : List VM.InventoryItemVM -> Html Msg
+viewInventory items =
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "背包" ]
+            , span [ class "subtitle" ] [ text "關鍵道具與補給品；使用補給品不消耗時間格" ]
+            ]
+        , if List.isEmpty items then
+            div [ class "card empty-note" ] [ text "背包空空如也，到有商店的地點添購吧。" ]
+
+          else
+            div [ class "stack" ] (List.map viewInventoryItem items)
+        ]
+
+
+viewInventoryItem : VM.InventoryItemVM -> Html Msg
+viewInventoryItem item =
+    div [ class "card row-card" ]
+        [ div [ class "row-info" ]
+            [ div [ class "row-title" ]
+                [ text item.name
+                , span [ class "qty-tag" ] [ text ("×" ++ String.fromInt item.quantity) ]
+                ]
+            , div [ class "row-desc" ] [ text item.description ]
+            , case item.disableReason of
+                Just reason ->
+                    div [ class "row-warn" ] [ text reason ]
+
+                Nothing ->
+                    text ""
+            ]
+        , if item.isSupply then
+            button
+                [ class "btn btn-outline btn-sm"
+                , disabled (not item.canUse)
+                , onClick (UseSupplyItem item.itemId)
+                ]
+                [ text "使用" ]
+
+          else
+            span [ class "badge badge-muted" ] [ text "道具" ]
+        ]
+
+
+viewToast : Maybe String -> Html Msg
+viewToast toast =
+    case toast of
+        Nothing ->
+            text ""
+
+        Just message ->
+            div [ class "toast" ]
+                [ span [] [ text message ]
+                , button [ class "toast-close", onClick ClearToast ] [ text "✕" ]
+                ]
+
+
+viewRevokePrompt : Maybe RevokePrompt -> Html Msg
+viewRevokePrompt prompt =
+    case prompt of
+        Nothing ->
+            text ""
+
+        Just promptData ->
+            div [ class "overlay" ]
+                [ div [ class "modal modal-sm" ]
+                    [ h3 [] [ text "撤銷警告" ]
+                    , p [] [ text promptData.message ]
+                    , div [ class "modal-actions" ]
+                        [ button [ class "btn btn-ghost", onClick CancelRevoke ] [ text "先去處理主動事件" ]
+                        , button [ class "btn btn-danger", onClick ConfirmRevoke ] [ text "確定繼續" ]
+                        ]
+                    ]
+                ]
+
+
+viewDialogue : Maybe VM.DialogueViewModel -> Mode -> Html Msg
+viewDialogue dialogue mode =
+    case ( dialogue, mode ) of
+        ( Just d, DialogueMode ) ->
+            div [ class "overlay" ]
+                [ div [ class "modal dialogue-modal" ]
+                    [ div [ class "dialogue-header" ]
+                        [ span [ class "dialogue-event" ] [ text d.eventTitle ] ]
+
+                    , case d.speakerName of
+                        Just speaker ->
+                            div [ class "speaker-row" ]
+                                [ span [ class "speaker-name" ] [ text speaker ]
+                                , case d.expression of
+                                    Just expr ->
+                                        span [ class "expr-tag" ] [ text expr ]
+
+                                    Nothing ->
+                                        text ""
+                                , case d.sfx of
+                                    Just sfx ->
+                                        span [ class "sfx-tag" ] [ text ("♪ " ++ sfx) ]
+
+                                    Nothing ->
+                                        text ""
+                                ]
+
+                        Nothing ->
+                            text ""
+                    , case d.text of
+                        Just t ->
+                            p [ class "dialogue-text" ] [ text t ]
+
+                        Nothing ->
+                            text ""
+                    , case d.nodeType of
+                        VM.LineNodeVM ->
+                            div [ class "modal-actions" ]
+                                [ button [ class "btn btn-primary", onClick AdvanceDialogue ] [ text "繼續 ▸" ]
+                                ]
+
+                        VM.ChoiceNodeVM ->
+                            div [ class "choice-list" ]
+                                (List.map viewChoice d.choices)
+                    ]
+                ]
+
+        _ ->
+            text ""
+
+
+viewChoice : VM.ChoiceVM -> Html Msg
+viewChoice choice =
+    button
+        [ class "choice-btn"
+        , classList [ ( "locked", not choice.isSelectable ) ]
+        , disabled (not choice.isSelectable)
+        , onClick (SelectChoice choice.choiceIndex)
+        ]
+        [ span [] [ text choice.label ]
+        , case choice.lockReason of
+            Just reason ->
+                span [ class "lock-reason" ] [ text ("🔒 " ++ reason) ]
+
+            Nothing ->
+                text ""
+        ]
+
+
+viewSettlement : Maybe VM.EventSettlementVM -> Mode -> Html Msg
+viewSettlement settlement mode =
+    case ( settlement, mode ) of
+        ( Just s, SettlementMode ) ->
+            div [ class "overlay" ]
+                [ div [ class "modal modal-sm" ]
+                    [ h3 [] [ text "事件結算" ]
+                    , div [ class "settlement-title" ] [ text s.eventTitle ]
+                    , div [ class "settlement-grid" ]
+                        [ settlementStat "信任度" s.trustDelta
+                        , settlementStat "體力" s.staminaDelta
+                        ]
+                    , if List.isEmpty s.consumedItems then
+                        text ""
+
+                      else
+                        div [ class "settlement-line" ]
+                            [ text ("消耗道具：" ++ String.join "、" s.consumedItems) ]
+                    , if List.isEmpty s.unlockedIntelSummaries then
+                        text ""
+
+                      else
+                        div [ class "settlement-block" ]
+                            [ div [ class "settlement-label" ] [ text "取得情報" ]
+                            , ul []
+                                (List.map (\i -> li [] [ text i ]) s.unlockedIntelSummaries)
+                            ]
+                    , if List.isEmpty s.revokedEventTitles then
+                        text ""
+
+                      else
+                        div [ class "settlement-warn" ]
+                            [ text ("已撤銷事件：" ++ String.join "、" s.revokedEventTitles) ]
+                    , div [ class "modal-actions" ]
+                        [ button [ class "btn btn-primary", onClick AcknowledgeSettlement ] [ text "確認" ]
+                        ]
+                    ]
+                ]
+
+        _ ->
+            text ""
+
+
+settlementStat : String -> Int -> Html Msg
+settlementStat label delta =
+    div [ class "settlement-stat" ]
+        [ span [ class "settlement-label" ] [ text label ]
+        , span [ class (if delta >= 0 then "delta-plus" else "delta-minus") ]
+            [ text (signed delta) ]
+        ]
+
+
+signed : Int -> String
+signed n =
+    if n >= 0 then
+        "+" ++ String.fromInt n
+
+    else
+        String.fromInt n
+
+
+viewEnding : Maybe VM.EndingResultVM -> Mode -> Html Msg
+viewEnding ending mode =
+    case ( ending, mode ) of
+        ( Just e, EndingMode ) ->
+            let
+                info =
+                    endingInfo e
+
+                profiles =
+                    endingProfiles e
+            in
+            div [ class "overlay" ]
+                [ div [ class "modal ending-modal" ]
+                    [ div [ class "ending-kicker" ] [ text "第 21 天・夜晚" ]
+                    , h2 [ class "ending-title" ] [ text info.title ]
+                    , p [ class "ending-desc" ] [ text info.description ]
+                    , div [ class "stack-sm" ] (List.map viewEndingProfile profiles)
+                    , div [ class "modal-actions" ]
+                        [ button [ class "btn btn-primary", onClick RestartGame ] [ text "重新開始三週" ]
+                        ]
+                    ]
+                ]
+
+        _ ->
+            text ""
+
+
+type alias EndingInfo =
+    { title : String, description : String }
+
+
+endingInfo : VM.EndingResultVM -> EndingInfo
+endingInfo ending =
+    case ending of
+        VM.RomanceVM profile ->
+            { title = "戀人結局｜" ++ profile.name
+            , description = "三週的每一次取捨，都在最後匯成同一個名字。你們牽起了手。"
+            }
+
+        VM.FinalChoiceVM candidates ->
+            { title = "最終抉擇"
+            , description =
+                "多人同時走進了彼此的心。請在「"
+                    ++ (candidates |> List.map .name |> String.join "、")
+                    ++ "」之間，做出最後的選擇。"
+            }
+
+        VM.ShurabaSpecialVM heroines ->
+            { title = "修羅場・特殊結局"
+            , description =
+                "你對「"
+                    ++ (heroines |> List.map .name |> String.join "、")
+                    ++ "」都許下了排他承諾，三週的時間管理終於迎來代價。"
+            }
+
+        VM.FriendBittersweetVM profile ->
+            { title = "友人・遺憾未滿"
+            , description = "與" ++ profile.name ++ "的距離停在差一步的地方，帶著一點甘甜與遺憾。"
+            }
+
+        VM.SoloGrowthVM mStat ->
+            { title = "個人成長結局"
+            , description =
+                case mStat of
+                    Just stat ->
+                        "這三週你把自己磨得更亮了：「" ++ stat ++ "」成為最明顯的收穫。"
+
+                    Nothing ->
+                        "這三週你累積了足以改變生活的底氣。"
+            }
+
+        VM.SoloPlainVM ->
+            { title = "平淡的三週"
+            , description = "時間就這樣過去了，什麼都沒能抓牢，但也許下一次會不一樣。"
+            }
+
+
+endingProfiles : VM.EndingResultVM -> List VM.HeroineProfileVM
+endingProfiles ending =
+    case ending of
+        VM.RomanceVM profile ->
+            [ profile ]
+
+        VM.FinalChoiceVM candidates ->
+            candidates
+
+        VM.ShurabaSpecialVM heroines ->
+            heroines
+
+        VM.FriendBittersweetVM profile ->
+            [ profile ]
+
+        VM.SoloGrowthVM _ ->
+            []
+
+        VM.SoloPlainVM ->
+            []
+
+
+viewEndingProfile : VM.HeroineProfileVM -> Html Msg
+viewEndingProfile profile =
+    div [ class "card ending-profile" ]
+        [ strong [] [ text profile.name ]
+        , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt profile.trust) ]
+        , div [ class "muted" ] [ text profile.bio ]
+        ]
+
+
+statSummary : PlayerStats -> Maybe String
+statSummary stats =
+    let
+        parts =
+            [ ( "知性", stats.intelligence )
+            , ( "體格", stats.physique )
+            , ( "魅力", stats.charm )
+            ]
+                |> List.filterMap
+                    (\( label, value ) ->
+                        if value > 0 then
+                            Just (label ++ " +" ++ String.fromInt value)
+
+                        else
+                            Nothing
+                    )
+    in
+    if List.isEmpty parts then
+        Nothing
+
+    else
+        Just (String.join "・" parts)
+
+
+
+-- STYLES
+
+
+styles : String
+styles =
+    """
+:root {
+  --bg: #faf6f3;
+  --surface: #ffffff;
+  --surface-alt: #fbf1ee;
+  --ink: #3b3038;
+  --muted: #8a7a83;
+  --line: #ecdde2;
+  --accent: #d96b8a;
+  --accent-deep: #b84d70;
+  --accent-soft: #f9e4eb;
+  --gold: #c9964c;
+  --ok: #4a9a6a;
+  --danger: #c95656;
+  --shadow: 0 6px 22px rgba(120, 70, 90, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.app { max-width: 1120px; margin: 0 auto; padding: 18px 20px 60px; }
+.hud {
+  background: linear-gradient(135deg, #fff 0%, #fdf3f6 100%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+}
+.hud-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.hud-brand { display: flex; align-items: center; gap: 8px; }
+.brand-mark { font-size: 22px; color: var(--accent); }
+.brand-title { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+.hud-time { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--line);
+}
+.pill-day { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pill-holiday { background: #fff2d9; color: #a9701c; }
+.pill-weekday { background: #eef3f7; color: #5b7388; }
+.hud-resources {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+}
+.stamina-block { flex: 1 1 220px; min-width: 200px; }
+.resource-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.stamina-track {
+  height: 9px; border-radius: 99px; background: #f0e3e8; overflow: hidden; margin: 4px 0 2px;
+}
+.stamina-fill { height: 100%; background: linear-gradient(90deg, #e58aa4, var(--accent)); border-radius: 99px; transition: width .3s; }
+.stamina-hint { font-size: 11px; color: var(--muted); }
+.resource-chip {
+  display: flex; flex-direction: column; align-items: center; min-width: 64px;
+  padding: 4px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+}
+.chip-label { font-size: 11px; color: var(--muted); }
+.chip-value { font-size: 17px; font-weight: 700; }
+.chip-value.money { color: var(--gold); }
+.nav { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.nav-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  padding: 8px 18px; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 600;
+  transition: all .15s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+.nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: var(--shadow); }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px; box-shadow: var(--shadow);
+}
+.panel-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.panel-header h2 { margin: 0; font-size: 18px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.subtitle { font-size: 12px; color: var(--muted); }
+.section-title { font-size: 14px; margin: 4px 0 10px; color: var(--accent-deep); }
+.location-grid, .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); }
+.card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card-title-row h3 { margin: 0; font-size: 15px; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-height: 24px; }
+.heroine-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.heroine-tag { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }
+.muted { color: var(--muted); font-size: 12px; }
+.muted-center { text-align: center; color: var(--muted); padding: 40px; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge-event { background: #ffe9d6; color: #b96c20; }
+.badge-shop, .badge-ready { background: #e5f6ec; color: var(--ok); }
+.badge-trust { background: var(--accent-soft); color: var(--accent-deep); }
+.badge-passive { background: #fff0d9; color: #b9771f; }
+.badge-active { background: #e8f0fb; color: #4a75b0; }
+.badge-cool { background: #f0e9ed; color: var(--muted); }
+.badge-muted { background: #f2ecf0; color: var(--muted); }
+.badge-danger { background: #fde8e8; color: var(--danger); }
+.btn {
+  border: none; border-radius: 9px; padding: 9px 16px; font: inherit; font-weight: 700;
+  cursor: pointer; transition: all .15s; align-self: flex-start;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-deep); }
+.btn-romance { background: linear-gradient(90deg, #e17a9b, #c95880); color: #fff; }
+.btn-romance:hover:not(:disabled) { filter: brightness(.94); }
+.btn-outline { background: #fff; color: var(--accent-deep); border: 1px solid var(--accent); }
+.btn-outline:hover:not(:disabled) { background: var(--accent-soft); }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-ghost:hover { color: var(--ink); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-xs { padding: 4px 9px; font-size: 11px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.detail-col { min-width: 0; }
+.stack, .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+.row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.row-info { flex: 1; min-width: 0; }
+.row-title { font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row-desc { font-size: 12px; color: var(--muted); }
+.row-meta { font-size: 11px; color: var(--gold); }
+.row-warn { font-size: 11px; color: var(--danger); }
+.price-tag { font-size: 12px; color: var(--gold); font-weight: 700; }
+.qty-tag { font-size: 12px; color: var(--accent-deep); }
+.empty-note { color: var(--muted); }
+.event-row { border-top: 1px dashed var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.event-row:first-child { border-top: none; padding-top: 0; }
+.event-row-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.revoke-warn { font-size: 11px; color: var(--danger); background: #fdeeee; padding: 4px 8px; border-radius: 6px; }
+.focus-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.slot-index { font-size: 11px; color: var(--muted); font-weight: 700; }
+.slot-heroine { font-size: 15px; color: var(--accent-deep); }
+.switch-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.focus-details { display: flex; flex-direction: column; gap: 14px; }
+.potential-event { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fffdfd; }
+.potential-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.time-hint { font-size: 11px; color: var(--gold); margin-top: 4px; }
+.condition-list { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; }
+.condition-list li { padding: 1px 0; }
+.condition-list li.met { color: var(--ok); }
+.condition-list li.unmet { color: var(--muted); }
+.status-tag { font-size: 11px; font-weight: 700; margin-left: auto; }
+.status-locked { color: var(--muted); }
+.status-available { color: var(--ok); }
+.status-completed { color: var(--accent); }
+.status-expired, .status-revoked { color: var(--danger); }
+.bio { margin: 0; font-size: 13px; color: var(--ink); }
+.stage-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.intel-title { margin: 6px 0 0; font-size: 12px; color: var(--accent-deep); }
+.intel-list { margin: 4px 0 0; padding-left: 18px; font-size: 12px; }
+.intel-list li { margin-bottom: 4px; }
+.intel-cat { color: var(--accent-deep); font-weight: 700; }
+.toast {
+  position: fixed; right: 20px; bottom: 20px; max-width: 420px; z-index: 60;
+  background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; align-items: center; gap: 12px;
+  font-size: 13px;
+}
+.toast-close { background: none; border: none; color: #e6c8d2; cursor: pointer; font-size: 14px; }
+.overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(45, 30, 40, .45); display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal {
+  background: var(--surface); border-radius: 16px; padding: 24px; width: 100%; max-width: 560px;
+  box-shadow: 0 20px 60px rgba(60, 30, 45, .25); border: 1px solid var(--line);
+}
+.modal-sm { max-width: 420px; }
+.modal h3 { margin: 0 0 10px; }
+.modal p { margin: 0 0 14px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.dialogue-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.dialogue-event { font-size: 12px; color: var(--muted); font-weight: 700; }
+.speaker-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.speaker-name { font-size: 16px; font-weight: 700; color: var(--accent-deep); }
+.expr-tag { font-size: 11px; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 8px; border-radius: 6px; }
+.sfx-tag { font-size: 11px; color: var(--gold); }
+.dialogue-text { font-size: 16px; line-height: 1.9; margin: 12px 0 6px; min-height: 70px; }
+.choice-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.choice-btn {
+  text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 14px; font: inherit; cursor: pointer; display: flex; justify-content: space-between;
+  align-items: center; gap: 10px; transition: all .15s;
+}
+.choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.choice-btn.locked { opacity: .5; cursor: not-allowed; }
+.lock-reason { font-size: 11px; color: var(--muted); }
+.settlement-title { font-size: 16px; font-weight: 700; color: var(--accent-deep); margin-bottom: 10px; }
+.settlement-grid { display: flex; gap: 12px; margin-bottom: 12px; }
+.settlement-stat { flex: 1; background: var(--surface-alt); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; }
+.settlement-label { font-size: 12px; color: var(--muted); }
+.delta-plus { color: var(--ok); font-weight: 700; }
+.delta-minus { color: var(--danger); font-weight: 700; }
+.settlement-line, .settlement-warn { font-size: 12px; margin-bottom: 8px; }
+.settlement-warn { color: var(--danger); background: #fdeeee; padding: 6px 10px; border-radius: 8px; }
+.settlement-block { font-size: 12px; margin-bottom: 8px; }
+.settlement-block ul { margin: 4px 0 0; padding-left: 18px; }
+.ending-modal { max-width: 580px; text-align: center; }
+.ending-kicker { font-size: 12px; color: var(--muted); letter-spacing: 3px; }
+.ending-title { font-size: 24px; color: var(--accent-deep); margin: 8px 0; }
+.ending-desc { font-size: 14px; color: var(--ink); }
+.ending-profile { text-align: left; flex-direction: row; align-items: center; flex-wrap: wrap; }
+.ending-profile .muted { flex-basis: 100%; }
+.ending-modal .modal-actions { justify-content: center; }
+@media (max-width: 760px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .hud-resources { gap: 8px; }
+}
+"""
