@@ -1,0 +1,2997 @@
+{
+  "clock": {
+    "day": 1,
+    "maxDay": 21,
+    "slot": "Morning",
+    "isHoliday": false,
+    "weather": "Cloudy",
+    "eveningRainChance": 35
+  },
+  "player": {
+    "stamina": 100,
+    "maxStamina": 100,
+    "money": 1200,
+    "stats": {
+      "intelligence": 0,
+      "physique": 0,
+      "charm": 0
+    },
+    "inventory": {},
+    "flags": []
+  },
+  "focus": {
+    "maxSlots": 1,
+    "slots": [
+      {
+        "slotIndex": 0,
+        "heroineId": "h_lin",
+        "cooldownRemaining": 0
+      }
+    ]
+  },
+  "heroines": [
+    {
+      "id": "h_lin",
+      "name": "林詩涵",
+      "bio": "總是窩在圖書館靠窗位置的文靜學妹，對古典文學有著近乎固執的熱情。",
+      "trust": 0,
+      "unlockedIntelIds": [],
+      "schedule": [
+        {
+          "isHoliday": false,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_library"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_library"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Evening",
+          "allowedWeathers": [
+            "Rainy"
+          ],
+          "locationId": "loc_library"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_library"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Afternoon",
+          "allowedWeathers": [
+            "Sunny",
+            "Cloudy"
+          ],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_park"
+        }
+      ],
+      "icebreakerEventId": "ev_lin_icebreak",
+      "finalRelationshipEventId": "ev_lin_final",
+      "negativeFlagIds": [
+        "FLAG_HURT_LIN"
+      ]
+    },
+    {
+      "id": "h_yuxi",
+      "name": "江宥希",
+      "bio": "田徑社的陽光學姐，跑步時像永遠不會累，卻藏著對傷勢的不安。",
+      "trust": 0,
+      "unlockedIntelIds": [],
+      "schedule": [
+        {
+          "isHoliday": false,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_park"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_gym"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_gym"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Morning",
+          "allowedWeathers": [
+            "Sunny",
+            "Cloudy"
+          ],
+          "locationId": "loc_park"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_gym"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        }
+      ],
+      "icebreakerEventId": "ev_yuxi_icebreak",
+      "finalRelationshipEventId": "ev_yuxi_final",
+      "negativeFlagIds": [
+        "FLAG_HURT_YUHSI"
+      ]
+    },
+    {
+      "id": "h_su",
+      "name": "蘇語桐",
+      "bio": "在街角咖啡廳工讀的時尚系女孩，記得每一位客人的口味，卻不太談自己的事。",
+      "trust": 0,
+      "unlockedIntelIds": [],
+      "schedule": [
+        {
+          "isHoliday": false,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Afternoon",
+          "allowedWeathers": [
+            "Rainy"
+          ],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Night",
+          "allowedWeathers": [],
+          "locationId": "loc_cafe"
+        }
+      ],
+      "icebreakerEventId": "ev_su_icebreak",
+      "finalRelationshipEventId": "ev_su_final",
+      "negativeFlagIds": [
+        "FLAG_HURT_SU"
+      ]
+    }
+  ],
+  "intels": [
+    {
+      "id": "intel_lin_sched",
+      "heroineId": "h_lin",
+      "category": "ScheduleIntel",
+      "summary": "平日白天幾乎都在圖書館二樓靠窗座位。"
+    },
+    {
+      "id": "intel_lin_pref",
+      "heroineId": "h_lin",
+      "category": "PreferenceIntel",
+      "summary": "喜歡有人真誠聊書，不喜歡被敷衍『讀書最重要』。"
+    },
+    {
+      "id": "intel_lin_secret",
+      "heroineId": "h_lin",
+      "category": "SecretIntel",
+      "summary": "其實害怕自己只會讀書、不懂與人相處。"
+    },
+    {
+      "id": "intel_yuxi_sched",
+      "heroineId": "h_yuxi",
+      "category": "ScheduleIntel",
+      "summary": "放學後會在健身房做復健訓練。"
+    },
+    {
+      "id": "intel_yuxi_pref",
+      "heroineId": "h_yuxi",
+      "category": "PreferenceIntel",
+      "summary": "重視有人陪她慢慢跑，不愛被拿成績比較。"
+    },
+    {
+      "id": "intel_yuxi_secret",
+      "heroineId": "h_yuxi",
+      "category": "SecretIntel",
+      "summary": "舊傷一直沒好，擔心拖累社團。"
+    },
+    {
+      "id": "intel_su_sched",
+      "heroineId": "h_su",
+      "category": "ScheduleIntel",
+      "summary": "咖啡廳幾乎全天都在，打烊後偶爾留在店裡。"
+    },
+    {
+      "id": "intel_su_pref",
+      "heroineId": "h_su",
+      "category": "PreferenceIntel",
+      "summary": "偏愛手沖黑咖啡，會記得幫忙收拾的人。"
+    },
+    {
+      "id": "intel_su_secret",
+      "heroineId": "h_su",
+      "category": "SecretIntel",
+      "summary": "想攢錢出國學設計，一直不敢提起。"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_library",
+      "name": "圖書館",
+      "availableActions": [
+        {
+          "id": "act_read",
+          "label": "博覽群書",
+          "costTimeSlots": 1,
+          "staminaDelta": -30,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 3,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_ask_lin",
+          "label": "向管理員打聽",
+          "costTimeSlots": 1,
+          "staminaDelta": -15,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": [
+            "intel_lin_sched",
+            "intel_lin_pref",
+            "intel_lin_secret"
+          ]
+        },
+        {
+          "id": "act_rest_library",
+          "label": "靠窗小憩",
+          "costTimeSlots": 1,
+          "staminaDelta": 25,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        }
+      ],
+      "shopItems": []
+    },
+    {
+      "id": "loc_gym",
+      "name": "健身房",
+      "availableActions": [
+        {
+          "id": "act_train",
+          "label": "重量訓練",
+          "costTimeSlots": 1,
+          "staminaDelta": -30,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 3,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_ask_yuxi",
+          "label": "打聽田徑社消息",
+          "costTimeSlots": 1,
+          "staminaDelta": -15,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": [
+            "intel_yuxi_sched",
+            "intel_yuxi_pref",
+            "intel_yuxi_secret"
+          ]
+        },
+        {
+          "id": "act_rest_gym",
+          "label": "拉伸休息",
+          "costTimeSlots": 1,
+          "staminaDelta": 25,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        }
+      ],
+      "shopItems": [
+        {
+          "itemId": "item_tape",
+          "name": "運動肌貼",
+          "price": 180,
+          "category": "EventKey",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "江宥希復健時用得上，也是探班關鍵道具。"
+        },
+        {
+          "itemId": "item_drink",
+          "name": "提神飲料",
+          "price": 200,
+          "category": "StaminaSupply",
+          "staminaRestore": 25,
+          "dailyUseLimit": 2,
+          "description": "不改消耗時間格，立即回復 25 體力（每日限 2 次）。"
+        }
+      ]
+    },
+    {
+      "id": "loc_cafe",
+      "name": "咖啡廳",
+      "availableActions": [
+        {
+          "id": "act_barista",
+          "label": "吧檯工讀",
+          "costTimeSlots": 1,
+          "staminaDelta": -40,
+          "moneyDelta": 800,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_observe",
+          "label": "觀察穿搭",
+          "costTimeSlots": 1,
+          "staminaDelta": -30,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 3
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_ask_su",
+          "label": "向常客打聽",
+          "costTimeSlots": 1,
+          "staminaDelta": -15,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": [
+            "intel_su_sched",
+            "intel_su_pref",
+            "intel_su_secret"
+          ]
+        }
+      ],
+      "shopItems": [
+        {
+          "itemId": "item_coffee",
+          "name": "手沖黑咖啡",
+          "price": 200,
+          "category": "StaminaSupply",
+          "staminaRestore": 30,
+          "dailyUseLimit": 2,
+          "description": "0 時間格，回復 30 體力（每日限 2 次）。"
+        },
+        {
+          "itemId": "item_apology",
+          "name": "道歉點心禮盒",
+          "price": 800,
+          "category": "ApologyGift",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "補償事件必備，可消除一則負面心結旗標。"
+        }
+      ]
+    },
+    {
+      "id": "loc_mall",
+      "name": "商店街",
+      "availableActions": [
+        {
+          "id": "act_parttime",
+          "label": "促銷打工",
+          "costTimeSlots": 1,
+          "staminaDelta": -40,
+          "moneyDelta": 800,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_groom",
+          "label": "打理儀容",
+          "costTimeSlots": 1,
+          "staminaDelta": -30,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 3
+          },
+          "grantIntelIds": []
+        }
+      ],
+      "shopItems": [
+        {
+          "itemId": "item_umbrella",
+          "name": "折疊傘",
+          "price": 150,
+          "category": "EventKey",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "雨天傍晚事件關鍵道具。"
+        },
+        {
+          "itemId": "item_apology",
+          "name": "道歉點心禮盒",
+          "price": 800,
+          "category": "ApologyGift",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "補償事件必備，可消除一則負面心結旗標。"
+        },
+        {
+          "itemId": "item_gear",
+          "name": "高效能學習組",
+          "price": 1800,
+          "category": "EfficiencyGear",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "持有後，所有鍛鍊與自習的數值加成加倍。"
+        },
+        {
+          "itemId": "item_intel_guide",
+          "name": "情報月刊",
+          "price": 300,
+          "category": "IntelGuide",
+          "staminaRestore": null,
+          "dailyUseLimit": null,
+          "description": "0 時間格，直接解鎖一則尚未取得的情報。"
+        }
+      ]
+    },
+    {
+      "id": "loc_park",
+      "name": "公園",
+      "availableActions": [
+        {
+          "id": "act_jog",
+          "label": "晨跑鍛鍊",
+          "costTimeSlots": 1,
+          "staminaDelta": -30,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 3,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_rest_park",
+          "label": "草地上休息",
+          "costTimeSlots": 1,
+          "staminaDelta": 25,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        }
+      ],
+      "shopItems": []
+    },
+    {
+      "id": "loc_home",
+      "name": "家裡",
+      "availableActions": [
+        {
+          "id": "act_rest_home",
+          "label": "提早休息",
+          "costTimeSlots": 1,
+          "staminaDelta": 25,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 0,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        },
+        {
+          "id": "act_notes",
+          "label": "整理讀書筆記",
+          "costTimeSlots": 1,
+          "staminaDelta": -15,
+          "moneyDelta": 0,
+          "statRewards": {
+            "intelligence": 2,
+            "physique": 0,
+            "charm": 0
+          },
+          "grantIntelIds": []
+        }
+      ],
+      "shopItems": []
+    }
+  ],
+  "events": [
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_lin_chat1",
+        "heroineId": "h_lin",
+        "eventType": "Active",
+        "title": "客套的書桌閒聊",
+        "hintTitle": "她似乎願意聊上兩句",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "l1_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "午後的圖書館只剩翻頁聲，靠窗那張桌子總坐著同一個人。",
+            "effects": null,
+            "nextNodeId": "l1_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "l1_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "林詩涵抬頭看了你一眼，指尖仍停在書頁上。",
+            "effects": null,
+            "nextNodeId": "l1_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "l1_2",
+            "choices": [
+              {
+                "label": "聊起她手上的古典小說",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 5,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_lin_pref"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "l1_3"
+              },
+              {
+                "label": "安靜地幫她扶住快倒的書堆",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 3,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "l1_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "l1_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "……謝謝你，難得有人不打擾我。",
+            "effects": {
+              "trustDelta": 2,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 1
+              }
+            },
+            "nextNodeId": "l1_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "l1_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "對了，你也是為了下週的期末報告才來嗎？",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "l1_0"
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_lin_chat2",
+        "heroineId": "h_lin",
+        "eventType": "Active",
+        "title": "共讀的午後",
+        "hintTitle": "似乎有更自然的話題",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "l2_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她把書往你這邊推了半寸，指尖在一段話下輕輕畫了線。",
+            "effects": null,
+            "nextNodeId": "l2_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "l2_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": "微笑",
+            "sfx": "soft_chime",
+            "text": "今天……要不要坐過來一點？這段描寫我讀了兩次還是覺得好。",
+            "effects": null,
+            "nextNodeId": "l2_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "l2_2",
+            "choices": [
+              {
+                "label": "分享自己最近讀到的段落",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 1,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "l2_3"
+              },
+              {
+                "label": "反問她最推薦哪一本",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 6,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_lin_secret"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "l2_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "l2_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "窗外的光慢慢挪過桌面，兩人之間的沉默不再尷尬。",
+            "effects": {
+              "trustDelta": 4,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "l2_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "l2_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "下次……如果不趕時間，可以再一起讀嗎？",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "l2_0"
+      },
+      "prerequisites": {
+        "minTrust": 20,
+        "requiredIntelIds": [
+          "intel_lin_pref"
+        ],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_lin_icebreak",
+        "heroineId": "h_lin",
+        "eventType": "Passive",
+        "title": "雨聲裡的借書證",
+        "hintTitle": "圖書館深處似乎有個契機",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "li_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "靠窗的位置忽然一陣細碎的響動，紙角被風捲進了走道。",
+            "effects": null,
+            "nextNodeId": "li_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "li_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "一陣風掠過，她桌上的借書證與書頁一起散落到走道。",
+            "effects": null,
+            "nextNodeId": "li_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "li_2",
+            "choices": [
+              {
+                "label": "彎腰替她一張張撿起",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 12,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_LIN_ICEBROKEN"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "li_3"
+              },
+              {
+                "label": "出聲提醒她東西掉了",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 6,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "li_3"
+              }
+            ]
+          },
+          {
+            "tag": "BranchNode",
+            "id": "li_3",
+            "requiredFlags": [
+              "FLAG_LIN_ICEBROKEN"
+            ],
+            "minTrust": null,
+            "trueNodeId": "li_4",
+            "falseNodeId": "li_5"
+          },
+          {
+            "tag": "LineNode",
+            "id": "li_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你……不以為我麻煩嗎？那，這本也借你吧。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_lin_secret"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "li_6"
+          },
+          {
+            "tag": "LineNode",
+            "id": "li_6",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "書頁裡還夾著我寫的眉批……別笑我啊。",
+            "effects": null,
+            "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "li_5",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "啊，謝謝你提醒。我自己來就好。",
+            "effects": {
+              "trustDelta": 2,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "li_7"
+          },
+          {
+            "tag": "LineNode",
+            "id": "li_7",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她蹲下身，一張張把借書證收進牛皮紙袋，動作有些慌亂。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "li_0"
+      },
+      "locationId": "loc_library",
+      "timeWindow": {
+        "minDay": 2,
+        "maxDay": 12,
+        "allowedSlots": [
+          "Morning",
+          "Afternoon"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": 5,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      },
+      "revokesActiveEventIds": [
+        "ev_lin_chat1"
+      ]
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_lin_umbrella",
+        "heroineId": "h_lin",
+        "eventType": "Passive",
+        "title": "傘下的約定",
+        "hintTitle": "雨天傍晚・圖書館",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "lu_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "雨點劈里啪啦打在玻璃上，門簷下擠滿了等雨停的人。",
+            "effects": null,
+            "nextNodeId": "lu_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lu_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "傍晚的雨忽然落下，林詩涵站在門簷下，望著越下越大的雨。",
+            "effects": null,
+            "nextNodeId": "lu_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "lu_2",
+            "choices": [
+              {
+                "label": "遞出折疊傘：『先用我的吧』",
+                "condition": {
+                  "requiredItem": "item_umbrella",
+                  "minStat": null
+                },
+                "effects": {
+                  "trustDelta": 15,
+                  "staminaDelta": 0,
+                  "consumeItems": [
+                    "item_umbrella"
+                  ],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_UMBRELLA_BORROWER"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lu_3"
+              },
+              {
+                "label": "邀她一起淋雨跑回去",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 6,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lu_3"
+              }
+            ]
+          },
+          {
+            "tag": "BranchNode",
+            "id": "lu_3",
+            "requiredFlags": [
+              "FLAG_UMBRELLA_BORROWER"
+            ],
+            "minTrust": null,
+            "trueNodeId": "lu_4",
+            "falseNodeId": "lu_5"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lu_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "改天換我撐傘送你……這句話，我會記住。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "lu_6"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lu_6",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她接過傘，指尖在傘柄上停了很久，才輕輕道了聲謝。",
+            "effects": null,
+            "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "lu_5",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "哈哈，你倒是比還勇敢。",
+            "effects": {
+              "trustDelta": 2,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "lu_7"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lu_7",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "兩人一路踩著水花跑過街角，笑聲被雨聲藏了起來。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "lu_0"
+      },
+      "locationId": "loc_library",
+      "timeWindow": {
+        "minDay": 1,
+        "maxDay": 10,
+        "allowedSlots": [
+          "Afternoon",
+          "Evening"
+        ],
+        "allowedWeathers": [
+          "Rainy"
+        ]
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_lin_icebreak"
+        ]
+      },
+      "revokesActiveEventIds": [
+        "ev_lin_chat2"
+      ]
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_lin_hurt",
+        "heroineId": "h_lin",
+        "eventType": "Active",
+        "title": "沒說完的話",
+        "hintTitle": "某個話題需要謹慎",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "lh_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她把書闔上，指尖在封面停留了很久，才低聲開口。",
+            "effects": null,
+            "nextNodeId": "lh_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lh_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我……有時候會想，是不是只會讀書，其實什麼都不會。",
+            "effects": null,
+            "nextNodeId": "lh_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "lh_2",
+            "choices": [
+              {
+                "label": "『讀書最重要，別想太多。』",
+                "condition": null,
+                "effects": {
+                  "trustDelta": -10,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_HURT_LIN"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lh_3"
+              },
+              {
+                "label": "放下書，認真聽她把話說完",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_lin_secret"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lh_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "lh_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她的眼神微微一沉，空氣安靜了下來。",
+            "effects": null,
+            "nextNodeId": "lh_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lh_4",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "窗外有人翻書的聲音，隔著一整排書架，顯得格外遙遠。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "lh_0"
+      },
+      "prerequisites": {
+        "minTrust": 30,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_lin_apology",
+        "heroineId": "h_lin",
+        "eventType": "Active",
+        "title": "補償・真誠的歉意",
+        "hintTitle": "尚未說完",
+        "status": "Locked",
+        "hideUntilFlagMet": true,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "la_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你斟酌了很久，才在靠窗的老位置坐到她對面。",
+            "effects": null,
+            "nextNodeId": "la_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "la_1",
+            "speaker": {
+              "tag": "PlayerSpeaker"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "那天是我太急躁了，對不起。我其實很想聽你說完。",
+            "effects": null,
+            "nextNodeId": "la_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "la_2",
+            "choices": [
+              {
+                "label": "遞上道歉點心禮盒",
+                "condition": {
+                  "requiredItem": "item_apology",
+                  "minStat": null
+                },
+                "effects": {
+                  "trustDelta": 10,
+                  "staminaDelta": 0,
+                  "consumeItems": [
+                    "item_apology"
+                  ],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [
+                    "FLAG_HURT_LIN"
+                  ],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "la_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "la_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "……我收下了。下一次，換我慢慢說給你聽。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "la_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "la_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "其實你願意回來，我就已經很高興了。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "la_0"
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [
+          "item_apology"
+        ],
+        "requiredFlags": [
+          "FLAG_HURT_LIN"
+        ],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_lin_final",
+        "heroineId": "h_lin",
+        "eventType": "Active",
+        "title": "書籤的去向",
+        "hintTitle": "關係似乎來到臨界點",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "lf_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "閉館的鈴聲響過，靠窗的座位只剩你們兩人和一盞檯燈。",
+            "effects": null,
+            "nextNodeId": "lf_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lf_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "三週過得比我想像中快。你……還願意繼續和我一起看書嗎？",
+            "effects": null,
+            "nextNodeId": "lf_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "lf_2",
+            "choices": [
+              {
+                "label": "牽起她的手，約定一起走下去",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 30,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_EXCLUSIVE_LIN"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lf_3"
+              },
+              {
+                "label": "把親手做的書籤留在她手心",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 12,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "lf_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "lf_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她把書籤夾進了兩人都讀過的那一頁。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "lf_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "lf_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_lin"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "以後每一頁，都想和你一起讀。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "lf_0"
+      },
+      "prerequisites": {
+        "minTrust": 45,
+        "requiredIntelIds": [
+          "intel_lin_secret"
+        ],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_lin_icebreak"
+        ]
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_chat1",
+        "heroineId": "h_yuxi",
+        "eventType": "Active",
+        "title": "跑道邊的閒聊",
+        "hintTitle": "她似乎想聊兩句",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "y1_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "操場上帶著午後的熱氣，跑道上規律的鞋聲節奏分明。",
+            "effects": null,
+            "nextNodeId": "y1_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "y1_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "江宥希擦著汗走過來，笑得爽朗：「今天也來跑？」",
+            "effects": null,
+            "nextNodeId": "y1_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "y1_2",
+            "choices": [
+              {
+                "label": "稱讚她的跑姿",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 5,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "y1_3"
+              },
+              {
+                "label": "請教熱身流程",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 4,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 1,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "y1_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "y1_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "嘿，別客氣，下次一起跑啊！",
+            "effects": {
+              "trustDelta": 2,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "y1_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "y1_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "先拉拉筋，別一上來就衝，會受傷的喔。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "y1_0"
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_chat2",
+        "heroineId": "h_yuxi",
+        "eventType": "Active",
+        "title": "並肩的節奏",
+        "hintTitle": "體格累積開啟了新話題",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "y2_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她把課表攤在長椅上，指尖點著其中最艱難的一欄。",
+            "effects": null,
+            "nextNodeId": "y2_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "y2_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你最近體力變好了嘛，要不要試試我的間歇課表？",
+            "effects": null,
+            "nextNodeId": "y2_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "y2_2",
+            "choices": [
+              {
+                "label": "陪她加練一組",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": -10,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "y2_3"
+              },
+              {
+                "label": "在場邊替她計時",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 6,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_yuxi_pref"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "y2_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "y2_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "兩人的呼吸漸漸合上同一個拍子。",
+            "effects": {
+              "trustDelta": 4,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "y2_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "y2_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "有你陪著，連最累的那組都沒那麼難熬了。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "y2_0"
+      },
+      "prerequisites": {
+        "minTrust": 20,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 6,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_icebreak",
+        "heroineId": "h_yuxi",
+        "eventType": "Passive",
+        "title": "扭傷的腳踝",
+        "hintTitle": "健身房午後・關鍵",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "yi_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "器械區傳來一聲悶哼，她的動作陡然停了下來。",
+            "effects": null,
+            "nextNodeId": "yi_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yi_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "江宥希在器械旁停下來，扶著腳踝皺了眉。",
+            "effects": null,
+            "nextNodeId": "yi_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "yi_2",
+            "choices": [
+              {
+                "label": "貼上運動肌貼，陪她慢慢復健",
+                "condition": {
+                  "requiredItem": "item_tape",
+                  "minStat": null
+                },
+                "effects": {
+                  "trustDelta": 14,
+                  "staminaDelta": 0,
+                  "consumeItems": [
+                    "item_tape"
+                  ],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_YUHSI_TAPED"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yi_3"
+              },
+              {
+                "label": "跑去保健室拿冰袋",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yi_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "yi_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "……謝啦。其實我一直怕拖累大家。",
+            "effects": {
+              "trustDelta": 4,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_yuxi_secret"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "yi_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yi_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "別跟教練說喔，我可不想被排掉下週的練習。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "yi_0"
+      },
+      "locationId": "loc_gym",
+      "timeWindow": {
+        "minDay": 2,
+        "maxDay": 11,
+        "allowedSlots": [
+          "Afternoon",
+          "Evening"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": 5,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      },
+      "revokesActiveEventIds": [
+        "ev_yuxi_chat1"
+      ]
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_hurt",
+        "heroineId": "h_yuxi",
+        "eventType": "Active",
+        "title": "被比較的成績",
+        "hintTitle": "別踩到她的地雷",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "yh_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "練習結束後，她一個人坐在跑道邊，盯著碼表不說話。",
+            "effects": null,
+            "nextNodeId": "yh_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yh_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "教練說我這季最好成績沒進步……你覺得我很慢吧？",
+            "effects": null,
+            "nextNodeId": "yh_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "yh_2",
+            "choices": [
+              {
+                "label": "『你今年好像變慢了？』",
+                "condition": null,
+                "effects": {
+                  "trustDelta": -12,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_HURT_YUHSI"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yh_3"
+              },
+              {
+                "label": "『你一直都很努力，我都看得出來』",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 10,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yh_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "yh_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她別過臉，用力握了握拳。",
+            "effects": null,
+            "nextNodeId": "yh_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yh_4",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "晚風掠過空蕩的看台，把那句沒說出口的委屈吹散了。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "yh_0"
+      },
+      "prerequisites": {
+        "minTrust": 30,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_apology",
+        "heroineId": "h_yuxi",
+        "eventType": "Active",
+        "title": "補償・跑道上的道歉",
+        "hintTitle": "尚未說完",
+        "status": "Locked",
+        "hideUntilFlagMet": true,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "ya_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你在健身房門口等她收操，手裡提著那盒點心。",
+            "effects": null,
+            "nextNodeId": "ya_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "ya_1",
+            "speaker": {
+              "tag": "PlayerSpeaker"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "上次的話說得太輕率了，我收回。對不起。",
+            "effects": null,
+            "nextNodeId": "ya_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "ya_2",
+            "choices": [
+              {
+                "label": "把道歉點心禮盒交給她",
+                "condition": {
+                  "requiredItem": "item_apology",
+                  "minStat": null
+                },
+                "effects": {
+                  "trustDelta": 15,
+                  "staminaDelta": 0,
+                  "consumeItems": [
+                    "item_apology"
+                  ],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [
+                    "FLAG_HURT_YUHSI"
+                  ],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "ya_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "ya_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "哼……行吧，下次陪我跑完一整圈再說。",
+            "effects": {
+              "trustDelta": 6,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "ya_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "ya_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "不准偷懶，也不准再拿成績跟我亂比較。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "ya_0"
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [
+          "item_apology"
+        ],
+        "requiredFlags": [
+          "FLAG_HURT_YUHSI"
+        ],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_yuxi_final",
+        "heroineId": "h_yuxi",
+        "eventType": "Active",
+        "title": "終點線之後",
+        "hintTitle": "體格與信任都到位了",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "yf_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "終點線旁的加油聲漸漸散去，跑道只剩晚風與呼吸聲。",
+            "effects": null,
+            "nextNodeId": "yf_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yf_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "最後一場練習賽結束了。我跑完的時候，第一個想找的人是你。",
+            "effects": null,
+            "nextNodeId": "yf_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "yf_2",
+            "choices": [
+              {
+                "label": "在終點線牽住她",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 30,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_EXCLUSIVE_YUHSI"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yf_3"
+              },
+              {
+                "label": "把運動毛巾遞給她",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 12,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "yf_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "yf_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "夕陽把兩個人的影子拉得很長。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "yf_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "yf_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_yuxi"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "不論下一季跑多快，我都想讓你在終點等我。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "yf_0"
+      },
+      "prerequisites": {
+        "minTrust": 45,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 12,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_yuxi_icebreak"
+        ]
+      }
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_su_chat1",
+        "heroineId": "h_su",
+        "eventType": "Active",
+        "title": "吧檯前的招呼",
+        "hintTitle": "似乎能搭上話",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "s1_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "門鈴叮地響了一聲，吧檯後的人抬眼，順手擦淨了杯緣。",
+            "effects": null,
+            "nextNodeId": "s1_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "s1_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "蘇語桐把一杯拿鐵推到你面前：「今天也來報到啦？」",
+            "effects": null,
+            "nextNodeId": "s1_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "s1_2",
+            "choices": [
+              {
+                "label": "稱讚她調的拿鐵",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 5,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_su_pref"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "s1_3"
+              },
+              {
+                "label": "問今日推薦的甜點",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 4,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "s1_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "s1_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "記得你的口味喔，下次不用說我也會準備。",
+            "effects": {
+              "trustDelta": 2,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 1
+              }
+            },
+            "nextNodeId": "s1_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "s1_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "對了，今天換了豆子，等下請你試一口。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "s1_0"
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      }
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_su_icebreak",
+        "heroineId": "h_su",
+        "eventType": "Passive",
+        "title": "打翻的拿鐵",
+        "hintTitle": "咖啡廳白天・契機",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "si_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "尖峰時段剛過，托盤在轉身時磕到了桌角。",
+            "effects": null,
+            "nextNodeId": "si_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "si_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "托盤一晃，熱拿鐵潑在吧檯上，蘇語桐愣了一下。",
+            "effects": null,
+            "nextNodeId": "si_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "si_2",
+            "choices": [
+              {
+                "label": "立刻遞上面紙，幫忙收拾",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 14,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "si_3"
+              },
+              {
+                "label": "先去後場拿拖把",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "si_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "si_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "……你手腳挺快的嘛。謝了，這杯我請你。",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_su_secret"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "si_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "si_4",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她用抹布擦淨濺濕的一角，耳根還帶著一點不好意思。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "si_0"
+      },
+      "locationId": "loc_cafe",
+      "timeWindow": {
+        "minDay": 1,
+        "maxDay": 9,
+        "allowedSlots": [
+          "Morning",
+          "Afternoon"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": 5,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": []
+      },
+      "revokesActiveEventIds": [
+        "ev_su_chat1"
+      ]
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_su_secret",
+        "heroineId": "h_su",
+        "eventType": "Passive",
+        "title": "打烊後的街燈",
+        "hintTitle": "咖啡廳夜晚・深談",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "ss_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "街燈隔著玻璃投進店裡，只剩下洗杯子的水聲輕輕作響。",
+            "effects": null,
+            "nextNodeId": "ss_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "ss_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "最後一位客人離開，店裡只剩下一盞暖黃的燈。",
+            "effects": null,
+            "nextNodeId": "ss_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "ss_2",
+            "choices": [
+              {
+                "label": "留下來陪她聊到打烊",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 16,
+                  "staminaDelta": -10,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "ss_3"
+              },
+              {
+                "label": "幫她洗完最後一批杯子",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 10,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "ss_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "ss_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "其實……我想攢錢出國學設計，一直沒敢跟人說。",
+            "effects": {
+              "trustDelta": 6,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "ss_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "ss_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你是第一個，讓我想把這件事說出口的人。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "ss_0"
+      },
+      "locationId": "loc_cafe",
+      "timeWindow": {
+        "minDay": 5,
+        "maxDay": 15,
+        "allowedSlots": [
+          "Evening",
+          "Night"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [
+          "intel_su_pref"
+        ],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_su_icebreak"
+        ]
+      },
+      "revokesActiveEventIds": []
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_su_final",
+        "heroineId": "h_su",
+        "eventType": "Active",
+        "title": "屬於兩人的菜單",
+        "hintTitle": "魅力與信任都到位了",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "sf_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "打烊前的音樂輕輕放著，靠窗那張桌子又為你留著。",
+            "effects": null,
+            "nextNodeId": "sf_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "sf_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我幫你留了靠窗的位置。三週了，你還是每天都來。",
+            "effects": null,
+            "nextNodeId": "sf_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "sf_2",
+            "choices": [
+              {
+                "label": "在打烊的燈下向她告白",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 30,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_EXCLUSIVE_SU"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "sf_3"
+              },
+              {
+                "label": "約定出國後也保持聯絡",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 12,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "sf_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "sf_3",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她在菜單背面寫下了一句：「下次也一起。」",
+            "effects": {
+              "trustDelta": 5,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
+            "nextNodeId": "sf_4"
+          },
+          {
+            "tag": "LineNode",
+            "id": "sf_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_su"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "等你回來，這個位子我都替你留著。",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ],
+        "entryNodeId": "sf_0"
+      },
+      "prerequisites": {
+        "minTrust": 45,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 12
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_su_icebreak"
+        ]
+      }
+    }
+  ],
+  "itemNames": {
+    "item_apology": "道歉點心禮盒",
+    "item_coffee": "手沖黑咖啡",
+    "item_drink": "提神飲料",
+    "item_gear": "高效能學習組",
+    "item_intel_guide": "情報月刊",
+    "item_tape": "運動肌貼",
+    "item_umbrella": "折疊傘"
+  },
+  "currentLocationId": "loc_library",
+  "rngSeed": 20261227
+}

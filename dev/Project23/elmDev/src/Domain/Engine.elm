@@ -90,11 +90,11 @@ clamp low high value =
 -- 初始化
 
 
-newGame : GameState
-newGame =
+newGame : Data.GameData -> GameState
+newGame gameData =
     let
         base =
-            Data.initialState
+            Data.initialStateFromData gameData
 
         ( clock, seed ) =
             rollDailyWeatherAndRainChance base.clock base.rngSeed
@@ -284,7 +284,7 @@ choiceLockReason state condition =
 
 itemNameOf : GameState -> ItemId -> String
 itemNameOf state itemId =
-    Maybe.withDefault itemId (Dict.get itemId Data.itemNames)
+    Maybe.withDefault itemId (Dict.get itemId state.itemNames)
 
 
 -- 5.1 傾心切換與時間推進 Tick

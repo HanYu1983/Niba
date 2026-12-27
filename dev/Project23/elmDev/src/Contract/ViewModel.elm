@@ -38,7 +38,6 @@ module Contract.ViewModel exposing
     )
 
 import Dict exposing (Dict)
-import Domain.Data as Data
 import Domain.Engine as Engine
 import Domain.Types exposing (..)
 import Set exposing (Set)
@@ -309,9 +308,9 @@ shopCategoryLabel category =
 -- 內部共用
 
 
-itemName : ItemId -> String
-itemName itemId =
-    Maybe.withDefault itemId (Dict.get itemId Data.itemNames)
+itemName : GameState -> ItemId -> String
+itemName state itemId =
+    Maybe.withDefault itemId (Dict.get itemId state.itemNames)
 
 
 itemQuantity : GameState -> ItemId -> Int
@@ -493,7 +492,7 @@ conditionsForEvent state ev =
             pre.requiredItems
                 |> List.map
                     (\id ->
-                        { description = "持有道具：" ++ itemName id
+                        { description = "持有道具：" ++ itemName state id
                         , isMet = itemQuantity state id > 0
                         }
                     )
@@ -857,7 +856,7 @@ getInventory state =
                                 |> List.head
 
                         name =
-                            Maybe.withDefault itemId (Dict.get itemId Data.itemNames)
+                            Maybe.withDefault itemId (Dict.get itemId state.itemNames)
 
                         description =
                             Maybe.withDefault "" (Maybe.map .description mItem)
@@ -989,7 +988,7 @@ getLastEventSettlement state =
             { eventTitle = s.eventTitle
             , trustDelta = s.trustDelta
             , staminaDelta = s.staminaDelta
-            , consumedItems = List.map itemName s.consumedItems
+            , consumedItems = List.map (itemName state) s.consumedItems
             , unlockedIntelSummaries = s.unlockedIntelSummaries
             , revokedEventTitles = s.revokedEventTitles
             }

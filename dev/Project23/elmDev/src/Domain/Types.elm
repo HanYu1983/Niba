@@ -518,4 +518,5 @@ type alias GameState =
     , dailySupplyUses : Dict ItemId Int
     , currentLocationId : LocationId
     , rngSeed : Int
+    , itemNames : Dict ItemId String
     }

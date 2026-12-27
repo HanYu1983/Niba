@@ -3,11 +3,15 @@ module Main exposing (..)
 import Browser
 import Browser.Navigation as Nav
 import Contract.ViewModel as VM
+import Dict
+import Domain.Data as Data
 import Domain.Engine as Engine
 import Domain.Types exposing (ActionId, ActionResult(..), EventId, HeroineId, ItemId, LocationId, NextScreen(..), PlayerStats)
 import Html exposing (..)
 import Html.Attributes exposing (..)
 import Html.Events exposing (onClick)
+import Json.Decode as Decode exposing (Value)
+import Set
 import Url
 
 
@@ -15,7 +19,7 @@ import Url
 -- MAIN
 
 
-main : Program () Model Msg
+main : Program Value Model Msg
 main =
     Browser.application
         { init = init
@@ -55,26 +59,78 @@ type alias RevokePrompt =
 type alias Model =
     { key : Nav.Key
     , url : Url.Url
+    , gameData : Maybe Data.GameData
     , state : Domain.Types.GameState
     , tab : Tab
     , mode : Mode
     , pendingRevoke : Maybe RevokePrompt
     , toast : Maybe String
+    , loadError : Maybe String
     }
 
 
-init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
-init _ url key =
-    ( { key = key
-      , url = url
-      , state = Engine.newGame
-      , tab = MapTab
-      , mode = NormalMode
-      , pendingRevoke = Nothing
-      , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
-      }
-    , Cmd.none
-    )
+placeholderState : Domain.Types.GameState
+placeholderState =
+    { clock =
+        { day = 1
+        , maxDay = 21
+        , slot = Domain.Types.Morning
+        , isHoliday = False
+        , weather = Domain.Types.Cloudy
+        , eveningRainChance = 0
+        }
+    , player =
+        { stamina = 0
+        , maxStamina = 100
+        , money = 0
+        , stats = PlayerStats 0 0 0
+        , inventory = Dict.empty
+        , flags = Set.empty
+        }
+    , focus = { maxSlots = 0, slots = [] }
+    , heroines = Dict.empty
+    , locations = Dict.empty
+    , events = Dict.empty
+    , intels = Dict.empty
+    , activeDialogue = Nothing
+    , lastSettlement = Nothing
+    , endingResult = Nothing
+    , dailySupplyUses = Dict.empty
+    , currentLocationId = ""
+    , rngSeed = 0
+    , itemNames = Dict.empty
+    }
+
+
+init : Value -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
+init flags url key =
+    let
+        baseModel =
+            { key = key
+            , url = url
+            , gameData = Nothing
+            , state = placeholderState
+            , tab = MapTab
+            , mode = NormalMode
+            , pendingRevoke = Nothing
+            , toast = Nothing
+            , loadError = Nothing
+            }
+    in
+    case Decode.decodeValue Data.decodeGameData flags of
+        Ok gameData ->
+            ( { baseModel
+              | gameData = Just gameData
+              , state = Engine.newGame gameData
+              , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
+              }
+            , Cmd.none
+            )
+
+        Err err ->
+            ( { baseModel | loadError = Just (Decode.errorToString err) }
+            , Cmd.none
+            )
 
 
 
@@ -248,15 +304,20 @@ update msg model =
                 (Engine.acknowledgeSettlement model.state)
 
         RestartGame ->
-            ( { model
-              | state = Engine.newGame
-              , tab = MapTab
-              , mode = NormalMode
-              , pendingRevoke = Nothing
-              , toast = Just "新的三週開始了。"
-              }
-            , Cmd.none
-            )
+            case model.gameData of
+                Nothing ->
+                    ( model, Cmd.none )
+
+                Just gameData ->
+                    ( { model
+                      | state = Engine.newGame gameData
+                      , tab = MapTab
+                      , mode = NormalMode
+                      , pendingRevoke = Nothing
+                      , toast = Just "新的三週開始了。"
+                      }
+                    , Cmd.none
+                    )
 
         ClearToast ->
             ( { model | toast = Nothing }, Cmd.none )
@@ -277,6 +338,27 @@ subscriptions _ =
 
 view : Model -> Browser.Document Msg
 view model =
+    case model.loadError of
+        Just err ->
+            { title = "三週物語｜資料載入失敗"
+            , body =
+                [ node "style" [] [ text styles ]
+                , div [ class "app" ]
+                    [ div [ class "panel" ]
+                        [ h2 [] [ text "資料載入失敗" ]
+                        , p [] [ text "無法讀取 assets/game-data.json 或解碼內容：" ]
+                        , pre [] [ text err ]
+                        ]
+                    ]
+                ]
+            }
+
+        Nothing ->
+            viewGame model
+
+
+viewGame : Model -> Browser.Document Msg
+viewGame model =
     let
         hud =
             VM.getHudState model.state

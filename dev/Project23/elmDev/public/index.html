@@ -9,9 +9,25 @@
     <div id="myapp"></div>
     <script src="./elm.js"></script>
     <script type="text/javascript">
-        var app = Elm.Main.init({
-            node: document.getElementById('myapp')
-        });
+        // 從 assets/game-data.json 載入遊戲資料，作為 flags 傳給 Elm 解碼
+        fetch('./assets/game-data.json')
+            .then(function (resp) {
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.json();
+            })
+            .then(function (flags) {
+                Elm.Main.init({
+                    node: document.getElementById('myapp'),
+                    flags: flags
+                });
+            })
+            .catch(function (err) {
+                document.getElementById('myapp').innerHTML =
+                    '<div style="padding:24px;font-family:sans-serif">' +
+                    '<h2>資料載入失敗</h2>' +
+                    '<p>無法讀取 assets/game-data.json：</p>' +
+                    '<pre>' + String(err) + '</pre></div>';
+            });
     </script>
 </body>
 </html>
