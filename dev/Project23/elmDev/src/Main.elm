@@ -1,7 +1,9 @@
 module Main exposing (..)
 
 import Browser
+import Browser.Events
 import Browser.Navigation as Nav
+import Contract.StageAdapter as StageAdapter
 import Contract.ViewModel as VM
 import Dict
 import Domain.Data as Data
@@ -10,9 +12,12 @@ import Domain.ImageManifest as ImageManifest exposing (ImageManifest)
 import Domain.Types exposing (ActionId, ActionResult(..), EventId, HeroineId, ItemId, LocationId, NextScreen(..), PlayerStats)
 import Html exposing (..)
 import Html.Attributes exposing (..)
-import Html.Events exposing (onClick)
+import Html.Events exposing (onClick, onInput)
 import Json.Decode as Decode exposing (Value)
 import Set
+import Stage.Player as Stage
+import Stage.Script as StageScript
+import Time
 import Url
 
 
@@ -41,6 +46,7 @@ type Tab
     | FocusTab
     | ProfileTab
     | InventoryTab
+    | StageTestTab
 
 
 type Mode
@@ -57,6 +63,14 @@ type alias RevokePrompt =
     }
 
 
+{-| 進行中的舞台播放：劇本（播放器格式）＋播放進度。
+-}
+type alias StageSession =
+    { script : StageScript.Script
+    , playback : Stage.Playback
+    }
+
+
 type alias Model =
     { key : Nav.Key
     , url : Url.Url
@@ -68,6 +82,10 @@ type alias Model =
     , pendingRevoke : Maybe RevokePrompt
     , toast : Maybe String
     , loadError : Maybe String
+    , testEventId : String
+    , stage : Maybe StageSession
+    , stageResult : Maybe Stage.Result
+    , stageError : Maybe String
     }
 
 
@@ -118,6 +136,10 @@ init flags url key =
             , pendingRevoke = Nothing
             , toast = Nothing
             , loadError = Nothing
+            , testEventId = "ev_lin_chat1"
+            , stage = Nothing
+            , stageResult = Nothing
+            , stageError = Nothing
             }
     in
     case Decode.decodeValue (Decode.field "gameData" Data.decodeGameData) flags of
@@ -164,6 +186,10 @@ type Msg
     | AcknowledgeSettlement
     | RestartGame
     | ClearToast
+    | StageInput String
+    | StagePlay
+    | StageDemo
+    | StageMsg Stage.Msg
 
 
 modeFor : NextScreen -> Mode -> Mode
@@ -331,14 +357,155 @@ update msg model =
         ClearToast ->
             ( { model | toast = Nothing }, Cmd.none )
 
+        StageInput value ->
+            ( { model | testEventId = value, stageError = Nothing }, Cmd.none )
+
+        StagePlay ->
+            let
+                eventId =
+                    String.trim model.testEventId
+            in
+            case Dict.get eventId model.state.events of
+                Nothing ->
+                    ( { model
+                        | stageError =
+                            Just
+                                ("找不到事件「"
+                                    ++ eventId
+                                    ++ "」，請確認事件 ID 是否正確。"
+                                )
+                        , stageResult = Nothing
+                      }
+                    , Cmd.none
+                    )
+
+                Just ev ->
+                    let
+                        script =
+                            StageAdapter.scriptFromEvent model.images model.state ev
+                    in
+                    ( { model
+                        | stage = Just { script = script, playback = Stage.init script }
+                        , stageError = Nothing
+                        , stageResult = Nothing
+                      }
+                    , Cmd.none
+                    )
+
+        StageDemo ->
+            let
+                script =
+                    StageAdapter.demoScript model.images
+            in
+            ( { model
+                | stage = Just { script = script, playback = Stage.init script }
+                , stageError = Nothing
+                , stageResult = Nothing
+              }
+            , Cmd.none
+            )
+
+        StageMsg subMsg ->
+            case model.stage of
+                Nothing ->
+                    ( model, Cmd.none )
+
+                Just session ->
+                    case subMsg of
+                        Stage.Abort ->
+                            ( { model | stage = Nothing }, Cmd.none )
+
+                        _ ->
+                            let
+                                ( nextPlayback, outcomes ) =
+                                    Stage.update subMsg session.script session.playback
+
+                                completedResult =
+                                    outcomes
+                                        |> List.filterMap
+                                            (\outcome ->
+                                                case outcome of
+                                                    Stage.Completed result ->
+                                                        Just result
+
+                                                    _ ->
+                                                        Nothing
+                                            )
+                                        |> List.head
+                            in
+                            case completedResult of
+                                Just result ->
+                                    ( { model
+                                        | stage = Nothing
+                                        , stageResult = Just result
+                                      }
+                                    , Cmd.none
+                                    )
+
+                                Nothing ->
+                                    ( { model
+                                        | stage =
+                                            Just { session | playback = nextPlayback }
+                                      }
+                                    , Cmd.none
+                                    )
+
 
 
 -- SUBSCRIPTIONS
 
 
 subscriptions : Model -> Sub Msg
-subscriptions _ =
-    Sub.none
+subscriptions model =
+    case model.stage of
+        Nothing ->
+            Sub.none
+
+        Just session ->
+            Sub.batch
+                [ Browser.Events.onKeyDown stageKeyDown
+                , Browser.Events.onKeyUp stageKeyUp
+                , Time.every 30 (\_ -> StageMsg Stage.Tick)
+                , if session.playback.fastForward then
+                    Time.every 80 (\_ -> StageMsg Stage.FastTick)
+
+                  else
+                    Sub.none
+                ]
+
+
+stageKeyDown : Decode.Decoder Msg
+stageKeyDown =
+    Decode.map2
+        (\key repeat -> StageMsg (Stage.KeyDown (stageKeyOf key) repeat))
+        (Decode.field "key" Decode.string)
+        (Decode.oneOf [ Decode.field "repeat" Decode.bool, Decode.succeed False ])
+
+
+stageKeyUp : Decode.Decoder Msg
+stageKeyUp =
+    Decode.map
+        (\key -> StageMsg (Stage.KeyUp (stageKeyOf key)))
+        (Decode.field "key" Decode.string)
+
+
+stageKeyOf : String -> Stage.Key
+stageKeyOf key =
+    case key of
+        " " ->
+            Stage.SpaceKey
+
+        "Enter" ->
+            Stage.EnterKey
+
+        "ArrowUp" ->
+            Stage.ArrowUpKey
+
+        "ArrowDown" ->
+            Stage.ArrowDownKey
+
+        _ ->
+            Stage.OtherKey
 
 
 
@@ -384,6 +551,7 @@ viewGame model =
             , viewDialogue (VM.getCurrentDialogueState model.state) model.mode
             , viewSettlement (VM.getLastEventSettlement model.state) model.mode
             , viewEnding (VM.getEndingResult model.state) model.mode
+            , viewStage model
             ]
         ]
     }
@@ -448,6 +616,7 @@ viewNav model =
         , navButton FocusTab "傾心清單" model.tab
         , navButton ProfileTab "角色檔案" model.tab
         , navButton InventoryTab "背包" model.tab
+        , navButton StageTestTab "劇本測試" model.tab
         ]
 
 
@@ -477,6 +646,9 @@ viewBody model =
 
                 InventoryTab ->
                     viewInventory (VM.getInventory model.state)
+
+                StageTestTab ->
+                    viewStageTest model
 
         LocationMode locationId ->
             viewLocationDetail (VM.getLocationDetail model.state locationId)
@@ -1288,6 +1460,101 @@ statSummary stats =
 
 
 
+-- 劇本測試頁（舞台播放器）
+
+
+
+viewStage : Model -> Html Msg
+viewStage model =
+    case model.stage of
+        Nothing ->
+            text ""
+
+        Just session ->
+            Html.map StageMsg (Stage.view session.script session.playback)
+
+
+viewStageTest : Model -> Html Msg
+viewStageTest model =
+    let
+        events =
+            model.state.events
+                |> Dict.values
+                |> List.map (\ev -> { id = Domain.Types.eventIdOf ev, title = (Domain.Types.baseOf ev).title })
+    in
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "劇本測試" ]
+            , span [ class "subtitle" ] [ text "輸入事件 ID 播放演出；僅供測試舞台播放器，不會更動遊戲狀態" ]
+            ]
+        , div [ class "test-play-row" ]
+            [ input
+                [ class "test-input"
+                , type_ "text"
+                , placeholder "輸入事件 ID，例如 ev_lin_chat1"
+                , value model.testEventId
+                , onInput StageInput
+                ]
+                []
+            , button [ class "btn btn-primary", onClick StagePlay ] [ text "▶ 播放" ]
+            , button [ class "btn btn-outline", onClick StageDemo ] [ text "播放示範腳本" ]
+            ]
+        , case model.stageError of
+            Just err ->
+                div [ class "test-error" ] [ text err ]
+
+            Nothing ->
+                text ""
+        , div [ class "test-section-title" ] [ text "可播放事件（點擊填入 ID）" ]
+        , div [ class "test-event-chips" ] (List.map viewTestEventChip events)
+        , viewStageResult model.stageResult
+        , div [ class "test-help" ]
+            [ text "操作：空白鍵＝下一句（按住快進）｜↑↓＝移動選項｜Enter＝確認選項｜滑鼠點擊對話框可推進、點選項可直接選擇" ]
+        ]
+
+
+viewTestEventChip : { id : String, title : String } -> Html Msg
+viewTestEventChip ev =
+    button
+        [ class "test-event-chip"
+        , onClick (StageInput ev.id)
+        ]
+        [ span [ class "test-chip-id" ] [ text ev.id ]
+        , span [ class "test-chip-title" ] [ text ev.title ]
+        ]
+
+
+viewStageResult : Maybe Stage.Result -> Html Msg
+viewStageResult maybeResult =
+    case maybeResult of
+        Nothing ->
+            text ""
+
+        Just result ->
+            div [ class "test-result" ]
+                [ div [ class "test-result-head" ]
+                    [ h3 [] [ text "播放結束・已返回選擇結果" ]
+                    , span [ class "badge badge-trust" ] [ text ("事件 " ++ result.scriptId) ]
+                    ]
+                , div [ class "muted" ] [ text ("劇本：" ++ result.scriptTitle) ]
+                , if List.isEmpty result.choices then
+                    div [ class "muted" ] [ text "這次播放沒有做出任何選擇。" ]
+
+                  else
+                    ol [ class "test-result-list" ]
+                        (List.map
+                            (\choice ->
+                                li []
+                                    [ span [ class "test-result-beat" ] [ text ("[" ++ choice.beatId ++ "]") ]
+                                    , text (" 選項 #" ++ String.fromInt choice.optionIndex ++ "：" ++ choice.label)
+                                    ]
+                            )
+                            result.choices
+                        )
+                ]
+
+
+
 -- STYLES
 
 
@@ -1562,5 +1829,175 @@ body {
 @media (max-width: 760px) {
   .detail-grid { grid-template-columns: 1fr; }
   .hud-resources { gap: 8px; }
+}
+
+/* ---- 劇本測試頁 ---- */
+.test-play-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.test-input {
+  flex: 1 1 260px; min-width: 200px; padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 10px; font: inherit; background: #fffdfd; color: var(--ink);
+}
+.test-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217, 107, 138, 0.15); }
+.test-error { font-size: 12px; color: var(--danger); background: #fdeeee; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
+.test-section-title { font-size: 12px; font-weight: 700; color: var(--accent-deep); margin: 14px 0 8px; }
+.test-event-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.test-event-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;
+  background: #fffdfd; border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px;
+  cursor: pointer; font: inherit; transition: all .12s;
+}
+.test-event-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.test-chip-id { font-size: 11px; font-weight: 700; color: var(--accent-deep); font-family: Consolas, monospace; }
+.test-chip-title { font-size: 12px; color: var(--muted); }
+.test-result { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.test-result-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.test-result-head h3 { margin: 0; font-size: 15px; }
+.test-result-list { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+.test-result-list li { margin-bottom: 4px; }
+.test-result-beat { font-family: Consolas, monospace; font-size: 12px; color: var(--accent-deep); font-weight: 700; }
+.test-help { font-size: 11px; color: var(--muted); margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+
+/* ---- 舞台播放器 ---- */
+.stage-overlay {
+  position: fixed; inset: 0; z-index: 90; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: #1e141b;
+}
+.stage-scene {
+  position: absolute; inset: 0; background-color: #2a1d26;
+  background-size: cover; background-position: center;
+  background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);
+}
+.stage-scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 12, 18, 0.18) 0%, rgba(20, 12, 18, 0.04) 45%, rgba(20, 12, 18, 0.72) 100%);
+}
+.stage-topbar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 18px;
+}
+.stage-title { color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
+.stage-close {
+  background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.stage-close:hover { background: rgba(255, 255, 255, 0.28); }
+.stage-actor {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 172px;
+}
+.stage-actor-inner { height: min(72vh, 600px); display: flex; align-items: flex-end; justify-content: center; }
+.stage-stand {
+  height: 100%; width: auto; max-width: 92vw; object-fit: contain;
+  transform-origin: center bottom; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.4));
+}
+.stage-stand-fallback {
+  width: 220px; height: 320px; border-radius: 16px; background: rgba(255, 255, 255, 0.12);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+@keyframes stage-jump {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-36px); }
+  45% { transform: translateY(0); }
+  60% { transform: translateY(-16px); }
+  78% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+@keyframes stage-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-10px) rotate(-1.5deg); }
+  30% { transform: translateX(9px) rotate(1.5deg); }
+  45% { transform: translateX(-8px) rotate(-1deg); }
+  60% { transform: translateX(7px) rotate(1deg); }
+  75% { transform: translateX(-4px); }
+  90% { transform: translateX(3px); }
+}
+@keyframes stage-bob {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-6px); }
+  85% { transform: translateY(0); }
+}
+@keyframes stage-nod {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  35% { transform: translateY(8px) scaleY(0.97); }
+  65% { transform: translateY(0) scaleY(1); }
+}
+@keyframes stage-sink {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(22px) scale(0.97); }
+  100% { transform: translateY(16px) scale(0.97); }
+}
+@keyframes stage-recoil {
+  0% { transform: translateX(0) scale(1) rotate(0); }
+  30% { transform: translateX(26px) scale(0.96) rotate(1.5deg); }
+  60% { transform: translateX(14px) scale(0.98) rotate(0.6deg); }
+  100% { transform: translateX(0) scale(1) rotate(0); }
+}
+@keyframes stage-leanin {
+  0% { transform: scale(1) translateY(0); }
+  45% { transform: scale(1.07) translateY(-10px); }
+  100% { transform: scale(1.03) translateY(-4px); }
+}
+@keyframes stage-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(2.2deg); }
+}
+@keyframes stage-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.08); }
+  60% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+.stage-stand.motion-jump { animation: stage-jump .55s ease-out; }
+.stage-stand.motion-shake { animation: stage-shake .5s linear; }
+.stage-stand.motion-bob { animation: stage-bob .7s ease-in-out; }
+.stage-stand.motion-nod { animation: stage-nod .5s ease-in-out; }
+.stage-stand.motion-sink { animation: stage-sink .6s ease-out forwards; }
+.stage-stand.motion-recoil { animation: stage-recoil .5s ease-out; }
+.stage-stand.motion-leanin { animation: stage-leanin .55s ease-out forwards; }
+.stage-stand.motion-sway { animation: stage-sway .8s ease-in-out; }
+.stage-stand.motion-pop { animation: stage-pop .4s ease-out; }
+.stage-dialogue {
+  position: relative; z-index: 2; margin: 0 auto 24px; width: min(920px, calc(100% - 40px));
+  background: rgba(255, 252, 253, 0.96); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 20px 16px; box-shadow: 0 14px 40px rgba(20, 10, 16, 0.35);
+  cursor: pointer; min-height: 148px; display: flex; flex-direction: column; gap: 6px;
+}
+.stage-namebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stage-speaker { font-size: 15px; font-weight: 700; color: var(--accent-deep); }
+.stage-speaker.narrator { color: var(--muted); }
+.stage-expr { font-size: 11px; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 8px; border-radius: 6px; font-weight: 700; }
+.stage-sfx { font-size: 11px; color: var(--gold); }
+.stage-counter { margin-left: auto; font-size: 11px; color: var(--muted); }
+.stage-text { margin: 4px 0 0; font-size: 17px; line-height: 1.85; min-height: 64px; }
+.stage-caret { color: var(--accent); margin-left: 2px; animation: stage-blink .8s steps(2) infinite; }
+@keyframes stage-blink { 50% { opacity: 0; } }
+.stage-choice-panel {
+  position: relative; z-index: 2; margin: 0 auto 24px; width: min(680px, calc(100% - 40px));
+  display: flex; flex-direction: column; gap: 10px;
+}
+.stage-choice-prompt {
+  text-align: center; color: #fff; font-weight: 700; letter-spacing: 2px; font-size: 13px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+.stage-choice-list { display: flex; flex-direction: column; gap: 8px; }
+.stage-choice-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+  font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+  background: rgba(255, 252, 253, 0.94); color: var(--ink); border: 2px solid transparent;
+  box-shadow: 0 6px 18px rgba(20, 10, 16, 0.28); transition: all .12s;
+}
+.stage-choice-btn:hover:not(.locked) { border-color: var(--accent); }
+.stage-choice-btn.selected { border-color: var(--accent); background: #fff; color: var(--accent-deep); transform: translateX(4px); }
+.stage-choice-btn.locked { opacity: .55; cursor: not-allowed; }
+.stage-choice-lock { font-size: 11px; font-weight: 600; color: var(--muted); }
+.stage-footer {
+  position: absolute; bottom: 6px; left: 0; right: 0; z-index: 3; text-align: center;
+  font-size: 11px; color: rgba(255, 255, 255, 0.78); pointer-events: none;
 }
 """
