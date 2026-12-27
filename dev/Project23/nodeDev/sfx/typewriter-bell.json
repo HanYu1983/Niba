@@ -1,0 +1,40 @@
+{
+  "name": "typewriter_bell",
+  "bpm": 120,
+  "ticksPerBeat": 480,
+  "timeUnit": "second",
+  "tracks": [
+    {
+      "name": "Carriage bell",
+      "channel": 1,
+      "program": "glockenspiel",
+      "volume": 110,
+      "notes": [
+        {
+          "pitch": "E6",
+          "start": 0,
+          "duration": 0.85,
+          "velocity": 102
+        }
+      ]
+    },
+    {
+      "name": "Bell mechanism",
+      "channel": 10,
+      "notes": [
+        {
+          "pitch": "side_stick",
+          "start": 0,
+          "duration": 0.02,
+          "velocity": 58
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0,
+          "duration": 0.015,
+          "velocity": 40
+        }
+      ]
+    }
+  ]
+}

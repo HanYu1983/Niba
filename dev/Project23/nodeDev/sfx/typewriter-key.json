@@ -1,0 +1,38 @@
+{
+  "name": "typewriter_key",
+  "bpm": 120,
+  "ticksPerBeat": 480,
+  "timeUnit": "second",
+  "tracks": [
+    {
+      "name": "Key click",
+      "channel": 10,
+      "notes": [
+        {
+          "pitch": "side_stick",
+          "start": 0,
+          "duration": 0.02,
+          "velocity": 98
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0,
+          "duration": 0.015,
+          "velocity": 46
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.004,
+          "duration": 0.02,
+          "velocity": 80
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.009,
+          "duration": 0.03,
+          "velocity": 62
+        }
+      ]
+    }
+  ]
+}

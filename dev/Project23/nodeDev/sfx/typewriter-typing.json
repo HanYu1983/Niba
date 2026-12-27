@@ -1,0 +1,443 @@
+{
+  "name": "typewriter_typing",
+  "bpm": 120,
+  "ticksPerBeat": 480,
+  "timeUnit": "second",
+  "tracks": [
+    {
+      "name": "Bell",
+      "channel": 1,
+      "program": "glockenspiel",
+      "volume": 110,
+      "pan": 72,
+      "notes": [
+        {
+          "pitch": "E6",
+          "start": 1.785,
+          "duration": 0.9,
+          "velocity": 104
+        }
+      ]
+    },
+    {
+      "name": "Typewriter mechanics",
+      "channel": 10,
+      "notes": [
+        {
+          "pitch": "side_stick",
+          "start": 0,
+          "duration": 0.02,
+          "velocity": 100
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.001,
+          "duration": 0.015,
+          "velocity": 51
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.002,
+          "duration": 0.02,
+          "velocity": 91
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.007,
+          "duration": 0.03,
+          "velocity": 55
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.134,
+          "duration": 0.02,
+          "velocity": 92
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.135,
+          "duration": 0.015,
+          "velocity": 43
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.135,
+          "duration": 0.02,
+          "velocity": 86
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.14,
+          "duration": 0.03,
+          "velocity": 60
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.3,
+          "duration": 0.02,
+          "velocity": 99
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.301,
+          "duration": 0.015,
+          "velocity": 41
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.307,
+          "duration": 0.02,
+          "velocity": 82
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.312,
+          "duration": 0.03,
+          "velocity": 59
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.413,
+          "duration": 0.02,
+          "velocity": 97
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.414,
+          "duration": 0.015,
+          "velocity": 45
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.42,
+          "duration": 0.02,
+          "velocity": 87
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.425,
+          "duration": 0.03,
+          "velocity": 56
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.56,
+          "duration": 0.02,
+          "velocity": 101
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.561,
+          "duration": 0.015,
+          "velocity": 42
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.564,
+          "duration": 0.02,
+          "velocity": 90
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.569,
+          "duration": 0.03,
+          "velocity": 59
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.669,
+          "duration": 0.02,
+          "velocity": 90
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.67,
+          "duration": 0.015,
+          "velocity": 44
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.673,
+          "duration": 0.02,
+          "velocity": 87
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.678,
+          "duration": 0.03,
+          "velocity": 55
+        },
+        {
+          "pitch": "side_stick",
+          "start": 0.838,
+          "duration": 0.02,
+          "velocity": 99
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 0.839,
+          "duration": 0.015,
+          "velocity": 43
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 0.839,
+          "duration": 0.02,
+          "velocity": 83
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 0.844,
+          "duration": 0.03,
+          "velocity": 56
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.003,
+          "duration": 0.02,
+          "velocity": 93
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.004,
+          "duration": 0.015,
+          "velocity": 51
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 1.006,
+          "duration": 0.02,
+          "velocity": 88
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.011,
+          "duration": 0.03,
+          "velocity": 60
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.149,
+          "duration": 0.02,
+          "velocity": 99
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.15,
+          "duration": 0.015,
+          "velocity": 48
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.157,
+          "duration": 0.02,
+          "velocity": 91
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 1.162,
+          "duration": 0.03,
+          "velocity": 58
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.305,
+          "duration": 0.02,
+          "velocity": 90
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.306,
+          "duration": 0.015,
+          "velocity": 43
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 1.312,
+          "duration": 0.02,
+          "velocity": 85
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.317,
+          "duration": 0.03,
+          "velocity": 61
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.445,
+          "duration": 0.02,
+          "velocity": 93
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.446,
+          "duration": 0.015,
+          "velocity": 41
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.451,
+          "duration": 0.02,
+          "velocity": 91
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 1.456,
+          "duration": 0.03,
+          "velocity": 64
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.785,
+          "duration": 0.02,
+          "velocity": 60
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.785,
+          "duration": 0.015,
+          "velocity": 44
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.855,
+          "duration": 0.015,
+          "velocity": 60
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.861,
+          "duration": 0.015,
+          "velocity": 38
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.888,
+          "duration": 0.015,
+          "velocity": 55
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.921,
+          "duration": 0.015,
+          "velocity": 49
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 1.954,
+          "duration": 0.015,
+          "velocity": 44
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 1.96,
+          "duration": 0.015,
+          "velocity": 28
+        },
+        {
+          "pitch": "side_stick",
+          "start": 1.987,
+          "duration": 0.015,
+          "velocity": 38
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 2.02,
+          "duration": 0.015,
+          "velocity": 33
+        },
+        {
+          "pitch": "side_stick",
+          "start": 2.053,
+          "duration": 0.015,
+          "velocity": 27
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 2.059,
+          "duration": 0.015,
+          "velocity": 17
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 2.086,
+          "duration": 0.015,
+          "velocity": 22
+        },
+        {
+          "pitch": "side_stick",
+          "start": 2.119,
+          "duration": 0.015,
+          "velocity": 16
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 2.225,
+          "duration": 0.05,
+          "velocity": 96
+        },
+        {
+          "pitch": "side_stick",
+          "start": 2.225,
+          "duration": 0.03,
+          "velocity": 70
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 2.225,
+          "duration": 0.02,
+          "velocity": 56
+        },
+        {
+          "pitch": "side_stick",
+          "start": 2.565,
+          "duration": 0.02,
+          "velocity": 92
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 2.565,
+          "duration": 0.015,
+          "velocity": 46
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 2.57,
+          "duration": 0.02,
+          "velocity": 80
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 2.575,
+          "duration": 0.03,
+          "velocity": 56
+        },
+        {
+          "pitch": "side_stick",
+          "start": 2.695,
+          "duration": 0.02,
+          "velocity": 96
+        },
+        {
+          "pitch": "closed_hihat",
+          "start": 2.695,
+          "duration": 0.015,
+          "velocity": 46
+        },
+        {
+          "pitch": "low_wood_block",
+          "start": 2.7,
+          "duration": 0.02,
+          "velocity": 80
+        },
+        {
+          "pitch": "hi_wood_block",
+          "start": 2.705,
+          "duration": 0.03,
+          "velocity": 56
+        }
+      ]
+    }
+  ]
+}
