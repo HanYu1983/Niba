@@ -9,7 +9,7 @@
  *   - 輸出檔案寫入 manifest 中定義、相對於 assets 目錄的 path
  *
  * 用法：
- *   node generate-images.mjs                 # 全部生成（已存在的檔案會跳過）
+ *   node generate-images.mjs                 # 全部生成（已存在且 input 未變會跳過）
  *   node generate-images.mjs --force         # 覆寫已存在的檔案
  *   node generate-images.mjs --only h_lin    # 只跑 id 含 h_lin 的項目
  *   node generate-images.mjs --type scene    # 只跑場景（或 character、item、texture）
@@ -17,16 +17,22 @@
  *   node generate-images.mjs --unet zit_v12.safetensors   # 指定 zit 系列 UNET 權重
  *   node generate-images.mjs --url http://host:8000
  *
+ * 變更偵測（image-generate-report.json）：
+ *   每次成功生成後，把當時的 input（prompt、尺寸、去背、模型等）寫入 nodeDev/image-generate-report.json。
+ *   再次執行時若某項目的 input 與 report 記錄不同，就會重新生成該項目（即使檔案已存在）。
+ *
  * 生圖工作流：z-image / zit turbo（對應 comfyui_mcp 的 workflow_z_image_turbo.json）
  */
 
 import { mkdir, readFile, writeFile, stat } from "node:fs/promises";
 import { dirname, resolve, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadReport, inputChanged, saveReport, recordGenerated } from "./generate-report.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = resolve(HERE, "../elmDev/public/assets");
 const MANIFEST_PATH = join(ASSETS_DIR, "image-manifest.json");
+const REPORT_PATH = join(HERE, "image-generate-report.json");
 
 // ---- CLI 參數 ----------------------------------------------------------------
 
@@ -269,6 +275,22 @@ function taskNote(type) {
   return needsBgRemoval(type) ? ", 去背" : type === "texture" ? ", 平鋪" : ", 橫屏";
 }
 
+/** 決定一張圖生成結果的 input json（prompt 與所有影響 workflow 的參數）。 */
+function taskInput(t) {
+  return {
+    prompt: t.prompt,
+    width: t.size.width,
+    height: t.size.height,
+    removeBackground: needsBgRemoval(t.type),
+    model: { ...MODEL }
+  };
+}
+
+/** report 的 key：用輸出相對路徑，唯一對應一張圖。 */
+function taskKey(t) {
+  return t.path;
+}
+
 /** 拒絕路徑遍歷，限制輸出在 ASSETS_DIR 之內。 */
 function safeTarget(relPath) {
   const clean = String(relPath).replace(/\\/g, "/").replace(/^\/+/, "");
@@ -286,6 +308,7 @@ async function exists(p) {
 
 async function main() {
   const manifest = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
+  const report = await loadReport(REPORT_PATH, "image-manifest.json");
   let tasks = collectTasks(manifest);
 
   if (OPT.only) tasks = tasks.filter((t) => t.id.includes(OPT.only));
@@ -296,32 +319,54 @@ async function main() {
     return;
   }
 
+  // 判斷每項是否為「input 已變更需重生成」
+  const plan = [];
+  for (const t of tasks) {
+    const key = taskKey(t);
+    const input = taskInput(t);
+    const changed = inputChanged(report, key, input);
+    const present = await exists(safeTarget(t.path));
+    plan.push({ t, key, input, changed, present });
+  }
+
   console.log(`ComfyUI: ${OPT.url}`);
   console.log(`Assets : ${ASSETS_DIR}`);
+  console.log(`Report : ${REPORT_PATH}`);
   console.log(`待辦   : ${tasks.length} 項${OPT.only ? ` (only=${OPT.only})` : ""}${OPT.type ? ` (type=${OPT.type})` : ""}`);
   console.log("");
 
   if (OPT.dryRun) {
-    for (const t of tasks) {
-      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t.type)})`);
+    for (const { t, changed, present } of plan) {
+      let note = "";
+      if (OPT.force) note = "，force";
+      else if (changed) note = "，⚠ input 已變更→重新生成";
+      else if (!present) note = "，檔案不存在";
+      else note = "，跳過（未變）";
+      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t.type)}${note})`);
     }
     return;
   }
 
-  let ok = 0, skipped = 0, failed = 0;
-  for (let i = 0; i < tasks.length; i++) {
-    const t = tasks[i];
+  let ok = 0, skipped = 0, failed = 0, regenerated = 0, baselined = 0;
+  for (let i = 0; i < plan.length; i++) {
+    const { t, key, input, changed, present } = plan[i];
     const dest = safeTarget(t.path);
-    const tag = `[${i + 1}/${tasks.length}]`;
+    const tag = `[${i + 1}/${plan.length}]`;
     const mode = taskModeLabel(t.type);
 
-    if (!OPT.force && await exists(dest)) {
-      console.log(`${tag} ⏭  跳過（已存在）${t.label} -> ${t.path}`);
+    if (!OPT.force && present && !changed) {
+      // 檔案存在且 input 未變（或 report 尚無紀錄→建立基線）
+      if (!report.items[key]) {
+        report.items[key] = { id: t.id, label: t.label, type: t.type, path: t.path, input, generatedAt: null, note: "baseline（既有檔案，未重新生成）" };
+        baselined++;
+      }
+      console.log(`${tag} ⏭  跳過（${report.items[key]?.note ? "建立基線" : "已存在且 input 未變"}）${t.label} -> ${t.path}`);
       skipped++;
       continue;
     }
 
-    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}) -> ${t.path}`);
+    const reason = OPT.force ? "force" : changed ? "input 已變更" : "檔案不存在";
+    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}, ${reason}) -> ${t.path}`);
     try {
       const wf = buildWorkflow({
         prompt: t.prompt,
@@ -332,16 +377,21 @@ async function main() {
       const promptId = await submit(wf);
       const entry = await waitFor(promptId, t.label);
       const bytes = await downloadFirstImage(entry, dest, t.label);
+      await recordGenerated(report, REPORT_PATH, key, {
+        id: t.id, label: t.label, type: t.type, path: t.path, input, bytes
+      });
       console.log(`\r  ✅ ${t.label} 完成 (${(bytes / 1024).toFixed(0)} KB) -> ${t.path}      `);
       ok++;
+      if (changed) regenerated++;
     } catch (e) {
       console.log(`\r  ❌ ${t.label} 失敗: ${e.message}`);
       failed++;
     }
   }
 
+  await saveReport(report, REPORT_PATH);
   console.log("");
-  console.log(`完成：成功 ${ok}、跳過 ${skipped}、失敗 ${failed}`);
+  console.log(`完成：成功 ${ok}（其中 input 變更重生成 ${regenerated}）、跳過 ${skipped}（含建立基線 ${baselined}）、失敗 ${failed}`);
   if (failed > 0) process.exitCode = 1;
 }
 

@@ -1,0 +1,1606 @@
+{
+  "version": 1,
+  "items": {
+    "bgm_campus": {
+      "id": "bgm_campus",
+      "kind": "bgm",
+      "midiPath": "audio/bgm_campus.mid",
+      "path": "audio/bgm_campus.wav",
+      "input": {
+        "prompt": {
+          "name": "bgm_campus",
+          "bpm": 96,
+          "ticksPerBeat": 480,
+          "timeUnit": "beat",
+          "tracks": [
+            {
+              "name": "Piano",
+              "channel": 1,
+              "program": "acoustic_grand_piano",
+              "volume": 92,
+              "notes": [
+                {
+                  "pitch": "C4",
+                  "start": 0,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "E4",
+                  "start": 0.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "G4",
+                  "start": 1,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "C5",
+                  "start": 1.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "C4",
+                  "start": 2,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "E4",
+                  "start": 2.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "G4",
+                  "start": 3,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "C5",
+                  "start": 3.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "A3",
+                  "start": 4,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "C4",
+                  "start": 4.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "E4",
+                  "start": 5,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "A4",
+                  "start": 5.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "A3",
+                  "start": 6,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "C4",
+                  "start": 6.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "E4",
+                  "start": 7,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "A4",
+                  "start": 7.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "F3",
+                  "start": 8,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "A3",
+                  "start": 8.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "C4",
+                  "start": 9,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "F4",
+                  "start": 9.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "F3",
+                  "start": 10,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "A3",
+                  "start": 10.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "C4",
+                  "start": 11,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "F4",
+                  "start": 11.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "G3",
+                  "start": 12,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "B3",
+                  "start": 12.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "D4",
+                  "start": 13,
+                  "duration": 0.55,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "G4",
+                  "start": 13.5,
+                  "duration": 0.55,
+                  "velocity": 72
+                },
+                {
+                  "pitch": "G3",
+                  "start": 14,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "B3",
+                  "start": 14.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                },
+                {
+                  "pitch": "D4",
+                  "start": 15,
+                  "duration": 0.55,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "G4",
+                  "start": 15.5,
+                  "duration": 0.55,
+                  "velocity": 68
+                }
+              ]
+            },
+            {
+              "name": "Music Box",
+              "channel": 2,
+              "program": "music_box",
+              "volume": 86,
+              "notes": [
+                {
+                  "pitch": "E5",
+                  "start": 0,
+                  "duration": 1,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "G5",
+                  "start": 1,
+                  "duration": 0.5,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "A5",
+                  "start": 1.5,
+                  "duration": 0.5,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "G5",
+                  "start": 2,
+                  "duration": 1.5,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "E5",
+                  "start": 4,
+                  "duration": 1,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "C5",
+                  "start": 5,
+                  "duration": 0.5,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "D5",
+                  "start": 5.5,
+                  "duration": 0.5,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "E5",
+                  "start": 6,
+                  "duration": 1.5,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "F5",
+                  "start": 8,
+                  "duration": 1,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "A5",
+                  "start": 9,
+                  "duration": 0.5,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "C6",
+                  "start": 9.5,
+                  "duration": 0.5,
+                  "velocity": 86
+                },
+                {
+                  "pitch": "A5",
+                  "start": 10,
+                  "duration": 1.5,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "B5",
+                  "start": 12,
+                  "duration": 1,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "D5",
+                  "start": 13,
+                  "duration": 0.5,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "G5",
+                  "start": 14,
+                  "duration": 1.5,
+                  "velocity": 96
+                }
+              ]
+            },
+            {
+              "name": "Bass",
+              "channel": 3,
+              "program": "acoustic_bass",
+              "volume": 84,
+              "notes": [
+                {
+                  "pitch": "C3",
+                  "start": 0,
+                  "duration": 1.8,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "C3",
+                  "start": 2,
+                  "duration": 1.8,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "A2",
+                  "start": 4,
+                  "duration": 1.8,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "A2",
+                  "start": 6,
+                  "duration": 1.8,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "F2",
+                  "start": 8,
+                  "duration": 1.8,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "F2",
+                  "start": 10,
+                  "duration": 1.8,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "G2",
+                  "start": 12,
+                  "duration": 1.8,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "G2",
+                  "start": 14,
+                  "duration": 1.8,
+                  "velocity": 76
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": true,
+        "loopSeconds": 10,
+        "midiPath": "audio/bgm_campus.mid",
+        "path": "audio/bgm_campus.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "bgm_romance": {
+      "id": "bgm_romance",
+      "kind": "bgm",
+      "midiPath": "audio/bgm_romance.mid",
+      "path": "audio/bgm_romance.wav",
+      "input": {
+        "prompt": {
+          "name": "bgm_romance",
+          "bpm": 80,
+          "ticksPerBeat": 480,
+          "timeUnit": "beat",
+          "tracks": [
+            {
+              "name": "Warm Pad",
+              "channel": 1,
+              "program": "pad_2_warm",
+              "volume": 78,
+              "notes": [
+                {
+                  "pitch": "F3",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "A3",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "C4",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "E4",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "D3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "F3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "A3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "C4",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "Bb2",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "D3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "F3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "A3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "C3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "E3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "G3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 62
+                },
+                {
+                  "pitch": "Bb3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 62
+                }
+              ]
+            },
+            {
+              "name": "Glockenspiel",
+              "channel": 2,
+              "program": "glockenspiel",
+              "volume": 84,
+              "notes": [
+                {
+                  "pitch": "A5",
+                  "start": 0,
+                  "duration": 1.5,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "C6",
+                  "start": 1.5,
+                  "duration": 0.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "A5",
+                  "start": 2,
+                  "duration": 1.5,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "F5",
+                  "start": 4,
+                  "duration": 1.5,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "G5",
+                  "start": 5.5,
+                  "duration": 0.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "A5",
+                  "start": 6,
+                  "duration": 1.5,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "D6",
+                  "start": 8,
+                  "duration": 1.5,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "C6",
+                  "start": 9.5,
+                  "duration": 0.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "A5",
+                  "start": 10,
+                  "duration": 1.5,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "G5",
+                  "start": 12,
+                  "duration": 1,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "E5",
+                  "start": 13,
+                  "duration": 0.5,
+                  "velocity": 78
+                },
+                {
+                  "pitch": "F5",
+                  "start": 13.5,
+                  "duration": 2,
+                  "velocity": 94
+                }
+              ]
+            },
+            {
+              "name": "Piano",
+              "channel": 3,
+              "program": "acoustic_grand_piano",
+              "volume": 82,
+              "notes": [
+                {
+                  "pitch": "F4",
+                  "start": 0,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "F4",
+                  "start": 2,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "A4",
+                  "start": 0.5,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "A4",
+                  "start": 2.5,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "C5",
+                  "start": 1,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "C5",
+                  "start": 3,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "D4",
+                  "start": 4,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "D4",
+                  "start": 6,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "F4",
+                  "start": 4.5,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "F4",
+                  "start": 6.5,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "A4",
+                  "start": 5,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "A4",
+                  "start": 7,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "Bb3",
+                  "start": 8,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "Bb3",
+                  "start": 10,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "D4",
+                  "start": 8.5,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "D4",
+                  "start": 10.5,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "F4",
+                  "start": 9,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "F4",
+                  "start": 11,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "C4",
+                  "start": 12,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "C4",
+                  "start": 14,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "E4",
+                  "start": 12.5,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "E4",
+                  "start": 14.5,
+                  "duration": 0.6,
+                  "velocity": 66
+                },
+                {
+                  "pitch": "G4",
+                  "start": 13,
+                  "duration": 0.6,
+                  "velocity": 70
+                },
+                {
+                  "pitch": "G4",
+                  "start": 15,
+                  "duration": 0.6,
+                  "velocity": 66
+                }
+              ]
+            },
+            {
+              "name": "Bass",
+              "channel": 4,
+              "program": "acoustic_bass",
+              "volume": 78,
+              "notes": [
+                {
+                  "pitch": "F2",
+                  "start": 0,
+                  "duration": 3.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "D2",
+                  "start": 4,
+                  "duration": 3.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "Bb1",
+                  "start": 8,
+                  "duration": 3.5,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "C2",
+                  "start": 12,
+                  "duration": 3.5,
+                  "velocity": 80
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": true,
+        "loopSeconds": 12,
+        "midiPath": "audio/bgm_romance.mid",
+        "path": "audio/bgm_romance.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "bgm_ending": {
+      "id": "bgm_ending",
+      "kind": "bgm",
+      "midiPath": "audio/bgm_ending.mid",
+      "path": "audio/bgm_ending.wav",
+      "input": {
+        "prompt": {
+          "name": "bgm_ending",
+          "bpm": 84,
+          "ticksPerBeat": 480,
+          "timeUnit": "beat",
+          "tracks": [
+            {
+              "name": "Tubular Bells",
+              "channel": 1,
+              "program": "tubular_bells",
+              "volume": 86,
+              "notes": [
+                {
+                  "pitch": "D5",
+                  "start": 0,
+                  "duration": 1.5,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "G5",
+                  "start": 1.5,
+                  "duration": 1,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "B5",
+                  "start": 3,
+                  "duration": 0.8,
+                  "velocity": 86
+                },
+                {
+                  "pitch": "B5",
+                  "start": 4,
+                  "duration": 1.5,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "G5",
+                  "start": 5.5,
+                  "duration": 1,
+                  "velocity": 86
+                },
+                {
+                  "pitch": "E5",
+                  "start": 7,
+                  "duration": 0.8,
+                  "velocity": 84
+                },
+                {
+                  "pitch": "G5",
+                  "start": 8,
+                  "duration": 1.5,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "C6",
+                  "start": 9.5,
+                  "duration": 1,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "E6",
+                  "start": 11,
+                  "duration": 0.8,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "F#6",
+                  "start": 12,
+                  "duration": 1.5,
+                  "velocity": 94
+                },
+                {
+                  "pitch": "D6",
+                  "start": 13.5,
+                  "duration": 1,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "G5",
+                  "start": 14.5,
+                  "duration": 1.4,
+                  "velocity": 96
+                }
+              ]
+            },
+            {
+              "name": "Strings",
+              "channel": 2,
+              "program": "string_ensemble_1",
+              "volume": 76,
+              "notes": [
+                {
+                  "pitch": "G3",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "B3",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "D4",
+                  "start": 0,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "E3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "G3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "B3",
+                  "start": 4,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "C3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "E3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "G3",
+                  "start": 8,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "D3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "F#3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 64
+                },
+                {
+                  "pitch": "A3",
+                  "start": 12,
+                  "duration": 3.9,
+                  "velocity": 64
+                }
+              ]
+            },
+            {
+              "name": "Harp",
+              "channel": 3,
+              "program": "orchestral_harp",
+              "volume": 80,
+              "notes": [
+                {
+                  "pitch": "G4",
+                  "start": 0,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "B4",
+                  "start": 1,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "D5",
+                  "start": 2,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "G5",
+                  "start": 3,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "E4",
+                  "start": 4,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "G4",
+                  "start": 5,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "B4",
+                  "start": 6,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "E5",
+                  "start": 7,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "C4",
+                  "start": 8,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "E4",
+                  "start": 9,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "G4",
+                  "start": 10,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "C5",
+                  "start": 11,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "D4",
+                  "start": 12,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "F#4",
+                  "start": 13,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "A4",
+                  "start": 14,
+                  "duration": 1.1,
+                  "velocity": 76
+                },
+                {
+                  "pitch": "D5",
+                  "start": 15,
+                  "duration": 1.1,
+                  "velocity": 76
+                }
+              ]
+            },
+            {
+              "name": "Bass",
+              "channel": 4,
+              "program": "acoustic_bass",
+              "volume": 78,
+              "notes": [
+                {
+                  "pitch": "G2",
+                  "start": 0,
+                  "duration": 3.6,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "E2",
+                  "start": 4,
+                  "duration": 3.6,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "C2",
+                  "start": 8,
+                  "duration": 3.6,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "D2",
+                  "start": 12,
+                  "duration": 3.6,
+                  "velocity": 82
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": true,
+        "loopSeconds": 11.428571428571429,
+        "midiPath": "audio/bgm_ending.mid",
+        "path": "audio/bgm_ending.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_click": {
+      "id": "sfx_click",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_click.mid",
+      "path": "audio/sfx_click.wav",
+      "midiBytes": 91,
+      "wavBytes": 16196,
+      "durationSeconds": 0.183,
+      "input": {
+        "prompt": {
+          "name": "sfx_click",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Click",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "side_stick",
+                  "start": 0,
+                  "duration": 0.02,
+                  "velocity": 74
+                },
+                {
+                  "pitch": "hi_wood_block",
+                  "start": 0.003,
+                  "duration": 0.02,
+                  "velocity": 66
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_click.mid",
+        "path": "audio/sfx_click.wav"
+      },
+      "generatedAt": "2026-12-27T18:28:01.915Z"
+    },
+    "sfx_confirm": {
+      "id": "sfx_confirm",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_confirm.mid",
+      "path": "audio/sfx_confirm.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_confirm",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Chime",
+              "channel": 1,
+              "program": "glockenspiel",
+              "volume": 100,
+              "notes": [
+                {
+                  "pitch": "C6",
+                  "start": 0,
+                  "duration": 0.25,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "E6",
+                  "start": 0.08,
+                  "duration": 0.4,
+                  "velocity": 100
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_confirm.mid",
+        "path": "audio/sfx_confirm.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_cancel": {
+      "id": "sfx_cancel",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_cancel.mid",
+      "path": "audio/sfx_cancel.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_cancel",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Chime",
+              "channel": 1,
+              "program": "celesta",
+              "volume": 100,
+              "notes": [
+                {
+                  "pitch": "E5",
+                  "start": 0,
+                  "duration": 0.22,
+                  "velocity": 86
+                },
+                {
+                  "pitch": "C5",
+                  "start": 0.09,
+                  "duration": 0.35,
+                  "velocity": 80
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_cancel.mid",
+        "path": "audio/sfx_cancel.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_typewriter_key": {
+      "id": "sfx_typewriter_key",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_typewriter_key.mid",
+      "path": "audio/sfx_typewriter_key.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_typewriter_key",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Key click",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "side_stick",
+                  "start": 0,
+                  "duration": 0.02,
+                  "velocity": 98
+                },
+                {
+                  "pitch": "closed_hihat",
+                  "start": 0,
+                  "duration": 0.015,
+                  "velocity": 46
+                },
+                {
+                  "pitch": "hi_wood_block",
+                  "start": 0.004,
+                  "duration": 0.02,
+                  "velocity": 80
+                },
+                {
+                  "pitch": "low_wood_block",
+                  "start": 0.009,
+                  "duration": 0.03,
+                  "velocity": 62
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_typewriter_key.mid",
+        "path": "audio/sfx_typewriter_key.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_typewriter_bell": {
+      "id": "sfx_typewriter_bell",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_typewriter_bell.mid",
+      "path": "audio/sfx_typewriter_bell.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_typewriter_bell",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Carriage bell",
+              "channel": 1,
+              "program": "glockenspiel",
+              "volume": 110,
+              "notes": [
+                {
+                  "pitch": "E6",
+                  "start": 0,
+                  "duration": 0.85,
+                  "velocity": 102
+                }
+              ]
+            },
+            {
+              "name": "Bell mechanism",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "side_stick",
+                  "start": 0,
+                  "duration": 0.02,
+                  "velocity": 58
+                },
+                {
+                  "pitch": "closed_hihat",
+                  "start": 0,
+                  "duration": 0.015,
+                  "velocity": 40
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_typewriter_bell.mid",
+        "path": "audio/sfx_typewriter_bell.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_action": {
+      "id": "sfx_action",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_action.mid",
+      "path": "audio/sfx_action.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_action",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Marimba",
+              "channel": 1,
+              "program": "marimba",
+              "volume": 105,
+              "notes": [
+                {
+                  "pitch": "C5",
+                  "start": 0,
+                  "duration": 0.18,
+                  "velocity": 90
+                },
+                {
+                  "pitch": "G5",
+                  "start": 0.09,
+                  "duration": 0.3,
+                  "velocity": 100
+                }
+              ]
+            },
+            {
+              "name": "Tick",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "claves",
+                  "start": 0,
+                  "duration": 0.02,
+                  "velocity": 64
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_action.mid",
+        "path": "audio/sfx_action.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_buy": {
+      "id": "sfx_buy",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_buy.mid",
+      "path": "audio/sfx_buy.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_buy",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Coin",
+              "channel": 1,
+              "program": "glockenspiel",
+              "volume": 108,
+              "notes": [
+                {
+                  "pitch": "B6",
+                  "start": 0,
+                  "duration": 0.22,
+                  "velocity": 96
+                },
+                {
+                  "pitch": "E7",
+                  "start": 0.07,
+                  "duration": 0.45,
+                  "velocity": 104
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_buy.mid",
+        "path": "audio/sfx_buy.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_event_start": {
+      "id": "sfx_event_start",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_event_start.mid",
+      "path": "audio/sfx_event_start.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_event_start",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Arpeggio",
+              "channel": 1,
+              "program": "glockenspiel",
+              "volume": 105,
+              "notes": [
+                {
+                  "pitch": "C5",
+                  "start": 0,
+                  "duration": 0.3,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "E5",
+                  "start": 0.07,
+                  "duration": 0.3,
+                  "velocity": 92
+                },
+                {
+                  "pitch": "G5",
+                  "start": 0.14,
+                  "duration": 0.3,
+                  "velocity": 96
+                },
+                {
+                  "pitch": "C6",
+                  "start": 0.21,
+                  "duration": 0.65,
+                  "velocity": 104
+                }
+              ]
+            },
+            {
+              "name": "Shimmer",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "jingle_bell",
+                  "start": 0.21,
+                  "duration": 0.03,
+                  "velocity": 46
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_event_start.mid",
+        "path": "audio/sfx_event_start.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_settlement": {
+      "id": "sfx_settlement",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_settlement.mid",
+      "path": "audio/sfx_settlement.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_settlement",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Chord",
+              "channel": 1,
+              "program": "celesta",
+              "volume": 105,
+              "notes": [
+                {
+                  "pitch": "C5",
+                  "start": 0,
+                  "duration": 0.6,
+                  "velocity": 86
+                },
+                {
+                  "pitch": "E5",
+                  "start": 0.06,
+                  "duration": 0.6,
+                  "velocity": 88
+                },
+                {
+                  "pitch": "G5",
+                  "start": 0.12,
+                  "duration": 0.9,
+                  "velocity": 94
+                }
+              ]
+            },
+            {
+              "name": "Sparkle",
+              "channel": 2,
+              "program": "glockenspiel",
+              "volume": 100,
+              "notes": [
+                {
+                  "pitch": "C6",
+                  "start": 0.2,
+                  "duration": 0.7,
+                  "velocity": 90
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_settlement.mid",
+        "path": "audio/sfx_settlement.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    },
+    "sfx_error": {
+      "id": "sfx_error",
+      "kind": "sfx",
+      "midiPath": "audio/sfx_error.mid",
+      "path": "audio/sfx_error.wav",
+      "input": {
+        "prompt": {
+          "name": "sfx_error",
+          "bpm": 120,
+          "ticksPerBeat": 480,
+          "timeUnit": "second",
+          "tracks": [
+            {
+              "name": "Low wood",
+              "channel": 10,
+              "program": "percussion",
+              "notes": [
+                {
+                  "pitch": "low_wood_block",
+                  "start": 0,
+                  "duration": 0.05,
+                  "velocity": 82
+                },
+                {
+                  "pitch": "low_wood_block",
+                  "start": 0.11,
+                  "duration": 0.08,
+                  "velocity": 64
+                }
+              ]
+            }
+          ]
+        },
+        "rate": 44100,
+        "loop": false,
+        "loopSeconds": null,
+        "midiPath": "audio/sfx_error.mid",
+        "path": "audio/sfx_error.wav"
+      },
+      "generatedAt": null,
+      "note": "baseline（既有檔案，未重新生成）"
+    }
+  },
+  "manifest": "audio-manifest.json",
+  "updatedAt": "2026-12-27T18:28:02.023Z"
+}
