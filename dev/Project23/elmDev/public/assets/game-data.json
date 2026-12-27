@@ -666,7 +666,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "害羞",
             "sfx": null,
             "text": "……謝謝你，難得有人不打擾我。",
             "effects": {
@@ -691,7 +691,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "微笑",
             "sfx": null,
             "text": "對了，你也是為了下週的期末報告才來嗎？",
             "effects": null,
@@ -824,7 +824,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "害羞",
             "sfx": null,
             "text": "下次……如果不趕時間，可以再一起讀嗎？",
             "effects": null,
@@ -944,7 +944,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "感動",
             "sfx": null,
             "text": "你……不以為我麻煩嗎？那，這本也借你吧。",
             "effects": {
@@ -971,7 +971,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "害羞",
             "sfx": null,
             "text": "書頁裡還夾著我寫的眉批……別笑我啊。",
             "effects": null,
@@ -984,7 +984,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "不好意思",
             "sfx": null,
             "text": "啊，謝謝你提醒。我自己來就好。",
             "effects": {
@@ -1144,7 +1144,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "害羞",
             "sfx": null,
             "text": "改天換我撐傘送你……這句話，我會記住。",
             "effects": {
@@ -1181,7 +1181,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "開心",
             "sfx": null,
             "text": "哈哈，你倒是比還勇敢。",
             "effects": {
@@ -1274,7 +1274,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "失落",
             "sfx": null,
             "text": "我……有時候會想，是不是只會讀書，其實什麼都不會。",
             "effects": null,
@@ -1439,7 +1439,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "溫柔",
             "sfx": null,
             "text": "……我收下了。下一次，換我慢慢說給你聽。",
             "effects": {
@@ -1464,7 +1464,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "高興",
             "sfx": null,
             "text": "其實你願意回來，我就已經很高興了。",
             "effects": null,
@@ -1520,7 +1520,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "緊張",
             "sfx": null,
             "text": "三週過得比我想像中快。你……還願意繼續和我一起看書嗎？",
             "effects": null,
@@ -1601,7 +1601,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_lin"
             },
-            "expression": null,
+            "expression": "溫柔",
             "sfx": null,
             "text": "以後每一頁，都想和你一起讀。",
             "effects": null,
@@ -1711,7 +1711,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "開心",
             "sfx": null,
             "text": "嘿，別客氣，下次一起跑啊！",
             "effects": {
@@ -1736,7 +1736,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "認真",
             "sfx": null,
             "text": "先拉拉筋，別一上來就衝，會受傷的喔。",
             "effects": null,
@@ -1788,7 +1788,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "得意",
             "sfx": null,
             "text": "你最近體力變好了嘛，要不要試試我的間歇課表？",
             "effects": null,
@@ -1869,7 +1869,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "微笑",
             "sfx": null,
             "text": "有你陪著，連最累的那組都沒那麼難熬了。",
             "effects": null,
@@ -1982,7 +1982,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "失落",
             "sfx": null,
             "text": "……謝啦。其實我一直怕拖累大家。",
             "effects": {
@@ -2009,7 +2009,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "緊張",
             "sfx": null,
             "text": "別跟教練說喔，我可不想被排掉下週的練習。",
             "effects": null,
@@ -2074,7 +2074,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "失落",
             "sfx": null,
             "text": "教練說我這季最好成績沒進步……你覺得我很慢吧？",
             "effects": null,
@@ -2237,7 +2237,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "俏皮",
             "sfx": null,
             "text": "哼……行吧，下次陪我跑完一整圈再說。",
             "effects": {
@@ -2262,7 +2262,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "認真",
             "sfx": null,
             "text": "不准偷懶，也不准再拿成績跟我亂比較。",
             "effects": null,
@@ -2318,7 +2318,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "溫柔",
             "sfx": null,
             "text": "最後一場練習賽結束了。我跑完的時候，第一個想找的人是你。",
             "effects": null,
@@ -2399,7 +2399,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_yuxi"
             },
-            "expression": null,
+            "expression": "堅定",
             "sfx": null,
             "text": "不論下一季跑多快，我都想讓你在終點等我。",
             "effects": null,
@@ -2509,7 +2509,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "微笑",
             "sfx": null,
             "text": "記得你的口味喔，下次不用說我也會準備。",
             "effects": {
@@ -2534,7 +2534,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "開心",
             "sfx": null,
             "text": "對了，今天換了豆子，等下請你試一口。",
             "effects": null,
@@ -2640,7 +2640,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "不好意思",
             "sfx": null,
             "text": "……你手腳挺快的嘛。謝了，這杯我請你。",
             "effects": {
@@ -2785,7 +2785,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "緊張",
             "sfx": null,
             "text": "其實……我想攢錢出國學設計，一直沒敢跟人說。",
             "effects": {
@@ -2810,7 +2810,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "感動",
             "sfx": null,
             "text": "你是第一個，讓我想把這件事說出口的人。",
             "effects": null,
@@ -2877,7 +2877,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "微笑",
             "sfx": null,
             "text": "我幫你留了靠窗的位置。三週了，你還是每天都來。",
             "effects": null,
@@ -2958,7 +2958,7 @@
               "tag": "HeroineSpeaker",
               "id": "h_su"
             },
-            "expression": null,
+            "expression": "溫柔",
             "sfx": null,
             "text": "等你回來，這個位子我都替你留著。",
             "effects": null,

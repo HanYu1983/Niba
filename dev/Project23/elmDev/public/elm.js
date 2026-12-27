@@ -9235,6 +9235,24 @@ var $author$project$Contract$StageAdapter$expressionMotion = function (expressio
 			return $elm$core$Maybe$Just(3);
 		case '得意':
 			return $elm$core$Maybe$Just(7);
+		case '感動':
+			return $elm$core$Maybe$Just(2);
+		case '溫柔':
+			return $elm$core$Maybe$Just(2);
+		case '釋然':
+			return $elm$core$Maybe$Just(2);
+		case '不好意思':
+			return $elm$core$Maybe$Just(1);
+		case '擔心':
+			return $elm$core$Maybe$Just(1);
+		case '慌張':
+			return $elm$core$Maybe$Just(1);
+		case '俏皮':
+			return $elm$core$Maybe$Just(7);
+		case '無奈':
+			return $elm$core$Maybe$Just(4);
+		case '好奇':
+			return $elm$core$Maybe$Just(6);
 		default:
 			return $elm$core$Maybe$Nothing;
 	}

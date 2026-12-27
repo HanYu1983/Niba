@@ -253,6 +253,33 @@ expressionMotion expression =
         "得意" ->
             Just Stage.Sway
 
+        "感動" ->
+            Just Stage.Bob
+
+        "溫柔" ->
+            Just Stage.Bob
+
+        "釋然" ->
+            Just Stage.Bob
+
+        "不好意思" ->
+            Just Stage.Shake
+
+        "擔心" ->
+            Just Stage.Shake
+
+        "慌張" ->
+            Just Stage.Shake
+
+        "俏皮" ->
+            Just Stage.Sway
+
+        "無奈" ->
+            Just Stage.Sink
+
+        "好奇" ->
+            Just Stage.LeanIn
+
         _ ->
             Nothing
 
