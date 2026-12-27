@@ -63,11 +63,19 @@ type alias RevokePrompt =
     }
 
 
-{-| 進行中的舞台播放：劇本（播放器格式）＋播放進度。
+{-| 舞台播放的用途：測試頁播放（只回傳結果，不動遊戲狀態）／正式事件播放（播完重放引擎結算）。
+-}
+type StagePurpose
+    = TestPlayback
+    | EventPlayback EventId
+
+
+{-| 進行中的舞台播放：劇本（播放器格式）＋播放進度＋用途。
 -}
 type alias StageSession =
     { script : StageScript.Script
     , playback : Stage.Playback
+    , purpose : StagePurpose
     }
 
 
@@ -181,8 +189,6 @@ type Msg
     | StartEvent EventId
     | ConfirmRevoke
     | CancelRevoke
-    | AdvanceDialogue
-    | SelectChoice Int
     | AcknowledgeSettlement
     | RestartGame
     | ClearToast
@@ -233,6 +239,60 @@ applyResult model ( newState, result ) =
             ( { model | toast = Just message, pendingRevoke = prompt }
             , Cmd.none
             )
+
+
+{-| 正式事件開始後，把事件劇本轉成播放器格式並開啟舞台播放。
+-}
+openEventStage : Model -> EventId -> Model
+openEventStage model eventId =
+    case Dict.get eventId model.state.events of
+        Nothing ->
+            model
+
+        Just ev ->
+            let
+                script =
+                    StageAdapter.scriptFromEvent model.images model.state ev
+            in
+            { model
+                | stage =
+                    Just
+                        { script = script
+                        , playback = Stage.init script
+                        , purpose = EventPlayback eventId
+                        }
+            }
+
+
+{-| 正式事件播放完畢：把播放器回傳的選擇序列重放進引擎，取得結算並切換畫面。
+-}
+finishEventPlayback : Model -> Stage.Result -> ( Model, Cmd Msg )
+finishEventPlayback model result =
+    let
+        choices =
+            List.map (\choice -> ( choice.beatId, choice.optionIndex )) result.choices
+
+        ( newState, actionResult ) =
+            Engine.replayEventWithChoices model.state choices
+    in
+    case actionResult of
+        ActionSuccess _ ->
+            applyResult { model | stage = Nothing, stageResult = Nothing } ( newState, actionResult )
+
+        ActionFailure { message } ->
+            ( { model
+                | stage = Nothing
+                , mode = NormalMode
+                , state = clearActiveDialogue newState
+                , toast = Just message
+              }
+            , Cmd.none
+            )
+
+
+clearActiveDialogue : Domain.Types.GameState -> Domain.Types.GameState
+clearActiveDialogue state =
+    { state | activeDialogue = Nothing }
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -310,7 +370,11 @@ update msg model =
                         )
 
                 ActionSuccess _ ->
-                    applyResult { model | pendingRevoke = Nothing } ( newState, result )
+                    let
+                        ( nextModel, cmd ) =
+                            applyResult { model | pendingRevoke = Nothing } ( newState, result )
+                    in
+                    ( openEventStage nextModel eventId, cmd )
 
         ConfirmRevoke ->
             case model.pendingRevoke of
@@ -318,20 +382,31 @@ update msg model =
                     ( model, Cmd.none )
 
                 Just prompt ->
-                    applyResult
-                        { model | pendingRevoke = Nothing }
-                        (Engine.startEvent model.state prompt.eventId True)
+                    let
+                        ( newState, result ) =
+                            Engine.startEvent model.state prompt.eventId True
+                    in
+                    case result of
+                        ActionFailure { message } ->
+                            ( { model
+                                | state = newState
+                                , pendingRevoke = Nothing
+                                , toast = Just message
+                              }
+                            , Cmd.none
+                            )
+
+                        ActionSuccess _ ->
+                            let
+                                ( nextModel, cmd ) =
+                                    applyResult { model | pendingRevoke = Nothing } ( newState, result )
+                            in
+                            ( openEventStage nextModel prompt.eventId, cmd )
 
         CancelRevoke ->
             ( { model | pendingRevoke = Nothing, toast = Just "已取消，可先處理尚未完成的主動事件。" }
             , Cmd.none
             )
-
-        AdvanceDialogue ->
-            applyResult { model | toast = Nothing } (Engine.advanceDialogue model.state)
-
-        SelectChoice choiceIndex ->
-            applyResult { model | toast = Nothing } (Engine.selectChoice model.state choiceIndex)
 
         AcknowledgeSettlement ->
             applyResult
@@ -349,6 +424,9 @@ update msg model =
                       , tab = MapTab
                       , mode = NormalMode
                       , pendingRevoke = Nothing
+                      , stage = Nothing
+                      , stageResult = Nothing
+                      , stageError = Nothing
                       , toast = Just "新的三週開始了。"
                       }
                     , Cmd.none
@@ -385,7 +463,12 @@ update msg model =
                             StageAdapter.scriptFromEvent model.images model.state ev
                     in
                     ( { model
-                        | stage = Just { script = script, playback = Stage.init script }
+                        | stage =
+                            Just
+                                { script = script
+                                , playback = Stage.init script
+                                , purpose = TestPlayback
+                                }
                         , stageError = Nothing
                         , stageResult = Nothing
                       }
@@ -398,7 +481,12 @@ update msg model =
                     StageAdapter.demoScript model.images
             in
             ( { model
-                | stage = Just { script = script, playback = Stage.init script }
+                | stage =
+                    Just
+                        { script = script
+                        , playback = Stage.init script
+                        , purpose = TestPlayback
+                        }
                 , stageError = Nothing
                 , stageResult = Nothing
               }
@@ -413,7 +501,20 @@ update msg model =
                 Just session ->
                     case subMsg of
                         Stage.Abort ->
-                            ( { model | stage = Nothing }, Cmd.none )
+                            case session.purpose of
+                                TestPlayback ->
+                                    ( { model | stage = Nothing }, Cmd.none )
+
+                                EventPlayback _ ->
+                                    -- 正式事件播放中退出：由於尚未寫回引擎，直接放棄事件即可
+                                    ( { model
+                                        | stage = Nothing
+                                        , mode = NormalMode
+                                        , state = clearActiveDialogue model.state
+                                        , toast = Just "已放棄事件。"
+                                      }
+                                    , Cmd.none
+                                    )
 
                         _ ->
                             let
@@ -434,14 +535,6 @@ update msg model =
                                         |> List.head
                             in
                             case completedResult of
-                                Just result ->
-                                    ( { model
-                                        | stage = Nothing
-                                        , stageResult = Just result
-                                      }
-                                    , Cmd.none
-                                    )
-
                                 Nothing ->
                                     ( { model
                                         | stage =
@@ -449,6 +542,19 @@ update msg model =
                                       }
                                     , Cmd.none
                                     )
+
+                                Just result ->
+                                    case session.purpose of
+                                        TestPlayback ->
+                                            ( { model
+                                                | stage = Nothing
+                                                , stageResult = Just result
+                                              }
+                                            , Cmd.none
+                                            )
+
+                                        EventPlayback _ ->
+                                            finishEventPlayback model result
 
 
 
@@ -548,7 +654,6 @@ viewGame model =
             , div [ class "content" ] [ viewBody model ]
             , viewToast model.toast
             , viewRevokePrompt model.pendingRevoke
-            , viewDialogue (VM.getCurrentDialogueState model.state) model.mode
             , viewSettlement (VM.getLastEventSettlement model.state) model.mode
             , viewEnding (VM.getEndingResult model.state) model.mode
             , viewStage model
@@ -651,7 +756,7 @@ viewBody model =
                     viewStageTest model
 
         LocationMode locationId ->
-            viewLocationDetail (VM.getLocationDetail model.state locationId)
+            viewLocationDetail model.images (VM.getLocationDetail model.state locationId)
 
         DialogueMode ->
             div [ class "panel" ] [ div [ class "muted-center" ] [ text "對話進行中……" ] ]
@@ -733,14 +838,27 @@ viewHeroineBadge images badge =
         ]
 
 
-viewLocationDetail : VM.LocationDetailVM -> Html Msg
-viewLocationDetail detail =
+viewLocationDetail : ImageManifest -> VM.LocationDetailVM -> Html Msg
+viewLocationDetail images detail =
+    let
+        heroBgStyle =
+            case ImageManifest.sceneUrl images detail.locationId of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+    in
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ div [ class "header-left" ]
                 [ button [ class "btn btn-ghost btn-sm", onClick BackToMap ] [ text "← 返回地圖" ]
                 , h2 [] [ text detail.locationName ]
                 ]
+            ]
+        , div (class "detail-hero" :: heroBgStyle)
+            [ div [ class "detail-hero-stands" ]
+                (List.map (viewDetailStand images) detail.presentHeroines)
             ]
         , div [ class "detail-grid" ]
             [ div [ class "detail-col" ]
@@ -765,6 +883,16 @@ viewLocationDetail detail =
                 ]
             ]
         ]
+
+
+viewDetailStand : ImageManifest -> VM.PresentHeroineVM -> Html Msg
+viewDetailStand images heroine =
+    case ImageManifest.standUrl images heroine.heroineId of
+        Just url ->
+            img [ class "detail-hero-stand", src url, alt heroine.name ] []
+
+        Nothing ->
+            text ""
 
 
 viewAction : LocationId -> VM.ActionVM -> Html Msg
@@ -1197,75 +1325,6 @@ viewRevokePrompt prompt =
                 ]
 
 
-viewDialogue : Maybe VM.DialogueViewModel -> Mode -> Html Msg
-viewDialogue dialogue mode =
-    case ( dialogue, mode ) of
-        ( Just d, DialogueMode ) ->
-            div [ class "overlay" ]
-                [ div [ class "modal dialogue-modal" ]
-                    [ div [ class "dialogue-header" ]
-                        [ span [ class "dialogue-event" ] [ text d.eventTitle ] ]
-
-                    , case d.speakerName of
-                        Just speaker ->
-                            div [ class "speaker-row" ]
-                                [ span [ class "speaker-name" ] [ text speaker ]
-                                , case d.expression of
-                                    Just expr ->
-                                        span [ class "expr-tag" ] [ text expr ]
-
-                                    Nothing ->
-                                        text ""
-                                , case d.sfx of
-                                    Just sfx ->
-                                        span [ class "sfx-tag" ] [ text ("♪ " ++ sfx) ]
-
-                                    Nothing ->
-                                        text ""
-                                ]
-
-                        Nothing ->
-                            text ""
-                    , case d.text of
-                        Just t ->
-                            p [ class "dialogue-text" ] [ text t ]
-
-                        Nothing ->
-                            text ""
-                    , case d.nodeType of
-                        VM.LineNodeVM ->
-                            div [ class "modal-actions" ]
-                                [ button [ class "btn btn-primary", onClick AdvanceDialogue ] [ text "繼續 ▸" ]
-                                ]
-
-                        VM.ChoiceNodeVM ->
-                            div [ class "choice-list" ]
-                                (List.map viewChoice d.choices)
-                    ]
-                ]
-
-        _ ->
-            text ""
-
-
-viewChoice : VM.ChoiceVM -> Html Msg
-viewChoice choice =
-    button
-        [ class "choice-btn"
-        , classList [ ( "locked", not choice.isSelectable ) ]
-        , disabled (not choice.isSelectable)
-        , onClick (SelectChoice choice.choiceIndex)
-        ]
-        [ span [] [ text choice.label ]
-        , case choice.lockReason of
-            Just reason ->
-                span [ class "lock-reason" ] [ text ("🔒 " ++ reason) ]
-
-            Nothing ->
-                text ""
-        ]
-
-
 viewSettlement : Maybe VM.EventSettlementVM -> Mode -> Html Msg
 viewSettlement settlement mode =
     case ( settlement, mode ) of
@@ -1471,7 +1530,16 @@ viewStage model =
             text ""
 
         Just session ->
-            Html.map StageMsg (Stage.view session.script session.playback)
+            let
+                closeLabel =
+                    case session.purpose of
+                        TestPlayback ->
+                            Just "結束播放"
+
+                        EventPlayback _ ->
+                            Nothing
+            in
+            Html.map StageMsg (Stage.view { closeLabel = closeLabel } session.script session.playback)
 
 
 viewStageTest : Model -> Html Msg
@@ -1703,6 +1771,23 @@ body {
 .btn-sm { padding: 6px 12px; font-size: 12px; }
 .btn-xs { padding: 4px 9px; font-size: 11px; }
 .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.detail-hero {
+  position: relative; height: 250px; border-radius: 14px; overflow: hidden; margin-bottom: 18px;
+  background-color: #f3e6ea; background-size: cover; background-position: center;
+  border: 1px solid var(--line);
+}
+.detail-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(40, 24, 32, 0) 55%, rgba(40, 24, 32, 0.4) 100%);
+}
+.detail-hero-stands {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end;
+  justify-content: flex-end; gap: 10px; padding-right: 30px; pointer-events: none;
+}
+.detail-hero-stand {
+  height: 100%; width: auto; max-width: 38%; object-fit: contain;
+  transform-origin: center bottom; filter: drop-shadow(0 8px 20px rgba(40, 20, 30, 0.35));
+}
 .detail-col { min-width: 0; }
 .stack, .stack-sm { display: flex; flex-direction: column; gap: 10px; }
 .row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }

@@ -8,6 +8,7 @@ module Domain.Engine exposing
     , startEvent
     , advanceDialogue
     , selectChoice
+    , replayEventWithChoices
     , acknowledgeSettlement
     , reEvaluateEventUnlocks
     , advanceTimeSlot
@@ -1135,10 +1136,28 @@ startEvent state eventId confirmRevokeWarning =
                                     , currentNodeId = startNodeId
                                     , settlementBuffer = emptySettlement (baseOf ev).title
                                     }
+
+                                startedState =
+                                    { state | activeDialogue = Just session }
                             in
-                            ( { state | activeDialogue = Just session }
-                            , ActionSuccess { nextScreen = EnterDialogue, toastMessage = Nothing }
-                            )
+                            -- 走到入口節點時套用該句效果（與 moveToNodeOrFinish 一致：效果只在「進入節點」時套用一次）
+                            case findNode ev startNodeId of
+                                Just (LineNode lineNode) ->
+                                    case lineNode.effects of
+                                        Nothing ->
+                                            ( startedState
+                                            , ActionSuccess { nextScreen = EnterDialogue, toastMessage = Nothing }
+                                            )
+
+                                        Just effects ->
+                                            ( Tuple.first (applyEffectsAndRecordBuffer startedState ev effects)
+                                            , ActionSuccess { nextScreen = EnterDialogue, toastMessage = Nothing }
+                                            )
+
+                                _ ->
+                                    ( startedState
+                                    , ActionSuccess { nextScreen = EnterDialogue, toastMessage = Nothing }
+                                    )
 
 
 advanceDialogue : GameState -> ( GameState, ActionResult )
@@ -1155,16 +1174,8 @@ advanceDialogue state =
                 Just ev ->
                     case findNode ev session.currentNodeId of
                         Just (LineNode lineNode) ->
-                            let
-                                stateAfterEffects =
-                                    case lineNode.effects of
-                                        Nothing ->
-                                            state
-
-                                        Just effects ->
-                                            Tuple.first (applyEffectsAndRecordBuffer state ev effects)
-                            in
-                            moveToNodeOrFinish stateAfterEffects ev lineNode.nextNodeId
+                            -- 目前這句的效果已在「進入節點」時套用過，這裡只負責推進到下一句
+                            moveToNodeOrFinish state ev lineNode.nextNodeId
 
                         _ ->
                             ( state, ActionFailure { reason = InvalidAction, message = "目前並非台詞節點" } )
@@ -1324,6 +1335,150 @@ acknowledgeSettlement state =
     ( { state | lastSettlement = Nothing }
     , ActionSuccess { nextScreen = StayMap, toastMessage = Nothing }
     )
+
+
+{-| 以舞台播放器回傳的選擇序列重放事件流程。
+
+呼叫前需先以 `startEvent` 開啟事件（`state.activeDialogue` 已指向入口節點）。
+`choices` 為 `( ChoiceNode id, 選項索引 )` 的依序清單：
+- 逐句呼叫 `advanceDialogue` 推進到對應的選項節點（途中套用所有台詞效果）；
+- 呼叫 `selectChoice` 套用選項效果並解析分歧；
+- 全部選完後推進剩餘台詞直到事件結束（結算、推進時間格）。
+
+回傳值與 `advanceDialogue` / `selectChoice` 相同：成功時 `nextScreen` 為
+`ShowSettlement` 或 `ShowEnding`。
+-}
+replayEventWithChoices : GameState -> List ( String, Int ) -> ( GameState, ActionResult )
+replayEventWithChoices state choices =
+    case state.activeDialogue of
+        Nothing ->
+            ( state, ActionFailure { reason = InvalidAction, message = "目前沒有進行中的對話" } )
+
+        Just _ ->
+            replayChoices state choices 0
+
+
+replayChoices : GameState -> List ( String, Int ) -> Int -> ( GameState, ActionResult )
+replayChoices state choices depth =
+    if depth > 64 then
+        ( state, ActionFailure { reason = InvalidAction, message = "事件劇本流程異常" } )
+
+    else
+        case choices of
+            [] ->
+                drainDialogue state 0
+
+            ( nodeId, optionIndex ) :: rest ->
+                let
+                    ( reachedState, reached ) =
+                        advanceUntilNode state nodeId 0
+                in
+                if not reached then
+                    ( reachedState
+                    , ActionFailure
+                        { reason = InvalidAction
+                        , message = "找不到對應的選項節點：" ++ nodeId
+                        }
+                    )
+
+                else
+                    case selectChoice reachedState optionIndex of
+                        ( nextState, ActionSuccess { nextScreen } ) ->
+                            case nextState.activeDialogue of
+                                Nothing ->
+                                    -- 選項直接結束事件（已結算、已推進時間格）
+                                    ( nextState
+                                    , ActionSuccess { nextScreen = nextScreen, toastMessage = Nothing }
+                                    )
+
+                                Just _ ->
+                                    replayChoices nextState rest (depth + 1)
+
+                        failure ->
+                            failure
+
+
+{-| 逐句推進對話，直到 `currentNodeId` 等於目標選項節點。
+回傳 `(新狀態, 是否到達)`。
+-}
+advanceUntilNode : GameState -> String -> Int -> ( GameState, Bool )
+advanceUntilNode state targetNodeId depth =
+    if depth > 300 then
+        ( state, False )
+
+    else
+        case state.activeDialogue of
+            Nothing ->
+                ( state, False )
+
+            Just session ->
+                if session.currentNodeId == targetNodeId then
+                    ( state, True )
+
+                else
+                    case Dict.get session.eventId state.events of
+                        Nothing ->
+                            ( state, False )
+
+                        Just ev ->
+                            case findNode ev session.currentNodeId of
+                                Just (LineNode _) ->
+                                    let
+                                        ( nextState, result ) =
+                                            advanceDialogue state
+                                    in
+                                    case result of
+                                        ActionSuccess { nextScreen } ->
+                                            if nextScreen == EnterDialogue then
+                                                advanceUntilNode nextState targetNodeId (depth + 1)
+
+                                            else
+                                                ( nextState, False )
+
+                                        ActionFailure _ ->
+                                            ( nextState, False )
+
+                                _ ->
+                                    ( state, False )
+
+
+{-| 沒有剩餘選擇時，逐句推進對話直到事件結束。 
+-}
+drainDialogue : GameState -> Int -> ( GameState, ActionResult )
+drainDialogue state depth =
+    if depth > 300 then
+        ( state, ActionFailure { reason = InvalidAction, message = "事件劇本流程異常" } )
+
+    else
+        case state.activeDialogue of
+            Nothing ->
+                ( state
+                , ActionSuccess
+                    { nextScreen =
+                        if state.endingResult /= Nothing then
+                            ShowEnding
+
+                        else
+                            ShowSettlement
+                    , toastMessage = Nothing
+                    }
+                )
+
+            Just _ ->
+                let
+                    ( nextState, result ) =
+                        advanceDialogue state
+                in
+                case result of
+                    ActionSuccess { nextScreen } ->
+                        if nextScreen == EnterDialogue then
+                            drainDialogue nextState (depth + 1)
+
+                        else
+                            ( nextState, result )
+
+                    ActionFailure _ ->
+                        ( nextState, result )
 
 
 -- 在場角色與可觸發事件

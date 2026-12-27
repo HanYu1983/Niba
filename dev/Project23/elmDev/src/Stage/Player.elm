@@ -491,8 +491,8 @@ evalCondition vars condition =
 -- VIEW
 
 
-view : Script -> Playback -> Html Msg
-view script playback =
+view : { closeLabel : Maybe String } -> Script -> Playback -> Html Msg
+view config script playback =
     let
         beat =
             currentBeat script playback
@@ -504,7 +504,12 @@ view script playback =
         [ div (class "stage-scene" :: backdropStyle script) []
         , div [ class "stage-topbar" ]
             [ span [ class "stage-title" ] [ text ("▶ " ++ script.title) ]
-            , button [ class "stage-close", onClick Abort ] [ text "結束播放" ]
+            , case config.closeLabel of
+                Just label ->
+                    button [ class "stage-close", onClick Abort ] [ text label ]
+
+                Nothing ->
+                    text ""
             ]
         , case actor of
             Just member ->
