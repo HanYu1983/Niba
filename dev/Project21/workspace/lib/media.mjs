@@ -5,8 +5,8 @@
  * `ffmpeg -i`, exactly like the concat tool did before the refactor.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { basename, dirname, extname, resolve } from "node:path";
 
 import { ffmpegPath } from "./comfy.mjs";
 import { buildTransitionFilter } from "./transitions.mjs";
@@ -159,10 +159,32 @@ export function concatWithTransition({ files, infos, out, effect, seconds }) {
     "-movflags", "+faststart", out
   );
 
-  const run = ffmpeg(args);
-  if (run.status !== 0) {
-    const tail = (run.stderr || "").trim().split(/\r?\n/).slice(-12).join("\n");
-    throw new Error(`ffmpeg concat with ${effect.id} failed (${run.status})\n${tail}`);
+  // Windows 的 CreateProcess 命令列上限約 32K 字元；分鏡一多（例如合併後的專案
+  // 有數十個 shot），filter_complex 光濾鏡圖就會超過上限，spawnSync 直接以
+  // ENAMETOOLONG 失敗（status 為 null、stderr 空白）。因此把濾鏡圖寫進檔案再傳入：
+  // 新版 ffmpeg（7+）用 `-/filter_complex <file>`，舊版退回 `-filter_complex_script`。
+  const scriptFile = resolve(dirname(out), `.${basename(out, extname(out))}.filter.txt`);
+  writeFileSync(scriptFile, graph.filter, "utf8");
+  const head = args.slice(0, args.indexOf("-filter_complex"));
+  const tail = args.slice(args.indexOf("-filter_complex") + 2);
+
+  try {
+    const runWith = (option) => ffmpeg([...head, option, scriptFile, ...tail]);
+    let run = runWith("-/filter_complex");
+    if (run.status !== 0 && /Unrecognized option|Option not found/i.test(run.stderr || "")) {
+      run = runWith("-filter_complex_script");
+    }
+    if (run.status !== 0) {
+      const detail = run.error ? `：${run.error.message}` : "";
+      const errorTail = (run.stderr || "").trim().split(/\r?\n/).slice(-12).join("\n");
+      throw new Error(`ffmpeg concat with ${effect.id} failed (${run.status}${detail})\n${errorTail}`);
+    }
+  } finally {
+    try {
+      unlinkSync(scriptFile);
+    } catch {
+      // 清暫存失敗不影響已經產生的輸出
+    }
   }
   return probe(out);
 }

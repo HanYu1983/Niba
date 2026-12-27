@@ -1,0 +1,30 @@
+{
+  "projectKey": "default_story/雨停之前.json",
+  "name": "雨停之前",
+  "description": "台南的雨，總是下得很慢。\n\n舊書修復師收到一本淋濕的詩集。送書的男子話很少，只說：「週五我再來拿。」\n\n烘乾書頁時，她發現頁邊藏著一行行鉛筆字。每一則都寫在雨天，每一則都在寫一個「窗邊的人」。\n\n翻到最後一頁，是一幅素描。畫裡那扇裂了一角的窗，她每天都坐在旁邊。\n\n原來有人隔著雨，看了她三年。\n他為什麼從來不敲門？\n\n一個關於等待、修補，以及終於走向彼此的故事。",
+  "updatedAt": "2026-12-27T09:07:53.333Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "雨停之前",
+    "description": "",
+    "playlist": "單集",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

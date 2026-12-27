@@ -1736,6 +1736,29 @@ async function main() {
       assert((await fs.stat(path.join(demoDir, 'output', 'story', realFinalName))).size > 0, '工具合併的影片應存在');
       checks.push('concat_videos_from_report 合併 + 字幕');
 
+      // 16-0. crossfade 轉場合併：濾鏡圖改由檔案傳入（-/filter_complex），
+      // 避免長專案（數十個分鏡）在 Windows 上超過命令列長度上限而 ENAMETOOLONG。
+      const crossMerge = (await realGql(`mutation($k: ID!) {
+        mergeProjectVideos(projectKey: $k, transition: "crossfade", transitionSeconds: 0.15) {
+          success message outputUrl subtitleFile transition transitionSeconds
+        }
+      }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+      assert(crossMerge.success === true, `crossfade 轉場合併應成功：${crossMerge.message}`);
+      assert(crossMerge.transition === 'crossfade', `應回報 crossfade，實際 ${crossMerge.transition}`);
+      assert(
+        crossMerge.subtitleFile && crossMerge.subtitleFile.endsWith('.srt'),
+        `crossfade 合併應同時產生字幕檔，實際 ${crossMerge.subtitleFile}`,
+      );
+      const crossSrtPath = path.join(demoDir, 'output', 'story', crossMerge.subtitleFile);
+      assert((await fs.stat(crossSrtPath)).size > 0, 'crossfade 字幕檔應存在且有內容');
+      const crossFinalName = decodeURIComponent(path.basename(new URL(crossMerge.outputUrl, realInstance.url).pathname));
+      const crossFinalPath = path.join(demoDir, 'output', 'story', crossFinalName);
+      assert((await fs.stat(crossFinalPath)).size > 0, 'crossfade 合併的影片應存在');
+      // 清掉本次產物，避免影響後續成果物清單的斷言。
+      await fs.rm(crossFinalPath, { force: true });
+      await fs.rm(crossSrtPath, { force: true });
+      checks.push('crossfade 轉場合併與字幕（濾鏡圖檔案化）');
+
       // TikTok 沒有字幕 API：合併產生的 SRT 必須能燒進 final 影片再上傳。
       // 燒錄實作在 workspace/tools/burn_subtitles_into_video.mjs，這裡驗證編輯器叫用工具的流程。
       const burnConfig = await loadConfig({ rootDir: tempRoot, port: 0, useMock: false });
