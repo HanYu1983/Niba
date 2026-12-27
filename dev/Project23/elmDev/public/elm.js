@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.bn.aq === region.bP.aq)
+	if (region.bp.ar === region.bR.ar)
 	{
-		return 'on line ' + region.bn.aq;
+		return 'on line ' + region.bp.ar;
 	}
-	return 'on lines ' + region.bn.aq + ' through ' + region.bP.aq;
+	return 'on lines ' + region.bp.ar + ' through ' + region.bR.ar;
 }
 
 
@@ -1857,9 +1857,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.c8,
-		impl.du,
-		impl.dq,
+		impl.da,
+		impl.dw,
+		impl.ds,
 		function() { return function() {} }
 	);
 });
@@ -2720,8 +2720,8 @@ var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
 		a: func(record.a),
-		bp: record.bp,
-		bf: record.bf
+		br: record.br,
+		bh: record.bh
 	}
 });
 
@@ -2990,10 +2990,10 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 
 		var value = result.a;
 		var message = !tag ? value : tag < 3 ? value.a : value.a;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.bp;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.br;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.bf) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.bh) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -3943,11 +3943,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.c8,
-		impl.du,
-		impl.dq,
+		impl.da,
+		impl.dw,
+		impl.ds,
 		function(sendToApp, initialModel) {
-			var view = impl.dv;
+			var view = impl.dx;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3979,12 +3979,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.c8,
-		impl.du,
-		impl.dq,
+		impl.da,
+		impl.dw,
+		impl.ds,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.bj && impl.bj(sendToApp)
-			var view = impl.dv;
+			var divertHrefToApp = impl.bl && impl.bl(sendToApp)
+			var view = impl.dx;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -3992,12 +3992,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bB);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bD);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.bq) && (_VirtualDom_doc.title = title = doc.bq);
+				(title !== doc.bs) && (_VirtualDom_doc.title = title = doc.bs);
 			});
 		}
 	);
@@ -4053,12 +4053,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.df;
-	var onUrlRequest = impl.dg;
+	var onUrlChange = impl.dh;
+	var onUrlRequest = impl.di;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		bj: function(sendToApp)
+		bl: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4074,9 +4074,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.ch === next.ch
-							&& curr.bY === next.bY
-							&& curr.cc.a === next.cc.a
+							&& curr.cj === next.cj
+							&& curr.b_ === next.b_
+							&& curr.ce.a === next.ce.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4084,13 +4084,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		c8: function(flags)
+		da: function(flags)
 		{
-			return A3(impl.c8, flags, _Browser_getUrl(), key);
+			return A3(impl.da, flags, _Browser_getUrl(), key);
 		},
-		dv: impl.dv,
-		du: impl.du,
-		dq: impl.dq
+		dx: impl.dx,
+		dw: impl.dw,
+		ds: impl.ds
 	});
 }
 
@@ -4156,17 +4156,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { c3: 'hidden', cO: 'visibilitychange' }
+		? { c5: 'hidden', cQ: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { c3: 'mozHidden', cO: 'mozvisibilitychange' }
+		? { c5: 'mozHidden', cQ: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { c3: 'msHidden', cO: 'msvisibilitychange' }
+		? { c5: 'msHidden', cQ: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { c3: 'webkitHidden', cO: 'webkitvisibilitychange' }
-		: { c3: 'hidden', cO: 'visibilitychange' };
+		? { c5: 'webkitHidden', cQ: 'webkitvisibilitychange' }
+		: { c5: 'hidden', cQ: 'visibilitychange' };
 }
 
 
@@ -4247,12 +4247,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		cq: _Browser_getScene(),
-		cF: {
-			cI: _Browser_window.pageXOffset,
-			cJ: _Browser_window.pageYOffset,
-			cH: _Browser_doc.documentElement.clientWidth,
-			bW: _Browser_doc.documentElement.clientHeight
+		cs: _Browser_getScene(),
+		cH: {
+			cK: _Browser_window.pageXOffset,
+			cL: _Browser_window.pageYOffset,
+			cJ: _Browser_doc.documentElement.clientWidth,
+			bY: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4262,8 +4262,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		cH: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		bW: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		cJ: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		bY: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4286,15 +4286,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			cq: {
-				cH: node.scrollWidth,
-				bW: node.scrollHeight
+			cs: {
+				cJ: node.scrollWidth,
+				bY: node.scrollHeight
 			},
-			cF: {
-				cI: node.scrollLeft,
-				cJ: node.scrollTop,
-				cH: node.clientWidth,
-				bW: node.clientHeight
+			cH: {
+				cK: node.scrollLeft,
+				cL: node.scrollTop,
+				cJ: node.clientWidth,
+				bY: node.clientHeight
 			}
 		};
 	});
@@ -4324,18 +4324,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			cq: _Browser_getScene(),
-			cF: {
-				cI: x,
-				cJ: y,
-				cH: _Browser_doc.documentElement.clientWidth,
-				bW: _Browser_doc.documentElement.clientHeight
+			cs: _Browser_getScene(),
+			cH: {
+				cK: x,
+				cL: y,
+				cJ: _Browser_doc.documentElement.clientWidth,
+				bY: _Browser_doc.documentElement.clientHeight
 			},
-			cV: {
-				cI: x + rect.left,
-				cJ: y + rect.top,
-				cH: rect.width,
-				bW: rect.height
+			cX: {
+				cK: x + rect.left,
+				cL: y + rect.top,
+				cJ: rect.width,
+				bY: rect.height
 			}
 		};
 	});
@@ -4926,7 +4926,7 @@ var $elm$url$Url$Http = 0;
 var $elm$url$Url$Https = 1;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {bU: fragment, bY: host, ca: path, cc: port_, ch: protocol, ci: query};
+		return {bW: fragment, b_: host, cc: path, ce: port_, cj: protocol, ck: query};
 	});
 var $elm$core$String$contains = _String_contains;
 var $elm$core$String$length = _String_length;
@@ -5214,7 +5214,7 @@ var $elm$core$Basics$composeR = F3(
 	});
 var $author$project$Domain$ImageManifest$HeroineImage = F3(
 	function (id, avatar, stand) {
-		return {bw: avatar, d: id, ct: stand};
+		return {by: avatar, d: id, cv: stand};
 	});
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $elm$json$Json$Decode$at = F2(
@@ -5239,7 +5239,7 @@ var $author$project$Domain$ImageManifest$decodeHeroine = A4(
 		$elm$json$Json$Decode$string));
 var $author$project$Domain$ImageManifest$SceneImage = F2(
 	function (id, path) {
-		return {d: id, ca: path};
+		return {d: id, cc: path};
 	});
 var $elm$json$Json$Decode$oneOf = _Json_oneOf;
 var $elm$json$Json$Decode$maybe = function (decoder) {
@@ -5403,19 +5403,19 @@ var $author$project$Domain$ImageManifest$decode = A3(
 	F2(
 		function (heroines, scenes) {
 			return {
-				aE: $elm$core$Dict$fromList(
+				aG: $elm$core$Dict$fromList(
 					A2(
 						$elm$core$List$map,
 						function (h) {
-							return _Utils_Tuple2(h.d, h.bw);
+							return _Utils_Tuple2(h.d, h.by);
 						},
 						heroines)),
-				aT: scenes,
-				aV: $elm$core$Dict$fromList(
+				aV: scenes,
+				aX: $elm$core$Dict$fromList(
 					A2(
 						$elm$core$List$map,
 						function (h) {
-							return _Utils_Tuple2(h.d, h.ct);
+							return _Utils_Tuple2(h.d, h.cv);
 						},
 						heroines))
 			};
@@ -5430,7 +5430,7 @@ var $author$project$Domain$ImageManifest$decode = A3(
 			$elm$core$Basics$composeR,
 			$elm$core$List$filterMap(
 				function (s) {
-					var _v0 = s.ca;
+					var _v0 = s.cc;
 					if (!_v0.$) {
 						var p = _v0.a;
 						return $elm$core$Maybe$Just(
@@ -5454,7 +5454,7 @@ var $author$project$Domain$JsonCodec$GameData = function (clock) {
 							return function (itemNames) {
 								return function (currentLocationId) {
 									return function (rngSeed) {
-										return {ak: clock, bL: currentLocationId, ac: events, bT: focus, bX: heroines, b$: intels, b2: itemNames, db: locations, di: player, cp: rngSeed};
+										return {ak: clock, bN: currentLocationId, ac: events, bV: focus, bZ: heroines, b1: intels, b4: itemNames, dd: locations, dk: player, cr: rngSeed};
 									};
 								};
 							};
@@ -5467,7 +5467,7 @@ var $author$project$Domain$JsonCodec$GameData = function (clock) {
 };
 var $author$project$Domain$Types$GameClock = F6(
 	function (day, maxDay, slot, isHoliday, weather, eveningRainChance) {
-		return {am: day, a2: eveningRainChance, a5: isHoliday, ar: maxDay, av: slot, aB: weather};
+		return {an: day, a4: eveningRainChance, a7: isHoliday, as: maxDay, ax: slot, aD: weather};
 	});
 var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $author$project$Domain$Types$Afternoon = 1;
@@ -5524,11 +5524,11 @@ var $author$project$Domain$JsonCodec$decodeClock = A7(
 	A2($elm$json$Json$Decode$field, 'eveningRainChance', $elm$json$Json$Decode$int));
 var $author$project$Domain$Types$FocusSystem = F2(
 	function (maxSlots, slots) {
-		return {a8: maxSlots, bl: slots};
+		return {ba: maxSlots, bn: slots};
 	});
 var $author$project$Domain$Types$FocusSlot = F3(
 	function (slotIndex, heroineId, cooldownRemaining) {
-		return {aH: cooldownRemaining, ao: heroineId, bk: slotIndex};
+		return {aJ: cooldownRemaining, ap: heroineId, bm: slotIndex};
 	});
 var $author$project$Domain$JsonCodec$decodeFocusSlot = A4(
 	$elm$json$Json$Decode$map3,
@@ -5555,7 +5555,7 @@ var $author$project$Domain$Types$PassiveGameEvent = function (a) {
 };
 var $author$project$Domain$Types$EventBase = F9(
 	function (id, heroineId, eventType, title, hintTitle, status, hideUntilFlagMet, scriptNodes, entryNodeId) {
-		return {cX: entryNodeId, an: eventType, ao: heroineId, c4: hideUntilFlagMet, c5: hintTitle, d: id, $7: scriptNodes, aW: status, bq: title};
+		return {cZ: entryNodeId, ao: eventType, ap: heroineId, c6: hideUntilFlagMet, c7: hintTitle, d: id, dq: scriptNodes, aY: status, bs: title};
 	});
 var $author$project$Domain$Types$BranchNode = function (a) {
 	return {$: 2, a: a};
@@ -5568,15 +5568,15 @@ var $author$project$Domain$Types$LineNode = function (a) {
 };
 var $author$project$Domain$Types$ChoiceOption = F4(
 	function (label, condition, effects, targetNodeId) {
-		return {aG: condition, cU: effects, ap: label, dr: targetNodeId};
+		return {aI: condition, cW: effects, aq: label, dt: targetNodeId};
 	});
 var $author$project$Domain$Types$ChoiceCondition = F2(
 	function (requiredItem, minStat) {
-		return {b5: minStat, cm: requiredItem};
+		return {b7: minStat, co: requiredItem};
 	});
 var $author$project$Domain$Types$PlayerStats = F3(
 	function (intelligence, physique, charm) {
-		return {a$: charm, a4: intelligence, be: physique};
+		return {a1: charm, a6: intelligence, bg: physique};
 	});
 var $author$project$Domain$JsonCodec$decodeStats = A4(
 	$elm$json$Json$Decode$map3,
@@ -5597,7 +5597,7 @@ var $author$project$Domain$JsonCodec$decodeChoiceCondition = A3(
 		$elm$json$Json$Decode$maybe($author$project$Domain$JsonCodec$decodeStats)));
 var $author$project$Domain$Types$NodeEffects = F7(
 	function (trustDelta, staminaDelta, consumeItems, grantIntelIds, grantFlags, clearFlags, statRewards) {
-		return {cQ: clearFlags, bJ: consumeItems, c2: grantFlags, a3: grantIntelIds, R: staminaDelta, bo: statRewards, cB: trustDelta};
+		return {cS: clearFlags, bL: consumeItems, c4: grantFlags, a5: grantIntelIds, Q: staminaDelta, bq: statRewards, cD: trustDelta};
 	});
 var $elm$json$Json$Decode$map7 = _Json_map7;
 var $author$project$Domain$JsonCodec$decodeEffects = A8(
@@ -5673,7 +5673,7 @@ var $author$project$Domain$JsonCodec$decodeDialogueNode = A2(
 					F7(
 						function (id, speaker, expression, sfx, text, effects, nextNodeId) {
 							return $author$project$Domain$Types$LineNode(
-								{cU: effects, u: expression, d: id, de: nextNodeId, y: sfx, v: speaker, z: text});
+								{cW: effects, u: expression, d: id, dg: nextNodeId, y: sfx, v: speaker, z: text});
 						}),
 					A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
 					A2($elm$json$Json$Decode$field, 'speaker', $author$project$Domain$JsonCodec$decodeSpeaker),
@@ -5700,7 +5700,7 @@ var $author$project$Domain$JsonCodec$decodeDialogueNode = A2(
 					F2(
 						function (id, choices) {
 							return $author$project$Domain$Types$ChoiceNode(
-								{cP: choices, d: id});
+								{cR: choices, d: id});
 						}),
 					A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
 					A2(
@@ -5713,7 +5713,7 @@ var $author$project$Domain$JsonCodec$decodeDialogueNode = A2(
 					F5(
 						function (id, requiredFlags, minTrust, trueNodeId, falseNodeId) {
 							return $author$project$Domain$Types$BranchNode(
-								{c_: falseNodeId, d: id, dc: minTrust, cl: requiredFlags, ds: trueNodeId});
+								{c0: falseNodeId, d: id, de: minTrust, cn: requiredFlags, du: trueNodeId});
 						}),
 					A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
 					A2(
@@ -5844,7 +5844,7 @@ var $author$project$Domain$JsonCodec$decodeEventBase = $author$project$Domain$Js
 	A2($elm$json$Json$Decode$field, 'entryNodeId', $elm$json$Json$Decode$string));
 var $author$project$Domain$Types$Prerequisites = F6(
 	function (minTrust, requiredIntelIds, requiredStats, requiredItems, requiredFlags, eventIds) {
-		return {cY: eventIds, dc: minTrust, cl: requiredFlags, dj: requiredIntelIds, dk: requiredItems, bh: requiredStats};
+		return {c_: eventIds, de: minTrust, cn: requiredFlags, dl: requiredIntelIds, dm: requiredItems, bj: requiredStats};
 	});
 var $author$project$Domain$JsonCodec$decodePrerequisites = A7(
 	$elm$json$Json$Decode$map6,
@@ -5872,7 +5872,7 @@ var $author$project$Domain$JsonCodec$decodePrerequisites = A7(
 		$elm$json$Json$Decode$list($elm$json$Json$Decode$string)));
 var $author$project$Domain$Types$TimeWindow = F4(
 	function (minDay, maxDay, allowedSlots, allowedWeathers) {
-		return {aC: allowedSlots, aD: allowedWeathers, ar: maxDay, b4: minDay};
+		return {aE: allowedSlots, aF: allowedWeathers, as: maxDay, b6: minDay};
 	});
 var $author$project$Domain$JsonCodec$decodeTimeWindow = A5(
 	$elm$json$Json$Decode$map4,
@@ -5903,7 +5903,7 @@ var $author$project$Domain$JsonCodec$decodeGameEvent = A2(
 					F5(
 						function (base, locationId, timeWindow, prerequisites, revokesActiveEventIds) {
 							return $author$project$Domain$Types$PassiveGameEvent(
-								{by: base, da: locationId, aQ: prerequisites, co: revokesActiveEventIds, Z: timeWindow});
+								{bA: base, dc: locationId, aS: prerequisites, cq: revokesActiveEventIds, Z: timeWindow});
 						}),
 					A2($elm$json$Json$Decode$field, 'base', $author$project$Domain$JsonCodec$decodeEventBase),
 					A2($elm$json$Json$Decode$field, 'locationId', $elm$json$Json$Decode$string),
@@ -5919,7 +5919,7 @@ var $author$project$Domain$JsonCodec$decodeGameEvent = A2(
 					F2(
 						function (base, prerequisites) {
 							return $author$project$Domain$Types$ActiveGameEvent(
-								{by: base, aQ: prerequisites});
+								{bA: base, aS: prerequisites});
 						}),
 					A2($elm$json$Json$Decode$field, 'base', $author$project$Domain$JsonCodec$decodeEventBase),
 					A2($elm$json$Json$Decode$field, 'prerequisites', $author$project$Domain$JsonCodec$decodePrerequisites));
@@ -5930,11 +5930,11 @@ var $author$project$Domain$JsonCodec$decodeGameEvent = A2(
 	A2($elm$json$Json$Decode$field, 'tag', $elm$json$Json$Decode$string));
 var $author$project$Domain$Types$Heroine = F9(
 	function (id, name, bio, trust, unlockedIntelIds, schedule, icebreakerEventId, finalRelationshipEventId, negativeFlagIds) {
-		return {aZ: bio, c0: finalRelationshipEventId, c6: icebreakerEventId, d: id, bb: name, dd: negativeFlagIds, dm: schedule, dt: trust, cD: unlockedIntelIds};
+		return {a$: bio, c2: finalRelationshipEventId, c8: icebreakerEventId, d: id, bd: name, df: negativeFlagIds, $7: schedule, dv: trust, cF: unlockedIntelIds};
 	});
 var $author$project$Domain$Types$ScheduleRule = F4(
 	function (isHoliday, slot, allowedWeathers, locationId) {
-		return {aD: allowedWeathers, a5: isHoliday, da: locationId, av: slot};
+		return {aF: allowedWeathers, a7: isHoliday, dc: locationId, ax: slot};
 	});
 var $author$project$Domain$JsonCodec$decodeScheduleRule = A5(
 	$elm$json$Json$Decode$map4,
@@ -5980,7 +5980,7 @@ var $author$project$Domain$JsonCodec$decodeHeroine = $author$project$Domain$Json
 		$elm$json$Json$Decode$list($elm$json$Json$Decode$string)));
 var $author$project$Domain$Types$Intel = F4(
 	function (id, heroineId, category, summary) {
-		return {aj: category, ao: heroineId, d: id, aX: summary};
+		return {aj: category, ap: heroineId, d: id, aZ: summary};
 	});
 var $author$project$Domain$Types$PreferenceIntel = 1;
 var $author$project$Domain$Types$ScheduleIntel = 0;
@@ -6009,11 +6009,11 @@ var $author$project$Domain$JsonCodec$decodeIntel = A5(
 	A2($elm$json$Json$Decode$field, 'summary', $elm$json$Json$Decode$string));
 var $author$project$Domain$Types$Location = F4(
 	function (id, name, availableActions, shopItems) {
-		return {cN: availableActions, d: id, bb: name, au: shopItems};
+		return {cP: availableActions, d: id, bd: name, aw: shopItems};
 	});
 var $author$project$Domain$Types$MapAction = F7(
 	function (id, label, costTimeSlots, staminaDelta, moneyDelta, statRewards, grantIntelIds) {
-		return {a1: costTimeSlots, a3: grantIntelIds, d: id, ap: label, ba: moneyDelta, R: staminaDelta, bo: statRewards};
+		return {a3: costTimeSlots, a5: grantIntelIds, d: id, aq: label, bc: moneyDelta, Q: staminaDelta, bq: statRewards};
 	});
 var $author$project$Domain$JsonCodec$decodeMapAction = A8(
 	$elm$json$Json$Decode$map7,
@@ -6030,7 +6030,7 @@ var $author$project$Domain$JsonCodec$decodeMapAction = A8(
 		$elm$json$Json$Decode$list($elm$json$Json$Decode$string)));
 var $author$project$Domain$Types$ShopItem = F7(
 	function (itemId, name, price, category, staminaRestore, dailyUseLimit, description) {
-		return {aj: category, al: dailyUseLimit, j: description, N: itemId, bb: name, aS: price, cs: staminaRestore};
+		return {aj: category, am: dailyUseLimit, l: description, N: itemId, bd: name, aU: price, cu: staminaRestore};
 	});
 var $author$project$Domain$Types$ApologyGift = 2;
 var $author$project$Domain$Types$EfficiencyGear = 3;
@@ -6087,7 +6087,7 @@ var $author$project$Domain$JsonCodec$decodeLocation = A5(
 		$elm$json$Json$Decode$list($author$project$Domain$JsonCodec$decodeShopItem)));
 var $author$project$Domain$Types$Player = F6(
 	function (stamina, maxStamina, money, stats, inventory, flags) {
-		return {c1: flags, b0: inventory, as: maxStamina, aP: money, af: stamina, ag: stats};
+		return {c3: flags, b2: inventory, at: maxStamina, aR: money, af: stamina, ag: stats};
 	});
 var $elm$json$Json$Decode$keyValuePairs = _Json_decodeKeyValuePairs;
 var $elm$json$Json$Decode$dict = function (decoder) {
@@ -6195,14 +6195,14 @@ var $author$project$Domain$JsonCodec$decodeGameData = $author$project$Domain$Jso
 	A2($elm$json$Json$Decode$field, 'rngSeed', $elm$json$Json$Decode$int));
 var $author$project$Domain$Data$decodeGameData = $author$project$Domain$JsonCodec$decodeGameData;
 var $elm$json$Json$Decode$decodeValue = _Json_run;
-var $author$project$Domain$ImageManifest$empty = {aE: $elm$core$Dict$empty, aT: $elm$core$Dict$empty, aV: $elm$core$Dict$empty};
+var $author$project$Domain$ImageManifest$empty = {aG: $elm$core$Dict$empty, aV: $elm$core$Dict$empty, aX: $elm$core$Dict$empty};
 var $author$project$Domain$Types$baseOf = function (ev) {
 	if (!ev.$) {
 		var p = ev.a;
-		return p.by;
+		return p.bA;
 	} else {
 		var a = ev.a;
-		return a.by;
+		return a.bA;
 	}
 };
 var $author$project$Domain$Types$eventIdOf = function (ev) {
@@ -6210,11 +6210,11 @@ var $author$project$Domain$Types$eventIdOf = function (ev) {
 };
 var $author$project$Domain$Data$initialStateFromData = function (data) {
 	return {
-		cL: $elm$core$Maybe$Nothing,
+		cN: $elm$core$Maybe$Nothing,
 		ak: data.ak,
-		bL: data.bL,
-		bM: $elm$core$Dict$empty,
-		cW: $elm$core$Maybe$Nothing,
+		bN: data.bN,
+		bO: $elm$core$Dict$empty,
+		cY: $elm$core$Maybe$Nothing,
 		ac: $elm$core$Dict$fromList(
 			A2(
 				$elm$core$List$map,
@@ -6224,32 +6224,32 @@ var $author$project$Domain$Data$initialStateFromData = function (data) {
 						e);
 				},
 				data.ac)),
-		bT: data.bT,
-		bX: $elm$core$Dict$fromList(
+		bV: data.bV,
+		bZ: $elm$core$Dict$fromList(
 			A2(
 				$elm$core$List$map,
 				function (h) {
 					return _Utils_Tuple2(h.d, h);
 				},
-				data.bX)),
-		b$: $elm$core$Dict$fromList(
+				data.bZ)),
+		b1: $elm$core$Dict$fromList(
 			A2(
 				$elm$core$List$map,
 				function (i) {
 					return _Utils_Tuple2(i.d, i);
 				},
-				data.b$)),
-		b2: data.b2,
-		c9: $elm$core$Maybe$Nothing,
-		db: $elm$core$Dict$fromList(
+				data.b1)),
+		b4: data.b4,
+		db: $elm$core$Maybe$Nothing,
+		dd: $elm$core$Dict$fromList(
 			A2(
 				$elm$core$List$map,
 				function (l) {
 					return _Utils_Tuple2(l.d, l);
 				},
-				data.db)),
-		di: data.di,
-		cp: data.cp
+				data.dd)),
+		dk: data.dk,
+		cr: data.cr
 	};
 };
 var $elm$core$List$any = F2(
@@ -6334,7 +6334,7 @@ var $elm$core$Set$member = F2(
 	});
 var $author$project$Domain$Engine$hasNegativeFlag = F2(
 	function (state, heroineId) {
-		var _v0 = A2($elm$core$Dict$get, heroineId, state.bX);
+		var _v0 = A2($elm$core$Dict$get, heroineId, state.bZ);
 		if (_v0.$ === 1) {
 			return false;
 		} else {
@@ -6342,9 +6342,9 @@ var $author$project$Domain$Engine$hasNegativeFlag = F2(
 			return A2(
 				$elm$core$List$any,
 				function (flag) {
-					return A2($elm$core$Set$member, flag, state.di.c1);
+					return A2($elm$core$Set$member, flag, state.dk.c3);
 				},
-				heroine.dd);
+				heroine.df);
 		}
 	});
 var $elm$core$List$isEmpty = function (xs) {
@@ -6368,23 +6368,23 @@ var $author$project$Domain$Engine$itemCount = F2(
 		return A2(
 			$elm$core$Maybe$withDefault,
 			0,
-			A2($elm$core$Dict$get, itemId, state.di.b0));
+			A2($elm$core$Dict$get, itemId, state.dk.b2));
 	});
 var $author$project$Domain$Engine$meetsStats = F2(
 	function (current, required) {
-		return (_Utils_cmp(current.a4, required.a4) > -1) && ((_Utils_cmp(current.be, required.be) > -1) && (_Utils_cmp(current.a$, required.a$) > -1));
+		return (_Utils_cmp(current.a6, required.a6) > -1) && ((_Utils_cmp(current.bg, required.bg) > -1) && (_Utils_cmp(current.a1, required.a1) > -1));
 	});
 var $author$project$Domain$Types$prereqsOf = function (ev) {
 	if (!ev.$) {
 		var p = ev.a;
-		return p.aQ;
+		return p.aS;
 	} else {
 		var a = ev.a;
-		return a.aQ;
+		return a.aS;
 	}
 };
 var $author$project$Domain$Types$statusOf = function (ev) {
-	return $author$project$Domain$Types$baseOf(ev).aW;
+	return $author$project$Domain$Types$baseOf(ev).aY;
 };
 var $author$project$Domain$Engine$evaluatePrerequisites = F2(
 	function (state, ev) {
@@ -6392,21 +6392,21 @@ var $author$project$Domain$Engine$evaluatePrerequisites = F2(
 			if (!ev.$) {
 				var p = ev.a;
 				var minDayOk = function () {
-					var _v6 = p.Z.b4;
+					var _v6 = p.Z.b6;
 					if (_v6.$ === 1) {
 						return true;
 					} else {
 						var d = _v6.a;
-						return _Utils_cmp(state.ak.am, d) > -1;
+						return _Utils_cmp(state.ak.an, d) > -1;
 					}
 				}();
 				var maxDayOk = function () {
-					var _v5 = p.Z.ar;
+					var _v5 = p.Z.as;
 					if (_v5.$ === 1) {
 						return true;
 					} else {
 						var d = _v5.a;
-						return _Utils_cmp(state.ak.am, d) < 1;
+						return _Utils_cmp(state.ak.an, d) < 1;
 					}
 				}();
 				return minDayOk && maxDayOk;
@@ -6415,19 +6415,19 @@ var $author$project$Domain$Engine$evaluatePrerequisites = F2(
 			}
 		}();
 		var pre = $author$project$Domain$Types$prereqsOf(ev);
-		var statsOk = A2($author$project$Domain$Engine$meetsStats, state.di.ag, pre.bh);
+		var statsOk = A2($author$project$Domain$Engine$meetsStats, state.dk.ag, pre.bj);
 		var itemsOk = A2(
 			$elm$core$List$all,
 			function (id) {
 				return A2($author$project$Domain$Engine$itemCount, state, id) > 0;
 			},
-			pre.dk);
+			pre.dm);
 		var flagsOk = A2(
 			$elm$core$List$all,
 			function (f) {
-				return A2($elm$core$Set$member, f, state.di.c1);
+				return A2($elm$core$Set$member, f, state.dk.c3);
 			},
-			pre.cl);
+			pre.cn);
 		var eventsOk = A2(
 			$elm$core$List$all,
 			function (id) {
@@ -6439,46 +6439,46 @@ var $author$project$Domain$Engine$evaluatePrerequisites = F2(
 					return false;
 				}
 			},
-			pre.cY);
+			pre.c_);
 		var base = $author$project$Domain$Types$baseOf(ev);
-		var heroine = A2($elm$core$Dict$get, base.ao, state.bX);
+		var heroine = A2($elm$core$Dict$get, base.ap, state.bZ);
 		var finalEventOk = function () {
 			if (heroine.$ === 1) {
 				return true;
 			} else {
 				var h = heroine.a;
-				return _Utils_eq(base.d, h.c0) ? (!A2($author$project$Domain$Engine$hasNegativeFlag, state, h.d)) : true;
+				return _Utils_eq(base.d, h.c2) ? (!A2($author$project$Domain$Engine$hasNegativeFlag, state, h.d)) : true;
 			}
 		}();
 		var intelOk = function () {
 			if (heroine.$ === 1) {
-				return $elm$core$List$isEmpty(pre.dj);
+				return $elm$core$List$isEmpty(pre.dl);
 			} else {
 				var h = heroine.a;
 				return A2(
 					$elm$core$List$all,
 					function (id) {
-						return A2($elm$core$Set$member, id, h.cD);
+						return A2($elm$core$Set$member, id, h.cF);
 					},
-					pre.dj);
+					pre.dl);
 			}
 		}();
 		var trustOk = function () {
-			var _v0 = _Utils_Tuple2(heroine, pre.dc);
+			var _v0 = _Utils_Tuple2(heroine, pre.de);
 			if ((!_v0.a.$) && (!_v0.b.$)) {
 				var h = _v0.a.a;
 				var minTrust = _v0.b.a;
-				return _Utils_cmp(h.dt, minTrust) > -1;
+				return _Utils_cmp(h.dv, minTrust) > -1;
 			} else {
 				return true;
 			}
 		}();
-		var hiddenOk = base.c4 ? A2(
+		var hiddenOk = base.c6 ? A2(
 			$elm$core$List$any,
 			function (f) {
-				return A2($elm$core$Set$member, f, state.di.c1);
+				return A2($elm$core$Set$member, f, state.dk.c3);
 			},
-			pre.cl) : true;
+			pre.cn) : true;
 		return hiddenOk && (finalEventOk && (trustOk && (intelOk && (statsOk && (itemsOk && (flagsOk && (eventsOk && windowOk)))))));
 	});
 var $elm$core$Dict$map = F2(
@@ -6505,7 +6505,7 @@ var $author$project$Domain$Types$withStatus = F2(
 		var updateBase = function (base) {
 			return _Utils_update(
 				base,
-				{aW: status});
+				{aY: status});
 		};
 		if (!ev.$) {
 			var p = ev.a;
@@ -6513,7 +6513,7 @@ var $author$project$Domain$Types$withStatus = F2(
 				_Utils_update(
 					p,
 					{
-						by: updateBase(p.by)
+						bA: updateBase(p.bA)
 					}));
 		} else {
 			var a = ev.a;
@@ -6521,7 +6521,7 @@ var $author$project$Domain$Types$withStatus = F2(
 				_Utils_update(
 					a,
 					{
-						by: updateBase(a.by)
+						bA: updateBase(a.bA)
 					}));
 		}
 	});
@@ -6547,7 +6547,7 @@ var $author$project$Domain$Engine$rollDailyWeatherAndRainChance = F2(
 		var s1 = $author$project$Domain$Engine$nextSeed(seed);
 		var s2 = $author$project$Domain$Engine$nextSeed(s1);
 		var weather = function () {
-			if (A2($elm$core$Basics$modBy, 7, clock.am) === 3) {
+			if (A2($elm$core$Basics$modBy, 7, clock.an) === 3) {
 				return 2;
 			} else {
 				var _v0 = A2($elm$core$Basics$modBy, 3, (s1 / 97) | 0);
@@ -6566,44 +6566,46 @@ var $author$project$Domain$Engine$rollDailyWeatherAndRainChance = F2(
 		return _Utils_Tuple2(
 			_Utils_update(
 				clock,
-				{a2: eveningRainChance, aB: weather}),
+				{a4: eveningRainChance, aD: weather}),
 			s2);
 	});
 var $author$project$Domain$Engine$newGame = function (gameData) {
 	var base = $author$project$Domain$Data$initialStateFromData(gameData);
-	var _v0 = A2($author$project$Domain$Engine$rollDailyWeatherAndRainChance, base.ak, base.cp);
+	var _v0 = A2($author$project$Domain$Engine$rollDailyWeatherAndRainChance, base.ak, base.cr);
 	var clock = _v0.a;
 	var seed = _v0.b;
 	return $author$project$Domain$Engine$reEvaluateEventUnlocks(
 		_Utils_update(
 			base,
-			{ak: clock, cp: seed}));
+			{ak: clock, cr: seed}));
 };
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $author$project$Main$placeholderState = {
-	cL: $elm$core$Maybe$Nothing,
-	ak: {am: 1, a2: 0, a5: false, ar: 21, av: 0, aB: 1},
-	bL: '',
-	bM: $elm$core$Dict$empty,
-	cW: $elm$core$Maybe$Nothing,
+	cN: $elm$core$Maybe$Nothing,
+	ak: {an: 1, a4: 0, a7: false, as: 21, ax: 0, aD: 1},
+	bN: '',
+	bO: $elm$core$Dict$empty,
+	cY: $elm$core$Maybe$Nothing,
 	ac: $elm$core$Dict$empty,
-	bT: {a8: 0, bl: _List_Nil},
-	bX: $elm$core$Dict$empty,
-	b$: $elm$core$Dict$empty,
-	b2: $elm$core$Dict$empty,
-	c9: $elm$core$Maybe$Nothing,
-	db: $elm$core$Dict$empty,
-	di: {
-		c1: $elm$core$Set$empty,
-		b0: $elm$core$Dict$empty,
-		as: 100,
-		aP: 0,
+	bV: {ba: 0, bn: _List_Nil},
+	bZ: $elm$core$Dict$empty,
+	b1: $elm$core$Dict$empty,
+	b4: $elm$core$Dict$empty,
+	db: $elm$core$Maybe$Nothing,
+	dd: $elm$core$Dict$empty,
+	dk: {
+		c3: $elm$core$Set$empty,
+		b2: $elm$core$Dict$empty,
+		at: 100,
+		aR: 0,
 		af: 0,
 		ag: A3($author$project$Domain$Types$PlayerStats, 0, 0, 0)
 	},
-	cp: 0
+	cr: 0
 };
+var $elm$json$Json$Encode$string = _Json_wrap;
+var $author$project$Main$setBgm = _Platform_outgoingPort('setBgm', $elm$json$Json$Encode$string);
 var $elm$core$Result$withDefault = F2(
 	function (def, result) {
 		if (!result.$) {
@@ -6615,7 +6617,7 @@ var $elm$core$Result$withDefault = F2(
 	});
 var $author$project$Main$init = F3(
 	function (flags, url, key) {
-		var baseModel = {aJ: $elm$core$Maybe$Nothing, x: $author$project$Domain$ImageManifest$empty, aM: false, a7: key, aN: $elm$core$Maybe$Nothing, l: $author$project$Main$NormalMode, p: $elm$core$Maybe$Nothing, m: $elm$core$Maybe$Nothing, Q: $elm$core$Maybe$Nothing, J: $elm$core$Maybe$Nothing, c: $author$project$Main$placeholderState, r: 0, ax: 'ev_lin_chat1', e: $elm$core$Maybe$Nothing, bs: url};
+		var baseModel = {al: '', aL: $elm$core$Maybe$Nothing, x: $author$project$Domain$ImageManifest$empty, aO: false, a9: key, aP: $elm$core$Maybe$Nothing, j: $author$project$Main$NormalMode, ad: false, p: $elm$core$Maybe$Nothing, k: $elm$core$Maybe$Nothing, P: $elm$core$Maybe$Nothing, J: $elm$core$Maybe$Nothing, c: $author$project$Main$placeholderState, r: 0, az: 'ev_lin_chat1', e: $elm$core$Maybe$Nothing, bu: url};
 		var _v0 = A2(
 			$elm$json$Json$Decode$decodeValue,
 			A2($elm$json$Json$Decode$field, 'gameData', $author$project$Domain$Data$decodeGameData),
@@ -6633,19 +6635,20 @@ var $author$project$Main$init = F3(
 				_Utils_update(
 					baseModel,
 					{
-						aJ: $elm$core$Maybe$Just(gameData),
+						al: 'bgm_campus',
+						aL: $elm$core$Maybe$Just(gameData),
 						x: images,
 						c: $author$project$Domain$Engine$newGame(gameData),
 						e: $elm$core$Maybe$Just('三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。')
 					}),
-				$elm$core$Platform$Cmd$none);
+				$author$project$Main$setBgm('bgm_campus'));
 		} else {
 			var err = _v0.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					baseModel,
 					{
-						aN: $elm$core$Maybe$Just(
+						aP: $elm$core$Maybe$Just(
 							$elm$json$Json$Decode$errorToString(err))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -6666,7 +6669,7 @@ var $elm$time$Time$Every = F2(
 	});
 var $elm$time$Time$State = F2(
 	function (taggers, processes) {
-		return {cf: processes, cw: taggers};
+		return {ch: processes, cy: taggers};
 	});
 var $elm$time$Time$init = $elm$core$Task$succeed(
 	A2($elm$time$Time$State, $elm$core$Dict$empty, $elm$core$Dict$empty));
@@ -6816,7 +6819,7 @@ var $elm$time$Time$spawnHelp = F3(
 	});
 var $elm$time$Time$onEffects = F3(
 	function (router, subs, _v0) {
-		var processes = _v0.cf;
+		var processes = _v0.ch;
 		var rightStep = F3(
 			function (_v6, id, _v7) {
 				var spawns = _v7.a;
@@ -6885,7 +6888,7 @@ var $elm$time$Time$millisToPosix = $elm$core$Basics$identity;
 var $elm$time$Time$now = _Time_now($elm$time$Time$millisToPosix);
 var $elm$time$Time$onSelfMsg = F3(
 	function (router, interval, state) {
-		var _v0 = A2($elm$core$Dict$get, interval, state.cw);
+		var _v0 = A2($elm$core$Dict$get, interval, state.cy);
 		if (_v0.$ === 1) {
 			return $elm$core$Task$succeed(state);
 		} else {
@@ -6935,7 +6938,7 @@ var $elm$browser$Browser$Events$MySub = F3(
 	});
 var $elm$browser$Browser$Events$State = F2(
 	function (subs, pids) {
-		return {cb: pids, cv: subs};
+		return {cd: pids, cx: subs};
 	});
 var $elm$browser$Browser$Events$init = $elm$core$Task$succeed(
 	A2($elm$browser$Browser$Events$State, _List_Nil, $elm$core$Dict$empty));
@@ -6957,7 +6960,7 @@ var $elm$browser$Browser$Events$addKey = function (sub) {
 };
 var $elm$browser$Browser$Events$Event = F2(
 	function (key, event) {
-		return {bQ: event, a7: key};
+		return {bS: event, a9: key};
 	});
 var $elm$browser$Browser$Events$spawn = F3(
 	function (router, key, _v0) {
@@ -7031,7 +7034,7 @@ var $elm$browser$Browser$Events$onEffects = F3(
 			stepLeft,
 			stepBoth,
 			stepRight,
-			state.cb,
+			state.cd,
 			$elm$core$Dict$fromList(newSubs),
 			_Utils_Tuple3(_List_Nil, $elm$core$Dict$empty, _List_Nil));
 		var deadPids = _v0.a;
@@ -7059,8 +7062,8 @@ var $elm$browser$Browser$Events$onEffects = F3(
 	});
 var $elm$browser$Browser$Events$onSelfMsg = F3(
 	function (router, _v0, state) {
-		var key = _v0.a7;
-		var event = _v0.bQ;
+		var key = _v0.a9;
+		var event = _v0.bS;
 		var toMessage = function (_v2) {
 			var subKey = _v2.a;
 			var _v3 = _v2.b;
@@ -7069,7 +7072,7 @@ var $elm$browser$Browser$Events$onSelfMsg = F3(
 			var decoder = _v3.c;
 			return _Utils_eq(subKey, key) ? A2(_Browser_decodeEvent, decoder, event) : $elm$core$Maybe$Nothing;
 		};
-		var messages = A2($elm$core$List$filterMap, toMessage, state.cv);
+		var messages = A2($elm$core$List$filterMap, toMessage, state.cx);
 		return A2(
 			$elm$core$Task$andThen,
 			function (_v1) {
@@ -7154,7 +7157,7 @@ var $author$project$Main$stageKeyUp = A2(
 	A2($elm$json$Json$Decode$field, 'key', $elm$json$Json$Decode$string));
 var $author$project$Main$subscriptions = function (model) {
 	var fsSub = $author$project$Main$fullscreenChanged($author$project$Main$FullscreenChanged);
-	var _v0 = model.m;
+	var _v0 = model.k;
 	if (_v0.$ === 1) {
 		return fsSub;
 	} else {
@@ -7171,13 +7174,26 @@ var $author$project$Main$subscriptions = function (model) {
 					function (_v1) {
 						return $author$project$Main$StageMsg($author$project$Stage$Player$Tick);
 					}),
-					session.O.c$ ? A2(
+					session.I.c1 ? A2(
 					$elm$time$Time$every,
 					80,
 					function (_v2) {
 						return $author$project$Main$StageMsg($author$project$Stage$Player$FastTick);
 					}) : $elm$core$Platform$Sub$none
 				]));
+	}
+};
+var $author$project$Main$desiredBgm = function (model) {
+	var _v0 = model.j;
+	if (_v0.$ === 4) {
+		return 'bgm_ending';
+	} else {
+		var _v1 = model.k;
+		if (!_v1.$) {
+			return 'bgm_romance';
+		} else {
+			return 'bgm_campus';
+		}
 	}
 };
 var $author$project$Main$LocationMode = function (a) {
@@ -7193,7 +7209,7 @@ var $author$project$Domain$Engine$acknowledgeSettlement = function (state) {
 	return _Utils_Tuple2(
 		_Utils_update(
 			state,
-			{c9: $elm$core$Maybe$Nothing}),
+			{db: $elm$core$Maybe$Nothing}),
 		$author$project$Domain$Types$ActionSuccess(
 			{g: 0, n: $elm$core$Maybe$Nothing}));
 };
@@ -7213,6 +7229,7 @@ var $author$project$Main$modeFor = F2(
 				return $author$project$Main$EndingMode;
 		}
 	});
+var $author$project$Main$playSfx = _Platform_outgoingPort('playSfx', $elm$json$Json$Encode$string);
 var $author$project$Main$applyResult = F2(
 	function (model, _v0) {
 		var newState = _v0.a;
@@ -7220,16 +7237,26 @@ var $author$project$Main$applyResult = F2(
 		if (!result.$) {
 			var nextScreen = result.a.g;
 			var toastMessage = result.a.n;
+			var sfx = function () {
+				switch (nextScreen) {
+					case 2:
+						return 'sfx_settlement';
+					case 3:
+						return 'sfx_confirm';
+					default:
+						return 'sfx_action';
+				}
+			}();
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						l: A2($author$project$Main$modeFor, nextScreen, model.l),
+						j: A2($author$project$Main$modeFor, nextScreen, model.j),
 						p: $elm$core$Maybe$Nothing,
 						c: newState,
 						e: toastMessage
 					}),
-				$elm$core$Platform$Cmd$none);
+				$author$project$Main$playSfx(sfx));
 		} else {
 			var reason = result.a.b;
 			var message = result.a.a;
@@ -7241,7 +7268,7 @@ var $author$project$Main$applyResult = F2(
 						p: prompt,
 						e: $elm$core$Maybe$Just(message)
 					}),
-				$elm$core$Platform$Cmd$none);
+				$author$project$Main$playSfx('sfx_error'));
 		}
 	});
 var $author$project$Domain$Types$ActionFailure = function (a) {
@@ -7655,7 +7682,7 @@ var $author$project$Domain$Engine$buyItem = F3(
 				$author$project$Domain$Types$ActionFailure(
 					{a: '購買數量必須大於 0', b: 6}));
 		} else {
-			var _v0 = A2($elm$core$Dict$get, state.bL, state.db);
+			var _v0 = A2($elm$core$Dict$get, state.bN, state.dd);
 			if (_v0.$ === 1) {
 				return _Utils_Tuple2(
 					state,
@@ -7669,7 +7696,7 @@ var $author$project$Domain$Engine$buyItem = F3(
 						function (i) {
 							return _Utils_eq(i.N, itemId);
 						},
-						location.au));
+						location.aw));
 				if (_v1.$ === 1) {
 					return _Utils_Tuple2(
 						state,
@@ -7677,8 +7704,8 @@ var $author$project$Domain$Engine$buyItem = F3(
 							{a: '此地點沒有販售該物品', b: 4}));
 				} else {
 					var item = _v1.a;
-					var cost = item.aS * quantity;
-					if (_Utils_cmp(state.di.aP, cost) < 0) {
+					var cost = item.aU * quantity;
+					if (_Utils_cmp(state.dk.aR, cost) < 0) {
 						return _Utils_Tuple2(
 							state,
 							$author$project$Domain$Types$ActionFailure(
@@ -7687,26 +7714,26 @@ var $author$project$Domain$Engine$buyItem = F3(
 									b: 1
 								}));
 					} else {
-						var player = state.di;
+						var player = state.dk;
 						var updatedPlayer = _Utils_update(
 							player,
 							{
-								b0: A3($author$project$Domain$Engine$addItem, itemId, quantity, player.b0),
-								aP: player.aP - cost
+								b2: A3($author$project$Domain$Engine$addItem, itemId, quantity, player.b2),
+								aR: player.aR - cost
 							});
-						var flags = (item.aj === 3) ? A2($elm$core$Set$insert, 'FLAG_GEAR_BOOST', player.c1) : player.c1;
+						var flags = (item.aj === 3) ? A2($elm$core$Set$insert, 'FLAG_GEAR_BOOST', player.c3) : player.c3;
 						var updatedPlayer2 = _Utils_update(
 							updatedPlayer,
-							{c1: flags});
+							{c3: flags});
 						return _Utils_Tuple2(
 							_Utils_update(
 								state,
-								{di: updatedPlayer2}),
+								{dk: updatedPlayer2}),
 							$author$project$Domain$Types$ActionSuccess(
 								{
 									g: 0,
 									n: $elm$core$Maybe$Just(
-										'已購買 ' + (item.bb + (' ×' + $elm$core$String$fromInt(quantity))))
+										'已購買 ' + (item.bd + (' ×' + $elm$core$String$fromInt(quantity))))
 								}));
 					}
 				}
@@ -7716,7 +7743,7 @@ var $author$project$Domain$Engine$buyItem = F3(
 var $author$project$Main$clearActiveDialogue = function (state) {
 	return _Utils_update(
 		state,
-		{cL: $elm$core$Maybe$Nothing});
+		{cN: $elm$core$Maybe$Nothing});
 };
 var $author$project$Stage$Script$Bob = 2;
 var $author$project$Stage$Script$BranchBeat = function (a) {
@@ -7768,20 +7795,20 @@ var $author$project$Domain$ImageManifest$sceneUrl = F2(
 		return A2(
 			$elm$core$Maybe$map,
 			$author$project$Domain$ImageManifest$assetUrl,
-			A2($elm$core$Dict$get, locationId, manifest.aT));
+			A2($elm$core$Dict$get, locationId, manifest.aV));
 	});
 var $author$project$Domain$ImageManifest$standUrl = F2(
 	function (manifest, heroineId) {
 		return A2(
 			$elm$core$Maybe$map,
 			$author$project$Domain$ImageManifest$assetUrl,
-			A2($elm$core$Dict$get, heroineId, manifest.aV));
+			A2($elm$core$Dict$get, heroineId, manifest.aX));
 	});
 var $author$project$Contract$StageAdapter$demoScript = function (images) {
 	var heroineId = 'h_lin';
 	return {
-		bx: A2($author$project$Domain$ImageManifest$sceneUrl, images, 'loc_park'),
-		bA: _List_fromArray(
+		bz: A2($author$project$Domain$ImageManifest$sceneUrl, images, 'loc_park'),
+		bC: _List_fromArray(
 			[
 				$author$project$Stage$Script$LineBeat(
 				{u: $elm$core$Maybe$Nothing, d: 'd1', B: _List_Nil, o: $author$project$Stage$Script$NextBeat, y: $elm$core$Maybe$Nothing, v: $author$project$Stage$Script$Narrator, z: '（示範腳本）公園的長椅上，林詩涵正抱著一本書等你。'}),
@@ -7866,44 +7893,44 @@ var $author$project$Contract$StageAdapter$demoScript = function (images) {
 				$author$project$Stage$Script$ChoiceBeat(
 				{
 					d: 'd8',
-					b9: _List_fromArray(
+					cb: _List_fromArray(
 						[
 							{
-							aI: true,
-							aL: 0,
-							ap: '牽起她的手',
-							aO: $elm$core$Maybe$Nothing,
+							aK: true,
+							aN: 0,
+							aq: '牽起她的手',
+							aQ: $elm$core$Maybe$Nothing,
 							o: $author$project$Stage$Script$Goto('d9'),
-							aY: _List_fromArray(
+							a_: _List_fromArray(
 								[
 									$author$project$Stage$Script$SetVar('DEMO_HAND')
 								])
 						},
 							{
-							aI: true,
-							aL: 1,
-							ap: '假裝沒聽見',
-							aO: $elm$core$Maybe$Nothing,
+							aK: true,
+							aN: 1,
+							aq: '假裝沒聽見',
+							aQ: $elm$core$Maybe$Nothing,
 							o: $author$project$Stage$Script$Goto('d9'),
-							aY: _List_Nil
+							a_: _List_Nil
 						},
 							{
-							aI: false,
-							aL: 2,
-							ap: '（需要：勇氣徽章）',
-							aO: $elm$core$Maybe$Just('需要道具：勇氣徽章'),
+							aK: false,
+							aN: 2,
+							aq: '（需要：勇氣徽章）',
+							aQ: $elm$core$Maybe$Just('需要道具：勇氣徽章'),
 							o: $author$project$Stage$Script$Goto('d9'),
-							aY: _List_Nil
+							a_: _List_Nil
 						}
 						]),
-					cg: $elm$core$Maybe$Just('你的回應是……')
+					ci: $elm$core$Maybe$Just('你的回應是……')
 				}),
 				$author$project$Stage$Script$BranchBeat(
 				{
-					aG: $author$project$Stage$Script$HasVar('DEMO_HAND'),
-					bR: $author$project$Stage$Script$Goto('d11'),
+					aI: $author$project$Stage$Script$HasVar('DEMO_HAND'),
+					bT: $author$project$Stage$Script$Goto('d11'),
 					d: 'd9',
-					cA: $author$project$Stage$Script$Goto('d10')
+					cC: $author$project$Stage$Script$Goto('d10')
 				}),
 				$author$project$Stage$Script$LineBeat(
 				{
@@ -7932,25 +7959,25 @@ var $author$project$Contract$StageAdapter$demoScript = function (images) {
 					z: '哼，那就各自走吧。'
 				})
 			]),
-		bF: _List_fromArray(
+		bH: _List_fromArray(
 			[
 				{
 				d: heroineId,
-				bb: '林詩涵',
-				cu: A2($author$project$Domain$ImageManifest$standUrl, images, heroineId)
+				bd: '林詩涵',
+				cw: A2($author$project$Domain$ImageManifest$standUrl, images, heroineId)
 			}
 			]),
 		d: 'demo_stage',
-		b_: $elm$core$Dict$empty,
-		bq: '播放器示範腳本'
+		b0: $elm$core$Dict$empty,
+		bs: '播放器示範腳本'
 	};
 };
 var $author$project$Domain$Engine$enterLocation = F2(
 	function (locationId, state) {
-		return A2($elm$core$Dict$member, locationId, state.db) ? _Utils_Tuple2(
+		return A2($elm$core$Dict$member, locationId, state.dd) ? _Utils_Tuple2(
 			_Utils_update(
 				state,
-				{bL: locationId}),
+				{bN: locationId}),
 			$author$project$Domain$Types$ActionSuccess(
 				{g: 0, n: $elm$core$Maybe$Nothing})) : _Utils_Tuple2(
 			state,
@@ -8000,9 +8027,9 @@ var $author$project$Domain$Engine$evaluateSoloEnding = function (player) {
 	var stats = player.ag;
 	var pairs = _List_fromArray(
 		[
-			_Utils_Tuple2(0, stats.a4),
-			_Utils_Tuple2(1, stats.be),
-			_Utils_Tuple2(2, stats.a$)
+			_Utils_Tuple2(0, stats.a6),
+			_Utils_Tuple2(1, stats.bg),
+			_Utils_Tuple2(2, stats.a1)
 		]);
 	var best = A3(
 		$elm$core$List$foldl,
@@ -8018,7 +8045,7 @@ var $author$project$Domain$Engine$evaluateSoloEnding = function (player) {
 			}),
 		_Utils_Tuple2($elm$core$Maybe$Nothing, 0),
 		pairs);
-	return ((best.b >= 30) || (player.aP >= 10000)) ? $author$project$Domain$Types$SoloGrowth(best.a) : $author$project$Domain$Types$SoloPlain;
+	return ((best.b >= 30) || (player.aR >= 10000)) ? $author$project$Domain$Types$SoloGrowth(best.a) : $author$project$Domain$Types$SoloPlain;
 };
 var $author$project$Domain$Engine$hasExclusiveCommitmentConflict = F2(
 	function (state, candidates) {
@@ -8026,7 +8053,7 @@ var $author$project$Domain$Engine$hasExclusiveCommitmentConflict = F2(
 			$elm$core$List$filterMap,
 			function (h) {
 				var flag = 'FLAG_EXCLUSIVE_' + h.d;
-				return A2($elm$core$Set$member, flag, state.di.c1) ? $elm$core$Maybe$Just(flag) : $elm$core$Maybe$Nothing;
+				return A2($elm$core$Set$member, flag, state.dk.c3) ? $elm$core$Maybe$Just(flag) : $elm$core$Maybe$Nothing;
 			},
 			candidates);
 		return $elm$core$List$length(exclusiveFlags) >= 2;
@@ -8056,20 +8083,20 @@ var $author$project$Domain$Engine$evaluateEnding = function (state) {
 		}
 	};
 	var classify = function (heroine) {
-		return (isCompleted(heroine.c0) && ((heroine.dt >= 80) && (!A2($author$project$Domain$Engine$hasNegativeFlag, state, heroine.d)))) ? _Utils_Tuple2(
+		return (isCompleted(heroine.c2) && ((heroine.dv >= 80) && (!A2($author$project$Domain$Engine$hasNegativeFlag, state, heroine.d)))) ? _Utils_Tuple2(
 			$elm$core$Maybe$Just(heroine),
-			$elm$core$Maybe$Nothing) : ((isCompleted(heroine.c6) && (heroine.dt >= 45)) ? _Utils_Tuple2(
+			$elm$core$Maybe$Nothing) : ((isCompleted(heroine.c8) && (heroine.dv >= 45)) ? _Utils_Tuple2(
 			$elm$core$Maybe$Nothing,
 			$elm$core$Maybe$Just(heroine)) : _Utils_Tuple2($elm$core$Maybe$Nothing, $elm$core$Maybe$Nothing));
 	};
 	var results = A2(
 		$elm$core$List$map,
 		classify,
-		$elm$core$Dict$values(state.bX));
+		$elm$core$Dict$values(state.bZ));
 	var friendCandidates = A2(
 		$elm$core$List$sortBy,
 		function (h) {
-			return -h.dt;
+			return -h.dv;
 		},
 		A2($elm$core$List$filterMap, $elm$core$Tuple$second, results));
 	var romanceCandidates = A2($elm$core$List$filterMap, $elm$core$Tuple$first, results);
@@ -8096,7 +8123,7 @@ var $author$project$Domain$Engine$evaluateEnding = function (state) {
 				var first = friendCandidates.a;
 				return $author$project$Domain$Types$FriendBittersweet(first.d);
 			} else {
-				return $author$project$Domain$Engine$evaluateSoloEnding(state.di);
+				return $author$project$Domain$Engine$evaluateSoloEnding(state.dk);
 			}
 		}
 	}
@@ -8111,12 +8138,12 @@ var $author$project$Domain$Engine$expirePassiveEvents = function (state) {
 					function (_v0, ev) {
 						if (!ev.$) {
 							var p = ev.a;
-							var isOpen = (!p.by.aW) || (p.by.aW === 1);
+							var isOpen = (!p.bA.aY) || (p.bA.aY === 1);
 							var expired = function () {
-								var _v2 = p.Z.ar;
+								var _v2 = p.Z.as;
 								if (!_v2.$) {
 									var maxDay = _v2.a;
-									return _Utils_cmp(state.ak.am, maxDay) > 0;
+									return _Utils_cmp(state.ak.an, maxDay) > 0;
 								} else {
 									return false;
 								}
@@ -8130,47 +8157,47 @@ var $author$project$Domain$Engine$expirePassiveEvents = function (state) {
 		});
 };
 var $author$project$Domain$Engine$totalStats = function (stats) {
-	return (stats.a4 + stats.be) + stats.a$;
+	return (stats.a6 + stats.bg) + stats.a1;
 };
 var $author$project$Domain$Engine$unlockFocusSlots = function (state) {
-	var score = $author$project$Domain$Engine$totalStats(state.di.ag);
-	var focus = state.bT;
-	var needSecond = (focus.a8 < 2) && ((state.ak.am >= 9) || (score >= 20));
+	var score = $author$project$Domain$Engine$totalStats(state.dk.ag);
+	var focus = state.bV;
+	var needSecond = (focus.ba < 2) && ((state.ak.an >= 9) || (score >= 20));
 	var withSecond = needSecond ? _Utils_update(
 		focus,
 		{
-			a8: 2,
-			bl: _Utils_ap(
-				focus.bl,
+			ba: 2,
+			bn: _Utils_ap(
+				focus.bn,
 				_List_fromArray(
 					[
-						{aH: 0, ao: $elm$core$Maybe$Nothing, bk: 1}
+						{aJ: 0, ap: $elm$core$Maybe$Nothing, bm: 1}
 					]))
 		}) : focus;
-	var needThird = (withSecond.a8 < 3) && ((state.ak.am >= 15) || (score >= 35));
+	var needThird = (withSecond.ba < 3) && ((state.ak.an >= 15) || (score >= 35));
 	var withThird = needThird ? _Utils_update(
 		withSecond,
 		{
-			a8: 3,
-			bl: _Utils_ap(
-				withSecond.bl,
+			ba: 3,
+			bn: _Utils_ap(
+				withSecond.bn,
 				_List_fromArray(
 					[
-						{aH: 0, ao: $elm$core$Maybe$Nothing, bk: 2}
+						{aJ: 0, ap: $elm$core$Maybe$Nothing, bm: 2}
 					]))
 		}) : withSecond;
 	return _Utils_update(
 		state,
-		{bT: withThird});
+		{bV: withThird});
 };
 var $author$project$Domain$Engine$advanceTimeSlot = function (state) {
 	var clock = state.ak;
-	if (_Utils_eq(clock.am, clock.ar) && (clock.av === 3)) {
+	if (_Utils_eq(clock.an, clock.as) && (clock.ax === 3)) {
 		return _Utils_Tuple2(
 			_Utils_update(
 				state,
 				{
-					cW: $elm$core$Maybe$Just(
+					cY: $elm$core$Maybe$Just(
 						$author$project$Domain$Engine$evaluateEnding(state))
 				}),
 			3);
@@ -8181,11 +8208,11 @@ var $author$project$Domain$Engine$advanceTimeSlot = function (state) {
 				return _Utils_update(
 					s,
 					{
-						aH: A2($elm$core$Basics$max, 0, s.aH - 1)
+						aJ: A2($elm$core$Basics$max, 0, s.aJ - 1)
 					});
 			},
-			state.bT.bl);
-		var prevSlot = clock.av;
+			state.bV.bn);
+		var prevSlot = clock.ax;
 		var nextSlot = function () {
 			switch (prevSlot) {
 				case 0:
@@ -8198,38 +8225,38 @@ var $author$project$Domain$Engine$advanceTimeSlot = function (state) {
 					return 0;
 			}
 		}();
-		var focus = state.bT;
+		var focus = state.bV;
 		var crossedDay = prevSlot === 3;
-		var dailySupplyUses = crossedDay ? $elm$core$Dict$empty : state.bM;
+		var dailySupplyUses = crossedDay ? $elm$core$Dict$empty : state.bO;
 		var player = function () {
 			if (crossedDay) {
-				var p = state.di;
+				var p = state.dk;
 				return _Utils_update(
 					p,
 					{
-						af: A3($author$project$Domain$Engine$clamp, 0, p.as, p.af + 65)
+						af: A3($author$project$Domain$Engine$clamp, 0, p.at, p.af + 65)
 					});
 			} else {
-				return state.di;
+				return state.dk;
 			}
 		}();
 		var _v0 = function () {
 			if (crossedDay) {
-				var nextDay = clock.am + 1;
+				var nextDay = clock.an + 1;
 				var baseClock = _Utils_update(
 					clock,
 					{
-						am: nextDay,
-						a5: $author$project$Domain$Engine$checkIsHoliday(nextDay),
-						av: 0
+						an: nextDay,
+						a7: $author$project$Domain$Engine$checkIsHoliday(nextDay),
+						ax: 0
 					});
-				return A2($author$project$Domain$Engine$rollDailyWeatherAndRainChance, baseClock, state.cp);
+				return A2($author$project$Domain$Engine$rollDailyWeatherAndRainChance, baseClock, state.cr);
 			} else {
 				return _Utils_Tuple2(
 					_Utils_update(
 						clock,
-						{av: nextSlot}),
-					state.cp);
+						{ax: nextSlot}),
+					state.cr);
 			}
 		}();
 		var newClock = _v0.a;
@@ -8238,12 +8265,12 @@ var $author$project$Domain$Engine$advanceTimeSlot = function (state) {
 			state,
 			{
 				ak: newClock,
-				bM: dailySupplyUses,
-				bT: _Utils_update(
+				bO: dailySupplyUses,
+				bV: _Utils_update(
 					focus,
-					{bl: slots}),
-				di: player,
-				cp: newSeed
+					{bn: slots}),
+				dk: player,
+				cr: newSeed
 			});
 		var s2 = $author$project$Domain$Engine$expirePassiveEvents(s1);
 		var s3 = $author$project$Domain$Engine$unlockFocusSlots(s2);
@@ -8255,7 +8282,7 @@ var $author$project$Domain$Engine$advanceTimeSlot = function (state) {
 var $author$project$Domain$Engine$applyStatRewards = F3(
 	function (current, reward, boosted) {
 		var factor = boosted ? 2 : 1;
-		return {a$: current.a$ + (reward.a$ * factor), a4: current.a4 + (reward.a4 * factor), be: current.be + (reward.be * factor)};
+		return {a1: current.a1 + (reward.a1 * factor), a6: current.a6 + (reward.a6 * factor), bg: current.bg + (reward.bg * factor)};
 	});
 var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 	function (state, candidates) {
@@ -8266,7 +8293,7 @@ var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 			} else {
 				var first = candidates.a;
 				var rest = candidates.b;
-				var _v1 = A2($elm$core$Dict$get, first, state.b$);
+				var _v1 = A2($elm$core$Dict$get, first, state.b1);
 				if (_v1.$ === 1) {
 					var $temp$state = state,
 						$temp$candidates = rest;
@@ -8275,7 +8302,7 @@ var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 					continue grantFirstNewIntel;
 				} else {
 					var intel = _v1.a;
-					var _v2 = A2($elm$core$Dict$get, intel.ao, state.bX);
+					var _v2 = A2($elm$core$Dict$get, intel.ap, state.bZ);
 					if (_v2.$ === 1) {
 						var $temp$state = state,
 							$temp$candidates = rest;
@@ -8284,7 +8311,7 @@ var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 						continue grantFirstNewIntel;
 					} else {
 						var heroine = _v2.a;
-						if (A2($elm$core$Set$member, first, heroine.cD)) {
+						if (A2($elm$core$Set$member, first, heroine.cF)) {
 							var $temp$state = state,
 								$temp$candidates = rest;
 							state = $temp$state;
@@ -8293,18 +8320,18 @@ var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 						} else {
 							var updatedHeroines = A3(
 								$elm$core$Dict$insert,
-								intel.ao,
+								intel.ap,
 								_Utils_update(
 									heroine,
 									{
-										cD: A2($elm$core$Set$insert, first, heroine.cD)
+										cF: A2($elm$core$Set$insert, first, heroine.cF)
 									}),
-								state.bX);
+								state.bZ);
 							return _Utils_Tuple2(
 								_Utils_update(
 									state,
-									{bX: updatedHeroines}),
-								$elm$core$Maybe$Just(intel.aX));
+									{bZ: updatedHeroines}),
+								$elm$core$Maybe$Just(intel.aZ));
 						}
 					}
 				}
@@ -8313,7 +8340,7 @@ var $author$project$Domain$Engine$grantFirstNewIntel = F2(
 	});
 var $author$project$Domain$Engine$executeMapAction = F3(
 	function (state, locationId, actionId) {
-		var _v0 = A2($elm$core$Dict$get, locationId, state.db);
+		var _v0 = A2($elm$core$Dict$get, locationId, state.dd);
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				state,
@@ -8327,7 +8354,7 @@ var $author$project$Domain$Engine$executeMapAction = F3(
 					function (a) {
 						return _Utils_eq(a.d, actionId);
 					},
-					location.cN));
+					location.cP));
 			if (_v1.$ === 1) {
 				return _Utils_Tuple2(
 					state,
@@ -8335,30 +8362,30 @@ var $author$project$Domain$Engine$executeMapAction = F3(
 						{a: '無效的行動', b: 6}));
 			} else {
 				var action = _v1.a;
-				var player = state.di;
-				if ((action.R < 0) && (_Utils_cmp(player.af, -action.R) < 0)) {
+				var player = state.dk;
+				if ((action.Q < 0) && (_Utils_cmp(player.af, -action.Q) < 0)) {
 					return _Utils_Tuple2(
 						state,
 						$author$project$Domain$Types$ActionFailure(
 							{
-								a: '體力不足，需要 ' + ($elm$core$String$fromInt(-action.R) + ' 點體力'),
+								a: '體力不足，需要 ' + ($elm$core$String$fromInt(-action.Q) + ' 點體力'),
 								b: 0
 							}));
 				} else {
-					var boosted = A2($elm$core$Set$member, 'FLAG_GEAR_BOOST', player.c1);
+					var boosted = A2($elm$core$Set$member, 'FLAG_GEAR_BOOST', player.c3);
 					var updatedPlayer = _Utils_update(
 						player,
 						{
-							aP: A2($elm$core$Basics$max, 0, player.aP + action.ba),
-							af: A3($author$project$Domain$Engine$clamp, 0, player.as, player.af + action.R),
-							ag: A3($author$project$Domain$Engine$applyStatRewards, player.ag, action.bo, boosted)
+							aR: A2($elm$core$Basics$max, 0, player.aR + action.bc),
+							af: A3($author$project$Domain$Engine$clamp, 0, player.at, player.af + action.Q),
+							ag: A3($author$project$Domain$Engine$applyStatRewards, player.ag, action.bq, boosted)
 						});
 					var _v2 = A2(
 						$author$project$Domain$Engine$grantFirstNewIntel,
 						_Utils_update(
 							state,
-							{di: updatedPlayer}),
-						action.a3);
+							{dk: updatedPlayer}),
+						action.a5);
 					var withIntel = _v2.a;
 					var intelSummary = _v2.b;
 					var toast = function () {
@@ -8366,10 +8393,10 @@ var $author$project$Domain$Engine$executeMapAction = F3(
 							var summary = intelSummary.a;
 							return '取得情報：' + summary;
 						} else {
-							return action.ap + '完成';
+							return action.aq + '完成';
 						}
 					}();
-					var _v3 = (action.a1 === 1) ? $author$project$Domain$Engine$advanceTimeSlot(withIntel) : _Utils_Tuple2(withIntel, 0);
+					var _v3 = (action.a3 === 1) ? $author$project$Domain$Engine$advanceTimeSlot(withIntel) : _Utils_Tuple2(withIntel, 0);
 					var s1 = _v3.a;
 					var nextScreen = _v3.b;
 					return _Utils_Tuple2(
@@ -8407,7 +8434,7 @@ var $author$project$Domain$Engine$findNode = F2(
 						$author$project$Domain$Engine$nodeIdOf(n),
 						nodeId);
 				},
-				$author$project$Domain$Types$baseOf(ev).$7));
+				$author$project$Domain$Types$baseOf(ev).dq));
 	});
 var $author$project$Domain$Engine$consumeItem = F2(
 	function (itemId, inv) {
@@ -8441,43 +8468,43 @@ var $author$project$Domain$Engine$applyEffects = F3(
 						return _Utils_update(
 							h,
 							{
-								dt: A2($elm$core$Basics$max, 0, h.dt + effects.cB),
-								cD: A3($elm$core$List$foldl, $elm$core$Set$insert, h.cD, effects.a3)
+								dv: A2($elm$core$Basics$max, 0, h.dv + effects.cD),
+								cF: A3($elm$core$List$foldl, $elm$core$Set$insert, h.cF, effects.a5)
 							});
 					},
 					maybeHeroine);
 			},
-			state.bX);
-		var player = state.di;
+			state.bZ);
+		var player = state.dk;
 		var updatedPlayer = _Utils_update(
 			player,
 			{
-				c1: function (s) {
-					return A3($elm$core$List$foldl, $elm$core$Set$remove, s, effects.cQ);
+				c3: function (s) {
+					return A3($elm$core$List$foldl, $elm$core$Set$remove, s, effects.cS);
 				}(
-					A3($elm$core$List$foldl, $elm$core$Set$insert, player.c1, effects.c2)),
-				b0: A3($elm$core$List$foldl, $author$project$Domain$Engine$consumeItem, player.b0, effects.bJ),
-				af: A3($author$project$Domain$Engine$clamp, 0, player.as, player.af + effects.R)
+					A3($elm$core$List$foldl, $elm$core$Set$insert, player.c3, effects.c4)),
+				b2: A3($elm$core$List$foldl, $author$project$Domain$Engine$consumeItem, player.b2, effects.bL),
+				af: A3($author$project$Domain$Engine$clamp, 0, player.at, player.af + effects.Q)
 			});
-		var updatedStats = {a$: player.ag.a$ + effects.bo.a$, a4: player.ag.a4 + effects.bo.a4, be: player.ag.be + effects.bo.be};
+		var updatedStats = {a1: player.ag.a1 + effects.bq.a1, a6: player.ag.a6 + effects.bq.a6, bg: player.ag.bg + effects.bq.bg};
 		return _Utils_update(
 			state,
 			{
-				bX: updatedHeroines,
-				di: _Utils_update(
+				bZ: updatedHeroines,
+				dk: _Utils_update(
 					updatedPlayer,
 					{ag: updatedStats})
 			});
 	});
 var $author$project$Domain$Types$emptySettlement = function (title) {
-	return {a0: _List_Nil, ab: title, bi: _List_Nil, R: 0, cB: 0, br: _List_Nil};
+	return {a2: _List_Nil, ab: title, bk: _List_Nil, Q: 0, cD: 0, bt: _List_Nil};
 };
 var $author$project$Domain$Types$heroineIdOf = function (ev) {
-	return $author$project$Domain$Types$baseOf(ev).ao;
+	return $author$project$Domain$Types$baseOf(ev).ap;
 };
 var $author$project$Domain$Engine$applyEffectsAndRecordBuffer = F3(
 	function (state, ev, effects) {
-		var _v0 = state.cL;
+		var _v0 = state.cN;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				A3(
@@ -8486,7 +8513,7 @@ var $author$project$Domain$Engine$applyEffectsAndRecordBuffer = F3(
 					$author$project$Domain$Types$heroineIdOf(ev),
 					effects),
 				$author$project$Domain$Types$emptySettlement(
-					$author$project$Domain$Types$baseOf(ev).bq));
+					$author$project$Domain$Types$baseOf(ev).bs));
 		} else {
 			var session = _v0.a;
 			var updatedState = A3(
@@ -8497,32 +8524,32 @@ var $author$project$Domain$Engine$applyEffectsAndRecordBuffer = F3(
 			var newIntelSummaries = A2(
 				$elm$core$List$filterMap,
 				function (id) {
-					var _v1 = A2($elm$core$Dict$get, id, updatedState.b$);
+					var _v1 = A2($elm$core$Dict$get, id, updatedState.b1);
 					if (!_v1.$) {
 						var intel = _v1.a;
-						return $elm$core$Maybe$Just(intel.aX);
+						return $elm$core$Maybe$Just(intel.aZ);
 					} else {
 						return $elm$core$Maybe$Nothing;
 					}
 				},
-				effects.a3);
-			var buffer = session.aU;
+				effects.a5);
+			var buffer = session.aW;
 			var updatedBuffer = _Utils_update(
 				buffer,
 				{
-					a0: _Utils_ap(buffer.a0, effects.bJ),
-					R: buffer.R + effects.R,
-					cB: buffer.cB + effects.cB,
-					br: _Utils_ap(buffer.br, newIntelSummaries)
+					a2: _Utils_ap(buffer.a2, effects.bL),
+					Q: buffer.Q + effects.Q,
+					cD: buffer.cD + effects.cD,
+					bt: _Utils_ap(buffer.bt, newIntelSummaries)
 				});
 			return _Utils_Tuple2(
 				_Utils_update(
 					updatedState,
 					{
-						cL: $elm$core$Maybe$Just(
+						cN: $elm$core$Maybe$Just(
 							_Utils_update(
 								session,
-								{aU: updatedBuffer}))
+								{aW: updatedBuffer}))
 					}),
 				updatedBuffer);
 		}
@@ -8530,7 +8557,7 @@ var $author$project$Domain$Engine$applyEffectsAndRecordBuffer = F3(
 var $author$project$Domain$Types$ShowSettlement = 2;
 var $author$project$Domain$Engine$finishEvent = F2(
 	function (state, ev) {
-		var _v0 = state.cL;
+		var _v0 = state.cN;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				state,
@@ -8543,7 +8570,7 @@ var $author$project$Domain$Engine$finishEvent = F2(
 				$author$project$Domain$Types$eventIdOf(ev),
 				A2($author$project$Domain$Types$withStatus, 2, ev),
 				state.ac);
-			var buffer = session.aU;
+			var buffer = session.aW;
 			var _v1 = function () {
 				if (!ev.$) {
 					var p = ev.a;
@@ -8564,7 +8591,7 @@ var $author$project$Domain$Engine$finishEvent = F2(
 										titles,
 										_List_fromArray(
 											[
-												$author$project$Domain$Types$baseOf(target).bq
+												$author$project$Domain$Types$baseOf(target).bs
 											]))) : _Utils_Tuple2(eventsDict, titles);
 							} else {
 								return _Utils_Tuple2(eventsDict, titles);
@@ -8574,7 +8601,7 @@ var $author$project$Domain$Engine$finishEvent = F2(
 						$elm$core$List$foldl,
 						step,
 						_Utils_Tuple2(updatedEvents, _List_Nil),
-						p.co);
+						p.cq);
 				} else {
 					return _Utils_Tuple2(updatedEvents, _List_Nil);
 				}
@@ -8583,13 +8610,13 @@ var $author$project$Domain$Engine$finishEvent = F2(
 			var revokedTitles = _v1.b;
 			var finalBuffer = _Utils_update(
 				buffer,
-				{bi: revokedTitles});
+				{bk: revokedTitles});
 			var s1 = _Utils_update(
 				state,
 				{
-					cL: $elm$core$Maybe$Nothing,
+					cN: $elm$core$Maybe$Nothing,
 					ac: finalEvents,
-					c9: $elm$core$Maybe$Just(finalBuffer)
+					db: $elm$core$Maybe$Just(finalBuffer)
 				});
 			var _v5 = $author$project$Domain$Engine$advanceTimeSlot(s1);
 			var s2 = _v5.a;
@@ -8609,12 +8636,12 @@ var $author$project$Domain$Engine$resolveNextNonBranchNode = F3(
 			var _v3 = A2(
 				$elm$core$Dict$get,
 				$author$project$Domain$Types$heroineIdOf(ev),
-				state.bX);
+				state.bZ);
 			if (_v3.$ === 1) {
 				return 0;
 			} else {
 				var h = _v3.a;
-				return h.dt;
+				return h.dv;
 			}
 		}();
 		var step = F2(
@@ -8629,7 +8656,7 @@ var $author$project$Domain$Engine$resolveNextNonBranchNode = F3(
 							if (_v0.a.$ === 2) {
 								var b = _v0.a.a;
 								var trustOk = function () {
-									var _v1 = b.dc;
+									var _v1 = b.de;
 									if (_v1.$ === 1) {
 										return true;
 									} else {
@@ -8640,10 +8667,10 @@ var $author$project$Domain$Engine$resolveNextNonBranchNode = F3(
 								var flagsOk = A2(
 									$elm$core$List$all,
 									function (f) {
-										return A2($elm$core$Set$member, f, state.di.c1);
+										return A2($elm$core$Set$member, f, state.dk.c3);
 									},
-									b.cl);
-								var $temp$id = (flagsOk && trustOk) ? b.ds : b.c_,
+									b.cn);
+								var $temp$id = (flagsOk && trustOk) ? b.du : b.c0,
 									$temp$depth = depth + 1;
 								id = $temp$id;
 								depth = $temp$depth;
@@ -8669,7 +8696,7 @@ var $author$project$Domain$Engine$moveToNodeOrFinish = F3(
 		var _v0 = A3($author$project$Domain$Engine$resolveNextNonBranchNode, state, ev, rawNext);
 		if (!_v0.$) {
 			var nodeId = _v0.a;
-			var _v1 = state.cL;
+			var _v1 = state.cN;
 			if (_v1.$ === 1) {
 				return _Utils_Tuple2(
 					state,
@@ -8679,16 +8706,16 @@ var $author$project$Domain$Engine$moveToNodeOrFinish = F3(
 				var session = _v1.a;
 				var session1 = _Utils_update(
 					session,
-					{cS: nodeId});
+					{cU: nodeId});
 				var state1 = _Utils_update(
 					state,
 					{
-						cL: $elm$core$Maybe$Just(session1)
+						cN: $elm$core$Maybe$Just(session1)
 					});
 				var _v2 = A2($author$project$Domain$Engine$findNode, ev, nodeId);
 				if ((!_v2.$) && (!_v2.a.$)) {
 					var lineNode = _v2.a.a;
-					var _v3 = lineNode.cU;
+					var _v3 = lineNode.cW;
 					if (_v3.$ === 1) {
 						return _Utils_Tuple2(
 							state1,
@@ -8715,7 +8742,7 @@ var $author$project$Domain$Engine$moveToNodeOrFinish = F3(
 		}
 	});
 var $author$project$Domain$Engine$advanceDialogue = function (state) {
-	var _v0 = state.cL;
+	var _v0 = state.cN;
 	if (_v0.$ === 1) {
 		return _Utils_Tuple2(
 			state,
@@ -8731,10 +8758,10 @@ var $author$project$Domain$Engine$advanceDialogue = function (state) {
 					{a: '事件不存在', b: 6}));
 		} else {
 			var ev = _v1.a;
-			var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cS);
+			var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cU);
 			if ((!_v2.$) && (!_v2.a.$)) {
 				var lineNode = _v2.a.a;
-				return A3($author$project$Domain$Engine$moveToNodeOrFinish, state, ev, lineNode.de);
+				return A3($author$project$Domain$Engine$moveToNodeOrFinish, state, ev, lineNode.dg);
 			} else {
 				return _Utils_Tuple2(
 					state,
@@ -8751,12 +8778,12 @@ var $author$project$Domain$Engine$advanceUntilNode = F3(
 			if (depth > 300) {
 				return _Utils_Tuple2(state, false);
 			} else {
-				var _v0 = state.cL;
+				var _v0 = state.cN;
 				if (_v0.$ === 1) {
 					return _Utils_Tuple2(state, false);
 				} else {
 					var session = _v0.a;
-					if (_Utils_eq(session.cS, targetNodeId)) {
+					if (_Utils_eq(session.cU, targetNodeId)) {
 						return _Utils_Tuple2(state, true);
 					} else {
 						var _v1 = A2($elm$core$Dict$get, session.A, state.ac);
@@ -8764,7 +8791,7 @@ var $author$project$Domain$Engine$advanceUntilNode = F3(
 							return _Utils_Tuple2(state, false);
 						} else {
 							var ev = _v1.a;
-							var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cS);
+							var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cU);
 							if ((!_v2.$) && (!_v2.a.$)) {
 								var _v3 = $author$project$Domain$Engine$advanceDialogue(state);
 								var nextState = _v3.a;
@@ -8805,13 +8832,13 @@ var $author$project$Domain$Engine$drainDialogue = F2(
 					$author$project$Domain$Types$ActionFailure(
 						{a: '事件劇本流程異常', b: 6}));
 			} else {
-				var _v0 = state.cL;
+				var _v0 = state.cN;
 				if (_v0.$ === 1) {
 					return _Utils_Tuple2(
 						state,
 						$author$project$Domain$Types$ActionSuccess(
 							{
-								g: (!_Utils_eq(state.cW, $elm$core$Maybe$Nothing)) ? 3 : 2,
+								g: (!_Utils_eq(state.cY, $elm$core$Maybe$Nothing)) ? 3 : 2,
 								n: $elm$core$Maybe$Nothing
 							}));
 				} else {
@@ -8843,16 +8870,16 @@ var $author$project$Domain$Engine$canExecuteChoiceCondition = F2(
 		} else {
 			var c = condition.a;
 			var statOk = function () {
-				var _v2 = c.b5;
+				var _v2 = c.b7;
 				if (_v2.$ === 1) {
 					return true;
 				} else {
 					var required = _v2.a;
-					return A2($author$project$Domain$Engine$meetsStats, state.di.ag, required);
+					return A2($author$project$Domain$Engine$meetsStats, state.dk.ag, required);
 				}
 			}();
 			var itemOk = function () {
-				var _v1 = c.cm;
+				var _v1 = c.co;
 				if (_v1.$ === 1) {
 					return true;
 				} else {
@@ -8868,7 +8895,7 @@ var $author$project$Domain$Engine$itemNameOf = F2(
 		return A2(
 			$elm$core$Maybe$withDefault,
 			itemId,
-			A2($elm$core$Dict$get, itemId, state.b2));
+			A2($elm$core$Dict$get, itemId, state.b4));
 	});
 var $author$project$Domain$Engine$choiceLockReason = F2(
 	function (state, condition) {
@@ -8877,16 +8904,16 @@ var $author$project$Domain$Engine$choiceLockReason = F2(
 		} else {
 			var c = condition.a;
 			var statReason = function () {
-				var _v3 = c.b5;
+				var _v3 = c.b7;
 				if (!_v3.$) {
 					var required = _v3.a;
-					return A2($author$project$Domain$Engine$meetsStats, state.di.ag, required) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just('數值不足');
+					return A2($author$project$Domain$Engine$meetsStats, state.dk.ag, required) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just('數值不足');
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
 			}();
 			var itemReason = function () {
-				var _v2 = c.cm;
+				var _v2 = c.co;
 				if (!_v2.$) {
 					var itemId = _v2.a;
 					return (A2($author$project$Domain$Engine$itemCount, state, itemId) > 0) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
@@ -8926,7 +8953,7 @@ var $elm$core$List$drop = F2(
 	});
 var $author$project$Domain$Engine$selectChoice = F2(
 	function (state, choiceIndex) {
-		var _v0 = state.cL;
+		var _v0 = state.cN;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				state,
@@ -8942,11 +8969,11 @@ var $author$project$Domain$Engine$selectChoice = F2(
 						{a: '事件不存在', b: 6}));
 			} else {
 				var ev = _v1.a;
-				var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cS);
+				var _v2 = A2($author$project$Domain$Engine$findNode, ev, session.cU);
 				if ((!_v2.$) && (_v2.a.$ === 1)) {
 					var choiceNode = _v2.a.a;
 					var _v3 = $elm$core$List$head(
-						A2($elm$core$List$drop, choiceIndex, choiceNode.cP));
+						A2($elm$core$List$drop, choiceIndex, choiceNode.cR));
 					if (_v3.$ === 1) {
 						return _Utils_Tuple2(
 							state,
@@ -8954,7 +8981,7 @@ var $author$project$Domain$Engine$selectChoice = F2(
 								{a: '無效的選項', b: 6}));
 					} else {
 						var option = _v3.a;
-						if (!A2($author$project$Domain$Engine$canExecuteChoiceCondition, state, option.aG)) {
+						if (!A2($author$project$Domain$Engine$canExecuteChoiceCondition, state, option.aI)) {
 							return _Utils_Tuple2(
 								state,
 								$author$project$Domain$Types$ActionFailure(
@@ -8962,12 +8989,12 @@ var $author$project$Domain$Engine$selectChoice = F2(
 										a: A2(
 											$elm$core$Maybe$withDefault,
 											'條件未達成',
-											A2($author$project$Domain$Engine$choiceLockReason, state, option.aG)),
+											A2($author$project$Domain$Engine$choiceLockReason, state, option.aI)),
 										b: 4
 									}));
 						} else {
 							var stateAfterEffects = function () {
-								var _v4 = option.cU;
+								var _v4 = option.cW;
 								if (_v4.$ === 1) {
 									return state;
 								} else {
@@ -8975,7 +9002,7 @@ var $author$project$Domain$Engine$selectChoice = F2(
 									return A3($author$project$Domain$Engine$applyEffectsAndRecordBuffer, state, ev, effects).a;
 								}
 							}();
-							return A3($author$project$Domain$Engine$moveToNodeOrFinish, stateAfterEffects, ev, option.dr);
+							return A3($author$project$Domain$Engine$moveToNodeOrFinish, stateAfterEffects, ev, option.dt);
 						}
 					}
 				} else {
@@ -9017,7 +9044,7 @@ var $author$project$Domain$Engine$replayChoices = F3(
 						if (!_v3.b.$) {
 							var nextState = _v3.a;
 							var nextScreen = _v3.b.a.g;
-							var _v4 = nextState.cL;
+							var _v4 = nextState.cN;
 							if (_v4.$ === 1) {
 								return _Utils_Tuple2(
 									nextState,
@@ -9043,7 +9070,7 @@ var $author$project$Domain$Engine$replayChoices = F3(
 	});
 var $author$project$Domain$Engine$replayEventWithChoices = F2(
 	function (state, choices) {
-		var _v0 = state.cL;
+		var _v0 = state.cN;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(
 				state,
@@ -9058,9 +9085,9 @@ var $author$project$Main$finishEventPlayback = F2(
 		var choices = A2(
 			$elm$core$List$map,
 			function (choice) {
-				return _Utils_Tuple2(choice.bz, choice.b8);
+				return _Utils_Tuple2(choice.bB, choice.ca);
 			},
-			result.cP);
+			result.cR);
 		var _v0 = A2($author$project$Domain$Engine$replayEventWithChoices, model.c, choices);
 		var newState = _v0.a;
 		var actionResult = _v0.b;
@@ -9069,7 +9096,7 @@ var $author$project$Main$finishEventPlayback = F2(
 				$author$project$Main$applyResult,
 				_Utils_update(
 					model,
-					{m: $elm$core$Maybe$Nothing, J: $elm$core$Maybe$Nothing}),
+					{k: $elm$core$Maybe$Nothing, J: $elm$core$Maybe$Nothing}),
 				_Utils_Tuple2(newState, actionResult));
 		} else {
 			var message = actionResult.a.a;
@@ -9077,8 +9104,8 @@ var $author$project$Main$finishEventPlayback = F2(
 				_Utils_update(
 					model,
 					{
-						l: $author$project$Main$NormalMode,
-						m: $elm$core$Maybe$Nothing,
+						j: $author$project$Main$NormalMode,
+						k: $elm$core$Maybe$Nothing,
 						c: $author$project$Main$clearActiveDialogue(newState),
 						e: $elm$core$Maybe$Just(message)
 					}),
@@ -9128,16 +9155,16 @@ var $author$project$Stage$Player$Finished = function (a) {
 var $author$project$Stage$Player$finish = F2(
 	function (script, playback) {
 		var result = {
-			cP: $elm$core$List$reverse(playback.cP),
-			dn: script.d,
-			dp: script.bq
+			cR: $elm$core$List$reverse(playback.cR),
+			dp: script.d,
+			dr: script.bs
 		};
 		return _Utils_Tuple2(
 			_Utils_update(
 				playback,
 				{
-					c$: false,
-					at: $author$project$Stage$Player$Finished(result)
+					c1: false,
+					au: $author$project$Stage$Player$Finished(result)
 				}),
 			_List_fromArray(
 				[
@@ -9151,13 +9178,13 @@ var $author$project$Stage$Player$firstSelectable = function (options) {
 		A2(
 			$elm$core$Maybe$map,
 			function ($) {
-				return $.aL;
+				return $.aN;
 			},
 			$elm$core$List$head(
 				A2(
 					$elm$core$List$filter,
 					function ($) {
-						return $.aI;
+						return $.aK;
 					},
 					options))));
 };
@@ -9192,7 +9219,7 @@ var $author$project$Stage$Script$findBeatIndex = F2(
 							$author$project$Stage$Script$beatId(beat),
 							id);
 					},
-					A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, script.bA))));
+					A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, script.bC))));
 	});
 var $author$project$Stage$Player$resolveFlow = F3(
 	function (script, fromIndex, flow) {
@@ -9200,7 +9227,7 @@ var $author$project$Stage$Player$resolveFlow = F3(
 			case 0:
 				return (_Utils_cmp(
 					fromIndex + 1,
-					$elm$core$List$length(script.bA)) < 0) ? $elm$core$Maybe$Just(fromIndex + 1) : $elm$core$Maybe$Nothing;
+					$elm$core$List$length(script.bC)) < 0) ? $elm$core$Maybe$Just(fromIndex + 1) : $elm$core$Maybe$Nothing;
 			case 1:
 				var id = flow.a;
 				return A2($author$project$Stage$Script$findBeatIndex, id, script);
@@ -9216,14 +9243,14 @@ var $author$project$Stage$Player$enterLoop = F4(
 				return A2($author$project$Stage$Player$finish, script, playback);
 			} else {
 				var _v0 = $elm$core$List$head(
-					A2($elm$core$List$drop, index, script.bA));
+					A2($elm$core$List$drop, index, script.bC));
 				if (_v0.$ === 1) {
 					return A2($author$project$Stage$Player$finish, script, playback);
 				} else {
 					switch (_v0.a.$) {
 						case 2:
 							var branch = _v0.a.a;
-							var target = A2($author$project$Stage$Player$evalCondition, playback.aY, branch.aG) ? branch.cA : branch.bR;
+							var target = A2($author$project$Stage$Player$evalCondition, playback.a_, branch.aI) ? branch.cC : branch.bT;
 							var _v1 = A3($author$project$Stage$Player$resolveFlow, script, index, target);
 							if (!_v1.$) {
 								var nextIndex = _v1.a;
@@ -9246,15 +9273,15 @@ var $author$project$Stage$Player$enterLoop = F4(
 									playback,
 									{
 										F: index,
-										I: 0,
-										Y: $author$project$Stage$Player$firstSelectable(choiceBeat.b9)
+										av: 0,
+										Y: $author$project$Stage$Player$firstSelectable(choiceBeat.cb)
 									}),
 								_List_Nil);
 						default:
 							return _Utils_Tuple2(
 								_Utils_update(
 									playback,
-									{F: index, I: 0}),
+									{F: index, av: 0}),
 								_List_Nil);
 					}
 				}
@@ -9266,8 +9293,8 @@ var $author$project$Stage$Player$enterBeat = F3(
 		return A4($author$project$Stage$Player$enterLoop, script, index, playback, 0);
 	});
 var $author$project$Stage$Player$init = function (script) {
-	var start = {cP: _List_Nil, F: 0, c$: false, at: $author$project$Stage$Player$Playing, I: 0, Y: 0, aY: script.b_};
-	return $elm$core$List$isEmpty(script.bA) ? A2($author$project$Stage$Player$finish, script, start).a : A3($author$project$Stage$Player$enterBeat, script, 0, start).a;
+	var start = {cR: _List_Nil, F: 0, c1: false, au: $author$project$Stage$Player$Playing, av: 0, Y: 0, a_: script.b0};
+	return $elm$core$List$isEmpty(script.bC) ? A2($author$project$Stage$Player$finish, script, start).a : A3($author$project$Stage$Player$enterBeat, script, 0, start).a;
 };
 var $elm$browser$Browser$Navigation$load = _Browser_load;
 var $author$project$Main$EventPlayback = function (a) {
@@ -9295,14 +9322,14 @@ var $author$project$Domain$Engine$heroineAtLocation = F2(
 	function (state, locationId) {
 		var clock = state.ak;
 		var matches = function (rule) {
-			return _Utils_eq(rule.da, locationId) && (_Utils_eq(rule.a5, clock.a5) && (_Utils_eq(rule.av, clock.av) && ($elm$core$List$isEmpty(rule.aD) || A2($elm$core$List$member, clock.aB, rule.aD))));
+			return _Utils_eq(rule.dc, locationId) && (_Utils_eq(rule.a7, clock.a7) && (_Utils_eq(rule.ax, clock.ax) && ($elm$core$List$isEmpty(rule.aF) || A2($elm$core$List$member, clock.aD, rule.aF))));
 		};
 		return A2(
 			$elm$core$List$filter,
 			function (h) {
-				return A2($elm$core$List$any, matches, h.dm);
+				return A2($elm$core$List$any, matches, h.$7);
 			},
-			$elm$core$Dict$values(state.bX));
+			$elm$core$Dict$values(state.bZ));
 	});
 var $author$project$Contract$StageAdapter$currentLocationOfHeroine = F2(
 	function (state, heroineId) {
@@ -9322,14 +9349,14 @@ var $author$project$Contract$StageAdapter$currentLocationOfHeroine = F2(
 							},
 							A2($author$project$Domain$Engine$heroineAtLocation, state, location.d));
 					},
-					$elm$core$Dict$values(state.db))));
+					$elm$core$Dict$values(state.dd))));
 	});
 var $author$project$Contract$StageAdapter$backdropFor = F3(
 	function (images, state, ev) {
 		var locationId = function () {
 			if (!ev.$) {
 				var passive = ev.a;
-				return $elm$core$Maybe$Just(passive.da);
+				return $elm$core$Maybe$Just(passive.dc);
 			} else {
 				return A2(
 					$author$project$Contract$StageAdapter$currentLocationOfHeroine,
@@ -9356,9 +9383,9 @@ var $author$project$Contract$StageAdapter$initialVarsFromState = function (state
 			var heroine = _v0.b;
 			return _Utils_Tuple2(
 				$author$project$Contract$StageAdapter$trustVar(heroineId),
-				heroine.dt);
+				heroine.dv);
 		},
-		$elm$core$Dict$toList(state.bX));
+		$elm$core$Dict$toList(state.bZ));
 	var flagVars = A2(
 		$elm$core$List$map,
 		function (flagId) {
@@ -9366,7 +9393,7 @@ var $author$project$Contract$StageAdapter$initialVarsFromState = function (state
 				$author$project$Contract$StageAdapter$flagVar(flagId),
 				1);
 		},
-		$elm$core$Set$toList(state.di.c1));
+		$elm$core$Set$toList(state.dk.c3));
 	return $elm$core$Dict$fromList(
 		_Utils_ap(flagVars, trustVars));
 };
@@ -9384,7 +9411,7 @@ var $author$project$Stage$Script$VarAtLeast = F2(
 var $author$project$Contract$StageAdapter$branchCondition = F2(
 	function (heroineId, branch) {
 		var trustConditions = function () {
-			var _v1 = branch.dc;
+			var _v1 = branch.de;
 			if (!_v1.$) {
 				var minTrust = _v1.a;
 				return _List_fromArray(
@@ -9398,10 +9425,10 @@ var $author$project$Contract$StageAdapter$branchCondition = F2(
 				return _List_Nil;
 			}
 		}();
-		var flagConditions = $elm$core$List$isEmpty(branch.cl) ? _List_Nil : _List_fromArray(
+		var flagConditions = $elm$core$List$isEmpty(branch.cn) ? _List_Nil : _List_fromArray(
 			[
 				$author$project$Stage$Script$AllVars(
-				A2($elm$core$List$map, $author$project$Contract$StageAdapter$flagVar, branch.cl))
+				A2($elm$core$List$map, $author$project$Contract$StageAdapter$flagVar, branch.cn))
 			]);
 		var _v0 = _Utils_ap(flagConditions, trustConditions);
 		if (!_v0.b) {
@@ -9432,7 +9459,7 @@ var $author$project$Contract$StageAdapter$effectsToVarOps = F2(
 					return $author$project$Stage$Script$SetVar(
 						$author$project$Contract$StageAdapter$flagVar(flagId));
 				},
-				effects.c2),
+				effects.c4),
 			_Utils_ap(
 				A2(
 					$elm$core$List$map,
@@ -9440,13 +9467,13 @@ var $author$project$Contract$StageAdapter$effectsToVarOps = F2(
 						return $author$project$Stage$Script$ClearVar(
 							$author$project$Contract$StageAdapter$flagVar(flagId));
 					},
-					effects.cQ),
-				(!(!effects.cB)) ? _List_fromArray(
+					effects.cS),
+				(!(!effects.cD)) ? _List_fromArray(
 					[
 						A2(
 						$author$project$Stage$Script$AddVar,
 						$author$project$Contract$StageAdapter$trustVar(heroineId),
-						effects.cB)
+						effects.cD)
 					]) : _List_Nil));
 	});
 var $author$project$Contract$StageAdapter$flowOf = function (maybeNodeId) {
@@ -9556,7 +9583,7 @@ var $author$project$Contract$StageAdapter$toBeat = F3(
 						u: line.u,
 						d: line.d,
 						B: A2($author$project$Contract$StageAdapter$motionsFor, line.v, line.u),
-						o: $author$project$Contract$StageAdapter$flowOf(line.de),
+						o: $author$project$Contract$StageAdapter$flowOf(line.dg),
 						y: line.y,
 						v: $author$project$Contract$StageAdapter$toStageSpeaker(line.v),
 						z: line.z
@@ -9566,38 +9593,38 @@ var $author$project$Contract$StageAdapter$toBeat = F3(
 				return $author$project$Stage$Script$ChoiceBeat(
 					{
 						d: choice.d,
-						b9: A2(
+						cb: A2(
 							$elm$core$List$indexedMap,
 							F2(
 								function (index, option) {
 									return {
-										aI: A2($author$project$Domain$Engine$canExecuteChoiceCondition, state, option.aG),
-										aL: index,
-										ap: option.ap,
-										aO: A2($author$project$Domain$Engine$choiceLockReason, state, option.aG),
-										o: $author$project$Contract$StageAdapter$flowOf(option.dr),
-										aY: A2(
+										aK: A2($author$project$Domain$Engine$canExecuteChoiceCondition, state, option.aI),
+										aN: index,
+										aq: option.aq,
+										aQ: A2($author$project$Domain$Engine$choiceLockReason, state, option.aI),
+										o: $author$project$Contract$StageAdapter$flowOf(option.dt),
+										a_: A2(
 											$elm$core$Maybe$withDefault,
 											_List_Nil,
 											A2(
 												$elm$core$Maybe$map,
 												$author$project$Contract$StageAdapter$effectsToVarOps(heroineId),
-												option.cU))
+												option.cW))
 									};
 								}),
-							choice.cP),
-						cg: $elm$core$Maybe$Nothing
+							choice.cR),
+						ci: $elm$core$Maybe$Nothing
 					});
 			default:
 				var branch = node.a;
 				return $author$project$Stage$Script$BranchBeat(
 					{
-						aG: A2($author$project$Contract$StageAdapter$branchCondition, heroineId, branch),
-						bR: $author$project$Contract$StageAdapter$flowOf(
-							$elm$core$Maybe$Just(branch.c_)),
+						aI: A2($author$project$Contract$StageAdapter$branchCondition, heroineId, branch),
+						bT: $author$project$Contract$StageAdapter$flowOf(
+							$elm$core$Maybe$Just(branch.c0)),
 						d: branch.d,
-						cA: $author$project$Contract$StageAdapter$flowOf(
-							$elm$core$Maybe$Just(branch.ds))
+						cC: $author$project$Contract$StageAdapter$flowOf(
+							$elm$core$Maybe$Just(branch.du))
 					});
 		}
 	});
@@ -9606,32 +9633,32 @@ var $author$project$Contract$StageAdapter$scriptFromEvent = F3(
 		var base = $author$project$Domain$Types$baseOf(ev);
 		var beats = A2(
 			$elm$core$List$map,
-			A2($author$project$Contract$StageAdapter$toBeat, state, base.ao),
-			base.$7);
-		var heroine = A2($elm$core$Dict$get, base.ao, state.bX);
+			A2($author$project$Contract$StageAdapter$toBeat, state, base.ap),
+			base.dq);
+		var heroine = A2($elm$core$Dict$get, base.ap, state.bZ);
 		var cast = _List_fromArray(
 			[
 				{
-				d: base.ao,
-				bb: A2(
+				d: base.ap,
+				bd: A2(
 					$elm$core$Maybe$withDefault,
-					base.ao,
+					base.ap,
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.bb;
+							return $.bd;
 						},
 						heroine)),
-				cu: A2($author$project$Domain$ImageManifest$standUrl, images, base.ao)
+				cw: A2($author$project$Domain$ImageManifest$standUrl, images, base.ap)
 			}
 			]);
 		return {
-			bx: A3($author$project$Contract$StageAdapter$backdropFor, images, state, ev),
-			bA: beats,
-			bF: cast,
+			bz: A3($author$project$Contract$StageAdapter$backdropFor, images, state, ev),
+			bC: beats,
+			bH: cast,
 			d: base.d,
-			b_: $author$project$Contract$StageAdapter$initialVarsFromState(state),
-			bq: base.bq
+			b0: $author$project$Contract$StageAdapter$initialVarsFromState(state),
+			bs: base.bs
 		};
 	});
 var $author$project$Main$openEventStage = F2(
@@ -9645,16 +9672,70 @@ var $author$project$Main$openEventStage = F2(
 			return _Utils_update(
 				model,
 				{
-					m: $elm$core$Maybe$Just(
+					k: $elm$core$Maybe$Just(
 						{
-							O: $author$project$Stage$Player$init(script),
-							W: $author$project$Main$EventPlayback(eventId),
-							ad: script
+							I: $author$project$Stage$Player$init(script),
+							V: $author$project$Main$EventPlayback(eventId),
+							X: script
 						})
 				});
 		}
 	});
+var $author$project$Stage$Player$currentBeat = F2(
+	function (script, playback) {
+		return $elm$core$List$head(
+			A2($elm$core$List$drop, playback.F, script.bC));
+	});
+var $author$project$Main$playbackSfx = F4(
+	function (script, before, after, subMsg) {
+		var typing = ((_Utils_cmp(after.av, before.av) > 0) && (!A2($elm$core$Basics$modBy, 4, after.av))) ? _List_fromArray(
+			['sfx_typewriter_key']) : _List_Nil;
+		var lineFinished = function () {
+			var _v2 = A2($author$project$Stage$Player$currentBeat, script, after);
+			if ((!_v2.$) && (!_v2.a.$)) {
+				var line = _v2.a.a;
+				var total = $elm$core$String$length(line.z);
+				return ((total > 0) && ((_Utils_cmp(before.av, total) < 0) && _Utils_eq(after.av, total))) ? _List_fromArray(
+					['sfx_typewriter_bell']) : _List_Nil;
+			} else {
+				return _List_Nil;
+			}
+		}();
+		var control = function () {
+			_v0$3:
+			while (true) {
+				switch (subMsg.$) {
+					case 5:
+						return _List_fromArray(
+							['sfx_confirm']);
+					case 2:
+						if (subMsg.a === 1) {
+							var _v1 = subMsg.a;
+							return _List_fromArray(
+								['sfx_confirm']);
+						} else {
+							break _v0$3;
+						}
+					case 4:
+						return _List_fromArray(
+							['sfx_click']);
+					default:
+						break _v0$3;
+				}
+			}
+			return _List_Nil;
+		}();
+		return $elm$core$Platform$Cmd$batch(
+			A2(
+				$elm$core$List$map,
+				$author$project$Main$playSfx,
+				_Utils_ap(
+					typing,
+					_Utils_ap(lineFinished, control))));
+	});
 var $elm$browser$Browser$Navigation$pushUrl = _Browser_pushUrl;
+var $elm$json$Json$Encode$bool = _Json_wrap;
+var $author$project$Main$setMuted = _Platform_outgoingPort('setMuted', $elm$json$Json$Encode$bool);
 var $author$project$Domain$Engine$pendingRevokes = F2(
 	function (state, ev) {
 		if (!ev.$) {
@@ -9670,7 +9751,7 @@ var $author$project$Domain$Engine$pendingRevokes = F2(
 						return $elm$core$Maybe$Nothing;
 					}
 				},
-				p.co);
+				p.cq);
 		} else {
 			return _List_Nil;
 		}
@@ -9701,9 +9782,9 @@ var $author$project$Domain$Engine$startEvent = F3(
 						if (!ev.$) {
 							var p = ev.a;
 							var tw = p.Z;
-							var weatherOk = $elm$core$List$isEmpty(tw.aD) || A2($elm$core$List$member, state.ak.aB, tw.aD);
-							var slotOk = A2($elm$core$List$member, state.ak.av, tw.aC);
-							var locationOk = _Utils_eq(p.da, state.bL);
+							var weatherOk = $elm$core$List$isEmpty(tw.aF) || A2($elm$core$List$member, state.ak.aD, tw.aF);
+							var slotOk = A2($elm$core$List$member, state.ak.ax, tw.aE);
+							var locationOk = _Utils_eq(p.dc, state.bN);
 							return slotOk && (weatherOk && locationOk);
 						} else {
 							return true;
@@ -9726,7 +9807,7 @@ var $author$project$Domain$Engine$startEvent = F3(
 										$elm$core$Basics$composeR,
 										$author$project$Domain$Types$baseOf,
 										function ($) {
-											return $.bq;
+											return $.bs;
 										}),
 									warnings));
 							return _Utils_Tuple2(
@@ -9739,7 +9820,7 @@ var $author$project$Domain$Engine$startEvent = F3(
 								state,
 								ev,
 								$elm$core$Maybe$Just(
-									$author$project$Domain$Types$baseOf(ev).cX));
+									$author$project$Domain$Types$baseOf(ev).cZ));
 							if (_v1.$ === 1) {
 								return _Utils_Tuple2(
 									state,
@@ -9748,20 +9829,20 @@ var $author$project$Domain$Engine$startEvent = F3(
 							} else {
 								var startNodeId = _v1.a;
 								var session = {
-									cS: startNodeId,
+									cU: startNodeId,
 									A: eventId,
-									aU: $author$project$Domain$Types$emptySettlement(
-										$author$project$Domain$Types$baseOf(ev).bq)
+									aW: $author$project$Domain$Types$emptySettlement(
+										$author$project$Domain$Types$baseOf(ev).bs)
 								};
 								var startedState = _Utils_update(
 									state,
 									{
-										cL: $elm$core$Maybe$Just(session)
+										cN: $elm$core$Maybe$Just(session)
 									});
 								var _v2 = A2($author$project$Domain$Engine$findNode, ev, startNodeId);
 								if ((!_v2.$) && (!_v2.a.$)) {
 									var lineNode = _v2.a.a;
-									var _v3 = lineNode.cU;
+									var _v3 = lineNode.cW;
 									if (_v3.$ === 1) {
 										return _Utils_Tuple2(
 											startedState,
@@ -9794,16 +9875,16 @@ var $author$project$Domain$Engine$switchFocus = F3(
 			A2(
 				$elm$core$List$filter,
 				function (s) {
-					return _Utils_eq(s.bk, slotIndex);
+					return _Utils_eq(s.bm, slotIndex);
 				},
-				state.bT.bl));
-		if ((slotIndex < 0) || ((_Utils_cmp(slotIndex, state.bT.a8) > -1) || _Utils_eq(slot, $elm$core$Maybe$Nothing))) {
+				state.bV.bn));
+		if ((slotIndex < 0) || ((_Utils_cmp(slotIndex, state.bV.ba) > -1) || _Utils_eq(slot, $elm$core$Maybe$Nothing))) {
 			return _Utils_Tuple2(
 				state,
 				$author$project$Domain$Types$ActionFailure(
 					{a: '無效的傾心欄位', b: 4}));
 		} else {
-			if (!A2($elm$core$Dict$member, targetHeroineId, state.bX)) {
+			if (!A2($elm$core$Dict$member, targetHeroineId, state.bZ)) {
 				return _Utils_Tuple2(
 					state,
 					$author$project$Domain$Types$ActionFailure(
@@ -9816,7 +9897,7 @@ var $author$project$Domain$Engine$switchFocus = F3(
 						A2(
 							$elm$core$Maybe$map,
 							function ($) {
-								return $.ao;
+								return $.ap;
 							},
 							slot)),
 					$elm$core$Maybe$Just(targetHeroineId))) {
@@ -9831,7 +9912,7 @@ var $author$project$Domain$Engine$switchFocus = F3(
 						A2(
 							$elm$core$Maybe$map,
 							function ($) {
-								return $.aH;
+								return $.aJ;
 							},
 							slot)) > 0) {
 						return _Utils_Tuple2(
@@ -9845,7 +9926,7 @@ var $author$project$Domain$Engine$switchFocus = F3(
 											A2(
 												$elm$core$Maybe$map,
 												function ($) {
-													return $.aH;
+													return $.aJ;
 												},
 												slot))) + ' 格時間'),
 									b: 3
@@ -9854,31 +9935,31 @@ var $author$project$Domain$Engine$switchFocus = F3(
 						var updatedSlots = A2(
 							$elm$core$List$map,
 							function (s) {
-								return _Utils_eq(s.bk, slotIndex) ? _Utils_update(
+								return _Utils_eq(s.bm, slotIndex) ? _Utils_update(
 									s,
 									{
-										aH: 6,
-										ao: $elm$core$Maybe$Just(targetHeroineId)
+										aJ: 6,
+										ap: $elm$core$Maybe$Just(targetHeroineId)
 									}) : s;
 							},
-							state.bT.bl);
+							state.bV.bn);
 						var heroineName = function () {
-							var _v0 = A2($elm$core$Dict$get, targetHeroineId, state.bX);
+							var _v0 = A2($elm$core$Dict$get, targetHeroineId, state.bZ);
 							if (!_v0.$) {
 								var h = _v0.a;
-								return h.bb;
+								return h.bd;
 							} else {
 								return targetHeroineId;
 							}
 						}();
-						var focus = state.bT;
+						var focus = state.bV;
 						return _Utils_Tuple2(
 							_Utils_update(
 								state,
 								{
-									bT: _Utils_update(
+									bV: _Utils_update(
 										focus,
-										{bl: updatedSlots})
+										{bn: updatedSlots})
 								}),
 							$author$project$Domain$Types$ActionSuccess(
 								{
@@ -9912,7 +9993,7 @@ var $elm$url$Url$addPrefixed = F3(
 	});
 var $elm$url$Url$toString = function (url) {
 	var http = function () {
-		var _v0 = url.ch;
+		var _v0 = url.cj;
 		if (!_v0) {
 			return 'http://';
 		} else {
@@ -9922,17 +10003,17 @@ var $elm$url$Url$toString = function (url) {
 	return A3(
 		$elm$url$Url$addPrefixed,
 		'#',
-		url.bU,
+		url.bW,
 		A3(
 			$elm$url$Url$addPrefixed,
 			'?',
-			url.ci,
+			url.ck,
 			_Utils_ap(
 				A2(
 					$elm$url$Url$addPort,
-					url.cc,
-					_Utils_ap(http, url.bY)),
-				url.ca)));
+					url.ce,
+					_Utils_ap(http, url.b_)),
+				url.cc)));
 };
 var $elm$json$Json$Encode$null = _Json_encodeNull;
 var $author$project$Main$toggleFullscreen = _Platform_outgoingPort(
@@ -9941,11 +10022,6 @@ var $author$project$Main$toggleFullscreen = _Platform_outgoingPort(
 		return $elm$json$Json$Encode$null;
 	});
 var $elm$core$String$trim = _String_trim;
-var $author$project$Stage$Player$currentBeat = F2(
-	function (script, playback) {
-		return $elm$core$List$head(
-			A2($elm$core$List$drop, playback.F, script.bA));
-	});
 var $author$project$Stage$Player$goFlow = F4(
 	function (script, fromIndex, flow, playback) {
 		var _v0 = A3($author$project$Stage$Player$resolveFlow, script, fromIndex, flow);
@@ -9974,9 +10050,9 @@ var $author$project$Stage$Player$moveSelection = F3(
 			var selectable = A2(
 				$elm$core$List$filter,
 				function ($) {
-					return $.aI;
+					return $.aK;
 				},
-				choiceBeat.b9);
+				choiceBeat.cb);
 			if (!selectable.b) {
 				return playback;
 			} else {
@@ -9992,7 +10068,7 @@ var $author$project$Stage$Player$moveSelection = F3(
 								$elm$core$List$filter,
 								function (_v3) {
 									var option = _v3.b;
-									return _Utils_eq(option.aL, playback.Y);
+									return _Utils_eq(option.aN, playback.Y);
 								},
 								A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, options)))));
 				var nextPos = A2(
@@ -10005,7 +10081,7 @@ var $author$project$Stage$Player$moveSelection = F3(
 					var option = nextOption.a;
 					return _Utils_update(
 						playback,
-						{Y: option.aL});
+						{Y: option.aN});
 				} else {
 					return playback;
 				}
@@ -10048,19 +10124,19 @@ var $author$project$Stage$Player$pickOption = F3(
 				A2(
 					$elm$core$List$filter,
 					function (option) {
-						return _Utils_eq(option.aL, optionIndex);
+						return _Utils_eq(option.aN, optionIndex);
 					},
-					choiceBeat.b9));
+					choiceBeat.cb));
 			if (!_v1.$) {
 				var option = _v1.a;
-				if (option.aI) {
-					var picked = {bz: choiceBeat.d, ap: option.ap, b8: option.aL};
+				if (option.aK) {
+					var picked = {bB: choiceBeat.d, aq: option.aq, ca: option.aN};
 					var playback1 = _Utils_update(
 						playback,
 						{
-							cP: A2($elm$core$List$cons, picked, playback.cP),
-							c$: false,
-							aY: A3($elm$core$List$foldl, $author$project$Stage$Player$applyVarOp, playback.aY, option.aY)
+							cR: A2($elm$core$List$cons, picked, playback.cR),
+							c1: false,
+							a_: A3($elm$core$List$foldl, $author$project$Stage$Player$applyVarOp, playback.a_, option.a_)
 						});
 					var _v2 = A4($author$project$Stage$Player$goFlow, script, playback.F, option.o, playback1);
 					var playback2 = _v2.a;
@@ -10083,7 +10159,7 @@ var $author$project$Stage$Player$pickOption = F3(
 	});
 var $author$project$Stage$Player$update = F3(
 	function (msg, script, playback) {
-		var _v0 = playback.at;
+		var _v0 = playback.au;
 		if (_v0.$ === 1) {
 			return _Utils_Tuple2(playback, _List_Nil);
 		} else {
@@ -10093,17 +10169,17 @@ var $author$project$Stage$Player$update = F3(
 					if ((!_v2.$) && (!_v2.a.$)) {
 						var line = _v2.a.a;
 						return (_Utils_cmp(
-							playback.I,
+							playback.av,
 							$elm$core$String$length(line.z)) < 0) ? _Utils_Tuple2(
 							_Utils_update(
 								playback,
-								{I: playback.I + 1}),
+								{av: playback.av + 1}),
 							_List_Nil) : _Utils_Tuple2(playback, _List_Nil);
 					} else {
 						return _Utils_Tuple2(playback, _List_Nil);
 					}
 				case 1:
-					if (!playback.c$) {
+					if (!playback.c1) {
 						return _Utils_Tuple2(playback, _List_Nil);
 					} else {
 						var _v3 = A2($author$project$Stage$Player$currentBeat, script, playback);
@@ -10117,7 +10193,7 @@ var $author$project$Stage$Player$update = F3(
 										return _Utils_Tuple2(
 											_Utils_update(
 												playback,
-												{c$: false}),
+												{c1: false}),
 											_List_Nil);
 									default:
 										break _v3$2;
@@ -10129,7 +10205,7 @@ var $author$project$Stage$Player$update = F3(
 						return _Utils_Tuple2(
 							_Utils_update(
 								playback,
-								{c$: false}),
+								{c1: false}),
 							_List_Nil);
 					}
 				case 2:
@@ -10147,7 +10223,7 @@ var $author$project$Stage$Player$update = F3(
 										script,
 										_Utils_update(
 											playback,
-											{c$: true}));
+											{c1: true}));
 								} else {
 									return _Utils_Tuple2(playback, _List_Nil);
 								}
@@ -10187,7 +10263,7 @@ var $author$project$Stage$Player$update = F3(
 						return _Utils_Tuple2(
 							_Utils_update(
 								playback,
-								{c$: false}),
+								{c1: false}),
 							_List_Nil);
 					} else {
 						return _Utils_Tuple2(playback, _List_Nil);
@@ -10240,9 +10316,9 @@ var $author$project$Domain$Engine$findShopItem = F2(
 				A2(
 					$elm$core$List$concatMap,
 					function (l) {
-						return l.au;
+						return l.aw;
 					},
-					$elm$core$Dict$values(state.db))));
+					$elm$core$Dict$values(state.dd))));
 	});
 var $author$project$Domain$Engine$useSupplyItem = F2(
 	function (state, itemId) {
@@ -10254,7 +10330,7 @@ var $author$project$Domain$Engine$useSupplyItem = F2(
 					{a: '無效的補給品', b: 6}));
 		} else {
 			var item = _v0.a;
-			var _v1 = item.cs;
+			var _v1 = item.cu;
 			if (_v1.$ === 1) {
 				return _Utils_Tuple2(
 					state,
@@ -10265,10 +10341,10 @@ var $author$project$Domain$Engine$useSupplyItem = F2(
 				var used = A2(
 					$elm$core$Maybe$withDefault,
 					0,
-					A2($elm$core$Dict$get, itemId, state.bM));
-				var player = state.di;
+					A2($elm$core$Dict$get, itemId, state.bO));
+				var player = state.dk;
 				var limitOk = function () {
-					var _v2 = item.al;
+					var _v2 = item.am;
 					if (_v2.$ === 1) {
 						return true;
 					} else {
@@ -10288,28 +10364,28 @@ var $author$project$Domain$Engine$useSupplyItem = F2(
 							$author$project$Domain$Types$ActionFailure(
 								{a: '今日飲用次數已達上限', b: 2}));
 					} else {
-						if (_Utils_cmp(player.af, player.as) > -1) {
+						if (_Utils_cmp(player.af, player.at) > -1) {
 							return _Utils_Tuple2(
 								state,
 								$author$project$Domain$Types$ActionFailure(
 									{a: '體力已滿', b: 4}));
 						} else {
-							var updatedUses = A3($elm$core$Dict$insert, itemId, used + 1, state.bM);
+							var updatedUses = A3($elm$core$Dict$insert, itemId, used + 1, state.bO);
 							var updatedPlayer = _Utils_update(
 								player,
 								{
-									b0: A2($author$project$Domain$Engine$consumeItem, itemId, player.b0),
-									af: A3($author$project$Domain$Engine$clamp, 0, player.as, player.af + restore)
+									b2: A2($author$project$Domain$Engine$consumeItem, itemId, player.b2),
+									af: A3($author$project$Domain$Engine$clamp, 0, player.at, player.af + restore)
 								});
 							return _Utils_Tuple2(
 								_Utils_update(
 									state,
-									{bM: updatedUses, di: updatedPlayer}),
+									{bO: updatedUses, dk: updatedPlayer}),
 								$author$project$Domain$Types$ActionSuccess(
 									{
 										g: 0,
 										n: $elm$core$Maybe$Just(
-											'使用 ' + (item.bb + ('，回復 ' + ($elm$core$String$fromInt(restore) + ' 體力'))))
+											'使用 ' + (item.bd + ('，回復 ' + ($elm$core$String$fromInt(restore) + ' 體力'))))
 									}));
 						}
 					}
@@ -10317,7 +10393,7 @@ var $author$project$Domain$Engine$useSupplyItem = F2(
 			}
 		}
 	});
-var $author$project$Main$update = F2(
+var $author$project$Main$updateCore = F2(
 	function (msg, model) {
 		switch (msg.$) {
 			case 0:
@@ -10328,7 +10404,7 @@ var $author$project$Main$update = F2(
 						model,
 						A2(
 							$elm$browser$Browser$Navigation$pushUrl,
-							model.a7,
+							model.a9,
 							$elm$url$Url$toString(url)));
 				} else {
 					var href = urlRequest.a;
@@ -10341,15 +10417,15 @@ var $author$project$Main$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bs: url}),
+						{bu: url}),
 					$elm$core$Platform$Cmd$none);
 			case 2:
 				var tab = msg.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{l: $author$project$Main$NormalMode, r: tab, e: $elm$core$Maybe$Nothing}),
-					$elm$core$Platform$Cmd$none);
+						{j: $author$project$Main$NormalMode, r: tab, e: $elm$core$Maybe$Nothing}),
+					$author$project$Main$playSfx('sfx_click'));
 			case 3:
 				var locationId = msg.a;
 				var _v2 = A2($author$project$Domain$Engine$enterLocation, locationId, model.c);
@@ -10360,11 +10436,11 @@ var $author$project$Main$update = F2(
 						_Utils_update(
 							model,
 							{
-								l: $author$project$Main$LocationMode(locationId),
+								j: $author$project$Main$LocationMode(locationId),
 								c: newState,
 								e: $elm$core$Maybe$Nothing
 							}),
-						$elm$core$Platform$Cmd$none);
+						$author$project$Main$playSfx('sfx_click'));
 				} else {
 					var message = result.a.a;
 					return _Utils_Tuple2(
@@ -10373,14 +10449,14 @@ var $author$project$Main$update = F2(
 							{
 								e: $elm$core$Maybe$Just(message)
 							}),
-						$elm$core$Platform$Cmd$none);
+						$author$project$Main$playSfx('sfx_error'));
 				}
 			case 4:
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{l: $author$project$Main$NormalMode, r: 0, e: $elm$core$Maybe$Nothing}),
-					$elm$core$Platform$Cmd$none);
+						{j: $author$project$Main$NormalMode, r: 0, e: $elm$core$Maybe$Nothing}),
+					$author$project$Main$playSfx('sfx_cancel'));
 			case 5:
 				var locationId = msg.a;
 				var actionId = msg.b;
@@ -10425,6 +10501,7 @@ var $author$project$Main$update = F2(
 				if (result.$ === 1) {
 					var reason = result.a.b;
 					var message = result.a.a;
+					var sfx = (reason === 5) ? 'sfx_cancel' : 'sfx_error';
 					return (reason === 5) ? _Utils_Tuple2(
 						_Utils_update(
 							model,
@@ -10436,7 +10513,7 @@ var $author$project$Main$update = F2(
 								c: newState,
 								e: $elm$core$Maybe$Nothing
 							}),
-						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
+						$author$project$Main$playSfx(sfx)) : _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
@@ -10444,7 +10521,7 @@ var $author$project$Main$update = F2(
 								c: newState,
 								e: $elm$core$Maybe$Just(message)
 							}),
-						$elm$core$Platform$Cmd$none);
+						$author$project$Main$playSfx(sfx));
 				} else {
 					var _v6 = A2(
 						$author$project$Main$applyResult,
@@ -10453,10 +10530,9 @@ var $author$project$Main$update = F2(
 							{p: $elm$core$Maybe$Nothing}),
 						_Utils_Tuple2(newState, result));
 					var nextModel = _v6.a;
-					var cmd = _v6.b;
 					return _Utils_Tuple2(
 						A2($author$project$Main$openEventStage, nextModel, eventId),
-						cmd);
+						$author$project$Main$playSfx('sfx_event_start'));
 				}
 			case 10:
 				var _v7 = model.p;
@@ -10477,7 +10553,7 @@ var $author$project$Main$update = F2(
 									c: newState,
 									e: $elm$core$Maybe$Just(message)
 								}),
-							$elm$core$Platform$Cmd$none);
+							$author$project$Main$playSfx('sfx_error'));
 					} else {
 						var _v10 = A2(
 							$author$project$Main$applyResult,
@@ -10486,10 +10562,9 @@ var $author$project$Main$update = F2(
 								{p: $elm$core$Maybe$Nothing}),
 							_Utils_Tuple2(newState, result));
 						var nextModel = _v10.a;
-						var cmd = _v10.b;
 						return _Utils_Tuple2(
 							A2($author$project$Main$openEventStage, nextModel, prompt.A),
-							cmd);
+							$author$project$Main$playSfx('sfx_event_start'));
 					}
 				}
 			case 11:
@@ -10500,16 +10575,16 @@ var $author$project$Main$update = F2(
 							p: $elm$core$Maybe$Nothing,
 							e: $elm$core$Maybe$Just('已取消，可先處理尚未完成的主動事件。')
 						}),
-					$elm$core$Platform$Cmd$none);
+					$author$project$Main$playSfx('sfx_cancel'));
 			case 12:
 				return A2(
 					$author$project$Main$applyResult,
 					_Utils_update(
 						model,
-						{l: $author$project$Main$NormalMode, r: 0, e: $elm$core$Maybe$Nothing}),
+						{j: $author$project$Main$NormalMode, r: 0, e: $elm$core$Maybe$Nothing}),
 					$author$project$Domain$Engine$acknowledgeSettlement(model.c));
 			case 13:
-				var _v11 = model.aJ;
+				var _v11 = model.aL;
 				if (_v11.$ === 1) {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				} else {
@@ -10518,16 +10593,16 @@ var $author$project$Main$update = F2(
 						_Utils_update(
 							model,
 							{
-								l: $author$project$Main$NormalMode,
+								j: $author$project$Main$NormalMode,
 								p: $elm$core$Maybe$Nothing,
-								m: $elm$core$Maybe$Nothing,
-								Q: $elm$core$Maybe$Nothing,
+								k: $elm$core$Maybe$Nothing,
+								P: $elm$core$Maybe$Nothing,
 								J: $elm$core$Maybe$Nothing,
 								c: $author$project$Domain$Engine$newGame(gameData),
 								r: 0,
 								e: $elm$core$Maybe$Just('新的三週開始了。')
 							}),
-						$elm$core$Platform$Cmd$none);
+						$author$project$Main$playSfx('sfx_confirm'));
 				}
 			case 14:
 				return _Utils_Tuple2(
@@ -10544,24 +10619,30 @@ var $author$project$Main$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{aM: active}),
+						{aO: active}),
 					$elm$core$Platform$Cmd$none);
+			case 21:
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{ad: !model.ad}),
+					$author$project$Main$setMuted(!model.ad));
 			case 15:
 				var value = msg.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{Q: $elm$core$Maybe$Nothing, ax: value}),
+						{P: $elm$core$Maybe$Nothing, az: value}),
 					$elm$core$Platform$Cmd$none);
 			case 16:
-				var eventId = $elm$core$String$trim(model.ax);
+				var eventId = $elm$core$String$trim(model.az);
 				var _v12 = A2($elm$core$Dict$get, eventId, model.c.ac);
 				if (_v12.$ === 1) {
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								Q: $elm$core$Maybe$Just('找不到事件「' + (eventId + '」，請確認事件 ID 是否正確。')),
+								P: $elm$core$Maybe$Just('找不到事件「' + (eventId + '」，請確認事件 ID 是否正確。')),
 								J: $elm$core$Maybe$Nothing
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -10572,16 +10653,16 @@ var $author$project$Main$update = F2(
 						_Utils_update(
 							model,
 							{
-								m: $elm$core$Maybe$Just(
+								k: $elm$core$Maybe$Just(
 									{
-										O: $author$project$Stage$Player$init(script),
-										W: $author$project$Main$TestPlayback,
-										ad: script
+										I: $author$project$Stage$Player$init(script),
+										V: $author$project$Main$TestPlayback,
+										X: script
 									}),
-								Q: $elm$core$Maybe$Nothing,
+								P: $elm$core$Maybe$Nothing,
 								J: $elm$core$Maybe$Nothing
 							}),
-						$elm$core$Platform$Cmd$none);
+						$author$project$Main$playSfx('sfx_event_start'));
 				}
 			case 17:
 				var script = $author$project$Contract$StageAdapter$demoScript(model.x);
@@ -10589,47 +10670,48 @@ var $author$project$Main$update = F2(
 					_Utils_update(
 						model,
 						{
-							m: $elm$core$Maybe$Just(
+							k: $elm$core$Maybe$Just(
 								{
-									O: $author$project$Stage$Player$init(script),
-									W: $author$project$Main$TestPlayback,
-									ad: script
+									I: $author$project$Stage$Player$init(script),
+									V: $author$project$Main$TestPlayback,
+									X: script
 								}),
-							Q: $elm$core$Maybe$Nothing,
+							P: $elm$core$Maybe$Nothing,
 							J: $elm$core$Maybe$Nothing
 						}),
-					$elm$core$Platform$Cmd$none);
+					$author$project$Main$playSfx('sfx_event_start'));
 			default:
 				var subMsg = msg.a;
-				var _v13 = model.m;
+				var _v13 = model.k;
 				if (_v13.$ === 1) {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				} else {
 					var session = _v13.a;
 					if (subMsg.$ === 6) {
-						var _v15 = session.W;
+						var _v15 = session.V;
 						if (!_v15.$) {
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
-									{m: $elm$core$Maybe$Nothing}),
-								$elm$core$Platform$Cmd$none);
+									{k: $elm$core$Maybe$Nothing}),
+								$author$project$Main$playSfx('sfx_cancel'));
 						} else {
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
 									{
-										l: $author$project$Main$NormalMode,
-										m: $elm$core$Maybe$Nothing,
+										j: $author$project$Main$NormalMode,
+										k: $elm$core$Maybe$Nothing,
 										c: $author$project$Main$clearActiveDialogue(model.c),
 										e: $elm$core$Maybe$Just('已放棄事件。')
 									}),
-								$elm$core$Platform$Cmd$none);
+								$author$project$Main$playSfx('sfx_cancel'));
 						}
 					} else {
-						var _v16 = A3($author$project$Stage$Player$update, subMsg, session.ad, session.O);
+						var _v16 = A3($author$project$Stage$Player$update, subMsg, session.X, session.I);
 						var nextPlayback = _v16.a;
 						var outcomes = _v16.b;
+						var sfxCmd = A4($author$project$Main$playbackSfx, session.X, session.I, nextPlayback, subMsg);
 						var completedResult = $elm$core$List$head(
 							A2(
 								$elm$core$List$filterMap,
@@ -10647,34 +10729,60 @@ var $author$project$Main$update = F2(
 								_Utils_update(
 									model,
 									{
-										m: $elm$core$Maybe$Just(
+										k: $elm$core$Maybe$Just(
 											_Utils_update(
 												session,
-												{O: nextPlayback}))
+												{I: nextPlayback}))
 									}),
-								$elm$core$Platform$Cmd$none);
+								sfxCmd);
 						} else {
 							var result = completedResult.a;
-							var _v18 = session.W;
+							var _v18 = session.V;
 							if (!_v18.$) {
 								return _Utils_Tuple2(
 									_Utils_update(
 										model,
 										{
-											m: $elm$core$Maybe$Nothing,
+											k: $elm$core$Maybe$Nothing,
 											J: $elm$core$Maybe$Just(result)
 										}),
-									$elm$core$Platform$Cmd$none);
+									$elm$core$Platform$Cmd$batch(
+										_List_fromArray(
+											[
+												sfxCmd,
+												$author$project$Main$playSfx('sfx_settlement')
+											])));
 							} else {
-								return A2($author$project$Main$finishEventPlayback, model, result);
+								var _v19 = A2($author$project$Main$finishEventPlayback, model, result);
+								var nextModel = _v19.a;
+								var cmd = _v19.b;
+								return _Utils_Tuple2(
+									nextModel,
+									$elm$core$Platform$Cmd$batch(
+										_List_fromArray(
+											[sfxCmd, cmd])));
 							}
 						}
 					}
 				}
 		}
 	});
+var $author$project$Main$update = F2(
+	function (msg, model) {
+		var _v0 = A2($author$project$Main$updateCore, msg, model);
+		var nextModel = _v0.a;
+		var cmd = _v0.b;
+		var desired = $author$project$Main$desiredBgm(nextModel);
+		var bgmCmd = _Utils_eq(desired, model.al) ? $elm$core$Platform$Cmd$none : $author$project$Main$setBgm(desired);
+		return _Utils_Tuple2(
+			_Utils_update(
+				nextModel,
+				{al: desired}),
+			$elm$core$Platform$Cmd$batch(
+				_List_fromArray(
+					[cmd, bgmCmd])));
+	});
 var $elm$json$Json$Decode$value = _Json_decodeValue;
-var $elm$json$Json$Encode$string = _Json_wrap;
 var $elm$html$Html$Attributes$stringProperty = F2(
 	function (key, string) {
 		return A2(
@@ -10692,11 +10800,11 @@ var $elm$virtual_dom$VirtualDom$node = function (tag) {
 var $elm$html$Html$node = $elm$virtual_dom$VirtualDom$node;
 var $elm$html$Html$p = _VirtualDom_node('p');
 var $elm$html$Html$pre = _VirtualDom_node('pre');
-var $author$project$Main$styles = '\r\n:root {\r\n  --bg: #14101a;\r\n  --surface: #ffffff;\r\n  --surface-alt: #fbf1ee;\r\n  --ink: #3b3038;\r\n  --muted: #8a7a83;\r\n  --line: #ecdde2;\r\n  --accent: #d96b8a;\r\n  --accent-deep: #b84d70;\r\n  --accent-soft: #f9e4eb;\r\n  --gold: #c9964c;\r\n  --ok: #4a9a6a;\r\n  --danger: #c95656;\r\n  --shadow: 0 0.429em 1.571em rgba(120, 70, 90, 0.08);\r\n  --fw: min(100vw, 177.7778vh);\r\n  --u: calc(var(--fw) / 1280);\r\n}\r\n* { box-sizing: border-box; }\r\nhtml, body { height: 100%; overflow: hidden; }\r\nbody {\r\n  margin: 0;\r\n  background: var(--bg);\r\n  color: var(--ink);\r\n  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;\r\n  font-size: 14px;\r\n  line-height: 1.6;\r\n}\r\n.frame-wrap {\r\n  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;\r\n  background: radial-gradient(circle at 50% 40%, #261b29 0%, #100c14 72%);\r\n  overflow: hidden;\r\n}\r\n.frame {\r\n  position: relative;\r\n  width: var(--fw);\r\n  height: calc(var(--fw) * 0.5625);\r\n  overflow: hidden;\r\n  background: #2a1d26;\r\n  font-size: calc(14 * var(--u));\r\n  line-height: 1.6;\r\n  color: var(--ink);\r\n  box-shadow: 0 0 5.714em rgba(0, 0, 0, 0.55);\r\n  user-select: none;\r\n}\r\n.frame-bg {\r\n  position: absolute; inset: 0; background-color: #2a1d26;\r\n  background-size: cover; background-position: center;\r\n  background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);\r\n}\r\n.frame-bg::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(180deg, rgba(18, 10, 16, 0.42) 0%, rgba(18, 10, 16, 0.1) 32%, rgba(18, 10, 16, 0.34) 100%);\r\n}\r\n.hud {\r\n  position: absolute; z-index: 20;\r\n  top: 1.6%; left: 1.5%; right: 1.5%; height: 9.4%;\r\n  display: flex; align-items: center; gap: 0.857em;\r\n  padding: 0 1em;\r\n  background: rgba(255, 251, 252, 0.9);\r\n  backdrop-filter: blur(0.571em);\r\n  border: 1px solid rgba(255, 255, 255, 0.75);\r\n  border-radius: 0.929em;\r\n  box-shadow: 0 0.571em 1.714em rgba(20, 10, 16, 0.25);\r\n}\r\n.hud-brand { display: flex; align-items: center; gap: 0.357em; flex: none; }\r\n.brand-mark { font-size: 1.571em; color: var(--accent); line-height: 1; }\r\n.brand-title { font-size: 1.286em; font-weight: 700; letter-spacing: 0.086em; white-space: nowrap; }\r\n.hud-time { display: flex; gap: 0.429em; align-items: center; min-width: 0; overflow: hidden; }\r\n.pill {\r\n  padding: 0.179em 0.643em; border-radius: 71.357em; font-size: 0.821em; font-weight: 600;\r\n  background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--line);\r\n  white-space: nowrap;\r\n}\r\n.pill-day { background: var(--ink); color: #fff; border-color: var(--ink); }\r\n.pill-holiday { background: #fff2d9; color: #a9701c; }\r\n.pill-weekday { background: #eef3f7; color: #5b7388; }\r\n.hud-resources { display: flex; align-items: center; gap: 0.5em; margin-left: auto; flex: none; }\r\n.stamina-block { width: 11.429em; flex: none; }\r\n.resource-label { font-size: 0.75em; font-weight: 700; color: var(--muted); white-space: nowrap; }\r\n.stamina-track {\r\n  height: 0.571em; border-radius: 7.071em; background: #f0e3e8; overflow: hidden; margin: 0.179em 0 0;\r\n}\r\n.stamina-fill { height: 100%; background: linear-gradient(90deg, #e58aa4, var(--accent)); border-radius: 7.071em; transition: width .3s; }\r\n.resource-chip {\r\n  display: flex; flex-direction: column; align-items: center; line-height: 1.15; flex: none;\r\n  padding: 0.143em 0.5em; border-radius: 0.571em; background: var(--surface); border: 1px solid var(--line);\r\n}\r\n.chip-label { font-size: 0.679em; color: var(--muted); }\r\n.chip-value { font-size: 1.071em; font-weight: 700; }\r\n.chip-value.money { color: var(--gold); }\r\n.icon-btn {\r\n  display: flex; align-items: center; gap: 0.286em; flex: none;\r\n  border: 1px solid var(--line); background: var(--surface); color: var(--accent-deep);\r\n  border-radius: 0.643em; padding: 0.286em 0.643em; font: inherit; font-size: 0.821em; font-weight: 700;\r\n  cursor: pointer; white-space: nowrap; transition: all .15s;\r\n}\r\n.icon-btn:hover { border-color: var(--accent); background: var(--accent-soft); }\r\n.icon-btn-glyph { font-size: 0.929em; line-height: 1; }\r\n.nav {\r\n  position: absolute; z-index: 20;\r\n  left: 1.5%; top: 12.6%; width: 11.4%;\r\n  display: flex; flex-direction: column; gap: 0.571em;\r\n}\r\n.nav-btn {\r\n  width: 100%; height: 3.143em; padding: 0 0.571em;\r\n  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0.786em;\r\n  background: rgba(255, 251, 252, 0.86); color: var(--ink);\r\n  backdrop-filter: blur(0.429em);\r\n  font: inherit; font-size: 0.929em; font-weight: 700; letter-spacing: 0.036em;\r\n  cursor: pointer; transition: all .15s;\r\n  box-shadow: 0 0.286em 0.857em rgba(20, 10, 16, 0.18);\r\n}\r\n.nav-btn:hover { border-color: var(--accent); color: var(--accent-deep); transform: translateX(0.107em); }\r\n.nav-btn.active {\r\n  background: linear-gradient(135deg, #e17a9b, #c95880); color: #fff; border-color: transparent;\r\n  box-shadow: 0 0.429em 1.143em rgba(184, 77, 112, 0.42);\r\n}\r\n.content { position: absolute; z-index: 10; left: 14.4%; right: 1.5%; top: 12.6%; bottom: 2.4%; }\r\n.content > .panel { position: absolute; inset: 0; }\r\n.panel {\r\n  background: rgba(255, 252, 253, 0.93); backdrop-filter: blur(0.571em);\r\n  border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 1.143em;\r\n  padding: 1.143em 1.286em 1em; box-shadow: 0 0.714em 2.143em rgba(20, 10, 16, 0.28);\r\n  display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.panel-header { flex: none; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.571em; margin-bottom: 0.857em; }\r\n.panel-header h2 { margin: 0; font-size: 1.286em; letter-spacing: 0.029em; }\r\n.header-left { display: flex; align-items: center; gap: 0.857em; }\r\n.subtitle { font-size: 0.857em; color: var(--muted); }\r\n.panel-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-right: 0.429em; }\r\n.panel-scroll::-webkit-scrollbar { width: 0.357em; }\r\n.panel-scroll::-webkit-scrollbar-thumb { background: #e3cfd7; border-radius: 71.357em; }\r\n.panel-scroll::-webkit-scrollbar-track { background: transparent; }\r\n.section-title { font-size: 1em; margin: 0.286em 0 0.714em; color: var(--accent-deep); }\r\n.panel-scroll > .section-title:first-child { margin-top: 0; }\r\n.location-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; }\r\n.profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; align-items: start; }\r\n.card {\r\n  background: var(--surface); border: 1px solid var(--line); border-radius: 0.857em;\r\n  padding: 1em; display: flex; flex-direction: column; gap: 0.571em;\r\n}\r\n.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); padding: 0; overflow: hidden; gap: 0; }\r\n.location-cover {\r\n  position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center;\r\n  background-color: #f3e6ea; display: flex; align-items: flex-end;\r\n}\r\n.location-cover::after {\r\n  content: ""; position: absolute; inset: 0;\r\n  background: linear-gradient(180deg, rgba(40, 24, 32, 0) 45%, rgba(40, 24, 32, 0.62) 100%);\r\n  pointer-events: none;\r\n}\r\n.location-cover-overlay {\r\n  position: relative; z-index: 1; width: 100%; display: flex; align-items: center;\r\n  justify-content: space-between; gap: 0.571em; padding: 0.714em 0.857em;\r\n}\r\n.location-cover-title { margin: 0; font-size: 1.143em; color: #fff; text-shadow: 0 1px 0.357em rgba(0, 0, 0, 0.55); }\r\n.location-body { padding: 0.857em; display: flex; flex-direction: column; gap: 0.714em; }\r\n.heroine-badges { display: flex; align-items: center; gap: 0.714em; flex-wrap: wrap; min-height: 3em; }\r\n.heroine-badges-empty { min-height: 3em; }\r\n.heroine-badge { display: flex; align-items: center; gap: 0.429em; }\r\n.heroine-avatar {\r\n  width: 2.714em; height: 2.714em; border-radius: 50%; flex: none;\r\n  background-size: cover; background-position: center top; background-color: var(--accent-soft);\r\n  border: 0.143em solid #fff; box-shadow: 0 0.143em 0.571em rgba(120, 70, 90, 0.22);\r\n}\r\n.heroine-badge-name { font-size: 0.857em; font-weight: 700; color: var(--accent-deep); }\r\n.card-title-row { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.card-title-row h3 { margin: 0; font-size: 1.071em; }\r\n.card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.429em; min-height: 1.714em; }\r\n.heroine-tags { display: flex; gap: 0.357em; flex-wrap: wrap; }\r\n.heroine-tag { font-size: 0.786em; padding: 0.143em 0.571em; border-radius: 0.571em; background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }\r\n.muted { color: var(--muted); font-size: 0.857em; }\r\n.muted-center { text-align: center; color: var(--muted); padding: 2.857em; }\r\n.badge { font-size: 0.786em; font-weight: 700; padding: 0.143em 0.571em; border-radius: 71.357em; white-space: nowrap; }\r\n.badge-event { background: #ffe9d6; color: #b96c20; }\r\n.badge-shop, .badge-ready { background: #e5f6ec; color: var(--ok); }\r\n.badge-trust { background: var(--accent-soft); color: var(--accent-deep); }\r\n.badge-passive { background: #fff0d9; color: #b9771f; }\r\n.badge-active { background: #e8f0fb; color: #4a75b0; }\r\n.badge-cool { background: #f0e9ed; color: var(--muted); }\r\n.badge-muted { background: #f2ecf0; color: var(--muted); }\r\n.badge-danger { background: #fde8e8; color: var(--danger); }\r\n.btn {\r\n  border: none; border-radius: 0.643em; padding: 0.643em 1.143em; font: inherit; font-weight: 700;\r\n  cursor: pointer; transition: all .15s; align-self: flex-start;\r\n}\r\n.btn:disabled { opacity: .45; cursor: not-allowed; }\r\n.btn-primary { background: var(--accent); color: #fff; }\r\n.btn-primary:hover:not(:disabled) { background: var(--accent-deep); }\r\n.btn-romance { background: linear-gradient(90deg, #e17a9b, #c95880); color: #fff; }\r\n.btn-romance:hover:not(:disabled) { filter: brightness(.94); }\r\n.btn-outline { background: #fff; color: var(--accent-deep); border: 1px solid var(--accent); }\r\n.btn-outline:hover:not(:disabled) { background: var(--accent-soft); }\r\n.btn-ghost { background: transparent; color: var(--muted); }\r\n.btn-ghost:hover { color: var(--ink); }\r\n.btn-danger { background: var(--danger); color: #fff; }\r\n.btn-sm { padding: 0.429em 0.857em; font-size: 0.857em; }\r\n.btn-xs { padding: 0.286em 0.643em; font-size: 0.786em; }\r\n.detail-view { position: absolute; inset: 0; }\r\n.detail-stands {\r\n  position: absolute; top: 0; bottom: 0; left: 22%; right: 22%; z-index: 0;\r\n  display: flex; align-items: flex-end; justify-content: center; gap: 0.857em; pointer-events: none;\r\n}\r\n.detail-hero-stand {\r\n  height: 94%; width: auto; max-width: 32%; object-fit: contain;\r\n  transform-origin: center bottom; filter: drop-shadow(0 0.571em 1.429em rgba(20, 10, 16, 0.5));\r\n}\r\n.detail-panel { position: absolute; top: 0; bottom: 0; z-index: 1; }\r\n.detail-panel-left { left: 0; width: 34%; }\r\n.detail-panel-right { right: 0; width: 34%; }\r\n.stack, .stack-sm { display: flex; flex-direction: column; gap: 0.714em; }\r\n.row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.857em; }\r\n.row-info { flex: 1; min-width: 0; }\r\n.row-title { font-weight: 700; display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.row-desc { font-size: 0.857em; color: var(--muted); }\r\n.row-meta { font-size: 0.786em; color: var(--gold); }\r\n.row-warn { font-size: 0.786em; color: var(--danger); }\r\n.price-tag { font-size: 0.857em; color: var(--gold); font-weight: 700; }\r\n.qty-tag { font-size: 0.857em; color: var(--accent-deep); }\r\n.empty-note { color: var(--muted); }\r\n.event-row { border-top: 1px dashed var(--line); padding-top: 0.571em; display: flex; flex-direction: column; gap: 0.429em; align-items: flex-start; }\r\n.event-row:first-child { border-top: none; padding-top: 0; }\r\n.event-row-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.revoke-warn { font-size: 0.786em; color: var(--danger); background: #fdeeee; padding: 0.286em 0.571em; border-radius: 0.429em; }\r\n.focus-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; margin-bottom: 1.286em; }\r\n.slot-index { font-size: 0.786em; color: var(--muted); font-weight: 700; }\r\n.slot-heroine { font-size: 1.071em; color: var(--accent-deep); }\r\n.switch-row { display: flex; gap: 0.429em; flex-wrap: wrap; }\r\n.focus-details { display: flex; flex-direction: column; gap: 1em; }\r\n.potential-event { border: 1px solid var(--line); border-radius: 0.714em; padding: 0.714em 0.857em; background: #fffdfd; }\r\n.potential-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.time-hint { font-size: 0.786em; color: var(--gold); margin-top: 0.286em; }\r\n.condition-list { list-style: none; margin: 0.429em 0 0; padding: 0; font-size: 0.857em; }\r\n.condition-list li { padding: 1px 0; }\r\n.condition-list li.met { color: var(--ok); }\r\n.condition-list li.unmet { color: var(--muted); }\r\n.status-tag { font-size: 0.786em; font-weight: 700; margin-left: auto; }\r\n.status-locked { color: var(--muted); }\r\n.status-available { color: var(--ok); }\r\n.status-completed { color: var(--accent); }\r\n.status-expired, .status-revoked { color: var(--danger); }\r\n.profile-grid { align-items: start; }\r\n.profile-card { padding: 0; overflow: hidden; gap: 0; }\r\n.profile-visual {\r\n  position: relative;\r\n  height: 11.429em; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;\r\n  background: linear-gradient(160deg, #fdf1f5 0%, #f8e6ec 60%, #f3e3ea 100%);\r\n  border-bottom: 1px solid var(--line);\r\n}\r\n.profile-visual.has-bg::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, rgba(255, 247, 250, 0.55) 100%);\r\n}\r\n.profile-stand {\r\n  position: relative; z-index: 1;\r\n  width: 100%; height: 100%;\r\n  background-size: contain; background-repeat: no-repeat; background-position: center bottom;\r\n}\r\n.profile-location-tag {\r\n  position: absolute; top: 0.714em; left: 0.714em; z-index: 2;\r\n  font-size: 0.786em; font-weight: 700; color: var(--accent-deep);\r\n  background: rgba(255, 255, 255, 0.88); padding: 0.214em 0.714em; border-radius: 71.357em;\r\n  box-shadow: 0 0.143em 0.429em rgba(120, 70, 90, 0.18);\r\n}\r\n.profile-body { padding: 1em; display: flex; flex-direction: column; gap: 0.571em; }\r\n.profile-head { display: flex; align-items: center; gap: 0.714em; }\r\n.profile-avatar {\r\n  width: 3.714em; height: 3.714em; border-radius: 50%; flex: none;\r\n  background-size: cover; background-position: center top; background-color: var(--accent-soft);\r\n  border: 0.143em solid #fff; box-shadow: 0 0.143em 0.571em rgba(120, 70, 90, 0.22);\r\n}\r\n.profile-title { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.profile-title h3 { margin: 0; font-size: 1.143em; }\r\n.bio { margin: 0; font-size: 0.929em; color: var(--ink); }\r\n.stage-tags { display: flex; gap: 0.429em; flex-wrap: wrap; }\r\n.intel-title { margin: 0.429em 0 0; font-size: 0.857em; color: var(--accent-deep); }\r\n.intel-list { margin: 0.286em 0 0; padding-left: 1.286em; font-size: 0.857em; }\r\n.intel-list li { margin-bottom: 0.286em; }\r\n.intel-cat { color: var(--accent-deep); font-weight: 700; }\r\n.toast {\r\n  position: absolute; right: 2%; bottom: 3.5%; max-width: 31.429em; z-index: 60;\r\n  background: var(--ink); color: #fff; padding: 0.714em 1em; border-radius: 0.714em;\r\n  box-shadow: 0 0.714em 2.143em rgba(0,0,0,.25); display: flex; align-items: center; gap: 0.857em;\r\n  font-size: 0.929em;\r\n}\r\n.toast-close { background: none; border: none; color: #e6c8d2; cursor: pointer; font-size: 1em; }\r\n.overlay {\r\n  position: absolute; inset: 0; z-index: 80;\r\n  background: rgba(30, 18, 26, .55); backdrop-filter: blur(0.214em);\r\n  display: flex; align-items: center; justify-content: center;\r\n  padding: 1.429em;\r\n}\r\n.modal {\r\n  background: var(--surface); border-radius: 1.143em; padding: 1.714em; width: 100%; max-width: 40em;\r\n  max-height: 92%; overflow-y: auto;\r\n  box-shadow: 0 1.429em 4.286em rgba(60, 30, 45, .35); border: 1px solid var(--line);\r\n}\r\n.modal-sm { max-width: 30em; }\r\n.modal h3 { margin: 0 0 0.714em; }\r\n.modal p { margin: 0 0 1em; }\r\n.modal-actions { display: flex; justify-content: flex-end; gap: 0.714em; margin-top: 1.286em; }\r\n.dialogue-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.714em; }\r\n.dialogue-event { font-size: 0.857em; color: var(--muted); font-weight: 700; }\r\n.speaker-row { display: flex; align-items: center; gap: 0.571em; margin-top: 1em; flex-wrap: wrap; }\r\n.speaker-name { font-size: 1.143em; font-weight: 700; color: var(--accent-deep); }\r\n.expr-tag { font-size: 0.786em; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 0.571em; border-radius: 0.429em; }\r\n.sfx-tag { font-size: 0.786em; color: var(--gold); }\r\n.dialogue-text { font-size: 1.143em; line-height: 1.9; margin: 0.857em 0 0.429em; min-height: 5em; }\r\n.choice-list { display: flex; flex-direction: column; gap: 0.571em; margin-top: 1em; }\r\n.choice-btn {\r\n  text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 0.714em;\r\n  padding: 0.786em 1em; font: inherit; cursor: pointer; display: flex; justify-content: space-between;\r\n  align-items: center; gap: 0.714em; transition: all .15s;\r\n}\r\n.choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }\r\n.choice-btn.locked { opacity: .5; cursor: not-allowed; }\r\n.lock-reason { font-size: 0.786em; color: var(--muted); }\r\n.settlement-title { font-size: 1.143em; font-weight: 700; color: var(--accent-deep); margin-bottom: 0.714em; }\r\n.settlement-grid { display: flex; gap: 0.857em; margin-bottom: 0.857em; }\r\n.settlement-stat { flex: 1; background: var(--surface-alt); border-radius: 0.714em; padding: 0.571em 0.857em; display: flex; justify-content: space-between; }\r\n.settlement-label { font-size: 0.857em; color: var(--muted); }\r\n.delta-plus { color: var(--ok); font-weight: 700; }\r\n.delta-minus { color: var(--danger); font-weight: 700; }\r\n.settlement-line, .settlement-warn { font-size: 0.857em; margin-bottom: 0.571em; }\r\n.settlement-warn { color: var(--danger); background: #fdeeee; padding: 0.429em 0.714em; border-radius: 0.571em; }\r\n.settlement-block { font-size: 0.857em; margin-bottom: 0.571em; }\r\n.settlement-block ul { margin: 0.286em 0 0; padding-left: 1.286em; }\r\n.ending-modal { max-width: 41.429em; text-align: center; }\r\n.ending-kicker { font-size: 0.857em; color: var(--muted); letter-spacing: 0.214em; }\r\n.ending-title { font-size: 1.714em; color: var(--accent-deep); margin: 0.571em 0; }\r\n.ending-desc { font-size: 1em; color: var(--ink); }\r\n.ending-profile { text-align: left; flex-direction: row; align-items: center; flex-wrap: wrap; }\r\n.ending-profile .muted { flex-basis: 100%; }\r\n.ending-modal .modal-actions { justify-content: center; }\r\n\r\n/* ---- 劇本測試頁 ---- */\r\n.test-play-row { display: flex; gap: 0.714em; flex-wrap: wrap; align-items: center; margin-bottom: 0.857em; }\r\n.test-input {\r\n  flex: 1 1 18.571em; min-width: 14.286em; padding: 0.714em 1em; border: 1px solid var(--line);\r\n  border-radius: 0.714em; font: inherit; background: #fffdfd; color: var(--ink);\r\n}\r\n.test-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 0.214em rgba(217, 107, 138, 0.15); }\r\n.test-error { font-size: 0.857em; color: var(--danger); background: #fdeeee; padding: 0.571em 0.857em; border-radius: 0.571em; margin-bottom: 0.857em; }\r\n.test-section-title { font-size: 0.857em; font-weight: 700; color: var(--accent-deep); margin: 1em 0 0.571em; }\r\n.test-event-chips { display: flex; flex-wrap: wrap; gap: 0.571em; margin-bottom: 1em; }\r\n.test-event-chip {\r\n  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;\r\n  background: #fffdfd; border: 1px solid var(--line); border-radius: 0.714em; padding: 0.5em 0.857em;\r\n  cursor: pointer; font: inherit; transition: all .12s;\r\n}\r\n.test-event-chip:hover { border-color: var(--accent); background: var(--accent-soft); }\r\n.test-chip-id { font-size: 0.786em; font-weight: 700; color: var(--accent-deep); font-family: Consolas, monospace; }\r\n.test-chip-title { font-size: 0.857em; color: var(--muted); }\r\n.test-result { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 0.857em; padding: 1em 1.143em; margin-bottom: 0.857em; }\r\n.test-result-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; margin-bottom: 0.286em; }\r\n.test-result-head h3 { margin: 0; font-size: 1.071em; }\r\n.test-result-list { margin: 0.571em 0 0; padding-left: 1.429em; font-size: 0.929em; }\r\n.test-result-list li { margin-bottom: 0.286em; }\r\n.test-result-beat { font-family: Consolas, monospace; font-size: 0.857em; color: var(--accent-deep); font-weight: 700; }\r\n.test-help { font-size: 0.786em; color: var(--muted); margin-top: 0.857em; border-top: 1px dashed var(--line); padding-top: 0.714em; }\r\n\r\n/* ---- 舞台播放器 ---- */\r\n.stage-overlay {\r\n  position: absolute; inset: 0; z-index: 90; overflow: hidden;\r\n  display: flex; flex-direction: column; justify-content: flex-end;\r\n  background: #1e141b;\r\n}\r\n.stage-scene {\r\n  position: absolute; inset: 0; background-color: #2a1d26;\r\n  background-size: cover; background-position: center;\r\n  background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);\r\n}\r\n.stage-scene::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(180deg, rgba(20, 12, 18, 0.18) 0%, rgba(20, 12, 18, 0.04) 45%, rgba(20, 12, 18, 0.72) 100%);\r\n}\r\n.stage-topbar {\r\n  position: absolute; top: 0; left: 0; right: 0; z-index: 3;\r\n  display: flex; align-items: center; justify-content: space-between; gap: 0.857em;\r\n  padding: 0.857em 1.286em;\r\n}\r\n.stage-title { color: #fff; font-weight: 700; font-size: 0.929em; letter-spacing: 1px; text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.55); }\r\n.stage-close {\r\n  background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);\r\n  border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; cursor: pointer;\r\n}\r\n.stage-close:hover { background: rgba(255, 255, 255, 0.28); }\r\n.stage-actor {\r\n  position: absolute; inset: 0; z-index: 1; pointer-events: none;\r\n  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12.286em;\r\n}\r\n.stage-actor-inner { height: 76%; display: flex; align-items: flex-end; justify-content: center; }\r\n.stage-stand {\r\n  height: 100%; width: auto; max-width: 92%; object-fit: contain;\r\n  transform-origin: center bottom; filter: drop-shadow(0 0.714em 1.857em rgba(0, 0, 0, 0.4));\r\n}\r\n.stage-stand-fallback {\r\n  width: 15.714em; height: 22.857em; border-radius: 1.143em; background: rgba(255, 255, 255, 0.12);\r\n  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;\r\n}\r\n@keyframes stage-jump {\r\n  0% { transform: translateY(0); }\r\n  25% { transform: translateY(-2.571em); }\r\n  45% { transform: translateY(0); }\r\n  60% { transform: translateY(-1.143em); }\r\n  78% { transform: translateY(0); }\r\n  100% { transform: translateY(0); }\r\n}\r\n@keyframes stage-shake {\r\n  0%, 100% { transform: translateX(0) rotate(0); }\r\n  15% { transform: translateX(-0.714em) rotate(-1.5deg); }\r\n  30% { transform: translateX(0.643em) rotate(1.5deg); }\r\n  45% { transform: translateX(-0.571em) rotate(-1deg); }\r\n  60% { transform: translateX(0.5em) rotate(1deg); }\r\n  75% { transform: translateX(-0.286em); }\r\n  90% { transform: translateX(0.214em); }\r\n}\r\n@keyframes stage-bob {\r\n  0%, 100% { transform: translateY(0); }\r\n  30% { transform: translateY(-0.714em); }\r\n  50% { transform: translateY(0); }\r\n  70% { transform: translateY(-0.429em); }\r\n  85% { transform: translateY(0); }\r\n}\r\n@keyframes stage-nod {\r\n  0%, 100% { transform: translateY(0) scaleY(1); }\r\n  35% { transform: translateY(0.571em) scaleY(0.97); }\r\n  65% { transform: translateY(0) scaleY(1); }\r\n}\r\n@keyframes stage-sink {\r\n  0% { transform: translateY(0) scale(1); }\r\n  40% { transform: translateY(1.571em) scale(0.97); }\r\n  100% { transform: translateY(1.143em) scale(0.97); }\r\n}\r\n@keyframes stage-recoil {\r\n  0% { transform: translateX(0) scale(1) rotate(0); }\r\n  30% { transform: translateX(1.857em) scale(0.96) rotate(1.5deg); }\r\n  60% { transform: translateX(1em) scale(0.98) rotate(0.6deg); }\r\n  100% { transform: translateX(0) scale(1) rotate(0); }\r\n}\r\n@keyframes stage-leanin {\r\n  0% { transform: scale(1) translateY(0); }\r\n  45% { transform: scale(1.07) translateY(-0.714em); }\r\n  100% { transform: scale(1.03) translateY(-0.286em); }\r\n}\r\n@keyframes stage-sway {\r\n  0%, 100% { transform: rotate(0deg); }\r\n  25% { transform: rotate(-2.2deg); }\r\n  50% { transform: rotate(0deg); }\r\n  75% { transform: rotate(2.2deg); }\r\n}\r\n@keyframes stage-pop {\r\n  0% { transform: scale(1); }\r\n  35% { transform: scale(1.08); }\r\n  60% { transform: scale(0.98); }\r\n  100% { transform: scale(1); }\r\n}\r\n.stage-stand.motion-jump { animation: stage-jump .55s ease-out; }\r\n.stage-stand.motion-shake { animation: stage-shake .5s linear; }\r\n.stage-stand.motion-bob { animation: stage-bob .7s ease-in-out; }\r\n.stage-stand.motion-nod { animation: stage-nod .5s ease-in-out; }\r\n.stage-stand.motion-sink { animation: stage-sink .6s ease-out forwards; }\r\n.stage-stand.motion-recoil { animation: stage-recoil .5s ease-out; }\r\n.stage-stand.motion-leanin { animation: stage-leanin .55s ease-out forwards; }\r\n.stage-stand.motion-sway { animation: stage-sway .8s ease-in-out; }\r\n.stage-stand.motion-pop { animation: stage-pop .4s ease-out; }\r\n.stage-dialogue {\r\n  position: relative; z-index: 2; margin: 0 auto 1.714em; width: min(65.714em, calc(100% - 2.857em));\r\n  background: rgba(255, 252, 253, 0.96); border: 1px solid var(--line); border-radius: 1.143em;\r\n  padding: 1em 1.429em 1.143em; box-shadow: 0 1em 2.857em rgba(20, 10, 16, 0.35);\r\n  cursor: pointer; min-height: 10.571em; display: flex; flex-direction: column; gap: 0.429em;\r\n}\r\n.stage-namebar { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.stage-speaker { font-size: 1.071em; font-weight: 700; color: var(--accent-deep); }\r\n.stage-speaker.narrator { color: var(--muted); }\r\n.stage-expr { font-size: 0.786em; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 0.571em; border-radius: 0.429em; font-weight: 700; }\r\n.stage-sfx { font-size: 0.786em; color: var(--gold); }\r\n.stage-counter { margin-left: auto; font-size: 0.786em; color: var(--muted); }\r\n.stage-text { margin: 0.286em 0 0; font-size: 1.214em; line-height: 1.85; min-height: 4.571em; }\r\n.stage-caret { color: var(--accent); margin-left: 0.143em; animation: stage-blink .8s steps(2) infinite; }\r\n@keyframes stage-blink { 50% { opacity: 0; } }\r\n.stage-choice-panel {\r\n  position: relative; z-index: 2; margin: 0 auto 1.714em; width: min(48.571em, calc(100% - 2.857em));\r\n  display: flex; flex-direction: column; gap: 0.714em;\r\n}\r\n.stage-choice-prompt {\r\n  text-align: center; color: #fff; font-weight: 700; letter-spacing: 0.143em; font-size: 0.929em;\r\n  text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.55);\r\n}\r\n.stage-choice-list { display: flex; flex-direction: column; gap: 0.571em; }\r\n.stage-choice-btn {\r\n  display: flex; align-items: center; justify-content: space-between; gap: 0.857em; text-align: left;\r\n  font: inherit; font-weight: 700; font-size: 1em; padding: 0.857em 1.143em; border-radius: 0.857em; cursor: pointer;\r\n  background: rgba(255, 252, 253, 0.94); color: var(--ink); border: 0.143em solid transparent;\r\n  box-shadow: 0 0.429em 1.286em rgba(20, 10, 16, 0.28); transition: all .12s;\r\n}\r\n.stage-choice-btn:hover:not(.locked) { border-color: var(--accent); }\r\n.stage-choice-btn.selected { border-color: var(--accent); background: #fff; color: var(--accent-deep); transform: translateX(0.286em); }\r\n.stage-choice-btn.locked { opacity: .55; cursor: not-allowed; }\r\n.stage-choice-lock { font-size: 0.786em; font-weight: 600; color: var(--muted); }\r\n.stage-footer {\r\n  position: absolute; bottom: 0.429em; left: 0; right: 0; z-index: 3; text-align: center;\r\n  font-size: 0.786em; color: rgba(255, 255, 255, 0.78); pointer-events: none;\r\n}\r\n';
+var $author$project$Main$styles = '\r\n:root {\r\n  --bg: #14101a;\r\n  --surface: #ffffff;\r\n  --surface-alt: #fbf1ee;\r\n  --ink: #3b3038;\r\n  --muted: #8a7a83;\r\n  --line: #ecdde2;\r\n  --accent: #d96b8a;\r\n  --accent-deep: #b84d70;\r\n  --accent-soft: #f9e4eb;\r\n  --gold: #c9964c;\r\n  --ok: #4a9a6a;\r\n  --danger: #c95656;\r\n  --shadow: 0 0.429em 1.571em rgba(120, 70, 90, 0.08);\r\n  --fw: min(100vw, 177.7778vh);\r\n  --u: calc(var(--fw) / 1280);\r\n}\r\n* { box-sizing: border-box; }\r\nhtml, body { height: 100%; overflow: hidden; }\r\nbody {\r\n  margin: 0;\r\n  background: var(--bg);\r\n  color: var(--ink);\r\n  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;\r\n  font-size: 14px;\r\n  line-height: 1.6;\r\n}\r\n.frame-wrap {\r\n  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;\r\n  background: radial-gradient(circle at 50% 40%, #261b29 0%, #100c14 72%);\r\n  overflow: hidden;\r\n}\r\n.frame {\r\n  position: relative;\r\n  width: var(--fw);\r\n  height: calc(var(--fw) * 0.5625);\r\n  overflow: hidden;\r\n  background: #2a1d26;\r\n  font-size: calc(14 * var(--u));\r\n  line-height: 1.6;\r\n  color: var(--ink);\r\n  box-shadow: 0 0 5.714em rgba(0, 0, 0, 0.55);\r\n  user-select: none;\r\n}\r\n.frame-bg {\r\n  position: absolute; inset: 0; background-color: #2a1d26;\r\n  background-size: cover; background-position: center;\r\n  background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);\r\n}\r\n.frame-bg::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(180deg, rgba(18, 10, 16, 0.42) 0%, rgba(18, 10, 16, 0.1) 32%, rgba(18, 10, 16, 0.34) 100%);\r\n}\r\n.hud {\r\n  position: absolute; z-index: 20;\r\n  top: 1.6%; left: 1.5%; right: 1.5%; height: 9.4%;\r\n  display: flex; align-items: center; gap: 0.857em;\r\n  padding: 0 1em;\r\n  background: rgba(255, 251, 252, 0.9);\r\n  backdrop-filter: blur(0.571em);\r\n  border: 1px solid rgba(255, 255, 255, 0.75);\r\n  border-radius: 0.929em;\r\n  box-shadow: 0 0.571em 1.714em rgba(20, 10, 16, 0.25);\r\n}\r\n.hud-brand { display: flex; align-items: center; gap: 0.357em; flex: none; }\r\n.brand-mark { font-size: 1.571em; color: var(--accent); line-height: 1; }\r\n.brand-title { font-size: 1.286em; font-weight: 700; letter-spacing: 0.086em; white-space: nowrap; }\r\n.hud-time { display: flex; gap: 0.429em; align-items: center; min-width: 0; overflow: hidden; }\r\n.pill {\r\n  padding: 0.179em 0.643em; border-radius: 71.357em; font-size: 0.821em; font-weight: 600;\r\n  background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--line);\r\n  white-space: nowrap;\r\n}\r\n.pill-day { background: var(--ink); color: #fff; border-color: var(--ink); }\r\n.pill-holiday { background: #fff2d9; color: #a9701c; }\r\n.pill-weekday { background: #eef3f7; color: #5b7388; }\r\n.hud-resources { display: flex; align-items: center; gap: 0.5em; margin-left: auto; flex: none; }\r\n.stamina-block { width: 11.429em; flex: none; }\r\n.resource-label { font-size: 0.75em; font-weight: 700; color: var(--muted); white-space: nowrap; }\r\n.stamina-track {\r\n  height: 0.571em; border-radius: 7.071em; background: #f0e3e8; overflow: hidden; margin: 0.179em 0 0;\r\n}\r\n.stamina-fill { height: 100%; background: linear-gradient(90deg, #e58aa4, var(--accent)); border-radius: 7.071em; transition: width .3s; }\r\n.resource-chip {\r\n  display: flex; flex-direction: column; align-items: center; line-height: 1.15; flex: none;\r\n  padding: 0.143em 0.5em; border-radius: 0.571em; background: var(--surface); border: 1px solid var(--line);\r\n}\r\n.chip-label { font-size: 0.679em; color: var(--muted); }\r\n.chip-value { font-size: 1.071em; font-weight: 700; }\r\n.chip-value.money { color: var(--gold); }\r\n.icon-btn {\r\n  display: flex; align-items: center; gap: 0.286em; flex: none;\r\n  border: 1px solid var(--line); background: var(--surface); color: var(--accent-deep);\r\n  border-radius: 0.643em; padding: 0.286em 0.643em; font: inherit; font-size: 0.821em; font-weight: 700;\r\n  cursor: pointer; white-space: nowrap; transition: all .15s;\r\n}\r\n.icon-btn:hover { border-color: var(--accent); background: var(--accent-soft); }\r\n.icon-btn.muted { color: var(--muted); }\r\n.icon-btn-glyph { font-size: 0.929em; line-height: 1; }\r\n.nav {\r\n  position: absolute; z-index: 20;\r\n  left: 1.5%; top: 12.6%; width: 11.4%;\r\n  display: flex; flex-direction: column; gap: 0.571em;\r\n}\r\n.nav-btn {\r\n  width: 100%; height: 3.143em; padding: 0 0.571em;\r\n  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0.786em;\r\n  background: rgba(255, 251, 252, 0.86); color: var(--ink);\r\n  backdrop-filter: blur(0.429em);\r\n  font: inherit; font-size: 0.929em; font-weight: 700; letter-spacing: 0.036em;\r\n  cursor: pointer; transition: all .15s;\r\n  box-shadow: 0 0.286em 0.857em rgba(20, 10, 16, 0.18);\r\n}\r\n.nav-btn:hover { border-color: var(--accent); color: var(--accent-deep); transform: translateX(0.107em); }\r\n.nav-btn.active {\r\n  background: linear-gradient(135deg, #e17a9b, #c95880); color: #fff; border-color: transparent;\r\n  box-shadow: 0 0.429em 1.143em rgba(184, 77, 112, 0.42);\r\n}\r\n.content { position: absolute; z-index: 10; left: 14.4%; right: 1.5%; top: 12.6%; bottom: 2.4%; }\r\n.content > .panel { position: absolute; inset: 0; }\r\n.panel {\r\n  background: rgba(255, 252, 253, 0.93); backdrop-filter: blur(0.571em);\r\n  border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 1.143em;\r\n  padding: 1.143em 1.286em 1em; box-shadow: 0 0.714em 2.143em rgba(20, 10, 16, 0.28);\r\n  display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.panel-header { flex: none; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.571em; margin-bottom: 0.857em; }\r\n.panel-header h2 { margin: 0; font-size: 1.286em; letter-spacing: 0.029em; }\r\n.header-left { display: flex; align-items: center; gap: 0.857em; }\r\n.subtitle { font-size: 0.857em; color: var(--muted); }\r\n.panel-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-right: 0.429em; }\r\n.panel-scroll::-webkit-scrollbar { width: 0.357em; }\r\n.panel-scroll::-webkit-scrollbar-thumb { background: #e3cfd7; border-radius: 71.357em; }\r\n.panel-scroll::-webkit-scrollbar-track { background: transparent; }\r\n.section-title { font-size: 1em; margin: 0.286em 0 0.714em; color: var(--accent-deep); }\r\n.panel-scroll > .section-title:first-child { margin-top: 0; }\r\n.location-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; }\r\n.profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; align-items: start; }\r\n.card {\r\n  background: var(--surface); border: 1px solid var(--line); border-radius: 0.857em;\r\n  padding: 1em; display: flex; flex-direction: column; gap: 0.571em;\r\n}\r\n.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); padding: 0; overflow: hidden; gap: 0; }\r\n.location-cover {\r\n  position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center;\r\n  background-color: #f3e6ea; display: flex; align-items: flex-end;\r\n}\r\n.location-cover::after {\r\n  content: ""; position: absolute; inset: 0;\r\n  background: linear-gradient(180deg, rgba(40, 24, 32, 0) 45%, rgba(40, 24, 32, 0.62) 100%);\r\n  pointer-events: none;\r\n}\r\n.location-cover-overlay {\r\n  position: relative; z-index: 1; width: 100%; display: flex; align-items: center;\r\n  justify-content: space-between; gap: 0.571em; padding: 0.714em 0.857em;\r\n}\r\n.location-cover-title { margin: 0; font-size: 1.143em; color: #fff; text-shadow: 0 1px 0.357em rgba(0, 0, 0, 0.55); }\r\n.location-body { padding: 0.857em; display: flex; flex-direction: column; gap: 0.714em; }\r\n.heroine-badges { display: flex; align-items: center; gap: 0.714em; flex-wrap: wrap; min-height: 3em; }\r\n.heroine-badges-empty { min-height: 3em; }\r\n.heroine-badge { display: flex; align-items: center; gap: 0.429em; }\r\n.heroine-avatar {\r\n  width: 2.714em; height: 2.714em; border-radius: 50%; flex: none;\r\n  background-size: cover; background-position: center top; background-color: var(--accent-soft);\r\n  border: 0.143em solid #fff; box-shadow: 0 0.143em 0.571em rgba(120, 70, 90, 0.22);\r\n}\r\n.heroine-badge-name { font-size: 0.857em; font-weight: 700; color: var(--accent-deep); }\r\n.card-title-row { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.card-title-row h3 { margin: 0; font-size: 1.071em; }\r\n.card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.429em; min-height: 1.714em; }\r\n.heroine-tags { display: flex; gap: 0.357em; flex-wrap: wrap; }\r\n.heroine-tag { font-size: 0.786em; padding: 0.143em 0.571em; border-radius: 0.571em; background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }\r\n.muted { color: var(--muted); font-size: 0.857em; }\r\n.muted-center { text-align: center; color: var(--muted); padding: 2.857em; }\r\n.badge { font-size: 0.786em; font-weight: 700; padding: 0.143em 0.571em; border-radius: 71.357em; white-space: nowrap; }\r\n.badge-event { background: #ffe9d6; color: #b96c20; }\r\n.badge-shop, .badge-ready { background: #e5f6ec; color: var(--ok); }\r\n.badge-trust { background: var(--accent-soft); color: var(--accent-deep); }\r\n.badge-passive { background: #fff0d9; color: #b9771f; }\r\n.badge-active { background: #e8f0fb; color: #4a75b0; }\r\n.badge-cool { background: #f0e9ed; color: var(--muted); }\r\n.badge-muted { background: #f2ecf0; color: var(--muted); }\r\n.badge-danger { background: #fde8e8; color: var(--danger); }\r\n.btn {\r\n  border: none; border-radius: 0.643em; padding: 0.643em 1.143em; font: inherit; font-weight: 700;\r\n  cursor: pointer; transition: all .15s; align-self: flex-start;\r\n}\r\n.btn:disabled { opacity: .45; cursor: not-allowed; }\r\n.btn-primary { background: var(--accent); color: #fff; }\r\n.btn-primary:hover:not(:disabled) { background: var(--accent-deep); }\r\n.btn-romance { background: linear-gradient(90deg, #e17a9b, #c95880); color: #fff; }\r\n.btn-romance:hover:not(:disabled) { filter: brightness(.94); }\r\n.btn-outline { background: #fff; color: var(--accent-deep); border: 1px solid var(--accent); }\r\n.btn-outline:hover:not(:disabled) { background: var(--accent-soft); }\r\n.btn-ghost { background: transparent; color: var(--muted); }\r\n.btn-ghost:hover { color: var(--ink); }\r\n.btn-danger { background: var(--danger); color: #fff; }\r\n.btn-sm { padding: 0.429em 0.857em; font-size: 0.857em; }\r\n.btn-xs { padding: 0.286em 0.643em; font-size: 0.786em; }\r\n.detail-view { position: absolute; inset: 0; }\r\n.detail-stands {\r\n  position: absolute; top: 0; bottom: 0; left: 22%; right: 22%; z-index: 0;\r\n  display: flex; align-items: flex-end; justify-content: center; gap: 0.857em; pointer-events: none;\r\n}\r\n.detail-hero-stand {\r\n  height: 94%; width: auto; max-width: 32%; object-fit: contain;\r\n  transform-origin: center bottom; filter: drop-shadow(0 0.571em 1.429em rgba(20, 10, 16, 0.5));\r\n}\r\n.detail-panel { position: absolute; top: 0; bottom: 0; z-index: 1; }\r\n.detail-panel-left { left: 0; width: 34%; }\r\n.detail-panel-right { right: 0; width: 34%; }\r\n.stack, .stack-sm { display: flex; flex-direction: column; gap: 0.714em; }\r\n.row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.857em; }\r\n.row-info { flex: 1; min-width: 0; }\r\n.row-title { font-weight: 700; display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.row-desc { font-size: 0.857em; color: var(--muted); }\r\n.row-meta { font-size: 0.786em; color: var(--gold); }\r\n.row-warn { font-size: 0.786em; color: var(--danger); }\r\n.price-tag { font-size: 0.857em; color: var(--gold); font-weight: 700; }\r\n.qty-tag { font-size: 0.857em; color: var(--accent-deep); }\r\n.empty-note { color: var(--muted); }\r\n.event-row { border-top: 1px dashed var(--line); padding-top: 0.571em; display: flex; flex-direction: column; gap: 0.429em; align-items: flex-start; }\r\n.event-row:first-child { border-top: none; padding-top: 0; }\r\n.event-row-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.revoke-warn { font-size: 0.786em; color: var(--danger); background: #fdeeee; padding: 0.286em 0.571em; border-radius: 0.429em; }\r\n.focus-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; margin-bottom: 1.286em; }\r\n.slot-index { font-size: 0.786em; color: var(--muted); font-weight: 700; }\r\n.slot-heroine { font-size: 1.071em; color: var(--accent-deep); }\r\n.switch-row { display: flex; gap: 0.429em; flex-wrap: wrap; }\r\n.focus-details { display: flex; flex-direction: column; gap: 1em; }\r\n.potential-event { border: 1px solid var(--line); border-radius: 0.714em; padding: 0.714em 0.857em; background: #fffdfd; }\r\n.potential-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.time-hint { font-size: 0.786em; color: var(--gold); margin-top: 0.286em; }\r\n.condition-list { list-style: none; margin: 0.429em 0 0; padding: 0; font-size: 0.857em; }\r\n.condition-list li { padding: 1px 0; }\r\n.condition-list li.met { color: var(--ok); }\r\n.condition-list li.unmet { color: var(--muted); }\r\n.status-tag { font-size: 0.786em; font-weight: 700; margin-left: auto; }\r\n.status-locked { color: var(--muted); }\r\n.status-available { color: var(--ok); }\r\n.status-completed { color: var(--accent); }\r\n.status-expired, .status-revoked { color: var(--danger); }\r\n.profile-grid { align-items: start; }\r\n.profile-card { padding: 0; overflow: hidden; gap: 0; }\r\n.profile-visual {\r\n  position: relative;\r\n  height: 11.429em; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;\r\n  background: linear-gradient(160deg, #fdf1f5 0%, #f8e6ec 60%, #f3e3ea 100%);\r\n  border-bottom: 1px solid var(--line);\r\n}\r\n.profile-visual.has-bg::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, rgba(255, 247, 250, 0.55) 100%);\r\n}\r\n.profile-stand {\r\n  position: relative; z-index: 1;\r\n  width: 100%; height: 100%;\r\n  background-size: contain; background-repeat: no-repeat; background-position: center bottom;\r\n}\r\n.profile-location-tag {\r\n  position: absolute; top: 0.714em; left: 0.714em; z-index: 2;\r\n  font-size: 0.786em; font-weight: 700; color: var(--accent-deep);\r\n  background: rgba(255, 255, 255, 0.88); padding: 0.214em 0.714em; border-radius: 71.357em;\r\n  box-shadow: 0 0.143em 0.429em rgba(120, 70, 90, 0.18);\r\n}\r\n.profile-body { padding: 1em; display: flex; flex-direction: column; gap: 0.571em; }\r\n.profile-head { display: flex; align-items: center; gap: 0.714em; }\r\n.profile-avatar {\r\n  width: 3.714em; height: 3.714em; border-radius: 50%; flex: none;\r\n  background-size: cover; background-position: center top; background-color: var(--accent-soft);\r\n  border: 0.143em solid #fff; box-shadow: 0 0.143em 0.571em rgba(120, 70, 90, 0.22);\r\n}\r\n.profile-title { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.profile-title h3 { margin: 0; font-size: 1.143em; }\r\n.bio { margin: 0; font-size: 0.929em; color: var(--ink); }\r\n.stage-tags { display: flex; gap: 0.429em; flex-wrap: wrap; }\r\n.intel-title { margin: 0.429em 0 0; font-size: 0.857em; color: var(--accent-deep); }\r\n.intel-list { margin: 0.286em 0 0; padding-left: 1.286em; font-size: 0.857em; }\r\n.intel-list li { margin-bottom: 0.286em; }\r\n.intel-cat { color: var(--accent-deep); font-weight: 700; }\r\n.toast {\r\n  position: absolute; right: 2%; bottom: 3.5%; max-width: 31.429em; z-index: 60;\r\n  background: var(--ink); color: #fff; padding: 0.714em 1em; border-radius: 0.714em;\r\n  box-shadow: 0 0.714em 2.143em rgba(0,0,0,.25); display: flex; align-items: center; gap: 0.857em;\r\n  font-size: 0.929em;\r\n}\r\n.toast-close { background: none; border: none; color: #e6c8d2; cursor: pointer; font-size: 1em; }\r\n.overlay {\r\n  position: absolute; inset: 0; z-index: 80;\r\n  background: rgba(30, 18, 26, .55); backdrop-filter: blur(0.214em);\r\n  display: flex; align-items: center; justify-content: center;\r\n  padding: 1.429em;\r\n}\r\n.modal {\r\n  background: var(--surface); border-radius: 1.143em; padding: 1.714em; width: 100%; max-width: 40em;\r\n  max-height: 92%; overflow-y: auto;\r\n  box-shadow: 0 1.429em 4.286em rgba(60, 30, 45, .35); border: 1px solid var(--line);\r\n}\r\n.modal-sm { max-width: 30em; }\r\n.modal h3 { margin: 0 0 0.714em; }\r\n.modal p { margin: 0 0 1em; }\r\n.modal-actions { display: flex; justify-content: flex-end; gap: 0.714em; margin-top: 1.286em; }\r\n.dialogue-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.714em; }\r\n.dialogue-event { font-size: 0.857em; color: var(--muted); font-weight: 700; }\r\n.speaker-row { display: flex; align-items: center; gap: 0.571em; margin-top: 1em; flex-wrap: wrap; }\r\n.speaker-name { font-size: 1.143em; font-weight: 700; color: var(--accent-deep); }\r\n.expr-tag { font-size: 0.786em; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 0.571em; border-radius: 0.429em; }\r\n.sfx-tag { font-size: 0.786em; color: var(--gold); }\r\n.dialogue-text { font-size: 1.143em; line-height: 1.9; margin: 0.857em 0 0.429em; min-height: 5em; }\r\n.choice-list { display: flex; flex-direction: column; gap: 0.571em; margin-top: 1em; }\r\n.choice-btn {\r\n  text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 0.714em;\r\n  padding: 0.786em 1em; font: inherit; cursor: pointer; display: flex; justify-content: space-between;\r\n  align-items: center; gap: 0.714em; transition: all .15s;\r\n}\r\n.choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }\r\n.choice-btn.locked { opacity: .5; cursor: not-allowed; }\r\n.lock-reason { font-size: 0.786em; color: var(--muted); }\r\n.settlement-title { font-size: 1.143em; font-weight: 700; color: var(--accent-deep); margin-bottom: 0.714em; }\r\n.settlement-grid { display: flex; gap: 0.857em; margin-bottom: 0.857em; }\r\n.settlement-stat { flex: 1; background: var(--surface-alt); border-radius: 0.714em; padding: 0.571em 0.857em; display: flex; justify-content: space-between; }\r\n.settlement-label { font-size: 0.857em; color: var(--muted); }\r\n.delta-plus { color: var(--ok); font-weight: 700; }\r\n.delta-minus { color: var(--danger); font-weight: 700; }\r\n.settlement-line, .settlement-warn { font-size: 0.857em; margin-bottom: 0.571em; }\r\n.settlement-warn { color: var(--danger); background: #fdeeee; padding: 0.429em 0.714em; border-radius: 0.571em; }\r\n.settlement-block { font-size: 0.857em; margin-bottom: 0.571em; }\r\n.settlement-block ul { margin: 0.286em 0 0; padding-left: 1.286em; }\r\n.ending-modal { max-width: 41.429em; text-align: center; }\r\n.ending-kicker { font-size: 0.857em; color: var(--muted); letter-spacing: 0.214em; }\r\n.ending-title { font-size: 1.714em; color: var(--accent-deep); margin: 0.571em 0; }\r\n.ending-desc { font-size: 1em; color: var(--ink); }\r\n.ending-profile { text-align: left; flex-direction: row; align-items: center; flex-wrap: wrap; }\r\n.ending-profile .muted { flex-basis: 100%; }\r\n.ending-modal .modal-actions { justify-content: center; }\r\n\r\n/* ---- 劇本測試頁 ---- */\r\n.test-play-row { display: flex; gap: 0.714em; flex-wrap: wrap; align-items: center; margin-bottom: 0.857em; }\r\n.test-input {\r\n  flex: 1 1 18.571em; min-width: 14.286em; padding: 0.714em 1em; border: 1px solid var(--line);\r\n  border-radius: 0.714em; font: inherit; background: #fffdfd; color: var(--ink);\r\n}\r\n.test-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 0.214em rgba(217, 107, 138, 0.15); }\r\n.test-error { font-size: 0.857em; color: var(--danger); background: #fdeeee; padding: 0.571em 0.857em; border-radius: 0.571em; margin-bottom: 0.857em; }\r\n.test-section-title { font-size: 0.857em; font-weight: 700; color: var(--accent-deep); margin: 1em 0 0.571em; }\r\n.test-event-chips { display: flex; flex-wrap: wrap; gap: 0.571em; margin-bottom: 1em; }\r\n.test-event-chip {\r\n  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;\r\n  background: #fffdfd; border: 1px solid var(--line); border-radius: 0.714em; padding: 0.5em 0.857em;\r\n  cursor: pointer; font: inherit; transition: all .12s;\r\n}\r\n.test-event-chip:hover { border-color: var(--accent); background: var(--accent-soft); }\r\n.test-chip-id { font-size: 0.786em; font-weight: 700; color: var(--accent-deep); font-family: Consolas, monospace; }\r\n.test-chip-title { font-size: 0.857em; color: var(--muted); }\r\n.test-result { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 0.857em; padding: 1em 1.143em; margin-bottom: 0.857em; }\r\n.test-result-head { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; margin-bottom: 0.286em; }\r\n.test-result-head h3 { margin: 0; font-size: 1.071em; }\r\n.test-result-list { margin: 0.571em 0 0; padding-left: 1.429em; font-size: 0.929em; }\r\n.test-result-list li { margin-bottom: 0.286em; }\r\n.test-result-beat { font-family: Consolas, monospace; font-size: 0.857em; color: var(--accent-deep); font-weight: 700; }\r\n.test-help { font-size: 0.786em; color: var(--muted); margin-top: 0.857em; border-top: 1px dashed var(--line); padding-top: 0.714em; }\r\n\r\n/* ---- 舞台播放器 ---- */\r\n.stage-overlay {\r\n  position: absolute; inset: 0; z-index: 90; overflow: hidden;\r\n  display: flex; flex-direction: column; justify-content: flex-end;\r\n  background: #1e141b;\r\n}\r\n.stage-scene {\r\n  position: absolute; inset: 0; background-color: #2a1d26;\r\n  background-size: cover; background-position: center;\r\n  background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);\r\n}\r\n.stage-scene::after {\r\n  content: ""; position: absolute; inset: 0; pointer-events: none;\r\n  background: linear-gradient(180deg, rgba(20, 12, 18, 0.18) 0%, rgba(20, 12, 18, 0.04) 45%, rgba(20, 12, 18, 0.72) 100%);\r\n}\r\n.stage-topbar {\r\n  position: absolute; top: 0; left: 0; right: 0; z-index: 3;\r\n  display: flex; align-items: center; justify-content: space-between; gap: 0.857em;\r\n  padding: 0.857em 1.286em;\r\n}\r\n.stage-title { color: #fff; font-weight: 700; font-size: 0.929em; letter-spacing: 1px; text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.55); }\r\n.stage-close {\r\n  background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);\r\n  border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; cursor: pointer;\r\n}\r\n.stage-close:hover { background: rgba(255, 255, 255, 0.28); }\r\n.stage-actor {\r\n  position: absolute; inset: 0; z-index: 1; pointer-events: none;\r\n  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12.286em;\r\n}\r\n.stage-actor-inner { height: 76%; display: flex; align-items: flex-end; justify-content: center; }\r\n.stage-stand {\r\n  height: 100%; width: auto; max-width: 92%; object-fit: contain;\r\n  transform-origin: center bottom; filter: drop-shadow(0 0.714em 1.857em rgba(0, 0, 0, 0.4));\r\n}\r\n.stage-stand-fallback {\r\n  width: 15.714em; height: 22.857em; border-radius: 1.143em; background: rgba(255, 255, 255, 0.12);\r\n  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;\r\n}\r\n@keyframes stage-jump {\r\n  0% { transform: translateY(0); }\r\n  25% { transform: translateY(-2.571em); }\r\n  45% { transform: translateY(0); }\r\n  60% { transform: translateY(-1.143em); }\r\n  78% { transform: translateY(0); }\r\n  100% { transform: translateY(0); }\r\n}\r\n@keyframes stage-shake {\r\n  0%, 100% { transform: translateX(0) rotate(0); }\r\n  15% { transform: translateX(-0.714em) rotate(-1.5deg); }\r\n  30% { transform: translateX(0.643em) rotate(1.5deg); }\r\n  45% { transform: translateX(-0.571em) rotate(-1deg); }\r\n  60% { transform: translateX(0.5em) rotate(1deg); }\r\n  75% { transform: translateX(-0.286em); }\r\n  90% { transform: translateX(0.214em); }\r\n}\r\n@keyframes stage-bob {\r\n  0%, 100% { transform: translateY(0); }\r\n  30% { transform: translateY(-0.714em); }\r\n  50% { transform: translateY(0); }\r\n  70% { transform: translateY(-0.429em); }\r\n  85% { transform: translateY(0); }\r\n}\r\n@keyframes stage-nod {\r\n  0%, 100% { transform: translateY(0) scaleY(1); }\r\n  35% { transform: translateY(0.571em) scaleY(0.97); }\r\n  65% { transform: translateY(0) scaleY(1); }\r\n}\r\n@keyframes stage-sink {\r\n  0% { transform: translateY(0) scale(1); }\r\n  40% { transform: translateY(1.571em) scale(0.97); }\r\n  100% { transform: translateY(1.143em) scale(0.97); }\r\n}\r\n@keyframes stage-recoil {\r\n  0% { transform: translateX(0) scale(1) rotate(0); }\r\n  30% { transform: translateX(1.857em) scale(0.96) rotate(1.5deg); }\r\n  60% { transform: translateX(1em) scale(0.98) rotate(0.6deg); }\r\n  100% { transform: translateX(0) scale(1) rotate(0); }\r\n}\r\n@keyframes stage-leanin {\r\n  0% { transform: scale(1) translateY(0); }\r\n  45% { transform: scale(1.07) translateY(-0.714em); }\r\n  100% { transform: scale(1.03) translateY(-0.286em); }\r\n}\r\n@keyframes stage-sway {\r\n  0%, 100% { transform: rotate(0deg); }\r\n  25% { transform: rotate(-2.2deg); }\r\n  50% { transform: rotate(0deg); }\r\n  75% { transform: rotate(2.2deg); }\r\n}\r\n@keyframes stage-pop {\r\n  0% { transform: scale(1); }\r\n  35% { transform: scale(1.08); }\r\n  60% { transform: scale(0.98); }\r\n  100% { transform: scale(1); }\r\n}\r\n.stage-stand.motion-jump { animation: stage-jump .55s ease-out; }\r\n.stage-stand.motion-shake { animation: stage-shake .5s linear; }\r\n.stage-stand.motion-bob { animation: stage-bob .7s ease-in-out; }\r\n.stage-stand.motion-nod { animation: stage-nod .5s ease-in-out; }\r\n.stage-stand.motion-sink { animation: stage-sink .6s ease-out forwards; }\r\n.stage-stand.motion-recoil { animation: stage-recoil .5s ease-out; }\r\n.stage-stand.motion-leanin { animation: stage-leanin .55s ease-out forwards; }\r\n.stage-stand.motion-sway { animation: stage-sway .8s ease-in-out; }\r\n.stage-stand.motion-pop { animation: stage-pop .4s ease-out; }\r\n.stage-dialogue {\r\n  position: relative; z-index: 2; margin: 0 auto 1.714em; width: min(65.714em, calc(100% - 2.857em));\r\n  background: rgba(255, 252, 253, 0.96); border: 1px solid var(--line); border-radius: 1.143em;\r\n  padding: 1em 1.429em 1.143em; box-shadow: 0 1em 2.857em rgba(20, 10, 16, 0.35);\r\n  cursor: pointer; min-height: 10.571em; display: flex; flex-direction: column; gap: 0.429em;\r\n}\r\n.stage-namebar { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }\r\n.stage-speaker { font-size: 1.071em; font-weight: 700; color: var(--accent-deep); }\r\n.stage-speaker.narrator { color: var(--muted); }\r\n.stage-expr { font-size: 0.786em; background: var(--accent-soft); color: var(--accent-deep); padding: 1px 0.571em; border-radius: 0.429em; font-weight: 700; }\r\n.stage-sfx { font-size: 0.786em; color: var(--gold); }\r\n.stage-counter { margin-left: auto; font-size: 0.786em; color: var(--muted); }\r\n.stage-text { margin: 0.286em 0 0; font-size: 1.214em; line-height: 1.85; min-height: 4.571em; }\r\n.stage-caret { color: var(--accent); margin-left: 0.143em; animation: stage-blink .8s steps(2) infinite; }\r\n@keyframes stage-blink { 50% { opacity: 0; } }\r\n.stage-choice-panel {\r\n  position: relative; z-index: 2; margin: 0 auto 1.714em; width: min(48.571em, calc(100% - 2.857em));\r\n  display: flex; flex-direction: column; gap: 0.714em;\r\n}\r\n.stage-choice-prompt {\r\n  text-align: center; color: #fff; font-weight: 700; letter-spacing: 0.143em; font-size: 0.929em;\r\n  text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.55);\r\n}\r\n.stage-choice-list { display: flex; flex-direction: column; gap: 0.571em; }\r\n.stage-choice-btn {\r\n  display: flex; align-items: center; justify-content: space-between; gap: 0.857em; text-align: left;\r\n  font: inherit; font-weight: 700; font-size: 1em; padding: 0.857em 1.143em; border-radius: 0.857em; cursor: pointer;\r\n  background: rgba(255, 252, 253, 0.94); color: var(--ink); border: 0.143em solid transparent;\r\n  box-shadow: 0 0.429em 1.286em rgba(20, 10, 16, 0.28); transition: all .12s;\r\n}\r\n.stage-choice-btn:hover:not(.locked) { border-color: var(--accent); }\r\n.stage-choice-btn.selected { border-color: var(--accent); background: #fff; color: var(--accent-deep); transform: translateX(0.286em); }\r\n.stage-choice-btn.locked { opacity: .55; cursor: not-allowed; }\r\n.stage-choice-lock { font-size: 0.786em; font-weight: 600; color: var(--muted); }\r\n.stage-footer {\r\n  position: absolute; bottom: 0.429em; left: 0; right: 0; z-index: 3; text-align: center;\r\n  font-size: 0.786em; color: rgba(255, 255, 255, 0.78); pointer-events: none;\r\n}\r\n';
 var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
 var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
 var $author$project$Main$frameBackgroundUrl = function (model) {
-	var _v0 = model.l;
+	var _v0 = model.j;
 	if (_v0.$ === 1) {
 		var locationId = _v0.a;
 		return A2($author$project$Domain$ImageManifest$sceneUrl, model.x, locationId);
@@ -10750,7 +10858,7 @@ var $author$project$Contract$ViewModel$currentLocationOf = F2(
 		return A2(
 			$elm$core$Maybe$map,
 			function (location) {
-				return {da: location.d, bb: location.bb};
+				return {dc: location.d, bd: location.bd};
 			},
 			$elm$core$List$head(
 				A2(
@@ -10763,7 +10871,7 @@ var $author$project$Contract$ViewModel$currentLocationOf = F2(
 							},
 							A2($author$project$Domain$Engine$heroineAtLocation, state, location.d));
 					},
-					$elm$core$Dict$values(state.db))));
+					$elm$core$Dict$values(state.dd))));
 	});
 var $author$project$Contract$ViewModel$intelCategoryLabel = function (category) {
 	switch (category) {
@@ -10784,14 +10892,14 @@ var $author$project$Contract$ViewModel$toHeroineProfileVM = F2(
 					$elm$core$Maybe$map,
 					function (intel) {
 						return {
-							aF: $author$project$Contract$ViewModel$intelCategoryLabel(intel.aj),
+							aH: $author$project$Contract$ViewModel$intelCategoryLabel(intel.aj),
 							d: intel.d,
-							aX: intel.aX
+							aZ: intel.aZ
 						};
 					},
-					A2($elm$core$Dict$get, id, state.b$));
+					A2($elm$core$Dict$get, id, state.b1));
 			},
-			$elm$core$Set$toList(heroine.cD));
+			$elm$core$Set$toList(heroine.cF));
 		var statusIs = F2(
 			function (id, targetStatus) {
 				var _v0 = A2($elm$core$Dict$get, id, state.ac);
@@ -10805,15 +10913,15 @@ var $author$project$Contract$ViewModel$toHeroineProfileVM = F2(
 				}
 			});
 		return {
-			aZ: heroine.aZ,
-			bK: A2($author$project$Contract$ViewModel$currentLocationOf, state, heroine.d),
-			bS: A2(statusIs, heroine.c0, 2),
-			ao: heroine.d,
-			bZ: A2(statusIs, heroine.c6, 2),
-			bb: heroine.bb,
-			dt: heroine.dt,
-			cC: unlocked,
-			cE: A2($author$project$Domain$Engine$hasNegativeFlag, state, heroine.d)
+			a$: heroine.a$,
+			bM: A2($author$project$Contract$ViewModel$currentLocationOf, state, heroine.d),
+			bU: A2(statusIs, heroine.c2, 2),
+			ap: heroine.d,
+			b$: A2(statusIs, heroine.c8, 2),
+			bd: heroine.bd,
+			dv: heroine.dv,
+			cE: unlocked,
+			cG: A2($author$project$Domain$Engine$hasNegativeFlag, state, heroine.d)
 		};
 	});
 var $author$project$Contract$ViewModel$getEndingResult = function (state) {
@@ -10821,7 +10929,7 @@ var $author$project$Contract$ViewModel$getEndingResult = function (state) {
 		return A2(
 			$elm$core$Maybe$map,
 			$author$project$Contract$ViewModel$toHeroineProfileVM(state),
-			A2($elm$core$Dict$get, id, state.bX));
+			A2($elm$core$Dict$get, id, state.bZ));
 	};
 	return A2(
 		$elm$core$Maybe$map,
@@ -10861,7 +10969,7 @@ var $author$project$Contract$ViewModel$getEndingResult = function (state) {
 					return $author$project$Contract$ViewModel$SoloPlainVM;
 			}
 		},
-		state.cW);
+		state.cY);
 };
 var $author$project$Domain$Engine$slotLabel = function (slot) {
 	switch (slot) {
@@ -10886,21 +10994,21 @@ var $author$project$Domain$Engine$weatherLabel = function (weather) {
 	}
 };
 var $author$project$Contract$ViewModel$getHudState = function (state) {
-	var player = state.di;
+	var player = state.dk;
 	var clock = state.ak;
 	return {
-		am: clock.am,
-		a2: clock.a2,
-		a5: clock.a5,
-		ar: clock.ar,
-		as: player.as,
-		aP: player.aP,
-		av: clock.av,
-		cr: $author$project$Domain$Engine$slotLabel(clock.av),
+		an: clock.an,
+		a4: clock.a4,
+		a7: clock.a7,
+		as: clock.as,
+		at: player.at,
+		aR: player.aR,
+		ax: clock.ax,
+		ct: $author$project$Domain$Engine$slotLabel(clock.ax),
 		af: player.af,
 		ag: player.ag,
-		aB: clock.aB,
-		cG: $author$project$Domain$Engine$weatherLabel(clock.aB)
+		aD: clock.aD,
+		cI: $author$project$Domain$Engine$weatherLabel(clock.aD)
 	};
 };
 var $author$project$Contract$ViewModel$itemName = F2(
@@ -10908,25 +11016,25 @@ var $author$project$Contract$ViewModel$itemName = F2(
 		return A2(
 			$elm$core$Maybe$withDefault,
 			itemId,
-			A2($elm$core$Dict$get, itemId, state.b2));
+			A2($elm$core$Dict$get, itemId, state.b4));
 	});
 var $author$project$Contract$ViewModel$getLastEventSettlement = function (state) {
 	return A2(
 		$elm$core$Maybe$map,
 		function (s) {
 			return {
-				a0: A2(
+				a2: A2(
 					$elm$core$List$map,
 					$author$project$Contract$ViewModel$itemName(state),
-					s.a0),
+					s.a2),
 				ab: s.ab,
-				bi: s.bi,
-				R: s.R,
-				cB: s.cB,
-				br: s.br
+				bk: s.bk,
+				Q: s.Q,
+				cD: s.cD,
+				bt: s.bt
 			};
 		},
-		state.c9);
+		state.db);
 };
 var $elm$virtual_dom$VirtualDom$style = _VirtualDom_style;
 var $elm$html$Html$Attributes$style = $elm$virtual_dom$VirtualDom$style;
@@ -10934,7 +11042,7 @@ var $author$project$Contract$ViewModel$getHeroineProfiles = function (state) {
 	return A2(
 		$elm$core$List$map,
 		$author$project$Contract$ViewModel$toHeroineProfileVM(state),
-		$elm$core$Dict$values(state.bX));
+		$elm$core$Dict$values(state.bZ));
 };
 var $author$project$Contract$ViewModel$getInventory = function (state) {
 	return A2(
@@ -10948,11 +11056,11 @@ var $author$project$Contract$ViewModel$getInventory = function (state) {
 				var used = A2(
 					$elm$core$Maybe$withDefault,
 					0,
-					A2($elm$core$Dict$get, itemId, state.bM));
+					A2($elm$core$Dict$get, itemId, state.bO));
 				var name = A2(
 					$elm$core$Maybe$withDefault,
 					itemId,
-					A2($elm$core$Dict$get, itemId, state.b2));
+					A2($elm$core$Dict$get, itemId, state.b4));
 				var mItem = $elm$core$List$head(
 					A2(
 						$elm$core$List$filter,
@@ -10962,16 +11070,16 @@ var $author$project$Contract$ViewModel$getInventory = function (state) {
 						A2(
 							$elm$core$List$concatMap,
 							function (l) {
-								return l.au;
+								return l.aw;
 							},
-							$elm$core$Dict$values(state.db))));
+							$elm$core$Dict$values(state.dd))));
 				var isSupply = A2(
 					$elm$core$Maybe$withDefault,
 					false,
 					A2(
 						$elm$core$Maybe$map,
 						function (i) {
-							return !_Utils_eq(i.cs, $elm$core$Maybe$Nothing);
+							return !_Utils_eq(i.cu, $elm$core$Maybe$Nothing);
 						},
 						mItem));
 				var description = A2(
@@ -10980,7 +11088,7 @@ var $author$project$Contract$ViewModel$getInventory = function (state) {
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.j;
+							return $.l;
 						},
 						mItem));
 				var _v1 = _Utils_Tuple2(
@@ -10988,14 +11096,14 @@ var $author$project$Contract$ViewModel$getInventory = function (state) {
 					A2(
 						$elm$core$Maybe$andThen,
 						function ($) {
-							return $.cs;
+							return $.cu;
 						},
 						mItem));
 				if ((!_v1.a.$) && (!_v1.b.$)) {
 					var item = _v1.a.a;
 					var restore = _v1.b.a;
 					var limitOk = function () {
-						var _v2 = item.al;
+						var _v2 = item.am;
 						if (_v2.$ === 1) {
 							return true;
 						} else {
@@ -11003,34 +11111,34 @@ var $author$project$Contract$ViewModel$getInventory = function (state) {
 							return _Utils_cmp(used, limit) < 0;
 						}
 					}();
-					var reason = (!limitOk) ? $elm$core$Maybe$Just('今日已達上限') : ((_Utils_cmp(state.di.af, state.di.as) > -1) ? $elm$core$Maybe$Just('體力已滿') : $elm$core$Maybe$Nothing);
-					var canUse = limitOk && (_Utils_cmp(state.di.af, state.di.as) < 0);
+					var reason = (!limitOk) ? $elm$core$Maybe$Just('今日已達上限') : ((_Utils_cmp(state.dk.af, state.dk.at) > -1) ? $elm$core$Maybe$Just('體力已滿') : $elm$core$Maybe$Nothing);
+					var canUse = limitOk && (_Utils_cmp(state.dk.af, state.dk.at) < 0);
 					return $elm$core$Maybe$Just(
 						{
-							a_: canUse,
-							j: description + ('（使用回復 ' + ($elm$core$String$fromInt(restore) + ' 體力）')),
-							T: reason,
-							a6: isSupply,
+							a0: canUse,
+							l: description + ('（使用回復 ' + ($elm$core$String$fromInt(restore) + ' 體力）')),
+							S: reason,
+							a8: isSupply,
 							N: itemId,
-							bb: name,
-							bg: quantity
+							bd: name,
+							bi: quantity
 						});
 				} else {
 					return $elm$core$Maybe$Just(
-						{a_: false, j: description, T: $elm$core$Maybe$Nothing, a6: isSupply, N: itemId, bb: name, bg: quantity});
+						{a0: false, l: description, S: $elm$core$Maybe$Nothing, a8: isSupply, N: itemId, bd: name, bi: quantity});
 				}
 			}
 		},
-		$elm$core$Dict$toList(state.di.b0));
+		$elm$core$Dict$toList(state.dk.b2));
 };
 var $author$project$Contract$ViewModel$actionVM = F2(
 	function (state, action) {
 		var enoughStamina = _Utils_cmp(
-			state.di.af,
-			A2($elm$core$Basics$max, 0, -action.R)) > -1;
+			state.dk.af,
+			A2($elm$core$Basics$max, 0, -action.Q)) > -1;
 		var reason = enoughStamina ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
-			'體力不足，需要 ' + ($elm$core$String$fromInt(-action.R) + ' 點'));
-		return {bt: action.d, bD: enoughStamina, a1: action.a1, T: reason, ap: action.ap, ba: action.ba, R: action.R, bo: action.bo};
+			'體力不足，需要 ' + ($elm$core$String$fromInt(-action.Q) + ' 點'));
+		return {bv: action.d, bF: enoughStamina, a3: action.a3, S: reason, aq: action.aq, bc: action.bc, Q: action.Q, bq: action.bq};
 	});
 var $author$project$Contract$ViewModel$shopCategoryLabel = function (category) {
 	switch (category) {
@@ -11051,9 +11159,9 @@ var $author$project$Contract$ViewModel$shopItemVM = F2(
 		var used = A2(
 			$elm$core$Maybe$withDefault,
 			0,
-			A2($elm$core$Dict$get, item.N, state.bM));
+			A2($elm$core$Dict$get, item.N, state.bO));
 		var limitOk = function () {
-			var _v0 = item.al;
+			var _v0 = item.am;
 			if (_v0.$ === 1) {
 				return true;
 			} else {
@@ -11061,23 +11169,23 @@ var $author$project$Contract$ViewModel$shopItemVM = F2(
 				return _Utils_cmp(used, limit) < 0;
 			}
 		}();
-		var canBuy = _Utils_cmp(state.di.aP, item.aS) > -1;
+		var canBuy = _Utils_cmp(state.dk.aR, item.aU) > -1;
 		return {
-			bC: canBuy,
+			bE: canBuy,
 			aj: item.aj,
-			aF: $author$project$Contract$ViewModel$shopCategoryLabel(item.aj),
-			al: item.al,
-			bN: used,
-			j: item.j,
-			T: canBuy ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just('金錢不足'),
+			aH: $author$project$Contract$ViewModel$shopCategoryLabel(item.aj),
+			am: item.am,
+			bP: used,
+			l: item.l,
+			S: canBuy ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just('金錢不足'),
 			N: item.N,
-			bb: item.bb,
-			aS: item.aS
+			bd: item.bd,
+			aU: item.aU
 		};
 	});
 var $author$project$Contract$ViewModel$getShopItems = F2(
 	function (state, locationId) {
-		var _v0 = A2($elm$core$Dict$get, locationId, state.db);
+		var _v0 = A2($elm$core$Dict$get, locationId, state.dd);
 		if (_v0.$ === 1) {
 			return _List_Nil;
 		} else {
@@ -11085,11 +11193,11 @@ var $author$project$Contract$ViewModel$getShopItems = F2(
 			return A2(
 				$elm$core$List$map,
 				$author$project$Contract$ViewModel$shopItemVM(state),
-				location.au);
+				location.aw);
 		}
 	});
 var $author$project$Domain$Types$eventTypeOf = function (ev) {
-	return $author$project$Domain$Types$baseOf(ev).an;
+	return $author$project$Domain$Types$baseOf(ev).ao;
 };
 var $author$project$Domain$Engine$isTriggerableAt = F3(
 	function (state, locationId, ev) {
@@ -11100,24 +11208,24 @@ var $author$project$Domain$Engine$isTriggerableAt = F3(
 				var p = ev.a;
 				var tw = p.Z;
 				var minDayOk = function () {
-					var _v2 = tw.b4;
+					var _v2 = tw.b6;
 					if (_v2.$ === 1) {
 						return true;
 					} else {
 						var d = _v2.a;
-						return _Utils_cmp(state.ak.am, d) > -1;
+						return _Utils_cmp(state.ak.an, d) > -1;
 					}
 				}();
 				var maxDayOk = function () {
-					var _v1 = tw.ar;
+					var _v1 = tw.as;
 					if (_v1.$ === 1) {
 						return true;
 					} else {
 						var d = _v1.a;
-						return _Utils_cmp(state.ak.am, d) < 1;
+						return _Utils_cmp(state.ak.an, d) < 1;
 					}
 				}();
-				return _Utils_eq(p.da, locationId) && (A2($elm$core$List$member, state.ak.av, tw.aC) && (($elm$core$List$isEmpty(tw.aD) || A2($elm$core$List$member, state.ak.aB, tw.aD)) && (minDayOk && maxDayOk)));
+				return _Utils_eq(p.dc, locationId) && (A2($elm$core$List$member, state.ak.ax, tw.aE) && (($elm$core$List$isEmpty(tw.aF) || A2($elm$core$List$member, state.ak.aD, tw.aF)) && (minDayOk && maxDayOk)));
 			} else {
 				return true;
 			}
@@ -11130,17 +11238,17 @@ var $author$project$Contract$ViewModel$presentHeroineVM = F3(
 			function (ev) {
 				return {
 					A: $author$project$Domain$Types$eventIdOf(ev),
-					an: $author$project$Domain$Types$eventTypeOf(ev),
-					cn: A2(
+					ao: $author$project$Domain$Types$eventTypeOf(ev),
+					cp: A2(
 						$elm$core$List$map,
 						function (t) {
 							return {
 								A: $author$project$Domain$Types$eventIdOf(t),
-								bq: $author$project$Domain$Types$baseOf(t).bq
+								bs: $author$project$Domain$Types$baseOf(t).bs
 							};
 						},
 						A2($author$project$Domain$Engine$pendingRevokes, state, ev)),
-					bq: $author$project$Domain$Types$baseOf(ev).bq
+					bs: $author$project$Domain$Types$baseOf(ev).bs
 				};
 			},
 			A2(
@@ -11151,18 +11259,18 @@ var $author$project$Contract$ViewModel$presentHeroineVM = F3(
 						heroine.d) && A3($author$project$Domain$Engine$isTriggerableAt, state, locationId, ev);
 				},
 				$elm$core$Dict$values(state.ac)));
-		return {ao: heroine.d, bb: heroine.bb, cz: triggerable, dt: heroine.dt};
+		return {ap: heroine.d, bd: heroine.bd, cB: triggerable, dv: heroine.dv};
 	});
 var $author$project$Contract$ViewModel$getLocationDetail = F2(
 	function (state, locationId) {
-		var location = A2($elm$core$Dict$get, locationId, state.db);
+		var location = A2($elm$core$Dict$get, locationId, state.dd);
 		var name = A2(
 			$elm$core$Maybe$withDefault,
 			locationId,
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.bb;
+					return $.bd;
 				},
 				location));
 		var heroines = A2(
@@ -11178,15 +11286,15 @@ var $author$project$Contract$ViewModel$getLocationDetail = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.cN;
+						return $.cP;
 					},
 					location)));
 		return {
-			bu: actions,
-			da: locationId,
-			b3: name,
-			aR: heroines,
-			au: A2($author$project$Contract$ViewModel$getShopItems, state, locationId)
+			bw: actions,
+			dc: locationId,
+			b5: name,
+			aT: heroines,
+			aw: A2($author$project$Contract$ViewModel$getShopItems, state, locationId)
 		};
 	});
 var $author$project$Contract$ViewModel$getMapLocations = function (state) {
@@ -11210,19 +11318,19 @@ var $author$project$Contract$ViewModel$getMapLocations = function (state) {
 					},
 					$elm$core$Dict$values(state.ac)));
 			return {
-				bV: !$elm$core$List$isEmpty(location.au),
-				da: location.d,
-				bb: location.bb,
-				aR: A2(
+				bX: !$elm$core$List$isEmpty(location.aw),
+				dc: location.d,
+				bd: location.bd,
+				aT: A2(
 					$elm$core$List$map,
 					function (h) {
-						return {ao: h.d, bb: h.bb};
+						return {ap: h.d, bd: h.bd};
 					},
 					presentHeroines),
-				cy: count
+				cA: count
 			};
 		},
-		$elm$core$Dict$values(state.db));
+		$elm$core$Dict$values(state.dd));
 };
 var $author$project$Main$dedupe = function (list) {
 	return A3(
@@ -11239,29 +11347,29 @@ var $author$project$Main$dedupe = function (list) {
 };
 var $author$project$Contract$ViewModel$getFocusOverview = function (state) {
 	return {
-		a8: state.bT.a8,
-		bl: A2(
+		ba: state.bV.ba,
+		bn: A2(
 			$elm$core$List$map,
 			function (slot) {
 				return {
-					bE: !slot.aH,
-					aH: slot.aH,
-					ao: slot.ao,
-					aK: A2(
+					bG: !slot.aJ,
+					aJ: slot.aJ,
+					ap: slot.ap,
+					aM: A2(
 						$elm$core$Maybe$andThen,
 						function (id) {
 							return A2(
 								$elm$core$Maybe$map,
 								function ($) {
-									return $.bb;
+									return $.bd;
 								},
-								A2($elm$core$Dict$get, id, state.bX));
+								A2($elm$core$Dict$get, id, state.bZ));
 						},
-						slot.ao),
-					bk: slot.bk
+						slot.ap),
+					bm: slot.bm
 				};
 			},
-			state.bT.bl)
+			state.bV.bn)
 	};
 };
 var $author$project$Contract$ViewModel$describeStat = F2(
@@ -11270,24 +11378,24 @@ var $author$project$Contract$ViewModel$describeStat = F2(
 	});
 var $author$project$Contract$ViewModel$isWindowActiveNow = F2(
 	function (state, tw) {
-		var weatherOk = $elm$core$List$isEmpty(tw.aD) || A2($elm$core$List$member, state.ak.aB, tw.aD);
-		var slotOk = $elm$core$List$isEmpty(tw.aC) || A2($elm$core$List$member, state.ak.av, tw.aC);
+		var weatherOk = $elm$core$List$isEmpty(tw.aF) || A2($elm$core$List$member, state.ak.aD, tw.aF);
+		var slotOk = $elm$core$List$isEmpty(tw.aE) || A2($elm$core$List$member, state.ak.ax, tw.aE);
 		var dayOkMin = function () {
-			var _v1 = tw.b4;
+			var _v1 = tw.b6;
 			if (_v1.$ === 1) {
 				return true;
 			} else {
 				var d = _v1.a;
-				return _Utils_cmp(state.ak.am, d) > -1;
+				return _Utils_cmp(state.ak.an, d) > -1;
 			}
 		}();
 		var dayOkMax = function () {
-			var _v0 = tw.ar;
+			var _v0 = tw.as;
 			if (_v0.$ === 1) {
 				return true;
 			} else {
 				var d = _v0.a;
-				return _Utils_cmp(state.ak.am, d) < 1;
+				return _Utils_cmp(state.ak.an, d) < 1;
 			}
 		}();
 		return dayOkMin && (dayOkMax && (slotOk && weatherOk));
@@ -11297,25 +11405,25 @@ var $author$project$Contract$ViewModel$itemQuantity = F2(
 		return A2(
 			$elm$core$Maybe$withDefault,
 			0,
-			A2($elm$core$Dict$get, itemId, state.di.b0));
+			A2($elm$core$Dict$get, itemId, state.dk.b2));
 	});
 var $author$project$Contract$ViewModel$timeWindowHint = function (ev) {
 	if (ev.$ === 1) {
 		return $elm$core$Maybe$Nothing;
 	} else {
 		var p = ev.a;
-		var weatherPart = $elm$core$List$isEmpty(p.Z.aD) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
+		var weatherPart = $elm$core$List$isEmpty(p.Z.aF) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
 			A2(
 				$elm$core$String$join,
 				'／',
-				A2($elm$core$List$map, $author$project$Domain$Engine$weatherLabel, p.Z.aD)));
-		var slotPart = $elm$core$List$isEmpty(p.Z.aC) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
+				A2($elm$core$List$map, $author$project$Domain$Engine$weatherLabel, p.Z.aF)));
+		var slotPart = $elm$core$List$isEmpty(p.Z.aE) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
 			A2(
 				$elm$core$String$join,
 				'／',
-				A2($elm$core$List$map, $author$project$Domain$Engine$slotLabel, p.Z.aC)));
+				A2($elm$core$List$map, $author$project$Domain$Engine$slotLabel, p.Z.aE)));
 		var dayPart = function () {
-			var _v1 = _Utils_Tuple2(p.Z.b4, p.Z.ar);
+			var _v1 = _Utils_Tuple2(p.Z.b6, p.Z.as);
 			if (_v1.a.$ === 1) {
 				if (_v1.b.$ === 1) {
 					var _v2 = _v1.a;
@@ -11363,7 +11471,7 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 					return _List_fromArray(
 						[
 							{
-							j: '時間窗口：' + hint,
+							l: '時間窗口：' + hint,
 							M: A2($author$project$Contract$ViewModel$isWindowActiveNow, state, p.Z)
 						}
 						]);
@@ -11381,29 +11489,29 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 				var current = _v2.c;
 				return (required > 0) ? $elm$core$Maybe$Just(
 					{
-						j: A2($author$project$Contract$ViewModel$describeStat, label, required),
+						l: A2($author$project$Contract$ViewModel$describeStat, label, required),
 						M: _Utils_cmp(current, required) > -1
 					}) : $elm$core$Maybe$Nothing;
 			},
 			_List_fromArray(
 				[
-					_Utils_Tuple3('知性', pre.bh.a4, state.di.ag.a4),
-					_Utils_Tuple3('體格', pre.bh.be, state.di.ag.be),
-					_Utils_Tuple3('魅力', pre.bh.a$, state.di.ag.a$)
+					_Utils_Tuple3('知性', pre.bj.a6, state.dk.ag.a6),
+					_Utils_Tuple3('體格', pre.bj.bg, state.dk.ag.bg),
+					_Utils_Tuple3('魅力', pre.bj.a1, state.dk.ag.a1)
 				]));
 		var itemConds = A2(
 			$elm$core$List$map,
 			function (id) {
 				return {
-					j: '持有道具：' + A2($author$project$Contract$ViewModel$itemName, state, id),
+					l: '持有道具：' + A2($author$project$Contract$ViewModel$itemName, state, id),
 					M: A2($author$project$Contract$ViewModel$itemQuantity, state, id) > 0
 				};
 			},
-			pre.dk);
+			pre.dm);
 		var heroine = A2(
 			$elm$core$Dict$get,
 			$author$project$Domain$Types$heroineIdOf(ev),
-			state.bX);
+			state.bZ);
 		var intelConds = A2(
 			$elm$core$List$map,
 			function (id) {
@@ -11412,32 +11520,32 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 						return false;
 					} else {
 						var h = heroine.a;
-						return A2($elm$core$Set$member, id, h.cD);
+						return A2($elm$core$Set$member, id, h.cF);
 					}
 				}();
-				var intel = A2($elm$core$Dict$get, id, state.b$);
+				var intel = A2($elm$core$Dict$get, id, state.b1);
 				var summary = A2(
 					$elm$core$Maybe$withDefault,
 					id,
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.aX;
+							return $.aZ;
 						},
 						intel));
-				return {j: '情報：' + summary, M: owned};
+				return {l: '情報：' + summary, M: owned};
 			},
-			pre.dj);
+			pre.dl);
 		var trustCond = function () {
-			var _v0 = _Utils_Tuple2(heroine, pre.dc);
+			var _v0 = _Utils_Tuple2(heroine, pre.de);
 			if ((!_v0.a.$) && (!_v0.b.$)) {
 				var h = _v0.a.a;
 				var minTrust = _v0.b.a;
 				return _List_fromArray(
 					[
 						{
-						j: '信任度 >= ' + $elm$core$String$fromInt(minTrust),
-						M: _Utils_cmp(h.dt, minTrust) > -1
+						l: '信任度 >= ' + $elm$core$String$fromInt(minTrust),
+						M: _Utils_cmp(h.dv, minTrust) > -1
 					}
 					]);
 			} else {
@@ -11448,11 +11556,11 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 			$elm$core$List$map,
 			function (flag) {
 				return {
-					j: '劇情旗標：' + flag,
-					M: A2($elm$core$Set$member, flag, state.di.c1)
+					l: '劇情旗標：' + flag,
+					M: A2($elm$core$Set$member, flag, state.dk.c3)
 				};
 			},
-			pre.cl);
+			pre.cn);
 		var eventConds = A2(
 			$elm$core$List$map,
 			function (id) {
@@ -11466,7 +11574,7 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 							$elm$core$Basics$composeR,
 							$author$project$Domain$Types$baseOf,
 							function ($) {
-								return $.bq;
+								return $.bs;
 							}),
 						target));
 				var done = A2(
@@ -11478,9 +11586,9 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 							return $author$project$Domain$Types$statusOf(e) === 2;
 						},
 						target));
-				return {j: '完成事件：' + title, M: done};
+				return {l: '完成事件：' + title, M: done};
 			},
-			pre.cY);
+			pre.c_);
 		return _Utils_ap(
 			trustCond,
 			_Utils_ap(
@@ -11495,14 +11603,14 @@ var $author$project$Contract$ViewModel$conditionsForEvent = F2(
 	});
 var $author$project$Contract$ViewModel$getHeroineFocusList = F2(
 	function (state, heroineId) {
-		var heroine = A2($elm$core$Dict$get, heroineId, state.bX);
+		var heroine = A2($elm$core$Dict$get, heroineId, state.bZ);
 		var name = A2(
 			$elm$core$Maybe$withDefault,
 			heroineId,
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.bb;
+					return $.bd;
 				},
 				heroine));
 		var trust = A2(
@@ -11511,7 +11619,7 @@ var $author$project$Contract$ViewModel$getHeroineFocusList = F2(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.dt;
+					return $.dv;
 				},
 				heroine));
 		var hasNeg = A2($author$project$Domain$Engine$hasNegativeFlag, state, heroineId);
@@ -11520,19 +11628,19 @@ var $author$project$Contract$ViewModel$getHeroineFocusList = F2(
 			function (ev) {
 				var base = $author$project$Domain$Types$baseOf(ev);
 				return {
-					bI: A2($author$project$Contract$ViewModel$conditionsForEvent, state, ev),
-					bO: (!base.aW) ? base.c5 : base.bq,
+					bK: A2($author$project$Contract$ViewModel$conditionsForEvent, state, ev),
+					bQ: (!base.aY) ? base.c7 : base.bs,
 					A: base.d,
-					an: base.an,
-					aW: base.aW,
-					cx: $author$project$Contract$ViewModel$timeWindowHint(ev)
+					ao: base.ao,
+					aY: base.aY,
+					cz: $author$project$Contract$ViewModel$timeWindowHint(ev)
 				};
 			},
 			A2(
 				$elm$core$List$filter,
 				function (ev) {
 					var base = $author$project$Domain$Types$baseOf(ev);
-					return !(base.c4 && (!hasNeg));
+					return !(base.c6 && (!hasNeg));
 				},
 				A2(
 					$elm$core$List$filter,
@@ -11541,7 +11649,7 @@ var $author$project$Contract$ViewModel$getHeroineFocusList = F2(
 						$author$project$Domain$Types$heroineIdOf,
 						$elm$core$Basics$eq(heroineId)),
 					$elm$core$Dict$values(state.ac))));
-		return {ao: heroineId, aK: name, cd: potential, dt: trust};
+		return {ap: heroineId, aM: name, cf: potential, dv: trust};
 	});
 var $elm$html$Html$span = _VirtualDom_node('span');
 var $author$project$Main$SwitchFocus = F2(
@@ -11549,7 +11657,6 @@ var $author$project$Main$SwitchFocus = F2(
 		return {$: 8, a: a, b: b};
 	});
 var $elm$html$Html$button = _VirtualDom_node('button');
-var $elm$json$Json$Encode$bool = _Json_wrap;
 var $elm$html$Html$Attributes$boolProperty = F2(
 	function (key, bool) {
 		return A2(
@@ -11603,10 +11710,10 @@ var $author$project$Main$viewFocusSlot = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									'欄位 ' + $elm$core$String$fromInt(slot.bk + 1))
+									'欄位 ' + $elm$core$String$fromInt(slot.bm + 1))
 								])),
 							function () {
-							var _v0 = slot.aK;
+							var _v0 = slot.aM;
 							if (!_v0.$) {
 								var name = _v0.a;
 								return A2(
@@ -11637,15 +11744,15 @@ var $author$project$Main$viewFocusSlot = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$Attributes$class(
-									'badge ' + (slot.bE ? 'badge-ready' : 'badge-cool'))
+									'badge ' + (slot.bG ? 'badge-ready' : 'badge-cool'))
 								]),
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									slot.bE ? '可切換' : ('冷卻 ' + ($elm$core$String$fromInt(slot.aH) + ' 格')))
+									slot.bG ? '可切換' : ('冷卻 ' + ($elm$core$String$fromInt(slot.aJ) + ' 格')))
 								]))
 						])),
-					slot.bE ? A2(
+					slot.bG ? A2(
 					$elm$html$Html$div,
 					_List_fromArray(
 						[
@@ -11661,14 +11768,14 @@ var $author$project$Main$viewFocusSlot = F2(
 										$elm$html$Html$Attributes$class('btn btn-outline btn-xs'),
 										$elm$html$Html$Attributes$disabled(
 										_Utils_eq(
-											$elm$core$Maybe$Just(p.ao),
-											slot.ao)),
+											$elm$core$Maybe$Just(p.ap),
+											slot.ap)),
 										$elm$html$Html$Events$onClick(
-										A2($author$project$Main$SwitchFocus, slot.bk, p.ao))
+										A2($author$project$Main$SwitchFocus, slot.bm, p.ap))
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text('切換 → ' + p.bb)
+										$elm$html$Html$text('切換 → ' + p.bd)
 									]));
 						},
 						profiles)) : $elm$html$Html$text('')
@@ -11751,35 +11858,35 @@ var $author$project$Main$viewPotentialEvent = function (ev) {
 						_List_fromArray(
 							[
 								$elm$html$Html$Attributes$class(
-								'badge ' + $author$project$Main$badgeForType(ev.an))
+								'badge ' + $author$project$Main$badgeForType(ev.ao))
 							]),
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$Contract$ViewModel$eventTypeLabel(ev.an))
+								$author$project$Contract$ViewModel$eventTypeLabel(ev.ao))
 							])),
 						A2(
 						$elm$html$Html$strong,
 						_List_Nil,
 						_List_fromArray(
 							[
-								$elm$html$Html$text(ev.bO)
+								$elm$html$Html$text(ev.bQ)
 							])),
 						A2(
 						$elm$html$Html$span,
 						_List_fromArray(
 							[
 								$elm$html$Html$Attributes$class(
-								'status-tag status-' + $author$project$Main$statusClass(ev.aW))
+								'status-tag status-' + $author$project$Main$statusClass(ev.aY))
 							]),
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$Contract$ViewModel$eventStatusLabel(ev.aW))
+								$author$project$Contract$ViewModel$eventStatusLabel(ev.aY))
 							]))
 					])),
 				function () {
-				var _v0 = ev.cx;
+				var _v0 = ev.cz;
 				if (!_v0.$) {
 					var hint = _v0.a;
 					return A2(
@@ -11796,7 +11903,7 @@ var $author$project$Main$viewPotentialEvent = function (ev) {
 					return $elm$html$Html$text('');
 				}
 			}(),
-				$elm$core$List$isEmpty(ev.bI) ? $elm$html$Html$text('') : A2(
+				$elm$core$List$isEmpty(ev.bK) ? $elm$html$Html$text('') : A2(
 				$elm$html$Html$ul,
 				_List_fromArray(
 					[
@@ -11821,10 +11928,10 @@ var $author$project$Main$viewPotentialEvent = function (ev) {
 									$elm$html$Html$text(
 									_Utils_ap(
 										c.M ? '✓ ' : '○ ',
-										c.j))
+										c.l))
 								]));
 					},
-					ev.bI))
+					ev.bK))
 			]));
 };
 var $author$project$Main$viewHeroineFocus = function (detail) {
@@ -11849,7 +11956,7 @@ var $author$project$Main$viewHeroineFocus = function (detail) {
 						_List_Nil,
 						_List_fromArray(
 							[
-								$elm$html$Html$text(detail.aK + '・潛在事件')
+								$elm$html$Html$text(detail.aM + '・潛在事件')
 							])),
 						A2(
 						$elm$html$Html$span,
@@ -11860,7 +11967,7 @@ var $author$project$Main$viewHeroineFocus = function (detail) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								'信任 ' + $elm$core$String$fromInt(detail.dt))
+								'信任 ' + $elm$core$String$fromInt(detail.dv))
 							]))
 					])),
 				A2(
@@ -11869,7 +11976,7 @@ var $author$project$Main$viewHeroineFocus = function (detail) {
 					[
 						$elm$html$Html$Attributes$class('stack-sm')
 					]),
-				A2($elm$core$List$map, $author$project$Main$viewPotentialEvent, detail.cd))
+				A2($elm$core$List$map, $author$project$Main$viewPotentialEvent, detail.cf))
 			]));
 };
 var $author$project$Main$viewFocus = function (state) {
@@ -11879,9 +11986,9 @@ var $author$project$Main$viewFocus = function (state) {
 		A2(
 			$elm$core$List$filterMap,
 			function ($) {
-				return $.ao;
+				return $.ap;
 			},
-			overview.bl));
+			overview.bn));
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -11935,7 +12042,7 @@ var $author$project$Main$viewFocus = function (state) {
 							function (slot) {
 								return A2($author$project$Main$viewFocusSlot, slot, profiles);
 							},
-							overview.bl)),
+							overview.bn)),
 						A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -11980,7 +12087,7 @@ var $author$project$Main$viewInventoryItem = function (item) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(item.bb),
+								$elm$html$Html$text(item.bd),
 								A2(
 								$elm$html$Html$span,
 								_List_fromArray(
@@ -11990,7 +12097,7 @@ var $author$project$Main$viewInventoryItem = function (item) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'×' + $elm$core$String$fromInt(item.bg))
+										'×' + $elm$core$String$fromInt(item.bi))
 									]))
 							])),
 						A2(
@@ -12001,10 +12108,10 @@ var $author$project$Main$viewInventoryItem = function (item) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(item.j)
+								$elm$html$Html$text(item.l)
 							])),
 						function () {
-						var _v0 = item.T;
+						var _v0 = item.S;
 						if (!_v0.$) {
 							var reason = _v0.a;
 							return A2(
@@ -12022,12 +12129,12 @@ var $author$project$Main$viewInventoryItem = function (item) {
 						}
 					}()
 					])),
-				item.a6 ? A2(
+				item.a8 ? A2(
 				$elm$html$Html$button,
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$class('btn btn-outline btn-sm'),
-						$elm$html$Html$Attributes$disabled(!item.a_),
+						$elm$html$Html$Attributes$disabled(!item.a0),
 						$elm$html$Html$Events$onClick(
 						$author$project$Main$UseSupplyItem(item.N))
 					]),
@@ -12127,9 +12234,9 @@ var $author$project$Main$statSummary = function (stats) {
 		},
 		_List_fromArray(
 			[
-				_Utils_Tuple2('知性', stats.a4),
-				_Utils_Tuple2('體格', stats.be),
-				_Utils_Tuple2('魅力', stats.a$)
+				_Utils_Tuple2('知性', stats.a6),
+				_Utils_Tuple2('體格', stats.bg),
+				_Utils_Tuple2('魅力', stats.a1)
 			]));
 	return $elm$core$List$isEmpty(parts) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
 		A2($elm$core$String$join, '・', parts));
@@ -12144,11 +12251,11 @@ var $author$project$Main$viewAction = F2(
 				$elm$core$Basics$identity,
 				_List_fromArray(
 					[
-						(!(!action.R)) ? $elm$core$Maybe$Just(
-						'體力 ' + $author$project$Main$signed(action.R)) : $elm$core$Maybe$Nothing,
-						(!(!action.ba)) ? $elm$core$Maybe$Just(
-						'金錢 +' + $elm$core$String$fromInt(action.ba)) : $elm$core$Maybe$Nothing,
-						$author$project$Main$statSummary(action.bo)
+						(!(!action.Q)) ? $elm$core$Maybe$Just(
+						'體力 ' + $author$project$Main$signed(action.Q)) : $elm$core$Maybe$Nothing,
+						(!(!action.bc)) ? $elm$core$Maybe$Just(
+						'金錢 +' + $elm$core$String$fromInt(action.bc)) : $elm$core$Maybe$Nothing,
+						$author$project$Main$statSummary(action.bq)
 					])));
 		return A2(
 			$elm$html$Html$div,
@@ -12174,7 +12281,7 @@ var $author$project$Main$viewAction = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(action.ap)
+									$elm$html$Html$text(action.aq)
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -12187,7 +12294,7 @@ var $author$project$Main$viewAction = F2(
 									$elm$html$Html$text(effects)
 								])),
 							function () {
-							var _v0 = action.T;
+							var _v0 = action.S;
 							if (!_v0.$) {
 								var reason = _v0.a;
 								return A2(
@@ -12210,9 +12317,9 @@ var $author$project$Main$viewAction = F2(
 					_List_fromArray(
 						[
 							$elm$html$Html$Attributes$class('btn btn-primary btn-sm'),
-							$elm$html$Html$Attributes$disabled(!action.bD),
+							$elm$html$Html$Attributes$disabled(!action.bF),
 							$elm$html$Html$Events$onClick(
-							A2($author$project$Main$ExecuteAction, locationId, action.bt))
+							A2($author$project$Main$ExecuteAction, locationId, action.bv))
 						]),
 					_List_fromArray(
 						[
@@ -12230,7 +12337,7 @@ var $elm$html$Html$Attributes$src = function (url) {
 };
 var $author$project$Main$viewDetailStand = F2(
 	function (images, heroine) {
-		var _v0 = A2($author$project$Domain$ImageManifest$standUrl, images, heroine.ao);
+		var _v0 = A2($author$project$Domain$ImageManifest$standUrl, images, heroine.ap);
 		if (!_v0.$) {
 			var url = _v0.a;
 			return A2(
@@ -12239,7 +12346,7 @@ var $author$project$Main$viewDetailStand = F2(
 					[
 						$elm$html$Html$Attributes$class('detail-hero-stand'),
 						$elm$html$Html$Attributes$src(url),
-						$elm$html$Html$Attributes$alt(heroine.bb)
+						$elm$html$Html$Attributes$alt(heroine.bd)
 					]),
 				_List_Nil);
 		} else {
@@ -12272,22 +12379,22 @@ var $author$project$Main$viewTriggerableEvent = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$Attributes$class(
-									'badge ' + $author$project$Main$badgeForType(ev.an))
+									'badge ' + $author$project$Main$badgeForType(ev.ao))
 								]),
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									$author$project$Contract$ViewModel$eventTypeLabel(ev.an))
+									$author$project$Contract$ViewModel$eventTypeLabel(ev.ao))
 								])),
 							A2(
 							$elm$html$Html$strong,
 							_List_Nil,
 							_List_fromArray(
 								[
-									$elm$html$Html$text(ev.bq)
+									$elm$html$Html$text(ev.bs)
 								]))
 						])),
-					$elm$core$List$isEmpty(ev.cn) ? $elm$html$Html$text('') : A2(
+					$elm$core$List$isEmpty(ev.cp) ? $elm$html$Html$text('') : A2(
 					$elm$html$Html$div,
 					_List_fromArray(
 						[
@@ -12302,9 +12409,9 @@ var $author$project$Main$viewTriggerableEvent = F2(
 								A2(
 									$elm$core$List$map,
 									function ($) {
-										return $.bq;
+										return $.bs;
 									},
-									ev.cn)))
+									ev.cp)))
 						])),
 					A2(
 					$elm$html$Html$button,
@@ -12342,7 +12449,7 @@ var $author$project$Main$viewPresentHeroine = function (present) {
 						_List_Nil,
 						_List_fromArray(
 							[
-								$elm$html$Html$text(present.bb)
+								$elm$html$Html$text(present.bd)
 							])),
 						A2(
 						$elm$html$Html$span,
@@ -12353,10 +12460,10 @@ var $author$project$Main$viewPresentHeroine = function (present) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								'信任 ' + $elm$core$String$fromInt(present.dt))
+								'信任 ' + $elm$core$String$fromInt(present.dv))
 							]))
 					])),
-				$elm$core$List$isEmpty(present.cz) ? A2(
+				$elm$core$List$isEmpty(present.cB) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
@@ -12373,8 +12480,8 @@ var $author$project$Main$viewPresentHeroine = function (present) {
 					]),
 				A2(
 					$elm$core$List$map,
-					$author$project$Main$viewTriggerableEvent(present.ao),
-					present.cz))
+					$author$project$Main$viewTriggerableEvent(present.ap),
+					present.cB))
 			]));
 };
 var $author$project$Main$BuyItem = F2(
@@ -12406,7 +12513,7 @@ var $author$project$Main$viewShopItem = function (item) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(item.bb),
+								$elm$html$Html$text(item.bd),
 								A2(
 								$elm$html$Html$span,
 								_List_fromArray(
@@ -12416,7 +12523,7 @@ var $author$project$Main$viewShopItem = function (item) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'¥' + $elm$core$String$fromInt(item.aS))
+										'¥' + $elm$core$String$fromInt(item.aU))
 									]))
 							])),
 						A2(
@@ -12427,10 +12534,10 @@ var $author$project$Main$viewShopItem = function (item) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(item.j)
+								$elm$html$Html$text(item.l)
 							])),
 						function () {
-						var _v0 = item.al;
+						var _v0 = item.am;
 						if (!_v0.$) {
 							var limit = _v0.a;
 							return A2(
@@ -12442,14 +12549,14 @@ var $author$project$Main$viewShopItem = function (item) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'今日已用 ' + ($elm$core$String$fromInt(item.bN) + (' / ' + $elm$core$String$fromInt(limit))))
+										'今日已用 ' + ($elm$core$String$fromInt(item.bP) + (' / ' + $elm$core$String$fromInt(limit))))
 									]));
 						} else {
 							return $elm$html$Html$text('');
 						}
 					}(),
 						function () {
-						var _v1 = item.T;
+						var _v1 = item.S;
 						if (!_v1.$) {
 							var reason = _v1.a;
 							return A2(
@@ -12472,7 +12579,7 @@ var $author$project$Main$viewShopItem = function (item) {
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$class('btn btn-outline btn-sm'),
-						$elm$html$Html$Attributes$disabled(!item.bC),
+						$elm$html$Html$Attributes$disabled(!item.bE),
 						$elm$html$Html$Events$onClick(
 						A2($author$project$Main$BuyItem, item.N, 1))
 					]),
@@ -12501,7 +12608,7 @@ var $author$project$Main$viewLocationDetail = F2(
 					A2(
 						$elm$core$List$map,
 						$author$project$Main$viewDetailStand(images),
-						detail.aR)),
+						detail.aT)),
 					A2(
 					$elm$html$Html$div,
 					_List_fromArray(
@@ -12542,7 +12649,7 @@ var $author$project$Main$viewLocationDetail = F2(
 											_List_Nil,
 											_List_fromArray(
 												[
-													$elm$html$Html$text(detail.b3)
+													$elm$html$Html$text(detail.b5)
 												]))
 										]))
 								])),
@@ -12572,9 +12679,9 @@ var $author$project$Main$viewLocationDetail = F2(
 										]),
 									A2(
 										$elm$core$List$map,
-										$author$project$Main$viewAction(detail.da),
-										detail.bu)),
-									$elm$core$List$isEmpty(detail.au) ? $elm$html$Html$text('') : A2(
+										$author$project$Main$viewAction(detail.dc),
+										detail.bw)),
+									$elm$core$List$isEmpty(detail.aw) ? $elm$html$Html$text('') : A2(
 									$elm$html$Html$div,
 									_List_Nil,
 									_List_fromArray(
@@ -12595,7 +12702,7 @@ var $author$project$Main$viewLocationDetail = F2(
 												[
 													$elm$html$Html$Attributes$class('stack')
 												]),
-											A2($elm$core$List$map, $author$project$Main$viewShopItem, detail.au))
+											A2($elm$core$List$map, $author$project$Main$viewShopItem, detail.aw))
 										]))
 								]))
 						])),
@@ -12631,7 +12738,7 @@ var $author$project$Main$viewLocationDetail = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$core$List$isEmpty(detail.aR) ? A2(
+									$elm$core$List$isEmpty(detail.aT) ? A2(
 									$elm$html$Html$div,
 									_List_fromArray(
 										[
@@ -12646,7 +12753,7 @@ var $author$project$Main$viewLocationDetail = F2(
 										[
 											$elm$html$Html$Attributes$class('stack')
 										]),
-									A2($elm$core$List$map, $author$project$Main$viewPresentHeroine, detail.aR))
+									A2($elm$core$List$map, $author$project$Main$viewPresentHeroine, detail.aT))
 								]))
 						]))
 				]));
@@ -12659,13 +12766,13 @@ var $author$project$Domain$ImageManifest$avatarUrl = F2(
 		return A2(
 			$elm$core$Maybe$map,
 			$author$project$Domain$ImageManifest$assetUrl,
-			A2($elm$core$Dict$get, heroineId, manifest.aE));
+			A2($elm$core$Dict$get, heroineId, manifest.aG));
 	});
 var $elm$html$Html$Attributes$title = $elm$html$Html$Attributes$stringProperty('title');
 var $author$project$Main$viewHeroineBadge = F2(
 	function (images, badge) {
 		var avatarStyle = function () {
-			var _v0 = A2($author$project$Domain$ImageManifest$avatarUrl, images, badge.ao);
+			var _v0 = A2($author$project$Domain$ImageManifest$avatarUrl, images, badge.ap);
 			if (!_v0.$) {
 				var url = _v0.a;
 				return _List_fromArray(
@@ -12681,7 +12788,7 @@ var $author$project$Main$viewHeroineBadge = F2(
 			_List_fromArray(
 				[
 					$elm$html$Html$Attributes$class('heroine-badge'),
-					$elm$html$Html$Attributes$title(badge.bb)
+					$elm$html$Html$Attributes$title(badge.bd)
 				]),
 			_List_fromArray(
 				[
@@ -12700,14 +12807,14 @@ var $author$project$Main$viewHeroineBadge = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(badge.bb)
+							$elm$html$Html$text(badge.bd)
 						]))
 				]));
 	});
 var $author$project$Main$viewLocationCard = F2(
 	function (images, loc) {
 		var coverStyle = function () {
-			var _v0 = A2($author$project$Domain$ImageManifest$sceneUrl, images, loc.da);
+			var _v0 = A2($author$project$Domain$ImageManifest$sceneUrl, images, loc.dc);
 			if (!_v0.$) {
 				var url = _v0.a;
 				return _List_fromArray(
@@ -12750,9 +12857,9 @@ var $author$project$Main$viewLocationCard = F2(
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(loc.bb)
+											$elm$html$Html$text(loc.bd)
 										])),
-									(loc.cy > 0) ? A2(
+									(loc.cA > 0) ? A2(
 									$elm$html$Html$span,
 									_List_fromArray(
 										[
@@ -12761,7 +12868,7 @@ var $author$project$Main$viewLocationCard = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											'事件 ×' + $elm$core$String$fromInt(loc.cy))
+											'事件 ×' + $elm$core$String$fromInt(loc.cA))
 										])) : $elm$html$Html$text('')
 								]))
 						])),
@@ -12773,7 +12880,7 @@ var $author$project$Main$viewLocationCard = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$core$List$isEmpty(loc.aR) ? A2(
+							$elm$core$List$isEmpty(loc.aT) ? A2(
 							$elm$html$Html$div,
 							_List_fromArray(
 								[
@@ -12800,7 +12907,7 @@ var $author$project$Main$viewLocationCard = F2(
 							A2(
 								$elm$core$List$map,
 								$author$project$Main$viewHeroineBadge(images),
-								loc.aR)),
+								loc.aT)),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -12809,7 +12916,7 @@ var $author$project$Main$viewLocationCard = F2(
 								]),
 							_List_fromArray(
 								[
-									loc.bV ? A2(
+									loc.bX ? A2(
 									$elm$html$Html$span,
 									_List_fromArray(
 										[
@@ -12825,7 +12932,7 @@ var $author$project$Main$viewLocationCard = F2(
 										[
 											$elm$html$Html$Attributes$class('btn btn-primary btn-sm'),
 											$elm$html$Html$Events$onClick(
-											$author$project$Main$OpenLocation(loc.da))
+											$author$project$Main$OpenLocation(loc.dc))
 										]),
 									_List_fromArray(
 										[
@@ -12896,7 +13003,7 @@ var $elm$html$Html$h4 = _VirtualDom_node('h4');
 var $author$project$Main$viewProfile = F2(
 	function (images, profile) {
 		var standStyle = function () {
-			var _v3 = A2($author$project$Domain$ImageManifest$standUrl, images, profile.ao);
+			var _v3 = A2($author$project$Domain$ImageManifest$standUrl, images, profile.ap);
 			if (!_v3.$) {
 				var url = _v3.a;
 				return _List_fromArray(
@@ -12910,9 +13017,9 @@ var $author$project$Main$viewProfile = F2(
 		var locationBgUrl = A2(
 			$elm$core$Maybe$andThen,
 			function (loc) {
-				return A2($author$project$Domain$ImageManifest$sceneUrl, images, loc.da);
+				return A2($author$project$Domain$ImageManifest$sceneUrl, images, loc.dc);
 			},
-			profile.bK);
+			profile.bM);
 		var visualStyle = function () {
 			if (!locationBgUrl.$) {
 				var url = locationBgUrl.a;
@@ -12927,7 +13034,7 @@ var $author$project$Main$viewProfile = F2(
 			}
 		}();
 		var avatarStyle = function () {
-			var _v1 = A2($author$project$Domain$ImageManifest$avatarUrl, images, profile.ao);
+			var _v1 = A2($author$project$Domain$ImageManifest$avatarUrl, images, profile.ap);
 			if (!_v1.$) {
 				var url = _v1.a;
 				return _List_fromArray(
@@ -12971,7 +13078,7 @@ var $author$project$Main$viewProfile = F2(
 								_List_Nil)
 							]),
 						function () {
-							var _v0 = profile.bK;
+							var _v0 = profile.bM;
 							if (!_v0.$) {
 								var loc = _v0.a;
 								return _List_fromArray(
@@ -12984,7 +13091,7 @@ var $author$project$Main$viewProfile = F2(
 											]),
 										_List_fromArray(
 											[
-												$elm$html$Html$text(loc.bb)
+												$elm$html$Html$text(loc.bd)
 											]))
 									]);
 							} else {
@@ -13027,7 +13134,7 @@ var $author$project$Main$viewProfile = F2(
 											_List_Nil,
 											_List_fromArray(
 												[
-													$elm$html$Html$text(profile.bb)
+													$elm$html$Html$text(profile.bd)
 												])),
 											A2(
 											$elm$html$Html$span,
@@ -13038,7 +13145,7 @@ var $author$project$Main$viewProfile = F2(
 											_List_fromArray(
 												[
 													$elm$html$Html$text(
-													'信任 ' + $elm$core$String$fromInt(profile.dt))
+													'信任 ' + $elm$core$String$fromInt(profile.dv))
 												]))
 										]))
 								])),
@@ -13050,7 +13157,7 @@ var $author$project$Main$viewProfile = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(profile.aZ)
+									$elm$html$Html$text(profile.a$)
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -13065,7 +13172,7 @@ var $author$project$Main$viewProfile = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$Attributes$class(
-											'badge ' + (profile.bZ ? 'badge-ready' : 'badge-muted'))
+											'badge ' + (profile.b$ ? 'badge-ready' : 'badge-muted'))
 										]),
 									_List_fromArray(
 										[
@@ -13076,13 +13183,13 @@ var $author$project$Main$viewProfile = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$Attributes$class(
-											'badge ' + (profile.bS ? 'badge-ready' : 'badge-muted'))
+											'badge ' + (profile.bU ? 'badge-ready' : 'badge-muted'))
 										]),
 									_List_fromArray(
 										[
 											$elm$html$Html$text('最終關係')
 										])),
-									profile.cE ? A2(
+									profile.cG ? A2(
 									$elm$html$Html$span,
 									_List_fromArray(
 										[
@@ -13103,9 +13210,9 @@ var $author$project$Main$viewProfile = F2(
 								[
 									$elm$html$Html$text(
 									'已取得情報（' + ($elm$core$String$fromInt(
-										$elm$core$List$length(profile.cC)) + '）'))
+										$elm$core$List$length(profile.cE)) + '）'))
 								])),
-							$elm$core$List$isEmpty(profile.cC) ? A2(
+							$elm$core$List$isEmpty(profile.cE) ? A2(
 							$elm$html$Html$div,
 							_List_fromArray(
 								[
@@ -13136,12 +13243,12 @@ var $author$project$Main$viewProfile = F2(
 													]),
 												_List_fromArray(
 													[
-														$elm$html$Html$text(intel.aF + '：')
+														$elm$html$Html$text(intel.aH + '：')
 													])),
-												$elm$html$Html$text(intel.aX)
+												$elm$html$Html$text(intel.aZ)
 											]));
 								},
-								profile.cC))
+								profile.cE))
 						]))
 				]));
 	});
@@ -13275,7 +13382,7 @@ var $author$project$Main$viewStageResult = function (maybeResult) {
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text('事件 ' + result.dn)
+									$elm$html$Html$text('事件 ' + result.dp)
 								]))
 						])),
 					A2(
@@ -13286,9 +13393,9 @@ var $author$project$Main$viewStageResult = function (maybeResult) {
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text('劇本：' + result.dp)
+							$elm$html$Html$text('劇本：' + result.dr)
 						])),
-					$elm$core$List$isEmpty(result.cP) ? A2(
+					$elm$core$List$isEmpty(result.cR) ? A2(
 					$elm$html$Html$div,
 					_List_fromArray(
 						[
@@ -13319,13 +13426,13 @@ var $author$project$Main$viewStageResult = function (maybeResult) {
 											]),
 										_List_fromArray(
 											[
-												$elm$html$Html$text('[' + (choice.bz + ']'))
+												$elm$html$Html$text('[' + (choice.bB + ']'))
 											])),
 										$elm$html$Html$text(
-										' 選項 #' + ($elm$core$String$fromInt(choice.b8) + ('：' + choice.ap)))
+										' 選項 #' + ($elm$core$String$fromInt(choice.ca) + ('：' + choice.aq)))
 									]));
 						},
-						result.cP))
+						result.cR))
 				]));
 	}
 };
@@ -13358,7 +13465,7 @@ var $author$project$Main$viewTestEventChip = function (ev) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(ev.bq)
+						$elm$html$Html$text(ev.bs)
 					]))
 			]));
 };
@@ -13368,7 +13475,7 @@ var $author$project$Main$viewStageTest = function (model) {
 		function (ev) {
 			return {
 				d: $author$project$Domain$Types$eventIdOf(ev),
-				bq: $author$project$Domain$Types$baseOf(ev).bq
+				bs: $author$project$Domain$Types$baseOf(ev).bs
 			};
 		},
 		$elm$core$Dict$values(model.c.ac));
@@ -13429,7 +13536,7 @@ var $author$project$Main$viewStageTest = function (model) {
 										$elm$html$Html$Attributes$class('test-input'),
 										$elm$html$Html$Attributes$type_('text'),
 										$elm$html$Html$Attributes$placeholder('輸入事件 ID，例如 ev_lin_chat1'),
-										$elm$html$Html$Attributes$value(model.ax),
+										$elm$html$Html$Attributes$value(model.az),
 										$elm$html$Html$Events$onInput($author$project$Main$StageInput)
 									]),
 								_List_Nil),
@@ -13457,7 +13564,7 @@ var $author$project$Main$viewStageTest = function (model) {
 									]))
 							])),
 						function () {
-						var _v0 = model.Q;
+						var _v0 = model.P;
 						if (!_v0.$) {
 							var err = _v0.a;
 							return A2(
@@ -13506,7 +13613,7 @@ var $author$project$Main$viewStageTest = function (model) {
 			]));
 };
 var $author$project$Main$viewBody = function (model) {
-	var _v0 = model.l;
+	var _v0 = model.j;
 	switch (_v0.$) {
 		case 0:
 			var _v1 = model.r;
@@ -13602,42 +13709,42 @@ var $author$project$Main$endingInfo = function (ending) {
 	switch (ending.$) {
 		case 0:
 			var profile = ending.a;
-			return {j: '三週的每一次取捨，都在最後匯成同一個名字。你們牽起了手。', bq: '戀人結局｜' + profile.bb};
+			return {l: '三週的每一次取捨，都在最後匯成同一個名字。你們牽起了手。', bs: '戀人結局｜' + profile.bd};
 		case 1:
 			var candidates = ending.a;
 			return {
-				j: '多人同時走進了彼此的心。請在「' + (A2(
+				l: '多人同時走進了彼此的心。請在「' + (A2(
 					$elm$core$String$join,
 					'、',
 					A2(
 						$elm$core$List$map,
 						function ($) {
-							return $.bb;
+							return $.bd;
 						},
 						candidates)) + '」之間，做出最後的選擇。'),
-				bq: '最終抉擇'
+				bs: '最終抉擇'
 			};
 		case 2:
 			var heroines = ending.a;
 			return {
-				j: '你對「' + (A2(
+				l: '你對「' + (A2(
 					$elm$core$String$join,
 					'、',
 					A2(
 						$elm$core$List$map,
 						function ($) {
-							return $.bb;
+							return $.bd;
 						},
 						heroines)) + '」都許下了排他承諾，三週的時間管理終於迎來代價。'),
-				bq: '修羅場・特殊結局'
+				bs: '修羅場・特殊結局'
 			};
 		case 3:
 			var profile = ending.a;
-			return {j: '與' + (profile.bb + '的距離停在差一步的地方，帶著一點甘甜與遺憾。'), bq: '友人・遺憾未滿'};
+			return {l: '與' + (profile.bd + '的距離停在差一步的地方，帶著一點甘甜與遺憾。'), bs: '友人・遺憾未滿'};
 		case 4:
 			var mStat = ending.a;
 			return {
-				j: function () {
+				l: function () {
 					if (!mStat.$) {
 						var stat = mStat.a;
 						return '這三週你把自己磨得更亮了：「' + (stat + '」成為最明顯的收穫。');
@@ -13645,10 +13752,10 @@ var $author$project$Main$endingInfo = function (ending) {
 						return '這三週你累積了足以改變生活的底氣。';
 					}
 				}(),
-				bq: '個人成長結局'
+				bs: '個人成長結局'
 			};
 		default:
-			return {j: '時間就這樣過去了，什麼都沒能抓牢，但也許下一次會不一樣。', bq: '平淡的三週'};
+			return {l: '時間就這樣過去了，什麼都沒能抓牢，但也許下一次會不一樣。', bs: '平淡的三週'};
 	}
 };
 var $author$project$Main$endingProfiles = function (ending) {
@@ -13687,7 +13794,7 @@ var $author$project$Main$viewEndingProfile = function (profile) {
 				_List_Nil,
 				_List_fromArray(
 					[
-						$elm$html$Html$text(profile.bb)
+						$elm$html$Html$text(profile.bd)
 					])),
 				A2(
 				$elm$html$Html$span,
@@ -13698,7 +13805,7 @@ var $author$project$Main$viewEndingProfile = function (profile) {
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						'信任 ' + $elm$core$String$fromInt(profile.dt))
+						'信任 ' + $elm$core$String$fromInt(profile.dv))
 					])),
 				A2(
 				$elm$html$Html$div,
@@ -13708,7 +13815,7 @@ var $author$project$Main$viewEndingProfile = function (profile) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(profile.aZ)
+						$elm$html$Html$text(profile.a$)
 					]))
 			]));
 };
@@ -13754,7 +13861,7 @@ var $author$project$Main$viewEnding = F2(
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text(info.bq)
+										$elm$html$Html$text(info.bs)
 									])),
 								A2(
 								$elm$html$Html$p,
@@ -13764,7 +13871,7 @@ var $author$project$Main$viewEnding = F2(
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text(info.j)
+										$elm$html$Html$text(info.l)
 									])),
 								A2(
 								$elm$html$Html$div,
@@ -13800,6 +13907,7 @@ var $author$project$Main$viewEnding = F2(
 		}
 	});
 var $author$project$Main$ToggleFullscreen = {$: 19};
+var $author$project$Main$ToggleMute = {$: 21};
 var $author$project$Main$resourceChip = F3(
 	function (label, value, extraClass) {
 		return A2(
@@ -13832,8 +13940,8 @@ var $author$project$Main$resourceChip = F3(
 						]))
 				]));
 	});
-var $author$project$Main$viewHud = F2(
-	function (isFullscreen, hud) {
+var $author$project$Main$viewHud = F3(
+	function (isFullscreen, muted, hud) {
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -13888,7 +13996,7 @@ var $author$project$Main$viewHud = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									'第 ' + ($elm$core$String$fromInt(hud.am) + (' / ' + ($elm$core$String$fromInt(hud.ar) + ' 天'))))
+									'第 ' + ($elm$core$String$fromInt(hud.an) + (' / ' + ($elm$core$String$fromInt(hud.as) + ' 天'))))
 								])),
 							A2(
 							$elm$html$Html$span,
@@ -13898,7 +14006,7 @@ var $author$project$Main$viewHud = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(hud.cr)
+									$elm$html$Html$text(hud.ct)
 								])),
 							A2(
 							$elm$html$Html$span,
@@ -13909,9 +14017,9 @@ var $author$project$Main$viewHud = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									hud.cG + ('・傍晚降雨 ' + ($elm$core$String$fromInt(hud.a2) + '%')))
+									hud.cI + ('・傍晚降雨 ' + ($elm$core$String$fromInt(hud.a4) + '%')))
 								])),
-							hud.a5 ? A2(
+							hud.a7 ? A2(
 							$elm$html$Html$span,
 							_List_fromArray(
 								[
@@ -13957,7 +14065,7 @@ var $author$project$Main$viewHud = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											'體力 ' + ($elm$core$String$fromInt(hud.af) + (' / ' + $elm$core$String$fromInt(hud.as))))
+											'體力 ' + ($elm$core$String$fromInt(hud.af) + (' / ' + $elm$core$String$fromInt(hud.at))))
 										])),
 									A2(
 									$elm$html$Html$div,
@@ -13975,7 +14083,7 @@ var $author$project$Main$viewHud = F2(
 													A2(
 													$elm$html$Html$Attributes$style,
 													'width',
-													$elm$core$String$fromInt(((hud.af * 100) / hud.as) | 0) + '%')
+													$elm$core$String$fromInt(((hud.af * 100) / hud.at) | 0) + '%')
 												]),
 											_List_Nil)
 										]))
@@ -13983,22 +14091,22 @@ var $author$project$Main$viewHud = F2(
 							A3(
 							$author$project$Main$resourceChip,
 							'金錢',
-							'¥' + $elm$core$String$fromInt(hud.aP),
+							'¥' + $elm$core$String$fromInt(hud.aR),
 							'money'),
 							A3(
 							$author$project$Main$resourceChip,
 							'知性',
-							$elm$core$String$fromInt(hud.ag.a4),
+							$elm$core$String$fromInt(hud.ag.a6),
 							''),
 							A3(
 							$author$project$Main$resourceChip,
 							'體格',
-							$elm$core$String$fromInt(hud.ag.be),
+							$elm$core$String$fromInt(hud.ag.bg),
 							''),
 							A3(
 							$author$project$Main$resourceChip,
 							'魅力',
-							$elm$core$String$fromInt(hud.ag.a$),
+							$elm$core$String$fromInt(hud.ag.a1),
 							'')
 						])),
 					A2(
@@ -14033,6 +14141,45 @@ var $author$project$Main$viewHud = F2(
 								[
 									$elm$html$Html$text(
 									isFullscreen ? '退出全螢幕' : '全螢幕')
+								]))
+						])),
+					A2(
+					$elm$html$Html$button,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('icon-btn'),
+							$elm$html$Html$Attributes$classList(
+							_List_fromArray(
+								[
+									_Utils_Tuple2('muted', muted)
+								])),
+							$elm$html$Html$Attributes$title(
+							muted ? '開啟音效與音樂' : '靜音'),
+							$elm$html$Html$Events$onClick($author$project$Main$ToggleMute)
+						]),
+					_List_fromArray(
+						[
+							A2(
+							$elm$html$Html$span,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class('icon-btn-glyph')
+								]),
+							_List_fromArray(
+								[
+									$elm$html$Html$text(
+									muted ? '🔇' : '🔊')
+								])),
+							A2(
+							$elm$html$Html$span,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class('icon-btn-label')
+								]),
+							_List_fromArray(
+								[
+									$elm$html$Html$text(
+									muted ? '靜音' : '音效')
 								]))
 						]))
 				]));
@@ -14236,10 +14383,10 @@ var $author$project$Main$viewSettlement = F2(
 									]),
 								_List_fromArray(
 									[
-										A2($author$project$Main$settlementStat, '信任度', s.cB),
-										A2($author$project$Main$settlementStat, '體力', s.R)
+										A2($author$project$Main$settlementStat, '信任度', s.cD),
+										A2($author$project$Main$settlementStat, '體力', s.Q)
 									])),
-								$elm$core$List$isEmpty(s.a0) ? $elm$html$Html$text('') : A2(
+								$elm$core$List$isEmpty(s.a2) ? $elm$html$Html$text('') : A2(
 								$elm$html$Html$div,
 								_List_fromArray(
 									[
@@ -14248,9 +14395,9 @@ var $author$project$Main$viewSettlement = F2(
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'消耗道具：' + A2($elm$core$String$join, '、', s.a0))
+										'消耗道具：' + A2($elm$core$String$join, '、', s.a2))
 									])),
-								$elm$core$List$isEmpty(s.br) ? $elm$html$Html$text('') : A2(
+								$elm$core$List$isEmpty(s.bt) ? $elm$html$Html$text('') : A2(
 								$elm$html$Html$div,
 								_List_fromArray(
 									[
@@ -14282,9 +14429,9 @@ var $author$project$Main$viewSettlement = F2(
 															$elm$html$Html$text(i)
 														]));
 											},
-											s.br))
+											s.bt))
 									])),
-								$elm$core$List$isEmpty(s.bi) ? $elm$html$Html$text('') : A2(
+								$elm$core$List$isEmpty(s.bk) ? $elm$html$Html$text('') : A2(
 								$elm$html$Html$div,
 								_List_fromArray(
 									[
@@ -14293,7 +14440,7 @@ var $author$project$Main$viewSettlement = F2(
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'已撤銷事件：' + A2($elm$core$String$join, '、', s.bi))
+										'已撤銷事件：' + A2($elm$core$String$join, '、', s.bk))
 									])),
 								A2(
 								$elm$html$Html$div,
@@ -14332,7 +14479,7 @@ var $author$project$Stage$Script$castMember = F2(
 				function (member) {
 					return _Utils_eq(member.d, id);
 				},
-				script.bF));
+				script.bH));
 	});
 var $elm$core$List$takeReverse = F3(
 	function (n, list, kept) {
@@ -14480,7 +14627,7 @@ var $author$project$Stage$Player$activeActor = F2(
 							return $elm$core$Maybe$Nothing;
 						}
 					},
-					A2($elm$core$List$take, playback.F + 1, script.bA))));
+					A2($elm$core$List$take, playback.F + 1, script.bC))));
 		var _v0 = A2(
 			$elm$core$Maybe$andThen,
 			function (id) {
@@ -14491,11 +14638,11 @@ var $author$project$Stage$Player$activeActor = F2(
 			var member = _v0.a;
 			return $elm$core$Maybe$Just(member);
 		} else {
-			return $elm$core$List$head(script.bF);
+			return $elm$core$List$head(script.bH);
 		}
 	});
 var $author$project$Stage$Player$backdropStyle = function (script) {
-	var _v0 = script.bx;
+	var _v0 = script.bz;
 	if (!_v0.$) {
 		var url = _v0.a;
 		return _List_fromArray(
@@ -14579,7 +14726,7 @@ var $author$project$Stage$Player$viewActor = F2(
 						_List_fromArray(
 							[
 								function () {
-								var _v3 = member.cu;
+								var _v3 = member.cw;
 								if (!_v3.$) {
 									var url = _v3.a;
 									return A2(
@@ -14588,7 +14735,7 @@ var $author$project$Stage$Player$viewActor = F2(
 											[
 												$elm$html$Html$Attributes$class('stage-stand' + motionClass),
 												$elm$html$Html$Attributes$src(url),
-												$elm$html$Html$Attributes$alt(member.bb)
+												$elm$html$Html$Attributes$alt(member.bd)
 											]),
 										_List_Nil);
 								} else {
@@ -14600,7 +14747,7 @@ var $author$project$Stage$Player$viewActor = F2(
 											]),
 										_List_fromArray(
 											[
-												$elm$html$Html$text(member.bb)
+												$elm$html$Html$text(member.bd)
 											]));
 								}
 							}()
@@ -14622,12 +14769,12 @@ var $author$project$Stage$Player$viewOption = F2(
 						[
 							_Utils_Tuple2(
 							'selected',
-							_Utils_eq(option.aL, selected)),
-							_Utils_Tuple2('locked', !option.aI)
+							_Utils_eq(option.aN, selected)),
+							_Utils_Tuple2('locked', !option.aK)
 						])),
-					$elm$html$Html$Attributes$disabled(!option.aI),
+					$elm$html$Html$Attributes$disabled(!option.aK),
 					$elm$html$Html$Events$onClick(
-					$author$project$Stage$Player$ClickOption(option.aL))
+					$author$project$Stage$Player$ClickOption(option.aN))
 				]),
 			_List_fromArray(
 				[
@@ -14639,10 +14786,10 @@ var $author$project$Stage$Player$viewOption = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(option.ap)
+							$elm$html$Html$text(option.aq)
 						])),
 					function () {
-					var _v0 = option.aO;
+					var _v0 = option.aQ;
 					if (!_v0.$) {
 						var reason = _v0.a;
 						return A2(
@@ -14680,7 +14827,7 @@ var $author$project$Stage$Player$viewChoiceBeat = F2(
 					_List_fromArray(
 						[
 							$elm$html$Html$text(
-							A2($elm$core$Maybe$withDefault, '請選擇你的回應', choiceBeat.cg))
+							A2($elm$core$Maybe$withDefault, '請選擇你的回應', choiceBeat.ci))
 						])),
 					A2(
 					$elm$html$Html$div,
@@ -14691,7 +14838,7 @@ var $author$project$Stage$Player$viewChoiceBeat = F2(
 					A2(
 						$elm$core$List$map,
 						$author$project$Stage$Player$viewOption(playback.Y),
-						choiceBeat.b9))
+						choiceBeat.cb))
 				]));
 	});
 var $author$project$Stage$Player$ClickAdvance = {$: 4};
@@ -14710,7 +14857,7 @@ var $author$project$Stage$Script$speakerLabel = F2(
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.bb;
+							return $.bd;
 						},
 						A2($author$project$Stage$Script$castMember, id, script)));
 		}
@@ -14723,7 +14870,7 @@ var $author$project$Stage$Player$isVisibleBeat = function (beat) {
 	}
 };
 var $author$project$Stage$Player$visibleBeats = function (script) {
-	return A2($elm$core$List$filter, $author$project$Stage$Player$isVisibleBeat, script.bA);
+	return A2($elm$core$List$filter, $author$project$Stage$Player$isVisibleBeat, script.bC);
 };
 var $author$project$Stage$Player$visiblePosition = F2(
 	function (script, playback) {
@@ -14731,13 +14878,13 @@ var $author$project$Stage$Player$visiblePosition = F2(
 			A2(
 				$elm$core$List$filter,
 				$author$project$Stage$Player$isVisibleBeat,
-				A2($elm$core$List$take, playback.F + 1, script.bA)));
+				A2($elm$core$List$take, playback.F + 1, script.bC)));
 	});
 var $author$project$Stage$Player$viewDialogue = F3(
 	function (script, line, playback) {
 		var totalChars = $elm$core$String$length(line.z);
-		var typing = _Utils_cmp(playback.I, totalChars) < 0;
-		var shown = A2($elm$core$String$left, playback.I, line.z);
+		var typing = _Utils_cmp(playback.av, totalChars) < 0;
+		var shown = A2($elm$core$String$left, playback.av, line.z);
 		var isNarrator = _Utils_eq(line.v, $author$project$Stage$Script$Narrator);
 		return A2(
 			$elm$html$Html$div,
@@ -14876,10 +15023,10 @@ var $author$project$Stage$Player$view = F3(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text('▶ ' + script.bq)
+									$elm$html$Html$text('▶ ' + script.bs)
 								])),
 							function () {
-							var _v0 = config.cR;
+							var _v0 = config.cT;
 							if (!_v0.$) {
 								var label = _v0.a;
 								return A2(
@@ -14907,7 +15054,7 @@ var $author$project$Stage$Player$view = F3(
 					}
 				}(),
 					function () {
-					var _v2 = playback.at;
+					var _v2 = playback.au;
 					if (_v2.$ === 1) {
 						return A2(
 							$elm$html$Html$div,
@@ -14981,13 +15128,13 @@ var $author$project$Stage$Player$view = F3(
 				]));
 	});
 var $author$project$Main$viewStage = function (model) {
-	var _v0 = model.m;
+	var _v0 = model.k;
 	if (_v0.$ === 1) {
 		return $elm$html$Html$text('');
 	} else {
 		var session = _v0.a;
 		var closeLabel = function () {
-			var _v1 = session.W;
+			var _v1 = session.V;
 			if (!_v1.$) {
 				return $elm$core$Maybe$Just('結束播放');
 			} else {
@@ -14999,9 +15146,9 @@ var $author$project$Main$viewStage = function (model) {
 			$author$project$Main$StageMsg,
 			A3(
 				$author$project$Stage$Player$view,
-				{cR: closeLabel},
-				session.ad,
-				session.O));
+				{cT: closeLabel},
+				session.X,
+				session.I));
 	}
 };
 var $author$project$Main$ClearToast = {$: 14};
@@ -15054,7 +15201,7 @@ var $author$project$Main$viewGame = function (model) {
 		}
 	}();
 	return {
-		bB: _List_fromArray(
+		bD: _List_fromArray(
 			[
 				A3(
 				$elm$html$Html$node,
@@ -15087,7 +15234,7 @@ var $author$project$Main$viewGame = function (model) {
 									$elm$html$Html$Attributes$class('frame-bg'),
 									frameBgStyle),
 								_List_Nil),
-								A2($author$project$Main$viewHud, model.aM, hud),
+								A3($author$project$Main$viewHud, model.aO, model.ad, hud),
 								$author$project$Main$viewNav(model),
 								A2(
 								$elm$html$Html$div,
@@ -15104,24 +15251,24 @@ var $author$project$Main$viewGame = function (model) {
 								A2(
 								$author$project$Main$viewSettlement,
 								$author$project$Contract$ViewModel$getLastEventSettlement(model.c),
-								model.l),
+								model.j),
 								A2(
 								$author$project$Main$viewEnding,
 								$author$project$Contract$ViewModel$getEndingResult(model.c),
-								model.l),
+								model.j),
 								$author$project$Main$viewStage(model)
 							]))
 					]))
 			]),
-		bq: '三週物語｜戀愛文字時間管理'
+		bs: '三週物語｜戀愛文字時間管理'
 	};
 };
 var $author$project$Main$view = function (model) {
-	var _v0 = model.aN;
+	var _v0 = model.aP;
 	if (!_v0.$) {
 		var err = _v0.a;
 		return {
-			bB: _List_fromArray(
+			bD: _List_fromArray(
 				[
 					A3(
 					$elm$html$Html$node,
@@ -15196,12 +15343,12 @@ var $author$project$Main$view = function (model) {
 								]))
 						]))
 				]),
-			bq: '三週物語｜資料載入失敗'
+			bs: '三週物語｜資料載入失敗'
 		};
 	} else {
 		return $author$project$Main$viewGame(model);
 	}
 };
 var $author$project$Main$main = $elm$browser$Browser$application(
-	{c8: $author$project$Main$init, df: $author$project$Main$UrlChanged, dg: $author$project$Main$LinkClicked, dq: $author$project$Main$subscriptions, du: $author$project$Main$update, dv: $author$project$Main$view});
+	{da: $author$project$Main$init, dh: $author$project$Main$UrlChanged, di: $author$project$Main$LinkClicked, ds: $author$project$Main$subscriptions, dw: $author$project$Main$update, dx: $author$project$Main$view});
 _Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$value)(0)}});}(this));

@@ -31,6 +31,15 @@ port toggleFullscreen : () -> Cmd msg
 port fullscreenChanged : (Bool -> msg) -> Sub msg
 
 
+port playSfx : String -> Cmd msg
+
+
+port setBgm : String -> Cmd msg
+
+
+port setMuted : Bool -> Cmd msg
+
+
 
 -- MAIN
 
@@ -105,6 +114,8 @@ type alias Model =
     , stageResult : Maybe Stage.Result
     , stageError : Maybe String
     , isFullscreen : Bool
+    , muted : Bool
+    , currentBgm : String
     }
 
 
@@ -160,6 +171,8 @@ init flags url key =
             , stageResult = Nothing
             , stageError = Nothing
             , isFullscreen = False
+            , muted = False
+            , currentBgm = ""
             }
     in
     case Decode.decodeValue (Decode.field "gameData" Data.decodeGameData) flags of
@@ -174,8 +187,9 @@ init flags url key =
               , images = images
               , state = Engine.newGame gameData
               , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
+              , currentBgm = "bgm_campus"
               }
-            , Cmd.none
+            , setBgm "bgm_campus"
             )
 
         Err err ->
@@ -210,6 +224,7 @@ type Msg
     | StageMsg Stage.Msg
     | ToggleFullscreen
     | FullscreenChanged Bool
+    | ToggleMute
 
 
 modeFor : NextScreen -> Mode -> Mode
@@ -228,17 +243,36 @@ modeFor nextScreen currentMode =
             EndingMode
 
 
+{-| 在既有指令後附加一個音效指令。
+-}
+withSfx : String -> ( Model, Cmd Msg ) -> ( Model, Cmd Msg )
+withSfx id ( nextModel, cmd ) =
+    ( nextModel, Cmd.batch [ cmd, playSfx id ] )
+
+
 applyResult : Model -> ( Domain.Types.GameState, ActionResult ) -> ( Model, Cmd Msg )
 applyResult model ( newState, result ) =
     case result of
         ActionSuccess { nextScreen, toastMessage } ->
+            let
+                sfx =
+                    case nextScreen of
+                        ShowSettlement ->
+                            "sfx_settlement"
+
+                        ShowEnding ->
+                            "sfx_confirm"
+
+                        _ ->
+                            "sfx_action"
+            in
             ( { model
               | state = newState
               , mode = modeFor nextScreen model.mode
               , toast = toastMessage
               , pendingRevoke = Nothing
               }
-            , Cmd.none
+            , playSfx sfx
             )
 
         ActionFailure { reason, message } ->
@@ -251,7 +285,7 @@ applyResult model ( newState, result ) =
                         Nothing
             in
             ( { model | toast = Just message, pendingRevoke = prompt }
-            , Cmd.none
+            , playSfx "sfx_error"
             )
 
 
@@ -309,8 +343,89 @@ clearActiveDialogue state =
     { state | activeDialogue = Nothing }
 
 
+{-| 依舞台播放進度決定打字機音效：逐字敲擊（節流）、換句鈴聲、確認音。
+-}
+playbackSfx : StageScript.Script -> Stage.Playback -> Stage.Playback -> Stage.Msg -> Cmd Msg
+playbackSfx script before after subMsg =
+    let
+        typing =
+            if after.revealed > before.revealed && modBy 4 after.revealed == 0 then
+                [ "sfx_typewriter_key" ]
+
+            else
+                []
+
+        lineFinished =
+            case Stage.currentBeat script after of
+                Just (StageScript.LineBeat line) ->
+                    let
+                        total =
+                            String.length line.text
+                    in
+                    if total > 0 && before.revealed < total && after.revealed == total then
+                        [ "sfx_typewriter_bell" ]
+
+                    else
+                        []
+
+                _ ->
+                    []
+
+        control =
+            case subMsg of
+                Stage.ClickOption _ ->
+                    [ "sfx_confirm" ]
+
+                Stage.KeyDown Stage.EnterKey _ ->
+                    [ "sfx_confirm" ]
+
+                Stage.ClickAdvance ->
+                    [ "sfx_click" ]
+
+                _ ->
+                    []
+    in
+    Cmd.batch (List.map playSfx (typing ++ lineFinished ++ control))
+
+
+{-| 依畫面狀態決定該播的背景音樂。
+-}
+desiredBgm : Model -> String
+desiredBgm model =
+    case model.mode of
+        EndingMode ->
+            "bgm_ending"
+
+        _ ->
+            case model.stage of
+                Just _ ->
+                    "bgm_romance"
+
+                Nothing ->
+                    "bgm_campus"
+
+
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
+    let
+        ( nextModel, cmd ) =
+            updateCore msg model
+
+        desired =
+            desiredBgm nextModel
+
+        bgmCmd =
+            if desired == model.currentBgm then
+                Cmd.none
+
+            else
+                setBgm desired
+    in
+    ( { nextModel | currentBgm = desired }, Cmd.batch [ cmd, bgmCmd ] )
+
+
+updateCore : Msg -> Model -> ( Model, Cmd Msg )
+updateCore msg model =
     case msg of
         LinkClicked urlRequest ->
             case urlRequest of
@@ -324,7 +439,7 @@ update msg model =
             ( { model | url = url }, Cmd.none )
 
         SwitchTab tab ->
-            ( { model | tab = tab, mode = NormalMode, toast = Nothing }, Cmd.none )
+            ( { model | tab = tab, mode = NormalMode, toast = Nothing }, playSfx "sfx_click" )
 
         OpenLocation locationId ->
             let
@@ -338,14 +453,14 @@ update msg model =
                       , mode = LocationMode locationId
                       , toast = Nothing
                       }
-                    , Cmd.none
+                    , playSfx "sfx_click"
                     )
 
                 ActionFailure { message } ->
-                    ( { model | toast = Just message }, Cmd.none )
+                    ( { model | toast = Just message }, playSfx "sfx_error" )
 
         BackToMap ->
-            ( { model | mode = NormalMode, tab = MapTab, toast = Nothing }, Cmd.none )
+            ( { model | mode = NormalMode, tab = MapTab, toast = Nothing }, playSfx "sfx_cancel" )
 
         ExecuteAction locationId actionId ->
             applyResult { model | toast = Nothing } (Engine.executeMapAction model.state locationId actionId)
@@ -369,26 +484,34 @@ update msg model =
             in
             case result of
                 ActionFailure { reason, message } ->
+                    let
+                        sfx =
+                            if reason == Domain.Types.RequireRevokeConfirm then
+                                "sfx_cancel"
+
+                            else
+                                "sfx_error"
+                    in
                     if reason == Domain.Types.RequireRevokeConfirm then
                         ( { model
                           | state = newState
                           , pendingRevoke = Just { prompt | message = message }
                           , toast = Nothing
                           }
-                        , Cmd.none
+                        , playSfx sfx
                         )
 
                     else
                         ( { model | state = newState, toast = Just message, pendingRevoke = Nothing }
-                        , Cmd.none
+                        , playSfx sfx
                         )
 
                 ActionSuccess _ ->
                     let
-                        ( nextModel, cmd ) =
+                        ( nextModel, _ ) =
                             applyResult { model | pendingRevoke = Nothing } ( newState, result )
                     in
-                    ( openEventStage nextModel eventId, cmd )
+                    ( openEventStage nextModel eventId, playSfx "sfx_event_start" )
 
         ConfirmRevoke ->
             case model.pendingRevoke of
@@ -407,19 +530,19 @@ update msg model =
                                 , pendingRevoke = Nothing
                                 , toast = Just message
                               }
-                            , Cmd.none
+                            , playSfx "sfx_error"
                             )
 
                         ActionSuccess _ ->
                             let
-                                ( nextModel, cmd ) =
+                                ( nextModel, _ ) =
                                     applyResult { model | pendingRevoke = Nothing } ( newState, result )
                             in
-                            ( openEventStage nextModel prompt.eventId, cmd )
+                            ( openEventStage nextModel prompt.eventId, playSfx "sfx_event_start" )
 
         CancelRevoke ->
             ( { model | pendingRevoke = Nothing, toast = Just "已取消，可先處理尚未完成的主動事件。" }
-            , Cmd.none
+            , playSfx "sfx_cancel"
             )
 
         AcknowledgeSettlement ->
@@ -443,7 +566,7 @@ update msg model =
                       , stageError = Nothing
                       , toast = Just "新的三週開始了。"
                       }
-                    , Cmd.none
+                    , playSfx "sfx_confirm"
                     )
 
         ClearToast ->
@@ -454,6 +577,9 @@ update msg model =
 
         FullscreenChanged active ->
             ( { model | isFullscreen = active }, Cmd.none )
+
+        ToggleMute ->
+            ( { model | muted = not model.muted }, setMuted (not model.muted) )
 
         StageInput value ->
             ( { model | testEventId = value, stageError = Nothing }, Cmd.none )
@@ -492,7 +618,7 @@ update msg model =
                         , stageError = Nothing
                         , stageResult = Nothing
                       }
-                    , Cmd.none
+                    , playSfx "sfx_event_start"
                     )
 
         StageDemo ->
@@ -510,7 +636,7 @@ update msg model =
                 , stageError = Nothing
                 , stageResult = Nothing
               }
-            , Cmd.none
+            , playSfx "sfx_event_start"
             )
 
         StageMsg subMsg ->
@@ -523,7 +649,7 @@ update msg model =
                         Stage.Abort ->
                             case session.purpose of
                                 TestPlayback ->
-                                    ( { model | stage = Nothing }, Cmd.none )
+                                    ( { model | stage = Nothing }, playSfx "sfx_cancel" )
 
                                 EventPlayback _ ->
                                     -- 正式事件播放中退出：由於尚未寫回引擎，直接放棄事件即可
@@ -533,13 +659,16 @@ update msg model =
                                         , state = clearActiveDialogue model.state
                                         , toast = Just "已放棄事件。"
                                       }
-                                    , Cmd.none
+                                    , playSfx "sfx_cancel"
                                     )
 
                         _ ->
                             let
                                 ( nextPlayback, outcomes ) =
                                     Stage.update subMsg session.script session.playback
+
+                                sfxCmd =
+                                    playbackSfx session.script session.playback nextPlayback subMsg
 
                                 completedResult =
                                     outcomes
@@ -560,7 +689,7 @@ update msg model =
                                         | stage =
                                             Just { session | playback = nextPlayback }
                                       }
-                                    , Cmd.none
+                                    , sfxCmd
                                     )
 
                                 Just result ->
@@ -570,11 +699,15 @@ update msg model =
                                                 | stage = Nothing
                                                 , stageResult = Just result
                                               }
-                                            , Cmd.none
+                                            , Cmd.batch [ sfxCmd, playSfx "sfx_settlement" ]
                                             )
 
                                         EventPlayback _ ->
-                                            finishEventPlayback model result
+                                            let
+                                                ( nextModel, cmd ) =
+                                                    finishEventPlayback model result
+                                            in
+                                            ( nextModel, Cmd.batch [ sfxCmd, cmd ] )
 
 
 
@@ -719,7 +852,7 @@ viewGame model =
         , div [ class "frame-wrap" ]
             [ div [ class "frame" ]
                 [ div (class "frame-bg" :: frameBgStyle) []
-                , viewHud model.isFullscreen hud
+                , viewHud model.isFullscreen model.muted hud
                 , viewNav model
                 , div [ class "content" ] [ viewBody model ]
                 , viewToast model.toast
@@ -733,8 +866,8 @@ viewGame model =
     }
 
 
-viewHud : Bool -> VM.HudViewModel -> Html Msg
-viewHud isFullscreen hud =
+viewHud : Bool -> Bool -> VM.HudViewModel -> Html Msg
+viewHud isFullscreen muted hud =
     div [ class "hud" ]
         [ div [ class "hud-brand" ]
             [ span [ class "brand-mark" ] [ text "✿" ]
@@ -774,6 +907,15 @@ viewHud isFullscreen hud =
             ]
             [ span [ class "icon-btn-glyph" ] [ text (if isFullscreen then "⤡" else "⛶") ]
             , span [ class "icon-btn-label" ] [ text (if isFullscreen then "退出全螢幕" else "全螢幕") ]
+            ]
+        , button
+            [ class "icon-btn"
+            , classList [ ( "muted", muted ) ]
+            , title (if muted then "開啟音效與音樂" else "靜音")
+            , onClick ToggleMute
+            ]
+            [ span [ class "icon-btn-glyph" ] [ text (if muted then "🔇" else "🔊") ]
+            , span [ class "icon-btn-label" ] [ text (if muted then "靜音" else "音效") ]
             ]
         ]
 
@@ -1798,6 +1940,7 @@ body {
   cursor: pointer; white-space: nowrap; transition: all .15s;
 }
 .icon-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.icon-btn.muted { color: var(--muted); }
 .icon-btn-glyph { font-size: 0.929em; line-height: 1; }
 .nav {
   position: absolute; z-index: 20;

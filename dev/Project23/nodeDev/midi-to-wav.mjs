@@ -574,12 +574,21 @@ export function renderMidi(midi, options = {}) {
     if (end > maxEnd) maxEnd = end;
   }
 
-  const totalSamples = Math.max(1, Math.ceil((maxEnd + 0.02) * sampleRate));
+  // 無縫循環模式：固定長度為 loopSeconds，超出結尾的尾音環繞回開頭
+  const loopSamples = options.loopSeconds ? Math.max(1, Math.round(options.loopSeconds * sampleRate)) : null;
+  const totalSamples = loopSamples ?? Math.max(1, Math.ceil((maxEnd + 0.02) * sampleRate));
   const mix = new Float32Array(totalSamples);
   for (const voice of voices) {
     const offset = Math.floor(voice.startSec * sampleRate);
-    const limit = Math.min(voice.samples.length, totalSamples - offset);
-    for (let i = 0; i < limit; i++) mix[offset + i] += voice.samples[i] * voice.gain;
+    if (loopSamples) {
+      for (let i = 0; i < voice.samples.length; i++) {
+        const pos = (offset + i) % loopSamples;
+        mix[pos] += voice.samples[i] * voice.gain;
+      }
+    } else {
+      const limit = Math.min(voice.samples.length, totalSamples - offset);
+      for (let i = 0; i < limit; i++) mix[offset + i] += voice.samples[i] * voice.gain;
+    }
   }
 
   // 正規化至目標峰值
@@ -593,25 +602,32 @@ export function renderMidi(midi, options = {}) {
     for (let i = 0; i < totalSamples; i++) mix[i] *= scale;
   }
 
-  // 修剪尾端靜音（低於峰值約 -54dB），保留 30ms 尾巴
-  const threshold = targetPeak * 0.002;
-  let lastLoud = totalSamples - 1;
-  while (lastLoud > 0 && Math.abs(mix[lastLoud]) < threshold) lastLoud--;
-  const trimmedLength = Math.min(totalSamples, lastLoud + Math.floor(0.03 * sampleRate) + 1);
-  const out = trimmedLength < totalSamples ? mix.slice(0, trimmedLength) : mix;
+  let out;
+  if (loopSamples) {
+    // 循環模式：不做尾端修剪與淡入淡出，否則會破壞無縫接點
+    out = mix;
+  } else {
+    // 修剪尾端靜音（低於峰值約 -54dB），保留 30ms 尾巴
+    const threshold = targetPeak * 0.002;
+    let lastLoud = totalSamples - 1;
+    while (lastLoud > 0 && Math.abs(mix[lastLoud]) < threshold) lastLoud--;
+    const trimmedLength = Math.min(totalSamples, lastLoud + Math.floor(0.03 * sampleRate) + 1);
+    out = trimmedLength < totalSamples ? mix.slice(0, trimmedLength) : mix;
 
-  // 頭尾淡入淡出，避免爆音
-  const fadeIn = Math.min(out.length, Math.floor(0.0015 * sampleRate));
-  const fadeOut = Math.min(out.length, Math.floor(0.012 * sampleRate));
-  for (let i = 0; i < fadeIn; i++) out[i] *= i / fadeIn;
-  for (let i = 0; i < fadeOut; i++) out[out.length - 1 - i] *= i / fadeOut;
+    // 頭尾淡入淡出，避免爆音
+    const fadeIn = Math.min(out.length, Math.floor(0.0015 * sampleRate));
+    const fadeOut = Math.min(out.length, Math.floor(0.012 * sampleRate));
+    for (let i = 0; i < fadeIn; i++) out[i] *= i / fadeIn;
+    for (let i = 0; i < fadeOut; i++) out[out.length - 1 - i] *= i / fadeOut;
+  }
 
   return {
     samples: out,
     sampleRate,
     durationSeconds: Math.round((out.length / sampleRate) * 1000) / 1000,
     peak: Math.round(peak * 1000) / 1000,
-    noteCount: notes.length
+    noteCount: notes.length,
+    loop: Boolean(loopSamples)
   };
 }
 
@@ -642,7 +658,7 @@ export function encodeWav(samples, sampleRate) {
 /**
  * 一步完成：MIDI Buffer → WAV Buffer。
  * @param {Buffer} midiBuffer
- * @param {{ sampleRate?: number, peak?: number }} [options]
+ * @param {{ sampleRate?: number, peak?: number, loopSeconds?: number }} [options]
  */
 export function midiToWav(midiBuffer, options = {}) {
   const midi = parseMidi(midiBuffer);
@@ -652,7 +668,8 @@ export function midiToWav(midiBuffer, options = {}) {
     sampleRate: rendered.sampleRate,
     durationSeconds: rendered.durationSeconds,
     peak: rendered.peak,
-    noteCount: rendered.noteCount
+    noteCount: rendered.noteCount,
+    loop: rendered.loop
   };
 }
 
@@ -667,20 +684,23 @@ if (isMain) {
   };
   const positional = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
   if (positional.length < 2) {
-    console.error("用法：node midi-to-wav.mjs <in.mid> <out.wav> [--rate 44100] [--peak 0.9]");
+    console.error("用法：node midi-to-wav.mjs <in.mid> <out.wav> [--rate 44100] [--peak 0.9] [--loop <秒>]");
     process.exit(1);
   }
   try {
     const rate = Number(flagValue("--rate") ?? 44100);
     const peak = Number(flagValue("--peak") ?? 0.9);
+    const loop = flagValue("--loop");
+    const loopSeconds = loop ? Number(loop) : undefined;
     const input = await readFile(resolve(positional[0]));
-    const result = midiToWav(input, { sampleRate: rate, peak });
+    const result = midiToWav(input, { sampleRate: rate, peak, loopSeconds });
     const outPath = resolve(positional[1]);
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(outPath, result.wav);
     console.log(
       `✔ ${outPath}\n  ${result.wav.length} bytes｜${result.sampleRate} Hz｜16-bit mono｜` +
-        `${result.durationSeconds}s｜${result.noteCount} 個音符｜原始峰值 ${result.peak}`
+        `${result.durationSeconds}s｜${result.noteCount} 個音符｜原始峰值 ${result.peak}` +
+        (result.loop ? "｜無縫循環" : "")
     );
   } catch (err) {
     console.error(`✘ 轉檔失敗：${err.message}`);

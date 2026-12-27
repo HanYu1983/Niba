@@ -9,7 +9,7 @@
     <div id="myapp"></div>
     <script src="./elm.js"></script>
     <script type="text/javascript">
-        // 載入遊戲資料與圖片 manifest，作為 flags 傳給 Elm 解碼
+        // 載入遊戲資料、圖片與音訊 manifest，作為 flags 傳給 Elm 解碼
         Promise.all([
             fetch('./assets/game-data.json').then(function (resp) {
                 if (!resp.ok) throw new Error('game-data.json HTTP ' + resp.status);
@@ -18,6 +18,10 @@
             fetch('./assets/image-manifest.json').then(function (resp) {
                 if (!resp.ok) throw new Error('image-manifest.json HTTP ' + resp.status);
                 return resp.json();
+            }),
+            fetch('./assets/audio-manifest.json').then(function (resp) {
+                if (!resp.ok) throw new Error('audio-manifest.json HTTP ' + resp.status);
+                return resp.json();
             })
         ])
             .then(function (pair) {
@@ -25,7 +29,70 @@
                     node: document.getElementById('myapp'),
                     flags: {
                         gameData: pair[0],
-                        imageManifest: pair[1]
+                        imageManifest: pair[1],
+                        audioManifest: pair[2]
+                    }
+                });
+
+                // ---- 音訊播放（依 audio-manifest.json 的路徑）----
+                var audioManifest = pair[2];
+                var audioPaths = {};
+                (audioManifest.bgm || []).concat(audioManifest.sfx || []).forEach(function (entry) {
+                    audioPaths[entry.id] = './assets/' + entry.path;
+                });
+                var BGM_VOLUME = 0.32;
+                var SFX_VOLUME = 0.72;
+                var bgmEl = null;
+                var bgmId = '';
+                var muted = false;
+                var unlocked = false;
+                var pendingBgm = '';
+
+                function playSfx(id) {
+                    if (muted || !audioPaths[id]) return;
+                    var audio = new Audio(audioPaths[id]);
+                    audio.volume = SFX_VOLUME;
+                    audio.play().catch(function () {});
+                    audio.addEventListener('ended', function () { audio.src = ''; });
+                }
+
+                function applyBgm(id) {
+                    if (bgmId === id && bgmEl) return;
+                    if (bgmEl) {
+                        bgmEl.pause();
+                        bgmEl.src = '';
+                        bgmEl = null;
+                    }
+                    bgmId = id;
+                    if (muted || !id || !audioPaths[id]) return;
+                    bgmEl = new Audio(audioPaths[id]);
+                    bgmEl.loop = true;
+                    bgmEl.volume = BGM_VOLUME;
+                    bgmEl.play().catch(function () {});
+                }
+
+                function setBgm(id) {
+                    pendingBgm = id;
+                    if (unlocked) applyBgm(id);
+                }
+
+                // 瀏覽器禁止自動播放：等第一次使用者互動後補播目前應該播放的 BGM
+                function unlock() {
+                    if (unlocked) return;
+                    unlocked = true;
+                    applyBgm(pendingBgm);
+                }
+                document.addEventListener('pointerdown', unlock);
+                document.addEventListener('keydown', unlock);
+
+                app.ports.playSfx.subscribe(playSfx);
+                app.ports.setBgm.subscribe(setBgm);
+                app.ports.setMuted.subscribe(function (flag) {
+                    muted = flag;
+                    if (muted) {
+                        if (bgmEl) bgmEl.pause();
+                    } else {
+                        applyBgm(pendingBgm);
                     }
                 });
 
