@@ -5,6 +5,7 @@ module Domain.ImageManifest exposing
     , avatarUrl
     , standUrl
     , sceneUrl
+    , itemUrl
     )
 
 import Dict exposing (Dict)
@@ -19,6 +20,7 @@ type alias ImageManifest =
     { avatars : Dict String String
     , stands : Dict String String
     , scenes : Dict String String
+    , items : Dict String String
     }
 
 
@@ -27,33 +29,23 @@ empty =
     { avatars = Dict.empty
     , stands = Dict.empty
     , scenes = Dict.empty
+    , items = Dict.empty
     }
 
 
 decode : Decoder ImageManifest
 decode =
-    Decode.map2
-        (\heroines scenes ->
+    Decode.map3
+        (\heroines scenes items ->
             { avatars = Dict.fromList (List.map (\h -> ( h.id, h.avatar )) heroines)
             , stands = Dict.fromList (List.map (\h -> ( h.id, h.stand )) heroines)
             , scenes = scenes
+            , items = items
             }
         )
         (Decode.field "heroines" (Decode.list decodeHeroine))
-        (Decode.field "scenes" (Decode.list decodeScene)
-            |> Decode.map
-                (List.filterMap
-                    (\s ->
-                        case s.path of
-                            Just p ->
-                                Just ( s.id, p )
-
-                            Nothing ->
-                                Nothing
-                    )
-                    >> Dict.fromList
-                )
-        )
+        (decodePathDict "scenes")
+        (decodePathDict "items")
 
 
 type alias HeroineImage =
@@ -71,15 +63,32 @@ decodeHeroine =
         (Decode.at [ "stand", "path" ] Decode.string)
 
 
-type alias SceneImage =
+decodePathDict : String -> Decoder (Dict String String)
+decodePathDict field =
+    Decode.field field (Decode.list decodePathEntry)
+        |> Decode.map
+            (List.filterMap
+                (\s ->
+                    case s.path of
+                        Just p ->
+                            Just ( s.id, p )
+
+                        Nothing ->
+                            Nothing
+                )
+                >> Dict.fromList
+            )
+
+
+type alias PathEntry =
     { id : String
     , path : Maybe String
     }
 
 
-decodeScene : Decoder SceneImage
-decodeScene =
-    Decode.map2 SceneImage
+decodePathEntry : Decoder PathEntry
+decodePathEntry =
+    Decode.map2 PathEntry
         (Decode.field "id" Decode.string)
         (Decode.maybe (Decode.field "path" Decode.string))
 
@@ -105,3 +114,8 @@ standUrl manifest heroineId =
 sceneUrl : ImageManifest -> String -> Maybe String
 sceneUrl manifest locationId =
     Dict.get locationId manifest.scenes |> Maybe.map assetUrl
+
+
+itemUrl : ImageManifest -> String -> Maybe String
+itemUrl manifest itemId =
+    Dict.get itemId manifest.items |> Maybe.map assetUrl

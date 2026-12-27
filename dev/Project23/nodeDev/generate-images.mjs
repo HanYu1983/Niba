@@ -4,13 +4,14 @@
  * 規則：
  *   - 角色（立繪／大頭像）：直幅 + 去背（birefnet）→ 輸出透明 PNG
  *   - 場景：橫屏（16:9）→ 輸出一般背景圖
+ *   - 道具：正方形（1:1）+ 去背（birefnet）→ 輸出透明 PNG
  *   - 輸出檔案寫入 manifest 中定義、相對於 assets 目錄的 path
  *
  * 用法：
  *   node generate-images.mjs                 # 全部生成（已存在的檔案會跳過）
  *   node generate-images.mjs --force         # 覆寫已存在的檔案
  *   node generate-images.mjs --only h_lin    # 只跑 id 含 h_lin 的項目
- *   node generate-images.mjs --type scene    # 只跑場景（或 character）
+ *   node generate-images.mjs --type scene    # 只跑場景（或 character、item）
  *   node generate-images.mjs --dry-run       # 只列出待辦，不提交
  *   node generate-images.mjs --unet zit_v12.safetensors   # 指定 zit 系列 UNET 權重
  *   node generate-images.mjs --url http://host:8000
@@ -58,7 +59,8 @@ const MODEL = {
 const SIZE = {
   stand: { width: 720, height: 1280 },  // 立繪：9:16 直幅全身
   avatar: { width: 768, height: 1024 }, // 大頭像：3:4 直幅
-  scene: { width: 1280, height: 720 }   // 場景：16:9 橫屏
+  scene: { width: 1280, height: 720 },  // 場景：16:9 橫屏
+  item: { width: 768, height: 768 }     // 道具：1:1 正方形
 };
 
 const SEED = () => Math.floor(Math.random() * 2 ** 48);
@@ -164,7 +166,7 @@ async function downloadFirstImage(entry, destPath, label) {
  *   1 UNETLoader / 2 CLIPLoader / 3 ModelSamplingAuraFlow / 4 VAELoader
  *   5 EmptySD3LatentImage / 6 CLIPTextEncode / 7 ConditioningZeroOut
  *   8 KSampler / 9 VAEDecode / 10 SaveImage
- * 角色去背時額外串接：
+ * 角色／道具去背時額外串接：
  *   11 LoadBackgroundRemovalModel → 12 RemoveBackground → 14 InvertMask → 13 JoinImageWithAlpha → 10 SaveImage
  *   （RemoveBackground 的 MASK 為「背景=1」，需反轉成「前景=1」才能當 alpha）
  */
@@ -226,7 +228,26 @@ function collectTasks(manifest) {
       size: SIZE.scene
     });
   }
+  for (const it of manifest.items ?? []) {
+    tasks.push({
+      id: it.id,
+      label: `${it.name}/道具`,
+      type: "item",
+      path: it.path ?? `items/${it.id}.png`,
+      prompt: it.prompt,
+      size: SIZE.item
+    });
+  }
   return tasks;
+}
+
+/** 角色與道具都需要去背成透明 PNG；場景保留滿版背景。 */
+function needsBgRemoval(type) {
+  return type === "character" || type === "item";
+}
+
+function taskModeLabel(type) {
+  return type === "character" ? "去背角色" : type === "item" ? "去背道具" : "橫屏場景";
 }
 
 /** 拒絕路徑遍歷，限制輸出在 ASSETS_DIR 之內。 */
@@ -263,7 +284,7 @@ async function main() {
 
   if (OPT.dryRun) {
     for (const t of tasks) {
-      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${t.type === "character" ? ", 去背" : ", 橫屏"})`);
+      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${needsBgRemoval(t.type) ? ", 去背" : ", 橫屏"})`);
     }
     return;
   }
@@ -273,7 +294,7 @@ async function main() {
     const t = tasks[i];
     const dest = safeTarget(t.path);
     const tag = `[${i + 1}/${tasks.length}]`;
-    const mode = t.type === "character" ? "去背角色" : "橫屏場景";
+    const mode = taskModeLabel(t.type);
 
     if (!OPT.force && await exists(dest)) {
       console.log(`${tag} ⏭  跳過（已存在）${t.label} -> ${t.path}`);
@@ -287,7 +308,7 @@ async function main() {
         prompt: t.prompt,
         width: t.size.width,
         height: t.size.height,
-        removeBackground: t.type === "character"
+        removeBackground: needsBgRemoval(t.type)
       });
       const promptId = await submit(wf);
       const entry = await waitFor(promptId, t.label);

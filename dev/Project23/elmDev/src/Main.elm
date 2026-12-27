@@ -964,7 +964,7 @@ viewBody model =
                     viewProfiles model.images (VM.getHeroineProfiles model.state)
 
                 InventoryTab ->
-                    viewInventory (VM.getInventory model.state)
+                    viewInventory model.images (VM.getInventory model.state)
 
                 StageTestTab ->
                     viewStageTest model
@@ -1074,7 +1074,7 @@ viewLocationDetail images detail =
                   else
                     div []
                         [ h3 [ class "section-title" ] [ text "商店（不消耗時間格）" ]
-                        , div [ class "stack" ] (List.map viewShopItem detail.shopItems)
+                        , div [ class "stack" ] (List.map (viewShopItem images) detail.shopItems)
                         ]
                 ]
             ]
@@ -1192,27 +1192,44 @@ badgeForType eventType =
             "badge-active"
 
 
-viewShopItem : VM.ShopItemVM -> Html Msg
-viewShopItem item =
-    div [ class "card row-card" ]
-        [ div [ class "row-info" ]
-            [ div [ class "row-title" ]
-                [ text item.name
-                , span [ class "price-tag" ] [ text ("¥" ++ String.fromInt item.price) ]
+viewItemThumb : ImageManifest -> String -> Html Msg
+viewItemThumb images itemId =
+    case ImageManifest.itemUrl images itemId of
+        Just url ->
+            div
+                [ class "item-thumb"
+                , style "background-image" ("url('" ++ url ++ "')")
                 ]
-            , div [ class "row-desc" ] [ text item.description ]
-            , case item.dailyUseLimit of
-                Just limit ->
-                    div [ class "row-meta" ] [ text ("今日已用 " ++ String.fromInt item.dailyUsed ++ " / " ++ String.fromInt limit) ]
+                []
 
-                Nothing ->
-                    text ""
-            , case item.disableReason of
-                Just reason ->
-                    div [ class "row-warn" ] [ text reason ]
+        Nothing ->
+            div [ class "item-thumb item-thumb-fallback" ] [ text "✦" ]
 
-                Nothing ->
-                    text ""
+
+viewShopItem : ImageManifest -> VM.ShopItemVM -> Html Msg
+viewShopItem images item =
+    div [ class "card row-card" ]
+        [ div [ class "row-main" ]
+            [ viewItemThumb images item.itemId
+            , div [ class "row-info" ]
+                [ div [ class "row-title" ]
+                    [ text item.name
+                    , span [ class "price-tag" ] [ text ("¥" ++ String.fromInt item.price) ]
+                    ]
+                , div [ class "row-desc" ] [ text item.description ]
+                , case item.dailyUseLimit of
+                    Just limit ->
+                        div [ class "row-meta" ] [ text ("今日已用 " ++ String.fromInt item.dailyUsed ++ " / " ++ String.fromInt limit) ]
+
+                    Nothing ->
+                        text ""
+                , case item.disableReason of
+                    Just reason ->
+                        div [ class "row-warn" ] [ text reason ]
+
+                    Nothing ->
+                        text ""
+                ]
             ]
         , button
             [ class "btn btn-outline btn-sm"
@@ -1459,8 +1476,8 @@ viewProfile images profile =
         ]
 
 
-viewInventory : List VM.InventoryItemVM -> Html Msg
-viewInventory items =
+viewInventory : ImageManifest -> List VM.InventoryItemVM -> Html Msg
+viewInventory images items =
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ h2 [] [ text "背包" ]
@@ -1471,26 +1488,29 @@ viewInventory items =
                 div [ class "card empty-note" ] [ text "背包空空如也，到有商店的地點添購吧。" ]
 
               else
-                div [ class "stack" ] (List.map viewInventoryItem items)
+                div [ class "stack" ] (List.map (viewInventoryItem images) items)
             ]
         ]
 
 
-viewInventoryItem : VM.InventoryItemVM -> Html Msg
-viewInventoryItem item =
+viewInventoryItem : ImageManifest -> VM.InventoryItemVM -> Html Msg
+viewInventoryItem images item =
     div [ class "card row-card" ]
-        [ div [ class "row-info" ]
-            [ div [ class "row-title" ]
-                [ text item.name
-                , span [ class "qty-tag" ] [ text ("×" ++ String.fromInt item.quantity) ]
-                ]
-            , div [ class "row-desc" ] [ text item.description ]
-            , case item.disableReason of
-                Just reason ->
-                    div [ class "row-warn" ] [ text reason ]
+        [ div [ class "row-main" ]
+            [ viewItemThumb images item.itemId
+            , div [ class "row-info" ]
+                [ div [ class "row-title" ]
+                    [ text item.name
+                    , span [ class "qty-tag" ] [ text ("×" ++ String.fromInt item.quantity) ]
+                    ]
+                , div [ class "row-desc" ] [ text item.description ]
+                , case item.disableReason of
+                    Just reason ->
+                        div [ class "row-warn" ] [ text reason ]
 
-                Nothing ->
-                    text ""
+                    Nothing ->
+                        text ""
+                ]
             ]
         , if item.isSupply then
             button
@@ -2056,6 +2076,15 @@ body {
 .detail-panel-right { right: 0; width: 34%; }
 .stack, .stack-sm { display: flex; flex-direction: column; gap: 0.714em; }
 .row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.857em; }
+.row-main { display: flex; align-items: center; gap: 0.857em; flex: 1; min-width: 0; }
+.item-thumb {
+  width: 3.429em; height: 3.429em; flex: 0 0 auto; border-radius: 0.571em;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+.item-thumb-fallback {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent-deep);
+}
 .row-info { flex: 1; min-width: 0; }
 .row-title { font-weight: 700; display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }
 .row-desc { font-size: 0.857em; color: var(--muted); }

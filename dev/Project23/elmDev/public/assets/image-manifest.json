@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "description": "角色立繪／大頭像與場景背景的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
+  "description": "角色立繪／大頭像、場景背景與道具的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
   "conventions": {
     "stand": "去背透明 PNG、9:16 直幅（720x1280）全身立繪",
     "avatar": "去背透明 PNG、3:4 直幅（768x1024）大頭像",
     "scene": "16:9 橫屏（1280x720）背景圖、無人物",
+    "item": "去背透明 PNG、1:1 正方形（768x768）單一道具插畫、無人物、無文字",
     "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度"
   },
   "heroines": [
@@ -81,6 +82,50 @@
       "name": "家裡",
       "path": "scenes/loc_home.png",
       "prompt": "anime visual novel background art, tidy student bedroom at home, wooden desk with books and notebook, bed with soft blankets, window with curtains, warm lamp light, calm personal atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece"
+    }
+  ],
+  "items": [
+    {
+      "id": "item_apology",
+      "name": "道歉點心禮盒",
+      "path": "items/item_apology.png",
+      "prompt": "anime visual novel item illustration, single object, a ribbon-tied pastel pink gift box of assorted homemade cookies and macarons, heartfelt apology gift, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_coffee",
+      "name": "手沖黑咖啡",
+      "path": "items/item_coffee.png",
+      "prompt": "anime visual novel item illustration, single object, a glass pour-over coffee carafe with dripper and gently steaming fresh black coffee beside a small ceramic mug, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_drink",
+      "name": "提神飲料",
+      "path": "items/item_drink.png",
+      "prompt": "anime visual novel item illustration, single object, a chilled metallic blue energy drink can with condensation droplets and a simple abstract lightning wave design, blank unlabeled can with no brand logo, no lettering, centering, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_gear",
+      "name": "高效能學習組",
+      "path": "items/item_gear.png",
+      "prompt": "anime visual novel item illustration, single object group, a compact high-efficiency study kit with a solid navy blue hardcover notebook, sleek silver pen, small digital timer, and colorful sticky notes tabs, distinct colored silhouettes, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_intel_guide",
+      "name": "情報月刊",
+      "path": "items/item_intel_guide.png",
+      "prompt": "anime visual novel item illustration, single object, a glossy monthly campus magazine with a solid deep indigo blue cover fully filled with colorful yellow pink and cyan geometric stars, stripes and circles, densely colored cover with no white or blank areas, no lettering, red ribbon bookmark, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_tape",
+      "name": "運動肌貼",
+      "path": "items/item_tape.png",
+      "prompt": "anime visual novel item illustration, single object, a roll of beige kinesiology sports tape with a partially unrolled strip, athletic rehabilitation supplies, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    },
+    {
+      "id": "item_umbrella",
+      "name": "折疊傘",
+      "path": "items/item_umbrella.png",
+      "prompt": "anime visual novel item illustration, single object, a compact folded umbrella in light sky blue with a wrist strap and a few raindrops, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
     }
   ]
 }
