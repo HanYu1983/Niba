@@ -2,9 +2,13 @@
   "projectKey": "test_story12/第三至七章.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-26T17:40:06.062Z",
-  "selectedRefs": {},
-  "selectedVideos": {},
+  "updatedAt": "2026-12-27T08:35:38.220Z",
+  "selectedRefs": {
+    "aud_f": "t2v_1798208549620_00001_.wav"
+  },
+  "selectedVideos": {
+    "ch5_s02": "_ch5_s02_00007_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
