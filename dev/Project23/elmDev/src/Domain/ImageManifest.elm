@@ -6,6 +6,7 @@ module Domain.ImageManifest exposing
     , standUrl
     , sceneUrl
     , itemUrl
+    , textureUrl
     )
 
 import Dict exposing (Dict)
@@ -21,6 +22,7 @@ type alias ImageManifest =
     , stands : Dict String String
     , scenes : Dict String String
     , items : Dict String String
+    , textures : Dict String String
     }
 
 
@@ -30,22 +32,27 @@ empty =
     , stands = Dict.empty
     , scenes = Dict.empty
     , items = Dict.empty
+    , textures = Dict.empty
     }
 
 
 decode : Decoder ImageManifest
 decode =
-    Decode.map3
-        (\heroines scenes items ->
+    Decode.map4
+        (\heroines scenes items textures ->
             { avatars = Dict.fromList (List.map (\h -> ( h.id, h.avatar )) heroines)
             , stands = Dict.fromList (List.map (\h -> ( h.id, h.stand )) heroines)
             , scenes = scenes
             , items = items
+            , textures = textures
             }
         )
         (Decode.field "heroines" (Decode.list decodeHeroine))
         (decodePathDict "scenes")
         (decodePathDict "items")
+        (Decode.maybe (decodePathDict "textures")
+            |> Decode.map (Maybe.withDefault Dict.empty)
+        )
 
 
 type alias HeroineImage =
@@ -119,3 +126,8 @@ sceneUrl manifest locationId =
 itemUrl : ImageManifest -> String -> Maybe String
 itemUrl manifest itemId =
     Dict.get itemId manifest.items |> Maybe.map assetUrl
+
+
+textureUrl : ImageManifest -> String -> Maybe String
+textureUrl manifest textureId =
+    Dict.get textureId manifest.textures |> Maybe.map assetUrl

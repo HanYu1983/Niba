@@ -802,6 +802,42 @@ view model =
             viewGame model
 
 
+{-| 把 UI 紋理路徑注入 .frame 的 CSS 自訂變數，供按鈕與面板背景套用。
+    若某紋理不存在，CSS 的 var(..., none) 會回退到原本純色／玻璃底色。
+-}
+textureStyle : ImageManifest -> List (Html.Attribute msg)
+textureStyle images =
+    let
+        texVar name texId wash =
+            case ImageManifest.textureUrl images texId of
+                Just url ->
+                    let
+                        value =
+                            if String.isEmpty wash then
+                                "url('" ++ url ++ "')"
+
+                            else
+                                wash ++ ", url('" ++ url ++ "')"
+                    in
+                    [ "--" ++ name ++ ": " ++ value ]
+
+                Nothing ->
+                    []
+
+        declarations =
+            texVar "tex-panel" "tex_panel" "linear-gradient(rgba(255,252,253,0.62), rgba(255,252,253,0.62))"
+                ++ texVar "tex-button" "tex_button" ""
+                ++ texVar "tex-card" "tex_card" "linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72))"
+    in
+    if List.isEmpty declarations then
+        []
+
+    else
+        -- Elm 0.19 的 Html.Attributes.style 用 domNode.style[key]=... 無法設 CSS 自訂屬性，
+        -- 需以 attribute "style" 直接輸出 inline style 字串。
+        [ attribute "style" (String.join "; " declarations) ]
+
+
 {-| 舞台底圖（滿版）：地點頁用該地點場景，其他頁面依分頁挑一個代表場景。
 -}
 frameBackgroundUrl : Model -> Maybe String
@@ -850,7 +886,7 @@ viewGame model =
     , body =
         [ node "style" [] [ text styles ]
         , div [ class "frame-wrap" ]
-            [ div [ class "frame" ]
+            [ div (class "frame" :: textureStyle model.images)
                 [ div (class "frame-bg" :: frameBgStyle) []
                 , viewHud model.isFullscreen model.muted hud
                 , viewNav model
@@ -1921,7 +1957,10 @@ body {
   top: 1.6%; left: 1.5%; right: 1.5%; height: 9.4%;
   display: flex; align-items: center; gap: 0.857em;
   padding: 0 1em;
-  background: rgba(255, 251, 252, 0.9);
+  background-color: rgba(255, 251, 252, 0.9);
+  background-image: var(--tex-card, none);
+  background-size: 14.286em 14.286em;
+  background-repeat: repeat;
   backdrop-filter: blur(0.571em);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 0.929em;
@@ -1970,7 +2009,10 @@ body {
 .nav-btn {
   width: 100%; height: 3.143em; padding: 0 0.571em;
   border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0.786em;
-  background: rgba(255, 251, 252, 0.86); color: var(--ink);
+  background-color: rgba(255, 251, 252, 0.86); color: var(--ink);
+  background-image: var(--tex-panel, none);
+  background-size: 14.286em 14.286em;
+  background-repeat: repeat;
   backdrop-filter: blur(0.429em);
   font: inherit; font-size: 0.929em; font-weight: 700; letter-spacing: 0.036em;
   cursor: pointer; transition: all .15s;
@@ -1978,13 +2020,22 @@ body {
 }
 .nav-btn:hover { border-color: var(--accent); color: var(--accent-deep); transform: translateX(0.107em); }
 .nav-btn.active {
-  background: linear-gradient(135deg, #e17a9b, #c95880); color: #fff; border-color: transparent;
+  background-color: #d96b8a;
+  background-image: var(--tex-button, linear-gradient(135deg, #e17a9b, #c95880));
+  background-size: 9.143em 9.143em;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+  color: #fff; border-color: transparent;
   box-shadow: 0 0.429em 1.143em rgba(184, 77, 112, 0.42);
 }
 .content { position: absolute; z-index: 10; left: 14.4%; right: 1.5%; top: 12.6%; bottom: 2.4%; }
 .content > .panel { position: absolute; inset: 0; }
 .panel {
-  background: rgba(255, 252, 253, 0.93); backdrop-filter: blur(0.571em);
+  background-color: rgba(255, 252, 253, 0.93);
+  background-image: var(--tex-panel, none);
+  background-size: 14.286em 14.286em;
+  background-repeat: repeat;
+  backdrop-filter: blur(0.571em);
   border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 1.143em;
   padding: 1.143em 1.286em 1em; box-shadow: 0 0.714em 2.143em rgba(20, 10, 16, 0.28);
   display: flex; flex-direction: column; overflow: hidden;
@@ -2002,10 +2053,20 @@ body {
 .location-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; }
 .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; align-items: start; }
 .card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 0.857em;
+  background-color: var(--surface);
+  background-image: var(--tex-card, none);
+  background-size: 12.857em 12.857em;
+  background-repeat: repeat;
+  border: 1px solid var(--line); border-radius: 0.857em;
   padding: 1em; display: flex; flex-direction: column; gap: 0.571em;
 }
-.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); padding: 0; overflow: hidden; gap: 0; }
+.location-card {
+  background-color: #fff;
+  background-image: var(--tex-card, linear-gradient(180deg, #fff 0%, #fff9fb 100%));
+  background-size: 12.857em 12.857em;
+  background-repeat: repeat;
+  padding: 0; overflow: hidden; gap: 0;
+}
 .location-cover {
   position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center;
   background-color: #f3e6ea; display: flex; align-items: flex-end;
@@ -2051,15 +2112,42 @@ body {
   cursor: pointer; transition: all .15s; align-self: flex-start;
 }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: var(--accent-deep); }
-.btn-romance { background: linear-gradient(90deg, #e17a9b, #c95880); color: #fff; }
+.btn-primary {
+  background-color: var(--accent);
+  background-image: var(--tex-button, none);
+  background-size: 9.143em 9.143em;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background-color: var(--accent-deep); }
+.btn-romance {
+  background-color: #d96b8a;
+  background-image: var(--tex-button, linear-gradient(90deg, #e17a9b, #c95880));
+  background-size: 9.143em 9.143em;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+  color: #fff;
+}
 .btn-romance:hover:not(:disabled) { filter: brightness(.94); }
-.btn-outline { background: #fff; color: var(--accent-deep); border: 1px solid var(--accent); }
-.btn-outline:hover:not(:disabled) { background: var(--accent-soft); }
+.btn-outline {
+  background-color: #fff;
+  background-image: var(--tex-card, none);
+  background-size: 12.857em 12.857em;
+  background-repeat: repeat;
+  color: var(--accent-deep); border: 1px solid var(--accent);
+}
+.btn-outline:hover:not(:disabled) { background-color: var(--accent-soft); }
 .btn-ghost { background: transparent; color: var(--muted); }
 .btn-ghost:hover { color: var(--ink); }
-.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger {
+  background-color: var(--danger);
+  background-image: var(--tex-button, none);
+  background-size: 9.143em 9.143em;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+  color: #fff;
+}
 .btn-sm { padding: 0.429em 0.857em; font-size: 0.857em; }
 .btn-xs { padding: 0.286em 0.643em; font-size: 0.786em; }
 .detail-view { position: absolute; inset: 0; }
@@ -2166,7 +2254,11 @@ body {
   padding: 1.429em;
 }
 .modal {
-  background: var(--surface); border-radius: 1.143em; padding: 1.714em; width: 100%; max-width: 40em;
+  background-color: var(--surface);
+  background-image: var(--tex-panel, none);
+  background-size: 14.286em 14.286em;
+  background-repeat: repeat;
+  border-radius: 1.143em; padding: 1.714em; width: 100%; max-width: 40em;
   max-height: 92%; overflow-y: auto;
   box-shadow: 0 1.429em 4.286em rgba(60, 30, 45, .35); border: 1px solid var(--line);
 }

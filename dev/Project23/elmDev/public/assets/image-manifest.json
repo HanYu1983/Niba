@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "description": "角色立繪／大頭像、場景背景與道具的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
+  "description": "角色立繪／大頭像、場景背景、道具與 UI 紋理的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
   "conventions": {
     "stand": "去背透明 PNG、9:16 直幅（720x1280）全身立繪",
     "avatar": "去背透明 PNG、3:4 直幅（768x1024）大頭像",
     "scene": "16:9 橫屏（1280x720）背景圖、無人物",
     "item": "去背透明 PNG、1:1 正方形（768x768）單一道具插畫、無人物、無文字",
+    "texture": "1:1 正方形（512x512）可無縫平鋪（seamless tileable）的低對比柔和 UI 紋理，無人物、無物件、無文字、無邊框",
     "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度"
   },
   "heroines": [
@@ -126,6 +127,26 @@
       "name": "折疊傘",
       "path": "items/item_umbrella.png",
       "prompt": "anime visual novel item illustration, single object, a compact folded umbrella in light sky blue with a wrist strap and a few raindrops, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text"
+    }
+  ],
+  "textures": [
+    {
+      "id": "tex_panel",
+      "name": "面板和紙紋",
+      "path": "textures/tex_panel.png",
+      "prompt": "seamless tileable UI background texture, soft pale blush pink washi paper with delicate watercolor wash and subtle fine paper fiber grain, very light and low contrast, gentle cream and rose tints, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution"
+    },
+    {
+      "id": "tex_button",
+      "name": "按鈕絲綢紋",
+      "path": "textures/tex_button.png",
+      "prompt": "seamless tileable UI background texture, soft rose pink satin silk with gentle diagonal sheen and subtle floral damask swirl, delicate watercolor gradient, light and low contrast, pale pink and warm cream tones, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution"
+    },
+    {
+      "id": "tex_card",
+      "name": "卡片櫻花細紋",
+      "path": "textures/tex_card.png",
+      "prompt": "seamless tileable UI background texture, very pale cream white linen paper with tiny scattered cherry blossom petal specks and fine woven texture, ultra subtle low contrast, soft blush pink tints, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution"
     }
   ]
 }
