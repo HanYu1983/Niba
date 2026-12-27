@@ -14,6 +14,7 @@ module Contract.ViewModel exposing
     , PotentialEventVM
     , HeroineFocusDetailVM
     , IntelVM
+    , LocationRefVM
     , HeroineProfileVM
     , InventoryItemVM
     , DialogueNodeType(..)
@@ -181,6 +182,12 @@ type alias IntelVM =
     }
 
 
+type alias LocationRefVM =
+    { locationId : LocationId
+    , name : String
+    }
+
+
 type alias HeroineProfileVM =
     { heroineId : HeroineId
     , name : String
@@ -190,6 +197,7 @@ type alias HeroineProfileVM =
     , icebreakerDone : Bool
     , finalDone : Bool
     , unresolvedNegativeFlag : Bool
+    , currentLocation : Maybe LocationRefVM
     }
 
 
@@ -836,7 +844,23 @@ toHeroineProfileVM state heroine =
     , icebreakerDone = statusIs heroine.icebreakerEventId Completed
     , finalDone = statusIs heroine.finalRelationshipEventId Completed
     , unresolvedNegativeFlag = Engine.hasNegativeFlag state heroine.id
+    , currentLocation = currentLocationOf state heroine.id
     }
+
+
+{-| 角色當下所在的地點（依排程判定）；不在任何地點時為 Nothing。
+-}
+currentLocationOf : GameState -> HeroineId -> Maybe LocationRefVM
+currentLocationOf state heroineId =
+    state.locations
+        |> Dict.values
+        |> List.filter
+            (\location ->
+                Engine.heroineAtLocation state location.id
+                    |> List.any (\h -> h.id == heroineId)
+            )
+        |> List.head
+        |> Maybe.map (\location -> { locationId = location.id, name = location.name })
 
 
 getHeroineProfiles : GameState -> List HeroineProfileVM

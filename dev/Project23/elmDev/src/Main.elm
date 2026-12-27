@@ -473,7 +473,7 @@ viewBody model =
                     viewFocus model.state
 
                 ProfileTab ->
-                    viewProfiles (VM.getHeroineProfiles model.state)
+                    viewProfiles model.images (VM.getHeroineProfiles model.state)
 
                 InventoryTab ->
                     viewInventory (VM.getInventory model.state)
@@ -849,49 +849,103 @@ statusClass status =
             "revoked"
 
 
-viewProfiles : List VM.HeroineProfileVM -> Html Msg
-viewProfiles profiles =
+viewProfiles : ImageManifest -> List VM.HeroineProfileVM -> Html Msg
+viewProfiles images profiles =
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ h2 [] [ text "角色檔案" ]
             , span [ class "subtitle" ] [ text "所有角色的已取得情報與關係階段皆可隨時檢視" ]
             ]
-        , div [ class "profile-grid" ] (List.map viewProfile profiles)
+        , div [ class "profile-grid" ] (List.map (viewProfile images) profiles)
         ]
 
 
-viewProfile : VM.HeroineProfileVM -> Html Msg
-viewProfile profile =
+viewProfile : ImageManifest -> VM.HeroineProfileVM -> Html Msg
+viewProfile images profile =
+    let
+        standStyle =
+            case ImageManifest.standUrl images profile.heroineId of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+
+        avatarStyle =
+            case ImageManifest.avatarUrl images profile.heroineId of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+
+        locationBgUrl =
+            profile.currentLocation
+                |> Maybe.andThen (\loc -> ImageManifest.sceneUrl images loc.locationId)
+
+        visualStyle =
+            case locationBgUrl of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')")
+                    , style "background-size" "cover"
+                    , style "background-position" "center"
+                    ]
+
+                Nothing ->
+                    []
+    in
     div [ class "card profile-card" ]
-        [ div [ class "card-title-row" ]
-            [ h3 [] [ text profile.name ]
-            , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt profile.trust) ]
-            ]
-        , p [ class "bio" ] [ text profile.bio ]
-        , div [ class "stage-tags" ]
-            [ span [ class ("badge " ++ (if profile.icebreakerDone then "badge-ready" else "badge-muted")) ] [ text "破冰" ]
-            , span [ class ("badge " ++ (if profile.finalDone then "badge-ready" else "badge-muted")) ] [ text "最終關係" ]
-            , if profile.unresolvedNegativeFlag then
-                span [ class "badge badge-danger" ] [ text "未消除的心結" ]
+        [ div
+            (classList
+                [ ( "profile-visual", True )
+                , ( "has-bg", locationBgUrl /= Nothing )
+                ]
+                :: visualStyle
+            )
+            ([ div (class "profile-stand" :: standStyle) []
+             ]
+                ++ (case profile.currentLocation of
+                        Just loc ->
+                            [ span [ class "profile-location-tag" ] [ text loc.name ] ]
+
+                        Nothing ->
+                            []
+                   )
+            )
+        , div [ class "profile-body" ]
+            [ div [ class "profile-head" ]
+                [ div (class "profile-avatar" :: avatarStyle) []
+                , div [ class "profile-title" ]
+                    [ h3 [] [ text profile.name ]
+                    , span [ class "badge badge-trust" ] [ text ("信任 " ++ String.fromInt profile.trust) ]
+                    ]
+                ]
+            , p [ class "bio" ] [ text profile.bio ]
+            , div [ class "stage-tags" ]
+                [ span [ class ("badge " ++ (if profile.icebreakerDone then "badge-ready" else "badge-muted")) ] [ text "破冰" ]
+                , span [ class ("badge " ++ (if profile.finalDone then "badge-ready" else "badge-muted")) ] [ text "最終關係" ]
+                , if profile.unresolvedNegativeFlag then
+                    span [ class "badge badge-danger" ] [ text "未消除的心結" ]
+
+                  else
+                    text ""
+                ]
+            , h4 [ class "intel-title" ] [ text ("已取得情報（" ++ String.fromInt (List.length profile.unlockedIntel) ++ "）") ]
+            , if List.isEmpty profile.unlockedIntel then
+                div [ class "muted" ] [ text "尚無情報，可透過「打聽情報」或情報刊物取得。" ]
 
               else
-                text ""
-            ]
-        , h4 [ class "intel-title" ] [ text ("已取得情報（" ++ String.fromInt (List.length profile.unlockedIntel) ++ "）") ]
-        , if List.isEmpty profile.unlockedIntel then
-            div [ class "muted" ] [ text "尚無情報，可透過「打聽情報」或情報刊物取得。" ]
-
-          else
-            ul [ class "intel-list" ]
-                (List.map
-                    (\intel ->
-                        li []
-                            [ span [ class "intel-cat" ] [ text (intel.categoryText ++ "：") ]
-                            , text intel.summary
-                            ]
+                ul [ class "intel-list" ]
+                    (List.map
+                        (\intel ->
+                            li []
+                                [ span [ class "intel-cat" ] [ text (intel.categoryText ++ "：") ]
+                                , text intel.summary
+                                ]
+                        )
+                        profile.unlockedIntel
                     )
-                    profile.unlockedIntel
-                )
+            ]
         ]
 
 
@@ -1414,6 +1468,38 @@ body {
 .status-available { color: var(--ok); }
 .status-completed { color: var(--accent); }
 .status-expired, .status-revoked { color: var(--danger); }
+.profile-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.profile-card { padding: 0; overflow: hidden; gap: 0; }
+.profile-visual {
+  position: relative;
+  height: 230px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  background: linear-gradient(160deg, #fdf1f5 0%, #f8e6ec 60%, #f3e3ea 100%);
+  border-bottom: 1px solid var(--line);
+}
+.profile-visual.has-bg::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, rgba(255, 247, 250, 0.55) 100%);
+}
+.profile-stand {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%;
+  background-size: contain; background-repeat: no-repeat; background-position: center bottom;
+}
+.profile-location-tag {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  font-size: 11px; font-weight: 700; color: var(--accent-deep);
+  background: rgba(255, 255, 255, 0.88); padding: 3px 10px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(120, 70, 90, 0.18);
+}
+.profile-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.profile-head { display: flex; align-items: center; gap: 10px; }
+.profile-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  background-size: cover; background-position: center top; background-color: var(--accent-soft);
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(120, 70, 90, 0.22);
+}
+.profile-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-title h3 { margin: 0; font-size: 16px; }
 .bio { margin: 0; font-size: 13px; color: var(--ink); }
 .stage-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .intel-title { margin: 6px 0 0; font-size: 12px; color: var(--accent-deep); }
