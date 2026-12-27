@@ -6,6 +6,7 @@ import Contract.ViewModel as VM
 import Dict
 import Domain.Data as Data
 import Domain.Engine as Engine
+import Domain.ImageManifest as ImageManifest exposing (ImageManifest)
 import Domain.Types exposing (ActionId, ActionResult(..), EventId, HeroineId, ItemId, LocationId, NextScreen(..), PlayerStats)
 import Html exposing (..)
 import Html.Attributes exposing (..)
@@ -60,6 +61,7 @@ type alias Model =
     { key : Nav.Key
     , url : Url.Url
     , gameData : Maybe Data.GameData
+    , images : ImageManifest
     , state : Domain.Types.GameState
     , tab : Tab
     , mode : Mode
@@ -109,6 +111,7 @@ init flags url key =
             { key = key
             , url = url
             , gameData = Nothing
+            , images = ImageManifest.empty
             , state = placeholderState
             , tab = MapTab
             , mode = NormalMode
@@ -117,10 +120,16 @@ init flags url key =
             , loadError = Nothing
             }
     in
-    case Decode.decodeValue Data.decodeGameData flags of
+    case Decode.decodeValue (Decode.field "gameData" Data.decodeGameData) flags of
         Ok gameData ->
+            let
+                images =
+                    Decode.decodeValue (Decode.field "imageManifest" ImageManifest.decode) flags
+                        |> Result.withDefault ImageManifest.empty
+            in
             ( { baseModel
               | gameData = Just gameData
+              , images = images
               , state = Engine.newGame gameData
               , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
               }
@@ -458,7 +467,7 @@ viewBody model =
         NormalMode ->
             case model.tab of
                 MapTab ->
-                    viewMap (VM.getMapLocations model.state)
+                    viewMap model.images (VM.getMapLocations model.state)
 
                 FocusTab ->
                     viewFocus model.state
@@ -482,42 +491,73 @@ viewBody model =
             div [ class "panel" ] [ div [ class "muted-center" ] [ text "三週結束" ] ]
 
 
-viewMap : List VM.LocationSummaryVM -> Html Msg
-viewMap locations =
+viewMap : ImageManifest -> List VM.LocationSummaryVM -> Html Msg
+viewMap images locations =
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ h2 [] [ text "校園與街景" ]
             , span [ class "subtitle" ] [ text "選擇地點，查看在場角色、常駐行動與商店" ]
             ]
-        , div [ class "location-grid" ] (List.map viewLocationCard locations)
+        , div [ class "location-grid" ] (List.map (viewLocationCard images) locations)
         ]
 
 
-viewLocationCard : VM.LocationSummaryVM -> Html Msg
-viewLocationCard loc =
+viewLocationCard : ImageManifest -> VM.LocationSummaryVM -> Html Msg
+viewLocationCard images loc =
+    let
+        coverStyle =
+            case ImageManifest.sceneUrl images loc.locationId of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+    in
     div [ class "card location-card" ]
-        [ div [ class "card-title-row" ]
-            [ h3 [] [ text loc.name ]
-            , if loc.triggerableEventCount > 0 then
-                span [ class "badge badge-event" ] [ text ("事件 ×" ++ String.fromInt loc.triggerableEventCount) ]
+        [ div (class "location-cover" :: coverStyle)
+            [ div [ class "location-cover-overlay" ]
+                [ h3 [ class "location-cover-title" ] [ text loc.name ]
+                , if loc.triggerableEventCount > 0 then
+                    span [ class "badge badge-event" ] [ text ("事件 ×" ++ String.fromInt loc.triggerableEventCount) ]
 
-              else
-                text ""
+                  else
+                    text ""
+                ]
             ]
-        , div [ class "card-meta" ]
-            [ if List.isEmpty loc.presentHeroineNames then
-                span [ class "muted" ] [ text "目前沒有人在場" ]
+        , div [ class "location-body" ]
+            [ if List.isEmpty loc.presentHeroines then
+                div [ class "heroine-badges heroine-badges-empty" ]
+                    [ span [ class "muted" ] [ text "目前沒有人在場" ] ]
 
               else
-                div [ class "heroine-tags" ]
-                    (List.map (\n -> span [ class "heroine-tag" ] [ text n ]) loc.presentHeroineNames)
-            , if loc.hasShop then
-                span [ class "badge badge-shop" ] [ text "商店" ]
+                div [ class "heroine-badges" ]
+                    (List.map (viewHeroineBadge images) loc.presentHeroines)
+            , div [ class "card-meta" ]
+                [ if loc.hasShop then
+                    span [ class "badge badge-shop" ] [ text "商店" ]
 
-              else
-                text ""
+                  else
+                    text ""
+                , button [ class "btn btn-primary btn-sm", onClick (OpenLocation loc.locationId) ] [ text "進入地點" ]
+                ]
             ]
-        , button [ class "btn btn-primary btn-sm", onClick (OpenLocation loc.locationId) ] [ text "進入地點" ]
+        ]
+
+
+viewHeroineBadge : ImageManifest -> VM.PresentHeroineBadgeVM -> Html Msg
+viewHeroineBadge images badge =
+    let
+        avatarStyle =
+            case ImageManifest.avatarUrl images badge.heroineId of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+    in
+    div [ class "heroine-badge", title badge.name ]
+        [ div (class "heroine-avatar" :: avatarStyle) []
+        , span [ class "heroine-badge-name" ] [ text badge.name ]
         ]
 
 
@@ -1284,7 +1324,31 @@ body {
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px; display: flex; flex-direction: column; gap: 8px;
 }
-.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); }
+.location-card { background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); padding: 0; overflow: hidden; gap: 0; }
+.location-cover {
+  position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center;
+  background-color: #f3e6ea; display: flex; align-items: flex-end;
+}
+.location-cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(40, 24, 32, 0) 45%, rgba(40, 24, 32, 0.62) 100%);
+  pointer-events: none;
+}
+.location-cover-overlay {
+  position: relative; z-index: 1; width: 100%; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; padding: 10px 12px;
+}
+.location-cover-title { margin: 0; font-size: 16px; color: #fff; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55); }
+.location-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.heroine-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 42px; }
+.heroine-badges-empty { min-height: 42px; }
+.heroine-badge { display: flex; align-items: center; gap: 6px; }
+.heroine-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background-size: cover; background-position: center top; background-color: var(--accent-soft);
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(120, 70, 90, 0.22);
+}
+.heroine-badge-name { font-size: 12px; font-weight: 700; color: var(--accent-deep); }
 .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .card-title-row h3 { margin: 0; font-size: 15px; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-height: 24px; }

@@ -1,6 +1,7 @@
 module Contract.ViewModel exposing
     ( HudViewModel
     , LocationSummaryVM
+    , PresentHeroineBadgeVM
     , ActionVM
     , RevokeWarningVM
     , TriggerableEventVM
@@ -62,10 +63,16 @@ type alias HudViewModel =
     }
 
 
+type alias PresentHeroineBadgeVM =
+    { heroineId : HeroineId
+    , name : String
+    }
+
+
 type alias LocationSummaryVM =
     { locationId : LocationId
     , name : String
-    , presentHeroineNames : List String
+    , presentHeroines : List PresentHeroineBadgeVM
     , triggerableEventCount : Int
     , hasShop : Bool
     }
@@ -593,7 +600,7 @@ getMapLocations state =
                 in
                 { locationId = location.id
                 , name = location.name
-                , presentHeroineNames = List.map .name presentHeroines
+                , presentHeroines = List.map (\h -> { heroineId = h.id, name = h.name }) presentHeroines
                 , triggerableEventCount = count
                 , hasShop = not (List.isEmpty location.shopItems)
                 }
