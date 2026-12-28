@@ -555,6 +555,126 @@
       "scene": "the flower stall at golden hour with soft romantic backlight, a bouquet of flowers wrapped in kraft paper on the counter, warm intimate mood",
       "motion": "holding out a specially saved bouquet toward the viewer",
       "expression": "a tender emotional smile with slightly glistening eyes"
+    },
+    {
+      "id": "ev_lin_pass",
+      "name": "走道上的擦身",
+      "heroineId": "h_lin",
+      "trustStage": 1,
+      "path": "events/ev_lin_pass.png",
+      "scene": "a quiet sunlit school library aisle in afternoon, tall wooden bookshelves on both sides, warm light slanting across the floor, brief fleeting moment atmosphere",
+      "motion": "walking past the window table carrying two books, glancing up briefly",
+      "expression": "a shy reserved glance"
+    },
+    {
+      "id": "ev_lin_shelf",
+      "name": "書架間的理由",
+      "heroineId": "h_lin",
+      "trustStage": 2,
+      "path": "events/ev_lin_shelf.png",
+      "scene": "between tall wooden bookshelves in a quiet school library, an old hardcover book with a handwritten label on the spine, soft warm afternoon light, thoughtful intimate atmosphere",
+      "motion": "pulling an old book from the shelf and turning slightly toward the viewer",
+      "expression": "a serious earnest expression"
+    },
+    {
+      "id": "ev_lin_rain",
+      "name": "屋簷下的雨聲",
+      "heroineId": "h_lin",
+      "trustStage": 2,
+      "path": "events/ev_lin_rain.png",
+      "scene": "under the eaves of a school library entrance in sudden afternoon rain, a few people waiting, wet pavement and rain streaks, cool blue rain light with warm doorway glow, gentle fleeting atmosphere",
+      "motion": "standing at the outer edge of the eaves holding a stack of books, book corners slightly damp",
+      "expression": "a quiet grateful expression"
+    },
+    {
+      "id": "ev_yuxi_pass",
+      "name": "公園的並肩",
+      "heroineId": "h_yuxi",
+      "trustStage": 1,
+      "path": "events/ev_yuxi_pass.png",
+      "scene": "a neighbourhood park running path in early morning with dew and sparse joggers, soft cool morning light through trees, fresh lively atmosphere",
+      "motion": "running past and raising a hand in a casual backward wave",
+      "expression": "a bright playful grin"
+    },
+    {
+      "id": "ev_yuxi_train",
+      "name": "她也注意到你在練",
+      "heroineId": "h_yuxi",
+      "trustStage": 2,
+      "path": "events/ev_yuxi_train.png",
+      "scene": "a school gymnasium weight training area in afternoon, mirrors and racks of weights, bright daylight through tall windows, friendly athletic atmosphere",
+      "motion": "leaning casually against the equipment beside the mirror, offering a form check",
+      "expression": "a curious encouraging smile"
+    },
+    {
+      "id": "ev_yuxi_dusk",
+      "name": "跑道上的黃昏",
+      "heroineId": "h_yuxi",
+      "trustStage": 2,
+      "path": "events/ev_yuxi_dusk.png",
+      "scene": "a school running track at sunset, orange sky and long shadows across the lanes, quiet after-practice atmosphere, warm gentle light",
+      "motion": "walking a slow cool-down lap alone, raising a hand in a small wave",
+      "expression": "a tired but softened expression"
+    },
+    {
+      "id": "ev_su_pass",
+      "name": "門口的短暫照面",
+      "heroineId": "h_su",
+      "trustStage": 1,
+      "path": "events/ev_su_pass.png",
+      "scene": "the doorway of a cozy corner cafe in daytime, warm coffee aroma and soft pendant light, a brief passing moment atmosphere",
+      "motion": "bending to tidy a tray behind the counter, glancing up with a small nod",
+      "expression": "a polite brief smile"
+    },
+    {
+      "id": "ev_su_shift",
+      "name": "一起收店",
+      "heroineId": "h_su",
+      "trustStage": 2,
+      "path": "events/ev_su_shift.png",
+      "scene": "a cozy corner cafe half an hour before closing, cups being gathered and chairs stacked, dim warm pendant lamps, quiet companionable atmosphere",
+      "motion": "humming softly while wiping down the counter, glancing over with an inviting look",
+      "expression": "a warm relaxed smile"
+    },
+    {
+      "id": "ev_su_late",
+      "name": "打烊前的最後一杯",
+      "heroineId": "h_su",
+      "trustStage": 3,
+      "path": "events/ev_su_late.png",
+      "scene": "a cozy corner cafe at night with half the lights off, chairs flipped onto tables, one last cup of black coffee on the counter, intimate quiet night atmosphere",
+      "motion": "pushing the last cup of black coffee across the counter",
+      "expression": "a slightly shy gentle expression"
+    },
+    {
+      "id": "ev_ruo_pass",
+      "name": "花攤前的駐足",
+      "heroineId": "h_ruo",
+      "trustStage": 1,
+      "path": "events/ev_ruo_pass.png",
+      "scene": "a small flower stall on a sunny shopping street with seasonal flowers in buckets, soft afternoon light, calm everyday atmosphere",
+      "motion": "changing the water for a bouquet, looking up with a small smile",
+      "expression": "a gentle welcoming smile"
+    },
+    {
+      "id": "ev_ruo_water",
+      "name": "搬花桶的午後",
+      "heroineId": "h_ruo",
+      "trustStage": 2,
+      "path": "events/ev_ruo_water.png",
+      "scene": "beside a small flower stall on a shopping street in afternoon, a heavy water bucket full of flowers, warm sunlight and soft shadows, helpful warm atmosphere",
+      "motion": "trying to lift a heavy water bucket, looking up apologetically",
+      "expression": "a slightly embarrassed grateful expression"
+    },
+    {
+      "id": "ev_ruo_closing",
+      "name": "打烊後的花語",
+      "heroineId": "h_ruo",
+      "trustStage": 3,
+      "path": "events/ev_ruo_closing.png",
+      "scene": "a small flower stall on a shopping street at dusk, street lamps coming on one by one, the display rack being folded away, quiet golden twilight atmosphere",
+      "motion": "carrying the last bouquet into the stall and turning back in surprise",
+      "expression": "a shy touched expression"
     }
   ]
 }

@@ -26,9 +26,9 @@
       "label": "林詩涵/大頭像",
       "type": "character",
       "path": "characters/h_lin/avatar.png",
-      "bytes": 1226260,
+      "bytes": 1245746,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 768,
         "height": 1024,
         "removeBackground": true,
@@ -39,10 +39,10 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin"
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin"
         }
       },
-      "generatedAt": "2026-12-28T12:06:16.828Z"
+      "generatedAt": "2026-12-28T18:39:10.222Z"
     },
     "characters/h_yuxi/stand.png": {
       "id": "h_yuxi",
@@ -455,9 +455,9 @@
       "label": "客套的書桌閒聊/事件圖/階段1 陌生・正式",
       "type": "event",
       "path": "events/ev_lin_chat1.png",
-      "bytes": 1140249,
+      "bytes": 1175154,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon with tall wooden bookshelves and a large window table, warm golden afternoon light, calm scholarly atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance, sitting politely at the window desk with a classic hardcover book, a reserved gentle smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon with tall wooden bookshelves and a large window table, warm golden afternoon light, calm scholarly atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance, sitting politely at the window desk with a classic hardcover book, a reserved gentle smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -498,7 +498,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance",
           "trustStage": 1,
           "trustRange": "0-20",
@@ -507,16 +507,16 @@
           "expression": "a reserved gentle smile"
         }
       },
-      "generatedAt": "2026-12-28T12:10:34.621Z"
+      "generatedAt": "2026-12-28T18:42:00.541Z"
     },
     "events/ev_lin_chat2.png": {
       "id": "ev_lin_chat2",
       "label": "共讀的午後/事件圖/階段2 禮貌・端莊",
       "type": "event",
       "path": "events/ev_lin_chat2.png",
-      "bytes": 1154259,
+      "bytes": 1223755,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon, window reading table with two open books and a shared calm moment, warm sunlight drifting across the wooden desk, intimate serene atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, gently sliding her book closer, a soft warm smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon, window reading table with two open books and a shared calm moment, warm sunlight drifting across the wooden desk, intimate serene atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, gently sliding her book closer, a soft warm smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -557,7 +557,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance",
           "trustStage": 2,
           "trustRange": "21-40",
@@ -566,16 +566,16 @@
           "expression": "a soft warm smile"
         }
       },
-      "generatedAt": "2026-12-28T12:10:56.057Z"
+      "generatedAt": "2026-12-28T18:42:23.725Z"
     },
     "events/ev_lin_icebreak.png": {
       "id": "ev_lin_icebreak",
       "label": "雨聲裡的借書證/事件圖/階段2 禮貌・端莊",
       "type": "event",
       "path": "events/ev_lin_icebreak.png",
-      "bytes": 1312091,
+      "bytes": 1270468,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, deep aisle of a school library with a gust of wind scattering loose pages and a library card across the floor, soft overcast light through tall windows, gentle breeze, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, crouching slightly to gather the scattered papers, a flustered shy expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, deep aisle of a school library with a gust of wind scattering loose pages and a library card across the floor, soft overcast light through tall windows, gentle breeze, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, crouching slightly to gather the scattered papers, a flustered shy expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -616,7 +616,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance",
           "trustStage": 2,
           "trustRange": "21-40",
@@ -625,16 +625,16 @@
           "expression": "a flustered shy expression"
         }
       },
-      "generatedAt": "2026-12-28T12:11:18.118Z"
+      "generatedAt": "2026-12-28T18:42:46.981Z"
     },
     "events/ev_lin_umbrella.png": {
       "id": "ev_lin_umbrella",
       "label": "傘下的約定/事件圖/階段3 熟悉・柔和",
       "type": "event",
       "path": "events/ev_lin_umbrella.png",
-      "bytes": 1249205,
+      "bytes": 1295844,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, evening rain pouring outside a school library entrance, people waiting under the eaves, wet pavement and raindrops on glass, cool blue evening light with warm interior glow, romantic rainy atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, standing under the eaves gazing at the heavy rain with a folded umbrella in hand, a soft hopeful expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, evening rain pouring outside a school library entrance, people waiting under the eaves, wet pavement and raindrops on glass, cool blue evening light with warm interior glow, romantic rainy atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, standing under the eaves gazing at the heavy rain with a folded umbrella in hand, a soft hopeful expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -675,7 +675,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look",
           "trustStage": 3,
           "trustRange": "41-60",
@@ -684,16 +684,16 @@
           "expression": "a soft hopeful expression"
         }
       },
-      "generatedAt": "2026-12-28T12:11:50.280Z"
+      "generatedAt": "2026-12-28T18:43:09.865Z"
     },
     "events/ev_lin_hurt.png": {
       "id": "ev_lin_hurt",
       "label": "沒說完的話/事件圖/階段3 熟悉・柔和",
       "type": "event",
       "path": "events/ev_lin_hurt.png",
-      "bytes": 1206572,
+      "bytes": 1198085,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet corner of a school library in late afternoon, muted warm light, hushed heavy silence, emotional introspective atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, gently closing a hardcover book with lowered eyes, a fragile subdued expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet corner of a school library in late afternoon, muted warm light, hushed heavy silence, emotional introspective atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, gently closing a hardcover book with lowered eyes, a fragile subdued expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -734,7 +734,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look",
           "trustStage": 3,
           "trustRange": "41-60",
@@ -743,16 +743,16 @@
           "expression": "a fragile subdued expression"
         }
       },
-      "generatedAt": "2026-12-28T12:12:11.801Z"
+      "generatedAt": "2026-12-28T18:43:31.184Z"
     },
     "events/ev_lin_apology.png": {
       "id": "ev_lin_apology",
       "label": "補償・真誠的歉意/事件圖/階段4 親近・放鬆",
       "type": "event",
       "path": "events/ev_lin_apology.png",
-      "bytes": 1192118,
+      "bytes": 1164344,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the old window seat of a school library in afternoon, a ribbon-tied pastel pink gift box of cookies on the table, warm soft sunlight, reconciliation atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease, sitting across the desk, a gentle forgiving smile and slightly moved eyes, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the old window seat of a school library in afternoon, a ribbon-tied pastel pink gift box of cookies on the table, warm soft sunlight, reconciliation atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease, sitting across the desk, a gentle forgiving smile and slightly moved eyes, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -793,7 +793,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease",
           "trustStage": 4,
           "trustRange": "61-80",
@@ -802,16 +802,16 @@
           "expression": "a gentle forgiving smile and slightly moved eyes"
         }
       },
-      "generatedAt": "2026-12-28T12:12:35.298Z"
+      "generatedAt": "2026-12-28T18:43:54.400Z"
     },
     "events/ev_lin_final.png": {
       "id": "ev_lin_final",
       "label": "書籤的去向/事件圖/階段5 親密・隨性",
       "type": "event",
       "path": "events/ev_lin_final.png",
-      "bytes": 1205621,
+      "bytes": 1200917,
       "input": {
-        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school library after closing bell at dusk, only one warm desk lamp glowing by the window table, warm golden lamplight against dim shelves, intimate romantic climactic atmosphere, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look, gently placing a bookmark between the pages of a shared book, a tender heartfelt smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school library after closing bell at dusk, only one warm desk lamp glowing by the window table, warm golden lamplight against dim shelves, intimate romantic climactic atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look, gently placing a bookmark between the pages of a shared book, a tender heartfelt smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
@@ -852,7 +852,7 @@
         },
         "parts": {
           "heroineId": "h_lin",
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look",
           "trustStage": 5,
           "trustRange": "81-100",
@@ -861,7 +861,7 @@
           "expression": "a tender heartfelt smile"
         }
       },
-      "generatedAt": "2026-12-28T12:12:58.003Z"
+      "generatedAt": "2026-12-28T18:44:16.024Z"
     },
     "events/ev_yuxi_chat1.png": {
       "id": "ev_yuxi_chat1",
@@ -1458,9 +1458,9 @@
       "label": "林詩涵/立繪/階段1 陌生・正式",
       "type": "character",
       "path": "characters/h_lin/stand_1.png",
-      "bytes": 1004250,
+      "bytes": 998269,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
@@ -1471,22 +1471,23 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance",
           "trustStage": 1,
-          "trustRange": "0-20"
+          "trustRange": "0-20",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:06:29.996Z"
+      "generatedAt": "2026-12-28T18:39:24.392Z"
     },
     "characters/h_lin/stand_2.png": {
       "id": "h_lin",
       "label": "林詩涵/立繪/階段2 禮貌・端莊",
       "type": "character",
       "path": "characters/h_lin/stand_2.png",
-      "bytes": 1144658,
+      "bytes": 1072349,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
@@ -1497,22 +1498,23 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance",
           "trustStage": 2,
-          "trustRange": "21-40"
+          "trustRange": "21-40",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:06:43.176Z"
+      "generatedAt": "2026-12-28T18:39:38.004Z"
     },
     "characters/h_lin/stand_3.png": {
       "id": "h_lin",
       "label": "林詩涵/立繪/階段3 熟悉・柔和",
       "type": "character",
       "path": "characters/h_lin/stand_3.png",
-      "bytes": 1271743,
+      "bytes": 1407697,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
@@ -1523,22 +1525,23 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look",
           "trustStage": 3,
-          "trustRange": "41-60"
+          "trustRange": "41-60",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:06:55.880Z"
+      "generatedAt": "2026-12-28T18:39:51.655Z"
     },
     "characters/h_lin/stand_4.png": {
       "id": "h_lin",
       "label": "林詩涵/立繪/階段4 親近・放鬆",
       "type": "character",
       "path": "characters/h_lin/stand_4.png",
-      "bytes": 1256395,
+      "bytes": 1111629,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
@@ -1549,22 +1552,23 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease",
           "trustStage": 4,
-          "trustRange": "61-80"
+          "trustRange": "61-80",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:07:09.782Z"
+      "generatedAt": "2026-12-28T18:40:03.984Z"
     },
     "characters/h_lin/stand_5.png": {
       "id": "h_lin",
       "label": "林詩涵/立繪/階段5 親密・隨性",
       "type": "character",
       "path": "characters/h_lin/stand_5.png",
-      "bytes": 1086186,
+      "bytes": 1102276,
       "input": {
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
@@ -1575,20 +1579,21 @@
           "bgRemoval": "birefnet.safetensors"
         },
         "parts": {
-          "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
           "outfit": "wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look",
           "trustStage": 5,
-          "trustRange": "81-100"
+          "trustRange": "81-100",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:07:21.948Z"
+      "generatedAt": "2026-12-28T18:40:17.984Z"
     },
     "characters/h_yuxi/stand_1.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪/階段1 陌生・正式",
       "type": "character",
       "path": "characters/h_yuxi/stand_1.png",
-      "bytes": 1067599,
+      "bytes": 1126876,
       "input": {
         "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
@@ -1604,17 +1609,18 @@
           "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
           "outfit": "wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance",
           "trustStage": 1,
-          "trustRange": "0-20"
+          "trustRange": "0-20",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:08:02.105Z"
+      "generatedAt": "2026-12-28T18:40:30.187Z"
     },
     "characters/h_yuxi/stand_2.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪/階段2 禮貌・端莊",
       "type": "character",
       "path": "characters/h_yuxi/stand_2.png",
-      "bytes": 1043329,
+      "bytes": 1020646,
       "input": {
         "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
@@ -1630,17 +1636,18 @@
           "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
           "outfit": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance",
           "trustStage": 2,
-          "trustRange": "21-40"
+          "trustRange": "21-40",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:08:15.812Z"
+      "generatedAt": "2026-12-28T18:40:44.461Z"
     },
     "characters/h_yuxi/stand_3.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪/階段3 熟悉・柔和",
       "type": "character",
       "path": "characters/h_yuxi/stand_3.png",
-      "bytes": 1172578,
+      "bytes": 1190598,
       "input": {
         "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a blue track jacket left open over a casual tank top and athletic shorts with a sweatband, relaxed energetic look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
@@ -1656,17 +1663,18 @@
           "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
           "outfit": "wearing a blue track jacket left open over a casual tank top and athletic shorts with a sweatband, relaxed energetic look",
           "trustStage": 3,
-          "trustRange": "41-60"
+          "trustRange": "41-60",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:08:27.904Z"
+      "generatedAt": "2026-12-28T18:40:58.065Z"
     },
     "characters/h_yuxi/stand_4.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪/階段4 親近・放鬆",
       "type": "character",
       "path": "characters/h_yuxi/stand_4.png",
-      "bytes": 1065849,
+      "bytes": 1283995,
       "input": {
         "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a loose oversized hoodie and joggers after practice, ponytail slightly messy, sports towel around the neck, comfortable easygoing look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
@@ -1682,17 +1690,18 @@
           "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
           "outfit": "wearing a loose oversized hoodie and joggers after practice, ponytail slightly messy, sports towel around the neck, comfortable easygoing look",
           "trustStage": 4,
-          "trustRange": "61-80"
+          "trustRange": "61-80",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:08:40.688Z"
+      "generatedAt": "2026-12-28T18:41:11.669Z"
     },
     "characters/h_yuxi/stand_5.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪/階段5 親密・隨性",
       "type": "character",
       "path": "characters/h_yuxi/stand_5.png",
-      "bytes": 1103806,
+      "bytes": 1112209,
       "input": {
         "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a plain solid navy blue oversized blank t-shirt with no lettering, no logo, no printed text and comfy grey shorts, hair down in a loose ponytail, barefoot, playful carefree unguarded intimate look, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
@@ -1708,10 +1717,11 @@
           "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
           "outfit": "wearing a plain solid navy blue oversized blank t-shirt with no lettering, no logo, no printed text and comfy grey shorts, hair down in a loose ponytail, barefoot, playful carefree unguarded intimate look",
           "trustStage": 5,
-          "trustRange": "81-100"
+          "trustRange": "81-100",
+          "standFrame": "full body standing pose, facing viewer"
         }
       },
-      "generatedAt": "2026-12-28T12:18:21.233Z"
+      "generatedAt": "2026-12-28T18:41:25.640Z"
     },
     "characters/h_su/stand_1.png": {
       "id": "h_su",
@@ -2236,8 +2246,716 @@
         }
       },
       "generatedAt": "2026-12-28T16:41:28.941Z"
+    },
+    "events/ev_lin_pass.png": {
+      "id": "ev_lin_pass",
+      "label": "走道上的擦身/事件圖/階段1 陌生・正式",
+      "type": "event",
+      "path": "events/ev_lin_pass.png",
+      "bytes": 1262230,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library aisle in afternoon, tall wooden bookshelves on both sides, warm light slanting across the floor, brief fleeting moment atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance, walking past the window table carrying two books, glancing up briefly, a shy reserved glance, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_lin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "outfit": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "scene": "a quiet sunlit school library aisle in afternoon, tall wooden bookshelves on both sides, warm light slanting across the floor, brief fleeting moment atmosphere",
+          "motion": "walking past the window table carrying two books, glancing up briefly",
+          "expression": "a shy reserved glance"
+        }
+      },
+      "generatedAt": "2026-12-28T18:44:38.032Z"
+    },
+    "events/ev_lin_shelf.png": {
+      "id": "ev_lin_shelf",
+      "label": "書架間的理由/事件圖/階段2 禮貌・端莊",
+      "type": "event",
+      "path": "events/ev_lin_shelf.png",
+      "bytes": 1301256,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, between tall wooden bookshelves in a quiet school library, an old hardcover book with a handwritten label on the spine, soft warm afternoon light, thoughtful intimate atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, pulling an old book from the shelf and turning slightly toward the viewer, a serious earnest expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_lin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "outfit": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "between tall wooden bookshelves in a quiet school library, an old hardcover book with a handwritten label on the spine, soft warm afternoon light, thoughtful intimate atmosphere",
+          "motion": "pulling an old book from the shelf and turning slightly toward the viewer",
+          "expression": "a serious earnest expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:44:59.950Z"
+    },
+    "events/ev_lin_rain.png": {
+      "id": "ev_lin_rain",
+      "label": "屋簷下的雨聲/事件圖/階段2 禮貌・端莊",
+      "type": "event",
+      "path": "events/ev_lin_rain.png",
+      "bytes": 1232250,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, under the eaves of a school library entrance in sudden afternoon rain, a few people waiting, wet pavement and rain streaks, cool blue rain light with warm doorway glow, gentle fleeting atmosphere, Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin, wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance, standing at the outer edge of the eaves holding a stack of books, book corners slightly damp, a quiet grateful expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_lin",
+          "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+          "outfit": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "under the eaves of a school library entrance in sudden afternoon rain, a few people waiting, wet pavement and rain streaks, cool blue rain light with warm doorway glow, gentle fleeting atmosphere",
+          "motion": "standing at the outer edge of the eaves holding a stack of books, book corners slightly damp",
+          "expression": "a quiet grateful expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:45:23.265Z"
+    },
+    "events/ev_yuxi_pass.png": {
+      "id": "ev_yuxi_pass",
+      "label": "公園的並肩/事件圖/階段1 陌生・正式",
+      "type": "event",
+      "path": "events/ev_yuxi_pass.png",
+      "bytes": 1232705,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a neighbourhood park running path in early morning with dew and sparse joggers, soft cool morning light through trees, fresh lively atmosphere, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance, running past and raising a hand in a casual backward wave, a bright playful grin, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_yuxi",
+          "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
+          "outfit": "wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "scene": "a neighbourhood park running path in early morning with dew and sparse joggers, soft cool morning light through trees, fresh lively atmosphere",
+          "motion": "running past and raising a hand in a casual backward wave",
+          "expression": "a bright playful grin"
+        }
+      },
+      "generatedAt": "2026-12-28T18:45:44.985Z"
+    },
+    "events/ev_yuxi_train.png": {
+      "id": "ev_yuxi_train",
+      "label": "她也注意到你在練/事件圖/階段2 禮貌・端莊",
+      "type": "event",
+      "path": "events/ev_yuxi_train.png",
+      "bytes": 1265259,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school gymnasium weight training area in afternoon, mirrors and racks of weights, bright daylight through tall windows, friendly athletic atmosphere, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance, leaning casually against the equipment beside the mirror, offering a form check, a curious encouraging smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_yuxi",
+          "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
+          "outfit": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "a school gymnasium weight training area in afternoon, mirrors and racks of weights, bright daylight through tall windows, friendly athletic atmosphere",
+          "motion": "leaning casually against the equipment beside the mirror, offering a form check",
+          "expression": "a curious encouraging smile"
+        }
+      },
+      "generatedAt": "2026-12-28T18:46:07.964Z"
+    },
+    "events/ev_yuxi_dusk.png": {
+      "id": "ev_yuxi_dusk",
+      "label": "跑道上的黃昏/事件圖/階段2 禮貌・端莊",
+      "type": "event",
+      "path": "events/ev_yuxi_dusk.png",
+      "bytes": 1210103,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school running track at sunset, orange sky and long shadows across the lanes, quiet after-practice atmosphere, warm gentle light, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin, wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance, walking a slow cool-down lap alone, raising a hand in a small wave, a tired but softened expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_yuxi",
+          "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
+          "outfit": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "a school running track at sunset, orange sky and long shadows across the lanes, quiet after-practice atmosphere, warm gentle light",
+          "motion": "walking a slow cool-down lap alone, raising a hand in a small wave",
+          "expression": "a tired but softened expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:46:30.846Z"
+    },
+    "events/ev_su_pass.png": {
+      "id": "ev_su_pass",
+      "label": "門口的短暫照面/事件圖/階段1 陌生・正式",
+      "type": "event",
+      "path": "events/ev_su_pass.png",
+      "bytes": 1199073,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the doorway of a cozy corner cafe in daytime, warm coffee aroma and soft pendant light, a brief passing moment atmosphere, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin, wearing a crisp professional cafe uniform, neatly tied beige apron over a pressed striped blouse and dark tailored slacks, polished courteous staff appearance, bending to tidy a tray behind the counter, glancing up with a small nod, a polite brief smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_su",
+          "head": "Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin",
+          "outfit": "wearing a crisp professional cafe uniform, neatly tied beige apron over a pressed striped blouse and dark tailored slacks, polished courteous staff appearance",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "scene": "the doorway of a cozy corner cafe in daytime, warm coffee aroma and soft pendant light, a brief passing moment atmosphere",
+          "motion": "bending to tidy a tray behind the counter, glancing up with a small nod",
+          "expression": "a polite brief smile"
+        }
+      },
+      "generatedAt": "2026-12-28T18:46:59.833Z"
+    },
+    "events/ev_su_shift.png": {
+      "id": "ev_su_shift",
+      "label": "一起收店/事件圖/階段2 禮貌・端莊",
+      "type": "event",
+      "path": "events/ev_su_shift.png",
+      "bytes": 1177089,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe half an hour before closing, cups being gathered and chairs stacked, dim warm pendant lamps, quiet companionable atmosphere, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin, wearing a tidy beige apron over a striped blouse and dark slacks with a small name tag, warm welcoming neat appearance, humming softly while wiping down the counter, glancing over with an inviting look, a warm relaxed smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_su",
+          "head": "Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin",
+          "outfit": "wearing a tidy beige apron over a striped blouse and dark slacks with a small name tag, warm welcoming neat appearance",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "a cozy corner cafe half an hour before closing, cups being gathered and chairs stacked, dim warm pendant lamps, quiet companionable atmosphere",
+          "motion": "humming softly while wiping down the counter, glancing over with an inviting look",
+          "expression": "a warm relaxed smile"
+        }
+      },
+      "generatedAt": "2026-12-28T18:47:22.518Z"
+    },
+    "events/ev_su_late.png": {
+      "id": "ev_su_late",
+      "label": "打烊前的最後一杯/事件圖/階段3 熟悉・柔和",
+      "type": "event",
+      "path": "events/ev_su_late.png",
+      "bytes": 1130144,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe at night with half the lights off, chairs flipped onto tables, one last cup of black coffee on the counter, intimate quiet night atmosphere, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin, wearing a beige apron loosely tied over a soft knit top and casual trousers with a delicate pendant necklace, relaxed designer flair, pushing the last cup of black coffee across the counter, a slightly shy gentle expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_su",
+          "head": "Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin",
+          "outfit": "wearing a beige apron loosely tied over a soft knit top and casual trousers with a delicate pendant necklace, relaxed designer flair",
+          "trustStage": 3,
+          "trustRange": "41-60",
+          "scene": "a cozy corner cafe at night with half the lights off, chairs flipped onto tables, one last cup of black coffee on the counter, intimate quiet night atmosphere",
+          "motion": "pushing the last cup of black coffee across the counter",
+          "expression": "a slightly shy gentle expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:47:45.448Z"
+    },
+    "events/ev_ruo_pass.png": {
+      "id": "ev_ruo_pass",
+      "label": "花攤前的駐足/事件圖/階段1 陌生・正式",
+      "type": "event",
+      "path": "events/ev_ruo_pass.png",
+      "bytes": 1344753,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a small flower stall on a sunny shopping street with seasonal flowers in buckets, soft afternoon light, calm everyday atmosphere, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform, changing the water for a bouquet, looking up with a small smile, a gentle welcoming smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "scene": "a small flower stall on a sunny shopping street with seasonal flowers in buckets, soft afternoon light, calm everyday atmosphere",
+          "motion": "changing the water for a bouquet, looking up with a small smile",
+          "expression": "a gentle welcoming smile"
+        }
+      },
+      "generatedAt": "2026-12-28T18:48:07.048Z"
+    },
+    "events/ev_ruo_water.png": {
+      "id": "ev_ruo_water",
+      "label": "搬花桶的午後/事件圖/階段2 初識・親切",
+      "type": "event",
+      "path": "events/ev_ruo_water.png",
+      "bytes": 1343706,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, beside a small flower stall on a shopping street in afternoon, a heavy water bucket full of flowers, warm sunlight and soft shadows, helpful warm atmosphere, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look, trying to lift a heavy water bucket, looking up apologetically, a slightly embarrassed grateful expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "beside a small flower stall on a shopping street in afternoon, a heavy water bucket full of flowers, warm sunlight and soft shadows, helpful warm atmosphere",
+          "motion": "trying to lift a heavy water bucket, looking up apologetically",
+          "expression": "a slightly embarrassed grateful expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:48:30.560Z"
+    },
+    "events/ev_ruo_closing.png": {
+      "id": "ev_ruo_closing",
+      "label": "打烊後的花語/事件圖/階段3 熟悉・放鬆",
+      "type": "event",
+      "path": "events/ev_ruo_closing.png",
+      "bytes": 1343196,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a small flower stall on a shopping street at dusk, street lamps coming on one by one, the display rack being folded away, quiet golden twilight atmosphere, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile, carrying the last bouquet into the stall and turning back in surprise, a shy touched expression, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile",
+          "trustStage": 3,
+          "trustRange": "41-60",
+          "scene": "a small flower stall on a shopping street at dusk, street lamps coming on one by one, the display rack being folded away, quiet golden twilight atmosphere",
+          "motion": "carrying the last bouquet into the stall and turning back in surprise",
+          "expression": "a shy touched expression"
+        }
+      },
+      "generatedAt": "2026-12-28T18:48:51.845Z"
     }
   },
   "manifest": "image-manifest.json",
-  "updatedAt": "2026-12-28T16:47:43.503Z"
+  "updatedAt": "2026-12-28T18:48:51.847Z"
 }
