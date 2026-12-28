@@ -70,8 +70,8 @@ type ViewMode
 
 
 {-| 一次播放的全部進度（由呼叫端保存，播放器本身無狀態）。
-    showStand 控制是否顯示前景去背立繪，預設關閉（事件圖已含當事女主時避免重疊）。
-    showAvatar 控制是否顯示對話框左方外側的去背大頭像，預設關閉。
+    showStand 控制是否顯示右側空間的前景去背立繪，預設開啟。
+    showAvatar 控制是否顯示對話框左方外側的去背大頭像，預設開啟。
     viewMode 控制劇院／全畫面版面，預設劇院模式。
 -}
 type alias Playback =
@@ -170,8 +170,8 @@ init script =
             , vars = script.initialVars
             , phase = Playing
             , fastForward = False
-            , showStand = False
-            , showAvatar = False
+            , showStand = True
+            , showAvatar = True
             , viewMode = Theater
             }
     in

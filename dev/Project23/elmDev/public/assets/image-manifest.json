@@ -66,7 +66,7 @@
     {
       "id": "h_lin",
       "name": "林詩涵",
-      "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+      "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
       "outfits": [
         { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance" },
         { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance" },

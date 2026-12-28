@@ -1484,7 +1484,7 @@ viewLocationDetail images detail =
                   else
                     div []
                         [ h3 [ class "section-title" ] [ text "商店（不消耗時間格）" ]
-                        , div [ class "stack" ] (List.map (viewShopItem images) detail.shopItems)
+                        , div [ class "item-grid item-grid-shop" ] (List.map (viewShopItem images) detail.shopItems)
                         ]
                 ]
             ]
@@ -1602,51 +1602,51 @@ badgeForType eventType =
             "badge-active"
 
 
-viewItemThumb : ImageManifest -> String -> Html Msg
-viewItemThumb images itemId =
+viewItemArt : ImageManifest -> String -> Html Msg
+viewItemArt images itemId =
     case ImageManifest.itemUrl images itemId of
         Just url ->
             div
-                [ class "item-thumb"
+                [ class "item-card-art"
                 , style "background-image" ("url('" ++ url ++ "')")
                 ]
                 []
 
         Nothing ->
-            div [ class "item-thumb item-thumb-fallback" ] [ text "✦" ]
+            div [ class "item-card-art item-card-art-fallback" ] [ text "✦" ]
 
 
 viewShopItem : ImageManifest -> VM.ShopItemVM -> Html Msg
 viewShopItem images item =
-    div [ class "card row-card" ]
-        [ div [ class "row-main" ]
-            [ viewItemThumb images item.itemId
-            , div [ class "row-info" ]
-                [ div [ class "row-title" ]
-                    [ text item.name
-                    , span [ class "price-tag" ] [ text ("¥" ++ String.fromInt item.price) ]
+    div [ class "card item-card" ]
+        [ viewItemArt images item.itemId
+        , div [ class "item-card-body" ]
+            [ div [ class "item-card-title" ]
+                [ text item.name
+                , span [ class "price-tag" ] [ text ("¥" ++ String.fromInt item.price) ]
+                ]
+            , div [ class "item-card-desc" ] [ text item.description ]
+            , case item.dailyUseLimit of
+                Just limit ->
+                    div [ class "item-card-meta" ] [ text ("今日已用 " ++ String.fromInt item.dailyUsed ++ " / " ++ String.fromInt limit) ]
+
+                Nothing ->
+                    text ""
+            , case item.disableReason of
+                Just reason ->
+                    div [ class "item-card-warn" ] [ text reason ]
+
+                Nothing ->
+                    text ""
+            , div [ class "item-card-action" ]
+                [ button
+                    [ class "btn btn-outline btn-sm"
+                    , disabled (not item.canBuy)
+                    , onClick (BuyItem item.itemId 1)
                     ]
-                , div [ class "row-desc" ] [ text item.description ]
-                , case item.dailyUseLimit of
-                    Just limit ->
-                        div [ class "row-meta" ] [ text ("今日已用 " ++ String.fromInt item.dailyUsed ++ " / " ++ String.fromInt limit) ]
-
-                    Nothing ->
-                        text ""
-                , case item.disableReason of
-                    Just reason ->
-                        div [ class "row-warn" ] [ text reason ]
-
-                    Nothing ->
-                        text ""
+                    [ text "購買" ]
                 ]
             ]
-        , button
-            [ class "btn btn-outline btn-sm"
-            , disabled (not item.canBuy)
-            , onClick (BuyItem item.itemId 1)
-            ]
-            [ text "購買" ]
         ]
 
 
@@ -1800,8 +1800,8 @@ viewProfiles images profiles =
 viewProfile : ImageManifest -> VM.HeroineProfileVM -> Html Msg
 viewProfile images profile =
     let
-        standStyle =
-            case ImageManifest.standUrl images profile.heroineId of
+        portraitStyle =
+            case ImageManifest.avatarUrl images profile.heroineId of
                 Just url ->
                     [ style "background-image" ("url('" ++ url ++ "')") ]
 
@@ -1839,7 +1839,7 @@ viewProfile images profile =
                 ]
                 :: visualStyle
             )
-            ([ div (class "profile-stand" :: standStyle) []
+            ([ div (class "profile-portrait" :: portraitStyle) []
              ]
                 ++ (case profile.currentLocation of
                         Just loc ->
@@ -1898,40 +1898,40 @@ viewInventory images items =
                 div [ class "card empty-note" ] [ text "背包空空如也，到有商店的地點添購吧。" ]
 
               else
-                div [ class "stack" ] (List.map (viewInventoryItem images) items)
+                div [ class "item-grid" ] (List.map (viewInventoryItem images) items)
             ]
         ]
 
 
 viewInventoryItem : ImageManifest -> VM.InventoryItemVM -> Html Msg
 viewInventoryItem images item =
-    div [ class "card row-card" ]
-        [ div [ class "row-main" ]
-            [ viewItemThumb images item.itemId
-            , div [ class "row-info" ]
-                [ div [ class "row-title" ]
-                    [ text item.name
-                    , span [ class "qty-tag" ] [ text ("×" ++ String.fromInt item.quantity) ]
-                    ]
-                , div [ class "row-desc" ] [ text item.description ]
-                , case item.disableReason of
-                    Just reason ->
-                        div [ class "row-warn" ] [ text reason ]
+    div [ class "card item-card" ]
+        [ viewItemArt images item.itemId
+        , div [ class "item-card-body" ]
+            [ div [ class "item-card-title" ]
+                [ text item.name
+                , span [ class "qty-tag" ] [ text ("×" ++ String.fromInt item.quantity) ]
+                ]
+            , div [ class "item-card-desc" ] [ text item.description ]
+            , case item.disableReason of
+                Just reason ->
+                    div [ class "item-card-warn" ] [ text reason ]
 
-                    Nothing ->
-                        text ""
+                Nothing ->
+                    text ""
+            , div [ class "item-card-action" ]
+                [ if item.isSupply then
+                    button
+                        [ class "btn btn-outline btn-sm"
+                        , disabled (not item.canUse)
+                        , onClick (UseSupplyItem item.itemId)
+                        ]
+                        [ text "使用" ]
+
+                  else
+                    span [ class "badge badge-muted" ] [ text "道具" ]
                 ]
             ]
-        , if item.isSupply then
-            button
-                [ class "btn btn-outline btn-sm"
-                , disabled (not item.canUse)
-                , onClick (UseSupplyItem item.itemId)
-                ]
-                [ text "使用" ]
-
-          else
-            span [ class "badge badge-muted" ] [ text "道具" ]
         ]
 
 
@@ -2540,14 +2540,6 @@ body {
 .stack, .stack-sm { display: flex; flex-direction: column; gap: 0.714em; }
 .row-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.857em; }
 .row-main { display: flex; align-items: center; gap: 0.857em; flex: 1; min-width: 0; }
-.item-thumb {
-  width: 3.429em; height: 3.429em; flex: 0 0 auto; border-radius: 0.571em;
-  background-size: contain; background-repeat: no-repeat; background-position: center;
-}
-.item-thumb-fallback {
-  display: flex; align-items: center; justify-content: center;
-  background: var(--accent-soft); color: var(--accent-deep);
-}
 .row-info { flex: 1; min-width: 0; }
 .row-title { font-weight: 700; display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }
 .row-desc { font-size: 0.857em; color: var(--muted); }
@@ -2555,6 +2547,28 @@ body {
 .row-warn { font-size: 0.786em; color: var(--danger); }
 .price-tag { font-size: 0.857em; color: var(--gold); font-weight: 700; }
 .qty-tag { font-size: 0.857em; color: var(--accent-deep); }
+/* 道具卡片網格：讓道具圖有足夠顯示空間 */
+.item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.857em; align-items: stretch; }
+.item-grid-shop { grid-template-columns: repeat(2, 1fr); }
+.item-card { padding: 0; overflow: hidden; gap: 0; }
+.item-card-art {
+  width: 100%; aspect-ratio: 1 / 1; background-color: #faf4f6;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  border-bottom: 1px solid var(--line);
+}
+.item-card-art-fallback {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent-deep); font-size: 2.286em;
+}
+.item-card-body {
+  padding: 0.714em 0.857em 0.857em; display: flex; flex-direction: column; gap: 0.429em; flex: 1;
+}
+.item-card-title { font-weight: 700; display: flex; align-items: center; gap: 0.429em; flex-wrap: wrap; font-size: 0.929em; }
+.item-card-desc { font-size: 0.786em; color: var(--muted); line-height: 1.55; flex: 1; }
+.item-card-meta { font-size: 0.786em; color: var(--gold); }
+.item-card-warn { font-size: 0.786em; color: var(--danger); }
+.item-card-action { margin-top: 0.286em; }
+.item-card-action .btn { width: 100%; }
 .empty-note { color: var(--muted); }
 .event-row { border-top: 1px dashed var(--line); padding-top: 0.571em; display: flex; flex-direction: column; gap: 0.429em; align-items: flex-start; }
 .event-row:first-child { border-top: none; padding-top: 0; }
@@ -2589,7 +2603,7 @@ body {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, rgba(255, 247, 250, 0.55) 100%);
 }
-.profile-stand {
+.profile-portrait {
   position: relative; z-index: 1;
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center bottom;
@@ -2752,13 +2766,17 @@ body {
   border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; cursor: pointer;
 }
 .stage-close:hover { background: rgba(255, 255, 255, 0.28); }
+/* 右側空間的前景去背立繪：高度滿畫面，腳底貼齊畫面底部，寬度依原始比例自動展開 */
 .stage-actor {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12.286em;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 0 0.429em 0 0;
 }
-.stage-actor-inner { height: 76%; display: flex; align-items: flex-end; justify-content: center; }
+.stage-actor-inner { height: 100%; display: flex; align-items: flex-end; justify-content: flex-end; }
+/* 劇院模式：事件圖 contain 置中，右方留黑底，立繪向右移讓人物落進黑底、少壓事件圖 */
+.stage-mode-theater .stage-actor-inner { transform: translateX(7em); }
 .stage-stand {
-  height: 100%; width: auto; max-width: 92%; object-fit: contain;
+  height: 100%; width: auto; max-width: none; object-fit: contain; object-position: right bottom;
   transform-origin: center bottom; filter: drop-shadow(0 0.714em 1.857em rgba(0, 0, 0, 0.4));
 }
 .stage-stand-fallback {
