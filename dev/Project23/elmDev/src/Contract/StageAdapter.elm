@@ -70,12 +70,21 @@ scriptFromEvent images state ev =
         heroine =
             Dict.get base.heroineId state.heroines
 
+        hasEventImage =
+            ImageManifest.eventUrl images base.id /= Nothing
+
+        -- 事件圖本身已含當事女主與情境，避免與前景立繪重疊成兩個女主；
+        -- 沒有事件圖時才回退到「場景背景 + 去背立繪」的組合。
         cast =
-            [ { id = base.heroineId
-              , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
-              , standUrl = ImageManifest.standUrl images base.heroineId
-              }
-            ]
+            if hasEventImage then
+                []
+
+            else
+                [ { id = base.heroineId
+                  , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
+                  , standUrl = ImageManifest.standUrl images base.heroineId
+                  }
+                ]
 
         beats =
             List.map (toBeat state base.heroineId) base.scriptNodes
@@ -307,16 +316,21 @@ motionsFor speaker maybeExpression =
 
 backdropFor : ImageManifest -> GameState -> GameEvent -> Maybe String
 backdropFor images state ev =
-    let
-        locationId =
-            case ev of
-                PassiveGameEvent passive ->
-                    Just passive.locationId
+    case ImageManifest.eventUrl images (eventIdOf ev) of
+        Just url ->
+            Just url
 
-                ActiveGameEvent _ ->
-                    currentLocationOfHeroine state (heroineIdOf ev)
-    in
-    Maybe.andThen (ImageManifest.sceneUrl images) locationId
+        Nothing ->
+            let
+                locationId =
+                    case ev of
+                        PassiveGameEvent passive ->
+                            Just passive.locationId
+
+                        ActiveGameEvent _ ->
+                            currentLocationOfHeroine state (heroineIdOf ev)
+            in
+            Maybe.andThen (ImageManifest.sceneUrl images) locationId
 
 
 currentLocationOfHeroine : GameState -> HeroineId -> Maybe LocationId

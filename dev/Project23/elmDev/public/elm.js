@@ -5422,7 +5422,7 @@ var $author$project$Domain$ImageManifest$decodePathDict = function (field) {
 			field,
 			$elm$json$Json$Decode$list($author$project$Domain$ImageManifest$decodePathEntry)));
 };
-var $elm$json$Json$Decode$map4 = _Json_map4;
+var $elm$json$Json$Decode$map5 = _Json_map5;
 var $elm$core$Maybe$withDefault = F2(
 	function (_default, maybe) {
 		if (!maybe.$) {
@@ -5432,10 +5432,10 @@ var $elm$core$Maybe$withDefault = F2(
 			return _default;
 		}
 	});
-var $author$project$Domain$ImageManifest$decode = A5(
-	$elm$json$Json$Decode$map4,
-	F4(
-		function (heroines, scenes, items, textures) {
+var $author$project$Domain$ImageManifest$decode = A6(
+	$elm$json$Json$Decode$map5,
+	F5(
+		function (heroines, scenes, events, items, textures) {
 			return {
 				aL: $elm$core$Dict$fromList(
 					A2(
@@ -5444,6 +5444,7 @@ var $author$project$Domain$ImageManifest$decode = A5(
 							return _Utils_Tuple2(h.c, h.bI);
 						},
 						heroines)),
+				ag: events,
 				aU: items,
 				a0: scenes,
 				a2: $elm$core$Dict$fromList(
@@ -5461,6 +5462,11 @@ var $author$project$Domain$ImageManifest$decode = A5(
 		'heroines',
 		$elm$json$Json$Decode$list($author$project$Domain$ImageManifest$decodeHeroine)),
 	$author$project$Domain$ImageManifest$decodePathDict('scenes'),
+	A2(
+		$elm$json$Json$Decode$map,
+		$elm$core$Maybe$withDefault($elm$core$Dict$empty),
+		$elm$json$Json$Decode$maybe(
+			$author$project$Domain$ImageManifest$decodePathDict('events'))),
 	$author$project$Domain$ImageManifest$decodePathDict('items'),
 	A2(
 		$elm$json$Json$Decode$map,
@@ -5645,6 +5651,7 @@ var $author$project$Domain$JsonCodec$decodeEffects = A8(
 		'clearFlags',
 		$elm$json$Json$Decode$list($elm$json$Json$Decode$string)),
 	A2($elm$json$Json$Decode$field, 'statRewards', $author$project$Domain$JsonCodec$decodeStats));
+var $elm$json$Json$Decode$map4 = _Json_map4;
 var $author$project$Domain$JsonCodec$decodeChoiceOption = A5(
 	$elm$json$Json$Decode$map4,
 	$author$project$Domain$Types$ChoiceOption,
@@ -5684,7 +5691,6 @@ var $author$project$Domain$JsonCodec$decodeSpeaker = A2(
 		}
 	},
 	A2($elm$json$Json$Decode$field, 'tag', $elm$json$Json$Decode$string));
-var $elm$json$Json$Decode$map5 = _Json_map5;
 var $author$project$Domain$JsonCodec$decodeDialogueNode = A2(
 	$elm$json$Json$Decode$andThen,
 	function (tag) {
@@ -6217,7 +6223,7 @@ var $author$project$Domain$JsonCodec$decodeGameData = $author$project$Domain$Jso
 	A2($elm$json$Json$Decode$field, 'rngSeed', $elm$json$Json$Decode$int));
 var $author$project$Domain$Data$decodeGameData = $author$project$Domain$JsonCodec$decodeGameData;
 var $elm$json$Json$Decode$decodeValue = _Json_run;
-var $author$project$Domain$ImageManifest$empty = {aL: $elm$core$Dict$empty, aU: $elm$core$Dict$empty, a0: $elm$core$Dict$empty, a2: $elm$core$Dict$empty, a5: $elm$core$Dict$empty};
+var $author$project$Domain$ImageManifest$empty = {aL: $elm$core$Dict$empty, ag: $elm$core$Dict$empty, aU: $elm$core$Dict$empty, a0: $elm$core$Dict$empty, a2: $elm$core$Dict$empty, a5: $elm$core$Dict$empty};
 var $author$project$Domain$Save$emptyStore = {aQ: _List_Nil, aV: $elm$core$Maybe$Nothing};
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
@@ -10492,23 +10498,39 @@ var $author$project$Contract$StageAdapter$currentLocationOfHeroine = F2(
 					},
 					$elm$core$Dict$values(state.dn))));
 	});
+var $author$project$Domain$ImageManifest$eventUrl = F2(
+	function (manifest, eventId) {
+		return A2(
+			$elm$core$Maybe$map,
+			$author$project$Domain$ImageManifest$assetUrl,
+			A2($elm$core$Dict$get, eventId, manifest.ag));
+	});
 var $author$project$Contract$StageAdapter$backdropFor = F3(
 	function (images, state, ev) {
-		var locationId = function () {
-			if (!ev.$) {
-				var passive = ev.a;
-				return $elm$core$Maybe$Just(passive.dm);
-			} else {
-				return A2(
-					$author$project$Contract$StageAdapter$currentLocationOfHeroine,
-					state,
-					$author$project$Domain$Types$heroineIdOf(ev));
-			}
-		}();
-		return A2(
-			$elm$core$Maybe$andThen,
-			$author$project$Domain$ImageManifest$sceneUrl(images),
-			locationId);
+		var _v0 = A2(
+			$author$project$Domain$ImageManifest$eventUrl,
+			images,
+			$author$project$Domain$Types$eventIdOf(ev));
+		if (!_v0.$) {
+			var url = _v0.a;
+			return $elm$core$Maybe$Just(url);
+		} else {
+			var locationId = function () {
+				if (!ev.$) {
+					var passive = ev.a;
+					return $elm$core$Maybe$Just(passive.dm);
+				} else {
+					return A2(
+						$author$project$Contract$StageAdapter$currentLocationOfHeroine,
+						state,
+						$author$project$Domain$Types$heroineIdOf(ev));
+				}
+			}();
+			return A2(
+				$elm$core$Maybe$andThen,
+				$author$project$Domain$ImageManifest$sceneUrl(images),
+				locationId);
+		}
 	});
 var $author$project$Contract$StageAdapter$flagVar = function (flagId) {
 	return 'flag:' + flagId;
@@ -10776,8 +10798,11 @@ var $author$project$Contract$StageAdapter$scriptFromEvent = F3(
 			$elm$core$List$map,
 			A2($author$project$Contract$StageAdapter$toBeat, state, base.au),
 			base.dA);
+		var hasEventImage = !_Utils_eq(
+			A2($author$project$Domain$ImageManifest$eventUrl, images, base.c),
+			$elm$core$Maybe$Nothing);
 		var heroine = A2($elm$core$Dict$get, base.au, state.b6);
-		var cast = _List_fromArray(
+		var cast = hasEventImage ? _List_Nil : _List_fromArray(
 			[
 				{
 				c: base.au,

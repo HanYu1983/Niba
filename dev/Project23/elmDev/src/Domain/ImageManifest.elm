@@ -5,6 +5,7 @@ module Domain.ImageManifest exposing
     , avatarUrl
     , standUrl
     , sceneUrl
+    , eventUrl
     , itemUrl
     , textureUrl
     )
@@ -21,6 +22,7 @@ type alias ImageManifest =
     { avatars : Dict String String
     , stands : Dict String String
     , scenes : Dict String String
+    , events : Dict String String
     , items : Dict String String
     , textures : Dict String String
     }
@@ -31,6 +33,7 @@ empty =
     { avatars = Dict.empty
     , stands = Dict.empty
     , scenes = Dict.empty
+    , events = Dict.empty
     , items = Dict.empty
     , textures = Dict.empty
     }
@@ -38,17 +41,21 @@ empty =
 
 decode : Decoder ImageManifest
 decode =
-    Decode.map4
-        (\heroines scenes items textures ->
+    Decode.map5
+        (\heroines scenes events items textures ->
             { avatars = Dict.fromList (List.map (\h -> ( h.id, h.avatar )) heroines)
             , stands = Dict.fromList (List.map (\h -> ( h.id, h.stand )) heroines)
             , scenes = scenes
+            , events = events
             , items = items
             , textures = textures
             }
         )
         (Decode.field "heroines" (Decode.list decodeHeroine))
         (decodePathDict "scenes")
+        (Decode.maybe (decodePathDict "events")
+            |> Decode.map (Maybe.withDefault Dict.empty)
+        )
         (decodePathDict "items")
         (Decode.maybe (decodePathDict "textures")
             |> Decode.map (Maybe.withDefault Dict.empty)
@@ -121,6 +128,11 @@ standUrl manifest heroineId =
 sceneUrl : ImageManifest -> String -> Maybe String
 sceneUrl manifest locationId =
     Dict.get locationId manifest.scenes |> Maybe.map assetUrl
+
+
+eventUrl : ImageManifest -> String -> Maybe String
+eventUrl manifest eventId =
+    Dict.get eventId manifest.events |> Maybe.map assetUrl
 
 
 itemUrl : ImageManifest -> String -> Maybe String

@@ -4,9 +4,10 @@
  * 規則：
  *   - 角色（立繪／大頭像）：直幅 + 去背（birefnet）→ 輸出透明 PNG
  *   - 場景：橫屏（16:9）→ 輸出一般背景圖
+ *   - 事件圖：橫屏（16:9）含當事女主與事件情境、不去背 → 輸出一般 PNG，播放器背景用
  *   - 道具：正方形（1:1）+ 去背（birefnet）→ 輸出透明 PNG
  *   - 紋理：正方形（1:1）可無縫平鋪、不去背 → 輸出一般 PNG
- *   - UNET 模型依 manifest.unetModels[type] 指定（character／item／texture／scene），
+ *   - UNET 模型依 manifest.unetModels[type] 指定（character／event／item／texture／scene），
  *     --unet 可全域覆寫；模型名稱納入 input 指紋，改模型會觸發重新生成
  *   - 輸出檔案寫入 manifest 中定義、相對於 assets 目錄的 path
  *
@@ -14,7 +15,7 @@
  *   node generate-images.mjs                 # 全部生成（已存在且 input 未變會跳過）
  *   node generate-images.mjs --force         # 覆寫已存在的檔案
  *   node generate-images.mjs --only h_lin    # 只跑 id 含 h_lin 的項目
- *   node generate-images.mjs --type scene    # 只跑場景（或 character、item、texture）
+ *   node generate-images.mjs --type scene    # 只跑場景（或 character、event、item、texture）
  *   node generate-images.mjs --dry-run       # 只列出待辦，不提交
  *   node generate-images.mjs --unet zit_v12.safetensors   # 指定 zit 系列 UNET 權重
  *   node generate-images.mjs --url http://host:8000
@@ -69,6 +70,7 @@ const SIZE = {
   stand: { width: 720, height: 1280 },  // 立繪：9:16 直幅全身
   avatar: { width: 768, height: 1024 }, // 大頭像：3:4 直幅
   scene: { width: 1280, height: 720 },  // 場景：16:9 橫屏
+  event: { width: 1280, height: 720 },  // 事件圖：16:9 橫屏、含當事女主與情境
   item: { width: 768, height: 768 },    // 道具：1:1 正方形
   texture: { width: 512, height: 512 }  // 紋理：1:1 可平鋪
 };
@@ -244,6 +246,16 @@ function collectTasks(manifest) {
       size: SIZE.scene
     });
   }
+  for (const ev of manifest.events ?? []) {
+    add({
+      id: ev.id,
+      label: `${ev.name}/事件圖`,
+      type: "event",
+      path: ev.path ?? `events/${ev.id}.png`,
+      prompt: ev.prompt,
+      size: SIZE.event
+    });
+  }
   for (const it of manifest.items ?? []) {
     add({
       id: it.id,
@@ -276,6 +288,7 @@ function taskModeLabel(type) {
   return type === "character" ? "去背角色"
     : type === "item" ? "去背道具"
     : type === "texture" ? "平鋪紋理"
+    : type === "event" ? "事件情境圖"
     : "橫屏場景";
 }
 
