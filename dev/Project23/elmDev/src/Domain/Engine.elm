@@ -757,8 +757,16 @@ executeMapAction state locationId actionId =
 
                                 else
                                     ( withIntel, StayMap )
+
+                            countKey =
+                                actionCountKey locationId actionId
+
+                            updatedCounts =
+                                Dict.insert countKey
+                                    ((Dict.get countKey s1.actionCounts |> Maybe.withDefault 0) + 1)
+                                    s1.actionCounts
                         in
-                        ( s1
+                        ( { s1 | actionCounts = updatedCounts }
                         , ActionSuccess
                             { nextScreen = nextScreen
                             , toastMessage = Just toast

@@ -46,6 +46,7 @@ module Domain.Types exposing
     , emptyEffects
     , emptyPrerequisites
     , emptySettlement
+    , actionCountKey
     , baseOf
     , eventIdOf
     , heroineIdOf
@@ -519,4 +520,12 @@ type alias GameState =
     , currentLocationId : LocationId
     , rngSeed : Int
     , itemNames : Dict ItemId String
+    , actionCounts : Dict String Int
     }
+
+
+{-| 常駐行動執行次數的鍵：地點 + 行動。
+-}
+actionCountKey : LocationId -> ActionId -> String
+actionCountKey locationId actionId =
+    locationId ++ "|" ++ actionId

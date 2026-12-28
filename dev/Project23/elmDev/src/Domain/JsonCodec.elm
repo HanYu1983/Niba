@@ -1053,6 +1053,7 @@ encodeGameState s =
         , ( "currentLocationId", Encode.string s.currentLocationId )
         , ( "rngSeed", Encode.int s.rngSeed )
         , ( "itemNames", Encode.dict identity Encode.string s.itemNames )
+        , ( "actionCounts", Encode.dict identity Encode.int s.actionCounts )
         ]
 
 
@@ -1073,3 +1074,4 @@ decodeGameState =
         |> andMap (Decode.field "currentLocationId" Decode.string)
         |> andMap (Decode.field "rngSeed" Decode.int)
         |> andMap (Decode.field "itemNames" (Decode.dict Decode.string))
+        |> andMap (Decode.maybe (Decode.field "actionCounts" (Decode.dict Decode.int)) |> Decode.map (Maybe.withDefault Dict.empty))

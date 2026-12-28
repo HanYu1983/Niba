@@ -82,6 +82,7 @@ type Tab
     | FocusTab
     | ProfileTab
     | InventoryTab
+    | StatsTab
     | StageTestTab
 
 
@@ -182,6 +183,7 @@ placeholderState =
     , currentLocationId = ""
     , rngSeed = 0
     , itemNames = Dict.empty
+    , actionCounts = Dict.empty
     }
 
 
@@ -1068,6 +1070,9 @@ frameBackgroundUrl model =
                         InventoryTab ->
                             "loc_mall"
 
+                        StatsTab ->
+                            "loc_gym"
+
                         StageTestTab ->
                             "loc_library"
             in
@@ -1336,6 +1341,7 @@ viewNav activeSlot model =
         , navButton FocusTab "傾心清單" model.tab
         , navButton ProfileTab "角色檔案" model.tab
         , navButton InventoryTab "背包" model.tab
+        , navButton StatsTab "統計" model.tab
         , navButton StageTestTab "劇本測試" model.tab
         , div [ class "nav-spacer" ] []
         , case activeSlot of
@@ -1375,6 +1381,9 @@ viewBody model =
 
                 InventoryTab ->
                     viewInventory model.images (VM.getInventory model.state)
+
+                StatsTab ->
+                    viewStats model.state
 
                 StageTestTab ->
                     viewStageTest model
@@ -1932,6 +1941,98 @@ viewInventoryItem images item =
                     span [ class "badge badge-muted" ] [ text "道具" ]
                 ]
             ]
+        ]
+
+
+{-| 行動統計：記錄每個地點各常駐行動的累計執行次數。
+-}
+viewStats : Domain.Types.GameState -> Html Msg
+viewStats state =
+    let
+        locations =
+            state.locations
+                |> Dict.values
+                |> List.sortBy .id
+
+        countOf locationId actionId =
+            Dict.get (Domain.Types.actionCountKey locationId actionId) state.actionCounts
+                |> Maybe.withDefault 0
+
+        totalCount =
+            locations
+                |> List.concatMap
+                    (\l ->
+                        List.map (\a -> countOf l.id a.id) l.availableActions
+                    )
+                |> List.sum
+    in
+    div [ class "panel" ]
+        [ div [ class "panel-header" ]
+            [ h2 [] [ text "行動統計" ]
+            , span [ class "subtitle" ]
+                [ text "記錄各地點常駐行動的累計執行次數（成功執行才計入，隨存檔保存）" ]
+            , span [ class "stats-total" ]
+                [ text ("總執行次數：" ++ String.fromInt totalCount) ]
+            ]
+        , div [ class "panel-scroll" ]
+            [ div [ class "stats-locations" ]
+                (List.map
+                    (\l -> viewStatsLocation countOf l)
+                    locations
+                )
+            ]
+        ]
+
+
+viewStatsLocation : (LocationId -> ActionId -> Int) -> Domain.Types.Location -> Html Msg
+viewStatsLocation countOf location =
+    let
+        rows =
+            List.map
+                (\a ->
+                    { label = a.label
+                    , count = countOf location.id a.id
+                    }
+                )
+                location.availableActions
+
+        subtotal =
+            List.map .count rows |> List.sum
+
+        maxCount =
+            rows
+                |> List.map .count
+                |> List.maximum
+                |> Maybe.withDefault 0
+    in
+    div [ class "card stats-location" ]
+        [ div [ class "stats-location-head" ]
+            [ span [ class "stats-location-name" ] [ text location.name ]
+            , span [ class "stats-location-subtotal" ]
+                [ text ("小計 " ++ String.fromInt subtotal) ]
+            ]
+        , div [ class "stats-rows" ]
+            (List.map
+                (\row ->
+                    div [ class "stats-row" ]
+                        [ span [ class "stats-row-label" ] [ text row.label ]
+                        , div [ class "stats-bar-track" ]
+                            [ div
+                                [ class "stats-bar-fill"
+                                , style "width"
+                                    (if maxCount > 0 then
+                                        (String.fromInt (row.count * 100 // maxCount) ++ "%")
+                                     else
+                                        "0%"
+                                    )
+                                ]
+                                []
+                            ]
+                        , span [ class "stats-row-count" ] [ text (String.fromInt row.count) ]
+                        ]
+                )
+                rows
+            )
         ]
 
 
@@ -2688,6 +2789,27 @@ body {
 .ending-profile { text-align: left; flex-direction: row; align-items: center; flex-wrap: wrap; }
 .ending-profile .muted { flex-basis: 100%; }
 .ending-modal .modal-actions { justify-content: center; }
+
+/* ---- 行動統計頁 ---- */
+.stats-total {
+  font-size: 0.857em; font-weight: 700; color: var(--accent-deep);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 0.214em 0.857em; border-radius: 0.571em;
+}
+.stats-locations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.857em; }
+.stats-location { padding: 0.857em 1.143em; }
+.stats-location-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.571em;
+  margin-bottom: 0.714em; padding-bottom: 0.429em; border-bottom: 1px solid var(--line);
+}
+.stats-location-name { font-size: 1.071em; font-weight: 700; color: var(--accent-deep); }
+.stats-location-subtotal { font-size: 0.786em; font-weight: 700; color: var(--muted); }
+.stats-rows { display: flex; flex-direction: column; gap: 0.571em; }
+.stats-row { display: flex; align-items: center; gap: 0.714em; }
+.stats-row-label { flex: 0 0 10.714em; font-size: 0.857em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats-bar-track { flex: 1; height: 0.571em; border-radius: 0.571em; background: var(--accent-soft); overflow: hidden; }
+.stats-bar-fill { height: 100%; border-radius: 0.571em; background: linear-gradient(90deg, #e58aa4, var(--accent)); transition: width .3s; }
+.stats-row-count { flex: 0 0 2.857em; text-align: right; font-size: 0.929em; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---- 劇本測試頁 ---- */
 .test-play-row { display: flex; gap: 0.714em; flex-wrap: wrap; align-items: center; margin-bottom: 0.857em; }

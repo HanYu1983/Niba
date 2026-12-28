@@ -39,4 +39,5 @@ initialStateFromData data =
     , currentLocationId = data.currentLocationId
     , rngSeed = data.rngSeed
     , itemNames = data.itemNames
+    , actionCounts = Dict.empty
     }
