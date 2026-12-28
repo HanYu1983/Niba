@@ -775,10 +775,22 @@ getFocusOverview state =
     , slots =
         List.map
             (\slot ->
+                let
+                    -- 未解鎖角色不顯示於傾心清單
+                    visibleId =
+                        slot.heroineId
+                            |> Maybe.andThen
+                                (\id ->
+                                    if Engine.isHeroineUnlocked state id then
+                                        Just id
+                                    else
+                                        Nothing
+                                )
+                in
                 { slotIndex = slot.slotIndex
-                , heroineId = slot.heroineId
+                , heroineId = visibleId
                 , heroineName =
-                    Maybe.andThen (\id -> Maybe.map .name (Dict.get id state.heroines)) slot.heroineId
+                    Maybe.andThen (\id -> Maybe.map .name (Dict.get id state.heroines)) visibleId
                 , cooldownRemaining = slot.cooldownRemaining
                 , canSwitch = slot.cooldownRemaining == 0
                 }
@@ -896,7 +908,10 @@ currentLocationOf state heroineId =
 
 getHeroineProfiles : GameState -> List HeroineProfileVM
 getHeroineProfiles state =
-    List.map (toHeroineProfileVM state) (Dict.values state.heroines)
+    state.heroines
+        |> Dict.values
+        |> List.filter (\h -> Engine.isHeroineUnlocked state h.id)
+        |> List.map (toHeroineProfileVM state)
 
 
 getInventory : GameState -> List InventoryItemVM

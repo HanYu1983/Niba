@@ -1676,10 +1676,15 @@ viewFocus state =
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ h2 [] [ text "傾心系統" ]
-            , span [ class "subtitle" ] [ text "切換瞬間生效並重置 6 格冷卻；每次消耗 1 格時間的行動使冷卻 -1" ]
+            , span [ class "subtitle" ] [ text "僅列出已解鎖角色；切換瞬間生效並重置 6 格冷卻，每次消耗 1 格時間的行動使冷卻 -1" ]
             ]
         , div [ class "panel-scroll" ]
-            [ div [ class "focus-slots" ]
+            [ if List.isEmpty profiles then
+                div [ class "card empty-note" ] [ text "尚無已解鎖的角色；完成某角色的第一個事件後，才會解鎖並顯示於此。" ]
+
+              else
+                text ""
+            , div [ class "focus-slots" ]
                 (List.map (\slot -> viewFocusSlot slot profiles) overview.slots)
             , div [ class "focus-details" ]
                 (List.map (\id -> viewHeroineFocus (VM.getHeroineFocusList state id)) focusedIds)
@@ -1799,10 +1804,15 @@ viewProfiles images profiles =
     div [ class "panel" ]
         [ div [ class "panel-header" ]
             [ h2 [] [ text "角色檔案" ]
-            , span [ class "subtitle" ] [ text "所有角色的已取得情報與關係階段皆可隨時檢視" ]
+            , span [ class "subtitle" ] [ text "已完成第一個事件而解鎖的角色，其情報與關係階段可隨時檢視" ]
             ]
         , div [ class "panel-scroll" ]
-            [ div [ class "profile-grid" ] (List.map (viewProfile images) profiles) ]
+            [ if List.isEmpty profiles then
+                div [ class "card empty-note" ] [ text "尚無已解鎖的角色；完成某角色的第一個事件後，才會解鎖並顯示於此。" ]
+
+              else
+                div [ class "profile-grid" ] (List.map (viewProfile images) profiles)
+            ]
         ]
 
 

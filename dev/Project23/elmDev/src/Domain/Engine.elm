@@ -19,6 +19,7 @@ module Domain.Engine exposing
     , canExecuteChoiceCondition
     , choiceLockReason
     , hasNegativeFlag
+    , isHeroineUnlocked
     , findNode
     , nodeIdOf
     , slotLabel
@@ -181,6 +182,24 @@ hasNegativeFlag state heroineId =
             List.any (\flag -> Set.member flag state.player.flags) heroine.negativeFlagIds
 
 
+{-| 角色是否已解鎖：該角色的第一個事件（破冰事件）完成才解鎖。
+解鎖前不出現在傾心清單與角色檔案中。
+-}
+isHeroineUnlocked : GameState -> HeroineId -> Bool
+isHeroineUnlocked state heroineId =
+    case Dict.get heroineId state.heroines of
+        Nothing ->
+            False
+
+        Just heroine ->
+            case Dict.get heroine.icebreakerEventId state.events of
+                Just ev ->
+                    statusOf ev == Completed
+
+                Nothing ->
+                    False
+
+
 itemCount : GameState -> ItemId -> Int
 itemCount state itemId =
     Maybe.withDefault 0 (Dict.get itemId state.player.inventory)
@@ -315,6 +334,9 @@ switchFocus state slotIndex targetHeroineId =
 
     else if not (Dict.member targetHeroineId state.heroines) then
         ( state, ActionFailure { reason = ConditionNotMet, message = "無效的傾心對象" } )
+
+    else if not (isHeroineUnlocked state targetHeroineId) then
+        ( state, ActionFailure { reason = ConditionNotMet, message = "該角色尚未解鎖（需完成其第一個事件）" } )
 
     else if (Maybe.withDefault Nothing (Maybe.map .heroineId slot)) == Just targetHeroineId then
         ( state, ActionFailure { reason = ConditionNotMet, message = "該欄位已傾心此對象" } )

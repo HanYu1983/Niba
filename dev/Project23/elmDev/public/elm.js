@@ -11125,6 +11125,22 @@ var $author$project$Domain$Engine$startEvent = F3(
 		}
 	});
 var $author$project$Domain$Types$CooldownActive = 3;
+var $author$project$Domain$Engine$isHeroineUnlocked = F2(
+	function (state, heroineId) {
+		var _v0 = A2($elm$core$Dict$get, heroineId, state.cc);
+		if (_v0.$ === 1) {
+			return false;
+		} else {
+			var heroine = _v0.a;
+			var _v1 = A2($elm$core$Dict$get, heroine.dp, state.aj);
+			if (!_v1.$) {
+				var ev = _v1.a;
+				return $author$project$Domain$Types$statusOf(ev) === 2;
+			} else {
+				return false;
+			}
+		}
+	});
 var $author$project$Domain$Engine$switchFocus = F3(
 	function (state, slotIndex, targetHeroineId) {
 		var slot = $elm$core$List$head(
@@ -11146,82 +11162,89 @@ var $author$project$Domain$Engine$switchFocus = F3(
 					$author$project$Domain$Types$ActionFailure(
 						{a: '無效的傾心對象', b: 4}));
 			} else {
-				if (_Utils_eq(
-					A2(
-						$elm$core$Maybe$withDefault,
-						$elm$core$Maybe$Nothing,
-						A2(
-							$elm$core$Maybe$map,
-							function ($) {
-								return $.ak;
-							},
-							slot)),
-					$elm$core$Maybe$Just(targetHeroineId))) {
+				if (!A2($author$project$Domain$Engine$isHeroineUnlocked, state, targetHeroineId)) {
 					return _Utils_Tuple2(
 						state,
 						$author$project$Domain$Types$ActionFailure(
-							{a: '該欄位已傾心此對象', b: 4}));
+							{a: '該角色尚未解鎖（需完成其第一個事件）', b: 4}));
 				} else {
-					if (A2(
-						$elm$core$Maybe$withDefault,
-						1,
+					if (_Utils_eq(
 						A2(
-							$elm$core$Maybe$map,
-							function ($) {
-								return $.aT;
-							},
-							slot)) > 0) {
+							$elm$core$Maybe$withDefault,
+							$elm$core$Maybe$Nothing,
+							A2(
+								$elm$core$Maybe$map,
+								function ($) {
+									return $.ak;
+								},
+								slot)),
+						$elm$core$Maybe$Just(targetHeroineId))) {
 						return _Utils_Tuple2(
 							state,
 							$author$project$Domain$Types$ActionFailure(
-								{
-									a: '距離下次可切換尚餘 ' + ($elm$core$String$fromInt(
-										A2(
-											$elm$core$Maybe$withDefault,
-											0,
-											A2(
-												$elm$core$Maybe$map,
-												function ($) {
-													return $.aT;
-												},
-												slot))) + ' 格時間'),
-									b: 3
-								}));
+								{a: '該欄位已傾心此對象', b: 4}));
 					} else {
-						var updatedSlots = A2(
-							$elm$core$List$map,
-							function (s) {
-								return _Utils_eq(s.bA, slotIndex) ? _Utils_update(
-									s,
-									{
-										aT: 6,
-										ak: $elm$core$Maybe$Just(targetHeroineId)
-									}) : s;
-							},
-							state.b8.bB);
-						var heroineName = function () {
-							var _v0 = A2($elm$core$Dict$get, targetHeroineId, state.cc);
-							if (!_v0.$) {
-								var h = _v0.a;
-								return h.br;
-							} else {
-								return targetHeroineId;
-							}
-						}();
-						var focus = state.b8;
-						return _Utils_Tuple2(
-							_Utils_update(
+						if (A2(
+							$elm$core$Maybe$withDefault,
+							1,
+							A2(
+								$elm$core$Maybe$map,
+								function ($) {
+									return $.aT;
+								},
+								slot)) > 0) {
+							return _Utils_Tuple2(
 								state,
-								{
-									b8: _Utils_update(
-										focus,
-										{bB: updatedSlots})
-								}),
-							$author$project$Domain$Types$ActionSuccess(
-								{
-									h: 0,
-									p: $elm$core$Maybe$Just('已切換傾心至「' + (heroineName + '」，冷卻 6 格'))
-								}));
+								$author$project$Domain$Types$ActionFailure(
+									{
+										a: '距離下次可切換尚餘 ' + ($elm$core$String$fromInt(
+											A2(
+												$elm$core$Maybe$withDefault,
+												0,
+												A2(
+													$elm$core$Maybe$map,
+													function ($) {
+														return $.aT;
+													},
+													slot))) + ' 格時間'),
+										b: 3
+									}));
+						} else {
+							var updatedSlots = A2(
+								$elm$core$List$map,
+								function (s) {
+									return _Utils_eq(s.bA, slotIndex) ? _Utils_update(
+										s,
+										{
+											aT: 6,
+											ak: $elm$core$Maybe$Just(targetHeroineId)
+										}) : s;
+								},
+								state.b8.bB);
+							var heroineName = function () {
+								var _v0 = A2($elm$core$Dict$get, targetHeroineId, state.cc);
+								if (!_v0.$) {
+									var h = _v0.a;
+									return h.br;
+								} else {
+									return targetHeroineId;
+								}
+							}();
+							var focus = state.b8;
+							return _Utils_Tuple2(
+								_Utils_update(
+									state,
+									{
+										b8: _Utils_update(
+											focus,
+											{bB: updatedSlots})
+									}),
+								$author$project$Domain$Types$ActionSuccess(
+									{
+										h: 0,
+										p: $elm$core$Maybe$Just('已切換傾心至「' + (heroineName + '」，冷卻 6 格'))
+									}));
+						}
 					}
 				}
 			}
@@ -12491,7 +12514,12 @@ var $author$project$Contract$ViewModel$getHeroineProfiles = function (state) {
 	return A2(
 		$elm$core$List$map,
 		$author$project$Contract$ViewModel$toHeroineProfileVM(state),
-		$elm$core$Dict$values(state.cc));
+		A2(
+			$elm$core$List$filter,
+			function (h) {
+				return A2($author$project$Domain$Engine$isHeroineUnlocked, state, h.c);
+			},
+			$elm$core$Dict$values(state.cc)));
 };
 var $author$project$Contract$ViewModel$getInventory = function (state) {
 	return A2(
@@ -12800,10 +12828,16 @@ var $author$project$Contract$ViewModel$getFocusOverview = function (state) {
 		bB: A2(
 			$elm$core$List$map,
 			function (slot) {
+				var visibleId = A2(
+					$elm$core$Maybe$andThen,
+					function (id) {
+						return A2($author$project$Domain$Engine$isHeroineUnlocked, state, id) ? $elm$core$Maybe$Just(id) : $elm$core$Maybe$Nothing;
+					},
+					slot.ak);
 				return {
 					bV: !slot.aT,
 					aT: slot.aT,
-					ak: slot.ak,
+					ak: visibleId,
 					aW: A2(
 						$elm$core$Maybe$andThen,
 						function (id) {
@@ -12814,7 +12848,7 @@ var $author$project$Contract$ViewModel$getFocusOverview = function (state) {
 								},
 								A2($elm$core$Dict$get, id, state.cc));
 						},
-						slot.ak),
+						visibleId),
 					bA: slot.bA
 				};
 			},
@@ -13519,7 +13553,7 @@ var $author$project$Main$viewFocus = function (state) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('切換瞬間生效並重置 6 格冷卻；每次消耗 1 格時間的行動使冷卻 -1')
+								$elm$html$Html$text('僅列出已解鎖角色；切換瞬間生效並重置 6 格冷卻，每次消耗 1 格時間的行動使冷卻 -1')
 							]))
 					])),
 				A2(
@@ -13530,6 +13564,16 @@ var $author$project$Main$viewFocus = function (state) {
 					]),
 				_List_fromArray(
 					[
+						$elm$core$List$isEmpty(profiles) ? A2(
+						$elm$html$Html$div,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('card empty-note')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text('尚無已解鎖的角色；完成某角色的第一個事件後，才會解鎖並顯示於此。')
+							])) : $elm$html$Html$text(''),
 						A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -14839,7 +14883,7 @@ var $author$project$Main$viewProfiles = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text('所有角色的已取得情報與關係階段皆可隨時檢視')
+									$elm$html$Html$text('已完成第一個事件而解鎖的角色，其情報與關係階段可隨時檢視')
 								]))
 						])),
 					A2(
@@ -14850,7 +14894,16 @@ var $author$project$Main$viewProfiles = F2(
 						]),
 					_List_fromArray(
 						[
-							A2(
+							$elm$core$List$isEmpty(profiles) ? A2(
+							$elm$html$Html$div,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class('card empty-note')
+								]),
+							_List_fromArray(
+								[
+									$elm$html$Html$text('尚無已解鎖的角色；完成某角色的第一個事件後，才會解鎖並顯示於此。')
+								])) : A2(
 							$elm$html$Html$div,
 							_List_fromArray(
 								[
