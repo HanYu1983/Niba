@@ -733,18 +733,30 @@ viewDialogue script line playback =
 
         isNarrator =
             line.speaker == StageScript.Narrator
-    in
-    div [ class "stage-dialogue", onClick ClickAdvance ]
-        [ div [ class "stage-namebar" ]
-            [ span
-                [ class
-                    (if isNarrator then
-                        "stage-speaker narrator"
 
-                     else
-                        "stage-speaker"
-                    )
-                ]
+        isInnerThought =
+            line.speaker == StageScript.InnerThought
+
+        speakerClass =
+            if isInnerThought then
+                "stage-speaker inner-thought"
+
+            else if isNarrator then
+                "stage-speaker narrator"
+
+            else
+                "stage-speaker"
+
+        dialogueClass =
+            if isInnerThought then
+                "stage-dialogue inner-thought"
+
+            else
+                "stage-dialogue"
+    in
+    div [ class dialogueClass, onClick ClickAdvance ]
+        [ div [ class "stage-namebar" ]
+            [ span [ class speakerClass ]
                 [ text (StageScript.speakerLabel script line.speaker) ]
             , case line.expression of
                 Just expression ->
@@ -766,7 +778,7 @@ viewDialogue script line playback =
                     )
                 ]
             ]
-        , p [ class "stage-text" ]
+        , p [ class ("stage-text" ++ (if isInnerThought then " inner-thought" else "")) ]
             [ text shown
             , if typing then
                 span [ class "stage-caret" ] [ text "▍" ]

@@ -142,6 +142,9 @@ toStageSpeaker speaker =
         PlayerSpeaker ->
             Stage.Player
 
+        InnerThought ->
+            Stage.InnerThought
+
         HeroineSpeaker id ->
             Stage.Character id
 

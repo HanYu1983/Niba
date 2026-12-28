@@ -735,7 +735,7 @@
             "sfx": null,
             "text": "{h_lin}抬頭看了你一眼，指尖仍停在書頁上。",
             "effects": null,
-            "nextNodeId": "l1_2"
+            "nextNodeId": "it_lin_chat1_1"
           },
           {
             "tag": "ChoiceNode",
@@ -804,7 +804,7 @@
                 "charm": 1
               }
             },
-            "nextNodeId": "l1_4"
+            "nextNodeId": "it_lin_chat1_2"
           },
           {
             "tag": "LineNode",
@@ -818,6 +818,30 @@
             "text": "對了，你也是為了下週的期末報告才來嗎？",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_chat1_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "第四天了。這格時間本來能拿去打工，或補上週沒讀完的報告。可是手已經先推開了門。",
+            "effects": null,
+            "nextNodeId": "l1_2"
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_chat1_2",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "連名字都還不知道，我卻已經記得她坐哪個位置、幾點會翻到下一頁。真是不像我。",
+            "effects": null,
+            "nextNodeId": "l1_4"
           }
         ],
         "entryNodeId": "l1_0"
@@ -856,7 +880,7 @@
             "sfx": null,
             "text": "她把書往你這邊推了半寸，指尖在一段話下輕輕畫了線。",
             "effects": null,
-            "nextNodeId": "l2_1"
+            "nextNodeId": "it_lin_chat2_1"
           },
           {
             "tag": "LineNode",
@@ -937,7 +961,7 @@
                 "charm": 0
               }
             },
-            "nextNodeId": "l2_4"
+            "nextNodeId": "it_lin_chat2_2"
           },
           {
             "tag": "LineNode",
@@ -965,6 +989,30 @@
               }
             },
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_chat2_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我原本打算只待十分鐘，把這格時間算得剛剛好。結果一坐下來，時鐘就像被誰調慢了。",
+            "effects": null,
+            "nextNodeId": "l2_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_chat2_2",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "「不趕時間」……我居然把這句話說得像在排行程。可難得的是，我第一次不急著想下一格該做什麼。",
+            "effects": null,
+            "nextNodeId": "l2_4"
           }
         ],
         "entryNodeId": "l2_0"
@@ -1017,7 +1065,7 @@
             "sfx": null,
             "text": "一陣風掠過，她桌上的借書證與書頁一起散落到走道。",
             "effects": null,
-            "nextNodeId": "li_2"
+            "nextNodeId": "it_lin_icebreak_1"
           },
           {
             "tag": "ChoiceNode",
@@ -1099,7 +1147,7 @@
                 "charm": 0
               }
             },
-            "nextNodeId": "li_6"
+            "nextNodeId": "it_lin_icebreak_2"
           },
           {
             "tag": "LineNode",
@@ -1150,6 +1198,30 @@
             "text": "她蹲下身，一張張把借書證收進牛皮紙袋，動作有些慌亂。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_icebreak_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "風把她的借書證吹散了。我腦中先閃過「要不要管」——三秒後，膝蓋已經先彎了下去。",
+            "effects": null,
+            "nextNodeId": "li_2"
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_icebreak_2",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我總怕多做一步會打擾人，原來只是自己把「分寸」算得太精。",
+            "effects": null,
+            "nextNodeId": "li_6"
           }
         ],
         "entryNodeId": "li_0"
@@ -1213,7 +1285,7 @@
             "sfx": null,
             "text": "傍晚的雨忽然落下，{h_lin}站在門簷下，望著越下越大的雨。",
             "effects": null,
-            "nextNodeId": "lu_2"
+            "nextNodeId": "it_lin_umbrella_1"
           },
           {
             "tag": "ChoiceNode",
@@ -1297,7 +1369,7 @@
                 "charm": 0
               }
             },
-            "nextNodeId": "lu_6"
+            "nextNodeId": "it_lin_umbrella_2"
           },
           {
             "tag": "LineNode",
@@ -1347,6 +1419,30 @@
             "text": "兩人一路踩著水花跑過街角，笑聲被雨聲藏了起來。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_umbrella_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "天氣預報說午後降雨七成，我帶了傘，卻沒預料到會想把它留給誰。",
+            "effects": null,
+            "nextNodeId": "lu_2"
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_umbrella_2",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "「改天」……我居然沒先算這句話要怎麼兌現，就答應了。",
+            "effects": null,
+            "nextNodeId": "lu_6"
           }
         ],
         "entryNodeId": "lu_0"
@@ -1415,7 +1511,7 @@
             "sfx": null,
             "text": "我……有時候會想，是不是只會讀書，其實什麼都不會。",
             "effects": null,
-            "nextNodeId": "lh_2"
+            "nextNodeId": "it_lin_hurt_1"
           },
           {
             "tag": "ChoiceNode",
@@ -1486,6 +1582,18 @@
             "text": "窗外有人翻書的聲音，隔著一整排書架，顯得格外遙遠。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_hurt_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她難得把弱點說出口，我卻先想到「該給一個正確的答案」。不對，這次她要的不是答案。",
+            "effects": null,
+            "nextNodeId": "lh_2"
           }
         ],
         "entryNodeId": "lh_0"
@@ -1524,7 +1632,7 @@
             "sfx": null,
             "text": "你斟酌了很久，才在靠窗的老位置坐到她對面。",
             "effects": null,
-            "nextNodeId": "la_1"
+            "nextNodeId": "it_lin_apology_1"
           },
           {
             "tag": "LineNode",
@@ -1606,6 +1714,18 @@
             "text": "其實你願意回來，我就已經很高興了。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_apology_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我排了三次路線才走回這張桌子。連道歉都要挑對時段、帶對禮物……我連後悔都怕做得不夠仔細。",
+            "effects": null,
+            "nextNodeId": "la_1"
           }
         ],
         "entryNodeId": "la_0"
@@ -1661,7 +1781,7 @@
             "sfx": null,
             "text": "三週過得比我想像中快。你……還願意繼續和我一起看書嗎？",
             "effects": null,
-            "nextNodeId": "lf_2"
+            "nextNodeId": "it_lin_final_1"
           },
           {
             "tag": "ChoiceNode",
@@ -1743,6 +1863,18 @@
             "text": "以後每一頁，都想和你一起讀。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_lin_final_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "三週倒數到最後一格，我第一次希望時間別再往前走。",
+            "effects": null,
+            "nextNodeId": "lf_2"
           }
         ],
         "entryNodeId": "lf_0"
@@ -1797,7 +1929,7 @@
             "sfx": null,
             "text": "{h_yuxi}擦著汗走過來，笑得爽朗：「今天也來跑？」",
             "effects": null,
-            "nextNodeId": "y1_2"
+            "nextNodeId": "it_yuxi_chat1_1"
           },
           {
             "tag": "ChoiceNode",
@@ -1878,6 +2010,18 @@
             "text": "先拉拉筋，別一上來就衝，會受傷的喔。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_chat1_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我來健身房是為了把體格補上，沒想到先被一道笑聲攔住了。",
+            "effects": null,
+            "nextNodeId": "y1_2"
           }
         ],
         "entryNodeId": "y1_0"
@@ -1997,7 +2141,7 @@
                 "charm": 0
               }
             },
-            "nextNodeId": "y2_4"
+            "nextNodeId": "it_yuxi_chat2_1"
           },
           {
             "tag": "LineNode",
@@ -2011,6 +2155,18 @@
             "text": "有你陪著，連最累的那組都沒那麼難熬了。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_chat2_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "呼吸對上拍子的那一刻，我忽然不想去算還剩幾格時間了。",
+            "effects": null,
+            "nextNodeId": "y2_4"
           }
         ],
         "entryNodeId": "y2_0"
@@ -2061,7 +2217,7 @@
             "sfx": null,
             "text": "{h_yuxi}在器械旁停下來，扶著腳踝皺了眉。",
             "effects": null,
-            "nextNodeId": "yi_2"
+            "nextNodeId": "it_yuxi_icebreak_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2152,6 +2308,18 @@
             "text": "別跟教練說喔，我可不想被排掉下週的練習。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_icebreak_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她皺眉的瞬間，我腦裡先跑了三個最省時的方案，最後選的卻是最慢的那個。",
+            "effects": null,
+            "nextNodeId": "yi_2"
           }
         ],
         "entryNodeId": "yi_0"
@@ -2216,7 +2384,7 @@
             "sfx": null,
             "text": "教練說我這季最好成績沒進步……你覺得我很慢吧？",
             "effects": null,
-            "nextNodeId": "yh_2"
+            "nextNodeId": "it_yuxi_hurt_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2285,6 +2453,18 @@
             "text": "晚風掠過空蕩的看台，把那句沒說出口的委屈吹散了。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_hurt_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我差點又脫口而出「成績」兩個字。話到舌尖才想起，她最怕的就是被拿來比。",
+            "effects": null,
+            "nextNodeId": "yh_2"
           }
         ],
         "entryNodeId": "yh_0"
@@ -2323,7 +2503,7 @@
             "sfx": null,
             "text": "你在健身房門口等她收操，手裡提著那盒點心。",
             "effects": null,
-            "nextNodeId": "ya_1"
+            "nextNodeId": "it_yuxi_apology_1"
           },
           {
             "tag": "LineNode",
@@ -2405,6 +2585,18 @@
             "text": "不准偷懶，也不准再拿成績跟我亂比較。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_apology_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "提著這盒點心在門口等，比任何一次排程都難熬。我怕的不是她不原諒，是怕自己又用錯了方式。",
+            "effects": null,
+            "nextNodeId": "ya_1"
           }
         ],
         "entryNodeId": "ya_0"
@@ -2460,7 +2652,7 @@
             "sfx": null,
             "text": "最後一場練習賽結束了。我跑完的時候，第一個想找的人是你。",
             "effects": null,
-            "nextNodeId": "yf_2"
+            "nextNodeId": "it_yuxi_final_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2542,6 +2734,18 @@
             "text": "不論下一季跑多快，我都想讓你在終點等我。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_yuxi_final_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她說第一個想找的人是我。我排過無數計畫，卻沒有一項比得上這句話來得突然。",
+            "effects": null,
+            "nextNodeId": "yf_2"
           }
         ],
         "entryNodeId": "yf_0"
@@ -2594,7 +2798,7 @@
             "sfx": null,
             "text": "{h_su}把一杯拿鐵推到你面前：「今天也來報到啦？」",
             "effects": null,
-            "nextNodeId": "s1_2"
+            "nextNodeId": "it_su_chat1_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2677,6 +2881,18 @@
             "text": "對了，今天換了豆子，等下請你試一口。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_su_chat1_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她記得我的口味。我卻連她的名字都還沒問——原來我一直把「熟」定義成「不必多問」。",
+            "effects": null,
+            "nextNodeId": "s1_2"
           }
         ],
         "entryNodeId": "s1_0"
@@ -2727,7 +2943,7 @@
             "sfx": null,
             "text": "托盤一晃，熱拿鐵潑在吧檯上，{h_su}愣了一下。",
             "effects": null,
-            "nextNodeId": "si_2"
+            "nextNodeId": "it_su_icebreak_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2810,6 +3026,18 @@
             "text": "她用抹布擦淨濺濕的一角，耳根還帶著一點不好意思。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_su_icebreak_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "第一個念頭竟然是「還好不是我撞的」……下一秒就後悔了。遞面紙的時候，比我結帳還快。",
+            "effects": null,
+            "nextNodeId": "si_2"
           }
         ],
         "entryNodeId": "si_0"
@@ -2873,7 +3101,7 @@
             "sfx": null,
             "text": "最後一位客人離開，店裡只剩下一盞暖黃的燈。",
             "effects": null,
-            "nextNodeId": "ss_2"
+            "nextNodeId": "it_su_secret_1"
           },
           {
             "tag": "ChoiceNode",
@@ -2968,6 +3196,18 @@
               }
             },
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_su_secret_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "打烊了還留下來，這不在我任何一張行程表上。可我竟然不想走。",
+            "effects": null,
+            "nextNodeId": "ss_2"
           }
         ],
         "entryNodeId": "ss_0"
@@ -3034,7 +3274,7 @@
             "sfx": null,
             "text": "我幫你留了靠窗的位置。三週了，你還是每天都來。",
             "effects": null,
-            "nextNodeId": "sf_2"
+            "nextNodeId": "it_su_final_1"
           },
           {
             "tag": "ChoiceNode",
@@ -3116,6 +3356,18 @@
             "text": "等你回來，這個位子我都替你留著。",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_su_final_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "三週、每天都來，我一度以為自己只是貪圖她記得我的口味。原來我貪的是「被記得」這件事本身。",
+            "effects": null,
+            "nextNodeId": "sf_2"
           }
         ],
         "entryNodeId": "sf_0"
@@ -3169,7 +3421,7 @@
             "sfx": null,
             "text": "剪刀輕輕剪去多餘的枝葉，花攤後的女孩忍不住彎起眼角。",
             "effects": null,
-            "nextNodeId": "rg_2"
+            "nextNodeId": "it_ruo_glance_1"
           },
           {
             "tag": "LineNode",
@@ -3260,6 +3512,18 @@
               }
             },
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_ruo_glance_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "第四度在鏡前理衣領，我跟自己說是「認真生活」。其實只是想讓某個人多看一眼，偏偏又不肯承認。",
+            "effects": null,
+            "nextNodeId": "rg_2"
           }
         ]
       },
@@ -3318,7 +3582,7 @@
             "sfx": null,
             "text": "午後的商店街人潮稍歇，花攤前飄著淡淡的清香。",
             "effects": null,
-            "nextNodeId": "rc1_1"
+            "nextNodeId": "it_ruo_chat1_1"
           },
           {
             "tag": "LineNode",
@@ -3405,6 +3669,18 @@
               }
             },
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_ruo_chat1_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我特意挑了這格沒排事的時間來。「順路」兩個字，我說得連自己都快信了。",
+            "effects": null,
+            "nextNodeId": "rc1_1"
           }
         ]
       },
@@ -3444,7 +3720,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "暮色落下，若初把最後一束康乃馨收進水桶，還捨不得關燈。",
+            "text": "暮色落下，{h_ruo}把最後一束康乃馨收進水桶，還捨不得關燈。",
             "effects": null,
             "nextNodeId": "rs_1"
           },
@@ -3459,7 +3735,7 @@
             "sfx": null,
             "text": "「你知道我為什麼每天都把攤子整理得這麼仔細嗎？」",
             "effects": null,
-            "nextNodeId": "rs_2"
+            "nextNodeId": "it_ruo_secret_1"
           },
           {
             "tag": "ChoiceNode",
@@ -3523,6 +3799,18 @@
             "text": "「……我想開一間花藝教室。但要有人願意等，我才敢說出口。」",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_ruo_secret_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "她問的不是花，是有人願不願意等。我向來討厭等待，今晚卻想先把別人的夢想排進自己的日子裡。",
+            "effects": null,
+            "nextNodeId": "rs_2"
           }
         ]
       },
@@ -3575,7 +3863,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "花攤收了攤，若初手裡卻還握著一束沒賣出去、特意留到現在的花。",
+            "text": "花攤收了攤，{h_ruo}手裡卻還握著一束沒賣出去、特意留到現在的花。",
             "effects": null,
             "nextNodeId": "rf_1"
           },
@@ -3590,7 +3878,7 @@
             "sfx": null,
             "text": "「三週過得比花期還快。我那間花藝教室……你願意一起等它開張嗎？」",
             "effects": null,
-            "nextNodeId": "rf_2"
+            "nextNodeId": "it_ruo_final_1"
           },
           {
             "tag": "ChoiceNode",
@@ -3650,6 +3938,18 @@
             "text": "「那就說定了。往後每一束花，我都只為你留。」",
             "effects": null,
             "nextNodeId": null
+          },
+          {
+            "tag": "LineNode",
+            "id": "it_ruo_final_1",
+            "speaker": {
+              "tag": "InnerThought"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "我把三週過成了一張排得滿滿的表，最後才懂：真正想留下的，從來不是哪一件事，是誰。",
+            "effects": null,
+            "nextNodeId": "rf_2"
           }
         ]
       },

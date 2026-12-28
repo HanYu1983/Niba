@@ -3029,6 +3029,21 @@ body {
 .stage-sfx { font-size: 0.786em; color: var(--gold); }
 .stage-counter { margin-left: auto; font-size: 0.786em; color: var(--muted); }
 .stage-text { margin: 0.286em 0 0; font-size: 1.214em; line-height: 1.85; min-height: 4.571em; }
+/* 主角內心戲：與對白區隔的 privates 色調、斜體、左側細導線 */
+.stage-dialogue.inner-thought {
+  background: rgba(28, 22, 34, 0.86); border-color: rgba(232, 200, 214, 0.28);
+  border-left: 0.286em solid var(--accent); color: #f4e8ee;
+  box-shadow: 0 1em 2.857em rgba(10, 4, 12, 0.5);
+}
+.stage-dialogue.inner-thought .stage-speaker.inner-thought {
+  color: #f0b8cb; letter-spacing: 0.071em;
+  font-size: 0.929em; font-style: normal;
+}
+.stage-dialogue.inner-thought .stage-text.inner-thought {
+  font-style: italic; color: #f3e6ec; font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+  text-shadow: 0 1px 0.286em rgba(0, 0, 0, 0.45);
+}
+.stage-dialogue.inner-thought .stage-counter { color: rgba(244, 232, 238, 0.55); }
 .stage-caret { color: var(--accent); margin-left: 0.143em; animation: stage-blink .8s steps(2) infinite; }
 @keyframes stage-blink { 50% { opacity: 0; } }
 .stage-choice-panel {

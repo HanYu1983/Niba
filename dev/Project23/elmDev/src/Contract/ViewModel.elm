@@ -1037,6 +1037,9 @@ getCurrentDialogueState state =
                                         PlayerSpeaker ->
                                             "你"
 
+                                        InnerThought ->
+                                            "我・心聲"
+
                                         HeroineSpeaker id ->
                                             Maybe.withDefault id
                                                 (Maybe.map (Engine.displayName state) (Dict.get id state.heroines))

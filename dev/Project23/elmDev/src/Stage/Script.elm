@@ -62,11 +62,12 @@ type alias CastMember =
     }
 
 
-{-| 台詞的說話者：旁白 / 玩家 / 某位角色。
+{-| 台詞的說話者：旁白 / 玩家 / 主角內心戲 / 某位角色。
 -}
 type Speaker
     = Narrator
     | Player
+    | InnerThought
     | Character String
 
 
@@ -188,6 +189,9 @@ speakerLabel script speaker =
 
         Player ->
             "你"
+
+        InnerThought ->
+            "我・心聲"
 
         Character id ->
             Maybe.withDefault id (Maybe.map .name (castMember id script))

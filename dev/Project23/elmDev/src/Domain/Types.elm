@@ -425,6 +425,7 @@ type alias ChoiceOption =
 type Speaker
     = Narrator
     | PlayerSpeaker
+    | InnerThought
     | HeroineSpeaker HeroineId
 
 

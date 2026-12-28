@@ -681,6 +681,9 @@ encodeSpeaker sp =
         PlayerSpeaker ->
             Encode.object [ ( "tag", Encode.string "PlayerSpeaker" ) ]
 
+        InnerThought ->
+            Encode.object [ ( "tag", Encode.string "InnerThought" ) ]
+
         HeroineSpeaker hid ->
             Encode.object
                 [ ( "tag", Encode.string "HeroineSpeaker" )
@@ -699,6 +702,9 @@ decodeSpeaker =
 
                     "PlayerSpeaker" ->
                         Decode.succeed PlayerSpeaker
+
+                    "InnerThought" ->
+                        Decode.succeed InnerThought
 
                     "HeroineSpeaker" ->
                         Decode.map HeroineSpeaker (Decode.field "id" Decode.string)
