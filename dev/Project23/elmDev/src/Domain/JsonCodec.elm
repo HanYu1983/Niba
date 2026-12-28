@@ -187,6 +187,12 @@ encodeIntelCategory c =
         SecretIntel ->
             Encode.string "SecretIntel"
 
+        NameIntel ->
+            Encode.string "NameIntel"
+
+        AliasIntel ->
+            Encode.string "AliasIntel"
+
 
 decodeIntelCategory : Decoder IntelCategory
 decodeIntelCategory =
@@ -202,6 +208,12 @@ decodeIntelCategory =
 
                     "SecretIntel" ->
                         Decode.succeed SecretIntel
+
+                    "NameIntel" ->
+                        Decode.succeed NameIntel
+
+                    "AliasIntel" ->
+                        Decode.succeed AliasIntel
 
                     _ ->
                         Decode.fail ("Unknown IntelCategory: " ++ s)
@@ -447,6 +459,9 @@ encodeHeroine h =
     Encode.object
         [ ( "id", Encode.string h.id )
         , ( "name", Encode.string h.name )
+        , ( "alias", Encode.string h.alias )
+        , ( "nameIntelId", encodeMaybe Encode.string h.nameIntelId )
+        , ( "aliasIntelId", encodeMaybe Encode.string h.aliasIntelId )
         , ( "bio", Encode.string h.bio )
         , ( "trust", Encode.int h.trust )
         , ( "unlockedIntelIds", Encode.list Encode.string (Set.toList h.unlockedIntelIds) )
@@ -459,16 +474,19 @@ encodeHeroine h =
 
 decodeHeroine : Decoder Heroine
 decodeHeroine =
-    map9 Heroine
-        (Decode.field "id" Decode.string)
-        (Decode.field "name" Decode.string)
-        (Decode.field "bio" Decode.string)
-        (Decode.field "trust" Decode.int)
-        (Decode.field "unlockedIntelIds" (Decode.list Decode.string |> Decode.map Set.fromList))
-        (Decode.field "schedule" (Decode.list decodeScheduleRule))
-        (Decode.field "icebreakerEventId" Decode.string)
-        (Decode.field "finalRelationshipEventId" Decode.string)
-        (Decode.field "negativeFlagIds" (Decode.list Decode.string))
+    Decode.succeed Heroine
+        |> andMap (Decode.field "id" Decode.string)
+        |> andMap (Decode.field "name" Decode.string)
+        |> andMap (Decode.maybe (Decode.field "alias" Decode.string) |> Decode.map (Maybe.withDefault ""))
+        |> andMap (Decode.maybe (Decode.field "nameIntelId" Decode.string))
+        |> andMap (Decode.maybe (Decode.field "aliasIntelId" Decode.string))
+        |> andMap (Decode.field "bio" Decode.string)
+        |> andMap (Decode.field "trust" Decode.int)
+        |> andMap (Decode.field "unlockedIntelIds" (Decode.list Decode.string |> Decode.map Set.fromList))
+        |> andMap (Decode.field "schedule" (Decode.list decodeScheduleRule))
+        |> andMap (Decode.field "icebreakerEventId" Decode.string)
+        |> andMap (Decode.field "finalRelationshipEventId" Decode.string)
+        |> andMap (Decode.field "negativeFlagIds" (Decode.list Decode.string))
 
 
 encodeIntel : Intel -> Encode.Value

@@ -169,6 +169,9 @@ type alias ScheduleRule =
 type alias Heroine =
     { id : HeroineId
     , name : String
+    , alias : String
+    , nameIntelId : Maybe IntelId
+    , aliasIntelId : Maybe IntelId
     , bio : String
     , trust : Int
     , unlockedIntelIds : Set IntelId
@@ -183,6 +186,8 @@ type IntelCategory
     = ScheduleIntel
     | PreferenceIntel
     | SecretIntel
+    | NameIntel
+    | AliasIntel
 
 
 type alias Intel =

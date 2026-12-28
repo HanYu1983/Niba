@@ -74,7 +74,7 @@ scriptFromEvent images state ev =
         -- 事件圖已含女主時不會重疊，需要時可手動開啟）。
         cast =
             [ { id = base.heroineId
-              , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
+              , name = Maybe.withDefault base.heroineId (Maybe.map (Engine.displayName state) heroine)
               , standUrl = ImageManifest.standUrl images base.heroineId
               , avatarUrl = ImageManifest.avatarUrl images base.heroineId
               }
@@ -84,7 +84,7 @@ scriptFromEvent images state ev =
             List.map (toBeat state base.heroineId) base.scriptNodes
     in
     { id = base.id
-    , title = base.title
+    , title = Engine.resolveText state base.title
     , backdropUrl = backdropFor images state ev
     , cast = cast
     , initialVars = initialVarsFromState state
@@ -101,7 +101,7 @@ toBeat state heroineId node =
                 , speaker = toStageSpeaker line.speaker
                 , expression = line.expression
                 , sfx = line.sfx
-                , text = line.text
+                , text = Engine.resolveText state line.text
                 , motions = motionsFor line.speaker line.expression
                 , next = flowOf line.nextNodeId
                 }
@@ -114,7 +114,7 @@ toBeat state heroineId node =
                     List.indexedMap
                         (\index option ->
                             { index = index
-                            , label = option.label
+                            , label = Engine.resolveText state option.label
                             , enabled = Engine.canExecuteChoiceCondition state option.condition
                             , lockReason = Engine.choiceLockReason state option.condition
                             , vars = option.effects |> Maybe.map (effectsToVarOps heroineId) |> Maybe.withDefault []

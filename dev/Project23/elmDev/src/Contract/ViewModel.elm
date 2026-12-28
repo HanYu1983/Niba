@@ -67,6 +67,7 @@ type alias HudViewModel =
 type alias PresentHeroineBadgeVM =
     { heroineId : HeroineId
     , name : String
+    , unlocked : Bool
     }
 
 
@@ -300,6 +301,12 @@ intelCategoryLabel category =
         SecretIntel ->
             "心防與地雷"
 
+        NameIntel ->
+            "真名"
+
+        AliasIntel ->
+            "印象稱呼"
+
 
 shopCategoryLabel : ShopCategory -> String
 shopCategoryLabel category =
@@ -530,7 +537,7 @@ conditionsForEvent state ev =
                                 Dict.get id state.events
 
                             title =
-                                Maybe.withDefault id (Maybe.map (baseOf >> .title) target)
+                                Maybe.withDefault id (Maybe.map (baseOf >> .title >> Engine.resolveText state) target)
 
                             done =
                                 Maybe.withDefault False (Maybe.map (\e -> statusOf e == Completed) target)
@@ -639,7 +646,15 @@ getMapLocations state =
                 in
                 { locationId = location.id
                 , name = location.name
-                , presentHeroines = List.map (\h -> { heroineId = h.id, name = h.name }) presentHeroines
+                , presentHeroines =
+                    List.map
+                        (\h ->
+                            { heroineId = h.id
+                            , name = Engine.displayName state h
+                            , unlocked = Engine.isHeroineUnlocked state h.id
+                            }
+                        )
+                        presentHeroines
                 , triggerableEventCount = count
                 , hasShop = not (List.isEmpty location.shopItems)
                 }
@@ -730,15 +745,15 @@ presentHeroineVM state locationId heroine =
                     (\ev ->
                         { eventId = eventIdOf ev
                         , eventType = eventTypeOf ev
-                        , title = (baseOf ev).title
+                        , title = Engine.resolveText state (baseOf ev).title
                         , revokeWarnings =
                             Engine.pendingRevokes state ev
-                                |> List.map (\t -> { eventId = eventIdOf t, title = (baseOf t).title })
+                                |> List.map (\t -> { eventId = eventIdOf t, title = Engine.resolveText state (baseOf t).title })
                         }
                     )
     in
     { heroineId = heroine.id
-    , name = heroine.name
+    , name = Engine.displayName state heroine
     , trust = heroine.trust
     , triggerableEvents = triggerable
     }
@@ -790,7 +805,9 @@ getFocusOverview state =
                 { slotIndex = slot.slotIndex
                 , heroineId = visibleId
                 , heroineName =
-                    Maybe.andThen (\id -> Maybe.map .name (Dict.get id state.heroines)) visibleId
+                    Maybe.andThen
+                        (\id -> Maybe.map (Engine.displayName state) (Dict.get id state.heroines))
+                        visibleId
                 , cooldownRemaining = slot.cooldownRemaining
                 , canSwitch = slot.cooldownRemaining == 0
                 }
@@ -806,7 +823,7 @@ getHeroineFocusList state heroineId =
             Dict.get heroineId state.heroines
 
         name =
-            Maybe.withDefault heroineId (Maybe.map .name heroine)
+            Maybe.withDefault heroineId (Maybe.map (Engine.displayName state) heroine)
 
         trust =
             Maybe.withDefault 0 (Maybe.map .trust heroine)
@@ -835,11 +852,13 @@ getHeroineFocusList state heroineId =
                         { eventId = base.id
                         , eventType = base.eventType
                         , displayTitle =
-                            if base.status == Locked then
-                                base.hintTitle
+                            Engine.resolveText state
+                                (if base.status == Locked then
+                                    base.hintTitle
 
-                            else
-                                base.title
+                                 else
+                                    base.title
+                                )
                         , status = base.status
                         , timeWindowHint = timeWindowHint ev
                         , conditions = conditionsForEvent state ev
@@ -880,7 +899,7 @@ toHeroineProfileVM state heroine =
                     )
     in
     { heroineId = heroine.id
-    , name = heroine.name
+    , name = Engine.displayName state heroine
     , bio = heroine.bio
     , trust = heroine.trust
     , unlockedIntel = unlocked
@@ -1020,23 +1039,23 @@ getCurrentDialogueState state =
 
                                         HeroineSpeaker id ->
                                             Maybe.withDefault id
-                                                (Maybe.map .name (Dict.get id state.heroines))
+                                                (Maybe.map (Engine.displayName state) (Dict.get id state.heroines))
                             in
                             Just
                                 { eventId = base.id
-                                , eventTitle = base.title
+                                , eventTitle = Engine.resolveText state base.title
                                 , nodeType = LineNodeVM
                                 , speakerName = Just speakerName
                                 , expression = lineNode.expression
                                 , sfx = lineNode.sfx
-                                , text = Just lineNode.text
+                                , text = Just (Engine.resolveText state lineNode.text)
                                 , choices = []
                                 }
 
                         Just (ChoiceNode choiceNode) ->
                             Just
                                 { eventId = base.id
-                                , eventTitle = base.title
+                                , eventTitle = Engine.resolveText state base.title
                                 , nodeType = ChoiceNodeVM
                                 , speakerName = Nothing
                                 , expression = Nothing
@@ -1046,7 +1065,7 @@ getCurrentDialogueState state =
                                     List.indexedMap
                                         (\index option ->
                                             { choiceIndex = index
-                                            , label = option.label
+                                            , label = Engine.resolveText state option.label
                                             , isSelectable = Engine.canExecuteChoiceCondition state option.condition
                                             , lockReason = Engine.choiceLockReason state option.condition
                                             }

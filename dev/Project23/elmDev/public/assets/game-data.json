@@ -33,6 +33,9 @@
     {
       "id": "h_lin",
       "name": "林詩涵",
+      "alias": "書桌上的女孩",
+      "nameIntelId": "intel_lin_name",
+      "aliasIntelId": "intel_lin_alias",
       "bio": "總是窩在圖書館靠窗位置的文靜學妹，對古典文學有著近乎固執的熱情。",
       "trust": 0,
       "unlockedIntelIds": [],
@@ -88,6 +91,9 @@
     {
       "id": "h_yuxi",
       "name": "江宥希",
+      "alias": "",
+      "nameIntelId": "intel_yuxi_name",
+      "aliasIntelId": null,
       "bio": "田徑社的陽光學姐，跑步時像永遠不會累，卻藏著對傷勢的不安。",
       "trust": 0,
       "unlockedIntelIds": [],
@@ -141,6 +147,9 @@
     {
       "id": "h_su",
       "name": "蘇語桐",
+      "alias": "吧檯女孩",
+      "nameIntelId": "intel_su_name",
+      "aliasIntelId": "intel_su_alias",
       "bio": "在街角咖啡廳工讀的時尚系女孩，記得每一位客人的口味，卻不太談自己的事。",
       "trust": 0,
       "unlockedIntelIds": [],
@@ -199,6 +208,9 @@
     {
       "id": "h_ruo",
       "name": "白若初",
+      "alias": "花攤女孩",
+      "nameIntelId": "intel_ruo_name",
+      "aliasIntelId": "intel_ruo_alias",
       "bio": "在商店街照顧一間小小花攤的女孩，總記得每個認真生活的人。",
       "trust": 0,
       "unlockedIntelIds": [],
@@ -319,6 +331,48 @@
       "heroineId": "h_ruo",
       "category": "SecretIntel",
       "summary": "攢錢想開一間屬於自己的花藝教室，卻怕沒有人願意等她。"
+    },
+    {
+      "id": "intel_lin_alias",
+      "heroineId": "h_lin",
+      "category": "AliasIntel",
+      "summary": "圖書館靠窗那位總埋首書堆的女孩，你心裡先叫她「書桌上的女孩」。"
+    },
+    {
+      "id": "intel_lin_name",
+      "heroineId": "h_lin",
+      "category": "NameIntel",
+      "summary": "她叫林詩涵，是圖書館的文靜學妹。"
+    },
+    {
+      "id": "intel_yuxi_name",
+      "heroineId": "h_yuxi",
+      "category": "NameIntel",
+      "summary": "她自我介紹時說自己叫江宥希，是田徑社的成員。"
+    },
+    {
+      "id": "intel_su_alias",
+      "heroineId": "h_su",
+      "category": "AliasIntel",
+      "summary": "咖啡廳吧檯後那位手腳利落的女孩，你先記成「吧檯女孩」。"
+    },
+    {
+      "id": "intel_su_name",
+      "heroineId": "h_su",
+      "category": "NameIntel",
+      "summary": "她叫蘇語桐，是咖啡廳的店員，夢想出國學設計。"
+    },
+    {
+      "id": "intel_ruo_alias",
+      "heroineId": "h_ruo",
+      "category": "AliasIntel",
+      "summary": "商店街花攤後總記得你衣領的女孩，你心裡叫她「花攤女孩」。"
+    },
+    {
+      "id": "intel_ruo_name",
+      "heroineId": "h_ruo",
+      "category": "NameIntel",
+      "summary": "她叫白若初，照顧著商店街的小小花攤。"
     }
   ],
   "locations": [
@@ -679,7 +733,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "林詩涵抬頭看了你一眼，指尖仍停在書頁上。",
+            "text": "{h_lin}抬頭看了你一眼，指尖仍停在書頁上。",
             "effects": null,
             "nextNodeId": "l1_2"
           },
@@ -895,7 +949,21 @@
             "expression": "害羞",
             "sfx": null,
             "text": "下次……如果不趕時間，可以再一起讀嗎？",
-            "effects": null,
+            "effects": {
+              "trustDelta": 0,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_lin_name"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
             "nextNodeId": null
           }
         ],
@@ -1020,7 +1088,8 @@
               "staminaDelta": 0,
               "consumeItems": [],
               "grantIntelIds": [
-                "intel_lin_secret"
+                "intel_lin_secret",
+                "intel_lin_alias"
               ],
               "grantFlags": [],
               "clearFlags": [],
@@ -1142,7 +1211,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "傍晚的雨忽然落下，林詩涵站在門簷下，望著越下越大的雨。",
+            "text": "傍晚的雨忽然落下，{h_lin}站在門簷下，望著越下越大的雨。",
             "effects": null,
             "nextNodeId": "lu_2"
           },
@@ -1726,7 +1795,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "江宥希擦著汗走過來，笑得爽朗：「今天也來跑？」",
+            "text": "{h_yuxi}擦著汗走過來，笑得爽朗：「今天也來跑？」",
             "effects": null,
             "nextNodeId": "y1_2"
           },
@@ -1990,7 +2059,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "江宥希在器械旁停下來，扶著腳踝皺了眉。",
+            "text": "{h_yuxi}在器械旁停下來，扶著腳踝皺了眉。",
             "effects": null,
             "nextNodeId": "yi_2"
           },
@@ -2058,7 +2127,8 @@
               "staminaDelta": 0,
               "consumeItems": [],
               "grantIntelIds": [
-                "intel_yuxi_secret"
+                "intel_yuxi_secret",
+                "intel_yuxi_name"
               ],
               "grantFlags": [],
               "clearFlags": [],
@@ -2522,7 +2592,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "蘇語桐把一杯拿鐵推到你面前：「今天也來報到啦？」",
+            "text": "{h_su}把一杯拿鐵推到你面前：「今天也來報到啦？」",
             "effects": null,
             "nextNodeId": "s1_2"
           },
@@ -2655,7 +2725,7 @@
             },
             "expression": null,
             "sfx": null,
-            "text": "托盤一晃，熱拿鐵潑在吧檯上，蘇語桐愣了一下。",
+            "text": "托盤一晃，熱拿鐵潑在吧檯上，{h_su}愣了一下。",
             "effects": null,
             "nextNodeId": "si_2"
           },
@@ -2716,7 +2786,8 @@
               "staminaDelta": 0,
               "consumeItems": [],
               "grantIntelIds": [
-                "intel_su_secret"
+                "intel_su_secret",
+                "intel_su_alias"
               ],
               "grantFlags": [],
               "clearFlags": [],
@@ -2881,7 +2952,21 @@
             "expression": "感動",
             "sfx": null,
             "text": "你是第一個，讓我想把這件事說出口的人。",
-            "effects": null,
+            "effects": {
+              "trustDelta": 0,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_su_name"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
             "nextNodeId": null
           }
         ],
@@ -3159,7 +3244,21 @@
             "expression": "害羞",
             "sfx": null,
             "text": "「那……下次再見時，我幫你留一束最漂亮的花。」",
-            "effects": null,
+            "effects": {
+              "trustDelta": 0,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_ruo_alias"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
             "nextNodeId": null
           }
         ]
@@ -3290,7 +3389,21 @@
             "expression": "微笑",
             "sfx": null,
             "text": "「那可別說我沒提醒你，這裡的花……可是會讓人捨不得走的。」",
-            "effects": null,
+            "effects": {
+              "trustDelta": 0,
+              "staminaDelta": 0,
+              "consumeItems": [],
+              "grantIntelIds": [
+                "intel_ruo_name"
+              ],
+              "grantFlags": [],
+              "clearFlags": [],
+              "statRewards": {
+                "intelligence": 0,
+                "physique": 0,
+                "charm": 0
+              }
+            },
             "nextNodeId": null
           }
         ]

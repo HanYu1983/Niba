@@ -20,6 +20,8 @@ module Domain.Engine exposing
     , choiceLockReason
     , hasNegativeFlag
     , isHeroineUnlocked
+    , displayName
+    , resolveText
     , findNode
     , nodeIdOf
     , slotLabel
@@ -200,6 +202,54 @@ isHeroineUnlocked state heroineId =
                     False
 
 
+{-| 角色顯示名稱：依已解鎖的情報決定顯示真名、印象外號或「???」。
+- 若無 nameIntelId（或已取得）→ 真名；
+- 否則若已取得 aliasIntelId → 印象外號；
+- 否則 → "???"。
+-}
+displayName : GameState -> Heroine -> String
+displayName state heroine =
+    let
+        hasIntel id =
+            Set.member id heroine.unlockedIntelIds
+    in
+    case heroine.nameIntelId of
+        Nothing ->
+            heroine.name
+
+        Just nameIntelId ->
+            if hasIntel nameIntelId then
+                heroine.name
+
+            else
+                case heroine.aliasIntelId of
+                    Just aliasIntelId ->
+                        if hasIntel aliasIntelId then
+                            heroine.alias
+
+                        else
+                            "???"
+
+                    Nothing ->
+                        "???"
+
+
+{-| 將劇本文本中的名字佔位符 `{heroineId}` 替換為「當下」顯示名稱。
+- 劇本資料不寫死真名，只寫 `{h_lin}` 之類的佔位符；
+- 顯示／轉換時依當時的情報狀態套用 displayName（真名／印象外號／"???"）。
+- 未對應到任何角色的 `{...}` 保持原樣，不破壞其它內容。
+-}
+resolveText : GameState -> String -> String
+resolveText state text =
+    state.heroines
+        |> Dict.toList
+        |> List.foldl
+            (\( heroineId, heroine ) acc ->
+                String.replace ("{" ++ heroineId ++ "}") (displayName state heroine) acc
+            )
+            text
+
+
 itemCount : GameState -> ItemId -> Int
 itemCount state itemId =
     Maybe.withDefault 0 (Dict.get itemId state.player.inventory)
@@ -368,7 +418,7 @@ switchFocus state slotIndex targetHeroineId =
             heroineName =
                 case Dict.get targetHeroineId state.heroines of
                     Just h ->
-                        h.name
+                        displayName state h
 
                     Nothing ->
                         targetHeroineId

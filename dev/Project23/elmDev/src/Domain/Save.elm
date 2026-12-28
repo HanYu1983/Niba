@@ -117,7 +117,7 @@ summaryOf entry =
         trustText =
             s.heroines
                 |> Dict.values
-                |> List.map (\h -> h.name ++ " " ++ String.fromInt h.trust)
+                |> List.map (\h -> Engine.displayName s h ++ " " ++ String.fromInt h.trust)
                 |> String.join "・"
     in
     "第 "

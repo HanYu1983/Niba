@@ -1458,16 +1458,33 @@ viewLocationCard images loc =
 viewHeroineBadge : ImageManifest -> VM.PresentHeroineBadgeVM -> Html Msg
 viewHeroineBadge images badge =
     let
+        -- 未解鎖角色的大頭像以「問號 + 黑底」佔位；進入地點後立繪仍正常顯示。
         avatarStyle =
-            case ImageManifest.avatarUrl images badge.heroineId of
-                Just url ->
-                    [ style "background-image" ("url('" ++ url ++ "')") ]
+            if badge.unlocked then
+                case ImageManifest.avatarUrl images badge.heroineId of
+                    Just url ->
+                        [ style "background-image" ("url('" ++ url ++ "')") ]
 
-                Nothing ->
-                    []
+                    Nothing ->
+                        []
+
+            else
+                []
+
+        avatarClass =
+            classList
+                [ ( "heroine-avatar", True )
+                , ( "heroine-avatar-locked", not badge.unlocked )
+                ]
     in
     div [ class "heroine-badge", title badge.name ]
-        [ div (class "heroine-avatar" :: avatarStyle) []
+        [ div (avatarClass :: avatarStyle)
+            [ if badge.unlocked then
+                text ""
+
+              else
+                span [ class "heroine-avatar-q" ] [ text "?" ]
+            ]
         , span [ class "heroine-badge-name" ] [ text badge.name ]
         ]
 
@@ -2575,7 +2592,10 @@ body {
   width: 2.714em; height: 2.714em; border-radius: 50%; flex: none;
   background-size: cover; background-position: center top; background-color: var(--accent-soft);
   border: 0.143em solid #fff; box-shadow: 0 0.143em 0.571em rgba(120, 70, 90, 0.22);
+  display: flex; align-items: center; justify-content: center;
 }
+.heroine-avatar-locked { background-color: #141016; border-color: #6b5b66; }
+.heroine-avatar-q { font-size: 1.6em; font-weight: 800; color: #e8d9c8; line-height: 1; }
 .heroine-badge-name { font-size: 0.857em; font-weight: 700; color: var(--accent-deep); }
 .card-title-row { display: flex; align-items: center; gap: 0.571em; flex-wrap: wrap; }
 .card-title-row h3 { margin: 0; font-size: 1.071em; }
