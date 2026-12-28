@@ -1,4 +1,4 @@
-# 角色設計｜《三週物語》
+# 角色設計｜《三週物語》｜僅供參考
 
 > 本文件記錄目前遊戲中男主角與四位攻略對象的角色設定，做為劇本、內心戲、立繪與情報設計的單一參考。
 > 對應資料來源：`elmDev/public/assets/game-data.json`、`elmDev/public/assets/image-manifest.json`、`doc/GDD.md`。
