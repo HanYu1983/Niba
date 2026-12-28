@@ -1,10 +1,21 @@
 /**
  * 批次讀取 elmDev/public/assets/image-manifest.json，將提示詞提交 ComfyUI 生圖。
  *
+ * 提示詞五部件（manifest 拆開存放，生成時由此腳本重組）：
+ *   - head：角色頭部／身份外貌（不含服裝）
+ *   - outfit：服裝，每角色 5 個信任度階段（0-20／21-40／41-60／61-80／81-100，
+ *     從陌生正式到親密隨性）
+ *   - expression：表情／motion：動作／scene：場景（事件只寫這三項 + trustStage + heroineId）
+ *   重組規則：
+ *     avatar = photoPrefix + head + avatarFrame + portraitSuffix（無服裝）
+ *     stand（每角色 5 張）= photoPrefix + head + outfit[stage] + standFrame + portraitSuffix
+ *     event = cinematicPrefix + scene + head + outfit[trustStage] + motion + expression + eventSuffix
+ *   前後綴與畫框常數來自 manifest.style；組合後完整 prompt 納入 input 指紋，改任一部件即重生成。
+ *
  * 規則：
- *   - 角色（立繪／大頭像）：直幅 + 去背（birefnet）→ 輸出透明 PNG
+ *   - 角色（立繪／大頭像）：直幅 + 去背（birefnet）→ 輸出透明 PNG；stand 統一全身立繪
  *   - 場景：橫屏（16:9）→ 輸出一般背景圖
- *   - 事件圖：橫屏（16:9）含當事女主與事件情境、不去背 → 輸出一般 PNG，播放器背景用
+ *   - 事件圖：橫屏（16:9）含當事女主（依 trustStage 穿搭）與事件情境、不去背 → 輸出一般 PNG
  *   - 道具：正方形（1:1）+ 去背（birefnet）→ 輸出透明 PNG
  *   - 紋理：正方形（1:1）可無縫平鋪、不去背 → 輸出一般 PNG
  *   - UNET 模型依 manifest.unetModels[type] 指定（character／event／item／texture／scene），
@@ -18,6 +29,7 @@
  *   node generate-images.mjs                 # 全部生成（已存在且 input 未變會跳過）
  *   node generate-images.mjs --force         # 覆寫已存在的檔案
  *   node generate-images.mjs --only h_lin    # 只跑 id 含 h_lin 的項目
+ *   node generate-images.mjs --path stand_5  # 只跑輸出路徑含 stand_5 的項目
  *   node generate-images.mjs --type scene    # 只跑場景（或 character、event、item、texture）
  *   node generate-images.mjs --dry-run       # 只列出待辦，不提交
  *   node generate-images.mjs --unet zit_v12.safetensors   # 指定 zit 系列 UNET 權重
@@ -53,6 +65,7 @@ const OPT = {
   force: args.includes("--force"),
   dryRun: args.includes("--dry-run"),
   only: argValue("--only"),
+  path: argValue("--path"),
   type: argValue("--type"),
   unet: argValue("--unet"),
   noFaceDetailer: args.includes("--no-face-detailer"),
@@ -297,25 +310,65 @@ function faceDetailerFor(manifest, task) {
   };
 }
 
-/** 把 manifest 攤平成任務清單。 */
+/** 組合提示詞：把逗号分隔的非空片段接成一句，避免多餘的 ", "。 */
+function joinParts(parts) {
+  return parts
+    .map((p) => String(p ?? "").trim().replace(/^,+|,+$/g, "").trim())
+    .filter(Boolean)
+    .join(", ");
+}
+
+/** 依 trustStage（1~5）取角色服裝提示詞；越界時回報錯誤。 */
+function outfitAt(heroine, stage, label) {
+  const outfit = (heroine.outfits ?? []).find((o) => o.stage === stage);
+  if (!outfit) {
+    throw new Error(`找不到 ${label} 的信任度階段 ${stage} 服裝（${heroine.id}）`);
+  }
+  return outfit;
+}
+
+/** 把 manifest 攤平成任務清單，並在此重組角色／事件提示詞。 */
 function collectTasks(manifest) {
   const tasks = [];
+  const style = manifest.style ?? {};
   const add = (task) => tasks.push({
     ...task,
     unet: unetFor(manifest, task.type),
     faceDetailer: faceDetailerFor(manifest, task)
   });
+
+  // 角色的 head / outfits 索引，供事件圖依 heroineId + trustStage 取用
+  const heroineById = new Map((manifest.heroines ?? []).map((h) => [h.id, h]));
+
   for (const h of manifest.heroines ?? []) {
-    for (const kind of ["stand", "avatar"]) {
-      const spec = h[kind];
-      if (!spec) continue;
+    // 大頭像：只用 head 提示詞（無服裝）
+    if (h.avatar?.path) {
       add({
         id: h.id,
-        label: `${h.name}/${kind === "stand" ? "立繪" : "大頭像"}`,
+        label: `${h.name}/大頭像`,
         type: "character",
-        path: spec.path,
-        prompt: spec.prompt,
-        size: SIZE[kind]
+        path: h.avatar.path,
+        prompt: joinParts([style.photoPrefix, h.head, style.avatarFrame, style.portraitSuffix]),
+        size: SIZE.avatar,
+        parts: { head: h.head }
+      });
+    }
+    // 全身立繪：head + 5 個信任度階段服裝 → 每角色 5 張
+    const outfits = h.outfits ?? [];
+    for (const outfit of outfits) {
+      const stage = outfit.stage;
+      const rawPath = h.stand?.pattern ?? h.stand?.path;
+      if (!rawPath) throw new Error(`角色 ${h.id} 缺少 stand.path / stand.pattern`);
+      const path = rawPath.replace("{stage}", String(stage));
+      add({
+        id: h.id,
+        label: `${h.name}/立繪/階段${stage} ${outfit.label ?? ""}`.trim(),
+        type: "character",
+        path,
+        prompt: joinParts([style.photoPrefix, h.head, outfit.prompt, style.standFrame, style.portraitSuffix]),
+        size: SIZE.stand,
+        stage,
+        parts: { head: h.head, outfit: outfit.prompt, trustStage: stage, trustRange: outfit.range }
       });
     }
   }
@@ -330,13 +383,26 @@ function collectTasks(manifest) {
     });
   }
   for (const ev of manifest.events ?? []) {
+    const heroine = heroineById.get(ev.heroineId);
+    if (!heroine) throw new Error(`事件 ${ev.id} 參照未知 heroineId: ${ev.heroineId}`);
+    const outfit = outfitAt(heroine, ev.trustStage, ev.id);
+    // 事件只寫 expression / motion / scene；head 與服裝由此腳本依 heroineId + trustStage 組合
     add({
       id: ev.id,
-      label: `${ev.name}/事件圖`,
+      label: `${ev.name}/事件圖/階段${ev.trustStage} ${outfit.label ?? ""}`.trim(),
       type: "event",
       path: ev.path ?? `events/${ev.id}.png`,
-      prompt: ev.prompt,
-      size: SIZE.event
+      prompt: joinParts([
+        style.cinematicPrefix, ev.scene, heroine.head, outfit.prompt,
+        ev.motion, ev.expression, style.eventSuffix
+      ]),
+      size: SIZE.event,
+      stage: ev.trustStage,
+      parts: {
+        heroineId: ev.heroineId, head: heroine.head, outfit: outfit.prompt,
+        trustStage: ev.trustStage, trustRange: outfit.range,
+        scene: ev.scene, motion: ev.motion, expression: ev.expression
+      }
     });
   }
   for (const it of manifest.items ?? []) {
@@ -390,6 +456,7 @@ function taskInput(t) {
     model: { unet: t.unet, ...MODEL }
   };
   if (t.faceDetailer) input.faceDetailer = t.faceDetailer;
+  if (t.parts) input.parts = t.parts;
   return input;
 }
 
@@ -419,6 +486,7 @@ async function main() {
   let tasks = collectTasks(manifest);
 
   if (OPT.only) tasks = tasks.filter((t) => t.id.includes(OPT.only));
+  if (OPT.path) tasks = tasks.filter((t) => t.path.includes(OPT.path));
   if (OPT.type) tasks = tasks.filter((t) => t.type === OPT.type);
 
   if (tasks.length === 0) {

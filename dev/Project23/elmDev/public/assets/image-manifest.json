@@ -1,17 +1,27 @@
 {
-  "version": 1,
-  "description": "角色立繪／大頭像、場景背景、道具與 UI 紋理的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。",
+  "version": 2,
+  "description": "角色立繪／大頭像、場景背景、道具、UI 紋理與事件圖的圖片路徑與 ComfyUI 提示詞。path 為相對於 assets 目錄的相對路徑。提示詞拆成 head／outfit／expression／motion／scene 五部分，由 generate-images.mjs 依類型重組。",
   "conventions": {
-    "stand": "去背透明 PNG、9:16 直幅（720x1280）全身立繪",
-    "avatar": "去背透明 PNG、3:4 直幅（768x1024）大頭像",
+    "stand": "去背透明 PNG、9:16 直幅（720x1280）全身立繪；head + outfit，每角色依 5 個信任度階段各生成 1 張（stand_1.png ~ stand_5.png）",
+    "avatar": "去背透明 PNG、3:4 直幅（768x1024）大頭像；只用 head 提示詞（不含服裝）",
     "scene": "16:9 橫屏（1280x720）背景圖、無人物",
     "item": "去背透明 PNG、1:1 正方形（768x768）單一道具插畫、無人物、無文字",
     "texture": "1:1 正方形（512x512）可無縫平鋪（seamless tileable）的低對比柔和 UI 紋理，無人物、無物件、無文字、無邊框",
-    "event": "16:9 橫屏（1280x720）事件情境插畫，含當事女主與符合事件當下情境的背景，無文字；進入劇本播放器時取代原本的場景背景",
-    "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度",
+    "event": "16:9 橫屏（1280x720）事件情境插畫，含當事女主與符合事件當下情境的背景，無文字；進入劇本播放器時取代原本的場景背景。事件本身只寫 expression／motion／scene 與 trustStage、heroineId，head 與服裝由 generate-images.mjs 依 heroineId + trustStage 組合",
+    "promptParts": "提示詞分為 head（頭部／身份外貌）、outfit（服裝，5 信任度階段）、expression（表情）、motion（動作）、scene（場景）五部分；generate-images.mjs 重組：avatar = head；stand = head + outfit(階段 1~5)；event = scene + head + outfit(trustStage) + motion + expression",
+    "trustStages": "信任度 0~100 分 5 階段：1(0-20 陌生・正式)、2(21-40 禮貌・端莊)、3(41-60 熟悉・柔和)、4(61-80 親近・放鬆)、5(81-100 親密・隨性)；事件 trustStage 為劇情當下的大約值，不必與遊戲數值完全一致",
+    "characterConsistency": "head 提示詞在頭像、全身立繪與事件圖間保持一致以維持角色辨識度",
     "style": "人物與事件圖採寫實攝影風格，場景／道具／紋理維持動畫風格",
     "unetModels": "依類型指定 UNET 權重：character／event／item／texture 用 harukiMIX_zit2606_pruned_fp8.safetensors，scene 用 zImageUltimateNSFW_v20.safetensors；generate-images.mjs 會依任務 type 查表， --unet 可全域覆寫",
     "faceDetailer": "在基底生圖後針對偵測到的人臉局部重繪以強化五官清晰度；enabledTypes 指定啟用類型、includeIds/excludeIds 可做個別微調、promptSuffix 附加於原提示詞、settings 為 FaceDetailer 參數。全部納入 input 指紋，變更即觸發重生成"
+  },
+  "style": {
+    "photoPrefix": "photorealistic portrait photography, solo young woman",
+    "cinematicPrefix": "photorealistic cinematic scene, wide 16:9 landscape composition",
+    "avatarFrame": "head and shoulders close-up, facing viewer",
+    "standFrame": "full body standing pose, facing viewer",
+    "portraitSuffix": "simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+    "eventSuffix": "natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
   },
   "unetModels": {
     "character": "harukiMIX_zit2606_pruned_fp8.safetensors",
@@ -56,38 +66,44 @@
     {
       "id": "h_lin",
       "name": "林詩涵",
-      "stand": {
-        "path": "characters/h_lin/stand.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      },
-      "avatar": {
-        "path": "characters/h_lin/avatar.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      }
+      "head": "Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
+      "outfits": [
+        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance" },
+        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance" },
+        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look" },
+        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease" },
+        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look" }
+      ],
+      "avatar": { "path": "characters/h_lin/avatar.png" },
+      "stand": { "path": "characters/h_lin/stand_1.png", "pattern": "characters/h_lin/stand_{stage}.png" }
     },
     {
       "id": "h_yuxi",
       "name": "江宥希",
-      "stand": {
-        "path": "characters/h_yuxi/stand.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      },
-      "avatar": {
-        "path": "characters/h_yuxi/avatar.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      }
+      "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
+      "outfits": [
+        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance" },
+        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance" },
+        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a blue track jacket left open over a casual tank top and athletic shorts with a sweatband, relaxed energetic look" },
+        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing a loose oversized hoodie and joggers after practice, ponytail slightly messy, sports towel around the neck, comfortable easygoing look" },
+        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing a plain solid navy blue oversized blank t-shirt with no lettering, no logo, no printed text and comfy grey shorts, hair down in a loose ponytail, barefoot, playful carefree unguarded intimate look" }
+      ],
+      "avatar": { "path": "characters/h_yuxi/avatar.png" },
+      "stand": { "path": "characters/h_yuxi/stand_1.png", "pattern": "characters/h_yuxi/stand_{stage}.png" }
     },
     {
       "id": "h_su",
       "name": "蘇語桐",
-      "stand": {
-        "path": "characters/h_su/stand.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      },
-      "avatar": {
-        "path": "characters/h_su/avatar.png",
-        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
-      }
+      "head": "Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin",
+      "outfits": [
+        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a crisp professional cafe uniform, neatly tied beige apron over a pressed striped blouse and dark tailored slacks, polished courteous staff appearance" },
+        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a tidy beige apron over a striped blouse and dark slacks with a small name tag, warm welcoming neat appearance" },
+        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a beige apron loosely tied over a soft knit top and casual trousers with a delicate pendant necklace, relaxed designer flair" },
+        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing an oversized striped shirt with rolled sleeves, loosely tied apron and comfy linen pants, warm and at ease" },
+        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing a soft oversized cream knit cardigan over a simple white tee and casual lounge pants, no apron, hair loosely down, unguarded tender after-hours look" }
+      ],
+      "avatar": { "path": "characters/h_su/avatar.png" },
+      "stand": { "path": "characters/h_su/stand_1.png", "pattern": "characters/h_su/stand_{stage}.png" }
     }
   ],
   "scenes": [
@@ -196,104 +212,172 @@
     {
       "id": "ev_lin_chat1",
       "name": "客套的書桌閒聊",
+      "heroineId": "h_lin",
+      "trustStage": 1,
       "path": "events/ev_lin_chat1.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon with tall wooden bookshelves and a large window table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, sitting politely at the window desk with a classic hardcover book and a reserved gentle smile, warm golden afternoon light, calm scholarly atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a quiet sunlit school library in afternoon with tall wooden bookshelves and a large window table, warm golden afternoon light, calm scholarly atmosphere",
+      "motion": "sitting politely at the window desk with a classic hardcover book",
+      "expression": "a reserved gentle smile"
     },
     {
       "id": "ev_lin_chat2",
       "name": "共讀的午後",
+      "heroineId": "h_lin",
+      "trustStage": 2,
       "path": "events/ev_lin_chat2.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon, window reading table with two open books and a shared calm moment, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently sliding her book closer with a soft warm smile, warm sunlight drifting across the wooden desk, intimate serene atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a quiet sunlit school library in afternoon, window reading table with two open books and a shared calm moment, warm sunlight drifting across the wooden desk, intimate serene atmosphere",
+      "motion": "gently sliding her book closer",
+      "expression": "a soft warm smile"
     },
     {
       "id": "ev_lin_icebreak",
       "name": "雨聲裡的借書證",
+      "heroineId": "h_lin",
+      "trustStage": 2,
       "path": "events/ev_lin_icebreak.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, deep aisle of a school library with a gust of wind scattering loose pages and a library card across the floor, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, crouching slightly to gather the scattered papers with a flustered shy expression, soft overcast light through tall windows, gentle breeze, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "deep aisle of a school library with a gust of wind scattering loose pages and a library card across the floor, soft overcast light through tall windows, gentle breeze",
+      "motion": "crouching slightly to gather the scattered papers",
+      "expression": "a flustered shy expression"
     },
     {
       "id": "ev_lin_umbrella",
       "name": "傘下的約定",
+      "heroineId": "h_lin",
+      "trustStage": 3,
       "path": "events/ev_lin_umbrella.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, evening rain pouring outside a school library entrance, people waiting under the eaves, wet pavement and raindrops on glass, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, standing under the eaves gazing at the heavy rain with a folded umbrella in hand and a soft hopeful expression, cool blue evening light with warm interior glow, romantic rainy atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "evening rain pouring outside a school library entrance, people waiting under the eaves, wet pavement and raindrops on glass, cool blue evening light with warm interior glow, romantic rainy atmosphere",
+      "motion": "standing under the eaves gazing at the heavy rain with a folded umbrella in hand",
+      "expression": "a soft hopeful expression"
     },
     {
       "id": "ev_lin_hurt",
       "name": "沒說完的話",
+      "heroineId": "h_lin",
+      "trustStage": 3,
       "path": "events/ev_lin_hurt.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet corner of a school library in late afternoon, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently closing a hardcover book with lowered eyes and a fragile subdued expression, muted warm light, hushed heavy silence, emotional introspective atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a quiet corner of a school library in late afternoon, muted warm light, hushed heavy silence, emotional introspective atmosphere",
+      "motion": "gently closing a hardcover book with lowered eyes",
+      "expression": "a fragile subdued expression"
     },
     {
       "id": "ev_lin_apology",
       "name": "補償・真誠的歉意",
+      "heroineId": "h_lin",
+      "trustStage": 4,
       "path": "events/ev_lin_apology.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the old window seat of a school library in afternoon, a ribbon-tied pastel pink gift box of cookies on the table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, sitting across the desk with a gentle forgiving smile and slightly moved eyes, warm soft sunlight, reconciliation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "the old window seat of a school library in afternoon, a ribbon-tied pastel pink gift box of cookies on the table, warm soft sunlight, reconciliation atmosphere",
+      "motion": "sitting across the desk",
+      "expression": "a gentle forgiving smile and slightly moved eyes"
     },
     {
       "id": "ev_lin_final",
       "name": "書籤的去向",
+      "heroineId": "h_lin",
+      "trustStage": 5,
       "path": "events/ev_lin_final.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school library after closing bell at dusk, only one warm desk lamp glowing by the window table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently placing a bookmark between the pages of a shared book with a tender heartfelt smile, warm golden lamplight against dim shelves, intimate romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a school library after closing bell at dusk, only one warm desk lamp glowing by the window table, warm golden lamplight against dim shelves, intimate romantic climactic atmosphere",
+      "motion": "gently placing a bookmark between the pages of a shared book",
+      "expression": "a tender heartfelt smile"
     },
     {
       "id": "ev_yuxi_chat1",
       "name": "跑道邊的閒聊",
+      "heroineId": "h_yuxi",
+      "trustStage": 1,
       "path": "events/ev_yuxi_chat1.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, an outdoor school running track in hot afternoon with red lanes and green field, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, wiping sweat with a bright confident grin beside the track, warm afternoon sunlight, lively energetic sports atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "an outdoor school running track in hot afternoon with red lanes and green field, warm afternoon sunlight, lively energetic sports atmosphere",
+      "motion": "wiping sweat beside the track",
+      "expression": "a bright confident grin"
     },
     {
       "id": "ev_yuxi_chat2",
       "name": "並肩的節奏",
+      "heroineId": "h_yuxi",
+      "trustStage": 2,
       "path": "events/ev_yuxi_chat2.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school sports field wooden bench in afternoon with a training schedule sheet spread out, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, leaning forward eagerly pointing at the training plan with an encouraging smile, warm sunlight and running track behind, determined camaraderie atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a school sports field wooden bench in afternoon with a training schedule sheet spread out, warm sunlight and running track behind, determined camaraderie atmosphere",
+      "motion": "leaning forward eagerly pointing at the training plan",
+      "expression": "an encouraging smile"
     },
     {
       "id": "ev_yuxi_icebreak",
       "name": "扭傷的腳踝",
+      "heroineId": "h_yuxi",
+      "trustStage": 2,
       "path": "events/ev_yuxi_icebreak.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school gymnasium weight training area in afternoon with equipment and stretching mats, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, athletic tape on one ankle, pausing beside the equipment while holding her ankle with a wincing slightly embarrassed expression, bright daylight through tall windows, concerned tender atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a school gymnasium weight training area in afternoon with equipment and stretching mats, bright daylight through tall windows, concerned tender atmosphere",
+      "motion": "pausing beside the equipment while holding her ankle",
+      "expression": "a wincing slightly embarrassed expression"
     },
     {
       "id": "ev_yuxi_hurt",
       "name": "被比較的成績",
+      "heroineId": "h_yuxi",
+      "trustStage": 3,
       "path": "events/ev_yuxi_hurt.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet edge of the school running track after practice in late afternoon, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, sitting alone on the curb staring down at a stopwatch, turning her face away with a clenched fist and a vulnerable discouraged expression, long shadows and muted warm light, melancholic introspective atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a quiet edge of the school running track after practice in late afternoon, long shadows and muted warm light, melancholic introspective atmosphere",
+      "motion": "sitting alone on the curb staring down at a stopwatch, turning her face away with a clenched fist",
+      "expression": "a vulnerable discouraged expression"
     },
     {
       "id": "ev_yuxi_apology",
       "name": "補償・跑道上的道歉",
+      "heroineId": "h_yuxi",
+      "trustStage": 4,
       "path": "events/ev_yuxi_apology.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, outside the school gymnasium entrance after practice in soft afternoon light, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, holding a pastel pink gift box of cookies with a slightly tsundere yet softening smile, warm golden hour, heartfelt reconciliation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "outside the school gymnasium entrance after practice in soft afternoon light, warm golden hour, heartfelt reconciliation atmosphere",
+      "motion": "holding a pastel pink gift box of cookies",
+      "expression": "a slightly tsundere yet softening smile"
     },
     {
       "id": "ev_yuxi_final",
       "name": "終點線之後",
+      "heroineId": "h_yuxi",
+      "trustStage": 5,
       "path": "events/ev_yuxi_final.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school running track finish line at sunset with cheering crowd fading in the distance, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, standing past the finish line catching her breath with a bright emotional smile, glowing sunset casting long shadows across the lanes, triumphant romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a school running track finish line at sunset with cheering crowd fading in the distance, glowing sunset casting long shadows across the lanes, triumphant romantic climactic atmosphere",
+      "motion": "standing past the finish line catching her breath",
+      "expression": "a bright emotional smile"
     },
     {
       "id": "ev_su_chat1",
       "name": "吧檯前的招呼",
+      "heroineId": "h_su",
+      "trustStage": 1,
       "path": "events/ev_su_chat1.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe with wooden counter, espresso machine and warm pendant lamps, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, sliding a freshly made latte across the counter with a friendly poised smile, warm inviting golden light, welcoming everyday atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a cozy corner cafe with wooden counter, espresso machine and warm pendant lamps, warm inviting golden light, welcoming everyday atmosphere",
+      "motion": "sliding a freshly made latte across the counter",
+      "expression": "a friendly poised smile"
     },
     {
       "id": "ev_su_icebreak",
       "name": "打翻的拿鐵",
+      "heroineId": "h_su",
+      "trustStage": 2,
       "path": "events/ev_su_icebreak.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe counter after the rush with a tipped tray and spilled hot latte on the counter, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, startled for a moment then relieved and grateful with a warm smile, warm pendant lamps and coffee cups, lighthearted chance encounter atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a cozy corner cafe counter after the rush with a tipped tray and spilled hot latte on the counter, warm pendant lamps and coffee cups, lighthearted chance encounter atmosphere",
+      "motion": "startled for a moment then relieved and grateful",
+      "expression": "a warm smile"
     },
     {
       "id": "ev_su_secret",
       "name": "打烊後的街燈",
+      "heroineId": "h_su",
+      "trustStage": 4,
       "path": "events/ev_su_secret.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe at night after closing, street lamps glowing through the glass windows and only one warm yellow lamp left on, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, leaning on the counter confiding a secret dream with a quiet earnest expression, intimate soft night lighting, heartfelt deep conversation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a cozy corner cafe at night after closing, street lamps glowing through the glass windows and only one warm yellow lamp left on, intimate soft night lighting, heartfelt deep conversation atmosphere",
+      "motion": "leaning on the counter confiding a secret dream",
+      "expression": "a quiet earnest expression"
     },
     {
       "id": "ev_su_final",
       "name": "屬於兩人的菜單",
+      "heroineId": "h_su",
+      "trustStage": 5,
       "path": "events/ev_su_final.png",
-      "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe just before closing with soft background music and the window table reserved for two, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, writing a note on the back of a menu with a tender gentle smile, warm glowing lamps and street lights outside, intimate romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text"
+      "scene": "a cozy corner cafe just before closing with soft background music and the window table reserved for two, warm glowing lamps and street lights outside, intimate romantic climactic atmosphere",
+      "motion": "writing a note on the back of a menu",
+      "expression": "a tender gentle smile"
     }
   ]
 }
