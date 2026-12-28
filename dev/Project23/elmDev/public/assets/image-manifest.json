@@ -10,7 +10,8 @@
     "event": "16:9 橫屏（1280x720）事件情境插畫，含當事女主與符合事件當下情境的背景，無文字；進入劇本播放器時取代原本的場景背景",
     "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度",
     "style": "人物與事件圖採寫實攝影風格，場景／道具／紋理維持動畫風格",
-    "unetModels": "依類型指定 UNET 權重：character／event／item／texture 用 harukiMIX_zit2606_pruned_fp8.safetensors，scene 用 zImageUltimateNSFW_v20.safetensors；generate-images.mjs 會依任務 type 查表， --unet 可全域覆寫"
+    "unetModels": "依類型指定 UNET 權重：character／event／item／texture 用 harukiMIX_zit2606_pruned_fp8.safetensors，scene 用 zImageUltimateNSFW_v20.safetensors；generate-images.mjs 會依任務 type 查表， --unet 可全域覆寫",
+    "faceDetailer": "在基底生圖後針對偵測到的人臉局部重繪以強化五官清晰度；enabledTypes 指定啟用類型、includeIds/excludeIds 可做個別微調、promptSuffix 附加於原提示詞、settings 為 FaceDetailer 參數。全部納入 input 指紋，變更即觸發重生成"
   },
   "unetModels": {
     "character": "harukiMIX_zit2606_pruned_fp8.safetensors",
@@ -18,6 +19,38 @@
     "item": "harukiMIX_zit2606_pruned_fp8.safetensors",
     "texture": "harukiMIX_zit2606_pruned_fp8.safetensors",
     "scene": "zImageUltimateNSFW_v20.safetensors"
+  },
+  "faceDetailer": {
+    "enabledTypes": ["event"],
+    "includeIds": [],
+    "excludeIds": [],
+    "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+    "settings": {
+      "detector": "bbox/face_yolov8m.pt",
+      "guideSize": 512,
+      "guideSizeFor": true,
+      "maxSize": 1024,
+      "steps": 8,
+      "cfg": 1,
+      "samplerName": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.45,
+      "feather": 5,
+      "noiseMask": true,
+      "forceInpaint": true,
+      "bboxThreshold": 0.5,
+      "bboxDilation": 10,
+      "bboxCropFactor": 3,
+      "samDetectionHint": "center-1",
+      "samDilation": 0,
+      "samThreshold": 0.93,
+      "samBboxExpansion": 0,
+      "samMaskHintThreshold": 0.7,
+      "samMaskHintUseNegative": "False",
+      "dropSize": 10,
+      "wildcard": "",
+      "cycle": 1
+    }
   },
   "heroines": [
     {

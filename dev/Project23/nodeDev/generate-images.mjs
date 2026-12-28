@@ -9,6 +9,9 @@
  *   - 紋理：正方形（1:1）可無縫平鋪、不去背 → 輸出一般 PNG
  *   - UNET 模型依 manifest.unetModels[type] 指定（character／event／item／texture／scene），
  *     --unet 可全域覆寫；模型名稱納入 input 指紋，改模型會觸發重新生成
+ *   - FaceDetailer：依 manifest.faceDetailer 對指定類型（預設 event）在基底生圖後
+ *     針對偵測到的人臉局部重繪以強化五官清晰度；可 --no-face-detailer 關閉。
+ *     啟用與否、promptSuffix、所有參數皆納入 input 指紋，變更會觸發重新生成
  *   - 輸出檔案寫入 manifest 中定義、相對於 assets 目錄的 path
  *
  * 用法：
@@ -18,6 +21,7 @@
  *   node generate-images.mjs --type scene    # 只跑場景（或 character、event、item、texture）
  *   node generate-images.mjs --dry-run       # 只列出待辦，不提交
  *   node generate-images.mjs --unet zit_v12.safetensors   # 指定 zit 系列 UNET 權重
+ *   node generate-images.mjs --no-face-detailer          # 關閉 FaceDetailer 人臉強化
  *   node generate-images.mjs --url http://host:8000
  *
  * 變更偵測（image-generate-report.json）：
@@ -51,6 +55,7 @@ const OPT = {
   only: argValue("--only"),
   type: argValue("--type"),
   unet: argValue("--unet"),
+  noFaceDetailer: args.includes("--no-face-detailer"),
   clientId: "project23-image-gen",
   pollMs: 1500,
   timeoutSec: Number(argValue("--timeout", "900"))
@@ -64,6 +69,37 @@ const MODEL = {
   clip: "qwen_3_4b.safetensors",
   vae: "ae.safetensors",
   bgRemoval: "birefnet.safetensors"
+};
+
+// FaceDetailer 預設參數（已在 ev_lin_chat1 上驗證可行），manifest.faceDetailer.settings 可覆寫
+const FD_DEFAULTS = {
+  promptSuffix: ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+  settings: {
+    detector: "bbox/face_yolov8m.pt",
+    guideSize: 512,
+    guideSizeFor: true,
+    maxSize: 1024,
+    steps: 8,
+    cfg: 1,
+    samplerName: "res_multistep",
+    scheduler: "simple",
+    denoise: 0.45,
+    feather: 5,
+    noiseMask: true,
+    forceInpaint: true,
+    bboxThreshold: 0.5,
+    bboxDilation: 10,
+    bboxCropFactor: 3,
+    samDetectionHint: "center-1",
+    samDilation: 0,
+    samThreshold: 0.93,
+    samBboxExpansion: 0,
+    samMaskHintThreshold: 0.7,
+    samMaskHintUseNegative: "False",
+    dropSize: 10,
+    wildcard: "",
+    cycle: 1
+  }
 };
 
 const SIZE = {
@@ -181,8 +217,11 @@ async function downloadFirstImage(entry, destPath, label) {
  * 角色／道具去背時額外串接：
  *   11 LoadBackgroundRemovalModel → 12 RemoveBackground → 14 InvertMask → 13 JoinImageWithAlpha → 10 SaveImage
  *   （RemoveBackground 的 MASK 為「背景=1」，需反轉成「前景=1」才能當 alpha）
+ * 啟用 FaceDetailer 時在 VAEDecode 後串接（去背之前）：
+ *   15 UltralyticsDetectorProvider → 16 CLIPTextEncode(強化臉部 prompt) → 17 FaceDetailer
+ *   再將 17 的輸出交給去背或 SaveImage
  */
-function buildWorkflow({ prompt, width, height, removeBackground, unet }) {
+function buildWorkflow({ prompt, width, height, removeBackground, unet, faceDetailer }) {
   const wf = {
     "1": { class_type: "UNETLoader", inputs: { unet_name: unet, weight_dtype: "default" } },
     "2": { class_type: "CLIPLoader", inputs: { clip_name: MODEL.clip, type: "lumina2", device: "default" } },
@@ -203,11 +242,35 @@ function buildWorkflow({ prompt, width, height, removeBackground, unet }) {
     "10": { class_type: "SaveImage", inputs: { filename_prefix: "project23", images: ["9", 0] } }
   };
 
+  let imageOut = ["9", 0];
+  if (faceDetailer) {
+    const s = faceDetailer.settings;
+    wf["15"] = { class_type: "UltralyticsDetectorProvider", inputs: { model_name: s.detector } };
+    wf["16"] = { class_type: "CLIPTextEncode", inputs: { clip: ["2", 0], text: prompt + faceDetailer.promptSuffix } };
+    wf["17"] = {
+      class_type: "FaceDetailer",
+      inputs: {
+        image: ["9", 0], model: ["3", 0], clip: ["2", 0], vae: ["4", 0],
+        guide_size: s.guideSize, guide_size_for: s.guideSizeFor, max_size: s.maxSize,
+        seed: SEED(), steps: s.steps, cfg: s.cfg, sampler_name: s.samplerName, scheduler: s.scheduler,
+        positive: ["16", 0], negative: ["7", 0],
+        denoise: s.denoise, feather: s.feather, noise_mask: s.noiseMask, force_inpaint: s.forceInpaint,
+        bbox_threshold: s.bboxThreshold, bbox_dilation: s.bboxDilation, bbox_crop_factor: s.bboxCropFactor,
+        sam_detection_hint: s.samDetectionHint, sam_dilation: s.samDilation, sam_threshold: s.samThreshold,
+        sam_bbox_expansion: s.samBboxExpansion, sam_mask_hint_threshold: s.samMaskHintThreshold,
+        sam_mask_hint_use_negative: s.samMaskHintUseNegative,
+        drop_size: s.dropSize, bbox_detector: ["15", 0], wildcard: s.wildcard, cycle: s.cycle
+      }
+    };
+    imageOut = ["17", 0];
+    wf["10"].inputs.images = imageOut;
+  }
+
   if (removeBackground) {
     wf["11"] = { class_type: "LoadBackgroundRemovalModel", inputs: { bg_removal_name: MODEL.bgRemoval } };
-    wf["12"] = { class_type: "RemoveBackground", inputs: { bg_removal_model: ["11", 0], image: ["9", 0] } };
+    wf["12"] = { class_type: "RemoveBackground", inputs: { bg_removal_model: ["11", 0], image: imageOut } };
     wf["14"] = { class_type: "InvertMask", inputs: { mask: ["12", 0] } };
-    wf["13"] = { class_type: "JoinImageWithAlpha", inputs: { image: ["9", 0], alpha: ["14", 0] } };
+    wf["13"] = { class_type: "JoinImageWithAlpha", inputs: { image: imageOut, alpha: ["14", 0] } };
     wf["10"].inputs.images = ["13", 0];
   }
   return wf;
@@ -218,10 +281,30 @@ function unetFor(manifest, type) {
   return OPT.unet ?? manifest.unetModels?.[type] ?? DEFAULT_UNET;
 }
 
+/** 依 manifest.faceDetailer 決定此任務是否套用 FaceDetailer，回傳有效設定或 null。 */
+function faceDetailerFor(manifest, task) {
+  const cfg = manifest.faceDetailer;
+  if (!cfg || OPT.noFaceDetailer) return null;
+  if (!(cfg.enabledTypes ?? []).includes(task.type)) return null;
+  const include = cfg.includeIds ?? [];
+  const exclude = cfg.excludeIds ?? [];
+  if (include.length > 0 && !include.includes(task.id)) return null;
+  if (exclude.includes(task.id)) return null;
+  const override = cfg.overrides?.[task.id] ?? {};
+  return {
+    promptSuffix: override.promptSuffix ?? cfg.promptSuffix ?? FD_DEFAULTS.promptSuffix,
+    settings: { ...FD_DEFAULTS.settings, ...(cfg.settings ?? {}), ...(override.settings ?? {}) }
+  };
+}
+
 /** 把 manifest 攤平成任務清單。 */
 function collectTasks(manifest) {
   const tasks = [];
-  const add = (task) => tasks.push({ ...task, unet: unetFor(manifest, task.type) });
+  const add = (task) => tasks.push({
+    ...task,
+    unet: unetFor(manifest, task.type),
+    faceDetailer: faceDetailerFor(manifest, task)
+  });
   for (const h of manifest.heroines ?? []) {
     for (const kind of ["stand", "avatar"]) {
       const spec = h[kind];
@@ -292,19 +375,22 @@ function taskModeLabel(type) {
     : "橫屏場景";
 }
 
-function taskNote(type) {
-  return needsBgRemoval(type) ? ", 去背" : type === "texture" ? ", 平鋪" : ", 橫屏";
+function taskNote(t) {
+  const base = needsBgRemoval(t.type) ? ", 去背" : t.type === "texture" ? ", 平鋪" : ", 橫屏";
+  return base + (t.faceDetailer ? ", FaceDetailer" : "");
 }
 
 /** 決定一張圖生成結果的 input json（prompt 與所有影響 workflow 的參數）。 */
 function taskInput(t) {
-  return {
+  const input = {
     prompt: t.prompt,
     width: t.size.width,
     height: t.size.height,
     removeBackground: needsBgRemoval(t.type),
     model: { unet: t.unet, ...MODEL }
   };
+  if (t.faceDetailer) input.faceDetailer = t.faceDetailer;
+  return input;
 }
 
 /** report 的 key：用輸出相對路徑，唯一對應一張圖。 */
@@ -363,7 +449,7 @@ async function main() {
       else if (changed) note = "，⚠ input 已變更→重新生成";
       else if (!present) note = "，檔案不存在";
       else note = "，跳過（未變）";
-      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t.type)}, ${t.unet}${note})`);
+      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t)}, ${t.unet}${note})`);
     }
     return;
   }
@@ -387,14 +473,16 @@ async function main() {
     }
 
     const reason = OPT.force ? "force" : changed ? "input 已變更" : "檔案不存在";
-    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}, ${t.unet}, ${reason}) -> ${t.path}`);
+    const fdTag = t.faceDetailer ? ", 臉部強化" : "";
+    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}, ${t.unet}${fdTag}, ${reason}) -> ${t.path}`);
     try {
       const wf = buildWorkflow({
         prompt: t.prompt,
         width: t.size.width,
         height: t.size.height,
         removeBackground: needsBgRemoval(t.type),
-        unet: t.unet
+        unet: t.unet,
+        faceDetailer: t.faceDetailer
       });
       const promptId = await submit(wf);
       const entry = await waitFor(promptId, t.label);

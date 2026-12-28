@@ -446,7 +446,7 @@
       "label": "客套的書桌閒聊/事件圖",
       "type": "event",
       "path": "events/ev_lin_chat1.png",
-      "bytes": 1192238,
+      "bytes": 1187112,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon with tall wooden bookshelves and a large window table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, sitting politely at the window desk with a classic hardcover book and a reserved gentle smile, warm golden afternoon light, calm scholarly atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -457,16 +457,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:39:36.682Z"
+      "generatedAt": "2026-12-28T11:07:35.069Z"
     },
     "events/ev_lin_chat2.png": {
       "id": "ev_lin_chat2",
       "label": "共讀的午後/事件圖",
       "type": "event",
       "path": "events/ev_lin_chat2.png",
-      "bytes": 1152097,
+      "bytes": 1165163,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet sunlit school library in afternoon, window reading table with two open books and a shared calm moment, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently sliding her book closer with a soft warm smile, warm sunlight drifting across the wooden desk, intimate serene atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -477,16 +506,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:39:49.937Z"
+      "generatedAt": "2026-12-28T11:08:05.075Z"
     },
     "events/ev_lin_icebreak.png": {
       "id": "ev_lin_icebreak",
       "label": "雨聲裡的借書證/事件圖",
       "type": "event",
       "path": "events/ev_lin_icebreak.png",
-      "bytes": 1347399,
+      "bytes": 1349467,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, deep aisle of a school library with a gust of wind scattering loose pages and a library card across the floor, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, crouching slightly to gather the scattered papers with a flustered shy expression, soft overcast light through tall windows, gentle breeze, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -497,16 +555,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:40:02.586Z"
+      "generatedAt": "2026-12-28T11:08:27.056Z"
     },
     "events/ev_lin_umbrella.png": {
       "id": "ev_lin_umbrella",
       "label": "傘下的約定/事件圖",
       "type": "event",
       "path": "events/ev_lin_umbrella.png",
-      "bytes": 1273947,
+      "bytes": 1293737,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, evening rain pouring outside a school library entrance, people waiting under the eaves, wet pavement and raindrops on glass, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, standing under the eaves gazing at the heavy rain with a folded umbrella in hand and a soft hopeful expression, cool blue evening light with warm interior glow, romantic rainy atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -517,16 +604,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:40:15.170Z"
+      "generatedAt": "2026-12-28T11:09:09.543Z"
     },
     "events/ev_lin_hurt.png": {
       "id": "ev_lin_hurt",
       "label": "沒說完的話/事件圖",
       "type": "event",
       "path": "events/ev_lin_hurt.png",
-      "bytes": 1195959,
+      "bytes": 1251334,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet corner of a school library in late afternoon, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently closing a hardcover book with lowered eyes and a fragile subdued expression, muted warm light, hushed heavy silence, emotional introspective atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -537,16 +653,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:40:27.758Z"
+      "generatedAt": "2026-12-28T11:09:31.920Z"
     },
     "events/ev_lin_apology.png": {
       "id": "ev_lin_apology",
       "label": "補償・真誠的歉意/事件圖",
       "type": "event",
       "path": "events/ev_lin_apology.png",
-      "bytes": 1234340,
+      "bytes": 1279251,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the old window seat of a school library in afternoon, a ribbon-tied pastel pink gift box of cookies on the table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, sitting across the desk with a gentle forgiving smile and slightly moved eyes, warm soft sunlight, reconciliation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -557,16 +702,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:40:40.441Z"
+      "generatedAt": "2026-12-28T11:09:53.835Z"
     },
     "events/ev_lin_final.png": {
       "id": "ev_lin_final",
       "label": "書籤的去向/事件圖",
       "type": "event",
       "path": "events/ev_lin_final.png",
-      "bytes": 1215024,
+      "bytes": 1191287,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school library after closing bell at dusk, only one warm desk lamp glowing by the window table, Lin Shihan, quiet literary college freshman with long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, gently placing a bookmark between the pages of a shared book with a tender heartfelt smile, warm golden lamplight against dim shelves, intimate romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -577,16 +751,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:40:53.047Z"
+      "generatedAt": "2026-12-28T11:10:17.230Z"
     },
     "events/ev_yuxi_chat1.png": {
       "id": "ev_yuxi_chat1",
       "label": "跑道邊的閒聊/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_chat1.png",
-      "bytes": 1373657,
+      "bytes": 1351151,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, an outdoor school running track in hot afternoon with red lanes and green field, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, wiping sweat with a bright confident grin beside the track, warm afternoon sunlight, lively energetic sports atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -597,16 +800,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:41:05.747Z"
+      "generatedAt": "2026-12-28T11:10:49.360Z"
     },
     "events/ev_yuxi_chat2.png": {
       "id": "ev_yuxi_chat2",
       "label": "並肩的節奏/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_chat2.png",
-      "bytes": 1323811,
+      "bytes": 1317290,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school sports field wooden bench in afternoon with a training schedule sheet spread out, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, leaning forward eagerly pointing at the training plan with an encouraging smile, warm sunlight and running track behind, determined camaraderie atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -617,16 +849,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:41:18.348Z"
+      "generatedAt": "2026-12-28T11:11:11.828Z"
     },
     "events/ev_yuxi_icebreak.png": {
       "id": "ev_yuxi_icebreak",
       "label": "扭傷的腳踝/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_icebreak.png",
-      "bytes": 1171589,
+      "bytes": 1240402,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school gymnasium weight training area in afternoon with equipment and stretching mats, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, athletic tape on one ankle, pausing beside the equipment while holding her ankle with a wincing slightly embarrassed expression, bright daylight through tall windows, concerned tender atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -637,16 +898,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:41:30.936Z"
+      "generatedAt": "2026-12-28T11:11:35.328Z"
     },
     "events/ev_yuxi_hurt.png": {
       "id": "ev_yuxi_hurt",
       "label": "被比較的成績/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_hurt.png",
-      "bytes": 1297501,
+      "bytes": 1231246,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a quiet edge of the school running track after practice in late afternoon, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, sitting alone on the curb staring down at a stopwatch, turning her face away with a clenched fist and a vulnerable discouraged expression, long shadows and muted warm light, melancholic introspective atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -657,16 +947,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:41:43.637Z"
+      "generatedAt": "2026-12-28T11:11:58.209Z"
     },
     "events/ev_yuxi_apology.png": {
       "id": "ev_yuxi_apology",
       "label": "補償・跑道上的道歉/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_apology.png",
-      "bytes": 1192116,
+      "bytes": 1316325,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, outside the school gymnasium entrance after practice in soft afternoon light, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, holding a pastel pink gift box of cookies with a slightly tsundere yet softening smile, warm golden hour, heartfelt reconciliation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -677,16 +996,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:41:56.045Z"
+      "generatedAt": "2026-12-28T11:12:56.533Z"
     },
     "events/ev_yuxi_final.png": {
       "id": "ev_yuxi_final",
       "label": "終點線之後/事件圖",
       "type": "event",
       "path": "events/ev_yuxi_final.png",
-      "bytes": 1323168,
+      "bytes": 1286220,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a school running track finish line at sunset with cheering crowd fading in the distance, Jiang Yuxi, cheerful athletic track-and-field senior with a high ponytail of bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, standing past the finish line catching her breath with a bright emotional smile, glowing sunset casting long shadows across the lanes, triumphant romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -697,16 +1045,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:42:08.511Z"
+      "generatedAt": "2026-12-28T11:14:35.876Z"
     },
     "events/ev_su_chat1.png": {
       "id": "ev_su_chat1",
       "label": "吧檯前的招呼/事件圖",
       "type": "event",
       "path": "events/ev_su_chat1.png",
-      "bytes": 1231808,
+      "bytes": 1208262,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe with wooden counter, espresso machine and warm pendant lamps, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, sliding a freshly made latte across the counter with a friendly poised smile, warm inviting golden light, welcoming everyday atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -717,16 +1094,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:42:20.718Z"
+      "generatedAt": "2026-12-28T11:14:58.182Z"
     },
     "events/ev_su_icebreak.png": {
       "id": "ev_su_icebreak",
       "label": "打翻的拿鐵/事件圖",
       "type": "event",
       "path": "events/ev_su_icebreak.png",
-      "bytes": 1227779,
+      "bytes": 1190065,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe counter after the rush with a tipped tray and spilled hot latte on the counter, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, startled for a moment then relieved and grateful with a warm smile, warm pendant lamps and coffee cups, lighthearted chance encounter atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -737,16 +1143,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:42:33.957Z"
+      "generatedAt": "2026-12-28T11:15:30.854Z"
     },
     "events/ev_su_secret.png": {
       "id": "ev_su_secret",
       "label": "打烊後的街燈/事件圖",
       "type": "event",
       "path": "events/ev_su_secret.png",
-      "bytes": 1226629,
+      "bytes": 1179546,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe at night after closing, street lamps glowing through the glass windows and only one warm yellow lamp left on, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, leaning on the counter confiding a secret dream with a quiet earnest expression, intimate soft night lighting, heartfelt deep conversation atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -757,16 +1192,45 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:42:46.347Z"
+      "generatedAt": "2026-12-28T11:15:53.756Z"
     },
     "events/ev_su_final.png": {
       "id": "ev_su_final",
       "label": "屬於兩人的菜單/事件圖",
       "type": "event",
       "path": "events/ev_su_final.png",
-      "bytes": 1254069,
+      "bytes": 1247149,
       "input": {
         "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a cozy corner cafe just before closing with soft background music and the window table reserved for two, Su Yutong, fashionable design student with shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, writing a note on the back of a menu with a tender gentle smile, warm glowing lamps and street lights outside, intimate romantic climactic atmosphere, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
         "width": 1280,
@@ -777,11 +1241,40 @@
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
         }
       },
-      "generatedAt": "2026-12-28T10:42:58.679Z"
+      "generatedAt": "2026-12-28T11:16:27.650Z"
     }
   },
   "manifest": "image-manifest.json",
-  "updatedAt": "2026-12-28T10:42:58.681Z"
+  "updatedAt": "2026-12-28T11:16:27.652Z"
 }
