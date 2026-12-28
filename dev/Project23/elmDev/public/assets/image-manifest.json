@@ -7,7 +7,15 @@
     "scene": "16:9 橫屏（1280x720）背景圖、無人物",
     "item": "去背透明 PNG、1:1 正方形（768x768）單一道具插畫、無人物、無文字",
     "texture": "1:1 正方形（512x512）可無縫平鋪（seamless tileable）的低對比柔和 UI 紋理，無人物、無物件、無文字、無邊框",
-    "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度"
+    "characterConsistency": "提示詞中的角色外貌描述在立繪與大頭像間保持一致以維持角色辨識度",
+    "style": "人物採寫實攝影風格，場景／道具／紋理維持動畫風格",
+    "unetModels": "依類型指定 UNET 權重：character／item／texture 用 harukiMIX_zit2606_pruned_fp8.safetensors，scene 用 zImageUltimateNSFW_v20.safetensors；generate-images.mjs 會依任務 type 查表， --unet 可全域覆寫"
+  },
+  "unetModels": {
+    "character": "harukiMIX_zit2606_pruned_fp8.safetensors",
+    "item": "harukiMIX_zit2606_pruned_fp8.safetensors",
+    "texture": "harukiMIX_zit2606_pruned_fp8.safetensors",
+    "scene": "zImageUltimateNSFW_v20.safetensors"
   },
   "heroines": [
     {
@@ -15,11 +23,11 @@
       "name": "林詩涵",
       "stand": {
         "path": "characters/h_lin/stand.png",
-        "prompt": "anime visual novel character illustration, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       },
       "avatar": {
         "path": "characters/h_lin/avatar.png",
-        "prompt": "anime visual novel portrait bust, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       }
     },
     {
@@ -27,11 +35,11 @@
       "name": "江宥希",
       "stand": {
         "path": "characters/h_yuxi/stand.png",
-        "prompt": "anime visual novel character illustration, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       },
       "avatar": {
         "path": "characters/h_yuxi/avatar.png",
-        "prompt": "anime visual novel portrait bust, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       }
     },
     {
@@ -39,11 +47,11 @@
       "name": "蘇語桐",
       "stand": {
         "path": "characters/h_su/stand.png",
-        "prompt": "anime visual novel character illustration, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       },
       "avatar": {
         "path": "characters/h_su/avatar.png",
-        "prompt": "anime visual novel portrait bust, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece"
+        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text"
       }
     }
   ],

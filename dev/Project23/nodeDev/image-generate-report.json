@@ -6,442 +6,442 @@
       "label": "林詩涵/立繪",
       "type": "character",
       "path": "characters/h_lin/stand.png",
+      "bytes": 1135697,
       "input": {
-        "prompt": "anime visual novel character illustration, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, dark pleated skirt, holding a classic hardcover book, calm reserved smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:25:06.089Z"
     },
     "characters/h_lin/avatar.png": {
       "id": "h_lin",
       "label": "林詩涵/大頭像",
       "type": "character",
       "path": "characters/h_lin/avatar.png",
+      "bytes": 1138975,
       "input": {
-        "prompt": "anime visual novel portrait bust, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Lin Shihan, quiet literary college freshman, long straight dark brown hair, gentle brown eyes, thin round glasses, soft cream knit cardigan over white blouse, calm reserved smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 768,
         "height": 1024,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:25:18.507Z"
     },
     "characters/h_yuxi/stand.png": {
       "id": "h_yuxi",
       "label": "江宥希/立繪",
       "type": "character",
       "path": "characters/h_yuxi/stand.png",
+      "bytes": 1128856,
       "input": {
-        "prompt": "anime visual novel character illustration, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes and shorts, running shoes, athletic tape on one ankle, confident bright smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:25:32.377Z"
     },
     "characters/h_yuxi/avatar.png": {
       "id": "h_yuxi",
       "label": "江宥希/大頭像",
       "type": "character",
       "path": "characters/h_yuxi/avatar.png",
+      "bytes": 1223778,
       "input": {
-        "prompt": "anime visual novel portrait bust, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail with bright chestnut hair, energetic hazel eyes, sporty blue track jacket with white stripes, confident bright smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 768,
         "height": 1024,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:25:44.222Z"
     },
     "characters/h_su/stand.png": {
       "id": "h_su",
       "label": "蘇語桐/立繪",
       "type": "character",
       "path": "characters/h_su/stand.png",
+      "bytes": 1090019,
       "input": {
-        "prompt": "anime visual novel character illustration, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse and dark slacks, holding a coffee tray, poised gentle smile, full body standing pose, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 720,
         "height": 1280,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:25:57.823Z"
     },
     "characters/h_su/avatar.png": {
       "id": "h_su",
       "label": "蘇語桐/大頭像",
       "type": "character",
       "path": "characters/h_su/avatar.png",
+      "bytes": 1192608,
       "input": {
-        "prompt": "anime visual novel portrait bust, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece",
+        "prompt": "photorealistic portrait photography, solo young woman, Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, stylish beige apron over a striped blouse, poised gentle smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
         "width": 768,
         "height": 1024,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:26:08.484Z"
     },
     "scenes/loc_library.png": {
       "id": "loc_library",
       "label": "圖書館/場景",
       "type": "scene",
       "path": "scenes/loc_library.png",
+      "bytes": 1137521,
       "input": {
         "prompt": "anime visual novel background art, school library in afternoon, tall wooden bookshelves filled with books, large sunlit window with warm dust motes, quiet reading tables by the window, soft golden light, serene scholarly atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:26:27.379Z"
     },
     "scenes/loc_gym.png": {
       "id": "loc_gym",
       "label": "健身房/場景",
       "type": "scene",
       "path": "scenes/loc_gym.png",
+      "bytes": 1148634,
       "input": {
         "prompt": "anime visual novel background art, school gymnasium and fitness room in afternoon, weight training equipment, stretching mats, wooden floor, tall windows with bright daylight, running track visible beyond, energetic athletic atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:26:43.903Z"
     },
     "scenes/loc_cafe.png": {
       "id": "loc_cafe",
       "label": "咖啡廳/場景",
       "type": "scene",
       "path": "scenes/loc_cafe.png",
+      "bytes": 1104538,
       "input": {
         "prompt": "anime visual novel background art, cozy corner cafe, wooden counter and espresso machine, warm yellow pendant lamps, window seats with checkered tablecloths, coffee cups and pastries, warm inviting atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:26:57.767Z"
     },
     "scenes/loc_mall.png": {
       "id": "loc_mall",
       "label": "商店街/場景",
       "type": "scene",
       "path": "scenes/loc_mall.png",
+      "bytes": 1403112,
       "input": {
         "prompt": "anime visual novel background art, sunny shopping street, colorful storefronts and awnings, umbrella shop and boutique displays, paved pedestrian walkway, bright blue sky with soft clouds, lively daytime town atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:27:12.748Z"
     },
     "scenes/loc_park.png": {
       "id": "loc_park",
       "label": "公園/場景",
       "type": "scene",
       "path": "scenes/loc_park.png",
+      "bytes": 1550697,
       "input": {
         "prompt": "anime visual novel background art, neighbourhood park in morning, lush green grass, leafy trees, wooden bench, winding footpath, gentle sunlight filtering through foliage, peaceful fresh atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:27:26.926Z"
     },
     "scenes/loc_home.png": {
       "id": "loc_home",
       "label": "家裡/場景",
       "type": "scene",
       "path": "scenes/loc_home.png",
+      "bytes": 975305,
       "input": {
         "prompt": "anime visual novel background art, tidy student bedroom at home, wooden desk with books and notebook, bed with soft blankets, window with curtains, warm lamp light, calm personal atmosphere, wide landscape composition, no people, no text, cel shading, highly detailed, masterpiece",
         "width": 1280,
         "height": 720,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "zImageUltimateNSFW_v20.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:27:40.822Z"
     },
     "items/item_apology.png": {
       "id": "item_apology",
       "label": "道歉點心禮盒/道具",
       "type": "item",
       "path": "items/item_apology.png",
+      "bytes": 744905,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a ribbon-tied pastel pink gift box of assorted homemade cookies and macarons, heartfelt apology gift, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:27:53.374Z"
     },
     "items/item_coffee.png": {
       "id": "item_coffee",
       "label": "手沖黑咖啡/道具",
       "type": "item",
       "path": "items/item_coffee.png",
+      "bytes": 751206,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a glass pour-over coffee carafe with dripper and gently steaming fresh black coffee beside a small ceramic mug, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:02.997Z"
     },
     "items/item_drink.png": {
       "id": "item_drink",
       "label": "提神飲料/道具",
       "type": "item",
       "path": "items/item_drink.png",
+      "bytes": 396717,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a chilled metallic blue energy drink can with condensation droplets and a simple abstract lightning wave design, blank unlabeled can with no brand logo, no lettering, centering, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:12.849Z"
     },
     "items/item_gear.png": {
       "id": "item_gear",
       "label": "高效能學習組/道具",
       "type": "item",
       "path": "items/item_gear.png",
+      "bytes": 574657,
       "input": {
         "prompt": "anime visual novel item illustration, single object group, a compact high-efficiency study kit with a solid navy blue hardcover notebook, sleek silver pen, small digital timer, and colorful sticky notes tabs, distinct colored silhouettes, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:22.200Z"
     },
     "items/item_intel_guide.png": {
       "id": "item_intel_guide",
       "label": "情報月刊/道具",
       "type": "item",
       "path": "items/item_intel_guide.png",
+      "bytes": 723623,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a glossy monthly campus magazine with a solid deep indigo blue cover fully filled with colorful yellow pink and cyan geometric stars, stripes and circles, densely colored cover with no white or blank areas, no lettering, red ribbon bookmark, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:31.779Z"
     },
     "items/item_tape.png": {
       "id": "item_tape",
       "label": "運動肌貼/道具",
       "type": "item",
       "path": "items/item_tape.png",
+      "bytes": 654008,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a roll of beige kinesiology sports tape with a partially unrolled strip, athletic rehabilitation supplies, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:41.403Z"
     },
     "items/item_umbrella.png": {
       "id": "item_umbrella",
       "label": "折疊傘/道具",
       "type": "item",
       "path": "items/item_umbrella.png",
+      "bytes": 510647,
       "input": {
         "prompt": "anime visual novel item illustration, single object, a compact folded umbrella in light sky blue with a wrist strap and a few raindrops, centered, isolated on simple flat pure white background, clean silhouette for background removal, cel shading, crisp lineart, highly detailed, masterpiece, no people, no text",
         "width": 768,
         "height": 768,
         "removeBackground": true,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:50.616Z"
     },
     "textures/tex_panel.png": {
       "id": "tex_panel",
       "label": "面板和紙紋/紋理",
       "type": "texture",
       "path": "textures/tex_panel.png",
+      "bytes": 338298,
       "input": {
         "prompt": "seamless tileable UI background texture, soft pale blush pink washi paper with delicate watercolor wash and subtle fine paper fiber grain, very light and low contrast, gentle cream and rose tints, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution",
         "width": 512,
         "height": 512,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:28:55.454Z"
     },
     "textures/tex_button.png": {
       "id": "tex_button",
       "label": "按鈕絲綢紋/紋理",
       "type": "texture",
       "path": "textures/tex_button.png",
+      "bytes": 364343,
       "input": {
         "prompt": "seamless tileable UI background texture, soft rose pink satin silk with gentle diagonal sheen and subtle floral damask swirl, delicate watercolor gradient, light and low contrast, pale pink and warm cream tones, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution",
         "width": 512,
         "height": 512,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:29:00.614Z"
     },
     "textures/tex_card.png": {
       "id": "tex_card",
       "label": "卡片櫻花細紋/紋理",
       "type": "texture",
       "path": "textures/tex_card.png",
+      "bytes": 392981,
       "input": {
         "prompt": "seamless tileable UI background texture, very pale cream white linen paper with tiny scattered cherry blossom petal specks and fine woven texture, ultra subtle low contrast, soft blush pink tints, flat even lighting, no objects, no characters, no text, no border, no vignette, repeating pattern, high resolution",
         "width": 512,
         "height": 512,
         "removeBackground": false,
         "model": {
-          "unet": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
           "clip": "qwen_3_4b.safetensors",
           "vae": "ae.safetensors",
           "bgRemoval": "birefnet.safetensors"
         }
       },
-      "generatedAt": null,
-      "note": "baseline（既有檔案，未重新生成）"
+      "generatedAt": "2026-12-28T10:29:05.433Z"
     }
   },
   "manifest": "image-manifest.json",
-  "updatedAt": "2026-12-27T18:27:28.127Z"
+  "updatedAt": "2026-12-28T10:29:05.435Z"
 }

@@ -6,6 +6,8 @@
  *   - 場景：橫屏（16:9）→ 輸出一般背景圖
  *   - 道具：正方形（1:1）+ 去背（birefnet）→ 輸出透明 PNG
  *   - 紋理：正方形（1:1）可無縫平鋪、不去背 → 輸出一般 PNG
+ *   - UNET 模型依 manifest.unetModels[type] 指定（character／item／texture／scene），
+ *     --unet 可全域覆寫；模型名稱納入 input 指紋，改模型會觸發重新生成
  *   - 輸出檔案寫入 manifest 中定義、相對於 assets 目錄的 path
  *
  * 用法：
@@ -56,8 +58,8 @@ const OPT = {
 // ---- 工作流參數 --------------------------------------------------------------
 
 // z-image / zit turbo 工作流（workflow_z_image_turbo.json）
+const DEFAULT_UNET = "beretMixZIT_v50Bf16Fp8Int8.safetensors"; // manifest 未指定類型時的回退
 const MODEL = {
-  unet: OPT.unet ?? "beretMixZIT_v50Bf16Fp8Int8.safetensors", // zit 系列，東亞人像常用
   clip: "qwen_3_4b.safetensors",
   vae: "ae.safetensors",
   bgRemoval: "birefnet.safetensors"
@@ -178,9 +180,9 @@ async function downloadFirstImage(entry, destPath, label) {
  *   11 LoadBackgroundRemovalModel → 12 RemoveBackground → 14 InvertMask → 13 JoinImageWithAlpha → 10 SaveImage
  *   （RemoveBackground 的 MASK 為「背景=1」，需反轉成「前景=1」才能當 alpha）
  */
-function buildWorkflow({ prompt, width, height, removeBackground }) {
+function buildWorkflow({ prompt, width, height, removeBackground, unet }) {
   const wf = {
-    "1": { class_type: "UNETLoader", inputs: { unet_name: MODEL.unet, weight_dtype: "default" } },
+    "1": { class_type: "UNETLoader", inputs: { unet_name: unet, weight_dtype: "default" } },
     "2": { class_type: "CLIPLoader", inputs: { clip_name: MODEL.clip, type: "lumina2", device: "default" } },
     "3": { class_type: "ModelSamplingAuraFlow", inputs: { shift: 3, model: ["1", 0] } },
     "4": { class_type: "VAELoader", inputs: { vae_name: MODEL.vae } },
@@ -209,14 +211,20 @@ function buildWorkflow({ prompt, width, height, removeBackground }) {
   return wf;
 }
 
+/** 依任務類型決定 UNET：--unet 全域覆寫優先，其次 manifest.unetModels[type]，最後回退預設。 */
+function unetFor(manifest, type) {
+  return OPT.unet ?? manifest.unetModels?.[type] ?? DEFAULT_UNET;
+}
+
 /** 把 manifest 攤平成任務清單。 */
 function collectTasks(manifest) {
   const tasks = [];
+  const add = (task) => tasks.push({ ...task, unet: unetFor(manifest, task.type) });
   for (const h of manifest.heroines ?? []) {
     for (const kind of ["stand", "avatar"]) {
       const spec = h[kind];
       if (!spec) continue;
-      tasks.push({
+      add({
         id: h.id,
         label: `${h.name}/${kind === "stand" ? "立繪" : "大頭像"}`,
         type: "character",
@@ -227,7 +235,7 @@ function collectTasks(manifest) {
     }
   }
   for (const s of manifest.scenes ?? []) {
-    tasks.push({
+    add({
       id: s.id,
       label: `${s.name}/場景`,
       type: "scene",
@@ -237,7 +245,7 @@ function collectTasks(manifest) {
     });
   }
   for (const it of manifest.items ?? []) {
-    tasks.push({
+    add({
       id: it.id,
       label: `${it.name}/道具`,
       type: "item",
@@ -247,7 +255,7 @@ function collectTasks(manifest) {
     });
   }
   for (const tx of manifest.textures ?? []) {
-    tasks.push({
+    add({
       id: tx.id,
       label: `${tx.name}/紋理`,
       type: "texture",
@@ -282,7 +290,7 @@ function taskInput(t) {
     width: t.size.width,
     height: t.size.height,
     removeBackground: needsBgRemoval(t.type),
-    model: { ...MODEL }
+    model: { unet: t.unet, ...MODEL }
   };
 }
 
@@ -342,7 +350,7 @@ async function main() {
       else if (changed) note = "，⚠ input 已變更→重新生成";
       else if (!present) note = "，檔案不存在";
       else note = "，跳過（未變）";
-      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t.type)}${note})`);
+      console.log(`  [${t.type}] ${t.label} -> ${t.path} (${t.size.width}x${t.size.height}${taskNote(t.type)}, ${t.unet}${note})`);
     }
     return;
   }
@@ -366,13 +374,14 @@ async function main() {
     }
 
     const reason = OPT.force ? "force" : changed ? "input 已變更" : "檔案不存在";
-    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}, ${reason}) -> ${t.path}`);
+    console.log(`${tag} 🎨 ${t.label}  (${mode}, ${t.size.width}x${t.size.height}, ${t.unet}, ${reason}) -> ${t.path}`);
     try {
       const wf = buildWorkflow({
         prompt: t.prompt,
         width: t.size.width,
         height: t.size.height,
-        removeBackground: needsBgRemoval(t.type)
+        removeBackground: needsBgRemoval(t.type),
+        unet: t.unet
       });
       const promptId = await submit(wf);
       const entry = await waitFor(promptId, t.label);
