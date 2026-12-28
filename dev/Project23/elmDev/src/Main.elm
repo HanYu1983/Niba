@@ -9,11 +9,13 @@ import Dict
 import Domain.Data as Data
 import Domain.Engine as Engine
 import Domain.ImageManifest as ImageManifest exposing (ImageManifest)
+import Domain.Save as Save
 import Domain.Types exposing (ActionId, ActionResult(..), EventId, HeroineId, ItemId, LocationId, NextScreen(..), PlayerStats)
 import Html exposing (..)
 import Html.Attributes exposing (..)
 import Html.Events exposing (onClick, onInput)
 import Json.Decode as Decode exposing (Value)
+import Json.Encode as Encode
 import Set
 import Stage.Player as Stage
 import Stage.Script as StageScript
@@ -38,6 +40,21 @@ port setBgm : String -> Cmd msg
 
 
 port setMuted : Bool -> Cmd msg
+
+
+-- 記憶槽位（localStorage）：寫入、更新最後遊玩、讀取全部
+
+
+port saveSlot : Value -> Cmd msg
+
+
+port markLastSlot : Int -> Cmd msg
+
+
+port loadSlots : () -> Cmd msg
+
+
+port slotsLoaded : (Value -> msg) -> Sub msg
 
 
 
@@ -66,6 +83,17 @@ type Tab
     | ProfileTab
     | InventoryTab
     | StageTestTab
+
+
+type Screen
+    = TitleScreen
+    | GameScreen
+
+
+type TitleAction
+    = TitleMenu
+    | TitleNewSlot
+    | TitleLoadSlot
 
 
 type Mode
@@ -104,6 +132,11 @@ type alias Model =
     , gameData : Maybe Data.GameData
     , images : ImageManifest
     , state : Domain.Types.GameState
+    , screen : Screen
+    , titleAction : TitleAction
+    , titleMessage : Maybe String
+    , activeSlot : Maybe Int
+    , saveStore : Save.SaveStore
     , tab : Tab
     , mode : Mode
     , pendingRevoke : Maybe RevokePrompt
@@ -161,6 +194,11 @@ init flags url key =
             , gameData = Nothing
             , images = ImageManifest.empty
             , state = placeholderState
+            , screen = TitleScreen
+            , titleAction = TitleMenu
+            , titleMessage = Nothing
+            , activeSlot = Nothing
+            , saveStore = Save.emptyStore
             , tab = MapTab
             , mode = NormalMode
             , pendingRevoke = Nothing
@@ -185,11 +223,9 @@ init flags url key =
             ( { baseModel
               | gameData = Just gameData
               , images = images
-              , state = Engine.newGame gameData
-              , toast = Just "三週開始：先到商店街買把折疊傘，留意早晨的降雨機率。"
-              , currentBgm = "bgm_campus"
+              , currentBgm = "bgm_romance"
               }
-            , setBgm "bgm_campus"
+            , setBgm "bgm_romance"
             )
 
         Err err ->
@@ -225,6 +261,14 @@ type Msg
     | ToggleFullscreen
     | FullscreenChanged Bool
     | ToggleMute
+    | GoToTitle
+    | TitleNewGame
+    | TitleContinue
+    | TitleLoad
+    | TitleCancel
+    | TitleChooseNewSlot Int
+    | TitleChooseLoadSlot Int
+    | SlotsLoaded Value
 
 
 modeFor : NextScreen -> Mode -> Mode
@@ -343,6 +387,42 @@ clearActiveDialogue state =
     { state | activeDialogue = Nothing }
 
 
+{-| 從記憶槽回復遊戲狀態，並更新「最後遊玩的記憶槽」。
+-}
+loadEntry : Model -> Save.SaveSlotEntry -> ( Model, Cmd Msg )
+loadEntry model entry =
+    let
+        state =
+            entry.state
+
+        mode =
+            if state.endingResult /= Nothing then
+                EndingMode
+
+            else if state.lastSettlement /= Nothing then
+                SettlementMode
+
+            else
+                NormalMode
+    in
+    ( { model
+        | state = state
+        , screen = GameScreen
+        , titleAction = TitleMenu
+        , titleMessage = Nothing
+        , activeSlot = Just entry.slot
+        , tab = MapTab
+        , mode = mode
+        , pendingRevoke = Nothing
+        , stage = Nothing
+        , stageResult = Nothing
+        , stageError = Nothing
+        , toast = Just ("已讀取記憶槽 " ++ String.fromInt entry.slot ++ "。")
+      }
+    , Cmd.batch [ markLastSlot entry.slot, playSfx "sfx_confirm" ]
+    )
+
+
 {-| 依舞台播放進度決定打字機音效：逐字敲擊（節流）、換句鈴聲、確認音。
 -}
 playbackSfx : StageScript.Script -> Stage.Playback -> Stage.Playback -> Stage.Msg -> Cmd Msg
@@ -392,17 +472,29 @@ playbackSfx script before after subMsg =
 -}
 desiredBgm : Model -> String
 desiredBgm model =
-    case model.mode of
-        EndingMode ->
-            "bgm_ending"
+    case model.screen of
+        TitleScreen ->
+            "bgm_romance"
 
-        _ ->
-            case model.stage of
-                Just _ ->
-                    "bgm_romance"
+        GameScreen ->
+            case model.mode of
+                EndingMode ->
+                    "bgm_ending"
 
-                Nothing ->
-                    "bgm_campus"
+                _ ->
+                    case model.stage of
+                        Just _ ->
+                            "bgm_romance"
+
+                        Nothing ->
+                            "bgm_campus"
+
+
+{-| 時段key：天數 + 時段，用來偵測「每推進一個時段」。
+-}
+clockKey : Domain.Types.GameState -> String
+clockKey state =
+    String.fromInt state.clock.day ++ "|" ++ Engine.slotLabel state.clock.slot
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -420,8 +512,23 @@ update msg model =
 
             else
                 setBgm desired
+
+        autoSaveCmd =
+            if
+                model.screen == GameScreen
+                    && clockKey model.state /= clockKey nextModel.state
+            then
+                case nextModel.activeSlot of
+                    Just slot ->
+                        saveSlot (Save.encodePayload slot nextModel.state)
+
+                    Nothing ->
+                        Cmd.none
+
+            else
+                Cmd.none
     in
-    ( { nextModel | currentBgm = desired }, Cmd.batch [ cmd, bgmCmd ] )
+    ( { nextModel | currentBgm = desired }, Cmd.batch [ cmd, bgmCmd, autoSaveCmd ] )
 
 
 updateCore : Msg -> Model -> ( Model, Cmd Msg )
@@ -581,6 +688,95 @@ updateCore msg model =
         ToggleMute ->
             ( { model | muted = not model.muted }, setMuted (not model.muted) )
 
+        GoToTitle ->
+            ( { model
+                | screen = TitleScreen
+                , titleAction = TitleMenu
+                , titleMessage = Nothing
+                , mode = NormalMode
+                , tab = MapTab
+                , pendingRevoke = Nothing
+                , stage = Nothing
+                , toast = Nothing
+              }
+            , Cmd.batch [ loadSlots (), playSfx "sfx_cancel" ]
+            )
+
+        TitleNewGame ->
+            ( { model | titleAction = TitleNewSlot, titleMessage = Nothing }, playSfx "sfx_click" )
+
+        TitleLoad ->
+            ( { model | titleAction = TitleLoadSlot, titleMessage = Nothing }, playSfx "sfx_click" )
+
+        TitleCancel ->
+            ( { model | titleAction = TitleMenu, titleMessage = Nothing }, playSfx "sfx_cancel" )
+
+        TitleContinue ->
+            case Save.lastEntry model.saveStore of
+                Nothing ->
+                    ( { model | titleMessage = Just "尚無遊玩紀錄，請先選擇「新遊戲」建立記憶槽。" }
+                    , playSfx "sfx_error"
+                    )
+
+                Just entry ->
+                    loadEntry model entry
+
+        TitleChooseNewSlot slot ->
+            case model.gameData of
+                Nothing ->
+                    ( model, Cmd.none )
+
+                Just gameData ->
+                    let
+                        newState =
+                            Engine.newGame gameData
+
+                        nextModel =
+                            { model
+                                | state = newState
+                                , screen = GameScreen
+                                , titleAction = TitleMenu
+                                , titleMessage = Nothing
+                                , activeSlot = Just slot
+                                , tab = MapTab
+                                , mode = NormalMode
+                                , pendingRevoke = Nothing
+                                , stage = Nothing
+                                , stageResult = Nothing
+                                , stageError = Nothing
+                                , toast =
+                                    Just
+                                        ("新的三週開始，之後每推進一個時段會自動記憶至記憶槽 "
+                                            ++ String.fromInt slot
+                                            ++ "。"
+                                        )
+                            }
+                    in
+                    ( nextModel
+                    , Cmd.batch
+                        [ saveSlot (Save.encodePayload slot newState)
+                        , playSfx "sfx_confirm"
+                        ]
+                    )
+
+        TitleChooseLoadSlot slot ->
+            case Save.entryAt slot model.saveStore of
+                Nothing ->
+                    ( { model | titleMessage = Just ("記憶槽 " ++ String.fromInt slot ++ " 是空的。") }
+                    , playSfx "sfx_error"
+                    )
+
+                Just entry ->
+                    loadEntry model entry
+
+        SlotsLoaded value ->
+            case Decode.decodeValue Save.decodeStore value of
+                Ok store ->
+                    ( { model | saveStore = store }, Cmd.none )
+
+                Err _ ->
+                    ( model, Cmd.none )
+
         StageInput value ->
             ( { model | testEventId = value, stageError = Nothing }, Cmd.none )
 
@@ -718,7 +914,10 @@ subscriptions : Model -> Sub Msg
 subscriptions model =
     let
         fsSub =
-            fullscreenChanged FullscreenChanged
+            Sub.batch
+                [ fullscreenChanged FullscreenChanged
+                , slotsLoaded SlotsLoaded
+                ]
     in
     case model.stage of
         Nothing ->
@@ -799,7 +998,12 @@ view model =
             }
 
         Nothing ->
-            viewGame model
+            case model.screen of
+                TitleScreen ->
+                    viewTitle model
+
+                GameScreen ->
+                    viewGame model
 
 
 {-| 把 UI 紋理路徑注入 .frame 的 CSS 自訂變數，供按鈕與面板背景套用。
@@ -868,6 +1072,165 @@ frameBackgroundUrl model =
             ImageManifest.sceneUrl model.images sceneId
 
 
+{-| 標題頁：新遊戲（選記憶槽位）／繼續遊戲（最後遊玩槽位）／讀取遊戲（選記憶槽位）。
+-}
+viewTitle : Model -> Browser.Document Msg
+viewTitle model =
+    let
+        frameBgStyle =
+            case ImageManifest.sceneUrl model.images "loc_park" of
+                Just url ->
+                    [ style "background-image" ("url('" ++ url ++ "')") ]
+
+                Nothing ->
+                    []
+    in
+    { title = "三週物語｜標題"
+    , body =
+        [ node "style" [] [ text styles ]
+        , div [ class "frame-wrap" ]
+            [ div (class "frame title-frame" :: textureStyle model.images)
+                [ div (class "frame-bg title-bg" :: frameBgStyle) []
+                , div [ class "title-overlay" ]
+                    [ div [ class "title-hero" ]
+                        [ div [ class "title-kicker" ] [ text "戀愛文字時間管理" ]
+                        , h1 [ class "title-main" ] [ text "三週物語" ]
+                        , div [ class "title-rule" ] []
+                        , p [ class "title-tagline" ] [ text "二十一天，四個時段，三份心動。" ]
+                        ]
+                    , div [ class "title-panel" ]
+                        (case model.titleAction of
+                            TitleMenu ->
+                                [ div [ class "title-panel-head" ] [ h2 [] [ text "請選擇" ] ]
+                                , div [ class "title-menu" ]
+                                    [ titleMenuButton "✿" "新遊戲" True TitleNewGame
+                                    , titleMenuButton
+                                        "▶"
+                                        "繼續遊戲"
+                                        (Save.lastEntry model.saveStore /= Nothing)
+                                        TitleContinue
+                                    , titleMenuButton
+                                        "▤"
+                                        "讀取遊戲"
+                                        (not (List.isEmpty model.saveStore.entries))
+                                        TitleLoad
+                                    ]
+                                , case Save.lastEntry model.saveStore of
+                                    Just entry ->
+                                        div [ class "title-hint" ]
+                                            [ text
+                                                ("繼續遊戲將讀取最後遊玩的記憶槽 "
+                                                    ++ String.fromInt entry.slot
+                                                    ++ "："
+                                                    ++ Save.summaryOf entry
+                                                )
+                                            ]
+
+                                    Nothing ->
+                                        div [ class "title-hint" ] [ text "尚未有遊玩紀錄，從「新遊戲」開始吧。" ]
+                                ]
+
+                            TitleNewSlot ->
+                                titleSlotPicker
+                                    "新遊戲・選擇記憶槽位"
+                                    True
+                                    model.saveStore
+                                    TitleChooseNewSlot
+                                    TitleCancel
+
+                            TitleLoadSlot ->
+                                titleSlotPicker
+                                    "讀取遊戲・選擇記憶槽位"
+                                    False
+                                    model.saveStore
+                                    TitleChooseLoadSlot
+                                    TitleCancel
+                        )
+                    , case model.titleMessage of
+                        Just msg ->
+                            div [ class "title-message" ] [ text msg ]
+
+                        Nothing ->
+                            text ""
+                    , div [ class "title-footer" ] [ text "每推進一個時段，會自動記憶至目前使用的記憶槽位" ]
+                    ]
+                ]
+            ]
+        ]
+    }
+
+
+titleMenuButton : String -> String -> Bool -> Msg -> Html Msg
+titleMenuButton glyph label enabled msg =
+    button
+        [ class "title-btn"
+        , disabled (not enabled)
+        , onClick msg
+        ]
+        [ span [ class "title-btn-glyph" ] [ text glyph ]
+        , span [ class "title-btn-label" ] [ text label ]
+        ]
+
+
+titleSlotPicker :
+    String
+    -> Bool
+    -> Save.SaveStore
+    -> (Int -> Msg)
+    -> Msg
+    -> List (Html Msg)
+titleSlotPicker heading isNew store onPick onBack =
+    [ div [ class "title-panel-head" ]
+        [ h2 [] [ text heading ]
+        , button [ class "btn btn-ghost btn-sm", onClick onBack ] [ text "← 返回" ]
+        ]
+    , div [ class "title-slot-list" ]
+        (List.range 1 Save.slotCount
+            |> List.map
+                (\slot ->
+                    let
+                        entry =
+                            Save.entryAt slot store
+                    in
+                    button
+                        [ class "title-slot"
+                        , classList [ ( "filled", entry /= Nothing ) ]
+                        , disabled (not isNew && entry == Nothing)
+                        , onClick (onPick slot)
+                        ]
+                        [ div [ class "title-slot-num" ] [ text ("記憶槽 " ++ String.fromInt slot) ]
+                        , case entry of
+                            Just e ->
+                                div [ class "title-slot-info" ]
+                                    [ div [ class "title-slot-summary" ] [ text (Save.summaryOf e) ]
+                                    , div [ class "title-slot-time" ] [ text (formatSavedAt e.savedAt) ]
+                                    ]
+
+                            Nothing ->
+                                div [ class "title-slot-info empty" ]
+                                    [ text
+                                        (if isNew then
+                                            "空槽位・開始新遊戲（將覆蓋原有紀錄）"
+
+                                         else
+                                            "空槽位"
+                                        )
+                                    ]
+                        ]
+                )
+        )
+    ]
+
+
+formatSavedAt : String -> String
+formatSavedAt s =
+    if String.length s >= 16 then
+        String.left 10 s ++ " " ++ String.dropLeft 11 (String.left 16 s)
+
+    else
+        s
+
+
 viewGame : Model -> Browser.Document Msg
 viewGame model =
     let
@@ -889,7 +1252,7 @@ viewGame model =
             [ div (class "frame" :: textureStyle model.images)
                 [ div (class "frame-bg" :: frameBgStyle) []
                 , viewHud model.isFullscreen model.muted hud
-                , viewNav model
+                , viewNav model.activeSlot model
                 , div [ class "content" ] [ viewBody model ]
                 , viewToast model.toast
                 , viewRevokePrompt model.pendingRevoke
@@ -964,14 +1327,23 @@ resourceChip label value extraClass =
         ]
 
 
-viewNav : Model -> Html Msg
-viewNav model =
+viewNav : Maybe Int -> Model -> Html Msg
+viewNav activeSlot model =
     div [ class "nav" ]
         [ navButton MapTab "地圖" model.tab
         , navButton FocusTab "傾心清單" model.tab
         , navButton ProfileTab "角色檔案" model.tab
         , navButton InventoryTab "背包" model.tab
         , navButton StageTestTab "劇本測試" model.tab
+        , div [ class "nav-spacer" ] []
+        , case activeSlot of
+            Just slot ->
+                div [ class "nav-save-badge", title "每次推進一個時段會自動記憶至此槽位" ]
+                    [ text ("自動記憶・槽 " ++ String.fromInt slot) ]
+
+            Nothing ->
+                text ""
+        , button [ class "nav-btn nav-title-btn", onClick GoToTitle ] [ text "⌂ 返回標題" ]
         ]
 
 
@@ -1672,7 +2044,8 @@ viewEnding ending mode =
                     , p [ class "ending-desc" ] [ text info.description ]
                     , div [ class "stack-sm" ] (List.map viewEndingProfile profiles)
                     , div [ class "modal-actions" ]
-                        [ button [ class "btn btn-primary", onClick RestartGame ] [ text "重新開始三週" ]
+                        [ button [ class "btn btn-outline", onClick GoToTitle ] [ text "返回標題" ]
+                        , button [ class "btn btn-primary", onClick RestartGame ] [ text "重新開始三週" ]
                         ]
                     ]
                 ]
@@ -2468,5 +2841,96 @@ body {
 .stage-footer {
   position: absolute; bottom: 0.429em; left: 0; right: 0; z-index: 3; text-align: center;
   font-size: 0.786em; color: rgba(255, 255, 255, 0.78); pointer-events: none;
+}
+
+/* 導覽列底部：自動記憶狀態與返回標題 */
+.nav-spacer { flex: 1; min-height: 0; }
+.nav-save-badge {
+  text-align: center; font-size: 0.75em; font-weight: 700; color: var(--accent-deep);
+  background: rgba(255, 251, 252, 0.86); border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.571em; padding: 0.286em 0.357em;
+  box-shadow: 0 0.143em 0.429em rgba(20, 10, 16, 0.14);
+}
+.nav-title-btn { color: var(--accent-deep); }
+
+/* 標題頁 */
+.title-bg { background-color: #2a1d26; }
+.title-bg::after {
+  background: linear-gradient(180deg, rgba(22, 12, 20, 0.5) 0%, rgba(22, 12, 20, 0.24) 45%, rgba(22, 12, 20, 0.62) 100%);
+}
+.title-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2.857em 3.429em; gap: 2.143em;
+}
+.title-hero { text-align: center; color: #fff; text-shadow: 0 0.143em 0.714em rgba(0, 0, 0, 0.75); }
+.title-kicker { font-size: 0.929em; letter-spacing: 0.429em; color: #f7dfe8; font-weight: 700; }
+.title-main {
+  margin: 0.214em 0 0; font-size: 4em; font-weight: 700; letter-spacing: 0.171em;
+  line-height: 1.15; color: #fff;
+}
+.title-rule {
+  width: 12.857em; height: 0.143em; margin: 0.571em auto 0;
+  background: linear-gradient(90deg, transparent, #f2b9cc, transparent);
+}
+.title-tagline {
+  display: inline-block; margin: 0.571em 0 0; font-size: 0.929em; font-weight: 600;
+  color: #fff; letter-spacing: 0.071em; padding: 0.214em 1.143em; border-radius: 71.357em;
+  background: rgba(22, 12, 20, 0.42);
+}
+.title-panel {
+  width: min(37.143em, 100%);
+  background-color: rgba(255, 251, 252, 0.94);
+  background-image: var(--tex-panel, none);
+  background-size: 14.286em 14.286em;
+  background-repeat: repeat;
+  border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 1.143em;
+  padding: 1.143em 1.429em 1.286em;
+  box-shadow: 0 1.143em 3.429em rgba(20, 10, 16, 0.38);
+  display: flex; flex-direction: column; gap: 0.714em;
+}
+.title-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line); padding-bottom: 0.571em;
+}
+.title-panel-head h2 { margin: 0; font-size: 1.143em; color: var(--accent-deep); letter-spacing: 0.071em; }
+.title-menu { display: flex; flex-direction: column; gap: 0.571em; }
+.title-btn {
+  display: flex; align-items: center; gap: 0.857em;
+  width: 100%; padding: 0.786em 1.143em; border-radius: 0.786em;
+  background-color: #fff; border: 1px solid var(--line); color: var(--ink);
+  font: inherit; font-size: 1.071em; font-weight: 700; letter-spacing: 0.071em;
+  cursor: pointer; text-align: left; transition: all .15s;
+}
+.title-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); }
+.title-btn:disabled { opacity: .48; cursor: not-allowed; }
+.title-btn-glyph { font-size: 1.143em; color: var(--accent); width: 1.429em; text-align: center; }
+.title-hint { font-size: 0.857em; color: var(--muted); line-height: 1.5; }
+.title-slot-list { display: flex; flex-direction: column; gap: 0.571em; }
+.title-slot {
+  display: flex; align-items: center; gap: 0.857em; width: 100%;
+  padding: 0.714em 1em; border-radius: 0.786em; text-align: left;
+  background: var(--surface-alt); border: 1px solid var(--line); color: var(--ink);
+  font: inherit; cursor: pointer; transition: all .15s;
+}
+.title-slot.filled { background: #fff; }
+.title-slot:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.title-slot:disabled { opacity: .5; cursor: not-allowed; }
+.title-slot-num {
+  flex: none; font-weight: 700; color: var(--accent-deep); font-size: 0.929em;
+  padding: 0.286em 0.643em; border-radius: 0.571em; background: var(--accent-soft);
+}
+.title-slot-info { min-width: 0; display: flex; flex-direction: column; gap: 0.143em; }
+.title-slot-summary { font-size: 0.857em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-slot-time { font-size: 0.75em; color: var(--muted); }
+.title-slot-info.empty { font-size: 0.857em; color: var(--muted); }
+.title-message {
+  background: rgba(201, 86, 86, 0.94); color: #fff; font-size: 0.929em; font-weight: 700;
+  padding: 0.571em 1.143em; border-radius: 0.714em;
+  box-shadow: 0 0.429em 1.143em rgba(0, 0, 0, 0.3);
+}
+.title-footer {
+  position: absolute; bottom: 1.429em; left: 0; right: 0; text-align: center;
+  font-size: 0.786em; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.5);
 }
 """

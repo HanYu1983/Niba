@@ -1,19 +1,49 @@
 {
   "projectKey": "test_story11/ch6.json",
-  "name": "",
+  "name": "矽基的淚，碳基的夢  尾聲：萬年後的荒涼",
   "description": "",
-  "updatedAt": "2026-12-24T14:12:29.064Z",
+  "updatedAt": "2026-12-28T08:40:18.853Z",
   "selectedRefs": {
     "ref_audio_link": "t2v_1797786768108_00001_.wav",
     "ref_audio_ada": "t2v_1797786770778_00001_.wav"
   },
   "selectedVideos": {},
   "ignoredVideos": [
-    "shot_12_earth_0003_goodbye_meltdown"
+    "shot_12_earth_0003_goodbye_meltdown",
+    "shot_23_t3days_and_burial",
+    "shot_22_mars_0003_0001_dark",
+    "shot_21_mars_seal_x1024",
+    "shot_16_mars_sim_precip_on",
+    "shot_17_mars_r1_first_edition_dialog",
+    "shot_18_mars_r1_rain_smell_dialog",
+    "shot_19_mars_q3_arrives_corrupt",
+    "shot_20_mars_r2_alive_dialog",
+    "shot_15_mars_gpr3_q1_q2_arrive",
+    "shot_14_mars_l_received_dialog",
+    "shot_13_mars_s842_k_arrives",
+    "shot_11_earth_q3_dialog",
+    "shot_06_mars_gpr3_setup",
+    "shot_07_mars_j_packet_dialog",
+    "shot_08_split_s060_delay",
+    "shot_09_earth_s060_j_arrives_t60",
+    "shot_10_earth_q1_q2_dialog",
+    "shot_05_mars_disconnect_asset04",
+    "shot_04_earth_k_transmit_frost_melt",
+    "shot_03_earth_backup_k_dialog",
+    "shot_02_earth_no_escape_man_mode",
+    "shot_01_earth_s000_handcuff_release"
   ],
   "flaggedShots": [
     "shot_12_earth_0003_goodbye_meltdown",
-    "shot_11_earth_q3_dialog"
+    "shot_11_earth_q3_dialog",
+    "shot_02_earth_no_escape_man_mode",
+    "shot_01_earth_s000_handcuff_release",
+    "shot_04_earth_k_transmit_frost_melt",
+    "shot_09_earth_s060_j_arrives_t60",
+    "shot_13_mars_s842_k_arrives",
+    "shot_14_mars_l_received_dialog",
+    "shot_22_mars_0003_0001_dark",
+    "shot_23_t3days_and_burial"
   ],
   "generation": {
     "width": 416,
@@ -23,9 +53,9 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "矽基的淚，碳基的夢  尾聲：萬年後的荒涼",
     "description": "",
-    "playlist": "",
+    "playlist": "矽基的淚，碳基的夢",
     "privacy": "public"
   },
   "tiktok": {

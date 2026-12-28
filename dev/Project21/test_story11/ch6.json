@@ -247,7 +247,7 @@
     {
       "id": "shot_26_translator_report_dialog",
       "prompt": "subject_definitions:\nNone (non-humanoid probe console lights and shadow only).\nsummary:\nAlien probe bridge shadows, AI translator reporting chaotic dialogue.\nretention_analysis:\nNone.\nspeaker_constraints:\nOnly the AI translator voice speaks.\nNo narration. No voice-over.\ndetailed_description:\nMysterious sci-fi film style, clean raw unedited frame completely free of any text overlays or bottom-edge artifacts.\n[Shot 1]\n00:00-00:10\nAction: Atmospheric shot of the probe's bridge with no humanoid figures visible—only soft cyan console lights pulsing gently in rhythm across dark metallic shadows as the AI translator reports calmly.\nDialogue:\nThe AI translator says:\n<d>\n[中文]\n長官，這是一段對話。\n非常混亂，充滿了無意義的感官描述、錯誤的化學型號，\n以及大量關於情感的冗餘數據。\n</d>\noverall_soundscape:\nClear, neutral pitch-flattened metallic synthesized AI voice, soft bridge hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.\nnon_diegetic_music:\nQuiet, contemplative ambient pad.",
-      "duration": 10,
+      "duration": 12,
       "dialog": "長官，這是一段對話。非常混亂，充滿了無意義的感官描述、錯誤的化學型號，以及大量關於情感的冗餘數據。",
       "ref_ids": [
         "ref_audio_translator"

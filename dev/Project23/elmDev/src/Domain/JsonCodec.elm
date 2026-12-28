@@ -2,6 +2,8 @@ module Domain.JsonCodec exposing
     ( GameData
     , decodeGameData
     , encodeGameData
+    , encodeGameState
+    , decodeGameState
     )
 
 import Dict exposing (Dict)
@@ -901,3 +903,173 @@ decodeGameData =
         (Decode.field "itemNames" (Decode.dict Decode.string))
         (Decode.field "currentLocationId" Decode.string)
         (Decode.field "rngSeed" Decode.int)
+
+
+-- 執行期狀態（GameState）：儲存／讀取用，與 GameData 分開
+
+
+encodeStatKey : StatKey -> Encode.Value
+encodeStatKey k =
+    case k of
+        Intelligence ->
+            Encode.string "Intelligence"
+
+        Physique ->
+            Encode.string "Physique"
+
+        Charm ->
+            Encode.string "Charm"
+
+
+decodeStatKey : Decoder StatKey
+decodeStatKey =
+    Decode.string
+        |> Decode.andThen
+            (\s ->
+                case s of
+                    "Intelligence" ->
+                        Decode.succeed Intelligence
+
+                    "Physique" ->
+                        Decode.succeed Physique
+
+                    "Charm" ->
+                        Decode.succeed Charm
+
+                    _ ->
+                        Decode.fail ("Unknown StatKey: " ++ s)
+            )
+
+
+encodeEndingResult : EndingResult -> Encode.Value
+encodeEndingResult r =
+    let
+        tagged tag fields =
+            Encode.object (( "tag", Encode.string tag ) :: fields)
+    in
+    case r of
+        Romance heroineId ->
+            tagged "Romance" [ ( "heroineId", Encode.string heroineId ) ]
+
+        FinalChoice ids ->
+            tagged "FinalChoice" [ ( "heroineIds", Encode.list Encode.string ids ) ]
+
+        ShurabaSpecial ids ->
+            tagged "ShurabaSpecial" [ ( "heroineIds", Encode.list Encode.string ids ) ]
+
+        FriendBittersweet heroineId ->
+            tagged "FriendBittersweet" [ ( "heroineId", Encode.string heroineId ) ]
+
+        SoloGrowth statKey ->
+            tagged "SoloGrowth" [ ( "statKey", encodeMaybe encodeStatKey statKey ) ]
+
+        SoloPlain ->
+            tagged "SoloPlain" []
+
+
+decodeEndingResult : Decoder EndingResult
+decodeEndingResult =
+    Decode.field "tag" Decode.string
+        |> Decode.andThen
+            (\tag ->
+                case tag of
+                    "Romance" ->
+                        Decode.map Romance (Decode.field "heroineId" Decode.string)
+
+                    "FinalChoice" ->
+                        Decode.map FinalChoice (Decode.field "heroineIds" (Decode.list Decode.string))
+
+                    "ShurabaSpecial" ->
+                        Decode.map ShurabaSpecial (Decode.field "heroineIds" (Decode.list Decode.string))
+
+                    "FriendBittersweet" ->
+                        Decode.map FriendBittersweet (Decode.field "heroineId" Decode.string)
+
+                    "SoloGrowth" ->
+                        Decode.map SoloGrowth (Decode.field "statKey" (Decode.maybe decodeStatKey))
+
+                    "SoloPlain" ->
+                        Decode.succeed SoloPlain
+
+                    _ ->
+                        Decode.fail ("Unknown EndingResult: " ++ tag)
+            )
+
+
+encodeSettlement : Settlement -> Encode.Value
+encodeSettlement s =
+    Encode.object
+        [ ( "eventTitle", Encode.string s.eventTitle )
+        , ( "trustDelta", Encode.int s.trustDelta )
+        , ( "staminaDelta", Encode.int s.staminaDelta )
+        , ( "consumedItems", Encode.list Encode.string s.consumedItems )
+        , ( "unlockedIntelSummaries", Encode.list Encode.string s.unlockedIntelSummaries )
+        , ( "revokedEventTitles", Encode.list Encode.string s.revokedEventTitles )
+        ]
+
+
+decodeSettlement : Decoder Settlement
+decodeSettlement =
+    Decode.map6 Settlement
+        (Decode.field "eventTitle" Decode.string)
+        (Decode.field "trustDelta" Decode.int)
+        (Decode.field "staminaDelta" Decode.int)
+        (Decode.field "consumedItems" (Decode.list Decode.string))
+        (Decode.field "unlockedIntelSummaries" (Decode.list Decode.string))
+        (Decode.field "revokedEventTitles" (Decode.list Decode.string))
+
+
+encodeActiveDialogue : ActiveDialogue -> Encode.Value
+encodeActiveDialogue a =
+    Encode.object
+        [ ( "eventId", Encode.string a.eventId )
+        , ( "currentNodeId", Encode.string a.currentNodeId )
+        , ( "settlementBuffer", encodeSettlement a.settlementBuffer )
+        ]
+
+
+decodeActiveDialogue : Decoder ActiveDialogue
+decodeActiveDialogue =
+    Decode.map3 ActiveDialogue
+        (Decode.field "eventId" Decode.string)
+        (Decode.field "currentNodeId" Decode.string)
+        (Decode.field "settlementBuffer" decodeSettlement)
+
+
+encodeGameState : GameState -> Encode.Value
+encodeGameState s =
+    Encode.object
+        [ ( "clock", encodeClock s.clock )
+        , ( "player", encodePlayer s.player )
+        , ( "focus", encodeFocus s.focus )
+        , ( "heroines", Encode.dict identity encodeHeroine s.heroines )
+        , ( "locations", Encode.dict identity encodeLocation s.locations )
+        , ( "events", Encode.dict identity encodeGameEvent s.events )
+        , ( "intels", Encode.dict identity encodeIntel s.intels )
+        , ( "activeDialogue", encodeMaybe encodeActiveDialogue s.activeDialogue )
+        , ( "lastSettlement", encodeMaybe encodeSettlement s.lastSettlement )
+        , ( "endingResult", encodeMaybe encodeEndingResult s.endingResult )
+        , ( "dailySupplyUses", Encode.dict identity Encode.int s.dailySupplyUses )
+        , ( "currentLocationId", Encode.string s.currentLocationId )
+        , ( "rngSeed", Encode.int s.rngSeed )
+        , ( "itemNames", Encode.dict identity Encode.string s.itemNames )
+        ]
+
+
+decodeGameState : Decoder GameState
+decodeGameState =
+    Decode.succeed GameState
+        |> andMap (Decode.field "clock" decodeClock)
+        |> andMap (Decode.field "player" decodePlayer)
+        |> andMap (Decode.field "focus" decodeFocus)
+        |> andMap (Decode.field "heroines" (Decode.dict decodeHeroine))
+        |> andMap (Decode.field "locations" (Decode.dict decodeLocation))
+        |> andMap (Decode.field "events" (Decode.dict decodeGameEvent))
+        |> andMap (Decode.field "intels" (Decode.dict decodeIntel))
+        |> andMap (Decode.field "activeDialogue" (Decode.maybe decodeActiveDialogue))
+        |> andMap (Decode.field "lastSettlement" (Decode.maybe decodeSettlement))
+        |> andMap (Decode.field "endingResult" (Decode.maybe decodeEndingResult))
+        |> andMap (Decode.field "dailySupplyUses" (Decode.dict Decode.int))
+        |> andMap (Decode.field "currentLocationId" Decode.string)
+        |> andMap (Decode.field "rngSeed" Decode.int)
+        |> andMap (Decode.field "itemNames" (Decode.dict Decode.string))

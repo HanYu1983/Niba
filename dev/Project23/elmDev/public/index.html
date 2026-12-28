@@ -116,6 +116,65 @@
                 };
                 document.addEventListener('fullscreenchange', notify);
                 document.addEventListener('webkitfullscreenchange', notify);
+
+                // ---- 記憶槽位（localStorage）----
+                var SAVE_SLOT_COUNT = 3;
+                var SAVE_PREFIX = 'niba_save_slot_';
+                var LAST_KEY = 'niba_save_last';
+
+                function readSlots() {
+                    var slots = [];
+                    for (var i = 1; i <= SAVE_SLOT_COUNT; i++) {
+                        var raw = localStorage.getItem(SAVE_PREFIX + i);
+                        if (!raw) continue;
+                        try {
+                            var record = JSON.parse(raw);
+                            if (record && record.state) {
+                                slots.push({
+                                    slot: i,
+                                    savedAt: record.savedAt || '',
+                                    state: record.state
+                                });
+                            }
+                        } catch (e) {
+                            // 毀損的槽位略過
+                        }
+                    }
+                    var last = parseInt(localStorage.getItem(LAST_KEY) || '0', 10);
+                    return {
+                        lastSlot: last >= 1 && last <= SAVE_SLOT_COUNT ? last : null,
+                        slots: slots
+                    };
+                }
+
+                function pushSlots() {
+                    app.ports.slotsLoaded.send(readSlots());
+                }
+
+                app.ports.saveSlot.subscribe(function (payload) {
+                    try {
+                        var record = {
+                            version: 1,
+                            savedAt: new Date().toISOString(),
+                            state: payload.state
+                        };
+                        localStorage.setItem(SAVE_PREFIX + payload.slot, JSON.stringify(record));
+                        localStorage.setItem(LAST_KEY, String(payload.slot));
+                    } catch (e) {
+                        console.error('記憶寫入失敗：', e);
+                    }
+                });
+
+                app.ports.markLastSlot.subscribe(function (slot) {
+                    try {
+                        localStorage.setItem(LAST_KEY, String(slot));
+                    } catch (e) {
+                        console.error('更新最後遊玩槽位失敗：', e);
+                    }
+                });
+
+                app.ports.loadSlots.subscribe(pushSlots);
+                pushSlots();
             })
             .catch(function (err) {
                 document.getElementById('myapp').innerHTML =
