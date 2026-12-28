@@ -52,12 +52,13 @@ type alias Script =
     }
 
 
-{-| 舞台上的角色（立繪由外部解析好 URL 後傳入）。
+{-| 舞台上的角色（立繪與大頭像 URL 由外部解析好後傳入）。
 -}
 type alias CastMember =
     { id : String
     , name : String
     , standUrl : Maybe String
+    , avatarUrl : Maybe String
     }
 
 

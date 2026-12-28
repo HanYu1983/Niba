@@ -1,6 +1,7 @@
 module Stage.Player exposing
     ( Playback
     , Phase(..)
+    , ViewMode(..)
     , Msg(..)
     , Key(..)
     , Outcome(..)
@@ -59,8 +60,19 @@ type Phase
     | Finished Result
 
 
+{-| 顯示模式：
+    Theater＝劇院模式（預設），事件圖佔畫面上方、下方預留對話框空間，避免對話框擋住背景圖；
+    FullScreen＝全畫面模式，背景滿版、對話框疊在下方（傳統版面）。
+-}
+type ViewMode
+    = Theater
+    | FullScreen
+
+
 {-| 一次播放的全部進度（由呼叫端保存，播放器本身無狀態）。
     showStand 控制是否顯示前景去背立繪，預設關閉（事件圖已含當事女主時避免重疊）。
+    showAvatar 控制是否顯示對話框左方外側的去背大頭像，預設關閉。
+    viewMode 控制劇院／全畫面版面，預設劇院模式。
 -}
 type alias Playback =
     { cursor : Int
@@ -71,6 +83,8 @@ type alias Playback =
     , phase : Phase
     , fastForward : Bool
     , showStand : Bool
+    , showAvatar : Bool
+    , viewMode : ViewMode
     }
 
 
@@ -90,6 +104,8 @@ type Msg
     | ClickAdvance
     | ClickOption Int
     | ToggleStand
+    | ToggleAvatar
+    | ToggleViewMode
     | Abort
 
 
@@ -155,6 +171,8 @@ init script =
             , phase = Playing
             , fastForward = False
             , showStand = False
+            , showAvatar = False
+            , viewMode = Theater
             }
     in
     if List.isEmpty script.beats then
@@ -173,6 +191,22 @@ update msg script playback =
     case msg of
         ToggleStand ->
             ( { playback | showStand = not playback.showStand }, [] )
+
+        ToggleAvatar ->
+            ( { playback | showAvatar = not playback.showAvatar }, [] )
+
+        ToggleViewMode ->
+            ( { playback
+                | viewMode =
+                    case playback.viewMode of
+                        Theater ->
+                            FullScreen
+
+                        FullScreen ->
+                            Theater
+              }
+            , []
+            )
 
         _ ->
             updatePlaying msg script playback
@@ -276,6 +310,12 @@ updatePlaying msg script playback =
                     ( playback, [] )
 
                 ToggleStand ->
+                    ( playback, [] )
+
+                ToggleAvatar ->
+                    ( playback, [] )
+
+                ToggleViewMode ->
                     ( playback, [] )
 
 
@@ -516,19 +556,48 @@ view config script playback =
 
         actor =
             activeActor script playback
+
+        modeClass =
+            case playback.viewMode of
+                Theater ->
+                    "stage-mode-theater"
+
+                FullScreen ->
+                    "stage-mode-full"
     in
-    div [ class "stage-overlay" ]
+    div [ class ("stage-overlay " ++ modeClass) ]
         [ div (class "stage-scene" :: backdropStyle script) []
         , div [ class "stage-topbar" ]
             [ span [ class "stage-title" ] [ text ("▶ " ++ script.title) ]
             , div [ class "stage-topbar-actions" ]
                 [ button
+                    [ class "stage-toggle stage-mode-toggle"
+                    , classList [ ( "on", playback.viewMode == Theater ) ]
+                    , onClick ToggleViewMode
+                    , title "切換顯示模式（劇院／全畫面）"
+                    ]
+                    [ text
+                        (if playback.viewMode == Theater then
+                            "模式：劇院"
+
+                         else
+                            "模式：全畫面"
+                        )
+                    ]
+                , button
                     [ class "stage-toggle"
                     , classList [ ( "on", playback.showStand ) ]
                     , onClick ToggleStand
                     , title "切換前景立繪顯示"
                     ]
                     [ text (if playback.showStand then "立繪：開" else "立繪：關") ]
+                , button
+                    [ class "stage-toggle"
+                    , classList [ ( "on", playback.showAvatar ) ]
+                    , onClick ToggleAvatar
+                    , title "切換對話框左側大頭像顯示"
+                    ]
+                    [ text (if playback.showAvatar then "大頭像：開" else "大頭像：關") ]
                 , case config.closeLabel of
                     Just label ->
                         button [ class "stage-close", onClick Abort ] [ text label ]
@@ -541,6 +610,16 @@ view config script playback =
             case actor of
                 Just member ->
                     viewActor member beat
+
+                Nothing ->
+                    text ""
+
+          else
+            text ""
+        , if playback.showAvatar then
+            case actor of
+                Just member ->
+                    viewAvatar member beat
 
                 Nothing ->
                     text ""
@@ -580,23 +659,31 @@ backdropStyle script =
             []
 
 
+{-| 依當前 beat 的動作提示，算出情緒動畫 class 與 Keyed 重播用 key。
+    立繪（showStand）與大頭像（showAvatar）共用同一組情緒位置變化。
+-}
+motionForBeat : StageScript.CastMember -> Maybe Beat -> ( String, String )
+motionForBeat member maybeBeat =
+    case maybeBeat of
+        Just (LineBeat line) ->
+            case List.filter (\cue -> cue.actor == member.id) line.motions |> List.head of
+                Just cue ->
+                    ( " motion-" ++ StageScript.motionName cue.motion
+                    , line.id ++ "|" ++ StageScript.motionName cue.motion
+                    )
+
+                Nothing ->
+                    ( "", line.id ++ "|idle" )
+
+        _ ->
+            ( "", "idle" )
+
+
 viewActor : StageScript.CastMember -> Maybe Beat -> Html Msg
 viewActor member maybeBeat =
     let
         ( motionClass, key ) =
-            case maybeBeat of
-                Just (LineBeat line) ->
-                    case List.filter (\cue -> cue.actor == member.id) line.motions |> List.head of
-                        Just cue ->
-                            ( " motion-" ++ StageScript.motionName cue.motion
-                            , line.id ++ "|" ++ StageScript.motionName cue.motion
-                            )
-
-                        Nothing ->
-                            ( "", line.id ++ "|idle" )
-
-                _ ->
-                    ( "", "idle" )
+            motionForBeat member maybeBeat
     in
     Keyed.node "div" [ class "stage-actor" ]
         [ ( key
@@ -608,6 +695,26 @@ viewActor member maybeBeat =
                     Nothing ->
                         div [ class "stage-stand-fallback" ] [ text member.name ]
                 ]
+          )
+        ]
+
+
+{-| 對話框左方外側的去背大頭像，與立繪套用相同的情緒位置變化。
+-}
+viewAvatar : StageScript.CastMember -> Maybe Beat -> Html Msg
+viewAvatar member maybeBeat =
+    let
+        ( motionClass, key ) =
+            motionForBeat member maybeBeat
+    in
+    Keyed.node "div" [ class "stage-avatar" ]
+        [ ( key
+          , case member.avatarUrl of
+                Just url ->
+                    img [ class ("stage-avatar-img" ++ motionClass), src url, alt member.name ] []
+
+                Nothing ->
+                    div [ class "stage-avatar-fallback" ] [ text member.name ]
           )
         ]
 

@@ -76,6 +76,7 @@ scriptFromEvent images state ev =
             [ { id = base.heroineId
               , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
               , standUrl = ImageManifest.standUrl images base.heroineId
+              , avatarUrl = ImageManifest.avatarUrl images base.heroineId
               }
             ]
 
@@ -356,6 +357,7 @@ demoScript images =
         [ { id = heroineId
           , name = "林詩涵"
           , standUrl = ImageManifest.standUrl images heroineId
+          , avatarUrl = ImageManifest.avatarUrl images heroineId
           }
         ]
     , initialVars = Dict.empty

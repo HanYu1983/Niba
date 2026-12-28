@@ -2705,10 +2705,10 @@ body {
 .stage-overlay {
   position: absolute; inset: 0; z-index: 90; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
-  background: #1e141b;
+  background: #000;
 }
 .stage-scene {
-  position: absolute; inset: 0; background-color: #2a1d26;
+  position: absolute; inset: 0; background-color: #000;
   background-size: cover; background-position: center;
   background-image: linear-gradient(160deg, #3a2a34 0%, #5a3d4b 55%, #2e222b 100%);
 }
@@ -2716,6 +2716,21 @@ body {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(20, 12, 18, 0.18) 0%, rgba(20, 12, 18, 0.04) 45%, rgba(20, 12, 18, 0.72) 100%);
 }
+/* 劇院模式：事件圖只佔上方 72%、等比完整顯示（contain，不裁切），
+   未被背景圖覆蓋的留邊與下方 28% 對話框區皆為純黑 */
+.stage-mode-theater .stage-scene {
+  bottom: auto; height: 72%;
+  background-size: contain; background-repeat: no-repeat;
+  background-position: center center; background-color: #000;
+  background-image: none;
+}
+.stage-mode-theater .stage-scene::after { background: none; }
+.stage-mode-theater::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: 0;
+  background: #000;
+}
+/* 全畫面模式：背景滿版、對話框疊在下方（與原版面一致） */
+.stage-mode-full .stage-scene { inset: 0; }
 .stage-topbar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 0.857em;
@@ -2731,6 +2746,7 @@ body {
 }
 .stage-toggle:hover { background: rgba(255, 255, 255, 0.28); color: #fff; }
 .stage-toggle.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stage-mode-toggle { min-width: 7.143em; }
 .stage-close {
   background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; cursor: pointer;
@@ -2747,6 +2763,21 @@ body {
 }
 .stage-stand-fallback {
   width: 15.714em; height: 22.857em; border-radius: 1.143em; background: rgba(255, 255, 255, 0.12);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+/* 對話框左方外側的去背大頭像：透明區可見後方背景圖，並套用與立繪相同的情緒動作 */
+.stage-avatar {
+  position: absolute; z-index: 2; pointer-events: none;
+  left: 0.857em; bottom: 1.714em; width: 11.429em; height: 16.571em;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.stage-avatar-img {
+  height: 100%; width: auto; max-width: 100%; object-fit: contain;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 0.571em 1.143em rgba(0, 0, 0, 0.45));
+}
+.stage-avatar-fallback {
+  width: 100%; height: 70%; border-radius: 1.143em; background: rgba(255, 255, 255, 0.12);
   color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;
 }
 @keyframes stage-jump {
@@ -2806,15 +2837,15 @@ body {
   60% { transform: scale(0.98); }
   100% { transform: scale(1); }
 }
-.stage-stand.motion-jump { animation: stage-jump .55s ease-out; }
-.stage-stand.motion-shake { animation: stage-shake .5s linear; }
-.stage-stand.motion-bob { animation: stage-bob .7s ease-in-out; }
-.stage-stand.motion-nod { animation: stage-nod .5s ease-in-out; }
-.stage-stand.motion-sink { animation: stage-sink .6s ease-out forwards; }
-.stage-stand.motion-recoil { animation: stage-recoil .5s ease-out; }
-.stage-stand.motion-leanin { animation: stage-leanin .55s ease-out forwards; }
-.stage-stand.motion-sway { animation: stage-sway .8s ease-in-out; }
-.stage-stand.motion-pop { animation: stage-pop .4s ease-out; }
+.stage-stand.motion-jump, .stage-avatar-img.motion-jump { animation: stage-jump .55s ease-out; }
+.stage-stand.motion-shake, .stage-avatar-img.motion-shake { animation: stage-shake .5s linear; }
+.stage-stand.motion-bob, .stage-avatar-img.motion-bob { animation: stage-bob .7s ease-in-out; }
+.stage-stand.motion-nod, .stage-avatar-img.motion-nod { animation: stage-nod .5s ease-in-out; }
+.stage-stand.motion-sink, .stage-avatar-img.motion-sink { animation: stage-sink .6s ease-out forwards; }
+.stage-stand.motion-recoil, .stage-avatar-img.motion-recoil { animation: stage-recoil .5s ease-out; }
+.stage-stand.motion-leanin, .stage-avatar-img.motion-leanin { animation: stage-leanin .55s ease-out forwards; }
+.stage-stand.motion-sway, .stage-avatar-img.motion-sway { animation: stage-sway .8s ease-in-out; }
+.stage-stand.motion-pop, .stage-avatar-img.motion-pop { animation: stage-pop .4s ease-out; }
 .stage-dialogue {
   position: relative; z-index: 2; margin: 0 auto 1.714em; width: min(65.714em, calc(100% - 2.857em));
   background: rgba(255, 252, 253, 0.96); border: 1px solid var(--line); border-radius: 1.143em;
