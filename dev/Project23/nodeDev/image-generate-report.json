@@ -1842,8 +1842,402 @@
         }
       },
       "generatedAt": "2026-12-28T12:20:39.942Z"
+    },
+    "characters/h_ruo/avatar.png": {
+      "id": "h_ruo",
+      "label": "白若初/大頭像",
+      "type": "character",
+      "path": "characters/h_ruo/avatar.png",
+      "bytes": 1361848,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, head and shoulders close-up, facing viewer, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 768,
+        "height": 1024,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile"
+        }
+      },
+      "generatedAt": "2026-12-28T16:38:50.742Z"
+    },
+    "characters/h_ruo/stand_1.png": {
+      "id": "h_ruo",
+      "label": "白若初/立繪/階段1 陌生・正式",
+      "type": "character",
+      "path": "characters/h_ruo/stand_1.png",
+      "bytes": 1066545,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform, full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 720,
+        "height": 1280,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "standFrame": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
+        }
+      },
+      "generatedAt": "2026-12-28T16:46:48.388Z"
+    },
+    "characters/h_ruo/stand_2.png": {
+      "id": "h_ruo",
+      "label": "白若初/立繪/階段2 初識・親切",
+      "type": "character",
+      "path": "characters/h_ruo/stand_2.png",
+      "bytes": 1044572,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look, full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 720,
+        "height": 1280,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "standFrame": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
+        }
+      },
+      "generatedAt": "2026-12-28T16:47:01.451Z"
+    },
+    "characters/h_ruo/stand_3.png": {
+      "id": "h_ruo",
+      "label": "白若初/立繪/階段3 熟悉・放鬆",
+      "type": "character",
+      "path": "characters/h_ruo/stand_3.png",
+      "bytes": 1129474,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile, full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 720,
+        "height": 1280,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile",
+          "trustStage": 3,
+          "trustRange": "41-60",
+          "standFrame": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
+        }
+      },
+      "generatedAt": "2026-12-28T16:47:15.911Z"
+    },
+    "characters/h_ruo/stand_4.png": {
+      "id": "h_ruo",
+      "label": "白若初/立繪/階段4 親近・自然",
+      "type": "character",
+      "path": "characters/h_ruo/stand_4.png",
+      "bytes": 1153686,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a cozy oversized knit sweater and a flowing midi skirt, hair down in loose waves, gentle affectionate demeanor, full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 720,
+        "height": 1280,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a cozy oversized knit sweater and a flowing midi skirt, hair down in loose waves, gentle affectionate demeanor",
+          "trustStage": 4,
+          "trustRange": "61-80",
+          "standFrame": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
+        }
+      },
+      "generatedAt": "2026-12-28T16:47:29.766Z"
+    },
+    "characters/h_ruo/stand_5.png": {
+      "id": "h_ruo",
+      "label": "白若初/立繪/階段5 親密・隨性",
+      "type": "character",
+      "path": "characters/h_ruo/stand_5.png",
+      "bytes": 1087835,
+      "input": {
+        "prompt": "photorealistic portrait photography, solo young woman, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a simple soft ivory sundress with a thin cardigan, no apron, carrying a small bouquet, intimate and carefree, plain solid fabric with no lettering, no logo, no printed text, full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body, simple flat pure white background, clean silhouette for background removal, natural skin texture, soft even studio lighting, shot on 85mm lens, sharp focus, highly detailed, masterpiece, no text",
+        "width": 720,
+        "height": 1280,
+        "removeBackground": true,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "parts": {
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a simple soft ivory sundress with a thin cardigan, no apron, carrying a small bouquet, intimate and carefree, plain solid fabric with no lettering, no logo, no printed text",
+          "trustStage": 5,
+          "trustRange": "81-100",
+          "standFrame": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
+        }
+      },
+      "generatedAt": "2026-12-28T16:47:43.501Z"
+    },
+    "events/ev_ruo_glance.png": {
+      "id": "ev_ruo_glance",
+      "label": "櫃檯後的第四眼/事件圖/階段1 陌生・正式",
+      "type": "event",
+      "path": "events/ev_ruo_glance.png",
+      "bytes": 1287316,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, a charming small flower stall on a sunny shopping street with buckets of fresh flowers and a full-length mirror nearby, warm afternoon light, inviting everyday atmosphere, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform, leaning gently over the flower counter holding a pair of pruning shears, a shy curious smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform",
+          "trustStage": 1,
+          "trustRange": "0-20",
+          "scene": "a charming small flower stall on a sunny shopping street with buckets of fresh flowers and a full-length mirror nearby, warm afternoon light, inviting everyday atmosphere",
+          "motion": "leaning gently over the flower counter holding a pair of pruning shears",
+          "expression": "a shy curious smile"
+        }
+      },
+      "generatedAt": "2026-12-28T16:40:21.437Z"
+    },
+    "events/ev_ruo_chat1.png": {
+      "id": "ev_ruo_chat1",
+      "label": "花攤前的午後/事件圖/階段2 初識・親切",
+      "type": "event",
+      "path": "events/ev_ruo_chat1.png",
+      "bytes": 1337188,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the same cozy flower stall in a quiet afternoon shopping street, soft sunlight filtering through a striped awning, bundles of roses and lilies, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look, arranging a bouquet while chatting across the counter, a playful warm smile, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look",
+          "trustStage": 2,
+          "trustRange": "21-40",
+          "scene": "the same cozy flower stall in a quiet afternoon shopping street, soft sunlight filtering through a striped awning, bundles of roses and lilies",
+          "motion": "arranging a bouquet while chatting across the counter",
+          "expression": "a playful warm smile"
+        }
+      },
+      "generatedAt": "2026-12-28T16:40:43.127Z"
+    },
+    "events/ev_ruo_secret.png": {
+      "id": "ev_ruo_secret",
+      "label": "打烊後的花語/事件圖/階段3 熟悉・放鬆",
+      "type": "event",
+      "path": "events/ev_ruo_secret.png",
+      "bytes": 1289626,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the flower stall at dusk after closing, a single warm lamp glowing over the counter, last flowers in a water bucket, quiet golden twilight, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile, standing beside the counter putting the last carnation into a bucket, a sincere thoughtful look, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile",
+          "trustStage": 3,
+          "trustRange": "41-60",
+          "scene": "the flower stall at dusk after closing, a single warm lamp glowing over the counter, last flowers in a water bucket, quiet golden twilight",
+          "motion": "standing beside the counter putting the last carnation into a bucket",
+          "expression": "a sincere thoughtful look"
+        }
+      },
+      "generatedAt": "2026-12-28T16:41:05.181Z"
+    },
+    "events/ev_ruo_final.png": {
+      "id": "ev_ruo_final",
+      "label": "為你留的那束花/事件圖/階段5 親密・隨性",
+      "type": "event",
+      "path": "events/ev_ruo_final.png",
+      "bytes": 1270933,
+      "input": {
+        "prompt": "photorealistic cinematic scene, wide 16:9 landscape composition, the flower stall at golden hour with soft romantic backlight, a bouquet of flowers wrapped in kraft paper on the counter, warm intimate mood, Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile, wearing a simple soft ivory sundress with a thin cardigan, no apron, carrying a small bouquet, intimate and carefree, plain solid fabric with no lettering, no logo, no printed text, holding out a specially saved bouquet toward the viewer, a tender emotional smile with slightly glistening eyes, natural skin texture, soft cinematic lighting, shallow depth of field, highly detailed, masterpiece, no text",
+        "width": 1280,
+        "height": 720,
+        "removeBackground": false,
+        "model": {
+          "unet": "harukiMIX_zit2606_pruned_fp8.safetensors",
+          "clip": "qwen_3_4b.safetensors",
+          "vae": "ae.safetensors",
+          "bgRemoval": "birefnet.safetensors"
+        },
+        "faceDetailer": {
+          "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
+          "settings": {
+            "detector": "bbox/face_yolov8m.pt",
+            "guideSize": 512,
+            "guideSizeFor": true,
+            "maxSize": 1024,
+            "steps": 8,
+            "cfg": 1,
+            "samplerName": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.45,
+            "feather": 5,
+            "noiseMask": true,
+            "forceInpaint": true,
+            "bboxThreshold": 0.5,
+            "bboxDilation": 10,
+            "bboxCropFactor": 3,
+            "samDetectionHint": "center-1",
+            "samDilation": 0,
+            "samThreshold": 0.93,
+            "samBboxExpansion": 0,
+            "samMaskHintThreshold": 0.7,
+            "samMaskHintUseNegative": "False",
+            "dropSize": 10,
+            "wildcard": "",
+            "cycle": 1
+          }
+        },
+        "parts": {
+          "heroineId": "h_ruo",
+          "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+          "outfit": "wearing a simple soft ivory sundress with a thin cardigan, no apron, carrying a small bouquet, intimate and carefree, plain solid fabric with no lettering, no logo, no printed text",
+          "trustStage": 5,
+          "trustRange": "81-100",
+          "scene": "the flower stall at golden hour with soft romantic backlight, a bouquet of flowers wrapped in kraft paper on the counter, warm intimate mood",
+          "motion": "holding out a specially saved bouquet toward the viewer",
+          "expression": "a tender emotional smile with slightly glistening eyes"
+        }
+      },
+      "generatedAt": "2026-12-28T16:41:28.941Z"
     }
   },
   "manifest": "image-manifest.json",
-  "updatedAt": "2026-12-28T12:20:39.946Z"
+  "updatedAt": "2026-12-28T16:47:43.503Z"
 }

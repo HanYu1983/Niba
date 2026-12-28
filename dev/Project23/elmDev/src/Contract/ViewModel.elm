@@ -540,6 +540,37 @@ conditionsForEvent state ev =
                         }
                     )
 
+        actionCountConds =
+            pre.requiredActionCounts
+                |> List.map
+                    (\r ->
+                        let
+                            locName =
+                                Maybe.withDefault r.locationId
+                                    (Maybe.map .name (Dict.get r.locationId state.locations))
+
+                            actionName =
+                                state.locations
+                                    |> Dict.get r.locationId
+                                    |> Maybe.map .availableActions
+                                    |> Maybe.withDefault []
+                                    |> List.filter (\a -> a.id == r.actionId)
+                                    |> List.head
+                                    |> Maybe.map .label
+                                    |> Maybe.withDefault r.actionId
+
+                            current =
+                                Dict.get (actionCountKey r.locationId r.actionId) state.actionCounts
+                                    |> Maybe.withDefault 0
+                        in
+                        { description =
+                            "常駐行動：" ++ locName ++ "・" ++ actionName
+                                ++ " 執行 > " ++ String.fromInt (r.minCount - 1)
+                                ++ " 次（目前 " ++ String.fromInt current ++ "）"
+                        , isMet = current >= r.minCount
+                        }
+                    )
+
         windowConds =
             case ev of
                 PassiveGameEvent p ->
@@ -556,7 +587,7 @@ conditionsForEvent state ev =
                 ActiveGameEvent _ ->
                     []
     in
-    trustCond ++ statConds ++ intelConds ++ itemConds ++ flagConds ++ eventConds ++ windowConds
+    trustCond ++ statConds ++ intelConds ++ itemConds ++ flagConds ++ eventConds ++ actionCountConds ++ windowConds
 
 
 -- IModelGetterV1 實作

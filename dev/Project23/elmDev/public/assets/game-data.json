@@ -195,6 +195,56 @@
       "negativeFlagIds": [
         "FLAG_HURT_SU"
       ]
+    },
+    {
+      "id": "h_ruo",
+      "name": "白若初",
+      "bio": "在商店街照顧一間小小花攤的女孩，總記得每個認真生活的人。",
+      "trust": 0,
+      "unlockedIntelIds": [],
+      "schedule": [
+        {
+          "isHoliday": false,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        },
+        {
+          "isHoliday": false,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Morning",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Afternoon",
+          "allowedWeathers": [],
+          "locationId": "loc_mall"
+        },
+        {
+          "isHoliday": true,
+          "slot": "Evening",
+          "allowedWeathers": [],
+          "locationId": "loc_park"
+        }
+      ],
+      "icebreakerEventId": "ev_ruo_glance",
+      "finalRelationshipEventId": "ev_ruo_final",
+      "negativeFlagIds": [
+        "FLAG_HURT_RUO"
+      ]
     }
   ],
   "intels": [
@@ -251,6 +301,24 @@
       "heroineId": "h_su",
       "category": "SecretIntel",
       "summary": "想攢錢出國學設計，一直不敢提起。"
+    },
+    {
+      "id": "intel_ruo_sched",
+      "heroineId": "h_ruo",
+      "category": "ScheduleIntel",
+      "summary": "平日白天幾乎都在商店街的花攤。"
+    },
+    {
+      "id": "intel_ruo_pref",
+      "heroineId": "h_ruo",
+      "category": "PreferenceIntel",
+      "summary": "喜歡願意為自己認真打扮、也懂得欣賞花的人。"
+    },
+    {
+      "id": "intel_ruo_secret",
+      "heroineId": "h_ruo",
+      "category": "SecretIntel",
+      "summary": "攢錢想開一間屬於自己的花藝教室，卻怕沒有人願意等她。"
     }
   ],
   "locations": [
@@ -2980,6 +3048,514 @@
         "eventIds": [
           "ev_su_icebreak"
         ]
+      }
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_ruo_glance",
+        "heroineId": "h_ruo",
+        "eventType": "Passive",
+        "title": "櫃檯後的第四眼",
+        "hintTitle": "商店街的花攤似乎留意到你了",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "entryNodeId": "rg_0",
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "rg_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "你第四度在商店街的落地鏡前理好衣領，才發現隔壁花攤的目光一直跟著你。",
+            "effects": null,
+            "nextNodeId": "rg_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "rg_1",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "剪刀輕輕剪去多餘的枝葉，花攤後的女孩忍不住彎起眼角。",
+            "effects": null,
+            "nextNodeId": "rg_2"
+          },
+          {
+            "tag": "LineNode",
+            "id": "rg_2",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "靦腆",
+            "sfx": null,
+            "text": "「你……這三天都來得這麼整整齊齊，是準備赴約嗎？」",
+            "effects": null,
+            "nextNodeId": "rg_3"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "rg_3",
+            "choices": [
+              {
+                "label": "「只是想把最好的一面，留給認真生活的自己。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 10,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_pref"
+                  ],
+                  "grantFlags": [
+                    "FLAG_RUO_MET"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rg_4"
+              },
+              {
+                "label": "「被你發現了，那今天這束花送給你。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 14,
+                  "staminaDelta": -10,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_pref"
+                  ],
+                  "grantFlags": [
+                    "FLAG_RUO_MET"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rg_4"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "rg_4",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "害羞",
+            "sfx": null,
+            "text": "「那……下次再見時，我幫你留一束最漂亮的花。」",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ]
+      },
+      "locationId": "loc_mall",
+      "timeWindow": {
+        "minDay": 1,
+        "maxDay": 18,
+        "allowedSlots": [
+          "Morning",
+          "Afternoon",
+          "Evening",
+          "Night"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [],
+        "requiredActionCounts": [
+          {
+            "locationId": "loc_mall",
+            "actionId": "act_groom",
+            "minCount": 4
+          }
+        ]
+      },
+      "revokesActiveEventIds": []
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_ruo_chat1",
+        "heroineId": "h_ruo",
+        "eventType": "Active",
+        "title": "花攤前的午後",
+        "hintTitle": "她似乎願意多聊兩句",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "entryNodeId": "rc1_0",
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "rc1_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "午後的商店街人潮稍歇，花攤前飄著淡淡的清香。",
+            "effects": null,
+            "nextNodeId": "rc1_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "rc1_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "調皮",
+            "sfx": null,
+            "text": "「又見到你了。今天想挑一束花，還是……單純來看看我？」",
+            "effects": null,
+            "nextNodeId": "rc1_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "rc1_2",
+            "choices": [
+              {
+                "label": "「聽說這家花攤平日白天都在，特地來確認一下。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 8,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_sched"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rc1_3"
+              },
+              {
+                "label": "「幫我挑一束適合送人的吧，順便聊聊你。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 6,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_sched"
+                  ],
+                  "grantFlags": [],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rc1_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "rc1_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "微笑",
+            "sfx": null,
+            "text": "「那可別說我沒提醒你，這裡的花……可是會讓人捨不得走的。」",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ]
+      },
+      "prerequisites": {
+        "minTrust": 8,
+        "requiredIntelIds": [],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_ruo_glance"
+        ],
+        "requiredActionCounts": []
+      }
+    },
+    {
+      "tag": "PassiveGameEvent",
+      "base": {
+        "id": "ev_ruo_secret",
+        "heroineId": "h_ruo",
+        "eventType": "Passive",
+        "title": "打烊後的花語",
+        "hintTitle": "黃昏的花攤・深談",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "entryNodeId": "rs_0",
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "rs_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "暮色落下，若初把最後一束康乃馨收進水桶，還捨不得關燈。",
+            "effects": null,
+            "nextNodeId": "rs_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "rs_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "認真",
+            "sfx": null,
+            "text": "「你知道我為什麼每天都把攤子整理得這麼仔細嗎？」",
+            "effects": null,
+            "nextNodeId": "rs_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "rs_2",
+            "choices": [
+              {
+                "label": "「因為你希望有人能一直記得這裡。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 18,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_secret"
+                  ],
+                  "grantFlags": [
+                    "FLAG_RUO_SECRET"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rs_3"
+              },
+              {
+                "label": "「因為你在為更小的夢想做準備，對吧？」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 14,
+                  "staminaDelta": -5,
+                  "consumeItems": [],
+                  "grantIntelIds": [
+                    "intel_ruo_secret"
+                  ],
+                  "grantFlags": [
+                    "FLAG_RUO_SECRET"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rs_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "rs_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "感動",
+            "sfx": null,
+            "text": "「……我想開一間花藝教室。但要有人願意等，我才敢說出口。」",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ]
+      },
+      "locationId": "loc_mall",
+      "timeWindow": {
+        "minDay": 4,
+        "maxDay": 18,
+        "allowedSlots": [
+          "Evening",
+          "Night"
+        ],
+        "allowedWeathers": []
+      },
+      "prerequisites": {
+        "minTrust": null,
+        "requiredIntelIds": [
+          "intel_ruo_pref"
+        ],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_ruo_glance"
+        ],
+        "requiredActionCounts": []
+      },
+      "revokesActiveEventIds": []
+    },
+    {
+      "tag": "ActiveGameEvent",
+      "base": {
+        "id": "ev_ruo_final",
+        "heroineId": "h_ruo",
+        "eventType": "Active",
+        "title": "為你留的那束花",
+        "hintTitle": "關係似乎來到臨界點",
+        "status": "Locked",
+        "hideUntilFlagMet": false,
+        "entryNodeId": "rf_0",
+        "scriptNodes": [
+          {
+            "tag": "LineNode",
+            "id": "rf_0",
+            "speaker": {
+              "tag": "Narrator"
+            },
+            "expression": null,
+            "sfx": null,
+            "text": "花攤收了攤，若初手裡卻還握著一束沒賣出去、特意留到現在的花。",
+            "effects": null,
+            "nextNodeId": "rf_1"
+          },
+          {
+            "tag": "LineNode",
+            "id": "rf_1",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "緊張",
+            "sfx": null,
+            "text": "「三週過得比花期還快。我那間花藝教室……你願意一起等它開張嗎？」",
+            "effects": null,
+            "nextNodeId": "rf_2"
+          },
+          {
+            "tag": "ChoiceNode",
+            "id": "rf_2",
+            "choices": [
+              {
+                "label": "「牽起她的手，答應一起把花攤變成教室。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 30,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_EXCLUSIVE_RUO"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rf_3"
+              },
+              {
+                "label": "「把這束花連同我的心意，一起交給你。」",
+                "condition": null,
+                "effects": {
+                  "trustDelta": 18,
+                  "staminaDelta": 0,
+                  "consumeItems": [],
+                  "grantIntelIds": [],
+                  "grantFlags": [
+                    "FLAG_EXCLUSIVE_RUO"
+                  ],
+                  "clearFlags": [],
+                  "statRewards": {
+                    "intelligence": 0,
+                    "physique": 0,
+                    "charm": 0
+                  }
+                },
+                "targetNodeId": "rf_3"
+              }
+            ]
+          },
+          {
+            "tag": "LineNode",
+            "id": "rf_3",
+            "speaker": {
+              "tag": "HeroineSpeaker",
+              "id": "h_ruo"
+            },
+            "expression": "感動",
+            "sfx": null,
+            "text": "「那就說定了。往後每一束花，我都只為你留。」",
+            "effects": null,
+            "nextNodeId": null
+          }
+        ]
+      },
+      "prerequisites": {
+        "minTrust": 45,
+        "requiredIntelIds": [
+          "intel_ruo_secret"
+        ],
+        "requiredStats": {
+          "intelligence": 0,
+          "physique": 0,
+          "charm": 0
+        },
+        "requiredItems": [],
+        "requiredFlags": [],
+        "eventIds": [
+          "ev_ruo_glance"
+        ],
+        "requiredActionCounts": []
       }
     }
   ],

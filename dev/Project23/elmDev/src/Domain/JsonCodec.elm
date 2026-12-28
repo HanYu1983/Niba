@@ -578,6 +578,23 @@ decodeTimeWindow =
         (Decode.field "allowedWeathers" (Decode.list decodeWeather))
 
 
+encodeActionCountRequirement : ActionCountRequirement -> Encode.Value
+encodeActionCountRequirement r =
+    Encode.object
+        [ ( "locationId", Encode.string r.locationId )
+        , ( "actionId", Encode.string r.actionId )
+        , ( "minCount", Encode.int r.minCount )
+        ]
+
+
+decodeActionCountRequirement : Decoder ActionCountRequirement
+decodeActionCountRequirement =
+    Decode.map3 ActionCountRequirement
+        (Decode.field "locationId" Decode.string)
+        (Decode.field "actionId" Decode.string)
+        (Decode.field "minCount" Decode.int)
+
+
 encodePrerequisites : Prerequisites -> Encode.Value
 encodePrerequisites p =
     Encode.object
@@ -587,18 +604,22 @@ encodePrerequisites p =
         , ( "requiredItems", Encode.list Encode.string p.requiredItems )
         , ( "requiredFlags", Encode.list Encode.string p.requiredFlags )
         , ( "eventIds", Encode.list Encode.string p.eventIds )
+        , ( "requiredActionCounts", Encode.list encodeActionCountRequirement p.requiredActionCounts )
         ]
 
 
 decodePrerequisites : Decoder Prerequisites
 decodePrerequisites =
-    Decode.map6 Prerequisites
+    Decode.map7 Prerequisites
         (Decode.field "minTrust" (Decode.maybe Decode.int))
         (Decode.field "requiredIntelIds" (Decode.list Decode.string))
         (Decode.field "requiredStats" decodeStats)
         (Decode.field "requiredItems" (Decode.list Decode.string))
         (Decode.field "requiredFlags" (Decode.list Decode.string))
         (Decode.field "eventIds" (Decode.list Decode.string))
+        (Decode.maybe (Decode.field "requiredActionCounts" (Decode.list decodeActionCountRequirement))
+            |> Decode.map (Maybe.withDefault [])
+        )
 
 
 encodeEventBase : EventBase -> Encode.Value

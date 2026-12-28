@@ -602,6 +602,16 @@ evaluatePrerequisites state ev =
                 )
                 pre.eventIds
 
+        actionCountsOk =
+            List.all
+                (\req ->
+                    (Dict.get (actionCountKey req.locationId req.actionId) state.actionCounts
+                        |> Maybe.withDefault 0
+                    )
+                        >= req.minCount
+                )
+                pre.requiredActionCounts
+
         windowOk =
             case ev of
                 PassiveGameEvent p ->
@@ -635,6 +645,7 @@ evaluatePrerequisites state ev =
         && itemsOk
         && flagsOk
         && eventsOk
+        && actionCountsOk
         && windowOk
 
 
@@ -751,22 +762,25 @@ executeMapAction state locationId actionId =
                                     Nothing ->
                                         action.label ++ "完成"
 
-                            ( s1, nextScreen ) =
-                                if action.costTimeSlots == 1 then
-                                    advanceTimeSlot withIntel
-
-                                else
-                                    ( withIntel, StayMap )
-
                             countKey =
                                 actionCountKey locationId actionId
 
-                            updatedCounts =
-                                Dict.insert countKey
-                                    ((Dict.get countKey s1.actionCounts |> Maybe.withDefault 0) + 1)
-                                    s1.actionCounts
+                            withCount =
+                                { withIntel
+                                | actionCounts =
+                                    Dict.insert countKey
+                                        ((Dict.get countKey withIntel.actionCounts |> Maybe.withDefault 0) + 1)
+                                        withIntel.actionCounts
+                                }
+
+                            ( s1, nextScreen ) =
+                                if action.costTimeSlots == 1 then
+                                    advanceTimeSlot withCount
+
+                                else
+                                    ( withCount, StayMap )
                         in
-                        ( { s1 | actionCounts = updatedCounts }
+                        ( s1
                         , ActionSuccess
                             { nextScreen = nextScreen
                             , toastMessage = Just toast

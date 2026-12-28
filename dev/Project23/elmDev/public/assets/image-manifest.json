@@ -31,7 +31,9 @@
     "scene": "zImageUltimateNSFW_v20.safetensors"
   },
   "faceDetailer": {
-    "enabledTypes": ["event"],
+    "enabledTypes": [
+      "event"
+    ],
     "includeIds": [],
     "excludeIds": [],
     "promptSuffix": ", sharp detailed face, crisp expressive eyes, refined facial features, clear skin texture, high resolution portrait details",
@@ -68,42 +70,177 @@
       "name": "林詩涵",
       "head": "Lin Shihan, long straight dark brown hair, gentle brown eyes, thin round glasses, fair natural skin",
       "outfits": [
-        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance" },
-        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance" },
-        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look" },
-        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease" },
-        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look" }
+        {
+          "stage": 1,
+          "range": "0-20",
+          "label": "陌生・正式",
+          "prompt": "wearing a neat dark navy school blazer over a crisply buttoned white collared shirt and a pleated charcoal skirt, loafers, formal conservative tidy appearance"
+        },
+        {
+          "stage": 2,
+          "range": "21-40",
+          "label": "禮貌・端莊",
+          "prompt": "wearing a soft cream knit cardigan over a white blouse and a dark pleated skirt, neatly buttoned, polite modest appearance"
+        },
+        {
+          "stage": 3,
+          "range": "41-60",
+          "label": "熟悉・柔和",
+          "prompt": "wearing a relaxed beige knit cardigan over a light blouse and a dark skirt with a small ribbon pin, collar slightly loosened, softer warmer look"
+        },
+        {
+          "stage": 4,
+          "range": "61-80",
+          "label": "親近・放鬆",
+          "prompt": "wearing a cozy oversized cream knit sweater over a soft camisole and a casual midi skirt, sleeves pushed up, comfortable and at ease"
+        },
+        {
+          "stage": 5,
+          "range": "81-100",
+          "label": "親密・隨性",
+          "prompt": "wearing an oversized soft pastel cardigan slipping casually off one shoulder over a simple cotton tee and cozy lounge skirt, hair loosely tied, barefoot, intimate unguarded at-home look"
+        }
       ],
-      "avatar": { "path": "characters/h_lin/avatar.png" },
-      "stand": { "path": "characters/h_lin/stand_1.png", "pattern": "characters/h_lin/stand_{stage}.png" }
+      "avatar": {
+        "path": "characters/h_lin/avatar.png"
+      },
+      "stand": {
+        "path": "characters/h_lin/stand_1.png",
+        "pattern": "characters/h_lin/stand_{stage}.png"
+      }
     },
     {
       "id": "h_yuxi",
       "name": "江宥希",
       "head": "Jiang Yuxi, cheerful athletic track-and-field senior, high ponytail of bright chestnut hair, energetic hazel eyes, healthy sun-kissed skin",
       "outfits": [
-        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance" },
-        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance" },
-        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a blue track jacket left open over a casual tank top and athletic shorts with a sweatband, relaxed energetic look" },
-        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing a loose oversized hoodie and joggers after practice, ponytail slightly messy, sports towel around the neck, comfortable easygoing look" },
-        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing a plain solid navy blue oversized blank t-shirt with no lettering, no logo, no printed text and comfy grey shorts, hair down in a loose ponytail, barefoot, playful carefree unguarded intimate look" }
+        {
+          "stage": 1,
+          "range": "0-20",
+          "label": "陌生・正式",
+          "prompt": "wearing a neatly zipped-up dark blue school sports uniform jacket with white stripes and matching athletic pants, formal tidy team uniform, composed appearance"
+        },
+        {
+          "stage": 2,
+          "range": "21-40",
+          "label": "禮貌・端莊",
+          "prompt": "wearing a sporty blue track jacket with white stripes over a white tee, modest athletic shorts and running shoes, bright polite appearance"
+        },
+        {
+          "stage": 3,
+          "range": "41-60",
+          "label": "熟悉・柔和",
+          "prompt": "wearing a blue track jacket left open over a casual tank top and athletic shorts with a sweatband, relaxed energetic look"
+        },
+        {
+          "stage": 4,
+          "range": "61-80",
+          "label": "親近・放鬆",
+          "prompt": "wearing a loose oversized hoodie and joggers after practice, ponytail slightly messy, sports towel around the neck, comfortable easygoing look"
+        },
+        {
+          "stage": 5,
+          "range": "81-100",
+          "label": "親密・隨性",
+          "prompt": "wearing a plain solid navy blue oversized blank t-shirt with no lettering, no logo, no printed text and comfy grey shorts, hair down in a loose ponytail, barefoot, playful carefree unguarded intimate look"
+        }
       ],
-      "avatar": { "path": "characters/h_yuxi/avatar.png" },
-      "stand": { "path": "characters/h_yuxi/stand_1.png", "pattern": "characters/h_yuxi/stand_{stage}.png" }
+      "avatar": {
+        "path": "characters/h_yuxi/avatar.png"
+      },
+      "stand": {
+        "path": "characters/h_yuxi/stand_1.png",
+        "pattern": "characters/h_yuxi/stand_{stage}.png"
+      }
     },
     {
       "id": "h_su",
       "name": "蘇語桐",
       "head": "Su Yutong, fashionable design student working at a corner cafe, shoulder-length wavy auburn hair, warm amber eyes, fair natural skin",
       "outfits": [
-        { "stage": 1, "range": "0-20", "label": "陌生・正式", "prompt": "wearing a crisp professional cafe uniform, neatly tied beige apron over a pressed striped blouse and dark tailored slacks, polished courteous staff appearance" },
-        { "stage": 2, "range": "21-40", "label": "禮貌・端莊", "prompt": "wearing a tidy beige apron over a striped blouse and dark slacks with a small name tag, warm welcoming neat appearance" },
-        { "stage": 3, "range": "41-60", "label": "熟悉・柔和", "prompt": "wearing a beige apron loosely tied over a soft knit top and casual trousers with a delicate pendant necklace, relaxed designer flair" },
-        { "stage": 4, "range": "61-80", "label": "親近・放鬆", "prompt": "wearing an oversized striped shirt with rolled sleeves, loosely tied apron and comfy linen pants, warm and at ease" },
-        { "stage": 5, "range": "81-100", "label": "親密・隨性", "prompt": "wearing a soft oversized cream knit cardigan over a simple white tee and casual lounge pants, no apron, hair loosely down, unguarded tender after-hours look" }
+        {
+          "stage": 1,
+          "range": "0-20",
+          "label": "陌生・正式",
+          "prompt": "wearing a crisp professional cafe uniform, neatly tied beige apron over a pressed striped blouse and dark tailored slacks, polished courteous staff appearance"
+        },
+        {
+          "stage": 2,
+          "range": "21-40",
+          "label": "禮貌・端莊",
+          "prompt": "wearing a tidy beige apron over a striped blouse and dark slacks with a small name tag, warm welcoming neat appearance"
+        },
+        {
+          "stage": 3,
+          "range": "41-60",
+          "label": "熟悉・柔和",
+          "prompt": "wearing a beige apron loosely tied over a soft knit top and casual trousers with a delicate pendant necklace, relaxed designer flair"
+        },
+        {
+          "stage": 4,
+          "range": "61-80",
+          "label": "親近・放鬆",
+          "prompt": "wearing an oversized striped shirt with rolled sleeves, loosely tied apron and comfy linen pants, warm and at ease"
+        },
+        {
+          "stage": 5,
+          "range": "81-100",
+          "label": "親密・隨性",
+          "prompt": "wearing a soft oversized cream knit cardigan over a simple white tee and casual lounge pants, no apron, hair loosely down, unguarded tender after-hours look"
+        }
       ],
-      "avatar": { "path": "characters/h_su/avatar.png" },
-      "stand": { "path": "characters/h_su/stand_1.png", "pattern": "characters/h_su/stand_{stage}.png" }
+      "avatar": {
+        "path": "characters/h_su/avatar.png"
+      },
+      "stand": {
+        "path": "characters/h_su/stand_1.png",
+        "pattern": "characters/h_su/stand_{stage}.png"
+      }
+    },
+    {
+      "id": "h_ruo",
+      "name": "白若初",
+      "head": "Bai Ruochu, cheerful young college woman florist, shoulder-length warm chestnut hair tied in a loose half-up style, bright hazel eyes, soft oval face, fair natural skin, a tiny smile",
+      "outfits": [
+        {
+          "stage": 1,
+          "range": "0-20",
+          "label": "陌生・正式",
+          "prompt": "wearing a neat cream blouse and a modest beige linen apron over a tailored long skirt, tidy and polite florist uniform"
+        },
+        {
+          "stage": 2,
+          "range": "21-40",
+          "label": "初識・親切",
+          "prompt": "wearing a soft pastel cardigan over a white cotton dress with a light floral-print scarf, warm approachable look"
+        },
+        {
+          "stage": 3,
+          "range": "41-60",
+          "label": "熟悉・放鬆",
+          "prompt": "wearing a light sage-green blouse with rolled sleeves and a denim skirt, a small flower pinned at the collar, relaxed smile"
+        },
+        {
+          "stage": 4,
+          "range": "61-80",
+          "label": "親近・自然",
+          "prompt": "wearing a cozy oversized knit sweater and a flowing midi skirt, hair down in loose waves, gentle affectionate demeanor"
+        },
+        {
+          "stage": 5,
+          "range": "81-100",
+          "label": "親密・隨性",
+          "prompt": "wearing a simple soft ivory sundress with a thin cardigan, no apron, carrying a small bouquet, intimate and carefree, plain solid fabric with no lettering, no logo, no printed text"
+        }
+      ],
+      "avatar": {
+        "path": "characters/h_ruo/avatar.png"
+      },
+      "stand": {
+        "path": "characters/h_ruo/stand_1.png",
+        "pattern": "characters/h_ruo/stand_{stage}.png"
+      },
+      "standFrameOverride": "full body standing pose facing viewer, entire figure visible from head to shoes, both feet and legs fully in frame, wide vertical full-length shot, standing far back from camera, no cropping of lower body"
     }
   ],
   "scenes": [
@@ -378,6 +515,46 @@
       "scene": "a cozy corner cafe just before closing with soft background music and the window table reserved for two, warm glowing lamps and street lights outside, intimate romantic climactic atmosphere",
       "motion": "writing a note on the back of a menu",
       "expression": "a tender gentle smile"
+    },
+    {
+      "id": "ev_ruo_glance",
+      "name": "櫃檯後的第四眼",
+      "heroineId": "h_ruo",
+      "trustStage": 1,
+      "path": "events/ev_ruo_glance.png",
+      "scene": "a charming small flower stall on a sunny shopping street with buckets of fresh flowers and a full-length mirror nearby, warm afternoon light, inviting everyday atmosphere",
+      "motion": "leaning gently over the flower counter holding a pair of pruning shears",
+      "expression": "a shy curious smile"
+    },
+    {
+      "id": "ev_ruo_chat1",
+      "name": "花攤前的午後",
+      "heroineId": "h_ruo",
+      "trustStage": 2,
+      "path": "events/ev_ruo_chat1.png",
+      "scene": "the same cozy flower stall in a quiet afternoon shopping street, soft sunlight filtering through a striped awning, bundles of roses and lilies",
+      "motion": "arranging a bouquet while chatting across the counter",
+      "expression": "a playful warm smile"
+    },
+    {
+      "id": "ev_ruo_secret",
+      "name": "打烊後的花語",
+      "heroineId": "h_ruo",
+      "trustStage": 3,
+      "path": "events/ev_ruo_secret.png",
+      "scene": "the flower stall at dusk after closing, a single warm lamp glowing over the counter, last flowers in a water bucket, quiet golden twilight",
+      "motion": "standing beside the counter putting the last carnation into a bucket",
+      "expression": "a sincere thoughtful look"
+    },
+    {
+      "id": "ev_ruo_final",
+      "name": "為你留的那束花",
+      "heroineId": "h_ruo",
+      "trustStage": 5,
+      "path": "events/ev_ruo_final.png",
+      "scene": "the flower stall at golden hour with soft romantic backlight, a bouquet of flowers wrapped in kraft paper on the counter, warm intimate mood",
+      "motion": "holding out a specially saved bouquet toward the viewer",
+      "expression": "a tender emotional smile with slightly glistening eyes"
     }
   ]
 }

@@ -365,10 +365,10 @@ function collectTasks(manifest) {
         label: `${h.name}/立繪/階段${stage} ${outfit.label ?? ""}`.trim(),
         type: "character",
         path,
-        prompt: joinParts([style.photoPrefix, h.head, outfit.prompt, style.standFrame, style.portraitSuffix]),
+        prompt: joinParts([style.photoPrefix, h.head, outfit.prompt, h.standFrameOverride ?? style.standFrame, style.portraitSuffix]),
         size: SIZE.stand,
         stage,
-        parts: { head: h.head, outfit: outfit.prompt, trustStage: stage, trustRange: outfit.range }
+        parts: { head: h.head, outfit: outfit.prompt, trustStage: stage, trustRange: outfit.range, standFrame: h.standFrameOverride ?? style.standFrame }
       });
     }
   }

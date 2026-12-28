@@ -25,6 +25,7 @@ module Domain.Types exposing
     , EventType(..)
     , TimeWindow
     , Prerequisites
+    , ActionCountRequirement
     , EventBase
     , PassiveEvent
     , ActiveEvent
@@ -257,6 +258,15 @@ type alias TimeWindow =
     }
 
 
+{-| 常駐行動執行次數的前置條件：指定地點的行動至少執行 minCount 次。
+-}
+type alias ActionCountRequirement =
+    { locationId : LocationId
+    , actionId : ActionId
+    , minCount : Int
+    }
+
+
 type alias Prerequisites =
     { minTrust : Maybe Int
     , requiredIntelIds : List IntelId
@@ -264,6 +274,7 @@ type alias Prerequisites =
     , requiredItems : List ItemId
     , requiredFlags : List FlagId
     , eventIds : List EventId
+    , requiredActionCounts : List ActionCountRequirement
     }
 
 
@@ -275,6 +286,7 @@ emptyPrerequisites =
     , requiredItems = []
     , requiredFlags = []
     , eventIds = []
+    , requiredActionCounts = []
     }
 
 
