@@ -490,11 +490,26 @@ desiredBgm model =
                             "bgm_campus"
 
 
-{-| 時段key：天數 + 時段，用來偵測「每推進一個時段」。
+{-| 自動記憶：只要遊戲狀態有任何副作用變動（推進時段、買道具、使用補給、
+    切換傾心、進入地點、執行行動、事件開始／結算／放棄、重新開始等），
+    就寫回玩家開始遊戲時選擇的記憶槽位。純 UI 操作（切分頁、Toast、靜音等）
+    不更動 state，因此不會觸發記憶。
 -}
-clockKey : Domain.Types.GameState -> String
-clockKey state =
-    String.fromInt state.clock.day ++ "|" ++ Engine.slotLabel state.clock.slot
+autoSaveCmd : Model -> Model -> Cmd Msg
+autoSaveCmd before after =
+    if
+        before.screen == GameScreen
+            && before.state /= after.state
+    then
+        case after.activeSlot of
+            Just slot ->
+                saveSlot (Save.encodePayload slot after.state)
+
+            Nothing ->
+                Cmd.none
+
+    else
+        Cmd.none
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -512,23 +527,10 @@ update msg model =
 
             else
                 setBgm desired
-
-        autoSaveCmd =
-            if
-                model.screen == GameScreen
-                    && clockKey model.state /= clockKey nextModel.state
-            then
-                case nextModel.activeSlot of
-                    Just slot ->
-                        saveSlot (Save.encodePayload slot nextModel.state)
-
-                    Nothing ->
-                        Cmd.none
-
-            else
-                Cmd.none
     in
-    ( { nextModel | currentBgm = desired }, Cmd.batch [ cmd, bgmCmd, autoSaveCmd ] )
+    ( { nextModel | currentBgm = desired }
+    , Cmd.batch [ cmd, bgmCmd, autoSaveCmd model nextModel ]
+    )
 
 
 updateCore : Msg -> Model -> ( Model, Cmd Msg )
@@ -1152,7 +1154,7 @@ viewTitle model =
 
                         Nothing ->
                             text ""
-                    , div [ class "title-footer" ] [ text "每推進一個時段，會自動記憶至目前使用的記憶槽位" ]
+                    , div [ class "title-footer" ] [ text "遊戲進度有任何變動時，會自動記憶至目前使用的記憶槽位" ]
                     ]
                 ]
             ]
@@ -1338,7 +1340,7 @@ viewNav activeSlot model =
         , div [ class "nav-spacer" ] []
         , case activeSlot of
             Just slot ->
-                div [ class "nav-save-badge", title "每次推進一個時段會自動記憶至此槽位" ]
+                div [ class "nav-save-badge", title "遊戲狀態有任何變動時會自動記憶至此槽位" ]
                     [ text ("自動記憶・槽 " ++ String.fromInt slot) ]
 
             Nothing ->

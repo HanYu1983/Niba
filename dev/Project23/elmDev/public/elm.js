@@ -6868,39 +6868,6 @@ var $author$project$Main$subscriptions = function (model) {
 	}
 };
 var $author$project$Main$GameScreen = 1;
-var $author$project$Domain$Engine$slotLabel = function (slot) {
-	switch (slot) {
-		case 0:
-			return '早晨';
-		case 1:
-			return '午後';
-		case 2:
-			return '傍晚';
-		default:
-			return '夜晚';
-	}
-};
-var $author$project$Main$clockKey = function (state) {
-	return $elm$core$String$fromInt(state.ao.ar) + ('|' + $author$project$Domain$Engine$slotLabel(state.ao.aC));
-};
-var $author$project$Main$desiredBgm = function (model) {
-	var _v0 = model.S;
-	if (!_v0) {
-		return 'bgm_romance';
-	} else {
-		var _v1 = model.e;
-		if (_v1.$ === 4) {
-			return 'bgm_ending';
-		} else {
-			var _v2 = model.g;
-			if (!_v2.$) {
-				return 'bgm_romance';
-			} else {
-				return 'bgm_campus';
-			}
-		}
-	}
-};
 var $elm$json$Json$Encode$dict = F3(
 	function (toKey, toValue, dictionary) {
 		return _Json_wrap(
@@ -7717,6 +7684,39 @@ var $author$project$Domain$Save$encodePayload = F2(
 	});
 var $elm$core$Basics$neq = _Utils_notEqual;
 var $author$project$Main$saveSlot = _Platform_outgoingPort('saveSlot', $elm$core$Basics$identity);
+var $author$project$Main$autoSaveCmd = F2(
+	function (before, after) {
+		if ((before.S === 1) && (!_Utils_eq(before.bA, after.bA))) {
+			var _v0 = after.ad;
+			if (!_v0.$) {
+				var slot = _v0.a;
+				return $author$project$Main$saveSlot(
+					A2($author$project$Domain$Save$encodePayload, slot, after.bA));
+			} else {
+				return $elm$core$Platform$Cmd$none;
+			}
+		} else {
+			return $elm$core$Platform$Cmd$none;
+		}
+	});
+var $author$project$Main$desiredBgm = function (model) {
+	var _v0 = model.S;
+	if (!_v0) {
+		return 'bgm_romance';
+	} else {
+		var _v1 = model.e;
+		if (_v1.$ === 4) {
+			return 'bgm_ending';
+		} else {
+			var _v2 = model.g;
+			if (!_v2.$) {
+				return 'bgm_romance';
+			} else {
+				return 'bgm_campus';
+			}
+		}
+	}
+};
 var $author$project$Main$LocationMode = function (a) {
 	return {$: 1, a: a};
 };
@@ -12018,22 +12018,6 @@ var $author$project$Main$update = F2(
 		var _v0 = A2($author$project$Main$updateCore, msg, model);
 		var nextModel = _v0.a;
 		var cmd = _v0.b;
-		var autoSaveCmd = function () {
-			if ((model.S === 1) && (!_Utils_eq(
-				$author$project$Main$clockKey(model.bA),
-				$author$project$Main$clockKey(nextModel.bA)))) {
-				var _v1 = nextModel.ad;
-				if (!_v1.$) {
-					var slot = _v1.a;
-					return $author$project$Main$saveSlot(
-						A2($author$project$Domain$Save$encodePayload, slot, nextModel.bA));
-				} else {
-					return $elm$core$Platform$Cmd$none;
-				}
-			} else {
-				return $elm$core$Platform$Cmd$none;
-			}
-		}();
 		var desired = $author$project$Main$desiredBgm(nextModel);
 		var bgmCmd = _Utils_eq(desired, model.ap) ? $elm$core$Platform$Cmd$none : $author$project$Main$setBgm(desired);
 		return _Utils_Tuple2(
@@ -12042,7 +12026,11 @@ var $author$project$Main$update = F2(
 				{ap: desired}),
 			$elm$core$Platform$Cmd$batch(
 				_List_fromArray(
-					[cmd, bgmCmd, autoSaveCmd])));
+					[
+						cmd,
+						bgmCmd,
+						A2($author$project$Main$autoSaveCmd, model, nextModel)
+					])));
 	});
 var $elm$html$Html$Attributes$stringProperty = F2(
 	function (key, string) {
@@ -12231,6 +12219,18 @@ var $author$project$Contract$ViewModel$getEndingResult = function (state) {
 			}
 		},
 		state.c6);
+};
+var $author$project$Domain$Engine$slotLabel = function (slot) {
+	switch (slot) {
+		case 0:
+			return '早晨';
+		case 1:
+			return '午後';
+		case 2:
+			return '傍晚';
+		default:
+			return '夜晚';
+	}
 };
 var $author$project$Domain$Engine$weatherLabel = function (weather) {
 	switch (weather) {
@@ -15609,7 +15609,7 @@ var $author$project$Main$viewNav = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$Attributes$class('nav-save-badge'),
-									$elm$html$Html$Attributes$title('每次推進一個時段會自動記憶至此槽位')
+									$elm$html$Html$Attributes$title('遊戲狀態有任何變動時會自動記憶至此槽位')
 								]),
 							_List_fromArray(
 								[
@@ -17070,7 +17070,7 @@ var $author$project$Main$viewTitle = function (model) {
 											]),
 										_List_fromArray(
 											[
-												$elm$html$Html$text('每推進一個時段，會自動記憶至目前使用的記憶槽位')
+												$elm$html$Html$text('遊戲進度有任何變動時，會自動記憶至目前使用的記憶槽位')
 											]))
 									]))
 							]))
