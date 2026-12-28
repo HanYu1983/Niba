@@ -70,21 +70,14 @@ scriptFromEvent images state ev =
         heroine =
             Dict.get base.heroineId state.heroines
 
-        hasEventImage =
-            ImageManifest.eventUrl images base.id /= Nothing
-
-        -- 事件圖本身已含當事女主與情境，避免與前景立繪重疊成兩個女主；
-        -- 沒有事件圖時才回退到「場景背景 + 去背立繪」的組合。
+        -- 一律提供當事女主立繪；是否顯示前景立繪由播放器 UI 的開關決定（預設關閉，
+        -- 事件圖已含女主時不會重疊，需要時可手動開啟）。
         cast =
-            if hasEventImage then
-                []
-
-            else
-                [ { id = base.heroineId
-                  , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
-                  , standUrl = ImageManifest.standUrl images base.heroineId
-                  }
-                ]
+            [ { id = base.heroineId
+              , name = Maybe.withDefault base.heroineId (Maybe.map .name heroine)
+              , standUrl = ImageManifest.standUrl images base.heroineId
+              }
+            ]
 
         beats =
             List.map (toBeat state base.heroineId) base.scriptNodes

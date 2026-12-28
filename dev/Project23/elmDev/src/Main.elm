@@ -2722,6 +2722,15 @@ body {
   padding: 0.857em 1.286em;
 }
 .stage-title { color: #fff; font-weight: 700; font-size: 0.929em; letter-spacing: 1px; text-shadow: 0 1px 0.429em rgba(0, 0, 0, 0.55); }
+.stage-topbar-actions { display: flex; align-items: center; gap: 0.571em; flex: none; }
+.stage-toggle {
+  background: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.stage-toggle:hover { background: rgba(255, 255, 255, 0.28); color: #fff; }
+.stage-toggle.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .stage-close {
   background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 0.571em; padding: 0.357em 0.857em; font: inherit; font-size: 0.857em; cursor: pointer;

@@ -31,7 +31,7 @@ module Stage.Player exposing
 
 import Dict exposing (Dict)
 import Html exposing (Html, button, div, img, p, span, text)
-import Html.Attributes exposing (alt, class, classList, disabled, src, style)
+import Html.Attributes exposing (alt, class, classList, disabled, src, style, title)
 import Html.Events exposing (onClick)
 import Html.Keyed as Keyed
 import Stage.Script as StageScript exposing (Beat(..), Flow(..))
@@ -60,6 +60,7 @@ type Phase
 
 
 {-| 一次播放的全部進度（由呼叫端保存，播放器本身無狀態）。
+    showStand 控制是否顯示前景去背立繪，預設關閉（事件圖已含當事女主時避免重疊）。
 -}
 type alias Playback =
     { cursor : Int
@@ -69,6 +70,7 @@ type alias Playback =
     , vars : Dict String Int
     , phase : Phase
     , fastForward : Bool
+    , showStand : Bool
     }
 
 
@@ -87,6 +89,7 @@ type Msg
     | KeyUp Key
     | ClickAdvance
     | ClickOption Int
+    | ToggleStand
     | Abort
 
 
@@ -151,6 +154,7 @@ init script =
             , vars = script.initialVars
             , phase = Playing
             , fastForward = False
+            , showStand = False
             }
     in
     if List.isEmpty script.beats then
@@ -166,6 +170,16 @@ init script =
 
 update : Msg -> Script -> Playback -> ( Playback, List Outcome )
 update msg script playback =
+    case msg of
+        ToggleStand ->
+            ( { playback | showStand = not playback.showStand }, [] )
+
+        _ ->
+            updatePlaying msg script playback
+
+
+updatePlaying : Msg -> Script -> Playback -> ( Playback, List Outcome )
+updatePlaying msg script playback =
     case playback.phase of
         Finished _ ->
             ( playback, [] )
@@ -259,6 +273,9 @@ update msg script playback =
                             ( playback, [] )
 
                 Abort ->
+                    ( playback, [] )
+
+                ToggleStand ->
                     ( playback, [] )
 
 
@@ -504,19 +521,32 @@ view config script playback =
         [ div (class "stage-scene" :: backdropStyle script) []
         , div [ class "stage-topbar" ]
             [ span [ class "stage-title" ] [ text ("▶ " ++ script.title) ]
-            , case config.closeLabel of
-                Just label ->
-                    button [ class "stage-close", onClick Abort ] [ text label ]
+            , div [ class "stage-topbar-actions" ]
+                [ button
+                    [ class "stage-toggle"
+                    , classList [ ( "on", playback.showStand ) ]
+                    , onClick ToggleStand
+                    , title "切換前景立繪顯示"
+                    ]
+                    [ text (if playback.showStand then "立繪：開" else "立繪：關") ]
+                , case config.closeLabel of
+                    Just label ->
+                        button [ class "stage-close", onClick Abort ] [ text label ]
+
+                    Nothing ->
+                        text ""
+                ]
+            ]
+        , if playback.showStand then
+            case actor of
+                Just member ->
+                    viewActor member beat
 
                 Nothing ->
                     text ""
-            ]
-        , case actor of
-            Just member ->
-                viewActor member beat
 
-            Nothing ->
-                text ""
+          else
+            text ""
         , case playback.phase of
             Finished _ ->
                 div [ class "stage-dialogue" ]
