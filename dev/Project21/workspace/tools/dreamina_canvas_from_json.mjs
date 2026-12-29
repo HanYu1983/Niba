@@ -9,7 +9,12 @@
  *   1. every reference image / audio -> uploaded resource -> image node / audio node
  *   2. every character reference      -> element node (main = its image node, voice = its paired audio node)
  *   3. every shot                     -> video node (mode m2v) wired to those elements
- *
+ *   4. one timeline at the bottom      -> every shot video node as a visual clip, in story order
+ *      NOTE: Dreamina refuses to build a timeline while a source node has no bound media
+ *      (error 20049 source_node_has_no_output). Un-run shot nodes therefore leave the
+ *      timeline "pending": the script records it, keeps going, and builds/updates it on a
+ *      later re-run once the shot nodes have outputs. `--no-timeline` skips it entirely.
+
  * Prompt mapping for a shot (original MiniMax-style tags -> canvas chips):
  *   <Picture N>  -> {{node:element}}  (character image; the element's main)
  *   <Audio N>    -> {{node:element}}  (the element that owns this audio as its voice)
@@ -29,12 +34,14 @@
  *   --output <dir>           default <json dir>/output/<json base>
  *   --project-id <uuid>      write into an existing canvas (default: reuse state, else create)
  *   --canvas-name <name>     canvas name when creating (default: metadata.name or json base)
- *   --model <id>             video model (default seedance_2.5)
+ *   --model <id>             video model (default dreamina_happywan)
  *   --mode <m2v|t2v|...>     video mode (default m2v)
- *   --ratio <16:9|9:16|...>  default 9:16
- *   --resolution <720p|...>  default 720p
+ *   --ratio <16:9|9:16|...>  default 16:9
+ *   --resolution <480p|...>  default 480p
  *   --pairs a=b,c=d          character->audio pairing override (default: auto by id suffix)
  *   --shots id1,id2          only build these shots (refs/elements are still built)
+ *   --no-timeline            do not create/update the timeline node
+ *   --timeline-title <name>  timeline node title (default "<metadata name or json base> timeline")
  *   --dry-run                plan only; no canvas, no uploads, no writes to the service
  *   --no-verify              skip the `node show` check of cached node ids
  */
@@ -58,26 +65,52 @@ function cli(args) {
   });
   if (res.error) throw new Error(`cannot run ${CLI}: ${res.error.message}`);
   const stdout = (res.stdout ?? "").trim();
+  const stderr = (res.stderr ?? "").trim();
   let body = null;
-  try {
-    body = JSON.parse(stdout);
-  } catch {
-    const i = stdout.indexOf("{");
-    const j = stdout.lastIndexOf("}");
-    if (i >= 0 && j > i) {
-      try {
-        body = JSON.parse(stdout.slice(i, j + 1));
-      } catch {
-        /* keep null */
+  for (const text of [stdout, stderr]) {
+    if (body || !text) continue;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      const i = text.indexOf("{");
+      const j = text.lastIndexOf("}");
+      if (i >= 0 && j > i) {
+        try {
+          body = JSON.parse(text.slice(i, j + 1));
+        } catch {
+          /* keep null */
+        }
       }
     }
   }
   if (res.status !== 0 || !body || body.ok === false) {
-    const msg = body?.error?.message ?? (stdout || res.stderr || `exit ${res.status}`);
+    const msg = body?.error?.message ?? (stderr || stdout || `exit ${res.status}`);
     const diag = body?.error?.diagnostics ? ` ${JSON.stringify(body.error.diagnostics)}` : "";
-    throw new Error(`dreamina-canvas ${args.slice(0, 2).join(" ")} failed: ${msg}${diag}`);
+    const err = new Error(`dreamina-canvas ${args.slice(0, 2).join(" ")} failed: ${msg}${diag}`);
+    err.code = body?.error?.code;
+    err.reason = body?.error?.reason;
+    err.diagnostics = body?.error?.diagnostics;
+    throw err;
   }
   return body.data;
+}
+
+/** Timeline creation fails while any source node has no rendered media yet. */
+function isMediaNotReady(e) {
+  return e?.code === 20049 || e?.reason === "source_node_has_no_output" || /timeline source media is not ready|has no bound media/i.test(String(e?.message ?? ""));
+}
+
+/** Put the timeline under everything that already exists on the canvas. */
+function timelinePosition(state) {
+  let bottom = 0;
+  for (const group of [state.refs, state.elements, state.shots]) {
+    for (const v of Object.values(group ?? {})) {
+      if (v.layout && Number.isFinite(v.layout.y) && Number.isFinite(v.layout.height)) {
+        bottom = Math.max(bottom, v.layout.y + v.layout.height);
+      }
+    }
+  }
+  return { x: 0, y: Math.round(bottom + 200) };
 }
 
 // ---------------------------------------------------------------- story helpers
@@ -319,10 +352,10 @@ function main() {
 
   const dryRun = boolArg(args, "dry-run", false);
   const verify = boolArg(args, "verify", true);
-  const modelWanted = String(args.model ?? "seedance_2.5");
+  const modelWanted = String(args.model ?? "dreamina_happywan");
   const mode = String(args.mode ?? "m2v");
-  const ratioWanted = String(args.ratio ?? "9:16");
-  const resolutionWanted = String(args.resolution ?? "720p");
+  const ratioWanted = String(args.ratio ?? "16:9");
+  const resolutionWanted = String(args.resolution ?? "480p");
   const onlyShots = listArg(args, "shots");
 
   const state = dryRun
@@ -404,6 +437,7 @@ function main() {
       for (const r of Object.values(state.refs)) ids.add(r.nodeId);
       for (const e of Object.values(state.elements)) ids.add(e.nodeId);
       for (const s of Object.values(state.shots)) ids.add(s.nodeId);
+      if (state.timeline?.nodeId) ids.add(state.timeline.nodeId);
       ids.delete(undefined);
       if (ids.size) {
         // node show accepts at most 20 ids per call
@@ -424,6 +458,7 @@ function main() {
           for (const [k, v] of Object.entries(state.shots)) {
             if (gone.has(v.nodeId) || (v.refs ?? []).some((r) => gone.has(r.nodeId))) delete state.shots[k];
           }
+          if (state.timeline?.nodeId && gone.has(state.timeline.nodeId)) delete state.timeline;
           console.log(`[info] ${gone.size} cached node(s) disappeared from canvas; they will be recreated`);
           writeJson(stateFile, state);
         }
@@ -682,6 +717,52 @@ function main() {
     });
   }
 
+  // ---- 4) timeline: every shot video node as a visual clip, in story order
+  const wantTimeline = boolArg(args, "timeline", true);
+  const timelineTitle = String(args["timeline-title"] ?? `${metadata.name ?? base} timeline`);
+  let timelinePlan = null;
+  if (wantTimeline) {
+    const ordered = dryRun
+      ? shotPlan.map((s) => ({ id: s.id, nodeId: s.nodeId }))
+      : story.shots.filter((s) => state.shots[s.id]?.nodeId).map((s) => ({ id: s.id, nodeId: state.shots[s.id].nodeId }));
+    const clipShotIds = ordered.map((o) => o.id);
+    const clipNodeIds = ordered.map((o) => o.nodeId);
+
+    if (clipNodeIds.length) {
+      if (dryRun) {
+        timelinePlan = { nodeId: state.timeline?.nodeId ?? "(create)", title: timelineTitle, status: "planned", clipShotIds, clipNodeIds, warnings: [] };
+      } else {
+        let entry = state.timeline ?? null;
+        const same = entry && entry.title === timelineTitle && JSON.stringify(entry.clipNodeIds) === JSON.stringify(clipNodeIds);
+        const retry = entry && entry.status === "pending";
+        if (entry && same && !retry) {
+          timelinePlan = { ...entry, clipShotIds };
+        } else {
+          const clipArgs = clipNodeIds.flatMap((id) => ["--clip", id]);
+          const existed = Boolean(entry?.nodeId);
+          try {
+            let data;
+            if (existed) {
+              data = cli(["node", "edit", "timeline", "--project-id", state.projectId, "--node-id", entry.nodeId, "--title", timelineTitle, ...clipArgs]);
+            } else {
+              const pos = timelinePosition(state);
+              data = cli(["node", "create", "timeline", "--project-id", state.projectId, "--title", timelineTitle, ...clipArgs, "--x", String(pos.x), "--y", String(pos.y)]);
+            }
+            entry = { nodeId: data.node.nodeId, title: timelineTitle, status: "success", clipShotIds, clipNodeIds, layout: data.node.layout ?? entry?.layout ?? null, warnings: [] };
+            console.log(`${existed ? "updated" : "created"} timeline ${timelineTitle}: ${entry.nodeId} (${clipNodeIds.length} clips)`);
+          } catch (e) {
+            if (!isMediaNotReady(e)) throw e;
+            entry = { nodeId: entry?.nodeId ?? null, title: timelineTitle, status: "pending", clipShotIds, clipNodeIds, layout: entry?.layout ?? null, warnings: [`timeline not built yet: ${e.message}`] };
+            console.log(`[warn] timeline pending — ${e.message} (render the shot nodes first, then re-run this script)`);
+          }
+          state.timeline = entry;
+          writeJson(stateFile, state);
+          timelinePlan = { ...entry };
+        }
+      }
+    }
+  }
+
   // ---- report
   const report = {
     generatedAt: new Date().toISOString(),
@@ -704,7 +785,8 @@ function main() {
     },
     refs: refPlan,
     elements: elementPlan,
-    shots: Object.fromEntries(shotPlan.map((s) => [s.id, s]))
+    shots: Object.fromEntries(shotPlan.map((s) => [s.id, s])),
+    timeline: timelinePlan
   };
 
   if (!dryRun) {
@@ -726,6 +808,11 @@ function main() {
     const refs = s.refs.map((r) => `${r.sourceId}->${r.nodeId}`).join(", ");
     lines.push(`  - ${s.id}: ${s.duration}s, refs: ${refs}${clamp}`);
     for (const w of s.warnings) lines.push(`      ! ${w}`);
+  }
+  if (timelinePlan) {
+    const t = timelinePlan;
+    lines.push(`timeline: ${t.title} — ${t.nodeId ?? "(pending)"} [${t.status}] ${t.clipNodeIds?.length ?? 0} clip(s): ${(t.clipShotIds ?? []).join(" -> ")}`);
+    for (const w of t.warnings ?? []) lines.push(`      ! ${w}`);
   }
   if (!dryRun) lines.push(`report: ${reportFile}`);
   lines.push("");
