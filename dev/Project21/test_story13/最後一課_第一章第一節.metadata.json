@@ -1,0 +1,33 @@
+{
+  "projectKey": "test_story13/最後一課_第一章第一節.json",
+  "name": "最後一課_第一章第一節",
+  "description": "",
+  "updatedAt": "2026-12-29T16:34:32.012Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "shot_12",
+    "shot_13"
+  ],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false,
+    "refModel": ""
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  }
+}

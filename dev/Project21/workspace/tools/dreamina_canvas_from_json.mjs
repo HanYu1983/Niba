@@ -21,6 +21,13 @@
  *   <Subject K>  -> {{node:element}}  (resolved through "from <Picture P>" in subject_definitions)
  *   Any ref that has no element (e.g. an unpaired audio) falls back to its own media node.
  *
+ *   `--raw-prompt` turns all of that off: the shot prompt is sent exactly as written
+ *   (tags such as <Subject 1> stay in the text, no {{node:...}} chips are injected) and
+ *   every ref in shot.ref_ids is simply attached with --ref. Use it for story JSONs whose
+ *   prompts are self-contained MiniMax prompts (inline "subject_definitions:" block), where
+ *   <Subject N> is a written-out description rather than a reference to an image.
+ *   Shots with zero refs fall back to mode t2v when the chosen mode requires references.
+ *
  * Media lookup:
  *   <json dir>/output/<json base>/refs/<ref id>/
  *     image: first image file
@@ -39,6 +46,7 @@
  *   --ratio <16:9|9:16|...>  default 16:9
  *   --resolution <480p|...>  default 480p
  *   --pairs a=b,c=d          character->audio pairing override (default: auto by id suffix)
+ *   --raw-prompt             keep shot prompts verbatim (no <Picture>/<Audio>/<Subject> rewriting)
  *   --shots id1,id2          only build these shots (refs/elements are still built)
  *   --no-timeline            do not create/update the timeline node
  *   --timeline-title <name>  timeline node title (default "<metadata name or json base> timeline")
@@ -191,8 +199,10 @@ function resolvePairs(refs, override) {
 
 // ---------------------------------------------------------------- model spec
 
+let videoModelsCache = null;
+
 function loadVideoSpec(modelId, mode) {
-  const data = cli(["model", "ls", "--type", "video"]);
+  const data = videoModelsCache ?? (videoModelsCache = cli(["model", "ls", "--type", "video"]));
   const item = data.items.find((it) => it.model === modelId || (it.aliases ?? []).includes(modelId));
   if (!item) {
     throw new Error(`video model not found: ${modelId}. available: ${data.items.map((i) => i.model).join(", ")}`);
@@ -236,7 +246,8 @@ function resolveOption(spec, flagName, wanted) {
 
 // ---------------------------------------------------------------- shot prompt
 
-function buildShotPlan(shot, ctx) {
+function buildShotPlan(shot, ctx, opts = {}) {
+  const rawPrompt = Boolean(opts.rawPrompt);
   const warnings = [];
   const refIds = Array.isArray(shot.ref_ids) ? shot.ref_ids : [];
   const pics = [];
@@ -283,44 +294,52 @@ function buildShotPlan(shot, ctx) {
   }
 
   let prompt = String(shot.prompt ?? "");
-  prompt = prompt.replace(/<Picture\s+(\d+)>/g, (m, n) => {
-    const id = pics[Number(n) - 1];
-    if (!id) {
-      warnings.push(`<Picture ${n}> has no matching image reference`);
-      return m;
-    }
-    return use(id, `Picture ${n}`)?.chip ?? m;
-  });
-  prompt = prompt.replace(/<Audio\s+(\d+)>/g, (m, n) => {
-    const id = auds[Number(n) - 1];
-    if (!id) {
-      warnings.push(`<Audio ${n}> has no matching audio reference`);
-      return m;
-    }
-    return use(id, `Audio ${n}`)?.chip ?? m;
-  });
-  prompt = prompt.replace(/<Subject\s+(\d+)>/g, (m, n) => {
-    const k = Number(n);
-    const p = subjectToPic.get(k) ?? k;
-    const id = pics[p - 1];
-    if (!id) {
-      warnings.push(`<Subject ${k}> has no matching image reference`);
-      return m;
-    }
-    return use(id, `Subject ${k}`)?.chip ?? m;
-  });
+  if (!rawPrompt) {
+    prompt = prompt.replace(/<Picture\s+(\d+)>/g, (m, n) => {
+      const id = pics[Number(n) - 1];
+      if (!id) {
+        warnings.push(`<Picture ${n}> has no matching image reference`);
+        return m;
+      }
+      return use(id, `Picture ${n}`)?.chip ?? m;
+    });
+    prompt = prompt.replace(/<Audio\s+(\d+)>/g, (m, n) => {
+      const id = auds[Number(n) - 1];
+      if (!id) {
+        warnings.push(`<Audio ${n}> has no matching audio reference`);
+        return m;
+      }
+      return use(id, `Audio ${n}`)?.chip ?? m;
+    });
+    prompt = prompt.replace(/<Subject\s+(\d+)>/g, (m, n) => {
+      const k = Number(n);
+      const p = subjectToPic.get(k) ?? k;
+      const id = pics[p - 1];
+      if (!id) {
+        warnings.push(`<Subject ${k}> has no matching image reference`);
+        return m;
+      }
+      return use(id, `Subject ${k}`)?.chip ?? m;
+    });
+  }
 
   // every ref_id must be attached to the node, even when the prompt never mentions it
   for (const id of refIds) {
     const c = chipFor(id);
-    if (c && !used.has(c.nodeId)) {
+    if (!c) {
+      if (rawPrompt) warnings.push(`cannot resolve ref ${id}`);
+      continue;
+    }
+    if (!used.has(c.nodeId)) {
       used.set(c.nodeId, c);
-      warnings.push(`ref ${id} is attached to the video node but is not mentioned in the prompt text`);
+      if (!rawPrompt) warnings.push(`ref ${id} is attached to the video node but is not mentioned in the prompt text`);
     }
   }
 
-  const leftovers = [...new Set([...prompt.matchAll(/<(?:Picture|Audio|Subject)\s+\d+>/g)].map((m) => m[0]))];
-  if (leftovers.length) warnings.push(`unresolved tags left in prompt: ${leftovers.join(", ")}`);
+  if (!rawPrompt) {
+    const leftovers = [...new Set([...prompt.matchAll(/<(?:Picture|Audio|Subject)\s+\d+>/g)].map((m) => m[0]))];
+    if (leftovers.length) warnings.push(`unresolved tags left in prompt: ${leftovers.join(", ")}`);
+  }
 
   return { prompt, refs: [...used.values()], warnings };
 }
@@ -357,6 +376,7 @@ function main() {
   const ratioWanted = String(args.ratio ?? "16:9");
   const resolutionWanted = String(args.resolution ?? "480p");
   const onlyShots = listArg(args, "shots");
+  const rawPrompt = boolArg(args, "raw-prompt", false);
 
   const state = dryRun
     ? { version: 1, refs: {}, elements: {}, shots: {} }
@@ -607,25 +627,54 @@ function main() {
   }
 
   // ---- 3) shots -> video nodes wired to the elements
+  let t2vSpecCache;
+  function t2vSpecFor() {
+    if (t2vSpecCache !== undefined) return t2vSpecCache;
+    try {
+      t2vSpecCache = loadVideoSpec(modelWanted, "t2v");
+    } catch {
+      t2vSpecCache = null;
+    }
+    return t2vSpecCache;
+  }
+
   const shotPlan = [];
   for (const shot of story.shots) {
     if (onlyShots.length && !onlyShots.includes(shot.id)) continue;
 
-    const plan = buildShotPlan(shot, ctx);
+    const plan = buildShotPlan(shot, ctx, { rawPrompt });
     const warnings = [...plan.warnings];
+
+    // a mode that needs references cannot be used by a shot with none (e.g. pure scene shots):
+    // fall back to t2v for that shot alone when the model offers it
+    let shotSpec = spec;
+    let shotMode = mode;
+    let attachedRefs = plan.refs;
+    const minRefs = spec.references?.min ?? 0;
+    if (plan.refs.length < minRefs) {
+      const alt = mode === "t2v" ? null : t2vSpecFor();
+      if (alt && plan.refs.length >= (alt.references?.min ?? 0) && plan.refs.length <= (alt.references?.max ?? 99)) {
+        shotSpec = alt;
+        shotMode = "t2v";
+        attachedRefs = [];
+        warnings.push(`shot has ${plan.refs.length} reference(s) but ${spec.model}/${mode} needs at least ${minRefs}; using ${shotMode} for this shot`);
+      } else {
+        warnings.push(`shot has ${plan.refs.length} reference(s) but ${spec.model}/${mode} needs at least ${minRefs}`);
+      }
+    }
+
     const requestedDuration = Number(shot.duration ?? 5);
-    const dur = resolveDuration(spec, requestedDuration);
+    const dur = resolveDuration(shotSpec, requestedDuration);
     if (dur.note) warnings.push(dur.note);
     if (ratio.note) warnings.push(ratio.note);
     if (resolution.note) warnings.push(resolution.note);
     if (plan.prompt.length > promptMax) warnings.push(`prompt is ${plan.prompt.length} chars, model allows ${promptMax}`);
-    if (!plan.refs.length) warnings.push("shot has no reference at all; m2v needs at least one");
 
-    if (spec.references) {
-      const min = spec.references.min ?? 0;
-      const max = spec.references.max ?? 99;
-      if (plan.refs.length < min || plan.refs.length > max) {
-        warnings.push(`reference count ${plan.refs.length} outside ${spec.model}/${spec.name} range ${min}-${max}`);
+    if (shotSpec.references) {
+      const min = shotSpec.references.min ?? 0;
+      const max = shotSpec.references.max ?? 99;
+      if (attachedRefs.length < min || attachedRefs.length > max) {
+        warnings.push(`reference count ${attachedRefs.length} outside ${shotSpec.model}/${shotSpec.name} range ${min}-${max}`);
       }
     }
 
@@ -636,9 +685,10 @@ function main() {
         id: shot.id,
         title: shot.id,
         nodeId: entry?.nodeId ?? "(create)",
+        mode: shotMode,
         duration: dur.seconds,
         requestedDuration,
-        refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
+        refs: attachedRefs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
         prompt: plan.prompt,
         promptLength: plan.prompt.length,
         warnings
@@ -646,11 +696,11 @@ function main() {
       continue;
     }
 
-    const refNodeIds = plan.refs.map((r) => r.nodeId);
+    const refNodeIds = attachedRefs.map((r) => r.nodeId);
     const refArgs = refNodeIds.flatMap((id) => ["--ref", `node:${id}`]);
     const genArgs = [
-      "--mode", mode,
-      "--model", spec.model,
+      "--mode", shotMode,
+      "--model", shotSpec.model,
       "--prompt", plan.prompt,
       ...refArgs,
       "--duration", String(dur.seconds),
@@ -661,8 +711,8 @@ function main() {
     const same = entry
       && entry.prompt === plan.prompt
       && entry.duration === dur.seconds
-      && entry.model === spec.model
-      && entry.mode === mode
+      && entry.model === shotSpec.model
+      && entry.mode === shotMode
       && entry.ratio === ratio.value
       && entry.resolution === resolution.value
       && JSON.stringify((entry.refs ?? []).map((r) => r.nodeId)) === JSON.stringify(refNodeIds);
@@ -671,7 +721,7 @@ function main() {
       // already wired exactly like this
     } else if (entry) {
       cli(["node", "edit", "video", "--project-id", state.projectId, "--node-id", entry.nodeId, ...genArgs]);
-      entry = { ...entry, mode, model: spec.model, prompt: plan.prompt, duration: dur.seconds, requestedDuration, ratio: ratio.value, resolution: resolution.value, refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })), warnings };
+      entry = { ...entry, mode: shotMode, model: shotSpec.model, prompt: plan.prompt, duration: dur.seconds, requestedDuration, ratio: ratio.value, resolution: resolution.value, refs: attachedRefs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })), warnings };
       state.shots[shot.id] = entry;
       writeJson(stateFile, state);
       console.log(`updated video node ${shot.id}: ${entry.nodeId}`);
@@ -687,27 +737,28 @@ function main() {
       entry = {
         nodeId: data.node.nodeId,
         title: shot.id,
-        mode,
-        model: spec.model,
+        mode: shotMode,
+        model: shotSpec.model,
         prompt: plan.prompt,
         promptLength: plan.prompt.length,
         duration: dur.seconds,
         requestedDuration,
         ratio: ratio.value,
         resolution: resolution.value,
-        refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
+        refs: attachedRefs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
         warnings,
         layout: data.node.layout ?? null
       };
       state.shots[shot.id] = entry;
       writeJson(stateFile, state);
-      console.log(`created video node ${shot.id}: ${entry.nodeId} (${dur.seconds}s, refs: ${entry.refs.map((r) => r.sourceId).join(", ")})`);
+      console.log(`created video node ${shot.id}: ${entry.nodeId} (${shotMode}, ${dur.seconds}s, refs: ${entry.refs.map((r) => r.sourceId).join(", ") || "none"})`);
     }
 
     shotPlan.push({
       id: shot.id,
       title: shot.id,
       nodeId: entry.nodeId,
+      mode: entry.mode ?? shotMode,
       duration: entry.duration,
       requestedDuration,
       refs: entry.refs,
@@ -774,6 +825,7 @@ function main() {
     canvasName: state.canvasName ?? null,
     model: spec.model,
     mode,
+    rawPrompt,
     ratio: ratio.value,
     resolution: resolution.value,
     counts: {
@@ -799,14 +851,15 @@ function main() {
   lines.push("");
   lines.push(`canvas: ${report.canvasName ?? "(dry-run)"} — ${report.projectId}`);
   if (report.webUrl) lines.push(`url:    ${report.webUrl}`);
-  lines.push(`model:  ${spec.model} / ${mode} / ${ratio.value} / ${resolution.value}`);
+  lines.push(`model:  ${spec.model} / ${mode} / ${ratio.value} / ${resolution.value}${rawPrompt ? " / raw-prompt" : ""}`);
   lines.push(`refs:   ${report.counts.images} image, ${report.counts.audios} audio`);
   lines.push(`elements: ${elementPlan.map((e) => `${e.id}${e.voiceRefId ? `(voice ${e.voiceRefId})` : ""}`).join(", ") || "(none)"}`);
   lines.push(`shots:  ${shotPlan.length} video node(s)${dryRun ? " (planned)" : ""}`);
   for (const s of shotPlan) {
     const clamp = s.duration !== s.requestedDuration ? ` [duration ${s.requestedDuration}->${s.duration}]` : "";
-    const refs = s.refs.map((r) => `${r.sourceId}->${r.nodeId}`).join(", ");
-    lines.push(`  - ${s.id}: ${s.duration}s, refs: ${refs}${clamp}`);
+    const modeTag = s.mode && s.mode !== mode ? ` [${s.mode}]` : "";
+    const refs = s.refs.map((r) => `${r.sourceId}->${r.nodeId}`).join(", ") || "none";
+    lines.push(`  - ${s.id}: ${s.duration}s${modeTag}, refs: ${refs}${clamp}`);
     for (const w of s.warnings) lines.push(`      ! ${w}`);
   }
   if (timelinePlan) {
