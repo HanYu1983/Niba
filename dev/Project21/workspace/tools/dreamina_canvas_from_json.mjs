@@ -1,0 +1,740 @@
+/**
+ * Build a Dreamina canvas from a story JSON (references + audio + shots).
+ *
+ *   node workspace/tools/dreamina_canvas_from_json.mjs --json test_story12/第一章_雨日書籤.json
+ *   node workspace/tools/dreamina_canvas_from_json.mjs --json test_story12/第一章_雨日書籤.json --project-id <uuid>
+ *   node workspace/tools/dreamina_canvas_from_json.mjs --json test_story12/第一章_雨日書籤.json --dry-run
+ *
+ * What it creates (no node is ever run — no credits are spent):
+ *   1. every reference image / audio -> uploaded resource -> image node / audio node
+ *   2. every character reference      -> element node (main = its image node, voice = its paired audio node)
+ *   3. every shot                     -> video node (mode m2v) wired to those elements
+ *
+ * Prompt mapping for a shot (original MiniMax-style tags -> canvas chips):
+ *   <Picture N>  -> {{node:element}}  (character image; the element's main)
+ *   <Audio N>    -> {{node:element}}  (the element that owns this audio as its voice)
+ *   <Subject K>  -> {{node:element}}  (resolved through "from <Picture P>" in subject_definitions)
+ *   Any ref that has no element (e.g. an unpaired audio) falls back to its own media node.
+ *
+ * Media lookup:
+ *   <json dir>/output/<json base>/refs/<ref id>/
+ *     image: first image file
+ *     audio: <json base>.metadata.json selectedRefs[<id>] if present, else newest t2v_<ts>_*.wav
+ *
+ * State lives in <output>/canvas_state.json, so re-running the script is idempotent:
+ * existing nodes are verified with `node show` and reused; missing ones are recreated.
+ *
+ * Options:
+ *   --json <file>            story JSON (or first positional arg)
+ *   --output <dir>           default <json dir>/output/<json base>
+ *   --project-id <uuid>      write into an existing canvas (default: reuse state, else create)
+ *   --canvas-name <name>     canvas name when creating (default: metadata.name or json base)
+ *   --model <id>             video model (default seedance_2.5)
+ *   --mode <m2v|t2v|...>     video mode (default m2v)
+ *   --ratio <16:9|9:16|...>  default 9:16
+ *   --resolution <720p|...>  default 720p
+ *   --pairs a=b,c=d          character->audio pairing override (default: auto by id suffix)
+ *   --shots id1,id2          only build these shots (refs/elements are still built)
+ *   --dry-run                plan only; no canvas, no uploads, no writes to the service
+ *   --no-verify              skip the `node show` check of cached node ids
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+
+import { boolArg, listArg, parseArgs, usage } from "../lib/args.mjs";
+
+const CLI = "dreamina-canvas";
+const IMAGE_RE = /\.(png|jpe?g|webp|bmp)$/i;
+const AUDIO_RE = /\.(wav|mp3|m4a|flac|ogg|aac)$/i;
+
+// ---------------------------------------------------------------- CLI wrapper
+
+function cli(args) {
+  const res = spawnSync(CLI, [...args, "--format", "json", "--non-interactive"], {
+    encoding: "utf8",
+    maxBuffer: 128 * 1024 * 1024,
+    windowsHide: true
+  });
+  if (res.error) throw new Error(`cannot run ${CLI}: ${res.error.message}`);
+  const stdout = (res.stdout ?? "").trim();
+  let body = null;
+  try {
+    body = JSON.parse(stdout);
+  } catch {
+    const i = stdout.indexOf("{");
+    const j = stdout.lastIndexOf("}");
+    if (i >= 0 && j > i) {
+      try {
+        body = JSON.parse(stdout.slice(i, j + 1));
+      } catch {
+        /* keep null */
+      }
+    }
+  }
+  if (res.status !== 0 || !body || body.ok === false) {
+    const msg = body?.error?.message ?? (stdout || res.stderr || `exit ${res.status}`);
+    const diag = body?.error?.diagnostics ? ` ${JSON.stringify(body.error.diagnostics)}` : "";
+    throw new Error(`dreamina-canvas ${args.slice(0, 2).join(" ")} failed: ${msg}${diag}`);
+  }
+  return body.data;
+}
+
+// ---------------------------------------------------------------- story helpers
+
+const kindOf = (ref) => (String(ref?.type ?? "").toLowerCase() === "audio" ? "audio" : "image");
+const mediaTypeOf = (ref) => (kindOf(ref) === "audio" ? "audio" : "image");
+
+function stampOf(name) {
+  const m = /_(\d{10,})_/.exec(name);
+  return m ? Number(m[1]) : 0;
+}
+
+function readJson(file, fallback = null) {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(file, value) {
+  mkdirSync(dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  writeFileSync(tmp, JSON.stringify(value, null, 2) + "\n", "utf8");
+  renameSync(tmp, file);
+}
+
+function resolveRefFile(ref, refsDir, metadata) {
+  const dir = join(refsDir, ref.id);
+  if (!existsSync(dir)) throw new Error(`ref folder not found: ${dir}`);
+  const files = readdirSync(dir).filter((f) => {
+    try {
+      return statSync(join(dir, f)).isFile();
+    } catch {
+      return false;
+    }
+  });
+  if (kindOf(ref) === "audio") {
+    const selected = metadata?.selectedRefs?.[ref.id];
+    if (selected && files.includes(selected)) return join(dir, selected);
+    const wavs = files.filter((f) => AUDIO_RE.test(f));
+    if (!wavs.length) throw new Error(`no audio file for ref ${ref.id} in ${dir}`);
+    wavs.sort((a, b) => stampOf(b) - stampOf(a) || statSync(join(dir, b)).mtimeMs - statSync(join(dir, a)).mtimeMs);
+    return join(dir, wavs[0]);
+  }
+  const imgs = files.filter((f) => IMAGE_RE.test(f)).sort();
+  if (!imgs.length) throw new Error(`no image file for ref ${ref.id} in ${dir}`);
+  return join(dir, imgs[0]);
+}
+
+/** Pair each character with an audio ref. Default rule: same id suffix (char_f -> aud_f). */
+function resolvePairs(refs, override) {
+  const pairs = new Map();
+  const chars = refs.filter((r) => kindOf(r) === "image");
+  const audios = refs.filter((r) => kindOf(r) === "audio");
+  const charIds = new Set(chars.map((r) => r.id));
+  const audioIds = new Set(audios.map((r) => r.id));
+
+  if (override.size) {
+    for (const [c, a] of override) {
+      if (!charIds.has(c)) throw new Error(`--pairs: ${c} is not an image/character reference`);
+      if (!audioIds.has(a)) throw new Error(`--pairs: ${a} is not an audio reference`);
+      pairs.set(c, a);
+    }
+    return pairs;
+  }
+
+  const suffix = (id) => {
+    const m = /^[a-zA-Z]+[_-](.+)$/.exec(id);
+    return m ? m[1].toLowerCase() : id.toLowerCase();
+  };
+  for (const c of chars) {
+    const hit = audios.find((a) => suffix(a.id) === suffix(c.id));
+    if (hit) pairs.set(c.id, hit.id);
+  }
+  return pairs;
+}
+
+// ---------------------------------------------------------------- model spec
+
+function loadVideoSpec(modelId, mode) {
+  const data = cli(["model", "ls", "--type", "video"]);
+  const item = data.items.find((it) => it.model === modelId || (it.aliases ?? []).includes(modelId));
+  if (!item) {
+    throw new Error(`video model not found: ${modelId}. available: ${data.items.map((i) => i.model).join(", ")}`);
+  }
+  const spec = (item.modes ?? []).find((m) => m.name === mode);
+  if (!spec) throw new Error(`model ${item.model} has no mode "${mode}" (has: ${(item.modes ?? []).map((m) => m.name).join(", ")})`);
+  return { model: item.model, displayName: item.displayName, ...spec };
+}
+
+function flagOf(spec, name) {
+  return (spec.flags ?? []).find((f) => f.flag === name) ?? null;
+}
+
+function resolveDuration(spec, requested) {
+  const flag = flagOf(spec, "--duration");
+  if (!flag) return { seconds: requested, note: null };
+  if (Array.isArray(flag.values) && flag.values.length) {
+    const allowed = flag.values.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+    if (allowed.includes(requested)) return { seconds: requested, note: null };
+    const nearest = allowed.reduce((a, b) => (Math.abs(b - requested) < Math.abs(a - requested) ? b : a));
+    return { seconds: nearest, note: `duration ${requested}s not allowed; nearest allowed is ${nearest}s (allowed: ${allowed.join(",")})` };
+  }
+  const min = Number.isFinite(flag.min) ? flag.min : requested;
+  const max = Number.isFinite(flag.max) ? flag.max : requested;
+  const step = Number.isFinite(flag.step) && flag.step > 0 ? flag.step : 1;
+  let v = Math.min(max, Math.max(min, requested));
+  v = Math.round((v - min) / step) * step + min;
+  v = Math.min(max, Math.max(min, v));
+  if (v === requested) return { seconds: requested, note: null };
+  return { seconds: v, note: `duration ${requested}s clamped to ${v}s (${spec.model}/${spec.name} allows ${min}-${max}s)` };
+}
+
+function resolveOption(spec, flagName, wanted) {
+  const flag = flagOf(spec, flagName);
+  if (!flag || !Array.isArray(flag.values) || !flag.values.length) return { value: wanted, note: null };
+  const hit = flag.values.find((v) => String(v).toLowerCase() === String(wanted).toLowerCase());
+  if (hit) return { value: hit, note: null };
+  const fallback = flag.defaultValue ?? flag.values[0];
+  return { value: fallback, note: `${flagName} ${wanted} not allowed; using ${fallback} (allowed: ${flag.values.join(", ")})` };
+}
+
+// ---------------------------------------------------------------- shot prompt
+
+function buildShotPlan(shot, ctx) {
+  const warnings = [];
+  const refIds = Array.isArray(shot.ref_ids) ? shot.ref_ids : [];
+  const pics = [];
+  const auds = [];
+  for (const id of refIds) {
+    const ref = ctx.refById.get(id);
+    if (!ref) {
+      warnings.push(`unknown ref id in shot.ref_ids: ${id}`);
+      continue;
+    }
+    (kindOf(ref) === "audio" ? auds : pics).push(id);
+  }
+
+  // "<Subject 1> is the young woman ... from <Picture 1>: ..."  ->  subject 1 uses picture 1
+  const subjectToPic = new Map();
+  for (const m of String(shot.prompt ?? "").matchAll(/<Subject\s+(\d+)>\s+is\b[^\n]*?from\s+<Picture\s+(\d+)>/g)) {
+    subjectToPic.set(Number(m[1]), Number(m[2]));
+  }
+
+  const used = new Map(); // nodeId -> ref entry (order = first appearance in prompt)
+
+  function chipFor(id) {
+    const ref = ctx.refById.get(id);
+    if (!ref) return null;
+    const asMain = ctx.elementByRefId.get(id);
+    if (asMain) return { chip: `{{node:${asMain.nodeId}}}`, kind: "element", nodeId: asMain.nodeId, sourceId: id, role: "main" };
+    const asVoice = ctx.elementByVoiceId.get(id);
+    if (asVoice) return { chip: `{{node:${asVoice.nodeId}}}`, kind: "element", nodeId: asVoice.nodeId, sourceId: id, role: "voice" };
+    const media = ctx.mediaByRefId.get(id);
+    if (!media) return null;
+    return { chip: `{{node:${media.nodeId}}}`, kind: media.mediaType, nodeId: media.nodeId, sourceId: id, role: "media" };
+  }
+
+  function use(id, label) {
+    const c = chipFor(id);
+    if (!c) {
+      warnings.push(`${label}: cannot resolve ${id}`);
+      return null;
+    }
+    const prev = used.get(c.nodeId);
+    if (!prev) used.set(c.nodeId, c);
+    else if (prev.sourceId !== id) prev.alsoFrom = [...(prev.alsoFrom ?? []), id];
+    return c;
+  }
+
+  let prompt = String(shot.prompt ?? "");
+  prompt = prompt.replace(/<Picture\s+(\d+)>/g, (m, n) => {
+    const id = pics[Number(n) - 1];
+    if (!id) {
+      warnings.push(`<Picture ${n}> has no matching image reference`);
+      return m;
+    }
+    return use(id, `Picture ${n}`)?.chip ?? m;
+  });
+  prompt = prompt.replace(/<Audio\s+(\d+)>/g, (m, n) => {
+    const id = auds[Number(n) - 1];
+    if (!id) {
+      warnings.push(`<Audio ${n}> has no matching audio reference`);
+      return m;
+    }
+    return use(id, `Audio ${n}`)?.chip ?? m;
+  });
+  prompt = prompt.replace(/<Subject\s+(\d+)>/g, (m, n) => {
+    const k = Number(n);
+    const p = subjectToPic.get(k) ?? k;
+    const id = pics[p - 1];
+    if (!id) {
+      warnings.push(`<Subject ${k}> has no matching image reference`);
+      return m;
+    }
+    return use(id, `Subject ${k}`)?.chip ?? m;
+  });
+
+  // every ref_id must be attached to the node, even when the prompt never mentions it
+  for (const id of refIds) {
+    const c = chipFor(id);
+    if (c && !used.has(c.nodeId)) {
+      used.set(c.nodeId, c);
+      warnings.push(`ref ${id} is attached to the video node but is not mentioned in the prompt text`);
+    }
+  }
+
+  const leftovers = [...new Set([...prompt.matchAll(/<(?:Picture|Audio|Subject)\s+\d+>/g)].map((m) => m[0]))];
+  if (leftovers.length) warnings.push(`unresolved tags left in prompt: ${leftovers.join(", ")}`);
+
+  return { prompt, refs: [...used.values()], warnings };
+}
+
+// ---------------------------------------------------------------- main
+
+function main() {
+  const args = parseArgs();
+  const jsonArg = args.json ?? args._[0];
+  if (!jsonArg || jsonArg === true) {
+    usage("missing --json <story.json>", [
+      "usage: node workspace/tools/dreamina_canvas_from_json.mjs --json <story.json> [--project-id <uuid>] [--dry-run]",
+      "example: node workspace/tools/dreamina_canvas_from_json.mjs --json test_story12/第一章_雨日書籤.json"
+    ]);
+  }
+
+  const storyFile = resolve(String(jsonArg));
+  const storyDir = dirname(storyFile);
+  const base = basename(storyFile).replace(/\.json$/i, "");
+  const outputDir = resolve(String(args.output ?? join(storyDir, "output", base)));
+  const refsDir = join(outputDir, "refs");
+  const stateFile = join(outputDir, "canvas_state.json");
+  const reportFile = join(outputDir, "canvas_report.json");
+  const metadata = readJson(join(storyDir, `${base}.metadata.json`), {});
+  const story = readJson(storyFile, null);
+  if (!story || !Array.isArray(story.references) || !Array.isArray(story.shots)) {
+    usage(`${storyFile} must have references[] and shots[]`, ["see test_story12/第一章_雨日書籤.json for the expected shape"]);
+  }
+
+  const dryRun = boolArg(args, "dry-run", false);
+  const verify = boolArg(args, "verify", true);
+  const modelWanted = String(args.model ?? "seedance_2.5");
+  const mode = String(args.mode ?? "m2v");
+  const ratioWanted = String(args.ratio ?? "9:16");
+  const resolutionWanted = String(args.resolution ?? "720p");
+  const onlyShots = listArg(args, "shots");
+
+  const state = dryRun
+    ? { version: 1, refs: {}, elements: {}, shots: {} }
+    : readJson(stateFile, null) ?? { version: 1, refs: {}, elements: {}, shots: {} };
+  state.version = 1;
+  state.refs ??= {};
+  state.elements ??= {};
+  state.shots ??= {};
+
+  const refById = new Map(story.references.map((r) => [r.id, r]));
+
+  // ---- pair characters with voices
+  const pairOverride = new Map();
+  for (const item of listArg(args, "pairs")) {
+    const [c, a] = item.split("=").map((s) => s.trim());
+    if (!c || !a) usage(`bad --pairs entry: ${item}`, ["expected char_id=audio_id"]);
+    pairOverride.set(c, a);
+  }
+  const pairs = resolvePairs(story.references, pairOverride);
+
+  // ---- model spec (read-only query; even dry-run needs it to clamp durations)
+  let spec;
+  try {
+    spec = loadVideoSpec(modelWanted, mode);
+  } catch (e) {
+    if (dryRun) {
+      spec = { model: modelWanted, name: mode, flags: [{ flag: "--duration", min: 4, max: 30, step: 1 }], references: null };
+      console.warn(`[warn] ${e.message} (dry-run continues with a generic 4-30s duration rule)`);
+    } else {
+      throw e;
+    }
+  }
+  const durationFlag = flagOf(spec, "--duration");
+  const ratio = resolveOption(spec, "--ratio", ratioWanted);
+  const resolution = resolveOption(spec, "--resolution", resolutionWanted);
+  const promptFlag = flagOf(spec, "--prompt");
+  const promptMax = Number.isFinite(promptFlag?.maxLength) ? promptFlag.maxLength : 20000;
+
+  // ---- canvas
+  let createdCanvas = false;
+  if (!dryRun) {
+    const wantedPid = args["project-id"] && args["project-id"] !== true ? String(args["project-id"]) : null;
+    if (wantedPid) {
+      if (state.projectId && state.projectId !== wantedPid) {
+        console.log(`[info] switching canvas ${state.projectId} -> ${wantedPid}; cached node ids are dropped`);
+        state.refs = {};
+        state.elements = {};
+        state.shots = {};
+      }
+      state.projectId = wantedPid;
+    } else if (!state.projectId) {
+      const name = String(args["canvas-name"] ?? metadata.name ?? base);
+      const data = cli(["canvas", "create", name]);
+      state.projectId = data.project.projectId;
+      state.webUrl = data.project.webUrl;
+      state.canvasName = data.project.name;
+      createdCanvas = true;
+      console.log(`canvas created: ${name} (${state.projectId})`);
+    }
+    if (!state.webUrl) {
+      try {
+        const list = cli(["canvas", "ls"]);
+        const hit = list.items.find((it) => it.projectId === state.projectId);
+        if (hit) {
+          state.webUrl = hit.webUrl;
+          state.canvasName = hit.name;
+        }
+      } catch {
+        /* non-fatal */
+      }
+    }
+    if (!state.canvasName) state.canvasName = String(args["canvas-name"] ?? metadata.name ?? base);
+    writeJson(stateFile, state);
+
+    // ---- drop cached node ids that no longer exist on the canvas (plus their dependents)
+    if (verify && !createdCanvas) {
+      const ids = new Set();
+      for (const r of Object.values(state.refs)) ids.add(r.nodeId);
+      for (const e of Object.values(state.elements)) ids.add(e.nodeId);
+      for (const s of Object.values(state.shots)) ids.add(s.nodeId);
+      ids.delete(undefined);
+      if (ids.size) {
+        // node show accepts at most 20 ids per call
+        const found = new Set();
+        const all = [...ids];
+        for (let i = 0; i < all.length; i += 20) {
+          const showArgs = ["node", "show", "--project-id", state.projectId];
+          for (const id of all.slice(i, i + 20)) showArgs.push("--node-id", id);
+          const shown = cli(showArgs);
+          for (const n of shown.nodes ?? []) {
+            if (n.result === "FOUND") found.add(n.node?.nodeId ?? n.nodeId);
+          }
+        }
+        const gone = new Set([...ids].filter((id) => !found.has(id)));
+        if (gone.size) {
+          for (const [k, v] of Object.entries(state.refs)) if (gone.has(v.nodeId)) delete state.refs[k];
+          for (const [k, v] of Object.entries(state.elements)) if (gone.has(v.nodeId) || gone.has(v.main) || gone.has(v.voice)) delete state.elements[k];
+          for (const [k, v] of Object.entries(state.shots)) {
+            if (gone.has(v.nodeId) || (v.refs ?? []).some((r) => gone.has(r.nodeId))) delete state.shots[k];
+          }
+          console.log(`[info] ${gone.size} cached node(s) disappeared from canvas; they will be recreated`);
+          writeJson(stateFile, state);
+        }
+      }
+    }
+  } else {
+    state.projectId = state.projectId ?? "dry-run";
+  }
+
+  // ---- layout cursors continue after whatever already exists
+  const layout = {
+    refY: 0,
+    elemY: 0,
+    videoCount: 0,
+    ref(mediaType) {
+      const h = mediaType === "audio" ? 340 : 420;
+      const pos = { x: 0, y: this.refY };
+      this.refY += h + 40;
+      return pos;
+    },
+    elem() {
+      const pos = { x: 460, y: this.elemY };
+      this.elemY += 470;
+      return pos;
+    },
+    video() {
+      const i = this.videoCount++;
+      const cols = 4;
+      return { x: 980 + (i % cols) * 380, y: Math.floor(i / cols) * 660 };
+    }
+  };
+  for (const r of Object.values(state.refs)) {
+    if (r.layout) layout.refY = Math.max(layout.refY, r.layout.y + r.layout.height + 40);
+  }
+  for (const e of Object.values(state.elements)) {
+    if (e.layout) layout.elemY = Math.max(layout.elemY, e.layout.y + e.layout.height + 40);
+  }
+  layout.videoCount = Object.keys(state.shots).length;
+
+  // ---- 1) reference media -> resource -> image/audio node
+  const refPlan = [];
+  for (const ref of story.references) {
+    const mediaType = mediaTypeOf(ref);
+    const file = resolveRefFile(ref, refsDir, metadata);
+    let entry = state.refs[ref.id];
+
+    if (entry && entry.file !== file) {
+      console.log(`[info] ${ref.id}: selected file changed, re-uploading (${basename(file)})`);
+      entry = null;
+      delete state.refs[ref.id];
+    }
+
+    if (dryRun) {
+      refPlan.push({ id: ref.id, mediaType, file: basename(file), resourceId: entry?.resourceId ?? "(upload)", nodeId: entry?.nodeId ?? "(create)" });
+      continue;
+    }
+
+    if (!entry) {
+      const up = cli(["resource", "upload", "--project-id", state.projectId, "--file", file, "--name", ref.id]);
+      entry = { id: ref.id, mediaType, file, resourceId: up.resourceId, sourceProjectId: up.sourceProjectId };
+      state.refs[ref.id] = entry;
+      writeJson(stateFile, state);
+      console.log(`uploaded ${ref.id} (${mediaType}): ${basename(file)} -> ${entry.resourceId}`);
+    }
+    if (!entry.nodeId) {
+      const pos = layout.ref(mediaType);
+      const data = cli([
+        "node", "create", mediaType,
+        "--project-id", state.projectId,
+        "--title", ref.id,
+        "--resource-id", entry.resourceId,
+        "--import-kind", "local_upload",
+        "--x", String(pos.x), "--y", String(pos.y)
+      ]);
+      entry.nodeId = data.node.nodeId;
+      entry.layout = data.node.layout ?? null;
+      writeJson(stateFile, state);
+      console.log(`created ${mediaType} node ${ref.id}: ${entry.nodeId}`);
+    }
+    refPlan.push({ id: ref.id, mediaType, file: basename(file), resourceId: entry.resourceId, nodeId: entry.nodeId });
+  }
+
+  // ---- 2) characters -> element node (main image + voice audio)
+  const ctx = {
+    refById,
+    mediaByRefId: new Map(Object.entries(state.refs).filter(([, v]) => v.nodeId).map(([k, v]) => [k, v])),
+    elementByRefId: new Map(),
+    elementByVoiceId: new Map()
+  };
+  if (dryRun) {
+    for (const r of refPlan) ctx.mediaByRefId.set(r.id, { nodeId: `(${r.mediaType}:${r.id})` });
+  }
+  const elementPlan = [];
+  for (const ref of story.references) {
+    if (kindOf(ref) !== "image") continue;
+    const media = state.refs[ref.id];
+    const voiceId = pairs.get(ref.id) ?? null;
+    const voice = voiceId ? state.refs[voiceId] : null;
+    const description = String(ref.prompt ?? "").trim();
+
+    let entry = state.elements[ref.id];
+
+    if (dryRun) {
+      const pseudo = { nodeId: `(element:${ref.id})` };
+      ctx.elementByRefId.set(ref.id, pseudo);
+      if (voiceId) ctx.elementByVoiceId.set(voiceId, pseudo);
+      elementPlan.push({ id: ref.id, title: ref.id, main: media?.nodeId ?? "(image node)", voice: voice?.nodeId ?? null, voiceRefId: voiceId, nodeId: entry?.nodeId ?? "(create)" });
+      continue;
+    }
+
+    if (entry && (entry.main !== media.nodeId || (entry.voice ?? null) !== (voice?.nodeId ?? null))) {
+      const editArgs = [
+        "node", "edit", "element",
+        "--project-id", state.projectId,
+        "--node-id", entry.nodeId,
+        "--main", media.nodeId
+      ];
+      if (voice) editArgs.push("--voice", voice.nodeId);
+      else editArgs.push("--clear-voice");
+      cli(editArgs);
+      entry.main = media.nodeId;
+      entry.voice = voice?.nodeId ?? null;
+      entry.voiceRefId = voiceId;
+      writeJson(stateFile, state);
+      console.log(`updated element ${ref.id}: ${entry.nodeId}`);
+    } else if (!entry) {
+      const pos = layout.elem();
+      const cmdArgs = [
+        "node", "create", "element",
+        "--project-id", state.projectId,
+        "--title", ref.id,
+        "--description", description,
+        "--main", media.nodeId,
+        "--x", String(pos.x), "--y", String(pos.y)
+      ];
+      if (voice) cmdArgs.push("--voice", voice.nodeId);
+      const data = cli(cmdArgs);
+      entry = { nodeId: data.node.nodeId, title: ref.id, main: media.nodeId, voice: voice?.nodeId ?? null, voiceRefId: voiceId, layout: data.node.layout ?? null };
+      state.elements[ref.id] = entry;
+      writeJson(stateFile, state);
+      console.log(`created element ${ref.id}: ${entry.nodeId} (main ${media.nodeId}${voice ? `, voice ${voice.nodeId}` : ""})`);
+    }
+    ctx.elementByRefId.set(ref.id, entry);
+    if (voiceId) ctx.elementByVoiceId.set(voiceId, entry);
+    elementPlan.push({ id: ref.id, title: ref.id, main: entry.main, voice: entry.voice ?? null, voiceRefId: voiceId, nodeId: entry.nodeId });
+  }
+
+  // ---- 3) shots -> video nodes wired to the elements
+  const shotPlan = [];
+  for (const shot of story.shots) {
+    if (onlyShots.length && !onlyShots.includes(shot.id)) continue;
+
+    const plan = buildShotPlan(shot, ctx);
+    const warnings = [...plan.warnings];
+    const requestedDuration = Number(shot.duration ?? 5);
+    const dur = resolveDuration(spec, requestedDuration);
+    if (dur.note) warnings.push(dur.note);
+    if (ratio.note) warnings.push(ratio.note);
+    if (resolution.note) warnings.push(resolution.note);
+    if (plan.prompt.length > promptMax) warnings.push(`prompt is ${plan.prompt.length} chars, model allows ${promptMax}`);
+    if (!plan.refs.length) warnings.push("shot has no reference at all; m2v needs at least one");
+
+    if (spec.references) {
+      const min = spec.references.min ?? 0;
+      const max = spec.references.max ?? 99;
+      if (plan.refs.length < min || plan.refs.length > max) {
+        warnings.push(`reference count ${plan.refs.length} outside ${spec.model}/${spec.name} range ${min}-${max}`);
+      }
+    }
+
+    let entry = state.shots[shot.id];
+
+    if (dryRun) {
+      shotPlan.push({
+        id: shot.id,
+        title: shot.id,
+        nodeId: entry?.nodeId ?? "(create)",
+        duration: dur.seconds,
+        requestedDuration,
+        refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
+        prompt: plan.prompt,
+        promptLength: plan.prompt.length,
+        warnings
+      });
+      continue;
+    }
+
+    const refNodeIds = plan.refs.map((r) => r.nodeId);
+    const refArgs = refNodeIds.flatMap((id) => ["--ref", `node:${id}`]);
+    const genArgs = [
+      "--mode", mode,
+      "--model", spec.model,
+      "--prompt", plan.prompt,
+      ...refArgs,
+      "--duration", String(dur.seconds),
+      "--ratio", ratio.value,
+      "--resolution", resolution.value
+    ];
+
+    const same = entry
+      && entry.prompt === plan.prompt
+      && entry.duration === dur.seconds
+      && entry.model === spec.model
+      && entry.mode === mode
+      && entry.ratio === ratio.value
+      && entry.resolution === resolution.value
+      && JSON.stringify((entry.refs ?? []).map((r) => r.nodeId)) === JSON.stringify(refNodeIds);
+
+    if (entry && same) {
+      // already wired exactly like this
+    } else if (entry) {
+      cli(["node", "edit", "video", "--project-id", state.projectId, "--node-id", entry.nodeId, ...genArgs]);
+      entry = { ...entry, mode, model: spec.model, prompt: plan.prompt, duration: dur.seconds, requestedDuration, ratio: ratio.value, resolution: resolution.value, refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })), warnings };
+      state.shots[shot.id] = entry;
+      writeJson(stateFile, state);
+      console.log(`updated video node ${shot.id}: ${entry.nodeId}`);
+    } else {
+      const pos = layout.video();
+      const data = cli([
+        "node", "create", "video",
+        "--project-id", state.projectId,
+        "--title", shot.id,
+        ...genArgs,
+        "--x", String(pos.x), "--y", String(pos.y)
+      ]);
+      entry = {
+        nodeId: data.node.nodeId,
+        title: shot.id,
+        mode,
+        model: spec.model,
+        prompt: plan.prompt,
+        promptLength: plan.prompt.length,
+        duration: dur.seconds,
+        requestedDuration,
+        ratio: ratio.value,
+        resolution: resolution.value,
+        refs: plan.refs.map((r) => ({ sourceId: r.sourceId, kind: r.kind, role: r.role, nodeId: r.nodeId })),
+        warnings,
+        layout: data.node.layout ?? null
+      };
+      state.shots[shot.id] = entry;
+      writeJson(stateFile, state);
+      console.log(`created video node ${shot.id}: ${entry.nodeId} (${dur.seconds}s, refs: ${entry.refs.map((r) => r.sourceId).join(", ")})`);
+    }
+
+    shotPlan.push({
+      id: shot.id,
+      title: shot.id,
+      nodeId: entry.nodeId,
+      duration: entry.duration,
+      requestedDuration,
+      refs: entry.refs,
+      prompt: plan.prompt,
+      promptLength: plan.prompt.length,
+      warnings
+    });
+  }
+
+  // ---- report
+  const report = {
+    generatedAt: new Date().toISOString(),
+    storyJson: storyFile,
+    outputDir,
+    dryRun,
+    projectId: state.projectId,
+    webUrl: state.webUrl ?? null,
+    canvasName: state.canvasName ?? null,
+    model: spec.model,
+    mode,
+    ratio: ratio.value,
+    resolution: resolution.value,
+    counts: {
+      references: story.references.length,
+      images: story.references.filter((r) => kindOf(r) === "image").length,
+      audios: story.references.filter((r) => kindOf(r) === "audio").length,
+      elements: elementPlan.length,
+      shots: shotPlan.length
+    },
+    refs: refPlan,
+    elements: elementPlan,
+    shots: Object.fromEntries(shotPlan.map((s) => [s.id, s]))
+  };
+
+  if (!dryRun) {
+    writeJson(reportFile, report);
+    writeJson(stateFile, state);
+  }
+
+  // ---- summary
+  const lines = [];
+  lines.push("");
+  lines.push(`canvas: ${report.canvasName ?? "(dry-run)"} — ${report.projectId}`);
+  if (report.webUrl) lines.push(`url:    ${report.webUrl}`);
+  lines.push(`model:  ${spec.model} / ${mode} / ${ratio.value} / ${resolution.value}`);
+  lines.push(`refs:   ${report.counts.images} image, ${report.counts.audios} audio`);
+  lines.push(`elements: ${elementPlan.map((e) => `${e.id}${e.voiceRefId ? `(voice ${e.voiceRefId})` : ""}`).join(", ") || "(none)"}`);
+  lines.push(`shots:  ${shotPlan.length} video node(s)${dryRun ? " (planned)" : ""}`);
+  for (const s of shotPlan) {
+    const clamp = s.duration !== s.requestedDuration ? ` [duration ${s.requestedDuration}->${s.duration}]` : "";
+    const refs = s.refs.map((r) => `${r.sourceId}->${r.nodeId}`).join(", ");
+    lines.push(`  - ${s.id}: ${s.duration}s, refs: ${refs}${clamp}`);
+    for (const w of s.warnings) lines.push(`      ! ${w}`);
+  }
+  if (!dryRun) lines.push(`report: ${reportFile}`);
+  lines.push("");
+  console.log(lines.join("\n"));
+}
+
+try {
+  main();
+} catch (e) {
+  console.error(`\n[error] ${e.message}`);
+  process.exit(1);
+}
