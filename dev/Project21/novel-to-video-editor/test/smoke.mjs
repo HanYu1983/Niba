@@ -85,6 +85,7 @@ const MUSIC_STORY = {
       ref_ids: ['ref_scene'],
       music_prompt: 'Low, somber cello drone with sparse piano notes',
       music_duration: 12,
+      music_volume: 0.5,
     },
   ],
 };
@@ -152,8 +153,8 @@ async function main() {
         key
         data {
           references { id type prompt }
-          shots { id prompt duration dialog ref_ids music_prompt music_duration }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel } links { targetKey targetName targetExists } }
+          shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel } links { targetKey targetName targetExists } music { volume duck fade } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -1712,6 +1713,23 @@ async function main() {
       appJsText.includes('function hasBurnedMusic(') && appJsText.includes('function burnTagLabel('),
       '前端應以 .subtitled / .music 兩種標記判斷可補燒的組合',
     );
+    assert(
+      appJsText.includes('data-role="burn-volume"')
+      && appJsText.includes('data-role="burn-fade"')
+      && appJsText.includes('data-role="burn-duck"')
+      && appJsText.includes('function musicMixDefaults('),
+      '燒錄面板應有全域音樂音量、淡入淡出秒數與 duck 開關',
+    );
+    assert(
+      appJsText.includes('data-field="music_volume"')
+      && appJsText.includes('$musicVolume')
+      && appJsText.includes('class="music-volume"'),
+      '分鏡音樂區塊應可編輯並顯示 music_volume（百分比）',
+    );
+    assert(
+      /\.burn-mix-fields \{/.test(cssText) && /\.edit-row \{/.test(cssText),
+      '混音欄位與音樂編輯雙欄應有樣式',
+    );
     checks.push('燒錄副檔名四種組合與音樂燒錄 UI');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
@@ -1923,14 +1941,14 @@ async function main() {
           '-ar', '48000', path.join(dir, 'music_test.wav'),
         ]);
       }
-      const setMusic = async (shotId, prompt, duration) => {
-        const res = await realGql(`mutation($k: ID!, $s: ID!, $p: String!, $d: Float) {
-          updateShot(projectKey: $k, shotId: $s, musicPrompt: $p, musicDuration: $d) { success }
-        }`, { k: 'demo/story.json', s: shotId, p: prompt, d: duration });
+      const setMusic = async (shotId, prompt, duration, volume) => {
+        const res = await realGql(`mutation($k: ID!, $s: ID!, $p: String!, $d: Float, $mv: Float) {
+          updateShot(projectKey: $k, shotId: $s, musicPrompt: $p, musicDuration: $d, musicVolume: $mv) { success }
+        }`, { k: 'demo/story.json', s: shotId, p: prompt, d: duration, mv: volume });
         assert(res.data?.updateShot?.success === true, `設定 ${shotId} 音樂提示詞應成功：${JSON.stringify(res)}`);
       };
-      await setMusic('shot_01', 'tense strings', 2);
-      await setMusic('shot_02', 'soft piano', 2);
+      await setMusic('shot_01', 'tense strings', 2, 0.5);
+      await setMusic('shot_02', 'soft piano', 2, 1.25);
 
       const musicMerge = (await realGql(`mutation($k: ID!) {
         mergeProjectVideos(projectKey: $k, transition: "crossfade", transitionSeconds: 0.15) {
@@ -1962,6 +1980,10 @@ async function main() {
         path.resolve(musicTimeline.music_dir) === path.resolve(musicRoot),
         `music_dir 應指向 output/<劇本>/music，實際 ${musicTimeline.music_dir}`,
       );
+      assert(
+        musicTimeline.cues[0].volume === 0.5 && musicTimeline.cues[1].volume === 1.25,
+        `音樂時間段應帶分鏡 music_volume（未設定預設 1），實際 ${JSON.stringify(musicTimeline.cues.map((cue) => cue.volume))}`,
+      );
       const artifactsWithTimeline = (await realGql(`query($k: ID!) {
         projectArtifacts(projectKey: $k) { videos { name } subtitles { name } musicTimelines { name url } }
       }`, { k: 'demo/story.json' })).data.projectArtifacts;
@@ -1970,6 +1992,48 @@ async function main() {
         '成果物清單應列出 final_*.music.json',
       );
       checks.push('音樂時間段（.music.json）與成果物列表');
+
+      // 音樂可跨鏡頭：music_duration 比該分鏡的時間格長時，cue 延伸到後續分鏡，
+      // 直到音樂長度用完、下一個 cue 開始或影片結束。
+      const mergeMusicTimeline = async () => {
+        const merged = (await realGql(`mutation($k: ID!) {
+          mergeProjectVideos(projectKey: $k) {
+            success message outputUrl mergedShotIds skippedShotIds subtitleFile musicTimeline
+          }
+        }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+        assert(merged.success === true, `跨鏡頭音樂合併應成功：${merged.message}`);
+        const timeline = JSON.parse(await fs.readFile(path.join(ttOutputDir, merged.musicTimeline), 'utf8'));
+        const finalName = decodeURIComponent(path.basename(new URL(merged.outputUrl, realInstance.url).pathname));
+        for (const name of [finalName, merged.subtitleFile, merged.musicTimeline]) {
+          if (name) await fs.rm(path.join(ttOutputDir, name), { force: true });
+        }
+        return timeline;
+      };
+
+      await setMusic('shot_02', '', 0, 1);
+      await setMusic('shot_01', 'tense strings', 6, 1);
+      const spanTimeline = await mergeMusicTimeline();
+      assert(
+        spanTimeline.cues.length === 1
+        && spanTimeline.cues[0].id === 'shot_01'
+        && spanTimeline.cues[0].shot_end_sec === 5
+        && spanTimeline.cues[0].end_sec === 6
+        && spanTimeline.cues[0].duration_sec === 6,
+        `music_duration 較長時音樂應跨過後續分鏡（0–6s，分鏡本身 0–5s）：${JSON.stringify(spanTimeline.cues)}`,
+      );
+
+      await setMusic('shot_01', 'tense strings', 20, 1);
+      await setMusic('shot_02', 'soft piano', 20, 1.25);
+      const clampTimeline = await mergeMusicTimeline();
+      assert(
+        clampTimeline.cues.length === 2
+        && clampTimeline.cues[0].end_sec === clampTimeline.cues[1].start_sec
+        && clampTimeline.cues[1].end_sec === clampTimeline.expected_duration_sec,
+        `跨鏡頭音樂應在下一個 cue 開始或影片結束時收斂：${JSON.stringify(clampTimeline.cues)}`,
+      );
+      await setMusic('shot_01', 'tense strings', 2, 0.5);
+      await setMusic('shot_02', 'soft piano', 2, 1.25);
+      checks.push('音樂跨鏡頭延伸（music_duration 長於分鏡）');
 
       // 忽略含音樂的分鏡：它的音樂不可出現在時間段裡。
       await realGql(`mutation($k: ID!, $s: ID!, $i: Boolean!) {
@@ -2011,8 +2075,14 @@ async function main() {
         return { status: response.status, json: await response.json().catch(() => ({})) };
       };
 
-      // 原始 + 音樂 → .music.mp4
-      const musicBurn = await postBurn('/api/music/burn', { videoFile: mmFinalName, timelineFile: mmTimeline });
+      // 原始 + 音樂 → .music.mp4（同時指定全域音量、duck、fade，應存進 metadata）
+      const musicBurn = await postBurn('/api/music/burn', {
+        videoFile: mmFinalName,
+        timelineFile: mmTimeline,
+        musicVolume: 0.6,
+        duck: false,
+        fade: 0.5,
+      });
       assert(musicBurn.status === 200 && musicBurn.json.ok === true, `音樂燒錄端點應成功，實際：${JSON.stringify(musicBurn.json)}`);
       assert(
         musicBurn.json.fileName === `${mmBase}.music${mmExt}`,
@@ -2020,6 +2090,48 @@ async function main() {
       );
       assert((await fs.stat(path.join(ttOutputDir, musicBurn.json.fileName))).size > 0, '音樂燒錄應產生非空檔案');
       assert(musicBurn.json.tracks === 2, `應混入 2 段音樂，實際 ${musicBurn.json.tracks}`);
+      assert(
+        musicBurn.json.mix?.volume === 0.6 && musicBurn.json.mix?.duck === false && musicBurn.json.mix?.fade === 0.5,
+        `端點應回報套用的混音設定，實際：${JSON.stringify(musicBurn.json.mix)}`,
+      );
+      const savedMusicMeta = (await realGql(`query($k: ID!) {
+        project(key: $k) { data { metadata { music { volume duck fade } } } }
+      }`, { k: 'demo/story.json' })).data.project.data.metadata.music;
+      assert(
+        savedMusicMeta.volume === 0.6 && savedMusicMeta.duck === false && savedMusicMeta.fade === 0.5,
+        `混音設定應存進 metadata.music，實際：${JSON.stringify(savedMusicMeta)}`,
+      );
+      // 工具乾跑：實際音量 = 全域 master × 分鏡 music_volume。
+      const dryBurn = await runProcess(process.execPath, [
+        path.join(realInstance.config.toolsDir, 'burn_music_into_video.mjs'),
+        '--video', path.join(ttOutputDir, mmFinalName),
+        '--timeline', musicTimelinePath,
+        '--music', musicRoot,
+        '--music-volume', '0.5',
+        '--no-duck',
+        '--fade', '0',
+        '--dry-run',
+      ], { timeoutMs: 60000 });
+      const drySummary = parseLastJson(dryBurn.stdout);
+      assert(
+        drySummary?.music_volume === 0.5 && drySummary?.duck === false && drySummary?.fade?.enabled === false,
+        `乾跑摘要應反映 --music-volume / --no-duck / --fade 0，實際：${JSON.stringify({ music_volume: drySummary?.music_volume, duck: drySummary?.duck, fade: drySummary?.fade })}`,
+      );
+      assert(
+        drySummary.tracks[0].cue_volume === 0.5 && drySummary.tracks[0].effective_volume === 0.25
+        && drySummary.tracks[1].cue_volume === 1.25 && drySummary.tracks[1].effective_volume === 0.625,
+        `有效音量應為全域 × 分鏡，實際：${JSON.stringify(drySummary.tracks.map((track) => [track.cue_volume, track.effective_volume]))}`,
+      );
+      assert(
+        drySummary.filter_graph.includes('volume=0.25') && drySummary.filter_graph.includes('volume=0.625'),
+        '濾鏡圖應使用乘算後的有效音量',
+      );
+      const badMix = await postBurn('/api/music/burn', {
+        videoFile: mmFinalName,
+        timelineFile: mmTimeline,
+        musicVolume: 5,
+      });
+      assert(badMix.status === 400 && /音樂音量/.test(badMix.json.error || ''), `非法音樂音量應被拒絕，實際：${JSON.stringify(badMix.json)}`);
 
       // .music.mp4 + 字幕 → .subtitled.music.mp4
       const bothFromMusic = await postBurn('/api/subtitles/burn', {
@@ -2074,8 +2186,8 @@ async function main() {
       ]) {
         if (name) await fs.rm(path.join(ttOutputDir, name), { force: true });
       }
-      await setMusic('shot_01', '', 0);
-      await setMusic('shot_02', '', 0);
+      await setMusic('shot_01', '', 0, 1);
+      await setMusic('shot_02', '', 0, 1);
       await fs.rm(musicRoot, { recursive: true, force: true });
       checks.push('音樂燒錄端點與四種副檔名組合（.subtitled / .music）');
 
@@ -2428,37 +2540,75 @@ async function main() {
     const musicShot2 = musicDetail.data.shots.find((shot) => shot.id === 'shot_02');
     assert(musicShot1.music_prompt === '' && musicShot1.music_duration === 0,
       `未填音樂欄位的分鏡應正規化為空字串／0，實際：${JSON.stringify(musicShot1)}`);
-    assert(musicShot2.music_prompt.includes('cello') && musicShot2.music_duration === 12,
-      `music_prompt / music_duration 應由劇本讀入，實際：${JSON.stringify(musicShot2)}`);
+    assert(musicShot1.music_volume === 1,
+      `未填 music_volume 的分鏡應正規化為 1（跟隨全域），實際：${JSON.stringify(musicShot1)}`);
+    assert(musicShot2.music_prompt.includes('cello') && musicShot2.music_duration === 12 && musicShot2.music_volume === 0.5,
+      `music_prompt / music_duration / music_volume 應由劇本讀入，實際：${JSON.stringify(musicShot2)}`);
+    assert(
+      musicDetail.data.metadata.music.volume === 0.35
+      && musicDetail.data.metadata.music.duck === true
+      && musicDetail.data.metadata.music.fade === 1.2,
+      `metadata.music 應有預設混音設定，實際：${JSON.stringify(musicDetail.data.metadata.music)}`,
+    );
     assert(Array.isArray(musicDetail.assets.music) && musicDetail.assets.music.length === 2,
       'assets.music 應為每個分鏡各回一筆');
 
-    const updatedMusic = (await queryOk(`mutation($k: ID!, $s: ID!, $mp: String!, $md: Float!) {
-      updateShot(projectKey: $k, shotId: $s, musicPrompt: $mp, musicDuration: $md) {
-        success message shots { id prompt duration music_prompt music_duration }
+    const updatedMusic = (await queryOk(`mutation($k: ID!, $s: ID!, $mp: String!, $md: Float!, $mv: Float!) {
+      updateShot(projectKey: $k, shotId: $s, musicPrompt: $mp, musicDuration: $md, musicVolume: $mv) {
+        success message shots { id prompt duration music_prompt music_duration music_volume }
       }
     }`, {
       k: 'musicproj/story.json',
       s: 'shot_02',
       mp: 'Warm solo piano with soft strings',
       md: 18,
+      mv: 0.8,
     })).updateShot;
-    assert(updatedMusic.success === true && updatedMusic.message.includes('music_prompt') && updatedMusic.message.includes('music_duration=18s'),
-      `updateShot 應可更新音樂欄位並回報，實際：${JSON.stringify(updatedMusic)}`);
+    assert(
+      updatedMusic.success === true
+      && updatedMusic.message.includes('music_prompt')
+      && updatedMusic.message.includes('music_duration=18s')
+      && updatedMusic.message.includes('music_volume=0.8'),
+      `updateShot 應可更新音樂欄位並回報，實際：${JSON.stringify(updatedMusic)}`,
+    );
     const musicShotAfter = updatedMusic.shots.find((shot) => shot.id === 'shot_02');
-    assert(musicShotAfter.music_prompt === 'Warm solo piano with soft strings' && musicShotAfter.music_duration === 18,
-      'updateShot 回傳的 shots 應反映新的音樂欄位');
+    assert(
+      musicShotAfter.music_prompt === 'Warm solo piano with soft strings'
+      && musicShotAfter.music_duration === 18
+      && musicShotAfter.music_volume === 0.8,
+      'updateShot 回傳的 shots 應反映新的音樂欄位',
+    );
     assert(musicShotAfter.prompt === MUSIC_STORY.shots[1].prompt && musicShotAfter.duration === MUSIC_STORY.shots[1].duration,
       '只更新音樂欄位時不應改動影片 prompt / duration');
     const musicDisk = JSON.parse(await fs.readFile(path.join(musicProjectDir, 'story.json'), 'utf8'));
-    assert(musicDisk.shots[1].music_prompt === 'Warm solo piano with soft strings' && musicDisk.shots[1].music_duration === 18,
-      '音樂欄位應寫回劇本 JSON');
+    assert(
+      musicDisk.shots[1].music_prompt === 'Warm solo piano with soft strings'
+      && musicDisk.shots[1].music_duration === 18
+      && musicDisk.shots[1].music_volume === 0.8,
+      '音樂欄位應寫回劇本 JSON',
+    );
     assert(musicDisk.meta?.note === 'keep_music', '更新音樂欄位應保留頂層未知欄位');
+
+    const zeroMusicVolume = (await queryOk(`mutation($k: ID!, $s: ID!, $mv: Float!) {
+      updateShot(projectKey: $k, shotId: $s, musicVolume: $mv) { success shots { id music_volume } }
+    }`, { k: 'musicproj/story.json', s: 'shot_02', mv: 0 })).updateShot;
+    assert(
+      zeroMusicVolume.success === true && zeroMusicVolume.shots.find((shot) => shot.id === 'shot_02').music_volume === 0,
+      'music_volume = 0 應代表靜音並被接受',
+    );
+    await queryOk(`mutation($k: ID!, $s: ID!, $mv: Float!) {
+      updateShot(projectKey: $k, shotId: $s, musicVolume: $mv) { success }
+    }`, { k: 'musicproj/story.json', s: 'shot_02', mv: 0.8 });
 
     const badMusicDuration = await mutationError(`mutation($k: ID!, $s: ID!) {
       updateShot(projectKey: $k, shotId: $s, musicDuration: -1) { success }
     }`, { k: 'musicproj/story.json', s: 'shot_02' });
     assert(badMusicDuration.includes('music_duration'), `非法 music_duration 應被拒絕，實際：${badMusicDuration}`);
+
+    const badMusicVolume = await mutationError(`mutation($k: ID!, $s: ID!, $mv: Float!) {
+      updateShot(projectKey: $k, shotId: $s, musicVolume: $mv) { success }
+    }`, { k: 'musicproj/story.json', s: 'shot_02', mv: 2.5 });
+    assert(badMusicVolume.includes('music_volume'), `非法 music_volume 應被拒絕，實際：${badMusicVolume}`);
 
     const emptyMusicPromptErr = await mutationError(`mutation($k: ID!, $s: ID!) {
       generateShotMusic(projectKey: $k, shotId: $s) { success }

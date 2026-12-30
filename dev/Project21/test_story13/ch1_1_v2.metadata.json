@@ -2,7 +2,7 @@
   "projectKey": "test_story13/ch1_1_v2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-30T08:43:10.028Z",
+  "updatedAt": "2026-12-30T09:47:33.623Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
@@ -26,5 +26,10 @@
     "disableComment": false,
     "disableDuet": false,
     "disableStitch": false
+  },
+  "music": {
+    "volume": 0.6,
+    "duck": false,
+    "fade": 1.2
   }
 }

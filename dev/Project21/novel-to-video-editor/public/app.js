@@ -334,7 +334,7 @@ const Q_PROJECT = `
       key
       data {
         references { id type prompt }
-        shots { id prompt duration dialog ref_ids music_prompt music_duration }
+        shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume }
         metadata {
           name
           description
@@ -347,6 +347,7 @@ const Q_PROJECT = `
           links { targetKey targetName targetExists }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
+          music { volume duck fade }
         }
       }
       assets {
@@ -481,7 +482,7 @@ const M_UPDATE_REF = `
 `;
 
 const M_UPDATE_SHOT = `
-  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int, $musicPrompt: String, $musicDuration: Float) {
+  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int, $musicPrompt: String, $musicDuration: Float, $musicVolume: Float) {
     updateShot(
       projectKey: $projectKey
       shotId: $shotId
@@ -489,6 +490,7 @@ const M_UPDATE_SHOT = `
       duration: $duration
       musicPrompt: $musicPrompt
       musicDuration: $musicDuration
+      musicVolume: $musicVolume
     ) {
       success projectKey targetId message
     }
@@ -746,24 +748,31 @@ function isEditing(kind, id) {
   return Boolean(state.editing && state.editing.kind === kind && state.editing.id === id);
 }
 
-/** 卡片內的就地編輯表單（ref 只有 prompt；shot 是影片 prompt/duration；shot-music 是音樂提示詞/長度）。 */
-function renderEditForm(kind, id, { prompt, duration = null, musicPrompt = '', musicDuration = 0 }) {
+/** 卡片內的就地編輯表單（ref 只有 prompt；shot 是影片 prompt/duration；shot-music 是音樂提示詞/長度/音量）。 */
+function renderEditForm(kind, id, { prompt, duration = null, musicPrompt = '', musicDuration = 0, musicVolume = 1 }) {
   if (kind === 'shot-music') {
+    const volumePct = Math.round((Number.isFinite(Number(musicVolume)) ? Number(musicVolume) : 1) * 100);
     return `
       <div class="edit-form" data-edit="${esc(`shot-music:${id}`)}">
         <label class="edit-field">
           <span>音樂提示詞</span>
           <textarea data-field="music_prompt" rows="4" spellcheck="false" placeholder="描述配樂風格、樂器與情緒；留空表示不配樂">${esc(musicPrompt)}</textarea>
         </label>
-        <label class="edit-field duration-field">
-          <span>音樂長度（秒）</span>
-          <input type="number" data-field="music_duration" min="0" max="360" step="1" value="${esc(musicDuration ?? 0)}">
-        </label>
+        <div class="edit-row">
+          <label class="edit-field duration-field">
+            <span>音樂長度（秒）</span>
+            <input type="number" data-field="music_duration" min="0" max="360" step="1" value="${esc(musicDuration ?? 0)}">
+          </label>
+          <label class="edit-field duration-field">
+            <span>音樂音量（%，100 = 跟隨全域）</span>
+            <input type="number" data-field="music_volume" min="0" max="200" step="5" value="${esc(volumePct)}">
+          </label>
+        </div>
         <div class="edit-actions">
           <button type="button" class="btn primary" data-action="save-edit" data-kind="shot-music" data-id="${esc(id)}">儲存</button>
           <button type="button" class="btn ghost" data-action="cancel-edit">取消</button>
         </div>
-        <p class="edit-hint">儲存會直接改寫劇本 JSON 的 music_prompt / music_duration。</p>
+        <p class="edit-hint">儲存會直接改寫劇本 JSON 的 music_prompt / music_duration / music_volume（100% = 跟隨全域音量、0% = 靜音；實際音量 = 全域 × 分鏡）。</p>
       </div>
     `;
   }
@@ -1221,11 +1230,24 @@ function burnOutputName(videoName, { subtitles = false, music = false } = {}) {
   return `${base}${wantSub ? '.subtitled' : ''}${wantMusic ? '.music' : ''}${ext}`;
 }
 
+/** 音樂燒錄的全域混音預設：讀專案 metadata.music，缺值時退回工具預設。 */
+function musicMixDefaults() {
+  const mix = state.project?.data?.metadata?.music || {};
+  const volume = Number(mix.volume);
+  const fade = Number(mix.fade);
+  return {
+    volume: Number.isFinite(volume) && volume >= 0 && volume <= 2 ? volume : 0.35,
+    duck: typeof mix.duck === 'boolean' ? mix.duck : true,
+    fade: Number.isFinite(fade) && fade >= 0 && fade <= 30 ? fade : 1.2,
+  };
+}
+
 function burnFormDefaults() {
   return {
     video: burnableVideos()[0]?.name || '',
     subtitle: (state.artifacts?.subtitles || [])[0]?.name || '',
     timeline: (state.artifacts?.musicTimelines || [])[0]?.name || '',
+    ...musicMixDefaults(),
   };
 }
 
@@ -1233,11 +1255,24 @@ function syncBurnFormFromDom() {
   const panel = document.querySelector('.burn-panel');
   if (!panel) return;
   const current = state.burnForm || burnFormDefaults();
+  const volumeRaw = panel.querySelector('[data-role="burn-volume"]')?.value;
+  const volumePct = Number(volumeRaw);
+  const fadeRaw = panel.querySelector('[data-role="burn-fade"]')?.value;
+  const fadeNum = Number(fadeRaw);
   state.burnForm = {
     ...current,
     video: panel.querySelector('[data-role="burn-video"]')?.value || current.video || '',
     subtitle: panel.querySelector('[data-role="burn-subtitle"]')?.value || current.subtitle || '',
     timeline: panel.querySelector('[data-role="burn-timeline"]')?.value || current.timeline || '',
+    volume: volumeRaw !== undefined && volumeRaw !== '' && Number.isFinite(volumePct)
+      ? Math.min(2, Math.max(0, volumePct / 100))
+      : current.volume,
+    fade: fadeRaw !== undefined && fadeRaw !== '' && Number.isFinite(fadeNum)
+      ? Math.min(30, Math.max(0, fadeNum))
+      : current.fade,
+    duck: panel.querySelector('[data-role="burn-duck"]')
+      ? Boolean(panel.querySelector('[data-role="burn-duck"]').checked)
+      : current.duck,
   };
 }
 
@@ -1262,6 +1297,12 @@ function renderBurnPanel() {
   const busy = Boolean(state.burnBusy);
   const canBurnSub = Boolean(selectedVideo && !videoHasSubtitle && selectedSubtitle) && !busy;
   const canBurnMusic = Boolean(selectedVideo && !videoHasMusic && selectedTimeline) && !busy;
+  const mixDefaults = musicMixDefaults();
+  const mixVolume = Number.isFinite(Number(form.volume)) ? Number(form.volume) : mixDefaults.volume;
+  const mixFade = Number.isFinite(Number(form.fade)) ? Number(form.fade) : mixDefaults.fade;
+  const mixDuck = typeof form.duck === 'boolean' ? form.duck : mixDefaults.duck;
+  const volumePct = Math.round(mixVolume * 100);
+  const volumeDb = mixVolume > 0 ? `${(20 * Math.log10(mixVolume)).toFixed(1)} dB` : '靜音';
 
   const videoOptions = videos.length
     ? videos.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedVideo ? 'selected' : ''}>${esc(item.name)}（${esc(burnTagLabel(item.name))}）${item.updatedAt ? ` · ${esc(shortDate(item.updatedAt))}` : ''}</option>`).join('')
@@ -1299,6 +1340,18 @@ function renderBurnPanel() {
           <select data-role="burn-timeline" ${timelines.length && !videoHasMusic ? '' : 'disabled'}>${timelineOptions}</select>
         </label>
       </div>
+      <div class="burn-mix-fields">
+        <label class="edit-field"><span>音樂音量（%・約 ${esc(volumeDb)}）</span>
+          <input type="number" data-role="burn-volume" min="0" max="200" step="5" value="${esc(volumePct)}" ${busy ? 'disabled' : ''}>
+        </label>
+        <label class="edit-field"><span>淡入／淡出（秒）</span>
+          <input type="number" data-role="burn-fade" min="0" max="30" step="0.1" value="${esc(mixFade)}" ${busy ? 'disabled' : ''}>
+        </label>
+        <label class="switch burn-duck-switch" title="人聲出現時以 sidechain 壓低音樂；關閉則音樂維持固定音量">
+          <input type="checkbox" data-role="burn-duck" ${mixDuck ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+          人聲出現時壓低音樂（duck）
+        </label>
+      </div>
       <div class="upload-actions">
         <button type="button" class="btn primary" data-action="burn-subtitles" ${canBurnSub ? '' : 'disabled'}>
           ${state.burnBusy === 'subtitles' ? '燒錄字幕中…（可能需要幾分鐘）' : '燒錄字幕'}
@@ -1306,7 +1359,7 @@ function renderBurnPanel() {
         <button type="button" class="btn primary" data-action="burn-music" ${canBurnMusic ? '' : 'disabled'}>
           ${state.burnBusy === 'music' ? '燒錄音樂中…' : '燒錄音樂'}
         </button>
-        <span class="hint">${hintHtml}</span>
+        <span class="hint">${hintHtml} 音樂實際音量 = 全域音量 × 分鏡 <code>music_volume</code>；混音設定會記在專案 metadata。</span>
       </div>
       ${result}
     </div>
@@ -2424,6 +2477,7 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
 
   const musicPrompt = String(shot.music_prompt ?? '');
   const musicDuration = Number(shot.music_duration) || 0;
+  const musicVolume = Number.isFinite(Number(shot.music_volume)) ? Number(shot.music_volume) : 1;
   const musicFiles = musicAsset?.files || [];
   const musicUrls = musicAsset?.urls || [];
   const musicUrl = musicAsset?.selectedUrl || musicUrls[0] || null;
@@ -2457,11 +2511,12 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
         </div>`;
 
   const musicBody = editingMusic
-    ? renderEditForm('shot-music', shot.id, { musicPrompt, musicDuration })
+    ? renderEditForm('shot-music', shot.id, { musicPrompt, musicDuration, musicVolume })
     : `
         <p class="music-prompt ${musicPrompt.trim() ? '' : 'empty'}">${musicPrompt.trim() ? esc(musicPrompt) : '（未填寫音樂提示詞，不配樂）'}</p>
         <div class="music-meta">
           <span class="music-duration">音樂長度：${musicDuration > 0 ? `${musicDuration}s` : `未設定（生成時改用分鏡長度 ${shot.duration}s）`}</span>
+          <span class="music-volume">音量：${musicVolume <= 0 ? '靜音' : `${Math.round(musicVolume * 100)}%`}${Math.abs(musicVolume - 1) < 0.0001 ? '（跟隨全域）' : ''}</span>
           <span class="muted">${musicFiles.length ? `已生成 ${musicFiles.length} 個檔案` : '尚無音樂檔'}</span>
         </div>
         ${musicUrl ? `<div class="music-player"><audio src="${esc(musicUrl)}" controls preload="metadata"></audio></div>` : ''}
@@ -3561,6 +3616,7 @@ async function saveEdit(kind, id) {
   if (kind === 'shot-music') {
     const promptEl = form.querySelector('[data-field="music_prompt"]');
     const durationEl = form.querySelector('[data-field="music_duration"]');
+    const volumeEl = form.querySelector('[data-field="music_volume"]');
     const musicPrompt = promptEl ? promptEl.value : '';
     const durationRaw = durationEl ? durationEl.value.trim() : '';
     const musicDuration = Number(durationRaw);
@@ -3569,12 +3625,20 @@ async function saveEdit(kind, id) {
       durationEl?.focus();
       return;
     }
+    const volumeRaw = volumeEl ? volumeEl.value.trim() : '100';
+    const volumePct = Number(volumeRaw);
+    if (volumeRaw === '' || !Number.isFinite(volumePct) || volumePct < 0 || volumePct > 200) {
+      showToast('音樂音量必須是 0-200 的百分比（100 = 跟隨全域）', 'error');
+      volumeEl?.focus();
+      return;
+    }
     busyKey = `edit:${kind}:${id}`;
     request = () => gql(M_UPDATE_SHOT, {
       projectKey: state.project.key,
       shotId: id,
       musicPrompt,
       musicDuration,
+      musicVolume: volumePct / 100,
     });
   } else if (kind === 'ref') {
     const promptEl = form.querySelector('[data-field="prompt"]');
@@ -4364,7 +4428,14 @@ async function burnSubtitles() {
     showToast(`已燒錄字幕：${payload.fileName}`, 'ok');
     // 重新抓成果物，新的 .subtitled 檔會出現在上傳清單最前面
     await refreshProject({ keepMerge: true });
-    state.burnForm = { video: form.video, subtitle: form.subtitle, timeline: form.timeline };
+    state.burnForm = {
+      video: form.video,
+      subtitle: form.subtitle,
+      timeline: form.timeline,
+      volume: form.volume,
+      duck: form.duck,
+      fade: form.fade,
+    };
   } catch (error) {
     state.burnResult = { ok: false, error: error.message || String(error) };
     showToast(String(error.message || error).split('\n')[0], 'error');
@@ -4403,6 +4474,9 @@ async function burnMusic() {
         projectKey: state.project.key,
         videoFile: form.video,
         timelineFile: form.timeline,
+        musicVolume: form.volume,
+        duck: form.duck,
+        fade: form.fade,
       }),
     });
     const payload = await response.json().catch(() => ({}));
@@ -4411,7 +4485,14 @@ async function burnMusic() {
     showToast(`已燒錄音樂：${payload.fileName}`, 'ok');
     // 重新抓成果物，新的 .music 檔會出現在上傳清單最前面
     await refreshProject({ keepMerge: true });
-    state.burnForm = { video: form.video, subtitle: form.subtitle, timeline: form.timeline };
+    state.burnForm = {
+      video: form.video,
+      subtitle: form.subtitle,
+      timeline: form.timeline,
+      volume: form.volume,
+      duck: form.duck,
+      fade: form.fade,
+    };
   } catch (error) {
     state.burnResult = { ok: false, error: error.message || String(error) };
     showToast(String(error.message || error).split('\n')[0], 'error');
@@ -4843,7 +4924,7 @@ projectView.addEventListener('change', (event) => {
   if (input.matches('[name="yt-video"], [name="yt-subtitle"], [data-role="yt-privacy"]')) {
     syncUploadFormFromDom();
   }
-  if (input.matches('[data-role="burn-video"], [data-role="burn-subtitle"], [data-role="burn-timeline"]')) {
+  if (input.matches('[data-role="burn-video"], [data-role="burn-subtitle"], [data-role="burn-timeline"], [data-role="burn-volume"], [data-role="burn-fade"], [data-role="burn-duck"]')) {
     syncBurnFormFromDom();
     // 重繪讓輸出檔名預覽與按鈕狀態跟著更新。
     renderProject();

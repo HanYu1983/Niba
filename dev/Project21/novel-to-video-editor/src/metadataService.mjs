@@ -59,6 +59,20 @@ function normalizeRefModel(value) {
   return trimmed && REF_MODEL_RE.test(trimmed) ? trimmed : '';
 }
 
+/** 音樂混音預設（全域 master 音量、人聲 ducking、淡入淡出秒數）。 */
+export const DEFAULT_MUSIC_META = { volume: 0.35, duck: true, fade: 1.2 };
+
+function normalizeMusicMeta(raw) {
+  const settings = isPlainObject(raw) ? raw : {};
+  const volume = Number(settings.volume);
+  const fade = Number(settings.fade);
+  return {
+    volume: Number.isFinite(volume) && volume >= 0 && volume <= 2 ? volume : DEFAULT_MUSIC_META.volume,
+    duck: typeof settings.duck === 'boolean' ? settings.duck : DEFAULT_MUSIC_META.duck,
+    fade: Number.isFinite(fade) && fade >= 0 && fade <= 30 ? fade : DEFAULT_MUSIC_META.fade,
+  };
+}
+
 function normalizeGenerationSettings(raw) {
   const settings = isPlainObject(raw) ? raw : {};
   const size = normalizeVideoSize(settings.width, settings.height);
@@ -137,6 +151,8 @@ export function emptyMetadata(projectKey) {
       disableDuet: false,
       disableStitch: false,
     },
+    // 音樂燒錄的混音設定（全域 master 音量；實際音量再乘上分鏡 music_volume）。
+    music: { ...DEFAULT_MUSIC_META },
   };
 }
 
@@ -186,6 +202,7 @@ function normalizeMetadata(raw, projectKey) {
     if (typeof raw.tiktok.disableDuet === 'boolean') metadata.tiktok.disableDuet = raw.tiktok.disableDuet;
     if (typeof raw.tiktok.disableStitch === 'boolean') metadata.tiktok.disableStitch = raw.tiktok.disableStitch;
   }
+  metadata.music = normalizeMusicMeta(raw.music);
   return metadata;
 }
 
@@ -247,6 +264,7 @@ export async function writeMetadata(project, metadata) {
       disableDuet: Boolean(tiktok.disableDuet),
       disableStitch: Boolean(tiktok.disableStitch),
     },
+    music: normalizeMusicMeta(metadata.music),
   };
   await writeFileAtomic(project.metadataPath, `${JSON.stringify(payload, null, 2)}\n`);
   return payload;
@@ -461,6 +479,41 @@ export async function updateTiktokMeta(project, { title, privacy, disableComment
 }
 
 /**
+ * 更新音樂燒錄的全域混音設定（存於專案 metadata，不寫進劇本 JSON）。
+ * volume 為線性倍率 0–2（1 = 100%）；fade 為秒數 0–30；只傳其中一項時其他維持目前值。
+ */
+export async function updateMusicMeta(project, { volume, duck, fade } = {}) {
+  const metadata = await readMetadata(project);
+  const current = normalizeMusicMeta(metadata.music);
+
+  let nextVolume = current.volume;
+  if (volume !== undefined && volume !== null) {
+    const value = Number(volume);
+    if (!Number.isFinite(value) || value < 0 || value > 2) {
+      throw new Error('音樂音量必須是 0 到 2 的數字（1 = 100%）');
+    }
+    nextVolume = value;
+  }
+
+  let nextFade = current.fade;
+  if (fade !== undefined && fade !== null) {
+    const value = Number(fade);
+    if (!Number.isFinite(value) || value < 0 || value > 30) {
+      throw new Error('淡入淡出秒數必須是 0 到 30 的數字');
+    }
+    nextFade = value;
+  }
+
+  metadata.music = {
+    volume: nextVolume,
+    duck: typeof duck === 'boolean' ? duck : current.duck,
+    fade: nextFade,
+  };
+  metadata.updatedAt = new Date().toISOString();
+  return writeMetadata(project, metadata);
+}
+
+/**
  * 自動選用：僅在尚未指定時寫入，之後重新生成新版本不會擅自改掉使用者的選擇。
  */
 export async function autoSelectRef(project, refId, fileName) {
@@ -637,5 +690,6 @@ export async function toGraphQLMetadata(config, project, metadata) {
       disableDuet: Boolean(metadata.tiktok?.disableDuet),
       disableStitch: Boolean(metadata.tiktok?.disableStitch),
     },
+    music: normalizeMusicMeta(metadata.music),
   };
 }

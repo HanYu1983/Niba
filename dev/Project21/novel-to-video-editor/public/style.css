@@ -788,6 +788,7 @@ body {
 }
 
 .music-duration { color: var(--muted); }
+.music-volume { color: var(--muted); }
 
 .music-player audio {
   display: block;
@@ -1510,6 +1511,27 @@ body {
   gap: 12px;
 }
 
+/* 燒錄：全域音量、淡入淡出秒數與 duck 開關 */
+.burn-mix-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.burn-duck-switch {
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* 編輯表單：兩個欄位並排（例如音樂長度＋音量） */
+.edit-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .burn-panel code {
   padding: 1px 5px;
   border-radius: 5px;
@@ -1889,6 +1911,9 @@ body {
   .upload-grid,
   .upload-fields,
   .burn-fields { grid-template-columns: 1fr; }
+  .burn-mix-fields { grid-template-columns: 1fr; }
+  .burn-duck-switch { padding-bottom: 0; }
+  .edit-row { grid-template-columns: 1fr; }
   .artifact-row { grid-template-columns: auto minmax(0, 1fr) auto; }
   .artifact-row a { grid-column: 2 / -1; }
 

@@ -356,13 +356,14 @@ HTTP 端點：
 | `POST /api/tiktok/upload` | body 為 `{ projectKey, videoFile, subtitleFile?, mode?, title?, privacy, disableComment, disableDuet, disableStitch }`，`mode` 為 `draft`（預設）或 `direct`；`title` 省略時取專案 metadata 的 `name`（再用檔名）。先寫 metadata，若指定 `subtitleFile` 會先呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 燒字幕，再初始化上傳並 PUT 影片，回傳 `publishId`、`mode` 與 `burned`。若 `videoFile` 已含 `.subtitled`，`subtitleFile` 會自動忽略（不驗證、不燒錄），回傳 `ignoredSubtitleFile` 且 `burned: false`。 |
 | `GET /api/tiktok/publish-status?publishId=...` | 查詢發布狀態：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `SEND_TO_USER_INBOX` / `PUBLISH_COMPLETE` / `FAILED`；`FAILED` 會附上中文 `failReasonText`。 |
 | `POST /api/subtitles/burn` | body 為 `{ projectKey, videoFile, subtitleFile }`；呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把 SRT 燒成硬字幕，輸出同目錄的 `<原名>.subtitled.<ext>`（原檔不動；若原檔已含 `.music` 則輸出 `.subtitled.music.<ext>`），回傳 `fileName`、`url`、`size`。檔名已含 `.subtitled` 的影片會被拒絕，不需要登入任何平台。 |
-| `POST /api/music/burn` | body 為 `{ projectKey, videoFile, timelineFile }`；呼叫 `workspace/tools/burn_music_into_video.mjs` 依 `.music.json` 把音樂混進音軌，輸出同目錄的 `<原名>.music.<ext>`（原檔不動；若原檔已含 `.subtitled` 則輸出 `.subtitled.music.<ext>`），回傳 `fileName`、`url`、`size`、`tracks`。檔名已含 `.music` 的影片會被拒絕。 |
+| `POST /api/music/burn` | body 為 `{ projectKey, videoFile, timelineFile, musicVolume?, duck?, fade? }`；呼叫 `workspace/tools/burn_music_into_video.mjs` 依 `.music.json` 把音樂混進音軌，輸出同目錄的 `<原名>.music.<ext>`（原檔不動；若原檔已含 `.subtitled` 則輸出 `.subtitled.music.<ext>`），回傳 `fileName`、`url`、`size`、`tracks`、`mix`。檔名已含 `.music` 的影片會被拒絕。`musicVolume`（0–2 線性，1 = 100%）、`duck`、`fade`（秒）為全域混音設定：有帶就更新並存入專案 `metadata.music`（`{ volume, duck, fade }`），沒帶則沿用上次的值；實際每段音量 = `volume` × 分鏡 `music_volume`。 |
 
 UI 流程：
 
 - 「合併 / YouTube」分頁最上方是「專案資訊」（名稱／簡介），接著是「字幕／音樂燒錄」區塊。燒錄成品用副檔名標記四種組合：原始 `final_xxx.mp4`、只燒字幕 `.subtitled.mp4`、只燒音樂 `.music.mp4`、兩者都燒 `.subtitled.music.mp4`（固定 `.subtitled` 在前）。
   - 影片下拉列出所有成果物並標示目前狀態（原始／已燒字幕／已燒音樂／字幕＋音樂），只排除已同時含兩者的成品；字幕檔與音樂時間段下拉都預設選**最後生成的檔案**，若所選影片已含該種標記則停用該欄位與按鈕（不可重複燒同一種）。
   - 選 `.music.mp4` 補燒字幕、或選 `.subtitled.mp4` 補燒音樂，都會輸出 `.subtitled.music.mp4`；`.subtitled.music.mp4` 依序保留兩者（字幕燒錄會重編畫面並複製音軌，音樂燒錄只混音並複製畫面）。完成後重新整理成果物，可直接在下方 YouTube／TikTok 清單選用（不需登入平台）。
+  - 音樂燒錄另有全域混音欄位：**音樂音量（%）**（0–200%，顯示約略 dB）、**淡入／淡出（秒）**與**人聲出現時壓低音樂（duck）**開關，預設 35% / 1.2s / 開啟。按「燒錄音樂」時一併送到 `/api/music/burn` 並存進專案 `metadata.music`，下次打開沿用；實際每段音量 = 全域音量 × 分鏡 `music_volume`（在分鏡音樂區塊的「編輯」以 0–200% 設定，100% = 跟隨全域、0% = 靜音），所以只改全域音量時不必重新合併，重新燒錄即可。
 - 「合併 / YouTube」分頁新增「TikTok 上傳」區塊：選擇 `final_*.mp4`、發布模式、選擇隱私，可關閉留言／合拍／拼接；**標題自動使用專案名稱**（面板不再有標題輸入框）。**發布模式預設「存成草稿」**（未審核 App 也能用）；草稿模式下標題與隱私等設定由 App 內決定，欄位會停用。
 - 面板會顯示目前授權的 TikTok 帳號暱稱／頭像與最長影片秒數，**隱私選項依 `creator_info` 的 `privacy_level_options` 產生**（不再固定列出四個），避免 `privacy_level_option_mismatch`；取不到時才退回預設四項。
 - **字幕**：TikTok Content Posting API 沒有字幕檔上傳端點。面板預設選最後生成的 `final_*.srt`（若選定影片有同名字幕則優先選它），上傳前呼叫 `workspace/tools/burn_subtitles_into_video.mjs` 把字幕燒成硬字幕再上傳；選「不燒錄字幕」則上傳原始影片。若選到檔名含 `.subtitled` 的成品，面板會自動改成「不燒錄字幕」並停用字幕下拉；即使 API 仍帶 `subtitleFile`，後端也會自動忽略，避免重複燒錄。
@@ -410,11 +411,11 @@ UI 流程：
 
 - 只動指定欄位，其餘欄位（包含 `refs`、`render` 等工具自訂欄位）原樣保留；寫回維持 2 空白縮排與結尾換行。
 - `duration` 必須是 `0-60` 的整數（UI 也照此驗證），`prompt` 可為空字串。
-- `updateShot` 也接受 `musicPrompt` / `musicDuration`，用來改寫 v2 劇本分鏡的 `music_prompt`（字串）與 `music_duration`（>= 0 的秒數）。
+- `updateShot` 也接受 `musicPrompt` / `musicDuration` / `musicVolume`，用來改寫 v2 劇本分鏡的 `music_prompt`（字串）、`music_duration`（>= 0 的秒數）與 `music_volume`（0–2 的相對音量，1 = 跟隨全域、0 = 靜音）。
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
-- 對應 UI：參考圖卡片的「編輯」在標題右側；分鏡卡片分成**影片**與**音樂**兩個區塊，各自的「編輯」按鈕在各自區塊的標題列（影片改 prompt / duration，音樂改 `music_prompt` / `music_duration`）。分鏡標題列的「RAW」仍編輯整個分鏡物件的原始 JSON（含影片與音樂欄位）。
+- 對應 UI：參考圖卡片的「編輯」在標題右側；分鏡卡片分成**影片**與**音樂**兩個區塊，各自的「編輯」按鈕在各自區塊的標題列（影片改 prompt / duration，音樂改 `music_prompt` / `music_duration` / `music_volume`，音量以百分比 0–200% 編輯）。分鏡標題列的「RAW」仍編輯整個分鏡物件的原始 JSON（含影片與音樂欄位）。
 
-### 分鏡音樂（v2 劇本的 `music_prompt` / `music_duration`）
+### 分鏡音樂（v2 劇本的 `music_prompt` / `music_duration` / `music_volume`）
 
 v2 劇本把配樂資訊放在每個 `shots[]` 元素裡：
 
@@ -424,12 +425,13 @@ v2 劇本把配樂資訊放在每個 `shots[]` 元素裡：
   "prompt": "...",
   "duration": 10,
   "music_prompt": "Low, somber cello drone with sparse piano notes...",
-  "music_duration": 30
+  "music_duration": 30,
+  "music_volume": 1
 }
 ```
 
-- 這兩個欄位可省略：`music_prompt` 預設空字串、`music_duration` 預設 `0`；`music_duration` 必須是 >= 0 的數字。
-- UI 的音樂區塊會顯示音樂提示詞、音樂長度、已生成的音樂檔數量與最新檔案的播放器；「生成音樂」按鈕呼叫 `generateShotMusic(projectKey, shotId)`。
+- 這三個欄位可省略：`music_prompt` 預設空字串、`music_duration` 預設 `0`、`music_volume` 預設 `1`；`music_duration` 必須是 >= 0 的數字，`music_volume` 必須是 0–2 的數字（1 = 跟隨全域音量、0 = 靜音）。
+- UI 的音樂區塊會顯示音樂提示詞、音樂長度、音量百分比、已生成的音樂檔數量與最新檔案的播放器；「生成音樂」按鈕呼叫 `generateShotMusic(projectKey, shotId)`。
 - 真實模式會叫用 `workspace/tools/generate_music_from_json_v2.mjs --json <劇本> --output <output/劇本/music> --id <shotId> --force`，產物落在 `output/<劇本檔名>/music/<shotId>/<shotId>_NNNNN_.mp3`；`music_prompt` 為空時按鈕停用、API 也會拒絕。
 - `music_duration` 為 0 時，工具與 API 會退回使用該分鏡的 `duration` 當作配樂長度。
 - 音樂檔透過 `/assets/<資料夾>/<outputDirName>/<劇本>/music/<shotId>/<檔名>` 提供播放；`ProjectAssets.music` 會列出每個分鏡的音樂檔（新到舊）與最新檔案 URL。
@@ -760,7 +762,7 @@ mutation {
   ) { success message targetId shots { id duration } }
 }
 
-# 修改分鏡的 prompt / duration / music_prompt / music_duration（可只傳其中幾個）
+# 修改分鏡的 prompt / duration / music_prompt / music_duration / music_volume（可只傳其中幾個）
 mutation {
   updateShot(
     projectKey: "test_story5/story.json"
@@ -769,7 +771,8 @@ mutation {
     duration: 6
     musicPrompt: "Low, somber cello drone with sparse piano notes"
     musicDuration: 30
-  ) { success message targetId shots { id prompt duration music_prompt music_duration } }
+    musicVolume: 0.8
+  ) { success message targetId shots { id prompt duration music_prompt music_duration music_volume } }
 }
 
 # 依分鏡的 music_prompt / music_duration 提交 ComfyUI 生成配樂
@@ -971,7 +974,7 @@ mutation {
 - **參考圖**：工具把圖寫進 `refs/<refId>/plate_*.png`，編輯器只回傳新產生（或最新）的檔名與 URL，不寫 metadata。**參考音訊**（`type: "audio"`）寫進 `refs/<refId>/*.wav`，編輯器以 `audio` 類型只挑音訊檔（`listReferenceFiles`）。
 - **參考圖暫存**：`generate_videos_from_json.mjs` 只會挑 `<refs>/<refId>/` 內最新且符合類型的檔（圖片或音訊）。解析器會優先用使用者手動選用的版本，沒有手動選用時取最新；再把這次實際要用的圖／音訊複製到 `output/<劇本檔名>/.refs_stage_*`，用 `--refs` 指過去，跑完即刪。`resolveShotReferences` 回傳的每筆參考都帶 `kind: "image" | "audio"`。
 - **seed**：`generation.video.seed + 既有版本數 × seedStep`。同一分鏡第一次是 100，重生成會遞增，避免拿到一模一樣的結果；`seed: null` 表示交給工具隨機。
-- **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，不知道「選用／忽略」。編輯器先依 metadata 過濾忽略清單，對每個分鏡以手動選用版本優先、否則取最新影片，把檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含未忽略分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕（`MergeResult.subtitleFile`）與 `final_<timestamp>.music.json` 音樂時間段（`MergeResult.musicTimeline`）；時間段只含實際參與合併的分鏡，被忽略的分鏡不會有音樂 cue。成果物列表（`projectArtifacts`）新增 `musicTimelines` 欄位，列出 `final_*.music.json`。
+- **合併**：`concat_videos_from_report.mjs` 依 jobs 順序抓每個 id 資料夾內最新的影片，不知道「選用／忽略」。編輯器先依 metadata 過濾忽略清單，對每個分鏡以手動選用版本優先、否則取最新影片，把檔案硬連結（失敗則複製）進 `output/<劇本檔名>/.merge_stage_*`，並產生一份只含未忽略分鏡的 `render_jobs.json` 再交給工具。工具會順便輸出 `final_<timestamp>.zh-Hant.srt` 字幕（`MergeResult.subtitleFile`）與 `final_<timestamp>.music.json` 音樂時間段（`MergeResult.musicTimeline`）；時間段只含實際參與合併的分鏡，被忽略的分鏡不會有音樂 cue。分鏡的 `music_duration` 比該分鏡時間格長時，音樂 cue 會延伸到後續分鏡（`end_sec` = `start_sec + music_duration`，但不超過下一個 cue 的開始或影片結尾），`shot_end_sec` 記分鏡本身結束的時間。成果物列表（`projectArtifacts`）新增 `musicTimelines` 欄位，列出 `final_*.music.json`。
 - **合併退回**：工具合併失敗（例如 `config.tools.dir` 設錯）時會自動退回內建 ffmpeg 合併，並在訊息中註明，不會讓已選好的分鏡白做。
 - **時長校正**：`syncDurations` 預設直接改寫劇本 JSON 的 `duration`；`dryRun: true` 會寫到暫存檔再讀回試算結果，不動原始劇本。
 
@@ -1046,7 +1049,7 @@ novel-to-video-editor/
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
-- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration（`updateShot` 另可改 `music_prompt` / `music_duration`）。
+- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration（`updateShot` 另可改 `music_prompt` / `music_duration` / `music_volume`）。
 - 額外提供 `generateShotMusic` mutation（文件未定義）：依分鏡的 `music_prompt` / `music_duration` 生成配樂到 `output/<劇本>/music/<shotId>/`；UI 音樂區塊的「生成音樂」按鈕使用此 mutation。
 - 額外提供 `moveShot` mutation（文件未定義）：把指定分鏡在 `shots[]` 中前移或後移一格（`direction: "up" | "down"`），直接改寫劇本 JSON；UI 分鏡卡片的 `↑`／`↓` 按鈕即使用此 API。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。

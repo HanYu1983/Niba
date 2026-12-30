@@ -111,6 +111,14 @@ export function normalizeProjectData(raw, label = '專案') {
       }
       musicDuration = item.music_duration;
     }
+    // 分鏡音樂相對音量：省略時預設 1（跟隨全域 master 音量），0 代表靜音。
+    let musicVolume = 1;
+    if (item.music_volume !== undefined && item.music_volume !== null) {
+      if (typeof item.music_volume !== 'number' || !Number.isFinite(item.music_volume) || item.music_volume < 0 || item.music_volume > 2) {
+        throw new ProjectValidationError(`${where}.music_volume 必須是 0 到 2 的數字`);
+      }
+      musicVolume = item.music_volume;
+    }
 
     return {
       id,
@@ -120,6 +128,7 @@ export function normalizeProjectData(raw, label = '專案') {
       ref_ids: shotRefIds,
       music_prompt: musicPrompt,
       music_duration: musicDuration,
+      music_volume: musicVolume,
     };
   });
 

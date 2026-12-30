@@ -22,7 +22,9 @@
  *   --out <mp4>              output, default <video base>.music.mp4 next to the input
  *   --fade <sec>             fade-in / fade-out length per cue, default 1.2 (0 = none)
  *   --no-fade                disable fade-in / fade-out (same as --fade 0)
- *   --music-volume <0..2>    linear gain on the music, default 0.35 (~-9.1 dB)
+ *   --music-volume <0..2>    global master gain on the music, default 0.35 (~-9.1 dB);
+ *                            multiplied by each cue's `volume` (shot `music_volume`,
+ *                            default 1; 0 = mute)
  *   --loop / --no-loop       loop a cue whose file is shorter than its window, default on
  *   --duck / --no-duck       sidechain ducking under the video's own audio, default on
  *   --duck-threshold/ratio/attack/release   ducking tuning, same defaults as mix_bgm
@@ -110,8 +112,7 @@ if (!existsSync(musicRoot)) usage(`--music folder not found: ${musicRoot}`, usag
 const fade = args["no-fade"] === true ? 0 : Math.max(0, numArg(args, "fade", 1.2));
 const musicVolume = numArg(args, "music-volume", numArg(args, "volume", 0.35));
 const loopEnabled = boolArg(args, "loop", true);
-const duck = boolArg(args, "duck", true);
-const duckThreshold = numArg(args, "duck-threshold", 0.025);
+const duck = boolArg(args, "duck", true);const duckThreshold = numArg(args, "duck-threshold", 0.025);
 const duckRatio = numArg(args, "duck-ratio", 8);
 const duckAttack = numArg(args, "duck-attack", 25);
 const duckRelease = numArg(args, "duck-release", 360);
@@ -214,6 +215,12 @@ for (const entry of targets) {
   const audioDur = Number(audioInfo.duration_sec) || 0;
   const loop = loopEnabled && audioDur > 0 && audioDur < dur - 0.05;
   const cueFade = fade > 0 ? r3(Math.min(fade, dur / 2)) : 0;
+  // Per-shot relative volume from the timeline cue (default 1); the global --music-volume
+  // stays the master gain, so actual gain = master × cue volume.
+  const cueVolumeRaw = entry?.volume;
+  const cueVolume = cueVolumeRaw === undefined || cueVolumeRaw === null
+    ? 1
+    : (Number.isFinite(Number(cueVolumeRaw)) && Number(cueVolumeRaw) >= 0 ? Number(cueVolumeRaw) : 1);
   plan.push({
     id: String(id),
     start,
@@ -223,6 +230,8 @@ for (const entry of targets) {
     audioDuration: audioDur || null,
     loop,
     fade: cueFade,
+    cueVolume,
+    effectiveVolume: r3(musicVolume * cueVolume),
     created: new Date(audio.created).toISOString(),
     sourceStart: startRaw,
     sourceEnd: endRaw,
@@ -246,6 +255,8 @@ const header = {
     window_sec: [p.start, p.end],
     duration_sec: p.dur,
     fade_sec: p.fade,
+    cue_volume: p.cueVolume,
+    effective_volume: p.effectiveVolume,
     audio: p.audio,
     audio_duration_sec: p.audioDuration,
     looped: p.loop,
@@ -264,7 +275,7 @@ const chains = [];
 const musicLabels = [];
 plan.forEach((p, idx) => {
   const input = idx + 1;
-  const parts = [FMT, `atrim=duration=${p.dur}`, "asetpts=PTS-STARTPTS", `volume=${musicVolume}`];
+  const parts = [FMT, `atrim=duration=${p.dur}`, "asetpts=PTS-STARTPTS", `volume=${p.effectiveVolume}`];
   if (p.fade > 0) {
     parts.push(`afade=t=in:st=0:d=${p.fade}`, `afade=t=out:st=${r3(p.dur - p.fade)}:d=${p.fade}`);
   }

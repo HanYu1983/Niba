@@ -28,7 +28,7 @@ import { burnSubtitlesWithTool } from './generators/subtitleBurner.mjs';
 import { burnMusicWithTool } from './generators/musicBurner.mjs';
 import { burnOutputName, hasBurnedMusic, hasBurnedSubtitle } from './burnNaming.mjs';
 import { buildOutputUrl } from './assetService.mjs';
-import { readMetadata, updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
+import { readMetadata, updateMusicMeta, updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
 import { createResolvers } from './graphql/resolvers.mjs';
 import { createVideoJobService } from './videoJobService.mjs';
@@ -454,7 +454,11 @@ async function handleGoogleEndpoints(req, res, config, url) {
 /**
  * 燒錄端點（不需要登入任何平台）：
  *   POST /api/subtitles/burn  { projectKey, videoFile, subtitleFile } → <原名>.subtitled.<ext>
- *   POST /api/music/burn      { projectKey, videoFile, timelineFile } → <原名>.music.<ext>
+ *   POST /api/music/burn      { projectKey, videoFile, timelineFile,
+ *                               musicVolume?, duck?, fade? } → <原名>.music.<ext>
+ *
+ * 音樂燒錄的混音設定（musicVolume 0–2、duck、fade 秒）存於專案 metadata.music；
+ * body 有帶就更新並記住，沒帶則沿用上次的值。
  *
  * 副檔名標記四種組合：原始 / .subtitled / .music / .subtitled.music。
  * 已含該種標記的影片不可再燒同一種（例如 .music 不可再燒音樂），但可以補燒另一種
@@ -504,11 +508,26 @@ async function handleBurnEndpoints(req, res, config, url) {
         throw new Error('找不到音樂資料夾（output/<劇本>/music），請先為分鏡生成音樂');
       }
 
+      // 全域混音設定存在專案 metadata：body 有帶就更新並記住，沒帶就沿用上次的值。
+      const metadata = await readMetadata(project);
+      let mix = metadata.music;
+      if (body.musicVolume !== undefined || body.duck !== undefined || body.fade !== undefined) {
+        const updated = await updateMusicMeta(project, {
+          volume: body.musicVolume,
+          duck: body.duck,
+          fade: body.fade,
+        });
+        mix = updated.music;
+      }
+
       const burned = await burnMusicWithTool(config, {
         videoPath,
         timelinePath,
         musicDir: project.musicDir,
         outputPath,
+        volume: mix.volume,
+        duck: mix.duck,
+        fade: mix.fade,
       });
       const outputStat = await fs.stat(outputPath);
 
@@ -519,6 +538,7 @@ async function handleBurnEndpoints(req, res, config, url) {
         url: buildOutputUrl(config, project, outputName),
         size: outputStat.size,
         tracks: burned.tracks,
+        mix: { volume: mix.volume, duck: mix.duck, fade: mix.fade },
         source: burned.source,
       });
       return true;

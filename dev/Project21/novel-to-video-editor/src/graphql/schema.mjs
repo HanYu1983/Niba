@@ -19,6 +19,8 @@ export const typeDefs = /* GraphQL */ `
     music_prompt: String!
     "v2 劇本：此分鏡要求的配樂長度（秒）。"
     music_duration: Float!
+    "v2 劇本：此分鏡的音樂相對音量（線性 0–2，1 = 跟隨全域音量，0 = 靜音）。"
+    music_volume: Float!
   }
 
   "metadata.json 中已選用的單筆資源。"
@@ -45,6 +47,16 @@ export const typeDefs = /* GraphQL */ `
     disableComment: Boolean!
     disableDuet: Boolean!
     disableStitch: Boolean!
+  }
+
+  "音樂燒錄的全域混音設定（存於專案 metadata）。實際音量 = volume × 分鏡 music_volume。"
+  type MusicMeta {
+    "全域 master 音量（線性 0–2，1 = 100%；預設 0.35 ≈ −9.1 dB）。"
+    volume: Float!
+    "人聲出現時是否以 sidechain 壓低音樂（ducking）。"
+    duck: Boolean!
+    "每段音樂淡入／淡出秒數（0 = 關閉）。"
+    fade: Float!
   }
 
   "分鏡生成設定（存於專案 metadata）。"
@@ -102,6 +114,8 @@ export const typeDefs = /* GraphQL */ `
     youtube: YoutubeMeta!
     "TikTok 上傳表單預設值。"
     tiktok: TiktokMeta!
+    "音樂燒錄的全域混音設定。"
+    music: MusicMeta!
   }
 
   type ProjectData {
@@ -725,7 +739,7 @@ export const typeDefs = /* GraphQL */ `
     updateReference(projectKey: ID!, refId: ID!, prompt: String!): UpdateItemResult!
 
     """
-    修改某個分鏡的 prompt / duration / music_prompt / music_duration（可只傳其中幾個），
+    修改某個分鏡的 prompt / duration / music_prompt / music_duration / music_volume（可只傳其中幾個），
     直接寫回劇本 JSON。
     """
     updateShot(
@@ -735,6 +749,8 @@ export const typeDefs = /* GraphQL */ `
       duration: Int
       musicPrompt: String
       musicDuration: Float
+      "分鏡音樂相對音量（線性 0–2，1 = 跟隨全域音量，0 = 靜音）。"
+      musicVolume: Float
     ): UpdateItemResult!
 
     """

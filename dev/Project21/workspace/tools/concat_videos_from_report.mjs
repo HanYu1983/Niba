@@ -35,11 +35,21 @@
  *
  * The same transition-aware timeline also drives the music cues: every clip whose story
  * shot has a non-empty `music_prompt` (and that is not a "No music"/"None" placeholder)
- * gets a window `{ id, start_sec, end_sec, prompt, ... }`. The windows are written to
+ * gets a window `{ id, start_sec, end_sec, prompt, volume, ... }`. The windows are written to
  * `<out>.music.json` (`--music-timeline <file>` changes the path, --no-music-timeline
  * disables it), with `music_dir` pointing at `output/<story>/music` (override with
  * `--music-dir <dir>`). Because the timeline is built from the clips that actually made
  * it into the film, a shot ignored in the editor never contributes a music window.
+ * `volume` is the shot's relative `music_volume` (0–2, default 1); the burn tool multiplies
+ * it with the global `--music-volume`.
+ *
+ * A cue normally fills its own shot's slot on the timeline, but music is allowed to outlast
+ * the shot: when the shot's `music_duration` is longer than its slot (e.g. a 30s track on a
+ * 10s shot) the window is extended to `start + music_duration`, so the track keeps playing
+ * across the following shots. It stops at whichever comes first: the track running out,
+ * the next music cue's start (that cue takes over), or the end of the film. `shot_end_sec`
+ * records where the shot itself ends, so consumers can tell an extended cue from a
+ * single-shot one.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
@@ -159,6 +169,18 @@ function musicDurationFor(shot) {
     if (Number.isFinite(n) && n > 0) return n;
   }
   return 0;
+}
+
+// Per-shot relative music gain (0–2, default 1 = follow the global master volume; 0 = mute).
+// 0 is a meaningful value, so check the raw field instead of truthiness.
+function musicVolumeFor(shot) {
+  const s = storyShots.get(String(shot?.id));
+  for (const value of [s?.music_volume, shot?.music_volume]) {
+    if (value === undefined || value === null) continue;
+    const n = Number(value);
+    if (Number.isFinite(n) && n >= 0) return n;
+  }
+  return 1;
 }
 
 // Music files live next to the story: output/<story base>/music/<shot id>/ (the same
@@ -303,28 +325,53 @@ clips.forEach((clip, index) => {
 // Music windows follow the exact same transition-aware timeline as the subtitle cues.
 // `clips` only holds shots that actually made it into the film (ignored shots are not in
 // the jobs/stage), so an ignored shot with music never produces a window here.
-const musicCues = [];
+//
+// First collect the shots that own a cue, then resolve each window: it starts on the
+// shot's slot and runs for at least the slot, but a track longer than the shot
+// (`music_duration` > slot) keeps going across the following shots until it runs out,
+// the next cue starts, or the film ends.
+const rawMusicCues = [];
 clips.forEach((clip, index) => {
   const prompt = musicPromptFor(clip.shot);
   if (!prompt) return;
   const start = timeline.starts[index];
-  const end = cueEndFor(timeline.starts, expectedTotal, index);
+  const shotEnd = cueEndFor(timeline.starts, expectedTotal, index);
   let folder = clip.id;
   try {
     folder = folderName(clip.id);
   } catch {
     // unsafe id: fall back to the raw id for the summary
   }
-  musicCues.push({
+  rawMusicCues.push({
     id: clip.id,
     shot_id: clip.id,
     folder,
-    start_sec: r3(start),
-    end_sec: r3(end),
-    duration_sec: r3(Math.max(0, end - start)),
+    start,
+    shotEnd,
     prompt,
-    music_duration: musicDurationFor(clip.shot) || null
+    musicDuration: musicDurationFor(clip.shot),
+    volume: musicVolumeFor(clip.shot)
   });
+});
+
+const musicCues = rawMusicCues.map((cue, cueIndex) => {
+  const next = rawMusicCues[cueIndex + 1];
+  const naturalEnd = cue.musicDuration > 0 ? cue.start + cue.musicDuration : cue.shotEnd;
+  const wantedEnd = Math.max(cue.shotEnd, naturalEnd);
+  const limit = next ? next.start : expectedTotal;
+  const end = Math.min(wantedEnd, limit, expectedTotal);
+  return {
+    id: cue.id,
+    shot_id: cue.shot_id,
+    folder: cue.folder,
+    start_sec: r3(cue.start),
+    end_sec: r3(end),
+    duration_sec: r3(Math.max(0, end - cue.start)),
+    shot_end_sec: r3(cue.shotEnd),
+    prompt: cue.prompt,
+    music_duration: cue.musicDuration || null,
+    volume: cue.volume
+  };
 });
 
 const musicTimeline = writeMusicTimeline && musicCues.length

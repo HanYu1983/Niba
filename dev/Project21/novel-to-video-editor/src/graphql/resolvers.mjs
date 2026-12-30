@@ -630,15 +630,16 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration, musicPrompt, musicDuration }) => {
+      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration, musicPrompt, musicDuration, musicVolume }) => {
         const project = await loadProject(config, projectKey);
-        const result = await writeShot(project, shotId, { prompt, duration, musicPrompt, musicDuration });
+        const result = await writeShot(project, shotId, { prompt, duration, musicPrompt, musicDuration, musicVolume });
         const refreshed = await loadProject(config, projectKey);
         const parts = [];
         if (prompt !== undefined && prompt !== null) parts.push('prompt');
         if (duration !== undefined && duration !== null) parts.push(`duration=${result.duration}s`);
         if (musicPrompt !== undefined && musicPrompt !== null) parts.push('music_prompt');
         if (musicDuration !== undefined && musicDuration !== null) parts.push(`music_duration=${result.music_duration}s`);
+        if (musicVolume !== undefined && musicVolume !== null) parts.push(`music_volume=${result.music_volume}`);
         return {
           success: true,
           projectKey: project.key,
@@ -964,6 +965,7 @@ export function createResolvers(config, videoJobs = null) {
           ref_ids: Array.isArray(shot.ref_ids) ? shot.ref_ids.map(String) : [],
           music_prompt: String(shot.music_prompt ?? ''),
           music_duration: Number(shot.music_duration) || 0,
+          music_volume: Number.isFinite(Number(shot.music_volume)) ? Number(shot.music_volume) : 1,
         });
 
         // dryRun 不改原檔，用工具寫出的暫存結果回報；否則重讀劇本拿實際寫入值。
