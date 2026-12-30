@@ -122,6 +122,18 @@ export async function generateMockRefAudio({ project, reference }) {
   return { fileName, filePath };
 }
 
+/** Mock 分鏡音樂：在 output/<劇本>/music/<shotId>/ 產生一小段 WAV 佔位音。 */
+export async function generateMockShotMusic({ project, shot }) {
+  const musicDir = project.musicDir || path.join(project.outputDir, 'music');
+  const dir = path.join(musicDir, shot.id);
+  await ensureDir(dir);
+
+  const fileName = await uniqueFileName(dir, `mock_${formatStamp()}`, '.wav');
+  const filePath = path.join(dir, fileName);
+  await fs.writeFile(filePath, buildMockWav());
+  return { fileName, filePath };
+}
+
 /** Mock 視頻：用 ffmpeg 產生一段帶靜音音軌的純色影片。 */
 export async function generateMockShotVideo({ project, shot, config }) {
   const dir = path.join(project.videoDir, shot.id);

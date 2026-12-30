@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { startServer } from '../src/index.mjs';
 import { loadConfig } from '../src/config.mjs';
 import { burnSubtitlesWithTool } from '../src/generators/subtitleBurner.mjs';
+import { buildMusicArgs } from '../src/generators/musicGenerator.mjs';
 import { srtToAss } from '../../workspace/lib/srt_ass.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
 import { runProcess } from '../src/lib/ffmpeg.mjs';
@@ -55,6 +57,33 @@ const AUDIO_STORY = {
       duration: 2,
       dialog: '雨還在下。',
       ref_ids: ['ref_voice', 'ref_scene'],
+    },
+  ],
+};
+
+const MUSIC_STORY = {
+  meta: { note: 'keep_music' },
+  references: [
+    { id: 'ref_scene', type: 'character', prompt: 'a quiet lecture hall' },
+  ],
+  shots: [
+    {
+      id: 'shot_01',
+      prompt: 'opening shot without music',
+      duration: 5,
+      dialog: '',
+      ref_ids: [],
+      music_prompt: '',
+      music_duration: 0,
+    },
+    {
+      id: 'shot_02',
+      prompt: 'professor delivers the final line',
+      duration: 6,
+      dialog: '寫給死者看的。',
+      ref_ids: ['ref_scene'],
+      music_prompt: 'Low, somber cello drone with sparse piano notes',
+      music_duration: 12,
     },
   ],
 };
@@ -122,12 +151,13 @@ async function main() {
         key
         data {
           references { id type prompt }
-          shots { id prompt duration dialog ref_ids }
+          shots { id prompt duration dialog ref_ids music_prompt music_duration }
           metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel } links { targetKey targetName targetExists } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
           videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
+          music { shotId files urls selectedFile selectedUrl }
         }
       }
     }`;
@@ -1620,6 +1650,43 @@ async function main() {
       '同時忽略＋瑕疵時「有瑕疵」標籤與 badge 應改為忽略的黃色',
     );
     checks.push('瑕疵＋忽略同時顯示忽略黃色');
+    // 分鏡卡片：影片區塊／音樂區塊、編輯按鈕移入各自區塊、RAW 編輯整份分鏡 JSON、音樂生成按鈕。
+    const shotCardSrc = appJsText.match(/function renderShotCard\([\s\S]*?\n\}/);
+    assert(shotCardSrc, '應有 renderShotCard');
+    assert(shotCardSrc[0].includes('data-block="video"') && shotCardSrc[0].includes('data-block="music"'),
+      '分鏡卡片應分成影片區塊與音樂區塊');
+    const titleArea = shotCardSrc[0].split('shot-video-block')[0];
+    assert(titleArea.includes('data-action="open-item-raw"') && !titleArea.includes('data-action="edit"'),
+      'RAW 按鈕應留在卡片標題列編輯整份分鏡 JSON，編輯按鈕應移出標題列');
+    assert(
+      /shot-video-block[\s\S]*?data-action="edit" data-kind="shot"/.test(shotCardSrc[0])
+      && /shot-music-block[\s\S]*?data-action="edit" data-kind="shot-music"/.test(shotCardSrc[0]),
+      '影片與音樂區塊應各自有自己的編輯按鈕',
+    );
+    assert(
+      shotCardSrc[0].includes('data-action="generate-music"')
+      && shotCardSrc[0].includes('music_prompt')
+      && shotCardSrc[0].includes('music_duration'),
+      '音樂區塊應顯示音樂提示詞、音樂長度並有生成音樂按鈕',
+    );
+    assert(
+      /function renderEditForm\([\s\S]*?kind === 'shot-music'/.test(appJsText)
+      && appJsText.includes('data-field="music_prompt"')
+      && appJsText.includes('data-field="music_duration"'),
+      '音樂區塊編輯表單應可修改 music_prompt / music_duration',
+    );
+    assert(
+      appJsText.includes('const M_GENERATE_MUSIC')
+      && appJsText.includes('function generateShotMusic(')
+      && appJsText.includes("action === 'generate-music'"),
+      '前端應有 generateShotMusic mutation 與對應事件',
+    );
+    assert(
+      /\.shot-block \{/.test(cssText) && /\.shot-music-block \{/.test(cssText)
+      && /\.music-prompt \{/.test(cssText) && /\.music-player audio \{/.test(cssText),
+      '分鏡影片／音樂區塊與音樂播放器應有樣式',
+    );
+    checks.push('分鏡影片／音樂雙區塊與音樂生成按鈕');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),
@@ -2154,6 +2221,120 @@ async function main() {
     assert(audioSelect.selectedFile === voiceItem.fileName && audioSelect.selectedUrl.includes(encodeURIComponent(voiceItem.fileName)),
       `audio 參考應可選用版本，實際：${JSON.stringify(audioSelect)}`);
     checks.push('generateAllRefs 混合音訊／圖片參考與選用');
+
+    // 22c. v2 分鏡音樂：music_prompt / music_duration 編輯、Mock 生成與 v2 工具 dry-run
+    const musicProjectDir = path.join(tempRoot, 'musicproj');
+    await fs.mkdir(musicProjectDir, { recursive: true });
+    await fs.writeFile(path.join(musicProjectDir, 'story.json'), `${JSON.stringify(MUSIC_STORY, null, 2)}\n`, 'utf8');
+
+    const musicDetail = (await queryOk(Q_PROJECT, { key: 'musicproj/story.json' })).project;
+    const musicShot1 = musicDetail.data.shots.find((shot) => shot.id === 'shot_01');
+    const musicShot2 = musicDetail.data.shots.find((shot) => shot.id === 'shot_02');
+    assert(musicShot1.music_prompt === '' && musicShot1.music_duration === 0,
+      `未填音樂欄位的分鏡應正規化為空字串／0，實際：${JSON.stringify(musicShot1)}`);
+    assert(musicShot2.music_prompt.includes('cello') && musicShot2.music_duration === 12,
+      `music_prompt / music_duration 應由劇本讀入，實際：${JSON.stringify(musicShot2)}`);
+    assert(Array.isArray(musicDetail.assets.music) && musicDetail.assets.music.length === 2,
+      'assets.music 應為每個分鏡各回一筆');
+
+    const updatedMusic = (await queryOk(`mutation($k: ID!, $s: ID!, $mp: String!, $md: Float!) {
+      updateShot(projectKey: $k, shotId: $s, musicPrompt: $mp, musicDuration: $md) {
+        success message shots { id prompt duration music_prompt music_duration }
+      }
+    }`, {
+      k: 'musicproj/story.json',
+      s: 'shot_02',
+      mp: 'Warm solo piano with soft strings',
+      md: 18,
+    })).updateShot;
+    assert(updatedMusic.success === true && updatedMusic.message.includes('music_prompt') && updatedMusic.message.includes('music_duration=18s'),
+      `updateShot 應可更新音樂欄位並回報，實際：${JSON.stringify(updatedMusic)}`);
+    const musicShotAfter = updatedMusic.shots.find((shot) => shot.id === 'shot_02');
+    assert(musicShotAfter.music_prompt === 'Warm solo piano with soft strings' && musicShotAfter.music_duration === 18,
+      'updateShot 回傳的 shots 應反映新的音樂欄位');
+    assert(musicShotAfter.prompt === MUSIC_STORY.shots[1].prompt && musicShotAfter.duration === MUSIC_STORY.shots[1].duration,
+      '只更新音樂欄位時不應改動影片 prompt / duration');
+    const musicDisk = JSON.parse(await fs.readFile(path.join(musicProjectDir, 'story.json'), 'utf8'));
+    assert(musicDisk.shots[1].music_prompt === 'Warm solo piano with soft strings' && musicDisk.shots[1].music_duration === 18,
+      '音樂欄位應寫回劇本 JSON');
+    assert(musicDisk.meta?.note === 'keep_music', '更新音樂欄位應保留頂層未知欄位');
+
+    const badMusicDuration = await mutationError(`mutation($k: ID!, $s: ID!) {
+      updateShot(projectKey: $k, shotId: $s, musicDuration: -1) { success }
+    }`, { k: 'musicproj/story.json', s: 'shot_02' });
+    assert(badMusicDuration.includes('music_duration'), `非法 music_duration 應被拒絕，實際：${badMusicDuration}`);
+
+    const emptyMusicPromptErr = await mutationError(`mutation($k: ID!, $s: ID!) {
+      generateShotMusic(projectKey: $k, shotId: $s) { success }
+    }`, { k: 'musicproj/story.json', s: 'shot_01' });
+    assert(emptyMusicPromptErr.includes('音樂提示詞') || emptyMusicPromptErr.includes('music_prompt'),
+      `沒有 music_prompt 的分鏡不應送出音樂生成，實際：${emptyMusicPromptErr}`);
+
+    const musicGen = (await queryOk(`mutation($k: ID!, $s: ID!) {
+      generateShotMusic(projectKey: $k, shotId: $s) {
+        success message generatedFile generatedUrl
+        assets { music { shotId files urls selectedFile selectedUrl } }
+      }
+    }`, { k: 'musicproj/story.json', s: 'shot_02' })).generateShotMusic;
+    assert(musicGen.success && musicGen.generatedFile.endsWith('.wav'),
+      `Mock 音樂生成應產生 WAV，實際：${JSON.stringify(musicGen)}`);
+    assert(musicGen.generatedUrl.includes('/output/story/music/shot_02/'),
+      `音樂 URL 應指向 output/<劇本>/music/shot_02，實際：${musicGen.generatedUrl}`);
+    const musicAsset = musicGen.assets.music.find((asset) => asset.shotId === 'shot_02');
+    assert(musicAsset.files.length === 1 && musicAsset.selectedFile === musicGen.generatedFile,
+      `assets.music 應列出新生成的音樂檔，實際：${JSON.stringify(musicAsset)}`);
+    const musicResponse = await fetch(`${base}${musicGen.generatedUrl}`);
+    assert(musicResponse.status === 200, `音樂靜態 URL 應可讀取，實際 ${musicResponse.status}`);
+    assert((musicResponse.headers.get('content-type') || '').includes('audio/wav'),
+      `音樂 content-type 應為 audio/wav，實際：${musicResponse.headers.get('content-type')}`);
+    const musicHead = Buffer.from(await musicResponse.arrayBuffer()).subarray(0, 4).toString('ascii');
+    assert(musicHead === 'RIFF', `音樂檔頭應為 RIFF/WAV，實際：${musicHead}`);
+
+    const musicArgs = buildMusicArgs(
+      { filePath: path.join(musicProjectDir, 'story.json'), outputDir: path.join(musicProjectDir, 'output', 'story'), musicDir: path.join(musicProjectDir, 'output', 'story', 'music') },
+      { id: 'shot_02' },
+      { generation: { music: { force: true, quality: 'V0', steps: 30, cfg: 1.7, timeoutSec: 900 } } },
+    );
+    assert(
+      musicArgs.includes('--output') && musicArgs[musicArgs.indexOf('--output') + 1].endsWith(path.join('output', 'story', 'music'))
+      && musicArgs[musicArgs.indexOf('--id') + 1] === 'shot_02'
+      && musicArgs.includes('--force') && musicArgs[musicArgs.indexOf('--quality') + 1] === 'V0',
+      `音樂生成工具參數應指向 music 目錄與分鏡 id，實際：${JSON.stringify(musicArgs)}`,
+    );
+
+    // v2 工具：只處理有 music_prompt 的 shot，music_duration 為 0 時退回 shot.duration
+    const v2Tool = fileURLToPath(new URL('../../workspace/tools/generate_music_from_json_v2.mjs', import.meta.url));
+    const v2Json = path.join(tempRoot, 'v2-story.json');
+    await fs.writeFile(v2Json, `${JSON.stringify({
+      shots: [
+        { id: 'shot_a', prompt: 'a', duration: 5, music_prompt: '', music_duration: 0 },
+        { id: 'shot_b', prompt: 'b', duration: 8, music_prompt: 'warm piano', music_duration: 0 },
+        { id: 'shot_c', prompt: 'c', duration: 8, music_prompt: 'No music, room tone only', music_duration: 10 },
+        { id: 'shot_d', prompt: 'd', duration: 8, music_prompt: 'strings', music_duration: 30 },
+      ],
+    }, null, 2)}\n`, 'utf8');
+    const v2Dry = await runProcess(process.execPath, [
+      v2Tool,
+      '--json', v2Json,
+      '--output', path.join(tempRoot, 'v2-music'),
+      '--dry-run',
+    ]);
+    const v2Summary = parseLastJson(v2Dry.stdout);
+    assert(v2Summary.shots === 4 && v2Summary.submitting === 2 && v2Summary.no_music_skipped === 2,
+      `v2 工具應略過空白與 No music 的 shot，只提交 2 筆，實際：${JSON.stringify(v2Summary)}`);
+    assert(v2Dry.stdout.includes('shot_b 8s (fallback shot.duration)') && v2Dry.stdout.includes('shot_d 30s'),
+      `v2 工具應以 music_duration 為主、缺失時退回 shot.duration，實際輸出：${v2Dry.stdout}`);
+    const v2ById = await runProcess(process.execPath, [
+      v2Tool,
+      '--json', v2Json,
+      '--output', path.join(tempRoot, 'v2-music'),
+      '--id', 'shot_d',
+      '--dry-run',
+    ]);
+    const v2ByIdSummary = parseLastJson(v2ById.stdout);
+    assert(v2ByIdSummary.shots === 1 && v2ByIdSummary.submitting === 1,
+      `--id 應接受 shot id 並只處理該筆，實際：${JSON.stringify(v2ByIdSummary)}`);
+    checks.push('分鏡音樂（music_prompt / music_duration、Mock 生成、v2 工具）');
 
     // 23. Mock 模式：批次投稿立即完成，狀態查詢反映已下載
     const mockSubmit = (await queryOk(`mutation($k: ID!, $ids: [ID!]) {

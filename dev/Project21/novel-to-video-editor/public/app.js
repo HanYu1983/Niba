@@ -334,7 +334,7 @@ const Q_PROJECT = `
       key
       data {
         references { id type prompt }
-        shots { id prompt duration dialog ref_ids }
+        shots { id prompt duration dialog ref_ids music_prompt music_duration }
         metadata {
           name
           description
@@ -352,6 +352,7 @@ const Q_PROJECT = `
       assets {
         refs { refId files urls selectedFile selectedUrl }
         videos { shotId files urls selectedFile selectedUrl isIgnored isFlagged }
+        music { shotId files urls selectedFile selectedUrl }
       }
     }
   }
@@ -480,9 +481,24 @@ const M_UPDATE_REF = `
 `;
 
 const M_UPDATE_SHOT = `
-  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int) {
-    updateShot(projectKey: $projectKey, shotId: $shotId, prompt: $prompt, duration: $duration) {
+  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int, $musicPrompt: String, $musicDuration: Float) {
+    updateShot(
+      projectKey: $projectKey
+      shotId: $shotId
+      prompt: $prompt
+      duration: $duration
+      musicPrompt: $musicPrompt
+      musicDuration: $musicDuration
+    ) {
       success projectKey targetId message
+    }
+  }
+`;
+
+const M_GENERATE_MUSIC = `
+  mutation GenerateShotMusic($projectKey: ID!, $shotId: ID!) {
+    generateShotMusic(projectKey: $projectKey, shotId: $shotId) {
+      success projectKey shotId message generatedFile generatedUrl
     }
   }
 `;
@@ -729,8 +745,27 @@ function isEditing(kind, id) {
   return Boolean(state.editing && state.editing.kind === kind && state.editing.id === id);
 }
 
-/** 卡片內的就地編輯表單（ref 只有 prompt，shot 另有 duration）。 */
-function renderEditForm(kind, id, { prompt, duration = null }) {
+/** 卡片內的就地編輯表單（ref 只有 prompt；shot 是影片 prompt/duration；shot-music 是音樂提示詞/長度）。 */
+function renderEditForm(kind, id, { prompt, duration = null, musicPrompt = '', musicDuration = 0 }) {
+  if (kind === 'shot-music') {
+    return `
+      <div class="edit-form" data-edit="${esc(`shot-music:${id}`)}">
+        <label class="edit-field">
+          <span>音樂提示詞</span>
+          <textarea data-field="music_prompt" rows="4" spellcheck="false" placeholder="描述配樂風格、樂器與情緒；留空表示不配樂">${esc(musicPrompt)}</textarea>
+        </label>
+        <label class="edit-field duration-field">
+          <span>音樂長度（秒）</span>
+          <input type="number" data-field="music_duration" min="0" max="360" step="1" value="${esc(musicDuration ?? 0)}">
+        </label>
+        <div class="edit-actions">
+          <button type="button" class="btn primary" data-action="save-edit" data-kind="shot-music" data-id="${esc(id)}">儲存</button>
+          <button type="button" class="btn ghost" data-action="cancel-edit">取消</button>
+        </div>
+        <p class="edit-hint">儲存會直接改寫劇本 JSON 的 music_prompt / music_duration。</p>
+      </div>
+    `;
+  }
   return `
     <div class="edit-form" data-edit="${esc(`${kind}:${id}`)}">
       <label class="edit-field">
@@ -2300,9 +2335,9 @@ function renderRefCard(reference, asset, metadata) {
   `;
 }
 
-function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0) {
+function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0, musicAsset = null) {
   const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`)
-    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`);
+    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`) || isBusy(`music:${shot.id}`);
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
@@ -2320,9 +2355,17 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
     }).join('')
     : '<span class="muted">無</span>';
 
-  const editing = isEditing('shot', shot.id);
+  const editingVideo = isEditing('shot', shot.id);
+  const editingMusic = isEditing('shot-music', shot.id);
 
-  const body = editing
+  const musicPrompt = String(shot.music_prompt ?? '');
+  const musicDuration = Number(shot.music_duration) || 0;
+  const musicFiles = musicAsset?.files || [];
+  const musicUrls = musicAsset?.urls || [];
+  const musicUrl = musicAsset?.selectedUrl || musicUrls[0] || null;
+  const musicBusy = isBusy(`music:${shot.id}`);
+
+  const videoBody = editingVideo
     ? renderEditForm('shot', shot.id, { prompt: shot.prompt, duration: shot.duration })
     : `
         ${shot.dialog ? `<blockquote class="dialog">${esc(shot.dialog)}</blockquote>` : ''}
@@ -2349,33 +2392,73 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
           </label>
         </div>`;
 
+  const musicBody = editingMusic
+    ? renderEditForm('shot-music', shot.id, { musicPrompt, musicDuration })
+    : `
+        <p class="music-prompt ${musicPrompt.trim() ? '' : 'empty'}">${musicPrompt.trim() ? esc(musicPrompt) : '（未填寫音樂提示詞，不配樂）'}</p>
+        <div class="music-meta">
+          <span class="music-duration">音樂長度：${musicDuration > 0 ? `${musicDuration}s` : `未設定（生成時改用分鏡長度 ${shot.duration}s）`}</span>
+          <span class="muted">${musicFiles.length ? `已生成 ${musicFiles.length} 個檔案` : '尚無音樂檔'}</span>
+        </div>
+        ${musicUrl ? `<div class="music-player"><audio src="${esc(musicUrl)}" controls preload="metadata"></audio></div>` : ''}
+        <div class="card-actions">
+          <button type="button" class="btn" data-action="generate-music" data-id="${esc(shot.id)}"
+            title="提交 ComfyUI 生成這個分鏡的配樂（使用 music_prompt 與 music_duration）"
+            ${musicBusy || !musicPrompt.trim() ? 'disabled' : ''}>
+            ${musicBusy ? '生成音樂中…' : '生成音樂'}
+          </button>
+        </div>`;
+
   return `
     <article class="card shot-card ${ignored ? 'ignored' : ''} ${flagged ? 'flagged' : ''}">
-      <div class="media-wrap" style="position:relative">
-        ${mediaBlock(previewUrl, 'video', shot.id)}
-        <span class="duration-badge">${shot.duration}s</span>
-        ${ignored ? '<span class="ignored-flag">不參與合併</span>' : ''}
-        ${flagged ? '<span class="flagged-flag">有瑕疵</span>' : ''}
-      </div>
       <div class="card-body">
         <div class="card-title">
           <h3>${esc(shot.id)}</h3>
           ${assetSelectionBadge(asset, 'video')}
           ${ignored ? '<span class="badge warn">已忽略</span>' : ''}
           ${flagged ? '<span class="badge danger">有瑕疵</span>' : ''}
-          ${editing ? '' : `
-            <div class="card-title-actions">
-              <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="up" data-id="${esc(shot.id)}"
-                title="將這個分鏡往前移一格（改寫劇本 shots 順序）" aria-label="分鏡前移"
-                ${busy || index <= 0 ? 'disabled' : ''}>↑</button>
-              <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="down" data-id="${esc(shot.id)}"
-                title="將這個分鏡往後移一格（改寫劇本 shots 順序）" aria-label="分鏡後移"
-                ${busy || index >= total - 1 ? 'disabled' : ''}>↓</button>
-              <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="shot" data-id="${esc(shot.id)}" title="編輯這個分鏡的原始 JSON">RAW</button>
-              <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}">編輯</button>
-            </div>`}
+          <div class="card-title-actions">
+            <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="up" data-id="${esc(shot.id)}"
+              title="將這個分鏡往前移一格（改寫劇本 shots 順序）" aria-label="分鏡前移"
+              ${busy || index <= 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="down" data-id="${esc(shot.id)}"
+              title="將這個分鏡往後移一格（改寫劇本 shots 順序）" aria-label="分鏡後移"
+              ${busy || index >= total - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="shot" data-id="${esc(shot.id)}"
+              title="編輯這個分鏡（影片＋音樂）的整份原始 JSON">RAW</button>
+          </div>
         </div>
-        ${body}
+
+        <section class="shot-block shot-video-block" data-block="video">
+          <div class="shot-block-head">
+            <span class="shot-block-title">影片</span>
+            <span class="shot-block-meta">${shot.duration}s</span>
+            ${editingVideo ? '' : `
+              <div class="shot-block-actions">
+                <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}"
+                  title="編輯這個分鏡的影片 prompt / duration">編輯</button>
+              </div>`}
+          </div>
+          <div class="media-wrap" style="position:relative">
+            ${mediaBlock(previewUrl, 'video', shot.id)}
+            <span class="duration-badge">${shot.duration}s</span>
+            ${ignored ? '<span class="ignored-flag">不參與合併</span>' : ''}
+            ${flagged ? '<span class="flagged-flag">有瑕疵</span>' : ''}
+          </div>
+          ${videoBody}
+        </section>
+
+        <section class="shot-block shot-music-block" data-block="music">
+          <div class="shot-block-head">
+            <span class="shot-block-title">音樂</span>
+            ${editingMusic ? '' : `
+              <div class="shot-block-actions">
+                <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot-music" data-id="${esc(shot.id)}"
+                  title="編輯這個分鏡的音樂提示詞與音樂長度">編輯</button>
+              </div>`}
+          </div>
+          ${musicBody}
+        </section>
       </div>
     </article>
   `;
@@ -2714,11 +2797,19 @@ function renderProjectLinkBar(project) {
   `;
 }
 
-function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy) {
+function renderShotsTab(project, refAssetMap, videoAssetMap, metadata, batchBusy, musicAssetMap = new Map()) {
   const { data } = project;
   const shotBatch = state.batch?.kind === 'shot' ? state.batch : null;
   const shotBatchLabel = shotBatch && !shotBatch.finished ? `下載中 ${shotBatch.processed}/${shotBatch.total}` : '生成全部';
-  const shotCards = data.shots.map((shot, index) => renderShotCard(shot, videoAssetMap.get(shot.id), metadata, refAssetMap, index, data.shots.length)).join('');
+  const shotCards = data.shots.map((shot, index) => renderShotCard(
+    shot,
+    videoAssetMap.get(shot.id),
+    metadata,
+    refAssetMap,
+    index,
+    data.shots.length,
+    musicAssetMap.get(shot.id),
+  )).join('');
   return `
     <section class="section">
       <div class="section-head">
@@ -2863,6 +2954,7 @@ function renderProject() {
   const displayName = projectDisplayName(state.project);
   const refAssetMap = new Map(assets.refs.map((asset) => [asset.refId, asset]));
   const videoAssetMap = new Map(assets.videos.map((asset) => [asset.shotId, asset]));
+  const musicAssetMap = new Map((assets.music || []).map((asset) => [asset.shotId, asset]));
   const mergeBusy = isBusy('merge');
   const autoBusy = isBusy('auto-select');
   const durationBusy = isBusy('sync-durations');
@@ -2873,7 +2965,7 @@ function renderProject() {
   if (tab === 'refs') tabContent = renderRefsTab(state.project, refAssetMap, metadata, batchBusy);
   else if (tab === 'publish') tabContent = renderPublishTab();
   else if (tab === 'json') tabContent = renderJsonTab();
-  else tabContent = renderShotsTab(state.project, refAssetMap, videoAssetMap, metadata, batchBusy);
+  else tabContent = renderShotsTab(state.project, refAssetMap, videoAssetMap, metadata, batchBusy, musicAssetMap);
 
   projectView.innerHTML = `
     <header class="project-header">
@@ -3019,6 +3111,25 @@ async function generateAsset(kind, id) {
       const data = await gql(M_GENERATE_VIDEO, { projectKey: state.project.key, shotId: id });
       showToast(data.generateShotVideo.message || '已生成影片', 'ok');
     }
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
+async function generateShotMusic(shotId) {
+  if (!state.project) return;
+  const busyKey = `music:${shotId}`;
+  if (isBusy(busyKey)) return;
+  state.busy.add(busyKey);
+  renderProject();
+
+  try {
+    const data = await gql(M_GENERATE_MUSIC, { projectKey: state.project.key, shotId });
+    showToast(data?.generateShotMusic?.message || `已生成音樂：${shotId}`, 'ok');
     await refreshProject();
   } catch (error) {
     showToast(error.message, 'error');
@@ -3380,35 +3491,65 @@ async function saveEdit(kind, id) {
   const form = document.querySelector(`[data-edit="${kind}:${id}"]`);
   if (!form) return;
 
-  const promptEl = form.querySelector('[data-field="prompt"]');
-  const durationEl = form.querySelector('[data-field="duration"]');
-  const prompt = promptEl ? promptEl.value : null;
-  const durationRaw = durationEl ? durationEl.value.trim() : null;
+  let busyKey;
+  let request;
 
-  if (durationEl) {
-    const duration = Number(durationRaw);
-    if (!Number.isInteger(duration) || duration < 0 || duration > 60) {
-      showToast('Duration 必須是 0-60 的整數秒', 'error');
-      durationEl.focus();
+  if (kind === 'shot-music') {
+    const promptEl = form.querySelector('[data-field="music_prompt"]');
+    const durationEl = form.querySelector('[data-field="music_duration"]');
+    const musicPrompt = promptEl ? promptEl.value : '';
+    const durationRaw = durationEl ? durationEl.value.trim() : '';
+    const musicDuration = Number(durationRaw);
+    if (durationRaw === '' || !Number.isFinite(musicDuration) || musicDuration < 0 || musicDuration > 360) {
+      showToast('音樂長度必須是 0-360 的數字秒數', 'error');
+      durationEl?.focus();
       return;
     }
+    busyKey = `edit:${kind}:${id}`;
+    request = () => gql(M_UPDATE_SHOT, {
+      projectKey: state.project.key,
+      shotId: id,
+      musicPrompt,
+      musicDuration,
+    });
+  } else if (kind === 'ref') {
+    const promptEl = form.querySelector('[data-field="prompt"]');
+    busyKey = `edit:${kind}:${id}`;
+    request = () => gql(M_UPDATE_REF, {
+      projectKey: state.project.key,
+      refId: id,
+      prompt: promptEl ? promptEl.value : '',
+    });
+  } else {
+    const promptEl = form.querySelector('[data-field="prompt"]');
+    const durationEl = form.querySelector('[data-field="duration"]');
+    const durationRaw = durationEl ? durationEl.value.trim() : '';
+    if (durationEl) {
+      const duration = Number(durationRaw);
+      if (!Number.isInteger(duration) || duration < 0 || duration > 60) {
+        showToast('Duration 必須是 0-60 的整數秒', 'error');
+        durationEl.focus();
+        return;
+      }
+    }
+    busyKey = `edit:${kind}:${id}`;
+    request = () => gql(M_UPDATE_SHOT, {
+      projectKey: state.project.key,
+      shotId: id,
+      prompt: promptEl ? promptEl.value : null,
+      duration: durationEl ? Number(durationRaw) : null,
+    });
   }
 
-  const busyKey = `edit:${kind}:${id}`;
   if (isBusy(busyKey)) return;
   state.busy.add(busyKey);
 
   try {
-    const data = kind === 'ref'
-      ? await gql(M_UPDATE_REF, { projectKey: state.project.key, refId: id, prompt })
-      : await gql(M_UPDATE_SHOT, {
-        projectKey: state.project.key,
-        shotId: id,
-        prompt,
-        duration: durationEl ? Number(durationRaw) : null,
-      });
-    const payload = kind === 'ref' ? data.updateReference : data.updateShot;
-    showToast(payload.message || '已更新', 'ok');
+    const data = await request();
+    const payload = kind === 'ref'
+      ? data.updateReference
+      : data.updateShot;
+    showToast(payload?.message || '已更新', 'ok');
     state.editing = null;
     await refreshProject();
   } catch (error) {
@@ -4469,6 +4610,7 @@ projectView.addEventListener('click', (event) => {
 
   if (action === 'generate-ref') generateAsset('ref', id);
   else if (action === 'generate-video') generateAsset('video', id);
+  else if (action === 'generate-music') generateShotMusic(id);
   else if (action === 'reload-ref-models') loadRefModels({ force: true });
   else if (action === 'generate-all-refs') startBatch('ref');
   else if (action === 'generate-all-shots') startBatch('shot');
@@ -4533,7 +4675,8 @@ projectView.addEventListener('click', (event) => {
     state.editing = { kind: button.dataset.kind, id };
     renderProject();
     const form = document.querySelector(`[data-edit="${button.dataset.kind}:${id}"]`);
-    form?.querySelector('[data-field="prompt"]')?.focus();
+    const field = button.dataset.kind === 'shot-music' ? 'music_prompt' : 'prompt';
+    form?.querySelector(`[data-field="${field}"]`)?.focus();
   } else if (action === 'save-edit') saveEdit(button.dataset.kind, id);
   else if (action === 'cancel-edit') {
     state.editing = null;

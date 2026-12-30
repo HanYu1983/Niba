@@ -407,8 +407,29 @@ UI 流程：
 
 - 只動指定欄位，其餘欄位（包含 `refs`、`render` 等工具自訂欄位）原樣保留；寫回維持 2 空白縮排與結尾換行。
 - `duration` 必須是 `0-60` 的整數（UI 也照此驗證），`prompt` 可為空字串。
+- `updateShot` 也接受 `musicPrompt` / `musicDuration`，用來改寫 v2 劇本分鏡的 `music_prompt`（字串）與 `music_duration`（>= 0 的秒數）。
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
-- 對應 UI：每張參考圖／分鏡卡片標題右側的「編輯」，展開後可改 prompt（分鏡另有 duration）並儲存。
+- 對應 UI：參考圖卡片的「編輯」在標題右側；分鏡卡片分成**影片**與**音樂**兩個區塊，各自的「編輯」按鈕在各自區塊的標題列（影片改 prompt / duration，音樂改 `music_prompt` / `music_duration`）。分鏡標題列的「RAW」仍編輯整個分鏡物件的原始 JSON（含影片與音樂欄位）。
+
+### 分鏡音樂（v2 劇本的 `music_prompt` / `music_duration`）
+
+v2 劇本把配樂資訊放在每個 `shots[]` 元素裡：
+
+```json
+{
+  "id": "shot_10",
+  "prompt": "...",
+  "duration": 10,
+  "music_prompt": "Low, somber cello drone with sparse piano notes...",
+  "music_duration": 30
+}
+```
+
+- 這兩個欄位可省略：`music_prompt` 預設空字串、`music_duration` 預設 `0`；`music_duration` 必須是 >= 0 的數字。
+- UI 的音樂區塊會顯示音樂提示詞、音樂長度、已生成的音樂檔數量與最新檔案的播放器；「生成音樂」按鈕呼叫 `generateShotMusic(projectKey, shotId)`。
+- 真實模式會叫用 `workspace/tools/generate_music_from_json_v2.mjs --json <劇本> --output <output/劇本/music> --id <shotId> --force`，產物落在 `output/<劇本檔名>/music/<shotId>/<shotId>_NNNNN_.mp3`；`music_prompt` 為空時按鈕停用、API 也會拒絕。
+- `music_duration` 為 0 時，工具與 API 會退回使用該分鏡的 `duration` 當作配樂長度。
+- 音樂檔透過 `/assets/<資料夾>/<outputDirName>/<劇本>/music/<shotId>/<檔名>` 提供播放；`ProjectAssets.music` 會列出每個分鏡的音樂檔（新到舊）與最新檔案 URL。
 
 ### 調整分鏡順序（前移／後移）
 
@@ -736,14 +757,24 @@ mutation {
   ) { success message targetId shots { id duration } }
 }
 
-# 修改分鏡的 prompt / duration（可只傳其中一個）
+# 修改分鏡的 prompt / duration / music_prompt / music_duration（可只傳其中幾個）
 mutation {
   updateShot(
     projectKey: "test_story5/story.json"
     shotId: "shot_1_1"
     prompt: "the detective steps into the alley"
     duration: 6
-  ) { success message targetId shots { id prompt duration } }
+    musicPrompt: "Low, somber cello drone with sparse piano notes"
+    musicDuration: 30
+  ) { success message targetId shots { id prompt duration music_prompt music_duration } }
+}
+
+# 依分鏡的 music_prompt / music_duration 提交 ComfyUI 生成配樂
+mutation {
+  generateShotMusic(projectKey: "test_story5/story.json", shotId: "shot_1_1") {
+    success message generatedFile generatedUrl
+    assets { music { shotId files selectedFile selectedUrl } }
+  }
 }
 
 # 調整分鏡順序：前移（up）或後移（down）一格（直接寫回劇本 JSON 的 shots 陣列）
@@ -1010,7 +1041,8 @@ novel-to-video-editor/
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
-- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration。
+- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration（`updateShot` 另可改 `music_prompt` / `music_duration`）。
+- 額外提供 `generateShotMusic` mutation（文件未定義）：依分鏡的 `music_prompt` / `music_duration` 生成配樂到 `output/<劇本>/music/<shotId>/`；UI 音樂區塊的「生成音樂」按鈕使用此 mutation。
 - 額外提供 `moveShot` mutation（文件未定義）：把指定分鏡在 `shots[]` 中前移或後移一格（`direction: "up" | "down"`），直接改寫劇本 JSON；UI 分鏡卡片的 `↑`／`↓` 按鈕即使用此 API。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。
 - 額外提供 `itemRawJson` / `updateItemRawJson`（文件未定義）：讀取並覆蓋單一 reference / shot 的原始 JSON 物件；只替換該項目、`id` 不可修改，寫入前同樣驗證整份劇本格式。UI 每張參考／分鏡卡片的「RAW」按鈕即使用這兩個 API。

@@ -100,5 +100,19 @@ export async function buildProjectAssets(config, project, metadata) {
     };
   }));
 
-  return { refs, videos };
+  const musicDir = project.musicDir || path.join(project.outputDir, 'music');
+  const music = await Promise.all(project.data.shots.map(async (shot) => {
+    const files = await listAssetFiles(path.join(musicDir, shot.id), 'audio');
+    const names = files.map((file) => file.name);
+    const latest = names[0] || null;
+    return {
+      shotId: shot.id,
+      files: names,
+      urls: names.map((name) => buildAssetUrl(config, project, 'music', shot.id, name)),
+      selectedFile: latest,
+      selectedUrl: latest ? buildAssetUrl(config, project, 'music', shot.id, latest) : null,
+    };
+  }));
+
+  return { refs, videos, music };
 }

@@ -15,6 +15,10 @@ export const typeDefs = /* GraphQL */ `
     duration: Int!
     dialog: String!
     ref_ids: [String!]!
+    "v2 劇本：此分鏡的配樂提示詞（可為空字串）。"
+    music_prompt: String!
+    "v2 劇本：此分鏡要求的配樂長度（秒）。"
+    music_duration: Float!
   }
 
   "metadata.json 中已選用的單筆資源。"
@@ -127,9 +131,22 @@ export const typeDefs = /* GraphQL */ `
     isFlagged: Boolean!
   }
 
+  "output/<劇本檔名>/music/<shotId>/ 內已生成的音樂檔。"
+  type MusicAsset {
+    shotId: ID!
+    "音樂檔名（新到舊）。"
+    files: [String!]!
+    urls: [String!]!
+    "最新一個音樂檔名；沒有檔案時為 null。"
+    selectedFile: String
+    selectedUrl: String
+  }
+
   type ProjectAssets {
     refs: [RefAsset!]!
     videos: [VideoAsset!]!
+    "每個分鏡的音樂檔（output/<劇本檔名>/music/<shotId>/）。"
+    music: [MusicAsset!]!
   }
 
   type ProjectSummary {
@@ -222,6 +239,17 @@ export const typeDefs = /* GraphQL */ `
     generatedUrl: String
     assets: ProjectAssets!
     metadata: ProjectMetadata!
+  }
+
+  "分鏡音樂生成結果（output/<劇本檔名>/music/<shotId>/）。"
+  type ShotMusicResult {
+    success: Boolean!
+    projectKey: ID!
+    shotId: ID!
+    message: String
+    generatedFile: String
+    generatedUrl: String
+    assets: ProjectAssets!
   }
 
   type RefBatchItem {
@@ -667,6 +695,12 @@ export const typeDefs = /* GraphQL */ `
     "生成 R2V 影片；沒有手動選用時會使用 refs/<refId> 內最新的圖，不會寫入 metadata。"
     generateShotVideo(projectKey: ID!, shotId: ID!): GenerationResult!
 
+    """
+    依分鏡的 music_prompt / music_duration 提交 ComfyUI 生成配樂，
+    檔案寫到 output/<劇本檔名>/music/<shotId>/。music_prompt 為空或長度無效時回傳錯誤。
+    """
+    generateShotMusic(projectKey: ID!, shotId: ID!): ShotMusicResult!
+
     "批次投稿分鏡到 ComfyUI（不等待生成完成）；shotIds 省略時為全部未忽略分鏡。"
     submitVideoBatch(projectKey: ID!, shotIds: [ID!]): SubmitVideoBatchResult!
 
@@ -686,8 +720,18 @@ export const typeDefs = /* GraphQL */ `
     "修改某個 reference 的 prompt，直接寫回劇本 JSON。"
     updateReference(projectKey: ID!, refId: ID!, prompt: String!): UpdateItemResult!
 
-    "修改某個分鏡的 prompt / duration（可只傳其中一個），直接寫回劇本 JSON。"
-    updateShot(projectKey: ID!, shotId: ID!, prompt: String, duration: Int): UpdateItemResult!
+    """
+    修改某個分鏡的 prompt / duration / music_prompt / music_duration（可只傳其中幾個），
+    直接寫回劇本 JSON。
+    """
+    updateShot(
+      projectKey: ID!
+      shotId: ID!
+      prompt: String
+      duration: Int
+      musicPrompt: String
+      musicDuration: Float
+    ): UpdateItemResult!
 
     """
     將某個分鏡在 shots[] 中的順序前移或後移一格（direction 為 up 或 down），

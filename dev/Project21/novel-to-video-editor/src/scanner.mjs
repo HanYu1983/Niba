@@ -100,12 +100,26 @@ export function normalizeProjectData(raw, label = '專案') {
       if (!shotRefIds.includes(refId)) shotRefIds.push(refId);
     }
 
+    // v2 劇本：每個分鏡可帶自己的配樂提示詞與長度（可省略，預設空字串 / 0）。
+    const musicPrompt = item.music_prompt === undefined || item.music_prompt === null
+      ? ''
+      : requireString(item.music_prompt, `${where}.music_prompt`, { allowEmpty: true });
+    let musicDuration = 0;
+    if (item.music_duration !== undefined && item.music_duration !== null) {
+      if (typeof item.music_duration !== 'number' || !Number.isFinite(item.music_duration) || item.music_duration < 0) {
+        throw new ProjectValidationError(`${where}.music_duration 必須是 >= 0 的數字`);
+      }
+      musicDuration = item.music_duration;
+    }
+
     return {
       id,
       prompt: requireString(item.prompt, `${where}.prompt`, { allowEmpty: true }),
       duration: item.duration,
       dialog,
       ref_ids: shotRefIds,
+      music_prompt: musicPrompt,
+      music_duration: musicDuration,
     };
   });
 

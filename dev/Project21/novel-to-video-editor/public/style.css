@@ -710,6 +710,91 @@ body {
   background: var(--bad);
 }
 
+/* ---------- 分鏡卡片：影片區塊 / 音樂區塊 ---------- */
+
+.shot-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgba(7, 10, 17, 0.32);
+  min-width: 0;
+}
+
+.shot-block-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.shot-block-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.shot-block-meta {
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.shot-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.shot-block .media-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.shot-block .versions { margin-top: 0; }
+
+.shot-music-block {
+  background: rgba(109, 140, 255, 0.05);
+  border-color: rgba(109, 140, 255, 0.18);
+}
+
+.music-prompt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.music-prompt.empty {
+  color: var(--muted-2);
+  font-style: italic;
+}
+
+.music-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.music-duration { color: var(--muted); }
+
+.music-player audio {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+
 .card-body {
   display: flex;
   flex-direction: column;

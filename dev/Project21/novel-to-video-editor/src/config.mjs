@@ -73,6 +73,14 @@ const DEFAULTS = {
       rate: 5,
       minDuration: 2,
     },
+    music: {
+      // 音樂生成（shot 的 music_prompt / music_duration）走 generate_music_from_json_v2.mjs。
+      force: true,
+      quality: 'V0',
+      steps: 30,
+      cfg: 1.7,
+      timeoutSec: 900,
+    },
   },
   mock: {
     imageWidth: 1024,
@@ -164,6 +172,11 @@ export async function loadConfig(overrides = {}) {
         ...DEFAULTS.generation.durations,
         ...(fileConfig.generation?.durations || {}),
         ...(overrides.generation?.durations || {}),
+      },
+      music: {
+        ...DEFAULTS.generation.music,
+        ...(fileConfig.generation?.music || {}),
+        ...(overrides.generation?.music || {}),
       },
     },
     mock: { ...DEFAULTS.mock, ...(fileConfig.mock || {}), ...(overrides.mock || {}) },
@@ -276,6 +289,13 @@ export async function loadConfig(overrides = {}) {
         rate: Number(merged.generation.durations.rate) || DEFAULTS.generation.durations.rate,
         minDuration: Number(merged.generation.durations.minDuration) || DEFAULTS.generation.durations.minDuration,
       }),
+      music: Object.freeze({
+        force: asBoolean(merged.generation.music.force, DEFAULTS.generation.music.force),
+        quality: String(merged.generation.music.quality ?? DEFAULTS.generation.music.quality),
+        steps: Number(merged.generation.music.steps) || DEFAULTS.generation.music.steps,
+        cfg: Number(merged.generation.music.cfg) || DEFAULTS.generation.music.cfg,
+        timeoutSec: Number(merged.generation.music.timeoutSec) || DEFAULTS.generation.music.timeoutSec,
+      }),
     }),
     mock: {
       imageWidth: Number(merged.mock.imageWidth) || DEFAULTS.mock.imageWidth,
@@ -365,6 +385,7 @@ export function resolveProjectKey(config, key) {
     outputDir,
     refsDir: path.join(outputDir, 'refs'),
     videoDir: path.join(outputDir, 'video'),
+    musicDir: path.join(outputDir, 'music'),
     metadataPath: path.join(folderPath, `${baseName}.metadata.json`),
   };
 }
@@ -372,7 +393,7 @@ export function resolveProjectKey(config, key) {
 /** 由 output 目錄與目標 id 組出安全路徑。 */
 export function resolveAssetPath(project, kind, targetId, fileName = null) {
   assertSafeSegment(targetId, '資產 id');
-  const base = kind === 'refs' ? project.refsDir : project.videoDir;
+  const base = kind === 'refs' ? project.refsDir : kind === 'music' ? project.musicDir : project.videoDir;
   const dir = assertInside(base, path.join(base, targetId), '資產資料夾');
   if (fileName === null) return dir;
   assertSafeSegment(fileName, '資產檔名');

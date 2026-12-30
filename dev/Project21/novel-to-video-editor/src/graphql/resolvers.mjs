@@ -10,8 +10,9 @@ import {
   setProjectCompleted as writeCompleted,
 } from '../appMetadata.mjs';
 import { syncDurations as runSyncDurations } from '../durationService.mjs';
-import { generateMockRefAudio, generateMockRefImage, generateMockShotVideo } from './mocks.mjs';
+import { generateMockRefAudio, generateMockRefImage, generateMockShotMusic, generateMockShotVideo } from './mocks.mjs';
 import { generateRefImage as realGenerateRefImage } from '../generators/refGenerator.mjs';
+import { generateShotMusic as realGenerateShotMusic } from '../generators/musicGenerator.mjs';
 import { generateAllRefImages } from '../generators/refBatchGenerator.mjs';
 import {
   generateShotVideo as realGenerateShotVideo,
@@ -439,6 +440,36 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
+      generateShotMusic: safe(async (_parent, { projectKey, shotId }) => {
+        const project = await loadProject(config, projectKey);
+        const shot = findShot(project, shotId);
+        const prompt = String(shot.music_prompt ?? '').trim();
+        if (!prompt) {
+          throw new GraphQLError(`分鏡 ${shot.id} 沒有音樂提示詞（music_prompt），請先填寫再生成`);
+        }
+        const musicDuration = Number(shot.music_duration);
+        const durationSec = musicDuration > 0 ? musicDuration : Number(shot.duration);
+        if (!Number.isFinite(durationSec) || durationSec <= 0) {
+          throw new GraphQLError(`分鏡 ${shot.id} 沒有有效的音樂長度（music_duration）`);
+        }
+
+        const generated = config.useMock
+          ? await generateMockShotMusic({ project, shot })
+          : await realGenerateShotMusic({ project, shot, config });
+
+        const detail = await buildProjectDetail(config, project);
+        const mode = config.useMock ? 'Mock ' : '';
+        return {
+          success: true,
+          projectKey: project.key,
+          shotId,
+          message: `已生成${mode}音樂：${generated.fileName}`,
+          generatedFile: generated.fileName,
+          generatedUrl: buildAssetUrl(config, project, 'music', shotId, generated.fileName),
+          assets: detail.assets,
+        };
+      }),
+
       submitVideoBatch: safe(async (_parent, { projectKey, shotIds }) => {
         const project = await loadProject(config, projectKey);
         const metadata = await readMetadata(project);
@@ -599,13 +630,15 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration }) => {
+      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration, musicPrompt, musicDuration }) => {
         const project = await loadProject(config, projectKey);
-        const result = await writeShot(project, shotId, { prompt, duration });
+        const result = await writeShot(project, shotId, { prompt, duration, musicPrompt, musicDuration });
         const refreshed = await loadProject(config, projectKey);
         const parts = [];
         if (prompt !== undefined && prompt !== null) parts.push('prompt');
         if (duration !== undefined && duration !== null) parts.push(`duration=${result.duration}s`);
+        if (musicPrompt !== undefined && musicPrompt !== null) parts.push('music_prompt');
+        if (musicDuration !== undefined && musicDuration !== null) parts.push(`music_duration=${result.music_duration}s`);
         return {
           success: true,
           projectKey: project.key,
@@ -929,6 +962,8 @@ export function createResolvers(config, videoJobs = null) {
           duration: Number(shot.duration) || 0,
           dialog: String(shot.dialog ?? ''),
           ref_ids: Array.isArray(shot.ref_ids) ? shot.ref_ids.map(String) : [],
+          music_prompt: String(shot.music_prompt ?? ''),
+          music_duration: Number(shot.music_duration) || 0,
         });
 
         // dryRun 不改原檔，用工具寫出的暫存結果回報；否則重讀劇本拿實際寫入值。

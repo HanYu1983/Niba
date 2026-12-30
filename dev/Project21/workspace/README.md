@@ -432,6 +432,34 @@ node workspace/tools/generate_music_from_json.mjs --json ... --output ... --dry-
 - `music_jobs.json` 記下每首的 `id / status / prompt_id / prompt / duration_sec / shots / audio /
   files / label`，非同步時另有 `download` 與 `download_command`。
 
+### 13b. 從 v2 story.json 逐分鏡產生配樂（`shots[].music_prompt` / `music_duration`）
+
+```bat
+node workspace/tools/generate_music_from_json_v2.mjs --json .\test_story13\ch1_1_v2.json ^
+     --output .\test_story13\output\ch1_1_v2\music
+node workspace/tools/generate_music_from_json_v2.mjs --json .\test_story13\ch1_1_v2.json ^
+     --output .\test_story13\output\ch1_1_v2\music --id shot_10
+node workspace/tools/generate_music_from_json_v2.mjs --json ... --output ... --async
+node workspace/tools/generate_music_from_json_v2.mjs --json ... --output ... --dry-run
+```
+
+v2 劇本沒有 `post_production_music[]`，配樂資訊直接放在每個 `shots[]` 元素：
+
+```json
+{ "id": "shot_10", "prompt": "...", "duration": 10,
+  "music_prompt": "Low, somber cello drone with sparse piano notes", "music_duration": 30 }
+```
+
+- `--id` 就是 **shot id**（可重複或逗號分隔）；不給就檢查全部 shots。
+- `music_prompt` 為空的分鏡（多數分鏡只有對白與影片提示詞）一律略過，計入 `no_music_skipped`；
+  `music_prompt` 以 `No music`／`None`／`N/A` 開頭者預設也略過，`--include-no-music` 可硬送。
+- 長度取 `music_duration`；缺少或為 0 時退回該分鏡的 `duration`（jobs 檔會註記 `duration_source`）。
+  超過 360 秒會截到 360 並註記 `duration_clamped`。
+- 成品下載到 `<output>/<shot.id>/<shot.id>_NNNNN_.mp3`；`music_jobs.json` 的紀錄多了
+  `shot_id / shot_duration / music_duration / duration_source`，其餘等待、`--async` 接續、
+  `--force`、`--quality`／`--steps`／`--cfg`／`--seed`／`--timeout_sec`／`--jobs` 行為與第 13 節相同。
+- novel-to-video-editor 的分鏡音樂區塊「生成音樂」按鈕即呼叫本工具。
+
 ### 14. 把配樂燒錄進成片
 
 ```bat

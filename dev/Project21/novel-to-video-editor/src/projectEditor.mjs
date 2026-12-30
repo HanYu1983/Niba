@@ -62,6 +62,15 @@ function normalizeDuration(duration) {
   return duration;
 }
 
+function normalizeMusicDuration(duration) {
+  if (duration === undefined || duration === null) return undefined;
+  const value = typeof duration === 'string' && duration.trim() !== '' ? Number(duration) : duration;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    throw new Error(`music_duration 必須是 >= 0 的數字，收到：${duration}`);
+  }
+  return value;
+}
+
 /**
  * 讀回劇本原始文字（給 UI 的 raw JSON 編輯器／下載用）。
  * 這裡回傳磁碟上的原樣內容，不做任何正規化或重新縮排。
@@ -232,12 +241,19 @@ export async function updateReference(project, refId, { prompt } = {}) {
   return { refId, prompt: nextPrompt };
 }
 
-/** 修改某個 shot 的 prompt / duration（可只傳其中一個）。 */
-export async function updateShot(project, shotId, { prompt, duration } = {}) {
+/** 修改某個 shot 的 prompt / duration / music_prompt / music_duration（可只傳其中幾個）。 */
+export async function updateShot(project, shotId, { prompt, duration, musicPrompt, musicDuration } = {}) {
   const nextPrompt = normalizePrompt(prompt);
   const nextDuration = normalizeDuration(duration);
-  if (nextPrompt === undefined && nextDuration === undefined) {
-    throw new Error('沒有要修改的欄位（prompt / duration）');
+  const nextMusicPrompt = normalizePrompt(musicPrompt);
+  const nextMusicDuration = normalizeMusicDuration(musicDuration);
+  if (
+    nextPrompt === undefined
+    && nextDuration === undefined
+    && nextMusicPrompt === undefined
+    && nextMusicDuration === undefined
+  ) {
+    throw new Error('沒有要修改的欄位（prompt / duration / music_prompt / music_duration）');
   }
 
   const raw = await readRaw(project);
@@ -246,8 +262,16 @@ export async function updateShot(project, shotId, { prompt, duration } = {}) {
 
   if (nextPrompt !== undefined) shot.prompt = nextPrompt;
   if (nextDuration !== undefined) shot.duration = nextDuration;
+  if (nextMusicPrompt !== undefined) shot.music_prompt = nextMusicPrompt;
+  if (nextMusicDuration !== undefined) shot.music_duration = nextMusicDuration;
   await writeRaw(project, raw);
-  return { shotId, prompt: shot.prompt, duration: shot.duration };
+  return {
+    shotId,
+    prompt: shot.prompt,
+    duration: shot.duration,
+    music_prompt: shot.music_prompt ?? '',
+    music_duration: shot.music_duration ?? 0,
+  };
 }
 
 /**
