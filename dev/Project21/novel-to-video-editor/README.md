@@ -495,7 +495,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
 - 分鏡區塊上方的「生成設定」可選尺寸（8 種，直式／橫式各 4 種）與 turbo 開關；**變更立即寫回該專案的 metadata**，之後的單筆／批次生成都照這組設定。預設 `352×608`、使用 turbo；設定只影響新生成的影片。
-- **引用類型（打勾）**：同一列有 `character`、`env`、`audio` 三個勾選（其他類型之後再加），決定影片生成時哪些類型的參考會被送進 r2v；預設只勾 `character` 與 `audio`。未勾選的參考不 stage、不列入「缺少參考」檢查，工具收到對應的 `--ref-types <類型,...>`；至少要保留一種勾選（全部取消會被拒絕）。變更立即寫回 metadata `generation.refTypes`，只影響之後的生成。
+- **引用類型（打勾）**：同一列有 `character`、`env`、`audio` 三個勾選（其他類型之後再加），決定影片生成時哪些類型的參考會被送進 r2v；預設只勾 `character` 與 `audio`。未勾選的參考不 stage、不列入「缺少參考」檢查，工具收到對應的 `--ref-types <類型,...>`；至少要保留一種勾選（全部取消會被拒絕）。變更立即寫回 metadata `generation.refTypes`，只影響之後的生成。分鏡卡片「參考圖」列的 ref id 在被允許的類型內時以**粗體**顯示（滑過可看類型與是否會被引用送進生成），未勾選類型則維持一般字重。
 - **參考圖模型**：參考圖區塊上方的「參考圖模型」下拉會呼叫唯讀的 `refModels` query → `workspace/tools/list_zit_models.mjs`（只讀 ComfyUI `/object_info/UNETLoader`，**不會送出任何生成工作**），列出可用的 z-image turbo（zit）模型。選擇後立即寫入 metadata `generation.refModel`，之後的單筆與「生成全部」都會帶 `--model <檔名>`。ComfyUI 離線時仍會保留目前值與 config 預設模型，可按「重新整理模型」重試；已生成的參考圖不受影響。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
 - 單張卡片上的「生成影片」在真實模式也改用**同一套投稿 + 背景下載 + 狀態輪詢**（等於 `submitVideoBatch(shotIds: [該分鏡])`），HTTP 立即回傳，可關閉或重整頁面；Mock 模式仍直接產生完成。需要同步等待結果的 API 呼叫者可繼續使用 `generateShotVideo` mutation。

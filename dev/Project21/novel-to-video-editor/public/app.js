@@ -2475,11 +2475,22 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
   const previewUrl = selectedEntry?.url || asset?.selectedUrl || urls[0] || null;
 
   const selectedRefIds = new Set(metadata.selectedRefs.map((entry) => entry.targetId));
+  // 引用類型白名單（分鏡 tab 上方的「引用類型」勾選）：被允許的參考 id 以粗體顯示。
+  const allowedRefTypes = new Set(generationRefTypes(metadata?.generation));
+  const refTypeById = new Map(
+    (state.project?.data?.references || []).map((reference) => [reference.id, String(reference.type ?? '').toLowerCase()]),
+  );
   const refTags = shot.ref_ids.length
     ? shot.ref_ids.map((refId) => {
       const refAsset = refAssetMap.get(refId);
       const ok = selectedRefIds.has(refId) && Boolean(refAsset?.selectedUrl);
-      return `<span class="ref-tag ${ok ? 'ok' : ''}" title="${ok ? '已選用參考' : '尚未選用參考'}">${esc(refId)}</span>`;
+      const type = refTypeById.get(refId) || '';
+      const allowed = allowedRefTypes.has(type);
+      const stateText = ok ? '已選用參考' : '尚未選用參考';
+      const typeText = type
+        ? `類型 ${type}，${allowed ? '會被引用送進生成' : '未勾選此類型，不會送進生成'}`
+        : '未設定類型，不會送進生成';
+      return `<span class="ref-tag ${ok ? 'ok' : ''} ${allowed ? 'allowed' : ''}" title="${esc(`${stateText}（${typeText}）`)}">${esc(refId)}</span>`;
     }).join('')
     : '<span class="muted">無</span>';
 

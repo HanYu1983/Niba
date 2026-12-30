@@ -13,7 +13,8 @@
  *   MiniMax H3's `ref_audios.ref_audio_N` slots (up to 3); images go to `ref_images`.
  *   If r2v is requested but a shot has neither images nor audio, that shot falls back to t2v.
  *   `--ref-types character,prop` filters shot.ref_ids by the `type` in story.references;
- *   an empty list (the default) allows every type. Filtered-out or missing refs trigger t2v.
+ *   `--ref-types all` allows every type. An empty / omitted list allows none, so shots with
+ *   ref_ids fall back to t2v (`no_allowed_refs`). Filtered-out or missing refs trigger t2v.
  * * Downloads are meant to land in `<output>/<shot.id>/` (e.g. video/shot_1_1/shot_00001.mp4).
  * * Submission is async (`wait:false`). `<output>/render_jobs.json` holds prompt_ids + ComfyUI
  *   connection info so the clips can be downloaded later, e.g.:
@@ -77,11 +78,19 @@ const knownRefIds = [
   ...story.shots.flatMap((s) => (Array.isArray(s?.ref_ids) ? s.ref_ids : []))
 ].filter(Boolean);
 
-// Optional r2v whitelist, e.g. `--ref-types character,prop`. Empty means allow all.
+// Optional r2v whitelist, e.g. `--ref-types character,prop`. `--ref-types all` allows every
+// type; an empty / omitted whitelist allows none, so shots with ref_ids fall back to t2v.
 if (args["ref-types"] === true) {
-  usage("--ref-types needs a value (comma separated or repeated)", ["example: --ref-types character,prop"]);
+  usage("--ref-types needs a value (comma separated or repeated; use \"all\" to allow every type)", [
+    "example: --ref-types character,prop",
+    "allow all: --ref-types all"
+  ]);
 }
-const allowedRefTypes = [...new Set(listArg(args, "ref-types").map((t) => String(t).toLowerCase()))];
+const refTypeArgs = [...new Set(listArg(args, "ref-types").map((t) => String(t).toLowerCase()))];
+const allowAllRefTypes = refTypeArgs.includes("all");
+const allowedRefTypes = refTypeArgs.filter((t) => t !== "all");
+// What gets recorded in summaries / render_jobs.json: ["all"] or the explicit whitelist.
+const refTypesReported = allowAllRefTypes ? ["all"] : allowedRefTypes;
 const refTypeById = new Map(
   (Array.isArray(story.references) ? story.references : [])
     .filter((r) => r?.id)
@@ -151,8 +160,9 @@ function refsFor(shot) {
     const id = String(rawId);
     const types = refTypeById.get(id);
     const typeAllowed =
-      !allowedRefTypes.length ||
-      (Array.isArray(types) ? types.some((t) => allowedRefTypes.includes(t)) : allowedRefTypes.includes(types));
+      allowAllRefTypes ||
+      (allowedRefTypes.length > 0 &&
+        (Array.isArray(types) ? types.some((t) => allowedRefTypes.includes(t)) : allowedRefTypes.includes(types)));
     if (!typeAllowed) {
       filtered.push(id);
       continue;
@@ -309,7 +319,7 @@ console.log(
       refs_root: mode === "r2v" ? refsRoot : null,
       jobs_file: jobsFile,
       mode,
-      ref_types: allowedRefTypes,
+      ref_types: refTypesReported,
       shots: targets.length,
       submitting: prepared.length,
       skipped_existing: skippedExisting.length,
@@ -365,7 +375,7 @@ if (dryRun) {
           json: jsonFile,
           output: outputRoot,
           mode,
-          ref_types: allowedRefTypes,
+          ref_types: refTypesReported,
           refs_root: mode === "r2v" ? refsRoot : null,
           submitted_at: null,
           shots: []
@@ -430,7 +440,7 @@ if (dryRun) {
           requested_mode: mode,
           mode: shotMode,
           ...(fallbackReason ? { fallback_reason: fallbackReason } : {}),
-          ref_types: allowedRefTypes,
+          ref_types: refTypesReported,
           excluded_ref_ids: filtered,
           width,
           height,

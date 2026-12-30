@@ -7,6 +7,10 @@
  *
  * What it creates (no node is ever run — no credits are spent):
  *   1. every reference image / audio -> uploaded resource -> image node / audio node
+ *      env references become plain image nodes (never element nodes): the image is uploaded
+ *      when it exists and the ref prompt is written onto the node as its t2i prompt draft
+ *      (`--mode t2i --prompt ...`, saved only — not run); when the env image does not exist
+ *      yet the upload is skipped and the image node is still created carrying the prompt.
  *   2. every character reference      -> element node (main = its image node, voice = its paired audio node)
  *   3. every shot                     -> video node (mode m2v) wired to those elements
  *   4. one timeline at the bottom      -> every shot video node as a visual clip, in story order
@@ -19,7 +23,8 @@
  *   <Picture N>  -> {{node:element}}  (character image; the element's main)
  *   <Audio N>    -> {{node:element}}  (the element that owns this audio as its voice)
  *   <Subject K>  -> {{node:element}}  (resolved through "from <Picture P>" in subject_definitions)
- *   Any ref that has no element (e.g. an unpaired audio) falls back to its own media node.
+ *   Any ref that has no element (e.g. an unpaired audio, or an env image node) falls back to
+ *   its own media node.
  *
  *   `--raw-prompt` turns all of that off: the shot prompt is sent exactly as written
  *   (tags such as <Subject 1> stay in the text, no {{node:...}} chips are injected) and
@@ -123,8 +128,11 @@ function timelinePosition(state) {
 
 // ---------------------------------------------------------------- story helpers
 
-const kindOf = (ref) => (String(ref?.type ?? "").toLowerCase() === "audio" ? "audio" : "image");
+const typeOf = (ref) => String(ref?.type ?? "").toLowerCase();
+const kindOf = (ref) => (typeOf(ref) === "audio" ? "audio" : "image");
 const mediaTypeOf = (ref) => (kindOf(ref) === "audio" ? "audio" : "image");
+/** env 參考圖只建立 image node（上傳圖片＋寫上提示詞），不建立 element node。 */
+const isEnvRef = (ref) => typeOf(ref) === "env";
 
 function stampOf(name) {
   const m = /_(\d{10,})_/.exec(name);
@@ -146,9 +154,12 @@ function writeJson(file, value) {
   renameSync(tmp, file);
 }
 
-function resolveRefFile(ref, refsDir, metadata) {
+function resolveRefFile(ref, refsDir, metadata, { optional = false } = {}) {
   const dir = join(refsDir, ref.id);
-  if (!existsSync(dir)) throw new Error(`ref folder not found: ${dir}`);
+  if (!existsSync(dir)) {
+    if (optional) return null;
+    throw new Error(`ref folder not found: ${dir}`);
+  }
   const files = readdirSync(dir).filter((f) => {
     try {
       return statSync(join(dir, f)).isFile();
@@ -160,19 +171,26 @@ function resolveRefFile(ref, refsDir, metadata) {
     const selected = metadata?.selectedRefs?.[ref.id];
     if (selected && files.includes(selected)) return join(dir, selected);
     const wavs = files.filter((f) => AUDIO_RE.test(f));
-    if (!wavs.length) throw new Error(`no audio file for ref ${ref.id} in ${dir}`);
+    if (!wavs.length) {
+      if (optional) return null;
+      throw new Error(`no audio file for ref ${ref.id} in ${dir}`);
+    }
     wavs.sort((a, b) => stampOf(b) - stampOf(a) || statSync(join(dir, b)).mtimeMs - statSync(join(dir, a)).mtimeMs);
     return join(dir, wavs[0]);
   }
   const imgs = files.filter((f) => IMAGE_RE.test(f)).sort();
-  if (!imgs.length) throw new Error(`no image file for ref ${ref.id} in ${dir}`);
+  if (!imgs.length) {
+    if (optional) return null;
+    throw new Error(`no image file for ref ${ref.id} in ${dir}`);
+  }
   return join(dir, imgs[0]);
 }
 
 /** Pair each character with an audio ref. Default rule: same id suffix (char_f -> aud_f). */
 function resolvePairs(refs, override) {
   const pairs = new Map();
-  const chars = refs.filter((r) => kindOf(r) === "image");
+  // env 參考圖不是角色，不參與配音配對。
+  const chars = refs.filter((r) => kindOf(r) === "image" && !isEnvRef(r));
   const audios = refs.filter((r) => kindOf(r) === "audio");
   const charIds = new Set(chars.map((r) => r.id));
   const audioIds = new Set(audios.map((r) => r.id));
@@ -519,46 +537,103 @@ function main() {
   layout.videoCount = Object.keys(state.shots).length;
 
   // ---- 1) reference media -> resource -> image/audio node
+  // env 參考圖：只建立 image node。有圖片就上傳成 resource 並附在 node 上，同時把 ref.prompt
+  // 寫成 image node 的 t2i 提示詞草稿（--mode t2i，不帶 --run 不會生成、不扣點）；
+  // 圖片還不存在時略過上傳，image node 仍會帶著提示詞建立。
   const refPlan = [];
   for (const ref of story.references) {
     const mediaType = mediaTypeOf(ref);
-    const file = resolveRefFile(ref, refsDir, metadata);
+    const env = isEnvRef(ref);
+    const envPrompt = env ? String(ref.prompt ?? "").trim() : "";
+    const file = resolveRefFile(ref, refsDir, metadata, { optional: env });
     let entry = state.refs[ref.id];
 
-    if (entry && entry.file !== file) {
-      console.log(`[info] ${ref.id}: selected file changed, re-uploading (${basename(file)})`);
+    if (entry && (entry.file ?? null) !== (file ?? null)) {
+      console.log(`[info] ${ref.id}: selected file changed, re-uploading (${file ? basename(file) : "no image"})`);
       entry = null;
       delete state.refs[ref.id];
     }
 
     if (dryRun) {
-      refPlan.push({ id: ref.id, mediaType, file: basename(file), resourceId: entry?.resourceId ?? "(upload)", nodeId: entry?.nodeId ?? "(create)" });
+      refPlan.push({
+        id: ref.id,
+        mediaType,
+        file: file ? basename(file) : null,
+        resourceId: entry?.resourceId ?? (file ? "(upload)" : null),
+        nodeId: entry?.nodeId ?? "(create)",
+        ...(env ? { env: true, uploaded: Boolean(file), prompt: envPrompt } : {})
+      });
       continue;
     }
 
     if (!entry) {
-      const up = cli(["resource", "upload", "--project-id", state.projectId, "--file", file, "--name", ref.id]);
-      entry = { id: ref.id, mediaType, file, resourceId: up.resourceId, sourceProjectId: up.sourceProjectId };
+      let resourceId = null;
+      let sourceProjectId = null;
+      if (file) {
+        const up = cli(["resource", "upload", "--project-id", state.projectId, "--file", file, "--name", ref.id]);
+        resourceId = up.resourceId;
+        sourceProjectId = up.sourceProjectId;
+        console.log(`uploaded ${ref.id} (${mediaType}): ${basename(file)} -> ${resourceId}`);
+      } else if (env) {
+        console.log(`[info] ${ref.id}: env image not found yet, skipping upload (image node carries the prompt only)`);
+      }
+      entry = {
+        id: ref.id,
+        mediaType,
+        file: file ?? null,
+        resourceId,
+        ...(sourceProjectId ? { sourceProjectId } : {}),
+        ...(env ? { prompt: envPrompt } : {})
+      };
       state.refs[ref.id] = entry;
       writeJson(stateFile, state);
-      console.log(`uploaded ${ref.id} (${mediaType}): ${basename(file)} -> ${entry.resourceId}`);
     }
     if (!entry.nodeId) {
       const pos = layout.ref(mediaType);
-      const data = cli([
+      const createArgs = [
         "node", "create", mediaType,
         "--project-id", state.projectId,
-        "--title", ref.id,
-        "--resource-id", entry.resourceId,
-        "--import-kind", "local_upload",
-        "--x", String(pos.x), "--y", String(pos.y)
-      ]);
+        "--title", ref.id
+      ];
+      if (entry.resourceId) {
+        createArgs.push("--resource-id", entry.resourceId, "--import-kind", "local_upload");
+      }
+      if (env && envPrompt) {
+        createArgs.push("--mode", "t2i", "--prompt", envPrompt);
+      }
+      createArgs.push("--x", String(pos.x), "--y", String(pos.y));
+      const data = cli(createArgs);
       entry.nodeId = data.node.nodeId;
       entry.layout = data.node.layout ?? null;
+      if (env) entry.prompt = envPrompt;
       writeJson(stateFile, state);
-      console.log(`created ${mediaType} node ${ref.id}: ${entry.nodeId}`);
+      console.log(`created ${mediaType} node ${ref.id}: ${entry.nodeId}${env ? ` (env, ${entry.resourceId ? "image uploaded" : "no image yet"}, prompt ${envPrompt ? "set" : "empty"})` : ""}`);
+    } else if (env && (entry.prompt ?? "") !== envPrompt) {
+      // 提示詞有改就同步到 image node；空字串代表清除生成草稿。
+      const editArgs = ["node", "edit", "image", "--project-id", state.projectId, "--node-id", entry.nodeId];
+      if (envPrompt) editArgs.push("--mode", "t2i", "--prompt", envPrompt);
+      else editArgs.push("--clear-generation");
+      cli(editArgs);
+      entry.prompt = envPrompt;
+      writeJson(stateFile, state);
+      console.log(`updated env image node prompt ${ref.id}: ${entry.nodeId}`);
     }
-    refPlan.push({ id: ref.id, mediaType, file: basename(file), resourceId: entry.resourceId, nodeId: entry.nodeId });
+    refPlan.push({
+      id: ref.id,
+      mediaType,
+      file: file ? basename(file) : null,
+      resourceId: entry.resourceId ?? null,
+      nodeId: entry.nodeId,
+      ...(env ? { env: true, uploaded: Boolean(file), prompt: envPrompt } : {})
+    });
+  }
+
+  // env 參考圖不再建立 element node；舊版留下的 env element 快取丟掉（畫布上的舊節點不刪）。
+  for (const ref of story.references) {
+    if (!isEnvRef(ref) || !state.elements[ref.id]) continue;
+    console.log(`[info] ${ref.id}: env reference no longer uses an element node; dropping cached element ${state.elements[ref.id].nodeId}`);
+    delete state.elements[ref.id];
+    if (!dryRun) writeJson(stateFile, state);
   }
 
   // ---- 2) characters -> element node (main image + voice audio)
@@ -573,7 +648,8 @@ function main() {
   }
   const elementPlan = [];
   for (const ref of story.references) {
-    if (kindOf(ref) !== "image") continue;
+    // env 只當 image node 用，不建立 element node。
+    if (kindOf(ref) !== "image" || isEnvRef(ref)) continue;
     const media = state.refs[ref.id];
     const voiceId = pairs.get(ref.id) ?? null;
     const voice = voiceId ? state.refs[voiceId] : null;
@@ -831,6 +907,7 @@ function main() {
     counts: {
       references: story.references.length,
       images: story.references.filter((r) => kindOf(r) === "image").length,
+      envs: story.references.filter((r) => isEnvRef(r)).length,
       audios: story.references.filter((r) => kindOf(r) === "audio").length,
       elements: elementPlan.length,
       shots: shotPlan.length
@@ -852,7 +929,7 @@ function main() {
   lines.push(`canvas: ${report.canvasName ?? "(dry-run)"} — ${report.projectId}`);
   if (report.webUrl) lines.push(`url:    ${report.webUrl}`);
   lines.push(`model:  ${spec.model} / ${mode} / ${ratio.value} / ${resolution.value}${rawPrompt ? " / raw-prompt" : ""}`);
-  lines.push(`refs:   ${report.counts.images} image, ${report.counts.audios} audio`);
+  lines.push(`refs:   ${report.counts.images} image (${report.counts.envs} env), ${report.counts.audios} audio`);
   lines.push(`elements: ${elementPlan.map((e) => `${e.id}${e.voiceRefId ? `(voice ${e.voiceRefId})` : ""}`).join(", ") || "(none)"}`);
   lines.push(`shots:  ${shotPlan.length} video node(s)${dryRun ? " (planned)" : ""}`);
   for (const s of shotPlan) {

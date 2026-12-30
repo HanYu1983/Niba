@@ -1023,6 +1023,9 @@ body {
   color: #a7f3d0;
 }
 
+/* 參考類型白名單允許引用（metadata.generation.refTypes）的參考 id 以粗體標示。 */
+.ref-tag.allowed { font-weight: 700; }
+
 .card-actions {
   display: flex;
   align-items: center;

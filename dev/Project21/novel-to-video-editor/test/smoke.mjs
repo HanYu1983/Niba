@@ -1712,6 +1712,12 @@ async function main() {
       '忽略合併與標記瑕疵開關不應留在影片區塊的 card-actions',
     );
     assert(
+      shotCardSrc[0].includes("const allowedRefTypes = new Set(generationRefTypes(metadata?.generation))")
+      && shotCardSrc[0].includes("${allowed ? 'allowed' : ''}")
+      && /\.ref-tag\.allowed \{[\s\S]*?font-weight: 700/.test(cssText),
+      '分鏡卡片的參考圖 id 在被引用類型允許時應以粗體（.ref-tag.allowed）顯示',
+    );
+    assert(
       /shot-video-block[\s\S]*?data-action="edit" data-kind="shot"/.test(shotCardSrc[0])
       && /shot-music-block[\s\S]*?data-action="edit" data-kind="shot-music"/.test(shotCardSrc[0]),
       '影片與音樂區塊應各自有自己的編輯按鈕',
@@ -2747,6 +2753,53 @@ async function main() {
     assert(v2ByIdSummary.shots === 1 && v2ByIdSummary.submitting === 1,
       `--id 應接受 shot id 並只處理該筆，實際：${JSON.stringify(v2ByIdSummary)}`);
     checks.push('分鏡音樂（music_prompt / music_duration、Mock 生成、v2 工具）');
+
+    // 22d. generate_videos_from_json.mjs 的 --ref-types：all 才代表全部；空值代表全部不允許（退回 t2v）
+    const vTool = fileURLToPath(new URL('../../workspace/tools/generate_videos_from_json.mjs', import.meta.url));
+    const vStoryPath = path.join(tempRoot, 'vref-story.json');
+    const vRefsRoot = path.join(tempRoot, 'vref-refs');
+    const vOut = path.join(tempRoot, 'vref-out');
+    await fs.writeFile(vStoryPath, `${JSON.stringify({
+      references: [
+        { id: 'ref_hero', type: 'character', prompt: 'hero' },
+        { id: 'ref_scene', type: 'env', prompt: 'scene' },
+        { id: 'ref_voice', type: 'audio', prompt: 'voice' },
+      ],
+      shots: [
+        { id: 'shot_a', prompt: 'a', duration: 5, ref_ids: ['ref_hero', 'ref_scene', 'ref_voice'] },
+        { id: 'shot_b', prompt: 'b', duration: 5, ref_ids: [] },
+      ],
+    }, null, 2)}\n`, 'utf8');
+    for (const [refId, fileName] of [['ref_hero', 'hero.png'], ['ref_scene', 'scene.png'], ['ref_voice', 'voice.wav']]) {
+      await fs.mkdir(path.join(vRefsRoot, refId), { recursive: true });
+      await fs.writeFile(path.join(vRefsRoot, refId, fileName), 'fake');
+    }
+    const vBase = [vTool, '--json', vStoryPath, '--output', vOut, '--refs', vRefsRoot, '--mode', 'r2v', '--dry-run'];
+    const vEmpty = await runProcess(process.execPath, vBase);
+    const vEmptySummary = parseLastJson(vEmpty.stdout);
+    assert(
+      vEmptySummary.ref_types.length === 0 && vEmptySummary.t2v_fallbacks === 2
+      && vEmpty.stdout.includes('shot_a 5s no refs [t2v:no_allowed_refs] excluded=ref_hero,ref_scene,ref_voice'),
+      `未給 --ref-types 時應全部不允許、退回 t2v，實際：${JSON.stringify(vEmptySummary)}\n${vEmpty.stdout}`,
+    );
+    const vAll = await runProcess(process.execPath, [...vBase, '--ref-types', 'all']);
+    const vAllSummary = parseLastJson(vAll.stdout);
+    assert(
+      JSON.stringify(vAllSummary.ref_types) === JSON.stringify(['all'])
+      && vAllSummary.audio_refs === 1 && vAllSummary.t2v_fallbacks === 1
+      && /shot_a 5s refs=.*hero\.png.*scene\.png.* audio=.*voice\.wav/.test(vAll.stdout),
+      `--ref-types all 應允許全部類型，實際：${JSON.stringify(vAllSummary)}\n${vAll.stdout}`,
+    );
+    const vChar = await runProcess(process.execPath, [...vBase, '--ref-types', 'character']);
+    const vCharSummary = parseLastJson(vChar.stdout);
+    assert(
+      JSON.stringify(vCharSummary.ref_types) === JSON.stringify(['character'])
+      && vCharSummary.audio_refs === 0
+      && vChar.stdout.includes('excluded=ref_scene,ref_voice')
+      && vChar.stdout.includes('shot_a 5s refs=') && vChar.stdout.includes('hero.png'),
+      `--ref-types character 只應保留 character 類型，實際：${JSON.stringify(vCharSummary)}\n${vChar.stdout}`,
+    );
+    checks.push('generate_videos_from_json --ref-types（all＝全部、空＝t2v）');
 
     // 23. Mock 模式：批次投稿立即完成，狀態查詢反映已下載
     const mockSubmit = (await queryOk(`mutation($k: ID!, $ids: [ID!]) {
