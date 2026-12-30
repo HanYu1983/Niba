@@ -405,6 +405,61 @@ node workspace/tools/mix_bgm.mjs --video final.mp4 --bgm bgm.mp3 --out mixed.mp4
 參數：`--bgm-volume`（線性，0.42≈−7.5dB）、`--fade`、`--duck-threshold/ratio/attack/release`、
 `--lufs`、`--tp`、`--loop-bgm`、`--no-normalize`、`--no-verify`、`--speech-db`、`--dry-run`。
 
+### 13. 從 story.json 產生後製配樂（`post_production_music`）
+
+```bat
+node workspace/tools/generate_music_from_json.mjs --json .\test_story13\最後一課_第一章第一節.json ^
+     --output .\test_story13\output\最後一課_第一章第一節\music
+node workspace/tools/generate_music_from_json.mjs --json .\test_story13\最後一課_第一章第一節.json ^
+     --output .\test_story13\output\最後一課_第一章第一節\music --id bgm_02
+node workspace/tools/generate_music_from_json.mjs --json ... --output ... --async
+node workspace/tools/generate_music_from_json.mjs --json ... --output ... --dry-run
+```
+
+讀取劇本 JSON 的 `post_production_music[]`，每筆用 `music_prompt` 當 caption（`lyrics` 留空，純配樂）
+提交 ComfyUI `music_gen`（MiniMax Music 3），完成後下載到 `<output>/<id>/<id>_NNNNN_.mp3`。
+
+- 不給 `--id` 就處理全部；`--id` 可重複或逗號分隔。
+- `music_prompt` 以 `No music`／`None`／`N/A` 開頭的段落（只留環境音、不配樂）預設**跳過**，
+  不會送去生成音樂；要硬送可加 `--include-no-music`。
+- `duration_sec` 沒給時用 `end_sec - start_sec`，超過 360 秒會截到 360 並在 jobs 檔註記 `duration_clamped`。
+- 預設逐筆等待並下載（`wait:true`）；`--async` 只送件不等，`prompt_id` 寫進
+  `<output>/music_jobs.json`。之後用同樣的 `--json`／`--output` 再跑一次（不帶 `--async`），
+  會接續等待並下載那些 pending 的 job，**不會重送**。
+- `<output>/<id>/` 已有音檔就跳過，`--force` 才重送（ComfyUI 會遞增檔名序號，不覆蓋舊版）。
+- 其他參數：`--quality V0|128k|320k`（預設 V0）、`--steps`（30）、`--cfg`（1.7）、`--seed`、
+  `--timeout_sec`、`--jobs <music_jobs.json>`。
+- `music_jobs.json` 記下每首的 `id / status / prompt_id / prompt / duration_sec / shots / audio /
+  files / label`，非同步時另有 `download` 與 `download_command`。
+
+### 14. 把配樂燒錄進成片
+
+```bat
+node workspace/tools/burn_music_from_json.mjs ^
+     --json .\test_story13\最後一課_第一章第一節.json ^
+     --video .\test_story13\output\最後一課_第一章第一節\final.mp4 ^
+     --music .\test_story13\output\最後一課_第一章第一節\music
+```
+
+讀取同一份劇本 JSON 的 `post_production_music[]`，把每段配樂依時間軸混進影片：
+
+- **音樂檔挑選**：每段到 `<music>/<cue.id>/`（遞迴最多 3 層）找**建立時間最晚**的音檔
+  （mp3/wav/m4a/flac/ogg/aac，大小 > 0）；找不到時退而在 `<music>/` 根目錄找檔名以
+  `<cue.id>` 開頭的檔案。所以同一段重新生成多版時，自動用最新那版。
+- **依實際時長縮放**：劇本時間軸長度 = 所有 cue 的 `end_sec` 最大值（沒有時用
+  `shots[].duration` 總和，也可用 `--timeline-duration <秒>` 覆蓋）；
+  `scale = 影片實際秒數 / 時間軸長度`，每段的 `start_sec`、`end_sec` 都乘上 `scale` 並夾在影片長度內。
+  例：成片 212.03s、時間軸 207s → scale 1.0243。
+- **淡入淡出**：預設開啟，每段頭尾各 `--fade 1.2` 秒（短段自動縮為段長一半）；
+  `--no-fade`（或 `--fade 0`）完全關閉。
+- **混音**：影片自己的音軌保留，音樂以 `--music-volume`（預設 0.35≈−9.1dB）加入，並預設用
+  sidechain ducking 在人聲出現時壓低音樂（`--no-duck` 關閉，threshold/ratio/attack/release 可調）。
+  影片沒有音軌時只輸出音樂軌。影像流 `-c:v copy` 不重編，音訊轉 AAC 192k/48kHz 立體聲。
+- 若音樂檔比該段時間窗短（MiniMax Music 3 的 `duration_sec` 只是上限，常會提早收尾），
+  預設會循環補滿（`--no-loop` 關閉，改成播完留靜音）。
+- 輸出預設在影片旁 `<原檔名>_music.mp4`，可用 `--out` 指定；`--id` 可只燒錄指定段落，
+  `--report mix.json` 寫出摘要，`--dry-run` 印出縮放後的段落表與 filter graph 而不渲染。
+
 ## 端到端流程
 
 ```bat

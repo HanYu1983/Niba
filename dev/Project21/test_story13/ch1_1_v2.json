@@ -1,0 +1,192 @@
+{
+  "references": [
+    {
+      "id": "char_professor",
+      "type": "character",
+      "prompt": "Studio headshot portrait of a 62-year-old Taiwanese male law professor with graying hair, stern deep-set eyes, sharp facial contours, neutral expression, front-facing against a plain neutral gray background."
+    },
+    {
+      "id": "audio_professor",
+      "type": "audio",
+      "prompt": "62-year-old Taiwanese male law professor with a deep, authoritative, resonant voice and steady, sharp pacing, speaking in Taiwan-accented Standard Mandarin: \"判決書是寫給死者看的。\""
+    },
+    {
+      "id": "char_student_shen",
+      "type": "character",
+      "prompt": "Studio headshot portrait of a 22-year-old Taiwanese male law student with short neat black hair, deep-set eyes, high nose bridge, cold aloof expression, front-facing against a plain neutral gray background."
+    },
+    {
+      "id": "audio_student_shen",
+      "type": "audio",
+      "prompt": "22-year-old Taiwanese young man with a calm, restrained, slightly detached voice and clear articulation, speaking in Taiwan-accented Standard Mandarin: \"判決書是寫給誰看的？\""
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is a worn Taiwanese university tiered law lecture hall on a hot June afternoon: damp plaster walls, rows of wooden desks and chairs, motionless ceiling air conditioner vents, old ceiling fans, metal Venetian blinds casting harsh sunlight beams, cracked concrete floor, and a glowing front projection screen.\nsummary:\nMulti-shot montage establishing the broken air conditioner, oppressive heat, exhausted students, and morgue-like archive photo on screen.\ndetailed_description:\n35mm realistic Taiwanese cinema style, humid summer afternoon lighting, shallow depth of field.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of a wall-mounted air conditioner control panel on a damp plaster wall inside <Subject 1>, its small LCD display clearly reading \"ERROR\" and \"30°C\" with a blinking red indicator light.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Wide shot inside <Subject 1> tilting down from motionless ceiling air conditioner vents and dust motes floating in harsh sunlight beams through Venetian blinds, to cracked concrete floor seams shimmering faintly with rising heat.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot inside <Subject 1> showing out-of-focus, indistinct university students slumped in wooden seats, fanning themselves with paper syllabi, sleeping on desks, and slipping off leather shoes onto the floor, faces blurred and obscured.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of a bead of sweat sliding down an out-of-focus student's temple onto a damp textbook page on a wooden desk in <Subject 1>, while an old ceiling fan turns slowly overhead.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Slow push-in on the glowing front projection screen inside <Subject 1>, displaying a stark black-and-white photograph of neat rows of metal archive cabinets reflecting cold fluorescent light like morgue drawers.\noverall_soundscape:\nFaint electrical hum of a broken air conditioner, slow creaking of an old ceiling fan, rustling of paper syllabi, low projector fan hum, distant summer cicadas outside.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: sharp stern features, graying hair, wearing a white dress shirt with sleeves rolled to the elbows, loosened dark tie, and a clip-on microphone on his collar.\n<Subject 2> is the dim front podium area of a Taiwanese university law lecture hall: worn wooden podium, chair with suit jacket draped over its back, glowing projection screen behind, wall-mounted speaker nearby.\nsummary:\nProfessor points laser at archive photo, speaks into collar mic about the death penalty case files, followed by classroom speaker vibration.\ndetailed_description:\n35mm realistic Taiwanese cinema style, crisp silhouette against cold projection light, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> standing straight as a steel nail behind the wooden podium on the left of <Subject 2>, holding a laser pointer as a tiny red dot lands on the leftmost metal cabinet projected on the screen behind him.\n[Shot 2]\n00:02-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> on the left behind the podium in <Subject 2>, facing toward the right, speaking aloud with clearly moving lips and stern expression.\nDialogue:\n<Subject 1> says, speaking in a solemn, authoritative tone:\n<d>\n[中文]\n這是高等法院刑事庭的卷宗室。\n裡面有三千七百四十二件死刑上訴案。\n每一件，都是一條人命。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of the wall-mounted classroom speaker grille in <Subject 2> vibrating subtly as the final words fade into heavy silence, dust motes drifting in the beam.\noverall_soundscape:\nSharp click of the laser pointer, classroom PA system reverb, creaking ceiling fan, sudden stillness. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "這是高等法院刑事庭的卷宗室。裡面有三千七百四十二件死刑上訴案。每一件，都是一條人命。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is a humid Taiwanese university tiered law lecture hall: rows of wooden desks and chairs, glowing front projection screen, overhead projector lens.\nsummary:\nStudents freeze in reaction as the projection screen switches to a blank judgment form illuminating the dim hall.\ndetailed_description:\n35mm realistic Taiwanese cinema style, shallow depth of field, stark white projection glow.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of indistinct, softly out-of-focus students seated at wooden desks inside <Subject 1> reacting quietly—one student lifts their head with widened eyes, faces partially blurred.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of an out-of-focus student's hand holding a paper syllabus freezing mid-air inside <Subject 1>, while another student's bare foot pulls back slightly under the wooden desk.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Close-up of the front projection screen in <Subject 1> switching to a blank judgment document template, showing only the bold black header text \"臺灣高等法院刑事判決\" at the top with empty white space below.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of the ceiling-mounted projector lens in <Subject 1> beaming harsh white light through floating dust motes.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Wide shot from the back of <Subject 1> showing the stark white blank judgment screen illuminating the dim tiered rows of silent, blurred students.\noverall_soundscape:\nSudden hush in the classroom, faint creak of the ceiling fan, electronic beep of slide transition, low projector hum.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt with rolled sleeves, loosened tie.\n<Subject 2> is the front podium area of a Taiwanese university tiered law lecture hall: worn wooden podium facing rows of seats.\nsummary:\nProfessor sets down laser pointer, braces hands on podium, and poses the final one-sentence judgment question.\ndetailed_description:\n35mm realistic Taiwanese cinema style, clean bottom frame, unobstructed image.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 1>'s hands setting the laser pointer down on the wooden podium in <Subject 2> and bracing both hands firmly against the worn wood edge.\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> on the left behind the wooden podium in <Subject 2>, leaning slightly forward and scanning the tiered classroom toward the right while speaking with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a deep, challenging tone:\n<d>\n[中文]\n今天是最後一課。\n不講構成要件，不講競合論，不講你們考試會考什麼。\n今天只講一個問題——\n如果你們的判決書只能寫一句話，你們會寫什麼？\n</d>\noverall_soundscape:\nMetallic clink of laser pointer on wood, clear PA resonance, quiet room. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "今天是最後一課。不講構成要件，不講競合論，不講你們考試會考什麼。今天只講一個問題——如果你們的判決書只能寫一句話，你們會寫什麼？",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt with rolled sleeves, loosened tie.\n<Subject 2> is a casual young Taiwanese male student in a T-shirt sitting at a wooden desk with a plastic drink cup.\n<Subject 3> is a humid Taiwanese university tiered law lecture hall: rows of wooden desks and chairs.\nsummary:\nStudents chuckle, casual male student gives a textbook answer, professor sharply calls him a photocopier, and the student rubs his nose awkwardly.\ndetailed_description:\n35mm realistic Taiwanese cinema style, shallow depth of field, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of scattered, partially blurred university students seated at wooden desks in <Subject 3>, chuckling lightly and exchanging quick sideways glances.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 2> on the right inside <Subject 3>, raising his hand hesitantly and speaking lightly toward the left front with moving lips, blurred classmates nearby facing away.\nDialogue:\n<Subject 2> says, speaking in a casual, relaxed tone:\n<d>\n[中文]\n依法判決。\n</d>\n[Shot 3]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up of <Subject 1> on the left at the wooden podium in <Subject 3>, completely expressionless, staring coldly toward the right and speaking sharply with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a cold, sarcastic tone:\n<d>\n[中文]\n那你不如去當影印機。\n還有呢？有沒有人要說點別的？\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 2> in <Subject 3>, his smile freezing as he pulls his hand back and rubs the bridge of his nose awkwardly, while blurred nearby students lower their heads to flip through books.\noverall_soundscape:\nScattered brief chuckles, light classroom echo, sudden dead silence, faint electrical buzz from the broken AC, faint paper rustle. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "依法判決。那你不如去當影印機。還有呢？有沒有人要說點別的？",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is a front-row Taiwanese female student with glasses and a ponytail, highlighted notes on her wooden desk.\n<Subject 3> is a humid Taiwanese university tiered law lecture hall: front row wooden desks, afternoon daylight.\nsummary:\nBespectacled female student recites a textbook answer, professor calls her photocopier number two, she blushes while classmates exchange glances.\ndetailed_description:\n35mm realistic Taiwanese cinema style, shallow depth of field, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 2> in the front row on the right of <Subject 3>, raising her hand neatly and reciting stiffly toward the left with moving lips, eyes glancing upward.\nDialogue:\n<Subject 2> says, speaking in a stiff, reciting tone:\n<d>\n[中文]\n被告罪證明確，應予依法論科。\n</d>\n[Shot 2]\n00:03-00:06\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 1> on the left behind the podium in <Subject 3>, shaking his head slowly, corners of his mouth pulling down, speaking curtly toward the right with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a dry, dismissive tone:\n<d>\n[中文]\n影印機二號。\n</d>\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 2> at her wooden desk in <Subject 3>, blushing red across her cheeks and ducking her head to flip through her highlighted notebook.\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of out-of-focus classmates behind <Subject 2> in <Subject 3> exchanging quiet sideways glances and suppressing giggles.\noverall_soundscape:\nFlat textbook-like recitation, curt reply, suppressed quiet snickers, rustle of notebook pages. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "被告罪證明確，應予依法論科。影印機二號。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the 22-year-old cold-eyed male student from <Picture 2> with the calm, restrained young male voice from <Audio 2>: short neat black hair, deep-set eyes, high nose bridge, wearing a crisp white dress shirt buttoned to the top collar with no tie.\n<Subject 3> is the aisle and back window row of a Taiwanese university tiered law lecture hall: rows of wooden desks, dog-eared law book, metal Venetian blinds casting afternoon sunlight stripes.\nsummary:\nPush-in locks onto Shen Weide's face in the back row before he asks who judgments are written for, professor asks his name, and Shen stands to answer.\ndetailed_description:\n35mm realistic Taiwanese cinema style, Venetian blind light stripes, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Camera pushes smoothly up the aisle of <Subject 3> past slumped, out-of-focus students toward the back window row on the right, settling right onto <Subject 2>'s face as he sits ramrod straight with a worn law book on his desk, half his cold face sliced by sunlight stripes, lips closed and silent.\n[Shot 2]\n00:02-00:04.5\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Tight close-up on <Subject 2>'s face seated straight on the right in <Subject 3>, eyes locked toward the left front; after a beat of stillness, he speaks calmly and clearly with moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>), speaking in a calm, clear, restrained tone:\n<d>\n[中文]\n判決書是寫給誰看的？\n</d>\n[Shot 3]\n00:04.5-00:06.5\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> at the wooden podium on the left of <Subject 3>, lifting his eyes toward the back right and speaking directly with moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>), speaking in a direct, inquisitive tone:\n<d>\n[中文]\n你叫什麼？\n</d>\n[Shot 4]\n00:06.5-00:08.5\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 2> on the right standing up straight from his wooden seat in <Subject 3>, blurred classmates seated silently nearby, looking toward the left front with closed lips.\n[Shot 5]\n00:08.5-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-medium shot of <Subject 2> standing tall on the right in <Subject 3>, speaking concisely with moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>), speaking in a calm, steady tone:\n<d>\n[中文]\n沈惟德。\n</d>\noverall_soundscape:\nLoud summer cicadas outside the window, chair sliding back on concrete, quiet hall. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "判決書是寫給誰看的？你叫什麼？沈惟德。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor",
+        "char_student_shen",
+        "audio_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_08",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the 22-year-old cold-eyed male student from <Picture 2>: short black hair, white dress shirt buttoned to the top, no tie.\n<Subject 3> is the Taiwanese university tiered law lecture hall: wooden podium at the front left, back window row with metal Venetian blinds on the right.\nsummary:\nProfessor returns the question, blind shadows shift over Shen Weide before he answers for the defendant, and professor shakes his head.\ndetailed_description:\n35mm realistic Taiwanese cinema style, harsh Venetian blind light stripes, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> on the left behind the wooden podium in <Subject 3>, keeping his gaze locked toward the right, speaking with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a firm, probing tone:\n<d>\n[中文]\n沈同學，你覺得判決書是寫給誰看的？\n</d>\n[Shot 2]\n00:03-00:05\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of tree branches swaying outside the window of <Subject 3> and Venetian blind light stripes shifting across <Subject 2>'s silent, composed face.\n[Shot 3]\n00:05-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up of <Subject 2> standing on the right in <Subject 3>, looking toward the left and speaking with clearly moving lips.\nDialogue:\n<Subject 2> says, speaking in a composed, analytical tone:\n<d>\n[中文]\n寫給被告看的。\n被告要知道自己為什麼被關。\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> standing at the podium on the left of <Subject 3>, looking toward the right and slowly shaking his head without speaking.\noverall_soundscape:\nPA system resonance, persistent summer cicadas outside, faint rustle of shirt fabric. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "沈同學，你覺得判決書是寫給誰看的？寫給被告看的。被告要知道自己為什麼被關。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor",
+        "char_student_shen",
+        "audio_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_09",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the 22-year-old cold-eyed male student from <Picture 2>: short black hair, white dress shirt buttoned to the top, no tie.\n<Subject 3> is the Taiwanese university tiered law lecture hall: back window desk with worn law book on the right, front wooden podium and blank judgment screen on the left.\nsummary:\nShen Weide taps his law book and offers a second answer; professor shakes his head, picks up the laser pointer, and aims the red dot at the bottom of the blank form.\ndetailed_description:\n35mm realistic Taiwanese cinema style, cold white projection glow, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 2>'s pale fingers lightly tapping the dog-eared law book on his wooden desk on the right of <Subject 3> in quiet hesitation.\n[Shot 2]\n00:02-00:06\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 2> standing on the right in <Subject 3>, looking toward the left and speaking with slight hesitation.\nDialogue:\n<Subject 2> says, speaking in a slightly hesitant tone:\n<d>\n[中文]\n寫給社會看的？\n讓社會知道司法有在運作。\n</d>\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> on the left at the wooden podium in <Subject 3>, shaking his head again in silence and picking up the laser pointer from the desk.\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of the blank judgment form on the front projection screen of <Subject 3>, as a red laser dot glides down to the empty bottom signature space and trembles faintly.\noverall_soundscape:\nSoft finger tap on book cover, continuous cicadas outside, soft click of picking up the laser pointer, low projector hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "寫給社會看的？讓社會知道司法有在運作。",
+      "ref_ids": [
+        "char_professor",
+        "char_student_shen",
+        "audio_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_10",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the dim Taiwanese university tiered law lecture hall: front wooden podium and wide rows of wooden desks.\nsummary:\nProfessor delivers the core answer for the dead, the entire hall freezes in silence, and he begins explaining why judgments speak for the dead.\ndetailed_description:\n35mm realistic Taiwanese cinema style, shallow depth of field, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up of <Subject 1> on the left at the podium in <Subject 2>, looking toward the right with heavy gravity, throat shifting as his voice drops low.\nDialogue:\n<Subject 1> says, speaking in a low, solemn tone:\n<d>\n[中文]\n寫給死者看的。\n</d>\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Wide shot of <Subject 2> completely still—blurred students in rows of wooden desks stop fanning paper, sleeping students lift their heads, and barefoot students pull their feet back quietly.\n[Shot 3]\n00:04-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 1> on the left at the podium in <Subject 2>, half-lit by afternoon window light, speaking steadily and intensely toward the right with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a deeply earnest, weighty tone:\n<d>\n[中文]\n被告已經被關了，社會已經知道司法有在運作了。\n但死者——死者不會說話。\n判決書是我們唯一能替死者說的話。\n</d>\noverall_soundscape:\nCicadas outside abruptly cut to dead silence as the first line lands, deep classroom reverb in a dead-quiet hall. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "寫給死者看的。被告已經被關了，社會已經知道司法有在運作了。但死者——死者不會說話。判決書是我們唯一能替死者說的話。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "Low, somber cello drone with sparse, resonant piano notes, restrained and heavy, underscoring moral weight.",
+      "music_duration": 30
+    },
+    {
+      "id": "shot_11",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the dim front podium area of a Taiwanese university tiered law lecture hall: worn wooden podium, projection screen, afternoon window light.\nsummary:\nProfessor finishes his weighty monologue on judgments and turns off the projector, plunging the hall into blind sunlight.\ndetailed_description:\n35mm realistic Taiwanese cinema style, dramatic lighting shift, clean bottom frame.\n[Shot 1]\n00:00-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 1> on the left at the podium in <Subject 2>, half-lit by afternoon window light, speaking steadily and intensely toward the right with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a deeply earnest, weighty tone:\n<d>\n[中文]\n你要讓死者看完這份判決書，覺得自己的命沒有白丟。\n你要讓死者家屬看完，覺得這個國家還有一點溫度。\n你要讓二十年後的自己看完，不會半夜驚醒。\n</d>\n[Shot 2]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 1>'s hand pressing a projector remote button at the front podium of <Subject 2>, and the projection screen goes dark, leaving only striped afternoon sunlight from Venetian blinds cutting across the dim wooden desks.\noverall_soundscape:\nClear resonant voice in a dead-quiet hall, followed by sharp click and power-down hum of the projector. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "你要讓死者看完這份判決書，覺得自己的命沒有白丟。你要讓死者家屬看完，覺得這個國家還有一點溫度。你要讓二十年後的自己看完，不會半夜驚醒。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_12",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the 22-year-old cold-eyed male student from <Picture 2>: short black hair, white dress shirt buttoned to the top, no tie.\n<Subject 3> is the darkened Taiwanese university tiered law lecture hall lit only by striped Venetian blind sunlight.\nsummary:\nIn the darkened blind-lit hall, professor tells Shen that statutes do not cry but people do; Shen stands silent.\ndetailed_description:\n35mm realistic Taiwanese cinema style, chiaroscuro window lighting, clean bottom frame.\n[Shot 1]\n00:00-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium close-up of <Subject 1> on the left at the wooden podium in <Subject 3>, half in shadow and half in blind-filtered sunlight, looking straight toward the right and speaking firmly with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a firm, piercing tone:\n<d>\n[中文]\n沈同學，你剛剛說的依法判決，是寫給法條看的。\n法條不需要你的判決書，法條不會哭，法條不會半夜睡不著。\n但人會。\n</d>\n[Shot 2]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of <Subject 2> standing motionless on the right in <Subject 3>, gazing toward the left; his lips part slightly as if to speak, then close in silence as his eyes lower slightly.\noverall_soundscape:\nClear voice in the darkened quiet hall, faint dust-filled stillness, heavy silence. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "沈同學，你剛剛說的依法判決，是寫給法條看的。法條不需要你的判決書，法條不會哭，法條不會半夜睡不著。但人會。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor",
+        "char_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_13",
+      "prompt": "subject_definitions:\n<Subject 1> is a Taiwanese university tiered law lecture hall: wall clock, wooden desks, chairs, and concrete exit aisle leading to a bright corridor.\nsummary:\nDismissal bell rings, students pack up and file down the aisle whispering about the strict professor until the hall empties.\ndetailed_description:\n35mm realistic Taiwanese cinema style, shallow depth of field, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up of the wall clock hand clicking to the hour in <Subject 1> as the red indicator light on the wall speaker flashes.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot inside <Subject 1> as out-of-focus students pack bags, push back wooden chairs, and walk down the exit aisle with their backs turned, faces blurred.\n[Shot 3]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Side-angle shot inside <Subject 1> of two out-of-focus university students walking down the concrete steps with backs partially turned, faces obscured, leaning slightly to murmur quietly.\nDialogue:\nTwo departing students whisper in low, hushed tones:\n<d>\n[中文]\n這老頭好兇。\n最後一課還這麼硬。\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Wide shot of the concrete aisle in <Subject 1> clearing out as the last blurred students exit through the doorway into the bright corridor.\noverall_soundscape:\nLoud school dismissal bell ringing, scraping chairs, backpack zippers, shuffling footsteps, muffled crowd murmur. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "這老頭好兇。最後一課還這麼硬。",
+      "ref_ids": [],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_14",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male professor from <Picture 1>: stern features, white dress shirt, loosened tie.\n<Subject 2> is the 22-year-old cold-eyed male student from <Picture 2>: short black hair, white dress shirt buttoned to the top, no tie.\n<Subject 3> is the mostly empty Taiwanese university tiered law lecture hall: wooden podium at the front left, empty rows of desks, back window row on the right with dark backpack and Venetian blind light stripes.\nsummary:\nShen Weide packs his law book and steps out, professor calls him back across the empty hall, and Shen freezes and turns in profile.\ndetailed_description:\n35mm realistic Taiwanese cinema style, dramatic Venetian blind light stripes, clean bottom frame, fade to black.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 2> at his back-row desk on the right of <Subject 3>, slowly sliding his dog-eared law book into a dark backpack and zipping it shut.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 2> on the right in <Subject 3> slinging the dark backpack over one shoulder and beginning to step into the empty aisle.\n[Shot 3]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Medium shot of <Subject 1> standing behind the wooden podium on the left of <Subject 3>, looking toward the back right and calling out across the empty hall with clearly moving lips.\nDialogue:\n<Subject 1> says, speaking in a firm, resonant tone:\n<d>\n[中文]\n沈惟德，你過來。\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any text or overlays. Close-up from behind and to the side of <Subject 2> on the right in <Subject 3>; he freezes mid-step and turns his head into a sharp side profile as Venetian blind light stripes glide across his face, fading to black.\noverall_soundscape:\nCrisp backpack zipper sound, backpack strap rustle, voice echoing across the empty lecture hall, fading cicadas outside. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "沈惟德，你過來。",
+      "ref_ids": [
+        "char_professor",
+        "audio_professor",
+        "char_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    }
+  ]
+}

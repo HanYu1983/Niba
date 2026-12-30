@@ -1,0 +1,171 @@
+{
+    "references": [
+        {
+            "id": "char_li",
+            "type": "character",
+            "prompt": "Front-facing headshot portrait of a 62-year-old Taiwanese male law professor with short salt-and-pepper hair, sharp stern eyes, weathered resolute face, neutral expression, plain neutral gray background, even studio lighting, clean uncluttered frame."
+        },
+        {
+            "id": "audio_li",
+            "type": "audio",
+            "prompt": "62-year-old silver-haired male law professor, speaking in a calm, authoritative, and weighty tone in Taiwan-accented Standard Mandarin: <d>[中文] 每一件，都是一條人命。</d>"
+        },
+        {
+            "id": "char_shen",
+            "type": "character",
+            "prompt": "Front-facing headshot portrait of a 28-year-old handsome Taiwanese male law student with neat short black hair, deep sharp brows, high nose bridge, cold composed expression, plain neutral gray background, even studio lighting, clean uncluttered frame."
+        },
+        {
+            "id": "audio_shen",
+            "type": "audio",
+            "prompt": "28-year-old cold, composed young male law student, speaking in a clear, steady tone in Taiwan-accented Standard Mandarin: <d>[中文] 判決書是寫給誰看的？</d>"
+        }
+    ],
+    "shots": [
+        {
+            "id": "shot_01",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, weathered resolute face, suit jacket draped over chair back, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nSweltering Taiwanese law school tiered lecture hall, wide establishing shot of <Subject 1> at podium and slumped students.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, humid June natural light mixed with cold fluorescent tube glow, clean uncluttered frame.\n[Shot 1]\n00:00-00:05\nAction: Wide establishing shot inside a poorly ventilated 300-seat tiered lecture hall, less than half full. Subtle heat rises from the concrete floor beneath a silent broken wall air conditioner. Sweating graduating students slump in seats fanning themselves with paper brochures, sleeping face-down on desks, and kicking off leather shoes beside their feet. Above the podium, a projection screen displays a stark black-and-white photograph of neat rows of metal court archive cabinets reflecting cold fluorescent light like morgue drawers. At the front-left podium, <Subject 1> stands rigid as a steel spike.\n\noverall_soundscape:\nStifling indoor air, rhythmic rustling of paper brochures fanning, faint creaking of wooden seats, distant outside summer cicadas.",
+            "duration": 5,
+            "dialog": "",
+            "ref_ids": [
+                "char_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_02",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium shot of <Subject 1> at podium pointing laser dot onto projected archive cabinet photo.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, crisp podium lighting against dark projection wall, clean uncluttered frame.\n[Shot 1]\n00:00-00:08\nAction: Medium shot of <Subject 1> at the front-left podium. He aims a red laser pointer across the projected black-and-white metal archive cabinets and stops the red dot on the leftmost drawer, looking out steadily across the hall.\nDialogue:\n<Subject 1> speaking in a calm, weighty tone: <d>\n[中文]\n這是高等法院刑事庭的卷宗室。\n裡面有三千七百四十二件死刑上訴案。\n每一件，都是一條人命。\n</d>\n\noverall_soundscape:\nPA system lecture room resonance, soft rustling of paper brochures slowing down. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 8,
+            "dialog": "這是高等法院刑事庭的卷宗室。裡面有三千七百四十二件死刑上訴案。每一件，都是一條人命。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_03",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium close-up of <Subject 1> gripping podium before blank verdict projection screen.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, shallow depth of field, clean uncluttered frame.\n[Shot 1]\n00:00-00:09\nAction: Medium close-up of <Subject 1> at the front-left podium after a beat of heavy silence as blurred students in the background lift their heads. He sets the laser pointer down, grips both edges of the podium, and leans slightly forward. Behind him, the projection screen switches to a blank court verdict template with visible on-screen text \"臺灣高等法院刑事判決\" at the top and empty white space below.\nDialogue:\n<Subject 1> speaking in a firm, probing tone: <d>\n[中文]\n今天是最後一課。\n不講構成要件，不講競合論，不講你們考試會考什麼。\n今天只講一個問題。\n如果你們的判決書只能寫一句話，你們會寫什麼？\n</d>\n\noverall_soundscape:\nSoft thud of laser pointer placed on wood, quiet hall ambience. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 9,
+            "dialog": "今天是最後一課。不講構成要件，不講競合論，不講你們考試會考什麼。今天只講一個問題。如果你們的判決書只能寫一句話，你們會寫什麼？",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_04",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium shot of <Subject 1> at podium confronting two students in tiered lecture hall.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, natural classroom lighting, clean uncluttered frame.\n[Shot 1]\n00:00-00:09\nAction: Medium shot in the lecture hall as scattered laughter ripples among blurred students. An off-screen male student raises a hand; <Subject 1> stares expressionlessly from the front-left podium and cuts him down coldly, causing the student to shrink back and touch his nose as laughter dies. A front-row female student with glasses raises her hand and recites stiffly; <Subject 1> responds flatly and she blushes, looking down.\nDialogue:\nOff-screen male student speaking in a casual tone: <d>\n[中文]\n依法判決。\n</d>\n<Subject 1> speaking in a deadpan, icy tone: <d>\n[中文]\n那你不如去當影印機。\n還有呢？有沒有人要說點別的？\n</d>\nFront-row female student speaking in a stiff textbook-reciting tone: <d>\n[中文]\n被告罪證明確，應予依法論科。\n</d>\n<Subject 1> speaking in a cold tone: <d>\n[中文]\n影印機二號。\n</d>\n\noverall_soundscape:\nBrief scattered student laughter cutting off abruptly, chair shifting, quiet room tone. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 9,
+            "dialog": "依法判決。那你不如去當影印機。還有呢？有沒有人要說點別的？被告罪證明確，應予依法論科。影印機二號。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_05",
+            "prompt": "subject_definitions:\n<Subject 1> is the 28-year-old male law student from <Picture 1>: neat short black hair, deep sharp brows, high nose bridge, cold composed face, white shirt buttoned to top collar without a tie.\n<Subject 2> is the 62-year-old male law professor from <Picture 2>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMaster wide shot establishing long-distance spatial axis between <Subject 2> at front-left podium and <Subject 1> in back-right row.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, strong directional Venetian blind sunlight, strict axis lock, clean uncluttered frame.\n[Shot 1]\n00:00-00:08\nAction: Master wide shot in the tiered lecture hall with blurred seated students filling the rows between them. <Subject 2> stands at the front-left podium looking up and right; in the back-right window row sits <Subject 1>, posture ruler-straight with a dog-eared law book on his desk, Venetian blind sunlight slicing light and shadow across his cold face as he looks down and left toward the podium. Positions locked, no axis crossing.\nDialogue:\n<Subject 1> speaking in a clear, steady tone: <d>\n[中文]\n判決書是寫給誰看的？\n</d>\n<Subject 2> speaking in a sharp tone: <d>\n[中文]\n你叫什麼？\n</d>\n<Subject 1> speaking in a calm tone: <d>\n[中文]\n沈惟德。\n</d>\n<Subject 2> speaking in a probing tone: <d>\n[中文]\n沈同學，你覺得判決書是寫給誰看的？\n</d>\n\noverall_soundscape:\nSpacious lecture hall acoustics, faint paper rustling, distant summer cicadas outside window. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 8,
+            "dialog": "判決書是寫給誰看的？你叫什麼？沈惟德。沈同學，你覺得判決書是寫給誰看的？",
+            "ref_ids": [
+                "char_shen",
+                "audio_shen",
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_06",
+            "prompt": "subject_definitions:\n<Subject 1> is the 28-year-old male law student from <Picture 1>: neat short black hair, deep sharp brows, high nose bridge, cold composed face, white shirt buttoned to top collar without a tie.\n\nsummary:\nTelephoto single shot of <Subject 1> standing by sunlit Venetian blinds in back-right row.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, telephoto shallow depth of field, high-contrast window blind shadows, clean uncluttered frame.\n[Shot 1]\n00:00-00:07\nAction: Telephoto single shot of <Subject 1> standing up in the back-right window row, looking left toward the distant podium across the wide tiered hall, blurred silhouettes of seated students in the foreground. Sunlight through Venetian blinds cuts sharp light-and-shadow bars across his face as he pauses before speaking and hesitates slightly between answers.\nDialogue:\n<Subject 1> speaking in a restrained, thoughtful tone: <d>\n[中文]\n寫給被告看的。\n被告要知道自己為什麼被關。\n寫給社會看的？\n讓社會知道司法有在運作。\n</d>\n\noverall_soundscape:\nLoud summer cicadas buzzing outside the window, subtle chair scrape as he stands, quiet room tone. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 7,
+            "dialog": "寫給被告看的。被告要知道自己為什麼被關。寫給社會看的？讓社會知道司法有在運作。",
+            "ref_ids": [
+                "char_shen",
+                "audio_shen"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_07",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nTelephoto single shot of <Subject 1> shaking his head and aiming laser dot at verdict seal area.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, telephoto shallow depth of field, clean uncluttered frame.\n[Shot 1]\n00:00-00:05\nAction: Telephoto single shot of <Subject 1> at the front-left podium looking up and right toward the distant back row, blurred student silhouettes in the foreground. He shakes his head calmly twice in refusal, picks up the laser pointer, and aims the red dot onto the bottom seal area of the projected blank verdict behind him.\nDialogue:\n<Subject 1> speaking in a deep, solemn tone: <d>\n[中文]\n寫給死者看的。\n</d>\n\noverall_soundscape:\nSoft click of laser pointer button, sudden breathless hush falling over the lecture hall. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 5,
+            "dialog": "寫給死者看的。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_08",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium shot of <Subject 1> at podium as entire lecture hall freezes into dead silence.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, tense stillness, clean uncluttered frame.\n[Shot 1]\n00:00-00:08\nAction: Medium shot panning slightly across the front-left podium and blurred audience as every fanning brochure in the hall freezes mid-air into complete stillness. <Subject 1> looks up and right toward the back row, his posture unwavering.\nDialogue:\n<Subject 1> speaking in a low, solemn, resonant tone: <d>\n[中文]\n被告已經被關了，社會已經知道司法有在運作了。\n但死者不會說話。\n判決書是我們唯一能替死者說的話。\n</d>\n\noverall_soundscape:\nComplete indoor silence with zero paper rustling, subtle PA vocal warmth. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 8,
+            "dialog": "被告已經被關了，社會已經知道司法有在運作了。但死者不會說話。判決書是我們唯一能替死者說的話。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_09",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium close-up of <Subject 1> switching off projector to plunge hall into dim window-lit silhouettes.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, dramatic lighting shift from bright projection to dim natural Venetian blind beams, clean uncluttered frame.\n[Shot 1]\n00:00-00:09\nAction: Medium close-up of <Subject 1> at the front-left podium looking right toward the back row. As he finishes, he reaches out and switches off the projector; the screen goes dark, plunging the lecture hall into dim natural light from the Venetian blinds so surrounding students sink into dark silhouettes, isolating <Subject 1> in a shaft of window light.\nDialogue:\n<Subject 1> speaking in an intense, resonant tone: <d>\n[中文]\n你要讓死者看完這份判決書，覺得自己的命沒有白丟。\n你要讓死者家屬看完，覺得這個國家還有一點溫度。\n你要讓二十年後的自己看完，不會半夜驚醒。\n</d>\n\noverall_soundscape:\nMechanical click of projector power switch, cooling fan winding down into silence. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 9,
+            "dialog": "你要讓死者看完這份判決書，覺得自己的命沒有白丟。你要讓死者家屬看完，覺得這個國家還有一點溫度。你要讓二十年後的自己看完，不會半夜驚醒。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_10",
+            "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old male law professor from <Picture 1>: short salt-and-pepper hair, sharp stern eyes, white shirt sleeves rolled to elbows, tie loosened two fingers.\n\nsummary:\nMedium close-up of <Subject 1> isolated in dim Venetian-blind light speaking directly to back row.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, chiaroscuro window lighting, static locked camera, clean uncluttered frame.\n[Shot 1]\n00:00-00:08\nAction: Medium close-up of <Subject 1> isolated in the dim shaft of Venetian-blind light at the front-left podium, looking straight toward the back-right row without blinking.\nDialogue:\n<Subject 1> speaking in a quiet, piercing tone: <d>\n[中文]\n沈同學，你剛剛說的依法判決，是寫給法條看的。\n法條不需要你的判決書，法條不會哭，法條不會半夜睡不著。\n</d>\n\noverall_soundscape:\nDeep indoor quiet, faint distant summer cicadas outside. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 8,
+            "dialog": "沈同學，你剛剛說的依法判決，是寫給法條看的。法條不需要你的判決書，法條不會哭，法條不會半夜睡不著。",
+            "ref_ids": [
+                "char_li",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_11",
+            "prompt": "subject_definitions:\n<Subject 1> is the 28-year-old male law student from <Picture 1>: neat short black hair, deep sharp brows, high nose bridge, cold composed face, white shirt buttoned to top collar without a tie.\n\nsummary:\nTelephoto reaction shot of <Subject 1> standing silently in dim back-right window row.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, dim backlit Venetian-blind lighting, telephoto shallow depth of field, clean uncluttered frame.\n[Shot 1]\n00:00-00:04\nAction: Telephoto single reaction shot of <Subject 1> still standing silently in the dim back-right window row, backlit by Venetian blinds, looking left toward the distant podium across the darkened hall. His lips part slightly as if to speak, then close in silence without sitting down.\nDialogue:\nOff-screen professor speaking in a quiet, piercing tone: <d>\n[中文]\n但人會。\n</d>\n\noverall_soundscape:\nHushed stillness, faint breath, distant cicadas. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 4,
+            "dialog": "但人會。",
+            "ref_ids": [
+                "char_shen",
+                "audio_li"
+            ],
+            "music_prompt": "",
+            "music_duration": 0
+        },
+        {
+            "id": "shot_12",
+            "prompt": "subject_definitions:\n<Subject 1> is the 28-year-old male law student from <Picture 1>: neat short black hair, deep sharp brows, high nose bridge, cold composed face, white shirt buttoned to top collar without a tie.\n\nsummary:\nTelephoto shot of <Subject 1> packing law book as dismissal bell rings and freezing at off-screen call.\n\ndetailed_description:\nRealistic Taiwanese legal drama cinematography, dim classroom ambience with natural window light, clean uncluttered frame.\n[Shot 1]\n00:00-00:08\nAction: Telephoto single shot widening slightly in the back-right window row as the class dismissal bell rings. Blurred students pack their bags and walk out murmuring softly in the background. <Subject 1> slowly puts his dog-eared law book into his backpack, zips it shut, and freezes just as he is about to leave when the professor's voice calls from off-screen front-left.\nDialogue:\nOff-screen professor speaking in a firm, low tone: <d>\n[中文]\n沈惟德，你過來。\n</d>\n\noverall_soundscape:\nElectric class dismissal bell ringing, soft student murmurs and footsteps exiting, zipper sound of backpack closing. All spoken lines are delivered in Taiwan-accented Standard Mandarin, no Cantonese.",
+            "duration": 8,
+            "dialog": "沈惟德，你過來。",
+            "ref_ids": [
+                "char_shen",
+                "audio_li"
+            ],
+            "music_prompt": "A sparse, low-register single-note piano resonance and subtle sustained cello drone entering quietly as the dismissal bell fades, creating understated moral tension.",
+            "music_duration": 8
+        }
+    ]
+}

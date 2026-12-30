@@ -1,4 +1,112 @@
 {
+  "post_production_music": [
+    {
+      "id": "bgm_01",
+      "shots": [
+        "shot_01",
+        "shot_02"
+      ],
+      "start_sec": 0,
+      "end_sec": 18,
+      "timecode": "00:00-00:18",
+      "duration_sec": 18,
+      "music_prompt": "No music. Pure diegetic ambient soundscape only: cicadas, creaking ceiling fan, faint electrical hum.",
+      "note": "維持絕對寫實的悶熱感，不加配樂。"
+    },
+    {
+      "id": "bgm_02",
+      "shots": [
+        "shot_03"
+      ],
+      "start_sec": 18,
+      "end_sec": 26,
+      "timecode": "00:18-00:26",
+      "duration_sec": 8,
+      "music_prompt": "A very low, sustained solo cello drone in D minor, barely audible, cold and claustrophobic, slow bowing with subtle natural room reverb, minimalist film score, no melody, no percussion, 8 seconds.",
+      "note": "對應黑白卷宗櫃投影畫面，極低音量淡入並於 shot_03 結束時自然消散。"
+    },
+    {
+      "id": "bgm_03",
+      "shots": [
+        "shot_04",
+        "shot_05",
+        "shot_06",
+        "shot_07",
+        "shot_08",
+        "shot_09"
+      ],
+      "start_sec": 26,
+      "end_sec": 94,
+      "timecode": "00:26-01:34",
+      "duration_sec": 68,
+      "music_prompt": "No music. Dry lecture hall acoustics, voice reverb, sharp silence after the professor's retorts.",
+      "note": "台詞交鋒與教授反諷段落，留白更能凸顯威嚴與尷尬感。"
+    },
+    {
+      "id": "bgm_04",
+      "shots": [
+        "shot_10",
+        "shot_11",
+        "shot_12"
+      ],
+      "start_sec": 94,
+      "end_sec": 131,
+      "timecode": "01:34-02:11",
+      "duration_sec": 37,
+      "music_prompt": "Sparse minimalist tension underscore, ultra-soft high bowed glass harmonics and distant muted double bass pulse, static and suspended, quiet intellectual unease, leaves wide mid-range space for dialogue, 37 seconds.",
+      "note": "鏡頭移向沈惟德開始鋪陳對峙張力，音量壓在 -26dB 以下。"
+    },
+    {
+      "id": "bgm_05",
+      "shots": [
+        "shot_13"
+      ],
+      "start_sec": 131,
+      "end_sec": 142,
+      "timecode": "02:11-02:22",
+      "duration_sec": 11,
+      "music_prompt": "Abrupt cut to dead silence with a single faint sub-bass drop (45Hz) decaying into emptiness, cold and arresting, dramatic cinematic stillness, 11 seconds.",
+      "note": "在『寫給死者看的』前瞬間切斷配樂與蟬鳴，僅留極低頻共鳴。"
+    },
+    {
+      "id": "bgm_06",
+      "shots": [
+        "shot_14",
+        "shot_15",
+        "shot_16"
+      ],
+      "start_sec": 142,
+      "end_sec": 185,
+      "timecode": "02:22-03:05",
+      "duration_sec": 43,
+      "music_prompt": "Somber minimalist chamber underscore, slow warm-yet-mournful cello and sparse low piano notes with long decays, deeply restrained emotional weight, solemn judicial gravitas, no swell until the final 10 seconds then fading gently into silence, 43 seconds.",
+      "note": "全片情感核心段落，隨『讓二十年後的自己看完』微幅推進，於投影機關閉後留給人聲與暗場呼吸空間。"
+    },
+    {
+      "id": "bgm_07",
+      "shots": [
+        "shot_17"
+      ],
+      "start_sec": 185,
+      "end_sec": 197,
+      "timecode": "03:05-03:17",
+      "duration_sec": 12,
+      "music_prompt": "No music. Return to realistic diegetic soundscape: school bell, zippers, footsteps, muffled student chatter.",
+      "note": "下課鈴響後切回現實噪音，製造情感反差。"
+    },
+    {
+      "id": "bgm_08",
+      "shots": [
+        "shot_18"
+      ],
+      "start_sec": 197,
+      "end_sec": 207,
+      "timecode": "03:17-03:27",
+      "duration_sec": 10,
+      "music_prompt": "Single haunting sustained low string chord (cello and contrabass) fading in right as the professor calls his name, lingering unresolved into the freeze frame and black screen, decaying completely into silence, 10 seconds.",
+      "note": "『沈惟德，你過來』後進入，定格轉黑畫面時保留未解決的餘韻。"
+    }
+  ],
   "references": [
     {
       "id": "char_li",

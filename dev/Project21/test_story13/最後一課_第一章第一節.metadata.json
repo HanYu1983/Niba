@@ -2,14 +2,11 @@
   "projectKey": "test_story13/最後一課_第一章第一節.json",
   "name": "最後一課_第一章第一節",
   "description": "",
-  "updatedAt": "2026-12-29T16:34:32.012Z",
+  "updatedAt": "2026-12-30T03:47:32.832Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [
-    "shot_12",
-    "shot_13"
-  ],
+  "flaggedShots": [],
   "generation": {
     "width": 416,
     "height": 736,
