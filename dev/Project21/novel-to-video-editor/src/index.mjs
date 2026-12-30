@@ -25,6 +25,8 @@ import {
   requireValidTikTokToken,
 } from './tiktokService.mjs';
 import { burnSubtitlesWithTool } from './generators/subtitleBurner.mjs';
+import { burnMusicWithTool } from './generators/musicBurner.mjs';
+import { burnOutputName, hasBurnedMusic, hasBurnedSubtitle } from './burnNaming.mjs';
 import { buildOutputUrl } from './assetService.mjs';
 import { readMetadata, updateTiktokMeta, updateYoutubeMeta } from './metadataService.mjs';
 import { loadProject } from './scanner.mjs';
@@ -378,12 +380,18 @@ async function handleGoogleEndpoints(req, res, config, url) {
       if (!videoStat.isFile()) throw new Error(`影片檔不存在：${videoFile}`);
 
       let subtitlePath = null;
+      let ignoredSubtitleFile = null;
       if (body.subtitleFile) {
         const subtitleFile = String(body.subtitleFile);
-        if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
-        subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
-        const subtitleStat = await fs.stat(subtitlePath);
-        if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+        // 已含 .subtitled 的影片本身就有字幕：忽略指定的字幕檔，不驗證、不上傳。
+        if (hasBurnedSubtitle(videoFile)) {
+          ignoredSubtitleFile = subtitleFile;
+        } else {
+          if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
+          subtitlePath = assertInside(project.outputDir, path.join(project.outputDir, subtitleFile), '字幕檔');
+          const subtitleStat = await fs.stat(subtitlePath);
+          if (!subtitleStat.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
+        }
       }
 
       // 標題／簡介以專案 metadata 為準；前端不再提供輸入框，API 呼叫端可省略。
@@ -425,7 +433,14 @@ async function handleGoogleEndpoints(req, res, config, url) {
         }
       }
 
-      jsonResponse(res, 200, { ok: true, ...result, playlist: playlistResult, playlistError });
+      jsonResponse(res, 200, {
+        ok: true,
+        ...result,
+        subtitleFile: subtitlePath ? String(body.subtitleFile) : null,
+        ignoredSubtitleFile,
+        playlist: playlistResult,
+        playlistError,
+      });
     } catch (error) {
       const status = /尚未登入 Google|登入已過期|請重新登入/.test(error.message) ? 401 : 400;
       jsonResponse(res, status, { ok: false, error: error.message });
@@ -436,11 +451,17 @@ async function handleGoogleEndpoints(req, res, config, url) {
   return false;
 }
 
-/** 字幕燒錄：把 SRT 燒成硬字幕，輸出 <原名>.subtitled.<ext>（不需要登入任何平台）。 */
-const SUBTITLED_SUFFIX_RE = /\.subtitled\.[^.]+$/i;
-
-async function handleSubtitleEndpoints(req, res, config, url) {
-  if (url.pathname !== '/api/subtitles/burn') return false;
+/**
+ * 燒錄端點（不需要登入任何平台）：
+ *   POST /api/subtitles/burn  { projectKey, videoFile, subtitleFile } → <原名>.subtitled.<ext>
+ *   POST /api/music/burn      { projectKey, videoFile, timelineFile } → <原名>.music.<ext>
+ *
+ * 副檔名標記四種組合：原始 / .subtitled / .music / .subtitled.music。
+ * 已含該種標記的影片不可再燒同一種（例如 .music 不可再燒音樂），但可以補燒另一種
+ * （.music + 字幕 → .subtitled.music；.subtitled + 音樂 → .subtitled.music）。
+ */
+async function handleBurnEndpoints(req, res, config, url) {
+  if (url.pathname !== '/api/subtitles/burn' && url.pathname !== '/api/music/burn') return false;
   if (req.method !== 'POST') {
     res.writeHead(405, { Allow: 'POST' });
     res.end();
@@ -449,10 +470,14 @@ async function handleSubtitleEndpoints(req, res, config, url) {
   try {
     const body = await readJsonBody(req);
     const project = await loadProject(config, body.projectKey);
+    const isMusic = url.pathname === '/api/music/burn';
     const videoFile = String(body.videoFile || '');
-    if (!videoFile) throw new Error('請選擇要燒錄字幕的影片');
-    if (SUBTITLED_SUFFIX_RE.test(videoFile)) {
-      throw new Error('已含 .subtitled 後綴的影片不可再燒錄，請選擇原始影片');
+    if (!videoFile) throw new Error(isMusic ? '請選擇要燒錄音樂的影片' : '請選擇要燒錄字幕的影片');
+    if (isMusic && hasBurnedMusic(videoFile)) {
+      throw new Error('已含 .music 後綴的影片不可再燒錄音樂，請選擇原始影片或僅含字幕的影片');
+    }
+    if (!isMusic && hasBurnedSubtitle(videoFile)) {
+      throw new Error('已含 .subtitled 後綴的影片不可再燒錄字幕，請選擇原始影片或僅含音樂的影片');
     }
     const videoExt = path.extname(videoFile).toLowerCase();
     if (!['.mp4', '.mov', '.mkv', '.webm', '.m4v'].includes(videoExt)) {
@@ -462,6 +487,43 @@ async function handleSubtitleEndpoints(req, res, config, url) {
     const videoStat = await fs.stat(videoPath).catch(() => null);
     if (!videoStat?.isFile()) throw new Error(`影片檔不存在：${videoFile}`);
 
+    const outputName = burnOutputName(videoFile, isMusic ? { music: true } : { subtitles: true });
+    const outputPath = assertInside(project.outputDir, path.join(project.outputDir, outputName), '輸出檔');
+
+    if (isMusic) {
+      const timelineFile = String(body.timelineFile || '');
+      if (!timelineFile) throw new Error('請選擇音樂時間段檔（.music.json）');
+      if (path.extname(timelineFile).toLowerCase() !== '.json') {
+        throw new Error('音樂時間段檔必須是 .music.json');
+      }
+      const timelinePath = assertInside(project.outputDir, path.join(project.outputDir, timelineFile), '音樂時間段檔');
+      const timelineStat = await fs.stat(timelinePath).catch(() => null);
+      if (!timelineStat?.isFile()) throw new Error(`音樂時間段檔不存在：${timelineFile}`);
+      const musicStat = await fs.stat(project.musicDir).catch(() => null);
+      if (!musicStat?.isDirectory()) {
+        throw new Error('找不到音樂資料夾（output/<劇本>/music），請先為分鏡生成音樂');
+      }
+
+      const burned = await burnMusicWithTool(config, {
+        videoPath,
+        timelinePath,
+        musicDir: project.musicDir,
+        outputPath,
+      });
+      const outputStat = await fs.stat(outputPath);
+
+      jsonResponse(res, 200, {
+        ok: true,
+        kind: 'music',
+        fileName: outputName,
+        url: buildOutputUrl(config, project, outputName),
+        size: outputStat.size,
+        tracks: burned.tracks,
+        source: burned.source,
+      });
+      return true;
+    }
+
     const subtitleFile = String(body.subtitleFile || '');
     if (!subtitleFile) throw new Error('請選擇字幕檔');
     if (path.extname(subtitleFile).toLowerCase() !== '.srt') throw new Error('字幕檔必須是 .srt');
@@ -469,15 +531,12 @@ async function handleSubtitleEndpoints(req, res, config, url) {
     const subtitleStat = await fs.stat(subtitlePath).catch(() => null);
     if (!subtitleStat?.isFile()) throw new Error(`字幕檔不存在：${subtitleFile}`);
 
-    const baseName = path.basename(videoFile, path.extname(videoFile));
-    const outputName = `${baseName}.subtitled${videoExt}`;
-    const outputPath = assertInside(project.outputDir, path.join(project.outputDir, outputName), '輸出檔');
-
     const burned = await burnSubtitlesWithTool(config, { videoPath, subtitlePath, outputPath });
     const outputStat = await fs.stat(outputPath);
 
     jsonResponse(res, 200, {
       ok: true,
+      kind: 'subtitles',
       fileName: outputName,
       url: buildOutputUrl(config, project, outputName),
       size: outputStat.size,
@@ -565,7 +624,7 @@ async function handleTikTokEndpoints(req, res, config, url) {
       if (body.subtitleFile) {
         subtitleFile = String(body.subtitleFile);
         // 已含 .subtitled 的成品本身就有字幕：忽略指定的字幕檔，不驗證、不燒錄。
-        if (SUBTITLED_SUFFIX_RE.test(videoFile)) {
+        if (hasBurnedSubtitle(videoFile)) {
           ignoredSubtitleFile = subtitleFile;
           subtitleFile = '';
         } else {
@@ -668,7 +727,7 @@ async function handleRequest(req, res, config, yoga) {
   }
 
   if (await handleGoogleEndpoints(req, res, config, url)) return;
-  if (await handleSubtitleEndpoints(req, res, config, url)) return;
+  if (await handleBurnEndpoints(req, res, config, url)) return;
   if (await handleTikTokEndpoints(req, res, config, url)) return;
 
   if (url.pathname === '/graphql' || url.pathname === '/graphql/') {

@@ -1503,10 +1503,10 @@ body {
   gap: 12px;
 }
 
-/* 字幕燒錄：影片與字幕各一欄 */
+/* 燒錄：影片、字幕檔與音樂時間段各一欄 */
 .burn-fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 

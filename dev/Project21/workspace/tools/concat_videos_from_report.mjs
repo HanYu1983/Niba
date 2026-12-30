@@ -32,12 +32,20 @@
  * SRT (`<out>.<lang>.srt`) is written next to the merged video by default; --srt <file>
  * changes the path, --lang changes the tag, --max-line sets wrap width, and --no-srt
  * disables it. Skipped clips never consume subtitle time.
+ *
+ * The same transition-aware timeline also drives the music cues: every clip whose story
+ * shot has a non-empty `music_prompt` (and that is not a "No music"/"None" placeholder)
+ * gets a window `{ id, start_sec, end_sec, prompt, ... }`. The windows are written to
+ * `<out>.music.json` (`--music-timeline <file>` changes the path, --no-music-timeline
+ * disables it), with `music_dir` pointing at `output/<story>/music` (override with
+ * `--music-dir <dir>`). Because the timeline is built from the clips that actually made
+ * it into the film, a shot ignored in the editor never contributes a music window.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
 
 import { boolArg, numArg, parseArgs, usage } from "../lib/args.mjs";
-import { created, newestOwnedFolder } from "../lib/folders.mjs";
+import { created, folderName, newestOwnedFolder } from "../lib/folders.mjs";
 import { concat, concatWithTransition, probe } from "../lib/media.mjs";
 import { toSrt } from "../lib/subtitle.mjs";
 import { cueEndFor, resolveTransition, timelineFromDurations, TRANSITION_IDS } from "../lib/transitions.mjs";
@@ -48,7 +56,7 @@ const args = parseArgs();
 const jobsArg = args.jobs ?? args.json ?? args.report ?? args._[0];
 if (!jobsArg || jobsArg === true) {
   usage("missing --jobs <render_jobs.json>", [
-    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode] [--transition <name>] [--transition-dur <sec>] [--srt <file>|--no-srt]"
+    "usage: node workspace/tools/concat_videos_from_report.mjs --jobs <render_jobs.json> [--out <file>] [--reencode] [--transition <name>] [--transition-dur <sec>] [--srt <file>|--no-srt] [--music-timeline <file>|--no-music-timeline] [--music-dir <dir>]"
   ]);
 }
 
@@ -95,6 +103,16 @@ const srtArg = args.srt && args.srt !== true && !["false", "0", "no", "off"].inc
 let srtFile = srtArg ?? resolve(dirname(out), `${basename(out, extname(out))}.${lang}.srt`);
 if (!/\.srt$/i.test(srtFile)) srtFile += ".srt";
 
+const writeMusicTimeline = boolArg(args, "music-timeline", true);
+const musicTimelineRaw = args["music-timeline"];
+const musicTimelineArg = musicTimelineRaw && musicTimelineRaw !== true
+  && !["false", "0", "no", "off"].includes(String(musicTimelineRaw).toLowerCase())
+  ? resolve(String(musicTimelineRaw))
+  : null;
+let musicTimelineFile = musicTimelineArg ?? resolve(dirname(out), `${basename(out, extname(out))}.music.json`);
+if (!/\.json$/i.test(musicTimelineFile)) musicTimelineFile += ".json";
+const musicDirArg = args["music-dir"] && args["music-dir"] !== true ? resolve(String(args["music-dir"])) : null;
+
 // Jobs only carry prompts; the authored dialog lives in the story JSON recorded by
 // generate_videos_from_json.mjs. Fall back to per-shot dialog if a newer jobs file has it.
 const storyShots = new Map();
@@ -120,6 +138,35 @@ function dialogFor(shot) {
   const s = storyShots.get(String(shot?.id));
   return s?.dialog !== undefined && s?.dialog !== null ? String(s.dialog).trim() : "";
 }
+
+// Same rule as generate_music_from_json_v2.mjs: empty prompt or a "No music"/"None"/"N/A"
+// placeholder means the shot has no music.
+const NO_MUSIC_RE = /^\s*(?:no\s+music|none|n\/?a)\b/i;
+
+function musicPromptFor(shot) {
+  const own = typeof shot?.music_prompt === "string" ? shot.music_prompt.trim() : "";
+  const s = storyShots.get(String(shot?.id));
+  const authored = typeof s?.music_prompt === "string" ? s.music_prompt.trim() : "";
+  const prompt = own || authored;
+  if (!prompt || NO_MUSIC_RE.test(prompt)) return "";
+  return prompt;
+}
+
+function musicDurationFor(shot) {
+  const s = storyShots.get(String(shot?.id));
+  for (const value of [s?.music_duration, shot?.music_duration]) {
+    const n = Number(value);
+    if (Number.isFinite(n) && n > 0) return n;
+  }
+  return 0;
+}
+
+// Music files live next to the story: output/<story base>/music/<shot id>/ (the same
+// folder the editor generates into). --music-dir overrides it for relocated outputs.
+const musicRoot = musicDirArg
+  ?? (storyFile
+    ? resolve(dirname(storyFile), "output", basename(storyFile, extname(storyFile)), "music")
+    : null);
 
 let shots = jobs.shots;
 if (args.from && args.from !== true) {
@@ -239,6 +286,8 @@ const expectedTotal = timeline.total;
 const overlapTotal = Number((clipsTotal - expectedTotal).toFixed(3));
 const reencode = reencodeArg || withTransition;
 
+const r3 = (n) => Math.round(n * 1000) / 1000;
+
 const cues = [];
 clips.forEach((clip, index) => {
   const text = dialogFor(clip.shot);
@@ -250,6 +299,49 @@ clips.forEach((clip, index) => {
     text
   });
 });
+
+// Music windows follow the exact same transition-aware timeline as the subtitle cues.
+// `clips` only holds shots that actually made it into the film (ignored shots are not in
+// the jobs/stage), so an ignored shot with music never produces a window here.
+const musicCues = [];
+clips.forEach((clip, index) => {
+  const prompt = musicPromptFor(clip.shot);
+  if (!prompt) return;
+  const start = timeline.starts[index];
+  const end = cueEndFor(timeline.starts, expectedTotal, index);
+  let folder = clip.id;
+  try {
+    folder = folderName(clip.id);
+  } catch {
+    // unsafe id: fall back to the raw id for the summary
+  }
+  musicCues.push({
+    id: clip.id,
+    shot_id: clip.id,
+    folder,
+    start_sec: r3(start),
+    end_sec: r3(end),
+    duration_sec: r3(Math.max(0, end - start)),
+    prompt,
+    music_duration: musicDurationFor(clip.shot) || null
+  });
+});
+
+const musicTimeline = writeMusicTimeline && musicCues.length
+  ? {
+      version: 1,
+      generated_at: new Date().toISOString(),
+      video: out,
+      jobs: jobsFile,
+      story: storyFile,
+      music_dir: musicRoot,
+      transition: withTransition
+        ? { id: transition.effect.id, seconds: transition.seconds }
+        : { id: "none", seconds: 0 },
+      expected_duration_sec: Number(expectedTotal.toFixed(3)),
+      cues: musicCues
+    }
+  : null;
 
 const srt = writeSrt && cues.length ? toSrt(cues, { maxLine }) : null;
 
@@ -269,11 +361,15 @@ console.log(
       clips_duration_sec: Number(clipsTotal.toFixed(3)),
       expected_duration_sec: Number(expectedTotal.toFixed(3)),
       cues: cues.length,
+      music_cues: musicCues.length,
+      music_dir: musicRoot,
       probe_fallbacks: probeFallbacks,
       story: storyFile,
       first: clips[0]?.id ?? null,
       last: clips.at(-1)?.id ?? null,
-      ...(dryRun ? { dry_run: true, srt: null } : { srt: srt ? srtFile : null })
+      ...(dryRun
+        ? { dry_run: true, srt: null, music_timeline: null }
+        : { srt: srt ? srtFile : null, music_timeline: musicTimeline ? musicTimelineFile : null })
     },
     null,
     2
@@ -305,6 +401,10 @@ if (!clips.length) {
     mkdirSync(dirname(srtFile), { recursive: true });
     writeFileSync(srtFile, srt, "utf8");
   }
+  if (musicTimeline) {
+    mkdirSync(dirname(musicTimelineFile), { recursive: true });
+    writeFileSync(musicTimelineFile, JSON.stringify(musicTimeline, null, 2) + "\n", "utf8");
+  }
 
   // The subtitles were timed against `expectedTotal`; if the encoder drifted away from
   // it, later cues slide off their shots. Report it instead of hiding it.
@@ -323,7 +423,9 @@ if (!clips.length) {
         output: out,
         list: withTransition ? null : list,
         srt: srt ? srtFile : null,
+        music_timeline: musicTimeline ? musicTimelineFile : null,
         cues: cues.length,
+        music_cues: musicCues.length,
         mode: withTransition ? `transition:${transition.effect.id}` : reencode ? "reencode" : "copy",
         transition: withTransition
           ? { id: transition.effect.id, seconds: transition.seconds, overlap_total_sec: overlapTotal }

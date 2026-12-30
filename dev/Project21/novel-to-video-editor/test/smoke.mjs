@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { startServer } from '../src/index.mjs';
 import { loadConfig } from '../src/config.mjs';
 import { burnSubtitlesWithTool } from '../src/generators/subtitleBurner.mjs';
+import { burnOutputName, hasBurnedMusic, hasBurnedSubtitle, parseBurnTags } from '../src/burnNaming.mjs';
 import { buildMusicArgs } from '../src/generators/musicGenerator.mjs';
 import { srtToAss } from '../../workspace/lib/srt_ass.mjs';
 import { parseLastJson } from '../src/lib/tools.mjs';
@@ -1687,6 +1688,31 @@ async function main() {
       '分鏡影片／音樂區塊與音樂播放器應有樣式',
     );
     checks.push('分鏡影片／音樂雙區塊與音樂生成按鈕');
+    // 燒錄副檔名四種組合：原始 / .subtitled / .music / .subtitled.music。
+    assert(burnOutputName('final_x.mp4', { subtitles: true }) === 'final_x.subtitled.mp4', '字幕燒錄應輸出 .subtitled');
+    assert(burnOutputName('final_x.mp4', { music: true }) === 'final_x.music.mp4', '音樂燒錄應輸出 .music');
+    assert(
+      burnOutputName('final_x.music.mp4', { subtitles: true }) === 'final_x.subtitled.music.mp4'
+      && burnOutputName('final_x.subtitled.mp4', { music: true }) === 'final_x.subtitled.music.mp4',
+      '兩種都燒應輸出 .subtitled.music（順序固定）',
+    );
+    const bothTags = parseBurnTags('final_x.subtitled.music.mp4');
+    assert(bothTags.base === 'final_x' && bothTags.subtitles && bothTags.music, 'parseBurnTags 應拆出兩種標記');
+    assert(hasBurnedSubtitle('final_x.subtitled.music.mp4') && hasBurnedMusic('final_x.subtitled.music.mp4'), '雙燒成品應同時算已燒字幕與音樂');
+    assert(!hasBurnedSubtitle('final_x.music.mp4') && !hasBurnedMusic('final_x.subtitled.mp4'), '單燒成品不可被誤判成另一種');
+    assert(
+      appJsText.includes('data-action="burn-music"')
+      && appJsText.includes('data-role="burn-timeline"')
+      && appJsText.includes('function burnMusic(')
+      && appJsText.includes("fetch('/api/music/burn'")
+      && appJsText.includes('musicTimelines'),
+      '燒錄面板應有音樂時間段選單、燒錄音樂按鈕與 /api/music/burn 呼叫',
+    );
+    assert(
+      appJsText.includes('function hasBurnedMusic(') && appJsText.includes('function burnTagLabel('),
+      '前端應以 .subtitled / .music 兩種標記判斷可補燒的組合',
+    );
+    checks.push('燒錄副檔名四種組合與音樂燒錄 UI');
     // 已完成專案：左側列表要有標記按鈕，且要能開啟 app-metadata 管理頁。
     const completedDocMatch = appJsText.match(/const M_SET_COMPLETED = `([\s\S]*?)`;/);
     assert(completedDocMatch && completedDocMatch[1].includes('$completed'),
@@ -1882,6 +1908,176 @@ async function main() {
 
       await fs.rm(path.join(ttOutputDir, expectedBurnName), { force: true });
       checks.push('字幕燒錄端點（.subtitled.mp4）');
+
+      // 16a-3. 音樂時間段與音樂燒錄：
+      // concat 工具依實際參與合併的分鏡產生 <out>.music.json（被忽略的分鏡不出現），
+      // /api/music/burn 依該檔混音；四種副檔名組合（原始 / .subtitled / .music / .subtitled.music）
+      // 都要走得通，且同一種不可重複燒。
+      const musicRoot = path.join(demoDir, 'output', 'story', 'music');
+      for (const [shotId, freq] of [['shot_01', 440], ['shot_02', 550]]) {
+        const dir = path.join(musicRoot, shotId);
+        await fs.mkdir(dir, { recursive: true });
+        await runProcess(realInstance.config.ffmpegPath, [
+          '-hide_banner', '-loglevel', 'error', '-y',
+          '-f', 'lavfi', '-i', `sine=frequency=${freq}:duration=1`,
+          '-ar', '48000', path.join(dir, 'music_test.wav'),
+        ]);
+      }
+      const setMusic = async (shotId, prompt, duration) => {
+        const res = await realGql(`mutation($k: ID!, $s: ID!, $p: String!, $d: Float) {
+          updateShot(projectKey: $k, shotId: $s, musicPrompt: $p, musicDuration: $d) { success }
+        }`, { k: 'demo/story.json', s: shotId, p: prompt, d: duration });
+        assert(res.data?.updateShot?.success === true, `設定 ${shotId} 音樂提示詞應成功：${JSON.stringify(res)}`);
+      };
+      await setMusic('shot_01', 'tense strings', 2);
+      await setMusic('shot_02', 'soft piano', 2);
+
+      const musicMerge = (await realGql(`mutation($k: ID!) {
+        mergeProjectVideos(projectKey: $k, transition: "crossfade", transitionSeconds: 0.15) {
+          success message outputUrl mergedShotIds skippedShotIds subtitleFile musicTimeline
+        }
+      }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+      assert(musicMerge.success === true, `含音樂的合併應成功：${musicMerge.message}`);
+      assert(
+        musicMerge.musicTimeline && musicMerge.musicTimeline.endsWith('.music.json'),
+        `合併應產生 .music.json 音樂時間段，實際 ${musicMerge.musicTimeline}`,
+      );
+      const musicTimelinePath = path.join(ttOutputDir, musicMerge.musicTimeline);
+      const musicTimeline = JSON.parse(await fs.readFile(musicTimelinePath, 'utf8'));
+      assert(
+        Array.isArray(musicTimeline.cues) && musicTimeline.cues.length === 2,
+        `音樂時間段應有 2 段（shot_01、shot_02），實際 ${musicTimeline.cues?.length}`,
+      );
+      assert(
+        musicTimeline.cues.map((cue) => cue.id).join(',') === 'shot_01,shot_02',
+        `音樂時間段只含參與合併的分鏡，實際 ${JSON.stringify(musicTimeline.cues.map((cue) => cue.id))}`,
+      );
+      assert(
+        musicTimeline.cues[0].start_sec === 0
+        && musicTimeline.cues[0].end_sec === musicTimeline.cues[1].start_sec
+        && musicTimeline.cues[1].end_sec === musicTimeline.expected_duration_sec,
+        `音樂時間段應接續並對齊轉場後的總長：${JSON.stringify(musicTimeline.cues)}`,
+      );
+      assert(
+        path.resolve(musicTimeline.music_dir) === path.resolve(musicRoot),
+        `music_dir 應指向 output/<劇本>/music，實際 ${musicTimeline.music_dir}`,
+      );
+      const artifactsWithTimeline = (await realGql(`query($k: ID!) {
+        projectArtifacts(projectKey: $k) { videos { name } subtitles { name } musicTimelines { name url } }
+      }`, { k: 'demo/story.json' })).data.projectArtifacts;
+      assert(
+        artifactsWithTimeline.musicTimelines.some((item) => item.name === musicMerge.musicTimeline),
+        '成果物清單應列出 final_*.music.json',
+      );
+      checks.push('音樂時間段（.music.json）與成果物列表');
+
+      // 忽略含音樂的分鏡：它的音樂不可出現在時間段裡。
+      await realGql(`mutation($k: ID!, $s: ID!, $i: Boolean!) {
+        setShotVideoIgnored(projectKey: $k, shotId: $s, ignored: $i) { success }
+      }`, { k: 'demo/story.json', s: 'shot_02', i: true });
+      const ignoredMusicMerge = (await realGql(`mutation($k: ID!) {
+        mergeProjectVideos(projectKey: $k) {
+          success message outputUrl mergedShotIds skippedShotIds subtitleFile musicTimeline
+        }
+      }`, { k: 'demo/story.json' })).data.mergeProjectVideos;
+      assert(ignoredMusicMerge.success === true, `忽略分鏡後的合併應成功：${ignoredMusicMerge.message}`);
+      const ignoredTimeline = JSON.parse(
+        await fs.readFile(path.join(ttOutputDir, ignoredMusicMerge.musicTimeline), 'utf8'),
+      );
+      assert(
+        ignoredTimeline.cues.length === 1 && ignoredTimeline.cues[0].id === 'shot_01',
+        `被忽略的 shot_02 音樂不應出現在時間段，實際 ${JSON.stringify(ignoredTimeline.cues.map((cue) => cue.id))}`,
+      );
+      await realGql(`mutation($k: ID!, $s: ID!, $i: Boolean!) {
+        setShotVideoIgnored(projectKey: $k, shotId: $s, ignored: $i) { success }
+      }`, { k: 'demo/story.json', s: 'shot_02', i: false });
+      const ignoredFinalName = decodeURIComponent(path.basename(new URL(ignoredMusicMerge.outputUrl, realInstance.url).pathname));
+      await fs.rm(path.join(ttOutputDir, ignoredFinalName), { force: true });
+      if (ignoredMusicMerge.subtitleFile) await fs.rm(path.join(ttOutputDir, ignoredMusicMerge.subtitleFile), { force: true });
+      if (ignoredMusicMerge.musicTimeline) await fs.rm(path.join(ttOutputDir, ignoredMusicMerge.musicTimeline), { force: true });
+      checks.push('忽略分鏡不產生音樂時間段');
+
+      const mmFinalName = decodeURIComponent(path.basename(new URL(musicMerge.outputUrl, realInstance.url).pathname));
+      const mmExt = path.extname(mmFinalName);
+      const mmBase = path.basename(mmFinalName, mmExt);
+      const mmTimeline = musicMerge.musicTimeline;
+      const mmSrt = musicMerge.subtitleFile;
+      const postBurn = async (pathname, body) => {
+        const response = await fetch(`${realInstance.url}${pathname}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ projectKey: 'demo/story.json', ...body }),
+        });
+        return { status: response.status, json: await response.json().catch(() => ({})) };
+      };
+
+      // 原始 + 音樂 → .music.mp4
+      const musicBurn = await postBurn('/api/music/burn', { videoFile: mmFinalName, timelineFile: mmTimeline });
+      assert(musicBurn.status === 200 && musicBurn.json.ok === true, `音樂燒錄端點應成功，實際：${JSON.stringify(musicBurn.json)}`);
+      assert(
+        musicBurn.json.fileName === `${mmBase}.music${mmExt}`,
+        `音樂燒錄應輸出 ${mmBase}.music${mmExt}，實際 ${musicBurn.json.fileName}`,
+      );
+      assert((await fs.stat(path.join(ttOutputDir, musicBurn.json.fileName))).size > 0, '音樂燒錄應產生非空檔案');
+      assert(musicBurn.json.tracks === 2, `應混入 2 段音樂，實際 ${musicBurn.json.tracks}`);
+
+      // .music.mp4 + 字幕 → .subtitled.music.mp4
+      const bothFromMusic = await postBurn('/api/subtitles/burn', {
+        videoFile: `${mmBase}.music${mmExt}`,
+        subtitleFile: mmSrt,
+      });
+      assert(
+        bothFromMusic.status === 200 && bothFromMusic.json.fileName === `${mmBase}.subtitled.music${mmExt}`,
+        `已燒音樂的影片再燒字幕應輸出 .subtitled.music，實際：${JSON.stringify(bothFromMusic.json)}`,
+      );
+
+      // .subtitled.mp4 + 音樂 → .subtitled.music.mp4
+      const subOnly = await postBurn('/api/subtitles/burn', { videoFile: mmFinalName, subtitleFile: mmSrt });
+      assert(
+        subOnly.status === 200 && subOnly.json.fileName === `${mmBase}.subtitled${mmExt}`,
+        `字幕燒錄應輸出 .subtitled，實際：${JSON.stringify(subOnly.json)}`,
+      );
+      const bothFromSub = await postBurn('/api/music/burn', {
+        videoFile: `${mmBase}.subtitled${mmExt}`,
+        timelineFile: mmTimeline,
+      });
+      assert(
+        bothFromSub.status === 200 && bothFromSub.json.fileName === `${mmBase}.subtitled.music${mmExt}`,
+        `已燒字幕的影片再燒音樂應輸出 .subtitled.music，實際：${JSON.stringify(bothFromSub.json)}`,
+      );
+      assert(
+        (await fs.stat(path.join(ttOutputDir, `${mmBase}.subtitled.music${mmExt}`))).size > 0,
+        '.subtitled.music 成品應存在且有內容',
+      );
+
+      // 同一種不可重複燒。
+      const reMusic = await postBurn('/api/music/burn', {
+        videoFile: `${mmBase}.subtitled.music${mmExt}`,
+        timelineFile: mmTimeline,
+      });
+      assert(reMusic.status === 400 && /\.music/.test(reMusic.json.error || ''), '已含 .music 的影片應被拒絕再燒音樂');
+      const reSubBoth = await postBurn('/api/subtitles/burn', {
+        videoFile: `${mmBase}.subtitled.music${mmExt}`,
+        subtitleFile: mmSrt,
+      });
+      assert(reSubBoth.status === 400 && /\.subtitled/.test(reSubBoth.json.error || ''), '已含 .subtitled 的影片應被拒絕再燒字幕');
+      const musicBurnGet = await fetch(`${realInstance.url}/api/music/burn`);
+      assert(musicBurnGet.status === 405, '音樂燒錄端點只接受 POST');
+
+      for (const name of [
+        mmFinalName,
+        mmSrt,
+        mmTimeline,
+        `${mmBase}.music${mmExt}`,
+        `${mmBase}.subtitled${mmExt}`,
+        `${mmBase}.subtitled.music${mmExt}`,
+      ]) {
+        if (name) await fs.rm(path.join(ttOutputDir, name), { force: true });
+      }
+      await setMusic('shot_01', '', 0);
+      await setMusic('shot_02', '', 0);
+      await fs.rm(musicRoot, { recursive: true, force: true });
+      checks.push('音樂燒錄端點與四種副檔名組合（.subtitled / .music）');
 
       // 16a-2. TikTok 上傳：已含 .subtitled 的影片已自帶字幕，指定的字幕檔應自動忽略。
       const preBurnedName = 'final_preburn_check.subtitled.mp4';

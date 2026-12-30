@@ -228,6 +228,8 @@ export const typeDefs = /* GraphQL */ `
   type MergedArtifacts {
     videos: [MergedArtifact!]!
     subtitles: [MergedArtifact!]!
+    "合併時同步產生的音樂時間段檔（final_*.music.json）。"
+    musicTimelines: [MergedArtifact!]!
   }
 
   type GenerationResult {
@@ -357,6 +359,8 @@ export const typeDefs = /* GraphQL */ `
     skippedShotIds: [ID!]!
     "合併時同步產生的字幕檔名（例如 final_xxx.zh-Hant.srt），沒有則為 null。"
     subtitleFile: String
+    "合併時同步產生的音樂時間段檔名（例如 final_xxx.music.json），沒有則為 null。"
+    musicTimeline: String
     "這次合併實際使用的轉場效果 id；none 表示硬切。"
     transition: String!
     "這次合併實際使用的轉場長度（秒）；硬切時為 0。"

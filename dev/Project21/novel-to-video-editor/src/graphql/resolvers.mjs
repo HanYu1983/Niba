@@ -1045,6 +1045,7 @@ export function createResolvers(config, videoJobs = null) {
             mergedShotIds: [],
             skippedShotIds,
             subtitleFile: null,
+            musicTimeline: null,
             transition: chosen.id,
             transitionSeconds: chosen.seconds,
           };
@@ -1059,6 +1060,7 @@ export function createResolvers(config, videoJobs = null) {
             mergedShotIds: [],
             skippedShotIds,
             subtitleFile: null,
+            musicTimeline: null,
             transition: chosen.id,
             transitionSeconds: chosen.seconds,
           };
@@ -1091,6 +1093,7 @@ export function createResolvers(config, videoJobs = null) {
         }
         parts.push(merged.fileName);
         if (merged.subtitle) parts.push(`字幕 ${merged.subtitle}`);
+        if (merged.musicTimeline) parts.push(`音樂時間段 ${merged.musicTimeline}`);
         if (mergeWarning) parts.push('（工具合併失敗，已改用內建合併）');
         if (transitionDropped) parts.push(`（內建合併不支援轉場，這次是硬切）`);
 
@@ -1102,6 +1105,7 @@ export function createResolvers(config, videoJobs = null) {
           mergedShotIds: candidates.map((item) => item.shotId),
           skippedShotIds,
           subtitleFile: merged.subtitle ?? null,
+          musicTimeline: merged.musicTimeline ?? null,
           transition: transitionDropped ? 'none' : chosen.id,
           transitionSeconds: transitionDropped ? 0 : chosen.seconds,
         };

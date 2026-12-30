@@ -452,7 +452,7 @@ const M_TOGGLE_FLAG = `
 const M_MERGE = `
   mutation Merge($projectKey: ID!, $transition: String, $transitionSeconds: Float) {
     mergeProjectVideos(projectKey: $projectKey, transition: $transition, transitionSeconds: $transitionSeconds) {
-      success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile transition transitionSeconds
+      success projectKey message outputUrl mergedShotIds skippedShotIds subtitleFile musicTimeline transition transitionSeconds
     }
   }
 `;
@@ -573,6 +573,7 @@ const Q_PROJECT_ARTIFACTS = `
     projectArtifacts(projectKey: $key) {
       videos { name url size updatedAt }
       subtitles { name url size updatedAt }
+      musicTimelines { name url size updatedAt }
     }
   }
 `;
@@ -1165,30 +1166,66 @@ async function createYoutubePlaylist() {
   }
 }
 
-const SUBTITLED_SUFFIX_RE = /\.subtitled\.[^.]+$/i;
+const SUBTITLED_SUFFIX_RE = /\.subtitled(?:\.[^.]+)+$/i;
+const MUSIC_SUFFIX_RE = /\.music\.[^.]+$/i;
 
-/** 是否為已燒好字幕的成品（檔名含 .subtitled）。 */
+/** 是否為已燒好字幕的成品（檔名含 .subtitled；也包含 .subtitled.music）。 */
 function isPreBurnedVideo(videoName) {
   return SUBTITLED_SUFFIX_RE.test(String(videoName || ''));
 }
 
-/** 可燒錄的影片：排除已含 .subtitled 後綴的成品，避免重複燒錄。 */
-function burnableVideos() {
-  return (state.artifacts?.videos || []).filter((item) => !SUBTITLED_SUFFIX_RE.test(item.name));
+/** 是否已含燒錄音樂（檔名含 .music；也包含 .subtitled.music）。 */
+function hasBurnedMusic(videoName) {
+  return MUSIC_SUFFIX_RE.test(String(videoName || ''));
 }
 
-/** final_xxx.mp4 -> final_xxx.subtitled.mp4 */
-function burnOutputName(videoName) {
+/** 燒錄副檔名標記的四種狀態文字。 */
+function burnTagLabel(videoName) {
+  const subtitle = isPreBurnedVideo(videoName);
+  const music = hasBurnedMusic(videoName);
+  if (subtitle && music) return '字幕＋音樂';
+  if (subtitle) return '已燒字幕';
+  if (music) return '已燒音樂';
+  return '原始';
+}
+
+/**
+ * 可燒錄的影片：已同時含字幕與音樂的成品排除（沒有東西可再燒）。
+ * 只燒了其中一種的影片仍可選，補燒另一種後會變成 .subtitled.music。
+ */
+function burnableVideos() {
+  return (state.artifacts?.videos || []).filter((item) => !(isPreBurnedVideo(item.name) && hasBurnedMusic(item.name)));
+}
+
+/**
+ * 組出燒錄輸出檔名：保留已有的另一種標記，固定 .subtitled 在前、.music 在後。
+ *   final_xxx.mp4 + subtitles        -> final_xxx.subtitled.mp4
+ *   final_xxx.mp4 + music            -> final_xxx.music.mp4
+ *   final_xxx.music.mp4 + subtitles  -> final_xxx.subtitled.music.mp4
+ *   final_xxx.subtitled.mp4 + music  -> final_xxx.subtitled.music.mp4
+ */
+function burnOutputName(videoName, { subtitles = false, music = false } = {}) {
   if (!videoName) return '';
-  const ext = /\.[^.]+$/.exec(videoName)?.[0] || '';
-  const base = ext ? videoName.slice(0, -ext.length) : videoName;
-  return `${base}.subtitled${ext || '.mp4'}`;
+  const ext = /\.[^.]+$/.exec(videoName)?.[0] || '.mp4';
+  let base = videoName.slice(0, -ext.length);
+  let hasSub = false;
+  let hasMusic = false;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    if (/\.subtitled$/i.test(base)) { hasSub = true; base = base.replace(/\.subtitled$/i, ''); changed = true; }
+    else if (/\.music$/i.test(base)) { hasMusic = true; base = base.replace(/\.music$/i, ''); changed = true; }
+  }
+  const wantSub = subtitles || hasSub;
+  const wantMusic = music || hasMusic;
+  return `${base}${wantSub ? '.subtitled' : ''}${wantMusic ? '.music' : ''}${ext}`;
 }
 
 function burnFormDefaults() {
   return {
     video: burnableVideos()[0]?.name || '',
     subtitle: (state.artifacts?.subtitles || [])[0]?.name || '',
+    timeline: (state.artifacts?.musicTimelines || [])[0]?.name || '',
   };
 }
 
@@ -1200,12 +1237,14 @@ function syncBurnFormFromDom() {
     ...current,
     video: panel.querySelector('[data-role="burn-video"]')?.value || current.video || '',
     subtitle: panel.querySelector('[data-role="burn-subtitle"]')?.value || current.subtitle || '',
+    timeline: panel.querySelector('[data-role="burn-timeline"]')?.value || current.timeline || '',
   };
 }
 
 function renderBurnPanel() {
   const videos = burnableVideos();
   const subtitles = state.artifacts?.subtitles || [];
+  const timelines = state.artifacts?.musicTimelines || [];
   const form = state.burnForm || burnFormDefaults();
   const selectedVideo = videos.some((item) => item.name === form.video)
     ? form.video
@@ -1213,39 +1252,61 @@ function renderBurnPanel() {
   const selectedSubtitle = subtitles.some((item) => item.name === form.subtitle)
     ? form.subtitle
     : (subtitles[0]?.name || '');
-  const outputName = burnOutputName(selectedVideo);
-  const canBurn = Boolean(selectedVideo && selectedSubtitle) && !state.burnBusy;
+  const selectedTimeline = timelines.some((item) => item.name === form.timeline)
+    ? form.timeline
+    : (timelines[0]?.name || '');
+  const videoHasSubtitle = isPreBurnedVideo(selectedVideo);
+  const videoHasMusic = hasBurnedMusic(selectedVideo);
+  const subtitleOutput = selectedVideo && !videoHasSubtitle ? burnOutputName(selectedVideo, { subtitles: true }) : '';
+  const musicOutput = selectedVideo && !videoHasMusic ? burnOutputName(selectedVideo, { music: true }) : '';
+  const busy = Boolean(state.burnBusy);
+  const canBurnSub = Boolean(selectedVideo && !videoHasSubtitle && selectedSubtitle) && !busy;
+  const canBurnMusic = Boolean(selectedVideo && !videoHasMusic && selectedTimeline) && !busy;
 
   const videoOptions = videos.length
-    ? videos.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedVideo ? 'selected' : ''}>${esc(item.name)}${item.updatedAt ? `（${esc(shortDate(item.updatedAt))}）` : ''}</option>`).join('')
+    ? videos.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedVideo ? 'selected' : ''}>${esc(item.name)}（${esc(burnTagLabel(item.name))}）${item.updatedAt ? ` · ${esc(shortDate(item.updatedAt))}` : ''}</option>`).join('')
     : '<option value="">（尚無可燒錄的影片）</option>';
   const subtitleOptions = subtitles.length
     ? subtitles.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedSubtitle ? 'selected' : ''}>${esc(item.name)}</option>`).join('')
     : '<option value="">（尚無字幕檔）</option>';
+  const timelineOptions = timelines.length
+    ? timelines.map((item) => `<option value="${esc(item.name)}" ${item.name === selectedTimeline ? 'selected' : ''}>${esc(item.name)}${item.updatedAt ? `（${esc(shortDate(item.updatedAt))}）` : ''}</option>`).join('')
+    : '<option value="">（尚無音樂時間段檔，請先合併影片）</option>';
 
   const result = state.burnResult
     ? (state.burnResult.ok
-      ? `<div class="upload-result ok">已燒錄：<a href="${esc(state.burnResult.url)}" target="_blank" rel="noopener">${esc(state.burnResult.fileName)}</a>${state.burnResult.size ? ` · ${esc(formatSize(state.burnResult.size))}` : ''}</div>`
+      ? `<div class="upload-result ok">已燒錄：<a href="${esc(state.burnResult.url)}" target="_blank" rel="noopener">${esc(state.burnResult.fileName)}</a>${state.burnResult.size ? ` · ${esc(formatSize(state.burnResult.size))}` : ''}${state.burnResult.tracks ? ` · ${esc(String(state.burnResult.tracks))} 段音樂` : ''}</div>`
       : `<div class="upload-result bad">${esc(state.burnResult.error)}</div>`)
     : '';
+
+  const hints = [];
+  if (subtitleOutput) hints.push(`字幕 → <code>${esc(subtitleOutput)}</code>`);
+  if (musicOutput) hints.push(`音樂 → <code>${esc(musicOutput)}</code>`);
+  const hintHtml = selectedVideo
+    ? `${hints.length ? `${hints.join('；')}。` : '此影片已同時含字幕與音樂。'}原檔不會被覆蓋。副檔名標記：<code>.subtitled</code>（字幕）、<code>.music</code>（音樂）、<code>.subtitled.music</code>（兩者）。`
+    : '尚無可燒錄的影片；已同時含字幕與音樂的成品會從這份清單排除。';
 
   return `
     <div class="upload-panel burn-panel">
       <div class="burn-fields">
-        <label class="edit-field"><span>影片（不含已燒錄成品）</span>
+        <label class="edit-field"><span>影片（原始或已燒錄其中一種）</span>
           <select data-role="burn-video" ${videos.length ? '' : 'disabled'}>${videoOptions}</select>
         </label>
-        <label class="edit-field"><span>字幕檔</span>
-          <select data-role="burn-subtitle" ${subtitles.length ? '' : 'disabled'}>${subtitleOptions}</select>
+        <label class="edit-field"><span>字幕檔${videoHasSubtitle ? '（影片已含字幕）' : ''}</span>
+          <select data-role="burn-subtitle" ${subtitles.length && !videoHasSubtitle ? '' : 'disabled'}>${subtitleOptions}</select>
+        </label>
+        <label class="edit-field"><span>音樂時間段${videoHasMusic ? '（影片已含音樂）' : ''}</span>
+          <select data-role="burn-timeline" ${timelines.length && !videoHasMusic ? '' : 'disabled'}>${timelineOptions}</select>
         </label>
       </div>
       <div class="upload-actions">
-        <button type="button" class="btn primary" data-action="burn-subtitles" ${canBurn ? '' : 'disabled'}>
-          ${state.burnBusy ? '燒錄中…（可能需要幾分鐘）' : '燒錄字幕'}
+        <button type="button" class="btn primary" data-action="burn-subtitles" ${canBurnSub ? '' : 'disabled'}>
+          ${state.burnBusy === 'subtitles' ? '燒錄字幕中…（可能需要幾分鐘）' : '燒錄字幕'}
         </button>
-        <span class="hint">${selectedVideo
-          ? `輸出 <code>${esc(outputName)}</code>，原檔不會被覆蓋；燒錄完成後可直接在下方上傳清單選用。`
-          : '尚無可燒錄的影片；檔名含 .subtitled 的成品會從這份清單排除。'}</span>
+        <button type="button" class="btn primary" data-action="burn-music" ${canBurnMusic ? '' : 'disabled'}>
+          ${state.burnBusy === 'music' ? '燒錄音樂中…' : '燒錄音樂'}
+        </button>
+        <span class="hint">${hintHtml}</span>
       </div>
       ${result}
     </div>
@@ -1253,7 +1314,7 @@ function renderBurnPanel() {
 }
 
 function renderUploadPanel() {
-  const artifacts = state.artifacts || { videos: [], subtitles: [] };
+  const artifacts = state.artifacts || { videos: [], subtitles: [], musicTimelines: [] };
   if (!googleUploadReady()) {
     return `<div class="empty-note">${state.google.authenticated
       ? 'Google 已登入但缺少 YouTube 字幕權限（youtube.force-ssl），請按左下角「重新登入 Google」後再試。'
@@ -1264,6 +1325,7 @@ function renderUploadPanel() {
   const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
     ? form.video
     : artifacts.videos[0]?.name;
+  const videoHasSubtitle = isPreBurnedVideo(selectedVideo);
 
   // 字幕與影片一致：未指定（或指定檔已不存在）時預設選最後生成的字幕；
   // 明確選了「不上傳字幕」（空字串）才維持不選。
@@ -1298,7 +1360,9 @@ function renderUploadPanel() {
       </label>`).join('')
     : '<div class="empty-note">尚無合併影片，請先按「合併最終影片」。</div>';
 
-  const subtitleRows = `
+  const subtitleRows = videoHasSubtitle
+    ? '<div class="empty-note">已選 .subtitled 影片：字幕已燒在畫面中，上傳時不會再附字幕檔。</div>'
+    : `
     <label class="artifact-row">
       <input type="radio" name="yt-subtitle" value="" ${selectedSubtitle === '' ? 'checked' : ''}>
       <span class="artifact-name">不上傳字幕</span>
@@ -1361,7 +1425,7 @@ function renderUploadPanel() {
 }
 
 function renderTikTokPanel() {
-  const artifacts = state.artifacts || { videos: [], subtitles: [] };
+  const artifacts = state.artifacts || { videos: [], subtitles: [], musicTimelines: [] };
   const form = state.tiktokForm || tiktokFormForProject(state.project);
   const ready = tiktokUploadReady(form.mode);
   const selectedVideo = artifacts.videos.some((item) => item.name === form.video)
@@ -2894,8 +2958,8 @@ function renderPublishTab() {
 
     <section class="section" id="burn-section">
       <div class="section-head">
-        <h3>字幕燒錄</h3>
-        <span class="hint">把 SRT 燒成硬字幕，輸出 <code>.subtitled</code> 影片；不需要登入平台</span>
+        <h3>字幕／音樂燒錄</h3>
+        <span class="hint">把 SRT 燒成硬字幕、把音樂時間段混進音軌；副檔名 <code>.subtitled</code>、<code>.music</code>，兩者都有為 <code>.subtitled.music</code>；不需要登入平台</span>
       </div>
       ${renderBurnPanel()}
     </section>
@@ -3002,7 +3066,7 @@ function resetProjectViewState() {
   state.raw = null;
   state.itemRaw = null;
   state.infoDraft = null;
-  state.artifacts = { videos: [], subtitles: [] };
+  state.artifacts = { videos: [], subtitles: [], musicTimelines: [] };
   state.uploadOpen = false;
   state.uploadResult = null;
   state.uploadForm = null;
@@ -3059,7 +3123,7 @@ async function loadProject(key) {
     if (token !== routeToken) return;
     if (!data.project) throw new Error(`找不到專案：${key}`);
     state.project = data.project;
-    state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [] };
+    state.artifacts = artifacts?.projectArtifacts || { videos: [], subtitles: [], musicTimelines: [] };
     state.uploadForm = youtubeFormForProject(state.project);
     state.tiktokForm = tiktokFormForProject(state.project);
     renderProject();
@@ -4271,12 +4335,16 @@ async function burnSubtitles() {
     showToast('請選擇要燒錄字幕的影片', 'error');
     return;
   }
+  if (isPreBurnedVideo(form.video)) {
+    showToast('此影片已含 .subtitled 後綴（已燒字幕），請選擇原始影片或僅含音樂的影片', 'error');
+    return;
+  }
   if (!form.subtitle) {
     showToast('請選擇字幕檔（.srt）', 'error');
     return;
   }
 
-  state.burnBusy = true;
+  state.burnBusy = 'subtitles';
   state.burnResult = null;
   renderProject();
 
@@ -4296,7 +4364,54 @@ async function burnSubtitles() {
     showToast(`已燒錄字幕：${payload.fileName}`, 'ok');
     // 重新抓成果物，新的 .subtitled 檔會出現在上傳清單最前面
     await refreshProject({ keepMerge: true });
-    state.burnForm = { video: form.video, subtitle: form.subtitle };
+    state.burnForm = { video: form.video, subtitle: form.subtitle, timeline: form.timeline };
+  } catch (error) {
+    state.burnResult = { ok: false, error: error.message || String(error) };
+    showToast(String(error.message || error).split('\n')[0], 'error');
+  } finally {
+    state.burnBusy = false;
+    renderProject();
+  }
+}
+
+async function burnMusic() {
+  if (!state.project || state.burnBusy) return;
+  syncBurnFormFromDom();
+  const form = state.burnForm || burnFormDefaults();
+  if (!form.video) {
+    showToast('請選擇要燒錄音樂的影片', 'error');
+    return;
+  }
+  if (hasBurnedMusic(form.video)) {
+    showToast('此影片已含 .music 後綴（已燒音樂），請選擇原始影片或僅含字幕的影片', 'error');
+    return;
+  }
+  if (!form.timeline) {
+    showToast('請選擇音樂時間段檔（.music.json）', 'error');
+    return;
+  }
+
+  state.burnBusy = 'music';
+  state.burnResult = null;
+  renderProject();
+
+  try {
+    const response = await fetch('/api/music/burn', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        projectKey: state.project.key,
+        videoFile: form.video,
+        timelineFile: form.timeline,
+      }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    state.burnResult = payload;
+    showToast(`已燒錄音樂：${payload.fileName}`, 'ok');
+    // 重新抓成果物，新的 .music 檔會出現在上傳清單最前面
+    await refreshProject({ keepMerge: true });
+    state.burnForm = { video: form.video, subtitle: form.subtitle, timeline: form.timeline };
   } catch (error) {
     state.burnResult = { ok: false, error: error.message || String(error) };
     showToast(String(error.message || error).split('\n')[0], 'error');
@@ -4314,7 +4429,9 @@ async function uploadToYoutube() {
   }
   const panel = document.querySelector('.youtube-panel');
   const videoFile = panel?.querySelector('[name="yt-video"]:checked')?.value;
-  const subtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
+  const pickedSubtitleFile = panel?.querySelector('[name="yt-subtitle"]:checked')?.value || null;
+  // 已含 .subtitled 的影片字幕已燒在畫面中，不再附字幕檔。
+  const subtitleFile = isPreBurnedVideo(videoFile) ? null : pickedSubtitleFile;
   // 標題／簡介不再由面板輸入，直接取專案資訊。
   const title = projectUploadTitle();
   const description = projectDescription();
@@ -4657,6 +4774,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'refresh-yt-playlists') fetchYoutubePlaylists();
   else if (action === 'create-yt-playlist') createYoutubePlaylist();
   else if (action === 'burn-subtitles') burnSubtitles();
+  else if (action === 'burn-music') burnMusic();
   else if (action === 'upload-youtube') uploadToYoutube();
   else if (action === 'upload-tiktok') uploadToTiktok();
   else if (action === 'raw-download') downloadRawJson();
@@ -4725,7 +4843,7 @@ projectView.addEventListener('change', (event) => {
   if (input.matches('[name="yt-video"], [name="yt-subtitle"], [data-role="yt-privacy"]')) {
     syncUploadFormFromDom();
   }
-  if (input.matches('[data-role="burn-video"], [data-role="burn-subtitle"]')) {
+  if (input.matches('[data-role="burn-video"], [data-role="burn-subtitle"], [data-role="burn-timeline"]')) {
     syncBurnFormFromDom();
     // 重繪讓輸出檔名預覽與按鈕狀態跟著更新。
     renderProject();

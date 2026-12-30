@@ -52,7 +52,8 @@ async function stageSelection(project, candidates) {
  *     --root <stage> --out <output/劇本檔名>/final_<timestamp>.mp4 \
  *     [--transition dip --transition-dur 0.25]
  *
- * 工具會同時產生 <out>.<lang>.srt（台詞字幕），這裡回傳最終檔名。
+ * 工具會同時產生 <out>.<lang>.srt（台詞字幕）與 <out>.music.json（音樂時間段，
+ * 只含實際參與合併的分鏡；被忽略的分鏡不會出現），這裡回傳最終檔名。
  * transition 由 resolveMergeTransition() 驗證過；none 時不加任何轉場參數，
  * 工具就會走原本的無損 concat。
  */
@@ -80,7 +81,8 @@ export async function mergeWithTool({ project, candidates, config, transition })
     }
 
     const subtitle = result.summary?.srt ? path.basename(result.summary.srt) : null;
-    return { fileName, filePath: outFile, subtitle, summary: result.summary };
+    const musicTimeline = result.summary?.music_timeline ? path.basename(result.summary.music_timeline) : null;
+    return { fileName, filePath: outFile, subtitle, musicTimeline, summary: result.summary };
   } finally {
     // 清暫存失敗（檔案被佔用、權限、防毒…）不該讓已經合併好的成品一起失敗，
     // 否則真正的錯誤會被這裡的例外蓋掉，使用者只看到一句無關的刪除失敗。

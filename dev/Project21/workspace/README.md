@@ -302,6 +302,21 @@ node workspace/tools/concat_videos_from_report.mjs --jobs .\test_story5\output\v
 合併後會再 probe 成品長度，摘要裡的 `duration_drift_sec` 是與計畫時間軸的差值，
 超過容許值會印警告。
 
+#### 音樂時間段（`.music.json`）
+
+同一條轉場時間軸也會拿來產生「燒錄音樂的時間段」檔案，預設寫在成片旁
+`<out>.music.json`（`--music-timeline <file>` 改路徑、`--no-music-timeline` 關閉）：
+
+- 只有**實際參與合併**的分鏡會產生 cue；在編輯器被「忽略」的分鏡不會進到
+  `render_jobs.json`（暫存目錄），所以它的音樂自然不在時間段裡。
+- 劇本分鏡的 `music_prompt` 非空（且不是 `No music` / `None` / `N/A` 佔位）才算有音樂；
+  `music_duration` 只是需求長度，記在 cue 裡供參考。
+- 每段 cue 記 `id` / `shot_id` / `folder` / `start_sec` / `end_sec` / `duration_sec` /
+  `prompt` / `music_duration`；`start_sec`、`end_sec` 跟字幕一樣已套用轉場
+  （`crossfade` 會讓下一段提前、每段結束在下一個剪點）。
+- `music_dir` 預設指向劇本旁的 `output/<劇本檔名>/music`（編輯器生成音樂的位置），
+  可用 `--music-dir <dir>` 覆蓋。摘要多了 `music_cues` 與 `music_timeline`。
+
 合併前會逐段 probe 實際影片長度，再用這串累計時間把 `story.json.shots[].dialog`
 寫成一個 shot 一個 cue 的 YouTube SRT（跳過的 shot 不佔時間軸）。預設寫在
 `<輸出檔名>.<lang>.srt`，`--lang` 改語言標籤（預設 `zh-Hant`）、`--srt <file>`
@@ -487,6 +502,29 @@ node workspace/tools/burn_music_from_json.mjs ^
   預設會循環補滿（`--no-loop` 關閉，改成播完留靜音）。
 - 輸出預設在影片旁 `<原檔名>_music.mp4`，可用 `--out` 指定；`--id` 可只燒錄指定段落，
   `--report mix.json` 寫出摘要，`--dry-run` 印出縮放後的段落表與 filter graph 而不渲染。
+
+### 15. 依音樂時間段燒錄音樂（`.music.json`）
+
+```bat
+node workspace/tools/burn_music_into_video.mjs ^
+     --video .\test_story13\output\ch1_1_v2\final_xxx.mp4 ^
+     --timeline .\test_story13\output\ch1_1_v2\final_xxx.music.json
+```
+
+讀第 1 節 `concat_videos_from_report.mjs` 產生的 `.music.json`，把每段 cue 的音樂混進影片：
+
+- 與第 14 節不同：這裡的 `start_sec` / `end_sec` 已經是最終成片的轉場時間軸，**不再縮放**，
+  只夾在影片實際長度內。被忽略的分鏡本來就沒有 cue，所以不會有它的音樂。
+- 音樂檔一樣挑 `<music>/<folder>/`（或 `<music>/<id>/`）內建立時間最新的音檔；
+  `<music>` 預設用時間段檔裡的 `music_dir`，`--music <dir>` 可覆蓋。
+- 淡入淡出（`--fade 1.2` / `--no-fade`）、音量（`--music-volume 0.35`）、
+  sidechain ducking（`--duck` / `--no-duck`）、短音樂循環（`--loop` / `--no-loop`）、
+  `--id <shotId...>` 只燒指定段落、`--report`、`--dry-run` 都與第 14 節相同。
+- 濾鏡圖會寫到輸出旁的暫存檔，用 `-/filter_complex`（舊版 ffmpeg 退回
+  `-filter_complex_script`）傳入，段數多也不會撞到 Windows 命令列長度上限。
+- 輸出預設 `<影片主檔名>.music.mp4`（`--out` 可改）；影像 `-c:v copy`、音訊 AAC 192k。
+  最後一行 stdout 是 JSON 摘要：`{ ok, output, bytes, tracks, skipped, ... }`，
+  失敗時為 `{ ok: false, error }` 並以 exit code 1 結束。
 
 ## 端到端流程
 
