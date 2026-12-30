@@ -27,6 +27,7 @@ import {
   autoSelectLatest as autoSelectLatestAssets,
   clearProjectLinks as clearProjectLinksMeta,
   clearShotVideoSelection,
+  normalizeGenerationSettings,
   readMetadata,
   removeProjectLink as removeProjectLinkMeta,
   resolveShotReferences,
@@ -127,12 +128,14 @@ function generationConfigFor(config, metadata) {
   const refModel = typeof generation.refModel === 'string' && generation.refModel.trim()
     ? generation.refModel.trim()
     : config.generation.refs.model;
+  // 引用類型白名單（character / env / audio…）；未設定時由 normalize 退回預設 character + audio。
+  const refTypes = normalizeGenerationSettings(generation).refTypes;
   return {
     ...config,
     generation: {
       ...config.generation,
       refs: { ...config.generation.refs, model: refModel },
-      video: { ...config.generation.video, width, height, turbo },
+      video: { ...config.generation.video, width, height, turbo, refTypes },
     },
     mock: { ...config.mock, videoWidth: width, videoHeight: height },
   };
@@ -701,16 +704,17 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateGenerationSettings: safe(async (_parent, { projectKey, width, height, turbo, refModel }) => {
+      updateGenerationSettings: safe(async (_parent, { projectKey, width, height, turbo, refModel, refTypes }) => {
         const project = await loadProject(config, projectKey);
-        const metadata = await writeGenerationSettings(project, { width, height, turbo, refModel });
+        const metadata = await writeGenerationSettings(project, { width, height, turbo, refModel, refTypes });
         const graphqlMetadata = await toGraphQLMetadata(config, project, metadata);
         const { generation } = graphqlMetadata;
         const model = generation.refModel || config.generation.refs.model;
         return {
           success: true,
           projectKey: project.key,
-          message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo，參考圖模型 ${model}`,
+          message: `已儲存生成設定：${generation.width}×${generation.height}，${generation.turbo ? '使用' : '不使用'} turbo，`
+            + `參考圖模型 ${model}，引用類型 ${generation.refTypes.join('、')}`,
           generation,
         };
       }),

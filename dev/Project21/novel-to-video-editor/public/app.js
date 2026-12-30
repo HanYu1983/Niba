@@ -18,6 +18,17 @@ const VIDEO_SIZE_OPTIONS = [
 const DEFAULT_VIDEO_SIZE = { width: 352, height: 608 };
 
 /**
+ * 分鏡影片生成可勾選的引用類型（對應 references[].type；與後端 REF_TYPE_OPTIONS 一致）。
+ * 目前只列 character / env / audio，其他類型之後再加；預設只勾 character 與 audio。
+ */
+const REF_TYPE_OPTIONS = [
+  { value: 'character', label: 'character', hint: '角色參考圖' },
+  { value: 'env', label: 'env', hint: '環境參考圖' },
+  { value: 'audio', label: 'audio', hint: '參考音訊' },
+];
+const DEFAULT_REF_TYPES = ['character', 'audio'];
+
+/**
  * 合併轉場的選擇存在 localStorage，換專案／重整都沿用。
  * 可選的效果清單由 GraphQL 的 mergeTransitions 提供（來源是 workspace/lib/transitions.mjs），
  * 前端不自己寫死名稱。
@@ -270,10 +281,10 @@ const M_UPDATE_PROJECT_INFO = `
 `;
 
 const M_UPDATE_GENERATION = `
-  mutation UpdateGenerationSettings($projectKey: ID!, $width: Int, $height: Int, $turbo: Boolean, $refModel: String) {
-    updateGenerationSettings(projectKey: $projectKey, width: $width, height: $height, turbo: $turbo, refModel: $refModel) {
+  mutation UpdateGenerationSettings($projectKey: ID!, $width: Int, $height: Int, $turbo: Boolean, $refModel: String, $refTypes: [String!]) {
+    updateGenerationSettings(projectKey: $projectKey, width: $width, height: $height, turbo: $turbo, refModel: $refModel, refTypes: $refTypes) {
       success projectKey message
-      generation { width height turbo refModel }
+      generation { width height turbo refModel refTypes }
     }
   }
 `;
@@ -343,7 +354,7 @@ const Q_PROJECT = `
           selectedVideos { targetId fileName url }
           ignoredVideos
           flaggedShots
-          generation { width height turbo refModel }
+          generation { width height turbo refModel refTypes }
           links { targetKey targetName targetExists }
           youtube { title description playlist privacy }
           tiktok { title privacy disableComment disableDuet disableStitch }
@@ -2500,14 +2511,6 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
           <button type="button" class="btn primary" data-action="generate-video" data-id="${esc(shot.id)}" ${busy ? 'disabled' : ''}>
             ${isBusy(`video:${shot.id}`) ? '生成中…' : '生成影片'}
           </button>
-          <label class="switch" title="勾選後，最終合併會跳過此分鏡（不會刪除檔案）">
-            <input type="checkbox" data-action="toggle-ignore" data-id="${esc(shot.id)}" ${ignored ? 'checked' : ''} ${busy ? 'disabled' : ''}>
-            忽略合併
-          </label>
-          <label class="switch flag-switch" title="標記此分鏡有瑕疵、需要重做（僅註記，不影響合併與生成）">
-            <input type="checkbox" data-action="toggle-flag" data-id="${esc(shot.id)}" ${flagged ? 'checked' : ''} ${busy ? 'disabled' : ''}>
-            標記瑕疵
-          </label>
         </div>`;
 
   const musicBody = editingMusic
@@ -2543,6 +2546,14 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
             <button type="button" class="btn ghost mini move-btn" data-action="move-shot" data-dir="down" data-id="${esc(shot.id)}"
               title="將這個分鏡往後移一格（改寫劇本 shots 順序）" aria-label="分鏡後移"
               ${busy || index >= total - 1 ? 'disabled' : ''}>↓</button>
+            <label class="switch" title="勾選後，最終合併會跳過此分鏡（不會刪除檔案）">
+              <input type="checkbox" data-action="toggle-ignore" data-id="${esc(shot.id)}" ${ignored ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+              忽略合併
+            </label>
+            <label class="switch flag-switch" title="標記此分鏡有瑕疵、需要重做（僅註記，不影響合併與生成）">
+              <input type="checkbox" data-action="toggle-flag" data-id="${esc(shot.id)}" ${flagged ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+              標記瑕疵
+            </label>
             <button type="button" class="btn ghost mini" data-action="open-item-raw" data-kind="shot" data-id="${esc(shot.id)}"
               title="編輯這個分鏡（影片＋音樂）的整份原始 JSON">RAW</button>
           </div>
@@ -2780,16 +2791,33 @@ function generationSizeValue(generation = {}) {
   return `${width}x${height}`;
 }
 
-/** 分鏡 tab 上方的生成設定：尺寸與 turbo；變更就寫回專案 metadata。 */
+/** 專案目前勾選的引用類型；未設定時退回預設（character + audio）。 */
+function generationRefTypes(generation = {}) {
+  const stored = Array.isArray(generation.refTypes)
+    ? generation.refTypes.map((value) => String(value).toLowerCase()).filter(Boolean)
+    : [];
+  return stored.length ? stored : [...DEFAULT_REF_TYPES];
+}
+
+/** 分鏡 tab 上方的生成設定：尺寸、turbo 與引用類型；變更就寫回專案 metadata。 */
 function renderGenerationSettings(metadata) {
   const generation = metadata.generation || {};
   const currentSize = generationSizeValue(generation);
   const turbo = generation.turbo !== false;
+  const enabledTypes = generationRefTypes(generation);
   const busy = isBusy('generation');
   const options = VIDEO_SIZE_OPTIONS.map((item) => {
     const value = `${item.width}x${item.height}`;
     const selected = value === currentSize ? ' selected' : '';
     return `<option value="${value}"${selected}>${item.width}×${item.height}（${item.orientation}）</option>`;
+  }).join('');
+  const typeChecks = REF_TYPE_OPTIONS.map((item) => {
+    const checked = enabledTypes.includes(item.value) ? ' checked' : '';
+    return `
+      <label class="gen-check" title="${esc(item.hint)}（只影響 r2v 生成時送出的參考）">
+        <input type="checkbox" data-role="gen-ref-type" value="${esc(item.value)}"${checked} ${busy ? 'disabled' : ''}>
+        <span>${esc(item.label)}</span>
+      </label>`;
   }).join('');
   return `
     <div class="generation-bar">
@@ -2801,6 +2829,10 @@ function renderGenerationSettings(metadata) {
         <input type="checkbox" data-role="gen-turbo" ${turbo ? 'checked' : ''} ${busy ? 'disabled' : ''}>
         <span>使用 turbo</span>
       </label>
+      <div class="gen-field gen-ref-types" title="只把勾選類型的參考（ref_ids）送進影片生成；未勾選的參考會被略過">
+        <span>引用類型</span>
+        <div class="gen-ref-type-list">${typeChecks}</div>
+      </div>
       <span class="hint">只影響之後生成的分鏡；已生成的影片不受影響${busy ? '（儲存中…）' : ''}</span>
     </div>
   `;
@@ -3374,6 +3406,14 @@ async function saveGenerationSettings() {
   const [width, height] = sizeValue.split('x').map((value) => Number(value));
   const turboInput = bar?.querySelector('[data-role="gen-turbo"]');
   if (!Number.isFinite(width) || !Number.isFinite(height) || !turboInput) return;
+  const refTypes = [...(bar?.querySelectorAll('[data-role="gen-ref-type"]') || [])]
+    .filter((input) => input.checked)
+    .map((input) => input.value);
+  if (!refTypes.length) {
+    showToast('至少要勾選一種引用類型（character / env / audio）', 'error');
+    renderProject();
+    return;
+  }
 
   state.busy.add('generation');
   renderProject();
@@ -3383,6 +3423,7 @@ async function saveGenerationSettings() {
       width,
       height,
       turbo: Boolean(turboInput.checked),
+      refTypes,
     });
     showToast(data.updateGenerationSettings.message || '已儲存生成設定', 'ok');
     await refreshProject({ keepMerge: true });
@@ -4902,7 +4943,7 @@ projectView.addEventListener('change', (event) => {
     copyRefToProject(input.dataset.id, input.value, input);
     return;
   }
-  if (input.matches('[data-role="gen-size"], [data-role="gen-turbo"]')) {
+  if (input.matches('[data-role="gen-size"], [data-role="gen-turbo"], [data-role="gen-ref-type"]')) {
     saveGenerationSettings();
     return;
   }

@@ -822,16 +822,20 @@ body {
 .card-title .btn.mini { margin-left: auto; }
 .section-head .btn.mini { flex-shrink: 0; }
 
-/* 卡片標題右側按鈕組（RAW / 編輯）：由外層容器負責靠右，按鈕本身不再各自 margin-left:auto。 */
+/* 卡片標題右側按鈕組（順序 ↑／↓、忽略合併／標記瑕疵、RAW）：由外層容器負責靠右，按鈕本身不再各自 margin-left:auto。 */
 .card-title-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
   margin-left: auto;
 }
 .card-title .card-title-actions .btn.mini { margin-left: 0; }
 /* 分鏡順序的 ↑／↓ 按鈕：比 RAW／編輯更窄，維持同高。 */
 .card-title-actions .move-btn { min-width: 24px; padding: 2px 5px; line-height: 1; }
+/* 標題列的開關（忽略合併／標記瑕疵）與 JSON 按鈕並排，略收窄間距。 */
+.card-title-actions .switch { gap: 5px; }
 
 .card-title h3 {
   margin: 0;
@@ -1732,6 +1736,44 @@ body {
 .gen-switch input:checked::after { transform: translateX(14px); background: #fff; }
 .gen-switch input:focus-visible { outline: 2px solid rgba(109, 140, 255, 0.45); outline-offset: 2px; }
 .gen-switch input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* 引用類型勾選群組（character / env / audio）：外觀像膠囊標籤，底層是 checkbox。 */
+.gen-ref-types { gap: 10px; }
+.gen-ref-type-list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gen-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(9, 12, 20, 0.85);
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gen-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #6d8cff;
+  cursor: pointer;
+}
+.gen-check:has(input:checked) {
+  border-color: rgba(109, 140, 255, 0.65);
+  background: rgba(109, 140, 255, 0.12);
+}
+.gen-check input:focus-visible { outline: 2px solid rgba(109, 140, 255, 0.45); outline-offset: 2px; }
+.gen-check:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+.gen-check input:disabled { cursor: not-allowed; }
 
 .link-bar {
   display: flex;

@@ -62,6 +62,30 @@ function normalizeRefModel(value) {
 /** 音樂混音預設（全域 master 音量、人聲 ducking、淡入淡出秒數）。 */
 export const DEFAULT_MUSIC_META = { volume: 0.35, duck: true, fade: 1.2 };
 
+/** 分鏡影片生成（r2v）可勾選的引用類型（對應 references[].type，小寫；之後可再擴充）。 */
+export const REF_TYPE_OPTIONS = ['character', 'env', 'audio'];
+/** 預設只引用角色與音訊，環境（env）等其他類型要先勾選才會送進生成。 */
+export const DEFAULT_REF_TYPES = ['character', 'audio'];
+
+/** 把 raw 轉成去重、小寫、非空的類型清單；非陣列或沒有有效值時回空陣列。 */
+function normalizeRefTypeList(raw) {
+  if (!Array.isArray(raw)) return [];
+  const types = [];
+  for (const value of raw) {
+    if (typeof value !== 'string') continue;
+    const type = value.trim().toLowerCase();
+    if (!type || types.includes(type)) continue;
+    types.push(type);
+  }
+  return types;
+}
+
+/** metadata 內的 refTypes：缺少或空陣列時退回預設（character + audio）。 */
+function normalizeRefTypes(raw) {
+  const types = normalizeRefTypeList(raw);
+  return types.length ? types : [...DEFAULT_REF_TYPES];
+}
+
 function normalizeMusicMeta(raw) {
   const settings = isPlainObject(raw) ? raw : {};
   const volume = Number(settings.volume);
@@ -73,7 +97,7 @@ function normalizeMusicMeta(raw) {
   };
 }
 
-function normalizeGenerationSettings(raw) {
+export function normalizeGenerationSettings(raw) {
   const settings = isPlainObject(raw) ? raw : {};
   const size = normalizeVideoSize(settings.width, settings.height);
   return {
@@ -83,6 +107,8 @@ function normalizeGenerationSettings(raw) {
     turbo: typeof settings.turbo === 'boolean' ? settings.turbo : true,
     // 參考圖生成模型；空字串代表沿用 config.generation.refs.model。
     refModel: normalizeRefModel(settings.refModel),
+    // 影片生成允許引用的參考類型（白名單，對應 --ref-types）。
+    refTypes: normalizeRefTypes(settings.refTypes),
   };
 }
 
@@ -137,6 +163,8 @@ export function emptyMetadata(projectKey) {
       turbo: true,
       // 參考圖模型；空字串 = 沿用 config.generation.refs.model。
       refModel: '',
+      // 影片生成（r2v）引用的參考類型白名單；預設只勾 character + audio。
+      refTypes: [...DEFAULT_REF_TYPES],
     },
     youtube: {
       title: '',
@@ -365,11 +393,12 @@ export async function updateProjectInfo(project, { name, description }) {
 }
 
 /**
- * 更新專案的分鏡生成設定（尺寸／turbo）與參考圖模型。
+ * 更新專案的分鏡生成設定（尺寸／turbo／引用類型）與參考圖模型。
  * 只傳其中一項時，其他項維持目前值；尺寸必須是支援的組合。
  * refModel 傳空字串代表回到 config 預設模型。
+ * refTypes 必須是至少含一種類型的字串陣列（例如 ["character", "audio"]）。
  */
-export async function updateGenerationSettings(project, { width, height, turbo, refModel }) {
+export async function updateGenerationSettings(project, { width, height, turbo, refModel, refTypes }) {
   const metadata = await readMetadata(project);
   const current = normalizeGenerationSettings(metadata.generation);
 
@@ -395,11 +424,27 @@ export async function updateGenerationSettings(project, { width, height, turbo, 
     nextRefModel = trimmed;
   }
 
+  let nextRefTypes = current.refTypes;
+  if (refTypes !== undefined) {
+    if (!Array.isArray(refTypes)) {
+      throw new Error('引用類型必須是字串陣列');
+    }
+    if (refTypes.some((value) => typeof value !== 'string' || !value.trim())) {
+      throw new Error('引用類型的每一項都必須是非空字串');
+    }
+    const normalized = normalizeRefTypeList(refTypes);
+    if (!normalized.length) {
+      throw new Error(`至少要勾選一種引用類型（${REF_TYPE_OPTIONS.join(' / ')}）`);
+    }
+    nextRefTypes = normalized;
+  }
+
   metadata.generation = {
     width: size.width,
     height: size.height,
     turbo: typeof turbo === 'boolean' ? turbo : current.turbo,
     refModel: nextRefModel,
+    refTypes: nextRefTypes,
   };
   metadata.updatedAt = new Date().toISOString();
   return writeMetadata(project, metadata);
@@ -573,8 +618,12 @@ export async function autoSelectLatest(project, metadata) {
  */
 export async function resolveShotReferences(project, shot, metadata) {
   const resolved = [];
+  // 只解析 metadata.generation.refTypes 勾選的類型（與工具 --ref-types 同一套白名單）；
+  // 未勾選的參考直接略過，不 stage、也不列入「缺少參考」檢查。
+  const allowedTypes = new Set(normalizeGenerationSettings(metadata?.generation).refTypes);
   for (const refId of shot.ref_ids) {
     const reference = project.data.references.find((item) => item.id === refId);
+    if (reference && !allowedTypes.has(String(reference.type ?? '').toLowerCase())) continue;
     const kind = isAudioReference(reference) ? 'audio' : 'image';
     let fileName = metadata.selectedRefs[refId];
     let fromDisk = false;
@@ -675,6 +724,7 @@ export async function toGraphQLMetadata(config, project, metadata) {
       height: generation.height,
       turbo: generation.turbo,
       refModel: generation.refModel,
+      refTypes: [...generation.refTypes],
     },
     links: await toGraphQLProjectLinks(config, metadata.links),
     youtube: {

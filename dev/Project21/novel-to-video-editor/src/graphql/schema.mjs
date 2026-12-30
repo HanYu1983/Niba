@@ -69,6 +69,8 @@ export const typeDefs = /* GraphQL */ `
     turbo: Boolean!
     "參考圖生成模型（UNET 檔名）；空字串代表沿 config 預設。"
     refModel: String!
+    "影片生成（r2v）允許引用的參考類型白名單（對應 references[].type，小寫）；預設 character 與 audio。"
+    refTypes: [String!]!
   }
 
   "ComfyUI 可用的參考圖模型清單（唯讀查詢，不會送出工作）。"
@@ -783,8 +785,10 @@ export const typeDefs = /* GraphQL */ `
     width / height 必須是支援的尺寸組合（608×352、736×416、864×480、960×544 及其直式）；
     只傳 turbo 或 refModel 時尺寸維持原值。未設定過的專案預設 352×608、使用 turbo。
     refModel 省略時維持原值；傳空字串代表回到 config 預設模型。
+    refTypes 是影片生成（r2v）引用的參考類型白名單（例如 ["character", "audio"]），
+    省略時維持原值，預設為 character + audio；至少要勾選一種類型。
     """
-    updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean, refModel: String): GenerationSettingsResult!
+    updateGenerationSettings(projectKey: ID!, width: Int, height: Int, turbo: Boolean, refModel: String, refTypes: [String!]): GenerationSettingsResult!
 
     """
     在 config.newProjectDir（預設 default_story）建立一份空的劇本 JSON。

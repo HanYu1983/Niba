@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { listAssetFiles } from '../assetService.mjs';
+import { DEFAULT_REF_TYPES } from '../metadataService.mjs';
 import { ensureDir, pathExists } from '../lib/fsUtils.mjs';
 import { describeToolCall, runToolScript } from '../lib/tools.mjs';
 
@@ -43,6 +44,9 @@ export async function seedFor(project, shot, config) {
 
 export function buildSubmitArgs(project, shot, config, { stageDir, seed } = {}) {
   const cfg = config.generation.video;
+  // 引用類型白名單（對應工具 --ref-types）：只把勾選類型的參考送進 r2v；
+  // 未設定時退回預設（character + audio）。
+  const refTypes = Array.isArray(cfg.refTypes) && cfg.refTypes.length ? cfg.refTypes : DEFAULT_REF_TYPES;
   const args = [
     '--json', project.filePath,
     '--output', project.videoDir,
@@ -51,6 +55,7 @@ export function buildSubmitArgs(project, shot, config, { stageDir, seed } = {}) 
     '--height', String(cfg.height),
     '--id', shot.id,
   ];
+  if (refTypes.length) args.push('--ref-types', refTypes.join(','));
   if (stageDir) args.push('--refs', stageDir);
   if (seed !== null && seed !== undefined) args.push('--seed', String(seed));
   args.push(cfg.turbo ? '--turbo' : '--no-turbo');

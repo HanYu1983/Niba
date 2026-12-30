@@ -154,7 +154,7 @@ async function main() {
         data {
           references { id type prompt }
           shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume }
-          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel } links { targetKey targetName targetExists } music { volume duck fade } }
+          metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel refTypes } links { targetKey targetName targetExists } music { volume duck fade } }
         }
         assets {
           refs { refId files urls selectedFile selectedUrl }
@@ -307,15 +307,19 @@ async function main() {
     assert(listSummary.displayName === 'demo/story.json', '清空名稱後列表應回退顯示 key');
     checks.push('專案名稱／簡介寫入 metadata 與列表顯示');
 
-    // 2c. 分鏡生成設定：預設 352×608 + turbo，變更寫入 metadata，尺寸需在白名單內
+    // 2c. 分鏡生成設定：預設 352×608 + turbo + 引用類型 character/audio，變更寫入 metadata，尺寸需在白名單內
     assert(detail.data.metadata.generation.width === 352 && detail.data.metadata.generation.height === 608,
       `預設生成尺寸應為 352×608，實際 ${JSON.stringify(detail.data.metadata.generation)}`);
     assert(detail.data.metadata.generation.turbo === true, '新專案預設應使用 turbo');
     assert(detail.data.metadata.generation.refModel === '', '新專案預設參考圖模型應為空字串（沿用 config）');
+    assert(
+      JSON.stringify(detail.data.metadata.generation.refTypes) === JSON.stringify(['character', 'audio']),
+      `新專案預設引用類型應只勾 character 與 audio，實際 ${JSON.stringify(detail.data.metadata.generation.refTypes)}`,
+    );
 
-    const M_GENERATION = `mutation($k: ID!, $w: Int, $h: Int, $t: Boolean, $m: String) {
-      updateGenerationSettings(projectKey: $k, width: $w, height: $h, turbo: $t, refModel: $m) {
-        success projectKey message generation { width height turbo refModel }
+    const M_GENERATION = `mutation($k: ID!, $w: Int, $h: Int, $t: Boolean, $m: String, $rt: [String!]) {
+      updateGenerationSettings(projectKey: $k, width: $w, height: $h, turbo: $t, refModel: $m, refTypes: $rt) {
+        success projectKey message generation { width height turbo refModel refTypes }
       }
     }`;
     const genSaved = (await queryOk(M_GENERATION, {
@@ -358,7 +362,44 @@ async function main() {
     assert(sizeOnly.generation.refModel === 'zit_v12.safetensors', '只改尺寸時參考圖模型應保留');
     const badModel = await mutationError(M_GENERATION, { k: 'demo/story.json', m: '../evil.safetensors' });
     assert(badModel.includes('參考圖模型'), `含路徑字元的模型名稱應被拒絕，實際：${badModel}`);
+
+    // 2d-2. 引用類型（ref-types）：勾選清單存 metadata.generation.refTypes，省略時維持原值、空陣列被拒絕
+    const typesSaved = (await queryOk(M_GENERATION, {
+      k: 'demo/story.json', rt: ['character', 'env', 'audio'],
+    })).updateGenerationSettings;
+    assert(
+      JSON.stringify(typesSaved.generation.refTypes) === JSON.stringify(['character', 'env', 'audio']),
+      `引用類型應寫入 generation.refTypes，實際 ${JSON.stringify(typesSaved.generation.refTypes)}`,
+    );
+    assert(
+      typesSaved.generation.width === 736 && typesSaved.generation.height === 416
+      && typesSaved.generation.refModel === 'zit_v12.safetensors',
+      '只改引用類型時尺寸與參考圖模型應保留',
+    );
+    const typesRaw = JSON.parse(await fs.readFile(path.join(demoDir, 'story.metadata.json'), 'utf8'));
+    assert(
+      JSON.stringify(typesRaw.generation?.refTypes) === JSON.stringify(['character', 'env', 'audio']),
+      `引用類型應落在專案 metadata，實際 ${JSON.stringify(typesRaw.generation)}`,
+    );
+    const typesKeep = (await queryOk(M_GENERATION, { k: 'demo/story.json', t: true })).updateGenerationSettings;
+    assert(
+      JSON.stringify(typesKeep.generation.refTypes) === JSON.stringify(['character', 'env', 'audio']),
+      `只更新 turbo 時引用類型應保留，實際 ${JSON.stringify(typesKeep.generation.refTypes)}`,
+    );
+    const typesCase = (await queryOk(M_GENERATION, {
+      k: 'demo/story.json', rt: ['Character', 'AUDIO', 'character'],
+    })).updateGenerationSettings;
+    assert(
+      JSON.stringify(typesCase.generation.refTypes) === JSON.stringify(['character', 'audio']),
+      `引用類型應去重並轉小寫，實際 ${JSON.stringify(typesCase.generation.refTypes)}`,
+    );
+    const blankType = await mutationError(M_GENERATION, { k: 'demo/story.json', rt: ['character', '  '] });
+    assert(blankType.includes('非空字串'), `空白引用類型應被拒絕，實際：${blankType}`);
+    const emptyTypes = await mutationError(M_GENERATION, { k: 'demo/story.json', rt: [] });
+    assert(emptyTypes.includes('至少要勾選一種引用類型'), `空引用類型應被拒絕，實際：${emptyTypes}`);
+    await queryOk(M_GENERATION, { k: 'demo/story.json', rt: ['character', 'audio'] });
     checks.push('分鏡生成設定（尺寸／turbo）與參考圖模型寫入 metadata');
+    checks.push('引用類型白名單（generation.refTypes）');
 
     // 3. 生成參考圖 A（autoSelect 預設 true）
     let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
@@ -1661,6 +1702,16 @@ async function main() {
     assert(titleArea.includes('data-action="open-item-raw"') && !titleArea.includes('data-action="edit"'),
       'RAW 按鈕應留在卡片標題列編輯整份分鏡 JSON，編輯按鈕應移出標題列');
     assert(
+      titleArea.includes('data-action="toggle-ignore"') && titleArea.includes('data-action="toggle-flag"')
+      && titleArea.indexOf('data-action="toggle-flag"') < titleArea.indexOf('data-action="open-item-raw"'),
+      '忽略合併與標記瑕疵開關應移到標題列 RAW 按鈕旁（屬於 shot JSON 元素的功能）',
+    );
+    const afterTitleArea = shotCardSrc[0].split('shot-video-block')[1] || '';
+    assert(
+      !afterTitleArea.includes('data-action="toggle-ignore"') && !afterTitleArea.includes('data-action="toggle-flag"'),
+      '忽略合併與標記瑕疵開關不應留在影片區塊的 card-actions',
+    );
+    assert(
       /shot-video-block[\s\S]*?data-action="edit" data-kind="shot"/.test(shotCardSrc[0])
       && /shot-music-block[\s\S]*?data-action="edit" data-kind="shot-music"/.test(shotCardSrc[0]),
       '影片與音樂區塊應各自有自己的編輯按鈕',
@@ -1787,6 +1838,21 @@ async function main() {
       && appJsText.includes('data-role="gen-size"')
       && appJsText.includes('data-role="gen-turbo"'),
       '分鏡 tab 應有生成尺寸下拉與 turbo 開關',
+    );
+    assert(
+      appJsText.includes('data-role="gen-ref-type"')
+      && appJsText.includes('REF_TYPE_OPTIONS')
+      && appJsText.includes("value: 'character'")
+      && appJsText.includes("value: 'env'")
+      && appJsText.includes("value: 'audio'")
+      && appJsText.includes("DEFAULT_REF_TYPES = ['character', 'audio']"),
+      '分鏡 tab 應有引用類型勾選（character / env / audio，預設 character + audio）',
+    );
+    assert(appJsText.includes('refTypes: $refTypes') && appJsText.includes('generation { width height turbo refModel refTypes }'),
+      '生成設定 mutation 與查詢應帶 refTypes');
+    assert(
+      /\.gen-ref-types[\s\S]*?\.gen-check\b/.test(cssText),
+      '引用類型勾選群組應有樣式',
     );
     checks.push('專案名稱／排序與上傳標題自動代入');
 
@@ -2813,6 +2879,21 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       assert(submitArgs.every((args) => args.includes('--id') && args.includes('--seed')),
         '投稿指令應帶 --id / --seed');
       assert(submitArgs.some((args) => args.includes('--refs')), '有參考圖的分鏡應帶 --refs 暫存目錄');
+      assert(
+        submitArgs.every((args) => {
+          const at = args.indexOf('--ref-types');
+          return at >= 0 && args[at + 1] === 'character,audio';
+        }),
+        `投稿指令應帶預設 --ref-types character,audio，實際：${JSON.stringify(submitArgs.map((args) => args[args.indexOf('--ref-types') + 1]))}`,
+      );
+      // 預設只勾 character + audio：未勾選的類型（STORY 的 ref_room 未設 type → character_with_env）不 stage。
+      const defaultStageEntries = JSON.parse(await fs.readFile(stageFilesLog, 'utf8'));
+      const shot02Stage = defaultStageEntries.find((entry) => entry.id === 'shot_02');
+      assert(
+        shot02Stage && shot02Stage.files.includes('ref_hero/plate.png')
+        && !shot02Stage.files.some((file) => file.startsWith('ref_room/')),
+        `未勾選類型的參考不應被 stage，實際：${JSON.stringify(shot02Stage)}`,
+      );
       const downloadArgs = JSON.parse(await fs.readFile(downloadArgsLog, 'utf8'));
       assert(downloadArgs.includes('--no-wait'), '背景下載應使用 --no-wait');
       const idFlagCount = downloadArgs.filter((value) => value === '--id').length;
@@ -2842,6 +2923,35 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
         `audio 與圖片參考都應被 stage 到 --refs 目錄，實際：${JSON.stringify(audioStage)}`);
       checks.push('分鏡套用 audio 參考（stage 音訊檔）');
 
+      // 24a-2. 引用類型白名單：只 stage 勾選類型，工具也收到對應的 --ref-types
+      await asyncGql(`mutation($k: ID!) {
+        updateGenerationSettings(projectKey: $k, refTypes: ["character"]) { success }
+      }`, { k: 'audio-live/story.json' });
+      const audioOnlyCharacter = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) {
+          success submitted failed items { shotId promptId status error }
+        }
+      }`, { k: 'audio-live/story.json' })).submitVideoBatch;
+      assert(
+        audioOnlyCharacter.success && audioOnlyCharacter.submitted === 1 && audioOnlyCharacter.failed === 0,
+        `只勾 character 時 audio 參考應被略過，實際：${JSON.stringify(audioOnlyCharacter)}`,
+      );
+      const stageAfterFilter = JSON.parse(await fs.readFile(stageFilesLog, 'utf8'))
+        .filter((entry) => entry.id === 'shot_audio')
+        .at(-1);
+      assert(
+        stageAfterFilter && stageAfterFilter.files.includes('ref_scene/plate.png')
+        && !stageAfterFilter.files.includes('ref_voice/voice.wav'),
+        `只勾 character 時不應 stage audio 參考，實際：${JSON.stringify(stageAfterFilter)}`,
+      );
+      const filteredArgs = JSON.parse(await fs.readFile(submitArgsLog, 'utf8')).at(-1);
+      const filteredAt = filteredArgs.indexOf('--ref-types');
+      assert(
+        filteredAt >= 0 && filteredArgs[filteredAt + 1] === 'character',
+        `投稿指令 --ref-types 應跟著設定變成 character，實際：${JSON.stringify(filteredArgs)}`,
+      );
+      checks.push('引用類型白名單過濾參考（--ref-types）');
+
       // 缺少 audio 參考檔時要明確指出是音訊
       const missingAudioDir = path.join(tempRoot, 'audio-missing');
       await fs.mkdir(missingAudioDir, { recursive: true });
@@ -2859,6 +2969,20 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       assert(missingSubmitted.items[0].error.includes('ref_voice') && missingSubmitted.items[0].error.includes('音訊'),
         `缺 audio 參考檔的錯誤應標示音訊，實際：${missingSubmitted.items[0].error}`);
       checks.push('缺少 audio 參考檔的錯誤訊息');
+
+      // 未勾選 audio 類型時，缺 audio 參考檔不應再擋下投稿
+      await asyncGql(`mutation($k: ID!) {
+        updateGenerationSettings(projectKey: $k, refTypes: ["character"]) { success }
+      }`, { k: 'audio-missing/story.json' });
+      const missingFiltered = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) {
+          success submitted failed items { shotId status error }
+        }
+      }`, { k: 'audio-missing/story.json' })).submitVideoBatch;
+      assert(
+        missingFiltered.success && missingFiltered.submitted === 1 && missingFiltered.failed === 0,
+        `未勾 audio 時缺 audio 參考檔不應擋下投稿，實際：${JSON.stringify(missingFiltered)}`,
+      );
 
       // 24b. 檔案被刪掉時，強制下載應重抓回來
       await fs.rm(path.join(asyncDir, 'output', 'story', 'video', 'shot_01', 'clip.mp4'), { force: true });

@@ -1,17 +1,23 @@
 {
   "projectKey": "test_story13/ch1_1_v2.json",
-  "name": "",
+  "name": "負罪者第一章第一節",
   "description": "",
-  "updatedAt": "2026-12-30T09:47:33.623Z",
+  "updatedAt": "2026-12-30T13:59:56.246Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [],
+  "flaggedShots": [
+    "shot_07"
+  ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
-    "refModel": ""
+    "width": 416,
+    "height": 736,
+    "turbo": false,
+    "refModel": "",
+    "refTypes": [
+      "character",
+      "audio"
+    ]
   },
   "links": [],
   "youtube": {
