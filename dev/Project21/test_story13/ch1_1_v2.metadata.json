@@ -1,14 +1,17 @@
 {
   "projectKey": "test_story13/ch1_1_v2.json",
-  "name": "負罪者第一章第一節",
+  "name": "負罪者 第一章：最後一課 一",
   "description": "",
-  "updatedAt": "2026-12-30T13:59:56.246Z",
-  "selectedRefs": {},
-  "selectedVideos": {},
+  "updatedAt": "2026-12-31T06:27:16.047Z",
+  "selectedRefs": {
+    "char_student_shen": "plate_00333_.png",
+    "char_professor": "plate_00332_.png"
+  },
+  "selectedVideos": {
+    "shot_08": "_shot_08_00032_.mp4"
+  },
   "ignoredVideos": [],
-  "flaggedShots": [
-    "shot_07"
-  ],
+  "flaggedShots": [],
   "generation": {
     "width": 416,
     "height": 736,
@@ -21,13 +24,13 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "負罪者 第一章：最後一課 一",
     "description": "",
-    "playlist": "",
+    "playlist": "負罪者",
     "privacy": "public"
   },
   "tiktok": {
-    "title": "",
+    "title": "負罪者 第一章：最後一課 一",
     "privacy": "SELF_ONLY",
     "disableComment": false,
     "disableDuet": false,
