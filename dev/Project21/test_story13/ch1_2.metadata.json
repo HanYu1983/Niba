@@ -1,16 +1,16 @@
 {
   "projectKey": "test_story13/ch1_2.json",
-  "name": "",
+  "name": "負罪者 第一章：最後一課 二",
   "description": "",
-  "updatedAt": "2026-12-31T07:21:13.214Z",
+  "updatedAt": "2026-12-31T11:24:41.506Z",
   "selectedRefs": {},
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": "",
     "refTypes": [
       "character",
@@ -20,9 +20,9 @@
   },
   "links": [],
   "youtube": {
-    "title": "",
+    "title": "負罪者 第一章：最後一課 二",
     "description": "",
-    "playlist": "",
+    "playlist": "負罪者",
     "privacy": "public"
   },
   "tiktok": {
@@ -33,8 +33,8 @@
     "disableStitch": false
   },
   "music": {
-    "volume": 0.35,
-    "duck": true,
+    "volume": 0.6,
+    "duck": false,
     "fade": 1.2
   }
 }

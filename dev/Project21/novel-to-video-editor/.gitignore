@@ -21,3 +21,5 @@ tiktok_client_secret.json
 # TikTok OAuth token	
 tiktok-token.json
 tiktok-token.json.corrupt-*.bak
+
+meta_client_secret.json

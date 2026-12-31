@@ -1,0 +1,11 @@
+{
+  "createdAt": "2026-12-31T11:12:46.784Z",
+  "state": "fa105ac966bd02748fc009013f64ac8e62c2fe131414df48",
+  "redirectUri": "https://abcd.com/",
+  "configId": null,
+  "scopes": [
+    "public_profile",
+    "user_posts"
+  ],
+  "loginUrl": "https://www.facebook.com/v27.0/dialog/oauth?client_id=1654449562560638&redirect_uri=https%3A%2F%2Fabcd.com%2F&response_type=code&scope=public_profile%2Cuser_posts&state=fa105ac966bd02748fc009013f64ac8e62c2fe131414df48"
+}

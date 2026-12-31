@@ -1,0 +1,25 @@
+{
+  "exchangedAt": "2026-12-31T11:13:27.942Z",
+  "ok": true,
+  "httpStatus": 200,
+  "graphVersion": "v27.0",
+  "redirectUri": "https://abcd.com/",
+  "codePreview": "AQKbGK4EY_...q8m1nA",
+  "state": "fa105ac966bd02748fc009013f64ac8e62c2fe131414df48",
+  "longLived": true,
+  "longLivedError": null,
+  "tokenType": "bearer",
+  "expiresIn": 5181307,
+  "expiresAt": "2027-03-01T10:28:34.942Z",
+  "accessToken": "EAAXgto55qH4BTajNrhvz4ZBiac4zTs58K5jMmKxmZCscJZARzGzAEMuIH5MLjZCOKtZBzaa4PZCU9kPVq4PpUw1K3qjIF0JMXGLEH20bakPUd9ahvLGMZCXKDkpOwzuBG8kn58GNWKQ4og44N0KPIASy6EFCxYLnOm25yDwlWFHiZCTr0ZBSYQ0azRSDja2c52Vkl",
+  "token": {
+    "access_token": "EAAXgto55qH4BTajNrhvz4ZBiac4zTs58K5jMmKxmZCscJZARzGzAEMuIH5MLjZCOKtZBzaa4PZCU9kPVq4PpUw1K3qjIF0JMXGLEH20bakPUd9ahvLGMZCXKDkpOwzuBG8kn58GNWKQ4og44N0KPIASy6EFCxYLnOm25yDwlWFHiZCTr0ZBSYQ0azRSDja2c52Vkl",
+    "token_type": "bearer",
+    "expires_in": 5181307
+  },
+  "user": {
+    "id": "31895580990043390",
+    "name": "Han Yu"
+  },
+  "userError": null
+}

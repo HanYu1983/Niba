@@ -1,0 +1,40 @@
+{
+  "projectKey": "test_story13/ch1_3.json",
+  "name": "負罪者 第一章：最後一課 三四",
+  "description": "",
+  "updatedAt": "2026-12-31T15:43:12.018Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false,
+    "refModel": "",
+    "refTypes": [
+      "character",
+      "env",
+      "audio"
+    ]
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  },
+  "music": {
+    "volume": 0.6,
+    "duck": false,
+    "fade": 1.2
+  }
+}

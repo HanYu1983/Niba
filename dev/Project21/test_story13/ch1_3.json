@@ -1,0 +1,180 @@
+{
+  "references": [
+    {
+      "id": "char_student_shen",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 22-year-old Taiwanese male, full head and entire short neat black hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, deep-set eyes, high nose bridge, cold aloof expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_student_shen",
+      "type": "audio",
+      "prompt": "22-year-old Taiwanese young man with a calm, restrained, slightly detached voice and clear articulation, speaking in Taiwan-accented Standard Mandarin: \"老師，您反廢死？\""
+    },
+    {
+      "id": "char_grieving_mother",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 52-year-old Taiwanese woman, full head and loosely tied dark graying hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, deeply sunken hollow eyes, gaunt weathered cheeks, dry-eyed numb expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_grieving_mother",
+      "type": "audio",
+      "prompt": "52-year-old Taiwanese woman with a hoarse, exhausted, quiet yet trembling voice, speaking in Taiwan-accented Standard Mandarin: \"我兒子死了三年了，他們還在研議。\""
+    },
+    {
+      "id": "env_taipei_arcade",
+      "type": "env",
+      "prompt": "Empty wide-angle exterior of a humid Taipei university arcade and asphalt crosswalk at summer dusk, no people, 35mm realistic Taiwanese cinema style. Worn concrete pillars under a covered sidewalk, pedestrian traffic light by the curb, heat haze rising slightly off dark asphalt road, dim warm streetlamps beginning to glow against deep twilight sky, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_convenience_store",
+      "type": "env",
+      "prompt": "Empty wide-angle exterior of a Taiwanese convenience store storefront at summer dusk, no people, 35mm realistic Taiwanese cinema style. Bright fluorescent interior glowing through wide glass doors, concrete entrance steps at the bottom, red LED news ticker bar mounted inside the upper glass door, damp urban sidewalk under twilight, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_rental_room",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a small, Spartan Taiwanese university student rental room before dawn, no people, 35mm realistic Taiwanese cinema style. Wooden study desk facing a window overlooking Taipei apartment rooftops and a gray-blue pre-dawn skyline, a single warm desk lamp glowing over the empty desk, a simple single bed in the dim background, quiet austere atmosphere, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "audio_professor",
+      "type": "audio",
+      "prompt": "62-year-old Taiwanese male law professor with a deep, authoritative, resonant voice and steady, sharp pacing, speaking in Taiwan-accented Standard Mandarin: \"判決書是寫給活著的人看的。\""
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, crisp white dress shirt buttoned to the top collar, no tie, dark backpack slung over one shoulder.\n<Subject 2> is the humid Taipei arcade and crosswalk at summer dusk from <Picture 2>: covered concrete sidewalk, pedestrian traffic light, dark asphalt road.\nsummary:\nLaw school exit at dusk, smartphone vibration with group chat voiceover, typing reply with inner voiceover, green light crosswalk.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> humid summer twilight, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> stepping out of the law school building into <Subject 2> at dusk, warm residual heat shimmering faintly above the asphalt street.\n[Shot 2]\n00:02-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Close-up of <Subject 1> standing silently under the covered arcade in <Subject 2> beside a red traffic light as his smartphone vibrates; the screen displays visible on-screen group chat text \"惟德，你上次說要去地檢署實習，決定了嗎？\" and \"他一定去啊，法學院第一名不去地檢署難道去開計程車？\".\nDialogue:\nOff-screen male classmates' voiceover says, speaking in a casual, teasing tone:\n<d>\n[中文]\n惟德，你上次說要去地檢署實習，決定了嗎？\n他一定去啊，法學院第一名不去地檢署難道去開計程車？\n</d>\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Extreme close-up of <Subject 1>'s thumb typing on the phone screen showing visible on-screen reply \"還在考慮。\", cold blue screen glow touching his expressionless face with his lips remaining closed.\nDialogue:\n<Subject 1> (off-screen voiceover, with the voice of <Audio 1>) says, speaking in a calm, detached tone:\n<d>\n[中文]\n還在考慮。\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of the pedestrian signal turning green in <Subject 2> as <Subject 1> pockets his phone, stepping off the curb onto the zebra crosswalk toward a brightly lit convenience store across the street.\noverall_soundscape:\nEvening Taipei traffic hum, phone vibration buzz, soft screen typing taps, pedestrian signal click, footsteps on asphalt. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "惟德，你上次說要去地檢署實習，決定了嗎？他一定去啊，法學院第一名不去地檢署難道去開計程車？還在考慮。",
+      "ref_ids": [
+        "char_student_shen",
+        "env_taipei_arcade",
+        "audio_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, crisp white dress shirt buttoned to the top collar, no tie, dark backpack.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2> with the hoarse, exhausted voice from <Audio 1>: loosely tied graying hair, plain faded blouse, gaunt face, hollow dry eyes, holding a stack of worn papers.\n<Subject 3> is the Taiwanese convenience store storefront at dusk from <Picture 3>: glowing glass door with LED ticker, concrete entrance steps.\nsummary:\nConvenience store LED news ticker, grieving mother sitting on steps, student passing and stopping at her whisper.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> twilight and fluorescent spill, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Close-up of the convenience store glass door in <Subject 3>, showing a red LED news ticker scrolling visible on-screen text \"法務部研議廢死配套措施，人權團體表示肯定。\".\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot tilting down beneath the LED ticker to <Subject 2> sitting alone on the concrete steps on the right of <Subject 3>, clutching a stack of petition papers, dry-eyed and staring blankly at the pavement.\n[Shot 3]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium two-shot inside <Subject 3> as <Subject 1> walks past from the left; <Subject 2> on the right keeps staring at the ground and murmurs softly without looking up.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in a low, hollow, exhausted tone:\n<d>\n[中文]\n我兒子死了三年了，他們還在研議。\n</d>\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s leather shoes stopping abruptly on the concrete sidewalk beside <Subject 2>, his hand pausing on his backpack strap.\noverall_soundscape:\nFaint convenience store door chime, distant street traffic, low exhausted murmur, sudden halt of footsteps. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "我兒子死了三年了，他們還在研議。",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_convenience_store",
+        "audio_grieving_mother"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, white dress shirt buttoned to the top collar, no tie.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2> with the hoarse, exhausted voice from <Audio 1>: loosely tied graying hair, plain faded blouse, gaunt face, hollow dry eyes.\n<Subject 3> is the Taiwanese convenience store storefront at dusk from <Picture 3>: concrete entrance steps, glowing glass door.\nsummary:\nGrieving mother looking up, extending handwritten petition papers, pleading about her murdered son's lost chance.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dusk lighting, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> on the right on the concrete steps of <Subject 3>, lifting her head toward <Subject 1> on the left and extending the stack of handwritten papers toward him.\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the right in <Subject 3>, holding out the papers with trembling hands and speaking earnestly toward <Subject 1> on the left with clearly moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in a pleading, trembling tone:\n<d>\n[中文]\n年輕人，你幫我看一下，我寫得對不對？\n我兒子被殺，兇手判無期徒刑，法官說要給兇手自新的機會。\n那我兒子的機會呢？\n</d>\noverall_soundscape:\nRustle of thin paper in trembling hands, muffled evening traffic behind, hoarse voice breaking slightly at the final question. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "年輕人，你幫我看一下，我寫得對不對？我兒子被殺，兇手判無期徒刑，法官說要給兇手自新的機會。那我兒子的機會呢？",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_convenience_store",
+        "audio_grieving_mother"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt buttoned to the top collar, no tie.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2>: loosely tied graying hair, plain faded blouse, gaunt face, hollow dry eyes.\n<Subject 3> is the Taiwanese convenience store storefront at dusk from <Picture 3>: concrete entrance steps, glowing glass door.\nsummary:\nClose-up of tear-smudged petition, student returning papers gently, mother nodding and looking back down.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dusk lighting, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s hands holding the stack of petition papers in <Subject 3>, showing crooked handwritten ink on lined sheets smudged in spots by dried tear stains.\n[Shot 2]\n00:02-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the left gently handing the papers back to <Subject 2> on the right in <Subject 3>, speaking quietly with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, restrained tone:\n<d>\n[中文]\n阿姨，我不是律師。\n我是學生。\n</d>\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the right in <Subject 3> taking the papers back and nodding silently without expression.\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> lowering her head again to stare blankly at the concrete pavement beneath the glowing storefront.\noverall_soundscape:\nSoft paper rustle, restrained quiet voice, heavy dusk stillness over distant traffic. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "阿姨，我不是律師。我是學生。",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_convenience_store",
+        "audio_student_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, white dress shirt buttoned to the top collar, no tie, dark backpack.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2>: loosely tied graying hair, plain faded blouse, seated on concrete steps.\n<Subject 3> is the Taiwanese convenience store storefront at dusk from <Picture 3>: glowing glass door, concrete steps, urban sidewalk.\nsummary:\nStudent watching silently, buying bottled water inside store, placing water beside mother, walking away.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> fluorescent-to-twilight contrast, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> standing on the left in <Subject 3>, looking down silently at <Subject 2> for a beat in the humid twilight.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> pushing open the glass door and stepping into the bright fluorescent interior of <Subject 3>, while <Subject 2> remains seated motionless outside.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> emerging from <Subject 3> carrying a cold, sealed plastic bottle of water beaded with condensation.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s hand silently setting the bottle of water on the concrete step right beside <Subject 2>'s knee without speaking.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> straightening up and walking away down the dusk sidewalk without looking back, leaving <Subject 2> seated on the steps behind him.\noverall_soundscape:\nElectronic store door chime, faint refrigerator hum inside, soft plastic bottle thud on concrete, steady footsteps walking away.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_convenience_store"
+      ],
+      "music_prompt": "Sparse, muted ambient piano notes with a warm, restrained low string pad, quiet and contemplative.",
+      "music_duration": 20
+    },
+    {
+      "id": "shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, white dress shirt buttoned to the top collar, no tie, dark backpack.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2>: loosely tied graying hair, plain faded blouse, seated on concrete steps.\n<Subject 3> is the Taiwanese convenience store storefront and dusk urban sidewalk from <Picture 3>: glowing storefront behind, warm streetlamps ahead.\nsummary:\nStudent walking away, hearing plastic bottle cap twist open behind him, walking on without turning back.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dusk streetlamp glow, fade to black.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot from behind <Subject 1> walking ten paces down the dim Taipei sidewalk away from <Subject 3>, dark backpack on his shoulder.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up back at the steps of <Subject 3> of <Subject 2>'s weathered hands picking up the bottled water and twisting the plastic cap open.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s side profile mid-stride under warm streetlamp light as his eyes flicker slightly at the sound behind him, his head remaining facing forward.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot from behind <Subject 1> continuing steadily down the humid evening street, never turning back toward the glowing storefront of <Subject 3>.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. <Subject 1>'s silhouette receding into dusk city traffic lights and summer heat haze, slowly fading to black.\noverall_soundscape:\nSteady footsteps on concrete, crisp crack of a plastic water bottle cap twisting open behind, distant evening Taipei traffic fading to black.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_convenience_store"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, white dress shirt with top collar unbuttoned slightly from a long night, dark backpack resting by the chair.\n<Subject 2> is the small, Spartan Taiwanese rental room at night from <Picture 2>: wooden study desk under a warm desk lamp, window overlooking Taipei rooftops.\nsummary:\nSleepless night at study desk, open deep blue book conclusion passage, cold coffee and dog-eared law book.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> warm desk lamp against dark night room, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> sitting motionless at the wooden desk in <Subject 2> late at night under a warm desk lamp, the deep blue hardcover book lying open before him beside a dog-eared law book and a ceramic coffee mug.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s tired face lit by the warm desk lamp in <Subject 2>, eyes moving slowly across the open page.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Macro close-up of the open page of the deep blue book, showing bold printed text as visible on-screen text \"文明不應是法治國的裝飾品。如果我們對文明的追求，導致我們指認不出真實受害者的血淚，那麼這種文明就是一場災難性的幻覺。\".\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Static macro close-up holding steadily on the printed passage as <Subject 1>'s index finger rests still beside the words.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of the cold ceramic coffee mug and the worn dog-eared law book beside the open deep blue book on the wooden desk in <Subject 2>.\noverall_soundscape:\nFaint late-night room tone, soft clock tick, distant Taipei night traffic hum.",
+      "duration": 10,
+      "dialog": "(文明不應是法治國的裝飾品。如果我們對文明的追求，導致我們指認不出真實受害者的血淚，那麼這種文明就是一場災難性的幻覺。)",
+      "ref_ids": [
+        "char_student_shen",
+        "env_rental_room"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_08",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1>: short neat black hair, white dress shirt, tired steady expression.\n<Subject 2> is the small, Spartan Taiwanese rental room from <Picture 2>: wooden study desk, window overlooking the gray-blue pre-dawn Taipei skyline.\nsummary:\nHandwritten margin note reveal, closing the deep blue book, cool gray-blue pre-dawn light at the window.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> transition from warm lamp to cool pre-dawn blue light, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Macro close-up tilting down below the printed passage in the deep blue book to reveal dark blue fountain-pen handwriting as visible on-screen text \"惟德，你今晚會睡不著。這很好。睡不著的人，才適合坐那個位置。\".\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Static macro close-up holding steadily on the handwritten fountain-pen note \"惟德，你今晚會睡不著。這很好。睡不著的人，才適合坐那個位置。\" on the page.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> at the wooden desk in <Subject 2> slowly closing the deep blue hardcover book with both hands.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot past <Subject 1>'s silhouette toward the window of <Subject 2>, showing the Taipei skyline outside turning a pale gray-blue before dawn.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s face bathed in cool gray-blue pre-dawn window light contrasting with the warm desk lamp, his gaze calm and focused.\noverall_soundscape:\nSoft thud of hardcover book closing, faint pre-dawn breeze outside the window, quiet room stillness.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_student_shen",
+        "env_rental_room"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "shot_09",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the small, Spartan Taiwanese rental room at pre-dawn from <Picture 2>: wooden desk, single bed in the dim background, gray-blue window light.\nsummary:\nSending group chat decision on smartphone with inner voiceover, tossing phone onto bed, leaning back with eyes closed.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool pre-dawn interior, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> picking up his smartphone from the wooden desk in <Subject 2> and opening the graduate school group chat.\n[Shot 2]\n00:02-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Extreme close-up of <Subject 1>'s thumb typing and sending a message on the glowing phone screen, showing visible on-screen text \"我決定了。去地檢署。\", while his lips remain closed.\nDialogue:\n<Subject 1> (off-screen voiceover, with the voice of <Audio 1>) says, speaking in a calm, decisive tone:\n<d>\n[中文]\n我決定了。去地檢署。\n</d>\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> tossing the smartphone onto the simple single bed in the background of <Subject 2>, the phone landing softly on the blanket.\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> leaning back into his desk chair in <Subject 2> and slowly closing his eyes in the cool pre-dawn light.\noverall_soundscape:\nSoft screen typing taps, message sent chime, muffled thud of phone landing on bed blanket, chair creak. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "我決定了。去地檢署。",
+      "ref_ids": [
+        "char_student_shen",
+        "env_rental_room",
+        "audio_student_shen"
+      ],
+      "music_prompt": "Sparse, quiet piano motif with a gentle, restrained low string swell, contemplative and resolute as dawn approaches.",
+      "music_duration": 20
+    },
+    {
+      "id": "shot_10",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male student from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 52-year-old grieving Taiwanese mother from <Picture 2>: loosely tied graying hair, plain faded blouse, hollow dry eyes.\n<Subject 3> is the small, Spartan Taiwanese rental room at dawn from <Picture 3>: wooden desk with deep blue book, bright morning light breaking through the window.\n<Subject 4> is the Taiwanese convenience store storefront at dusk from <Picture 4>: concrete entrance steps, glowing glass door.\nsummary:\nMemory flashes of grieving mother and professor's voice, student opening eyes, speaking his vow to the deep blue book as dawn breaks.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dawn light and <Picture 4> memory flash, fade to black, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Brief memory flash close-up of <Subject 2> seated on the concrete steps outside <Subject 4> at dusk, staring blankly at the ground with hollow, dry eyes.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s closed eyes in <Subject 3> twitching faintly as a memory voice echoes softly.\nDialogue:\nOff-screen memory voiceover (with the voice of <Audio 2>) says, speaking in a solemn, resonant tone:\n<d>\n[中文]\n判決書是寫給活著的人看的。\n</d>\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> opening his eyes in <Subject 3>, looking steadily down at the deep blue hardcover book on the wooden desk in the brightening dawn light.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> sitting alone in the quiet <Subject 3>, gazing at the deep blue book and speaking softly into the empty room with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, resolute tone:\n<d>\n[中文]\n老師，我會寫。\n</d>\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 3> as bright morning sunlight breaks over the Taipei skyline outside the window, illuminating <Subject 1> and the deep blue book on the desk before slowly fading to black.\noverall_soundscape:\nFaint distant morning birds outside the window, quiet room tone, soft resolute voice fading into morning light. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "判決書是寫給活著的人看的。老師，我會寫。",
+      "ref_ids": [
+        "char_student_shen",
+        "char_grieving_mother",
+        "env_rental_room",
+        "env_convenience_store",
+        "audio_student_shen",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    }
+  ]
+}
