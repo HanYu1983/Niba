@@ -1,0 +1,1 @@
+docker-compose run --rm elm make src/Main.elm --optimize --output=public/elm.js

@@ -2,19 +2,18 @@
   "projectKey": "test_story13/ch2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-31T17:13:08.942Z",
+  "updatedAt": "2026-12-31T17:35:08.508Z",
   "selectedRefs": {},
-  "selectedVideos": {
-    "ch02_s02_shot_06": "_ch02_s02_shot_06_00002_.mp4"
-  },
+  "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [
-    "ch02_s04_shot_03"
+    "ch02_s02_shot_04a",
+    "ch02_s02_shot_04b"
   ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": "",
     "refTypes": [
       "character",

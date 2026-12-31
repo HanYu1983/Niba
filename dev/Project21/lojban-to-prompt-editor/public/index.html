@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lojban Prompt Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="elm.js"></script>
+  <script>
+    const app = Elm.Main.init({ node: document.getElementById('app') });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    app.ports.copyToClipboard.subscribe(function (text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    app.ports.downloadFile.subscribe(function (payload) {
+      const blob = new Blob([payload.content], { type: payload.mime || 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = payload.filename || 'download.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 200);
+    });
+
+    const STORAGE_KEY = 'lojban-prompt-studio-project';
+
+    app.ports.saveLocal.subscribe(function (json) {
+      try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+    });
+
+    app.ports.requestLocal.subscribe(function () {
+      let saved = '';
+      try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+      app.ports.localLoaded.send(saved);
+    });
+
+    app.ports.pickFile.subscribe(function () {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.onchange = function () {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          app.ports.fileLoaded.send(String(reader.result || ''));
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    });
+  </script>
+</body>
+</html>
