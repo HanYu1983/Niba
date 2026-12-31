@@ -1,0 +1,44 @@
+{
+  "projectKey": "test_story13/ch2.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2026-12-31T17:13:08.942Z",
+  "selectedRefs": {},
+  "selectedVideos": {
+    "ch02_s02_shot_06": "_ch02_s02_shot_06_00002_.mp4"
+  },
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "ch02_s04_shot_03"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": "",
+    "refTypes": [
+      "character",
+      "env",
+      "audio"
+    ]
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  },
+  "music": {
+    "volume": 0.35,
+    "duck": true,
+    "fade": 1.2
+  }
+}
