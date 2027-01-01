@@ -1,0 +1,383 @@
+{
+  "references": [
+    {
+      "id": "char_shen",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 22-year-old Taiwanese male, full head and entire short neat black hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, deep-set eyes, high nose bridge, cold aloof expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_shen",
+      "type": "audio",
+      "prompt": "22-year-old Taiwanese young man with a calm, restrained, slightly detached voice and clear articulation, speaking in Taiwan-accented Standard Mandarin: \"今天報到的實習檢察官，沈惟德。\""
+    },
+    {
+      "id": "char_director_zhou",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 52-year-old Taiwanese male prosecutor director, full head and slightly thinning combed-back black hair completely visible with generous headroom above the top of the head, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, slightly puffy face, pragmatic tired eyes, neutral expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_director_zhou",
+      "type": "audio",
+      "prompt": "52-year-old Taiwanese male bureaucrat with a dry, brisk, matter-of-fact voice, speaking in Taiwan-accented Standard Mandarin: \"去年積案還沒清完，法務部又在催結案率。\""
+    },
+    {
+      "id": "char_lin_ruoxi",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 27-year-old Taiwanese woman, full head and dark hair tied in a neat low bun completely visible with generous headroom above the top of the head, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, cool composed features, calm sharp eyes, neutral aloof expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_lin_ruoxi",
+      "type": "audio",
+      "prompt": "27-year-old Taiwanese woman with a cool, measured, crisp voice and steady calm pacing, speaking in Taiwan-accented Standard Mandarin: \"檢察官，你的同情心，請留到法庭上用。\""
+    },
+    {
+      "id": "audio_professor",
+      "type": "audio",
+      "prompt": "62-year-old Taiwanese male law professor with a deep, authoritative, resonant voice and steady, sharp pacing, speaking in Taiwan-accented Standard Mandarin: \"判決書是寫給活著的人看的。\""
+    },
+    {
+      "id": "env_prosecutor_corridor",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of an old Taiwanese district prosecutor's office corridor at eight in the morning, no people, 35mm realistic Taiwanese cinema style. Worn gray terrazzo floor, only half of the overhead fluorescent tube lights turned on, dim office doors lining the hallway, quiet morning stillness, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_director_office",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a Taiwanese prosecutor director's office at eight in the morning, no people, 35mm realistic Taiwanese cinema style. Large wooden executive desk with a black leather swivel chair, tall stacks of manila case files, overhead air conditioning vent, cool fluorescent light mixed with morning window light, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_basement_cafeteria",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a Taiwanese government building basement cafeteria and elevator lobby at noon, no people, 35mm realistic Taiwanese cinema style. Fluorescent lights, humming drink vending machines along a tiled corridor wall, stainless steel elevator doors with a floor indicator above, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_courtyard_banyan",
+      "type": "env",
+      "prompt": "Empty wide-angle exterior of a Taiwanese district prosecutor's office ground-floor courtyard at noon, no people, 35mm realistic Taiwanese cinema style. Large banyan tree casting dappled midday shadows over a concrete bench, bright summer sunlight contrasting with the shaded glass building entrance behind, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_shen_desk",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a Taiwanese prosecutor's cramped office desk space at five in the afternoon, no people, 35mm realistic Taiwanese cinema style. Wooden desk covered with neat stacks of manila case folders, a black landline desk telephone, bottom desk drawer, and a large window overlooking a darkening Taipei street under gusty afternoon wind, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "char_professor",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 62-year-old Taiwanese male, full head and entire graying hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, stern deep-set eyes, sharp facial contours, neutral expression, front-facing with even studio lighting against a plain neutral gray background."
+    }
+  ],
+  "shots": [
+    {
+      "id": "ch04_s09_shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, deep-set eyes, dark circles under his eyes, clean crisp white dress shirt, dark gray suit.\n<Subject 2> is the 52-year-old Taiwanese male prosecutor director from <Picture 2> with the dry, brisk voice from <Audio 1>: neat combed-back black hair, slightly puffy face, pragmatic tired eyes, white dress shirt, carrying a plastic bag of breakfast shaobing and youtiao.\n<Subject 3> is the half-lit prosecutor's office corridor from <Picture 3>: terrazzo floor, half of the fluorescent tubes glowing.\n<Subject 4> is the Taiwanese prosecutor director's office from <Picture 4>: wooden executive desk, leather chair, case file stacks.\nsummary:\nHalf-lit morning corridor, yellow manila envelope on director's desk, exhausted intern beside empty black coffee, director entering mid-chew.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> and <Picture 4> cool morning fluorescent lighting, locked axis with <Subject 2> on left and <Subject 1> on right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 3> at eight in the morning with only half of the overhead fluorescent tube lights turned on.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of a thick yellow manila envelope set down on the wooden desk in <Subject 4>, weighed down by a printed return-for-correction notice form.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> standing on the right in <Subject 4> in a fresh white dress shirt, faint bluish shadows under his eyes, an empty black coffee cup beside him.\n[Shot 4]\n00:06-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> entering from the left into <Subject 4> carrying a breakfast bag of shaobing and youtiao, stopping mid-chew as he spots the envelope and asks briskly.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in a dry, puzzled tone:\n<d>\n[中文]\n這是什麼？\n</d>\noverall_soundscape:\nFluorescent tube startup hum, paper envelope landing on wood, faint plastic bag rustle. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "這是什麼？",
+      "ref_ids": [
+        "char_shen",
+        "char_director_zhou",
+        "env_prosecutor_corridor",
+        "env_director_office",
+        "audio_director_zhou"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, deep-set eyes, clean white dress shirt, dark gray suit.\n<Subject 2> is the 52-year-old Taiwanese male prosecutor director from <Picture 2> with the dry, brisk voice from <Audio 2>: neat combed-back black hair, slightly puffy face, pragmatic tired eyes, white dress shirt.\n<Subject 3> is the Taiwanese prosecutor director's office from <Picture 3>: wooden executive desk, fluorescent lights.\nsummary:\nIntern reports returning factory murder file, close-up of missing ten-minute notice, director frowns and asks if he is sure.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> cool fluorescent lighting, locked axis with <Subject 2> on left and <Subject 1> on right, clean bottom frame.\n[Shot 1]\n00:00-00:05\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> standing straight-backed on the right in <Subject 3>, looking toward <Subject 2> on the left and answering steadily with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, firm tone:\n<d>\n[中文]\n昨天廢棄紡織廠那件隨機殺人案的初步卷宗。我退回分局要求補正。\n</d>\n[Shot 2]\n00:05-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert macro close-up of the printed notice paper in <Subject 3>, showing visible on-screen text \"關鍵監視器影像缺失 16:38:12 至 16:48:19，共計十分零七秒\".\n[Shot 3]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the left in <Subject 3>, frowning slightly as he looks at <Subject 1> on the right.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a skeptical, low tone:\n<d>\n[中文]\n小沈，你確定要退？\n</d>\noverall_soundscape:\nPaper turning on desk, low office air conditioning hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "昨天廢棄紡織廠那件隨機殺人案的初步卷宗。我退回分局要求補正。小沈，你確定要退？",
+      "ref_ids": [
+        "char_shen",
+        "char_director_zhou",
+        "env_director_office",
+        "audio_shen",
+        "audio_director_zhou"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, deep-set eyes, high nose bridge, clean white dress shirt, dark gray suit.\n<Subject 2> is the Taiwanese prosecutor director's office from <Picture 2>: wooden executive desk, cool morning fluorescent lights.\nsummary:\nIntern prosecutor meets director's gaze and explains why the missing ten minutes will break the corroborating evidence chain in court.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool lighting, locked facing left from screen right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> on the right in <Subject 2>, standing motionless and meeting the gaze toward the left with steady, unblinking eyes.\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 2>, speaking clearly and methodically toward the left with moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a clear, resolute tone:\n<d>\n[中文]\n確定。被害人四點二十三分進入廠房側門，如果畫面少了那十分鐘，兇手進出路徑與犯案時間軸就會出現斷層。將來到了法院，辯護律師只需要咬住這十分鐘的空窗，整個補強證據鏈就會動搖。\n</d>\noverall_soundscape:\nQuiet office room tone, steady air conditioning hum, crisp controlled voice. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 17,
+      "dialog": "確定。被害人四點二十三分進入廠房側門，如果畫面少了那十分鐘，兇手進出路徑與犯案時間軸就會出現斷層。將來到了法院，辯護律師只需要咬住這十分鐘的空窗，整個補強證據鏈就會動搖。",
+      "ref_ids": [
+        "char_shen",
+        "env_director_office",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 52-year-old Taiwanese male prosecutor director from <Picture 1> with the dry, brisk voice from <Audio 1>: neat combed-back black hair, slightly puffy face, pragmatic tired eyes, white dress shirt.\n<Subject 2> is the Taiwanese prosecutor director's office from <Picture 2>: wooden executive desk, black leather swivel chair.\nsummary:\nDirector slaps paper back onto desk, leans back in creaking leather chair, argues police already have an ex-convict suspect.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the left in <Subject 2> slapping the paper back onto the desk and leaning back into his leather chair as it groans.\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> seated on the left in <Subject 2>, leaning back and speaking impatiently toward the right with moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a pragmatic, dismissive tone:\n<d>\n[中文]\n警方不是說那是設備跳幀、硬碟覆寫嗎？這種郊區老監視器本來就常漏錄。他們人手已經鎖定了，昨天晚上就在抓一個前科犯，等一下人帶進來，口供一問，案子就能往偵結走了。\n</d>\noverall_soundscape:\nPaper slapping desk, leather chair creaking loudly, dry dismissive voice. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 16,
+      "dialog": "警方不是說那是設備跳幀、硬碟覆寫嗎？這種郊區老監視器本來就常漏錄。他們人手已經鎖定了，昨天晚上就在抓一個前科犯，等一下人帶進來，口供一問，案子就能往偵結走了。",
+      "ref_ids": [
+        "char_director_zhou",
+        "env_director_office",
+        "audio_director_zhou"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, deep-set eyes, clean white dress shirt, dark gray suit.\n<Subject 2> is the 52-year-old Taiwanese male prosecutor director from <Picture 2>: neat combed-back black hair, slightly puffy face, pragmatic tired eyes, white dress shirt.\n<Subject 3> is the Taiwanese prosecutor director's office from <Picture 3>: wooden executive desk, air conditioning vent.\nsummary:\nIntern prosecutor stands his ground raising alibi and second-perpetrator doubts, director's smile slowly vanishes.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> cool lighting, locked axis with <Subject 2> on left and <Subject 1> on right, clean bottom frame.\n[Shot 1]\n00:00-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> standing unmoved on the right in <Subject 3>, pressing his question calmly toward <Subject 2> on the left.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a steady, pointed tone:\n<d>\n[中文]\n主任，那個人如果在十六點三十八分到十六點四十八分之間有不在場證明呢？或者，他根本不是唯一進入廠房的人？\n</d>\n[Shot 2]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Slow push-in on <Subject 2> on the left in <Subject 3>, staring silently at <Subject 1> for three seconds as every trace of a smile fades from his face.\noverall_soundscape:\nAir conditioning hum growing louder in the tense three-second silence. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "主任，那個人如果在16:38到16:48之間有不在場證明呢？或者，他根本不是唯一進入廠房的人？",
+      "ref_ids": [
+        "char_shen",
+        "char_director_zhou",
+        "env_director_office",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the 52-year-old Taiwanese male prosecutor director from <Picture 1> with the dry, brisk voice from <Audio 1>: neat combed-back black hair, slightly puffy face, stern angry eyes, white dress shirt.\n<Subject 2> is the Taiwanese prosecutor director's office from <Picture 2>: wooden executive desk, fluorescent lights.\nsummary:\nLow-angle shot as director taps desk and snaps at intern prosecutor over reporters, Ministry pressure, and wasted time.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool lighting, low-angle framing on <Subject 1> on the left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Low-angle close-up of <Subject 1> leaning forward on the left in <Subject 2>, tapping his fingers sharply on the wooden desk as he speaks in a tight, lowered voice toward the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a sharp, intimidating tone:\n<d>\n[中文]\n你以為你是誰？你只是一個剛報到兩天的實習檢察官。這案子上面在盯，記者早上已經在門口堵人了，法務部要的是進度，不是你在這裡給我搞學術研究。急什麼？等起訴之後，缺的東西法院會自己函調，你退卷，是在拖誰的時間？\n</d>\noverall_soundscape:\nSharp rhythmic finger taps on wooden desk, tense low angry voice, steady air conditioning hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 21,
+      "dialog": "你以為你是誰？你只是一個剛報到兩天的實習檢察官。這案子上面在盯，記者早上已經在門口堵人了，法務部要的是進度，不是你在這裡給我搞學術研究。急什麼？等起訴之後，缺的東西法院會自己函調，你退卷，是在拖誰的時間？",
+      "ref_ids": [
+        "char_director_zhou",
+        "env_director_office",
+        "audio_director_zhou"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, deep-set eyes, clean white dress shirt, dark gray suit.\n<Subject 2> is the 52-year-old Taiwanese male prosecutor director from <Picture 2>: neat combed-back black hair, slightly puffy face, white dress shirt.\n<Subject 3> is the Taiwanese prosecutor director's office from <Picture 3>: wooden desk, cool fluorescent lighting.\nsummary:\nIntern prosecutor calmly answers that judges will pay for his laziness if he stamps a flawed file, director scoffs coldly.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> cool lighting, locked axis with <Subject 2> on left and <Subject 1> on right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 3>, face calm and unshaken in the tense silence.\n[Shot 2]\n00:02-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 3>, speaking calmly and evenly toward <Subject 2> on the left with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, measured tone:\n<d>\n[中文]\n拖我自己的時間。但如果今天這份有洞的卷宗是我蓋章送出去的，將來坐在審判席上補洞的人，就要替我的懶惰買單。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the left in <Subject 3>, letting out a cold, humorless smirk.\noverall_soundscape:\nQuiet tense office room tone, calm steady voice, faint scoffing breath. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 11,
+      "dialog": "拖我自己的時間。但如果今天這份有洞的卷宗是我蓋章送出去的，將來坐在審判席上補洞的人，就要替我的懶惰買單。",
+      "ref_ids": [
+        "char_shen",
+        "char_director_zhou",
+        "env_director_office",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_08",
+      "prompt": "subject_definitions:\n<Subject 1> is the 52-year-old Taiwanese male prosecutor director from <Picture 1> with the dry, brisk voice from <Audio 1>: neat combed-back black hair, slightly puffy face, pragmatic hard eyes, white dress shirt.\n<Subject 2> is the Taiwanese prosecutor director's office from <Picture 2>: wooden executive desk, fluorescent lights.\nsummary:\nDirector scoffs at bringing professor's old-fashioned ideals into an assembly line, warning the whole division will pay.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 2>, sneering coldly as he speaks sharply toward the right with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a cynical, warning tone:\n<d>\n[中文]\n替你買單？小沈，別把李正義那套老古董搬進地檢署。這裡是流水線，不是大學教室。你把這十分鐘退回去，分局那邊會不高興，局長會打電話給檢察長，到時候倒楣的是整個偵一組。\n</d>\noverall_soundscape:\nCool air conditioning hum, sharp cynical voice in quiet office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 17,
+      "dialog": "替你買單？小沈，別把李正義那套老古董搬進地檢署。這裡是流水線，不是大學教室。你把這十分鐘退回去，分局那邊會不高興，局長會打電話給檢察長，到時候倒楣的是整個偵一組。",
+      "ref_ids": [
+        "char_director_zhou",
+        "env_director_office",
+        "audio_director_zhou"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_09",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, deep-set eyes, clean white dress shirt, dark gray suit.\n<Subject 2> is the Taiwanese prosecutor director's office from <Picture 2>: wooden desk with yellow manila envelope.\nsummary:\nIntern looks at manila envelope recalling psychologist's voiceover, then looks up coldly challenging director on victim's mother.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> cool lighting, locked facing left from screen right, clean bottom frame.\n[Shot 1]\n00:00-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 2> lowering his gaze onto the yellow manila envelope on the desk, his lips remaining closed as a memory voice echoes.\nDialogue:\nOff-screen memory voiceover (with the voice of <Audio 2>) says, speaking in a cool, heavy tone:\n<d>\n[中文]\n瑕疵可以補，但家屬的那十分鐘，補不回來。\n</d>\n[Shot 2]\n00:04-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> lifting his eyes coldly toward the left in <Subject 2>, speaking firmly with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a cold, unwavering tone:\n<d>\n[中文]\n主任，昨天我在現場看過死者母親的眼睛。她到現在還不知道，女兒的一隻鞋掉在水裡。如果我們連這十分鐘都懶得追，我們憑什麼叫她把仇恨交給國家？\n</d>\noverall_soundscape:\nHeavy quiet office room tone, steady air conditioning hum. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 18,
+      "dialog": "瑕疵可以補，但家屬的那十分鐘，補不回來。主任，昨天我在現場看過死者母親的眼睛。她到現在還不知道，女兒的一隻鞋掉在水裡。如果我們連這十分鐘都懶得追，我們憑什麼叫她把仇恨交給國家？",
+      "ref_ids": [
+        "char_shen",
+        "env_director_office",
+        "audio_shen",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_10",
+      "prompt": "subject_definitions:\n<Subject 1> is the 52-year-old Taiwanese male prosecutor director from <Picture 1>: neat combed-back black hair, slightly puffy face, white dress shirt.\n<Subject 2> is the 22-year-old cold-eyed male intern prosecutor from <Picture 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 3> is the Taiwanese prosecutor director's office from <Picture 3>: wooden desk, office door.\nsummary:\nUrgent knock interrupts director, blurred colleague delivers forensic institute fax citing psychologist's CCTV note, close-up of her signature.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> cool lighting, clean bottom frame.\n[Shot 1]\n00:00-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot in <Subject 3> as <Subject 1> on the left opens his mouth to snap, interrupted by an urgent knock; an out-of-focus prosecutor colleague peeks through the doorway holding a fax sheet.\nDialogue:\nAn off-screen male prosecutor colleague says, speaking in a brisk, urgent tone:\n<d>\n[中文]\n主任，剛收到法醫研究所那邊的初步勘驗通報。\n</d>\n[Shot 2]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Three-person medium shot in <Subject 3> as the out-of-focus colleague senses the tense silence between <Subject 1> and <Subject 2>, pauses briefly, and hands the fax paper to <Subject 1>.\nDialogue:\nThe off-screen male prosecutor colleague says, speaking in a slightly hesitant, factual tone:\n<d>\n[中文]\n林博士也在上面加註了一段心理與現場比對意見——她建議檢方務必重查廠房後方巷口的私人監視器，因為兇手離開時沒有慌亂，極可能沿著沒有路燈的小路徒步折返。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Macro close-up of the lower right corner of the fax sheet showing neat fountain-pen handwriting as visible on-screen text \"林若曦\".\noverall_soundscape:\nSharp urgent door knock, paper rustling, dead silence on the signature. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 19,
+      "dialog": "主任，剛收到法醫研究所那邊的初步勘驗通報。林博士也在上面加註了一段心理與現場比對意見——她建議檢方務必重查廠房後方巷口的私人監視器，因為兇手離開時沒有慌亂，極可能沿著沒有路燈的小路徒步折返。",
+      "ref_ids": [
+        "char_director_zhou",
+        "char_shen",
+        "env_director_office"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s09_shot_11",
+      "prompt": "subject_definitions:\n<Subject 1> is the 52-year-old Taiwanese male prosecutor director from <Picture 1> with the dry, brisk voice from <Audio 1>: neat combed-back black hair, slightly puffy face, pragmatic tired eyes, white dress shirt.\n<Subject 2> is the 22-year-old cold-eyed male intern prosecutor from <Picture 2> with the calm, restrained young male voice from <Audio 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 3> is the Taiwanese prosecutor director's office from <Picture 3>: wooden executive desk, fluorescent lights.\nsummary:\nDirector reads fax silently, tosses it down and relents with 24-hour ultimatum, intern picks up case files.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> cool lighting, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> on the left in <Subject 3> staring silently down at the fax paper for several beats.\n[Shot 2]\n00:02-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the left tossing the fax onto the desk and waving his hand dismissively toward <Subject 2> on the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a reluctant, gruff tone:\n<d>\n[中文]\n……算了。退就退吧。限他們二十四小時內把周邊民間監視器全調回來。要是查不出東西，小沈，你自己寫報告跟檢察長交代。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> on the right gathering the manila case files into his arms and answering concisely.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a composed, polite tone:\n<d>\n[中文]\n是。謝謝主任。\n</d>\noverall_soundscape:\nPaper tossed onto desk, rustle of thick manila files gathered, steady office air conditioning. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 13,
+      "dialog": "……算了。退就退吧。限他們二十四小時內把周邊民間監視器全調回來。要是查不出東西，小沈，你自己寫報告跟檢察長交代。是。謝謝主任。",
+      "ref_ids": [
+        "char_director_zhou",
+        "char_shen",
+        "env_director_office",
+        "audio_director_zhou",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, white dress shirt, holding an iced Americano coffee cup.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2>: neat low bun, dark navy blazer over white blouse, black notebook on lap, twirling an uncapped fountain pen.\n<Subject 3> is the basement cafeteria and elevator lobby at noon from <Picture 3>: vending machines, elevator indicator.\n<Subject 4> is the ground-floor courtyard under a banyan tree at noon from <Picture 4>: dappled sunlight, concrete bench.\nsummary:\nNoisy basement cafeteria, text message from psychologist, elevator riding up from B1 to 1, psychologist waiting under banyan tree.\ndetailed_description:\n35mm realistic Taiwanese cinema style, transitioning from <Picture 3> indoor fluorescent cafeteria to <Picture 4> sunlit courtyard, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme wide shot of <Subject 1> holding only a cup of iced Americano, walking toward the far end of the crowded, bustling <Subject 3>.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert close-up of <Subject 1>'s vibrating smartphone screen displaying visible on-screen message text \"黃女士剛睡著。我在一樓中庭。\".\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Medium shot inside <Subject 3> of the elevator floor indicator above the steel doors lighting up and climbing upward from visible text \"B1\" to \"1\".\n[Shot 4]\n00:06-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 2> seated on a concrete bench under the dappled banyan tree shadows of <Subject 4>, a black notebook resting on her lap as she slowly twirls an uncapped fountain pen in her fingers.\noverall_soundscape:\nBustling cafeteria chatter and vending machine hum, phone vibration buzz, elevator chime ascending, summer cicadas chirping outside.",
+      "duration": 10,
+      "dialog": "(黃女士剛睡著。我在一樓中庭。)",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_basement_cafeteria",
+        "env_courtyard_banyan"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt, holding iced Americano.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2> with the cool, measured voice from <Audio 2>: neat low bun, dark navy blazer over white blouse.\n<Subject 3> is the ground-floor courtyard under a banyan tree at noon from <Picture 3>: concrete bench, dappled sunlight.\nsummary:\nIntern offers iced coffee thanking her for fax, psychologist declines looking up, intern sits and asks if she slept.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dappled midday sunlight, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> approaching from the left in <Subject 3> and holding out the iced Americano toward <Subject 2> seated on the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, appreciative tone:\n<d>\n[中文]\n謝謝。早上那份通報。\n</d>\n[Shot 2]\n00:03-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the right in <Subject 3> not taking the cup, lifting her cool eyes toward <Subject 1> on the left.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a crisp, detached tone:\n<d>\n[中文]\n我不吃這套。通報是我本來就要寫的，不是為了幫你。\n</d>\n[Shot 3]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium two-shot in <Subject 3> as <Subject 1> sits down on the left end of the concrete bench, sets the iced coffee between them, and speaks quietly.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a low, observant tone:\n<d>\n[中文]\n你昨晚一夜沒睡？\n</d>\noverall_soundscape:\nSteady summer cicadas in the banyan tree, plastic cup set on concrete bench. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "謝謝。早上那份通報。我不吃這套。通報是我本來就要寫的，不是為了幫你。你昨晚一夜沒睡？",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_shen",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the 27-year-old cool female forensic psychologist from <Picture 1> with the cool, measured voice from <Audio 1>: neat low bun, dark navy blazer over white blouse.\n<Subject 2> is the ground-floor courtyard under a banyan tree at noon from <Picture 2>: concrete bench, shaded building walkway in background.\nsummary:\nPsychologist closes notebook, watches clerks pass, reveals police visited morgue already set on framing a scapegoat.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> dappled midday sunlight, locked facing left from screen right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> seated on the right in <Subject 2> snapping her black notebook shut as blurred clerks and bailiffs walk past in the background.\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 2>, gazing calmly toward the left as she speaks steadily with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a cool, matter-of-fact tone:\n<d>\n[中文]\n睡了兩個小時。分局的人上午有來殯儀館，問黃女士有沒有得罪什麼人、女兒最近交友單不單純。他們說話的時候，連筆記本都沒拿出來，大概心裡已經決定好要找誰頂罪了。\n</d>\noverall_soundscape:\nSoft notebook closing, summer cicadas outside, distant footsteps of passing court staff. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 16,
+      "dialog": "睡了兩個小時。分局的人上午有來殯儀館，問黃女士有沒有得罪什麼人、女兒最近交友單不單純。他們說話的時候，連筆記本都沒拿出來，大概心裡已經決定好要找誰頂罪了。",
+      "ref_ids": [
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2> with the cool, measured voice from <Audio 2>: neat low bun, dark navy blazer over white blouse.\n<Subject 3> is the ground-floor courtyard under a banyan tree at noon from <Picture 3>: concrete bench, dappled sunlight.\nsummary:\nIntern mentions police locking onto an ex-convict, psychologist turns with faint irony explaining the easiest closure for police and prosecutors.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dappled sunlight, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> seated on the left in <Subject 3>, brow furrowed slightly as he speaks toward <Subject 2> on the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a serious, quiet tone:\n<d>\n[中文]\n周主任說他們鎖定了一個前科犯。\n</d>\n[Shot 2]\n00:03-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Eye-level close-up of <Subject 2> on the right in <Subject 3> turning her head to face <Subject 1> on the left, a faint trace of irony at the corner of her mouth.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a dry, faintly ironic tone:\n<d>\n[中文]\n我知道。那個人去年因為持刀恐嚇被判過緩刑，住在廠房兩公里外。對警察來說，這是最省力的答案；對檢察署來說，這是最快結案的答案。\n</d>\noverall_soundscape:\nSummer cicadas chirping in dappled midday heat. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 16,
+      "dialog": "周主任說他們鎖定了一個前科犯。我知道。那個人去年因為持刀恐嚇被判過緩刑，住在廠房兩公里外。對警察來說，這是最省力的答案；對檢察署來說，這是最快結案的答案。",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_shen",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2> with the cool, measured voice from <Audio 2>: neat low bun, dark navy blazer, canvas shoulder bag.\n<Subject 3> is the ground-floor courtyard under a banyan tree at noon from <Picture 3>: concrete bench, dappled sunlight.\nsummary:\nIntern asks if she doubts the suspect, psychologist stands packing her notebook and warns no one will care about the missing ten minutes.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dappled sunlight, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 3> looking up at <Subject 2> on the right and asking directly.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, probing tone:\n<d>\n[中文]\n但你覺得不是他？\n</d>\n[Shot 2]\n00:03-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> on the right in <Subject 3> standing up from the bench, slipping her black notebook into her canvas bag, and answering calmly toward <Subject 1> on the left.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a calm, unsentimental tone:\n<d>\n[中文]\n我不是鑑識科，我不猜誰是兇手。我只知道，一旦這份『省力』的卷宗送進法院，沒有人會再去在乎那十分鐘裡發生了什麼。因為大家都急著下班。\n</d>\noverall_soundscape:\nSoft canvas bag rustle, steady summer cicadas overhead. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 15,
+      "dialog": "但你覺得不是他？我不是鑑識科，我不猜誰是兇手。我只知道，一旦這份『省力』的卷宗送進法院，沒有人會再去在乎那十分鐘裡發生了什麼。因為大家都急著下班。",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_shen",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2> with the cool, measured voice from <Audio 2>: neat low bun, dark navy blazer, canvas bag.\n<Subject 3> is the ground-floor courtyard under a banyan tree at noon from <Picture 3>: concrete bench, dappled sunlight.\nsummary:\nCondensation dripping from iced coffee, psychologist turns back noting courthouse gossip, intern says he does not care.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> dappled sunlight, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme close-up of condensation droplets sliding down the plastic iced Americano cup on the bench in <Subject 3>, pooling into a wet ring on the concrete.\n[Shot 2]\n00:02-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 2> on the right in <Subject 3> taking two steps away, pausing and turning back toward <Subject 1> on the left with clearly moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a calm, matter-of-fact tone:\n<d>\n[中文]\n對了，你退卷的事，傳得很快。整個地檢署現在都知道，李正義的學生第二天就頂撞主任。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> seated on the left in <Subject 3>, looking up calmly and replying concisely.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in an indifferent, steady tone:\n<d>\n[中文]\n我不在乎他們怎麼說。\n</d>\noverall_soundscape:\nSoft water drip onto concrete, footsteps pausing, steady midday cicadas. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "對了，你退卷的事，傳得很快。整個地檢署現在都知道，李正義的學生第二天就頂撞主任。我不在乎他們怎麼說。",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_shen",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s10_shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 27-year-old cool female forensic psychologist from <Picture 2> with the cool, measured voice from <Audio 1>: neat low bun, dark navy blazer, canvas bag.\n<Subject 3> is the ground-floor courtyard under a banyan tree at noon from <Picture 3>: concrete bench in sunlight, shaded building entrance.\nsummary:\nPsychologist warns his case files will only grow heavier, walks into building shadow leaving intern and iced coffee in light.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> high-contrast midday sun and building shadow, clean bottom frame.\n[Shot 1]\n00:00-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the right in <Subject 3>, looking evenly toward <Subject 1> on the left and speaking quietly with clearly moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in an even, sober tone:\n<d>\n[中文]\n你應該在乎。因為從今天開始，你的卷宗只會越來越重。\n</d>\n[Shot 2]\n00:06-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 2> turning and walking into the cool shadow of the courthouse entrance in <Subject 3>, leaving <Subject 1> seated alone with the iced coffee cup in the dappled banyan sunlight.\noverall_soundscape:\nQuiet footsteps receding into shaded doorway, summer cicadas fading softly. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "你應該在乎。因為從今天開始，你的卷宗只會越來越重。",
+      "ref_ids": [
+        "char_shen",
+        "char_lin_ruoxi",
+        "env_courtyard_banyan",
+        "audio_lin_ruoxi"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s11_shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt, seated at his desk.\n<Subject 2> is the 62-year-old Taiwanese male law professor from <Picture 2> with the deep, authoritative, resonant voice and steady, sharp pacing from <Audio 2>: weathered lower jaw, stern mouth, gripping a black landline telephone receiver.\n<Subject 3> is the cramped Taiwanese prosecutor's desk space at five in the afternoon from <Picture 3>: manila case folders, black landline telephone, darkening window.\nsummary:\nUnlisted phone call rings on desk, intern lifts receiver in two-second silence, low-angle jaw and receiver close-up of professor speaking, intern straightens up respectfully.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> late afternoon office light, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of the black landline telephone ringing on the wooden desk in <Subject 3>, its small LCD showing no caller ID.\n[Shot 2]\n00:02-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> lifting the receiver in <Subject 3> for two silent seconds, cutting to a low-angle side close-up cropped below the nose bridge of <Subject 2>'s weathered jaw and hand gripping the black receiver, speaking steadily with clearly moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a deep, steady tone:\n<d>\n[中文]\n聽說你今天把卷宗退回去了。\n</d>\n[Shot 3]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> freezing slightly at his desk in <Subject 3>, straightening his spine immediately and answering respectfully.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, respectful tone:\n<d>\n[中文]\n老師。\n</d>\noverall_soundscape:\nSharp landline ringtone, receiver lifted, two-second dead air before deep resonant voice into telephone mouthpiece. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "聽說你今天把卷宗退回去了。老師。",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_shen_desk",
+        "audio_shen",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s11_shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 62-year-old Taiwanese male law professor from <Picture 2> with the deep, authoritative, resonant voice and steady, sharp pacing from <Audio 2>: weathered lower face, stern mouth, holding a black landline telephone receiver.\n<Subject 3> is the cramped Taiwanese prosecutor's desk space at five in the afternoon from <Picture 3>: manila case folders, case checklist, darkening window.\nsummary:\nExtreme close-up of professor's mouth speaking into telephone receiver to relay director's complaint, cut to intern staring at case checklist and refusing to stamp flawed file.\ndetailed_description:\n35mm realistic Taiwanese cinema style, clean bottom frame.\n[Shot 1]\n00:00-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme close-up of <Subject 2>'s mouth and jaw against a dimly lit, shallow-depth-of-field background, holding a black landline telephone receiver close to his lips as he speaks steadily with clearly moving lips.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a dry, knowing tone:\n<d>\n[中文]\n周主任剛剛打電話給我抱怨了。他說你年輕氣盛，不給基層面子，還說這案子要是拖延，責任要算在你頭上。\n</d>\n[Shot 2]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> looking down at the printed case checklist on his desk in <Subject 3>, holding his phone receiver and replying firmly with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, resolute tone:\n<d>\n[中文]\n卷宗少了十分鐘。我不能蓋章。\n</d>\noverall_soundscape:\nQuiet late afternoon office, deep resonant voice speaking closely into telephone mouthpiece, faint wind tapping the windowpane. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 13,
+      "dialog": "周主任剛剛打電話給我抱怨了。他說你年輕氣盛，不給基層面子，還說這案子要是拖延，責任要算在你頭上。卷宗少了十分鐘。我不能蓋章。",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_shen_desk",
+        "audio_shen",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s11_shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, white dress shirt.\n<Subject 2> is the 62-year-old Taiwanese male law professor from <Picture 2> with the deep, authoritative, resonant voice and steady, sharp pacing from <Audio 2>: weathered hand, stern lower jaw and lips.\n<Subject 3> is the cramped Taiwanese prosecutor's desk space at five in the afternoon from <Picture 3>: wall clock, darkening window, case folders.\nsummary:\nClose-up of professor's single hand flipping a page, cut to rear three-quarter jaw and receiver close-up as he summons intern at seven, intern glances at clock and asks if tonight.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> darkening afternoon office, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up on a dimly lit wooden desk showing only one weathered hand of <Subject 2> turning a single printed sheet of paper, with no telephone and no other hand in frame.\nDialogue:\n<Subject 2> (off-screen, with the voice of <Audio 2>) says, speaking in a deep, deliberate tone:\n<d>\n[中文]\n做得好。但我打這通電話，不是為了誇你。\n</d>\n[Shot 2]\n00:02-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Tight rear three-quarter side close-up angled past <Subject 2>'s shoulder with his upper face out of frame, focusing solely on his lower jaw, moving lips, and only one hand holding a black landline telephone receiver to his ear and mouth, his other arm completely out of frame.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a deep, deliberate tone:\n<d>\n[中文]\n晚上七點，來我辦公室一趟。我有樣東西要給你看。\n</d>\n[Shot 3]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> glancing up toward the office clock in <Subject 3> and asking concisely into the receiver.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, questioning tone:\n<d>\n[中文]\n今晚？\n</d>\noverall_soundscape:\nCrisp paper turning on desk, deep resonant voice on telephone, rising evening wind outside glass window. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "做得好。但我打這通電話，不是為了誇你。晚上七點，來我辦公室一趟。我有樣東西要給你看。今晚？",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_shen_desk",
+        "audio_shen",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch04_s11_shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, dark gray suit jacket, white dress shirt, dark blue briefcase.\n<Subject 2> is the 62-year-old Taiwanese male law professor from <Picture 2> with the deep, authoritative, resonant voice from <Audio 1>: stern lips and chin, weathered hand holding black telephone receiver.\n<Subject 3> is the cramped Taiwanese prosecutor's desk space at dusk from <Picture 3>: darkening window buffeted by wind, bottom drawer, landline phone.\nsummary:\nShadowed profile close-up of professor's mouth and hand hanging up phone, wind beats dusk window, intern retrieves deep blue book from drawer into briefcase, fade to black.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> gusty dusk interior, fade to black, clean bottom frame.\n[Shot 1]\n00:00-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Tight side-profile close-up cropped below the eyes of <Subject 2>'s chin, moving lips, and hand holding the black receiver in dim shadow, lowering the handset as his last words end.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in a quiet, knowing tone:\n<d>\n[中文]\n嗯。反正你今晚也睡不著。\n</d>\n[Shot 2]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 1> setting down his receiver in <Subject 3> as twilight darkens outside and strong gusts of wind rattle the glass window.\n[Shot 3]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Close-up of <Subject 1> pulling open the bottom desk drawer in <Subject 3>, lifting out the deep blue hardcover book with visible spine text \"法益真實論\", and sliding it into his dark blue briefcase.\n[Shot 4]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> in his dark gray suit lifting his dark blue briefcase in the dim room of <Subject 3>, slowly fading to black.\noverall_soundscape:\nPhone disconnect click, handset resting on cradle, rising wind rattling windowpane, metal drawer track, briefcase clasp snapping shut as wind swells into black. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "嗯。反正你今晚也睡不著。",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_shen_desk",
+        "audio_professor"
+      ],
+      "music_prompt": "Low, somber cello drone with sparse, resonant piano notes, understated and ominous, fading into darkness.",
+      "music_duration": 10
+    }
+  ]
+}

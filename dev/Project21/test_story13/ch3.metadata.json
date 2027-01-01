@@ -1,23 +1,20 @@
 {
   "projectKey": "test_story13/ch3.json",
-  "name": "",
+  "name": "負罪者：審判之前 第三章：第一滴血",
   "description": "",
-  "updatedAt": "2027-01-01T08:48:05.709Z",
+  "updatedAt": "2027-01-01T12:26:08.256Z",
   "selectedRefs": {
     "audio_shen": "t2v_1798732939779_00001_.wav",
     "audio_lin_ruoxi": "t2v_1798733013275_00001_.wav"
   },
   "selectedVideos": {},
   "ignoredVideos": [],
-  "flaggedShots": [
-    "ch03_s07_shot_01",
-    "ch03_s07_shot_03"
-  ],
+  "flaggedShots": [],
   "generation": {
     "width": 352,
     "height": 608,
     "turbo": true,
-    "refModel": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+    "refModel": "zImageUltimateNSFW_v20.safetensors",
     "refTypes": [
       "character",
       "env",
