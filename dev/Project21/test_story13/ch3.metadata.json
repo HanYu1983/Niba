@@ -1,0 +1,46 @@
+{
+  "projectKey": "test_story13/ch3.json",
+  "name": "",
+  "description": "",
+  "updatedAt": "2027-01-01T08:48:05.709Z",
+  "selectedRefs": {
+    "audio_shen": "t2v_1798732939779_00001_.wav",
+    "audio_lin_ruoxi": "t2v_1798733013275_00001_.wav"
+  },
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "ch03_s07_shot_01",
+    "ch03_s07_shot_03"
+  ],
+  "generation": {
+    "width": 352,
+    "height": 608,
+    "turbo": true,
+    "refModel": "beretMixZIT_v50Bf16Fp8Int8.safetensors",
+    "refTypes": [
+      "character",
+      "env",
+      "audio"
+    ]
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  },
+  "music": {
+    "volume": 0.35,
+    "duck": true,
+    "fade": 1.2
+  }
+}

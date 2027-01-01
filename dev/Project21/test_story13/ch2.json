@@ -172,7 +172,8 @@
         "audio_lin_ruoxi"
       ],
       "music_prompt": "",
-      "music_duration": 0
+      "music_duration": 0,
+      "preview": false
     },
     {
       "id": "ch02_s02_shot_07",
@@ -187,7 +188,8 @@
         "audio_lin_ruoxi"
       ],
       "music_prompt": "",
-      "music_duration": 0
+      "music_duration": 0,
+      "preview": false
     },
     {
       "id": "ch02_s02_shot_08",
