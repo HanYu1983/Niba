@@ -35,8 +35,10 @@
  *
  * Media lookup:
  *   <json dir>/output/<json base>/refs/<ref id>/
- *     image: first image file
- *     audio: <json base>.metadata.json selectedRefs[<id>] if present, else newest t2v_<ts>_*.wav
+ *     both kinds: <json base>.metadata.json selectedRefs[<id>] wins if that file exists;
+ *                 otherwise the newest file of the right kind (mtime, then name stamp/index)
+ *     image: *.png / *.jpg / *.webp / *.bmp
+ *     audio: *.wav / *.mp3 / ...
  *
  * State lives in <output>/canvas_state.json, so re-running the script is idempotent:
  * existing nodes are verified with `node show` and reused; missing ones are recreated.
@@ -154,6 +156,20 @@ function writeJson(file, value) {
   renameSync(tmp, file);
 }
 
+function mtimeOf(file) {
+  try {
+    return statSync(file).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Pick the file to upload for one ref:
+ *   1. <json base>.metadata.json selectedRefs[ref.id] if it names a file that exists here
+ *   2. otherwise the most recently created file of the expected kind (mtime, then name
+ *      stamp/index as tie-breakers) — i.e. the latest generated plate / audio
+ */
 function resolveRefFile(ref, refsDir, metadata, { optional = false } = {}) {
   const dir = join(refsDir, ref.id);
   if (!existsSync(dir)) {
@@ -167,23 +183,31 @@ function resolveRefFile(ref, refsDir, metadata, { optional = false } = {}) {
       return false;
     }
   });
-  if (kindOf(ref) === "audio") {
-    const selected = metadata?.selectedRefs?.[ref.id];
-    if (selected && files.includes(selected)) return join(dir, selected);
-    const wavs = files.filter((f) => AUDIO_RE.test(f));
-    if (!wavs.length) {
-      if (optional) return null;
-      throw new Error(`no audio file for ref ${ref.id} in ${dir}`);
-    }
-    wavs.sort((a, b) => stampOf(b) - stampOf(a) || statSync(join(dir, b)).mtimeMs - statSync(join(dir, a)).mtimeMs);
-    return join(dir, wavs[0]);
+
+  // 1) explicit pick from metadata
+  const selected = metadata?.selectedRefs?.[ref.id];
+  if (selected && files.includes(selected)) return join(dir, selected);
+  if (selected) {
+    console.warn(`[warn] ${ref.id}: selectedRefs names ${selected}, which is not in ${dir}; using the newest file instead`);
   }
-  const imgs = files.filter((f) => IMAGE_RE.test(f)).sort();
-  if (!imgs.length) {
+
+  // 2) newest file of the expected kind
+  const isAudio = kindOf(ref) === "audio";
+  const candidates = files.filter((f) => (isAudio ? AUDIO_RE : IMAGE_RE).test(f));
+  if (!candidates.length) {
     if (optional) return null;
-    throw new Error(`no image file for ref ${ref.id} in ${dir}`);
+    throw new Error(`no ${isAudio ? "audio" : "image"} file for ref ${ref.id} in ${dir}`);
   }
-  return join(dir, imgs[0]);
+  candidates.sort((a, b) => {
+    const ta = mtimeOf(join(dir, a));
+    const tb = mtimeOf(join(dir, b));
+    if (tb !== ta) return tb - ta;
+    const sa = stampOf(a);
+    const sb = stampOf(b);
+    if (sb !== sa) return sb - sa;
+    return b.localeCompare(a, undefined, { numeric: true });
+  });
+  return join(dir, candidates[0]);
 }
 
 /** Pair each character with an audio ref. Default rule: same id suffix (char_f -> aud_f). */
@@ -930,6 +954,7 @@ function main() {
   if (report.webUrl) lines.push(`url:    ${report.webUrl}`);
   lines.push(`model:  ${spec.model} / ${mode} / ${ratio.value} / ${resolution.value}${rawPrompt ? " / raw-prompt" : ""}`);
   lines.push(`refs:   ${report.counts.images} image (${report.counts.envs} env), ${report.counts.audios} audio`);
+  for (const r of refPlan) lines.push(`  - ${r.id} (${r.mediaType}${r.env ? ", env" : ""}): ${r.file ?? "(no file)"}`);
   lines.push(`elements: ${elementPlan.map((e) => `${e.id}${e.voiceRefId ? `(voice ${e.voiceRefId})` : ""}`).join(", ") || "(none)"}`);
   lines.push(`shots:  ${shotPlan.length} video node(s)${dryRun ? " (planned)" : ""}`);
   for (const s of shotPlan) {
