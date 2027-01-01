@@ -710,6 +710,26 @@ body {
   background: var(--bad);
 }
 
+/* 預覽模式開關：勾選時用青綠色標示，和瑕疵（紅）／忽略（黃）區隔。 */
+.preview-switch input:checked {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.preview-switch input:checked::after {
+  background: #38bdf8;
+}
+
+.preview-switch:has(input:checked) {
+  color: #7dd3fc;
+}
+
+.preview-hint {
+  margin: 0;
+  font-size: 11px;
+  color: #7dd3fc;
+}
+
 /* ---------- 分鏡卡片：影片區塊 / 音樂區塊 ---------- */
 
 .shot-block {

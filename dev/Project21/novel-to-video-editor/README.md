@@ -412,7 +412,7 @@ UI 流程：
 
 - 只動指定欄位，其餘欄位（包含 `refs`、`render` 等工具自訂欄位）原樣保留；寫回維持 2 空白縮排與結尾換行。
 - `duration` 必須是 `0-60` 的整數（UI 也照此驗證），`prompt` 可為空字串。
-- `updateShot` 也接受 `musicPrompt` / `musicDuration` / `musicVolume`，用來改寫 v2 劇本分鏡的 `music_prompt`（字串）、`music_duration`（>= 0 的秒數）與 `music_volume`（0–2 的相對音量，1 = 跟隨全域、0 = 靜音）。
+- `updateShot` 也接受 `musicPrompt` / `musicDuration` / `musicVolume`，用來改寫 v2 劇本分鏡的 `music_prompt`（字串）、`music_duration`（>= 0 的秒數）與 `music_volume`（0–2 的相對音量，1 = 跟隨全域、0 = 靜音）；也接受 `preview`（布林，預設 `false`），對應劇本 JSON 的 `shots[].preview`，開啟後該分鏡生成影片時忽略全域尺寸／turbo 設定，改用目前選擇方向的最小尺寸＋ turbo（見下方「預覽模式」）。
 - 寫入後會清掉 scanner 的解析快取，下一次查詢立刻反映新值。
 - 對應 UI：參考圖卡片的「編輯」在標題右側；分鏡卡片分成**影片**與**音樂**兩個區塊，各自的「編輯」按鈕在各自區塊的標題列（影片改 prompt / duration，音樂改 `music_prompt` / `music_duration` / `music_volume`，音量以百分比 0–200% 編輯）。分鏡標題列右側依序是 ↑／↓（調整順序）、「忽略合併」與「標記瑕疵」開關、以及「RAW」按鈕：開關與 RAW 都屬於分鏡 JSON 元素的操作，所以集中在標題列；「RAW」編輯整個分鏡物件的原始 JSON（含影片與音樂欄位）。
 
@@ -432,6 +432,7 @@ v2 劇本把配樂資訊放在每個 `shots[]` 元素裡：
 ```
 
 - 這三個欄位可省略：`music_prompt` 預設空字串、`music_duration` 預設 `0`、`music_volume` 預設 `1`；`music_duration` 必須是 >= 0 的數字，`music_volume` 必須是 0–2 的數字（1 = 跟隨全域音量、0 = 靜音）。
+- 分鏡另有 `preview`（布林，預設 `false`）：開啟時該分鏡生成影片忽略全域尺寸／turbo，改用目前方向的**最小尺寸＋ turbo**（直式 `352×608`、橫式 `608×352`）。由分鏡卡片「生成影片」左側的「預覽」勾選切換，API 用 `updateShot(preview: true|false)`；`preview` 必須是布林值。
 - UI 的音樂區塊會顯示音樂提示詞、音樂長度、音量百分比、已生成的音樂檔數量與最新檔案的播放器；「生成音樂」按鈕呼叫 `generateShotMusic(projectKey, shotId)`。
 - 真實模式會叫用 `workspace/tools/generate_music_from_json_v2.mjs --json <劇本> --output <output/劇本/music> --id <shotId> --force`，產物落在 `output/<劇本檔名>/music/<shotId>/<shotId>_NNNNN_.mp3`；`music_prompt` 為空時按鈕停用、API 也會拒絕。
 - `music_duration` 為 0 時，工具與 API 會退回使用該分鏡的 `duration` 當作配樂長度。
@@ -495,6 +496,7 @@ UI 的「參考圖」與「分鏡」區塊標題旁各有一個「生成全部�
 - **分鏡**：改為**投稿 + 背景下載 + 狀態輪詢**。`submitVideoBatch` 逐筆呼叫 `generate_videos_from_json.mjs`（工具本身 `wait:false`）寫入 `render_jobs.json` 後立即回傳，HTTP 不會長時間掛起。服務端的 `videoJobService` 每隔 `generation.video.downloadPollSec`（預設 15 秒）對有待處理工作的專案執行 `download_videos_from_json.mjs --no-wait`，抓到一片就寫一片到 `video/<shotId>/`。前端每 5 秒用 `videoBatchStatus` 更新進度；可關閉或重整頁面，回到專案時會自動從服務端恢復追蹤。「停止追蹤」只停前端輪詢，背景下載仍會繼續。
 - 分鏡批次會跳過勾選「忽略合併」的項目；缺少參考圖的分鏡記為投稿失敗，不影響其他分鏡。
 - 分鏡區塊上方的「生成設定」可選尺寸（8 種，直式／橫式各 4 種）與 turbo 開關；**變更立即寫回該專案的 metadata**，之後的單筆／批次生成都照這組設定。預設 `352×608`、使用 turbo；設定只影響新生成的影片。
+- **預覽模式（分鏡卡片「生成影片」左側的「預覽」勾選）**：勾選後寫回劇本 JSON 的 `shots[].preview`；該分鏡送出 ComfyUI 時**忽略上方的尺寸與 turbo 設定**，沿用目前選擇的直式／橫式，改用該方向的**最小尺寸**（直式 `352×608`、橫式 `608×352`）並**強制加 `--turbo`**。單筆「生成影片」與批次投稿（`submitVideoBatch`）都適用，各分鏡獨立判斷；勾選時卡片下方會顯示實際會用的尺寸與「＋ turbo」。未勾選的分鏡照全域設定；關閉預覽後該分鏡恢復使用全域設定。
 - **引用類型（打勾）**：同一列有 `character`、`env`、`audio` 三個勾選（其他類型之後再加），決定影片生成時哪些類型的參考會被送進 r2v；預設只勾 `character` 與 `audio`。未勾選的參考不 stage、不列入「缺少參考」檢查，工具收到對應的 `--ref-types <類型,...>`；至少要保留一種勾選（全部取消會被拒絕）。變更立即寫回 metadata `generation.refTypes`，只影響之後的生成。分鏡卡片「參考圖」列的 ref id 在被允許的類型內時以**粗體**顯示（滑過可看類型與是否會被引用送進生成），未勾選類型則維持一般字重。
 - **參考圖模型**：參考圖區塊上方的「參考圖模型」下拉會呼叫唯讀的 `refModels` query → `workspace/tools/list_zit_models.mjs`（只讀 ComfyUI `/object_info/UNETLoader`，**不會送出任何生成工作**），列出可用的 z-image turbo（zit）模型。選擇後立即寫入 metadata `generation.refModel`，之後的單筆與「生成全部」都會帶 `--model <檔名>`。ComfyUI 離線時仍會保留目前值與 config 預設模型，可按「重新整理模型」重試；已生成的參考圖不受影響。
 - 批次生成都不寫 metadata；新版本會被工具自動使用，只有手動點選版本才會記錄選用。
@@ -765,7 +767,7 @@ mutation {
   ) { success message targetId shots { id duration } }
 }
 
-# 修改分鏡的 prompt / duration / music_prompt / music_duration / music_volume（可只傳其中幾個）
+# 修改分鏡的 prompt / duration / music_prompt / music_duration / music_volume / preview（可只傳其中幾個）
 mutation {
   updateShot(
     projectKey: "test_story5/story.json"
@@ -775,7 +777,8 @@ mutation {
     musicPrompt: "Low, somber cello drone with sparse piano notes"
     musicDuration: 30
     musicVolume: 0.8
-  ) { success message targetId shots { id prompt duration music_prompt music_duration music_volume } }
+    preview: true
+  ) { success message targetId shots { id prompt duration music_prompt music_duration music_volume preview } }
 }
 
 # 依分鏡的 music_prompt / music_duration 提交 ComfyUI 生成配樂
@@ -1052,7 +1055,7 @@ novel-to-video-editor/
 - `outputDirName` 可由 config 調整（預設 `output`），其餘 URL 規則與文件一致。
 - Mock 參考圖使用 `.svg`（瀏覽器可直接顯示）；真實生成器可輸出任意支援的圖片格式。
 - 額外提供 `autoSelectLatest` mutation（文件未定義）：用來把外部流程已寫入、但 metadata 尚未選用的素材一次補選，避免逐一點選；不改動既有選擇。
-- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration（`updateShot` 另可改 `music_prompt` / `music_duration` / `music_volume`）。
+- 額外提供 `updateReference` / `updateShot` mutation（文件未定義）：就地改寫劇本 JSON 的 prompt / duration（`updateShot` 另可改 `music_prompt` / `music_duration` / `music_volume` / `preview`）。
 - 額外提供 `generateShotMusic` mutation（文件未定義）：依分鏡的 `music_prompt` / `music_duration` 生成配樂到 `output/<劇本>/music/<shotId>/`；UI 音樂區塊的「生成音樂」按鈕使用此 mutation。
 - 額外提供 `moveShot` mutation（文件未定義）：把指定分鏡在 `shots[]` 中前移或後移一格（`direction: "up" | "down"`），直接改寫劇本 JSON；UI 分鏡卡片的 `↑`／`↓` 按鈕即使用此 API。
 - 額外提供 `projectRawJson` / `updateRawJson`（文件未定義）：讀取原始劇本文字與整份覆蓋；覆蓋前會驗證 `references` / `shots` 格式。

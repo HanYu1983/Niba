@@ -21,6 +21,8 @@ export const typeDefs = /* GraphQL */ `
     music_duration: Float!
     "v2 劇本：此分鏡的音樂相對音量（線性 0–2，1 = 跟隨全域音量，0 = 靜音）。"
     music_volume: Float!
+    "預覽模式：為 true 時生成影片忽略生成尺寸／turbo 設定，改用目前選擇的直式／橫式最小尺寸＋ turbo。"
+    preview: Boolean!
   }
 
   "metadata.json 中已選用的單筆資源。"
@@ -741,7 +743,7 @@ export const typeDefs = /* GraphQL */ `
     updateReference(projectKey: ID!, refId: ID!, prompt: String!): UpdateItemResult!
 
     """
-    修改某個分鏡的 prompt / duration / music_prompt / music_duration / music_volume（可只傳其中幾個），
+    修改某個分鏡的 prompt / duration / music_prompt / music_duration / music_volume / preview（可只傳其中幾個），
     直接寫回劇本 JSON。
     """
     updateShot(
@@ -753,6 +755,8 @@ export const typeDefs = /* GraphQL */ `
       musicDuration: Float
       "分鏡音樂相對音量（線性 0–2，1 = 跟隨全域音量，0 = 靜音）。"
       musicVolume: Float
+      "預覽模式：true 時生成影片忽略尺寸／turbo 設定，改用目前方向最小尺寸＋ turbo。"
+      preview: Boolean
     ): UpdateItemResult!
 
     """

@@ -153,7 +153,7 @@ async function main() {
         key
         data {
           references { id type prompt }
-          shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume }
+          shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume preview }
           metadata { name description updatedAt selectedRefs { targetId fileName url } selectedVideos { targetId fileName url } ignoredVideos flaggedShots generation { width height turbo refModel refTypes } links { targetKey targetName targetExists } music { volume duck fade } }
         }
         assets {
@@ -400,6 +400,37 @@ async function main() {
     await queryOk(M_GENERATION, { k: 'demo/story.json', rt: ['character', 'audio'] });
     checks.push('分鏡生成設定（尺寸／turbo）與參考圖模型寫入 metadata');
     checks.push('引用類型白名單（generation.refTypes）');
+
+    // 2d-3. 分鏡預覽模式：shots[].preview 預設 false，updateShot 可開關並寫回劇本 JSON
+    assert(
+      detail.data.shots.every((shot) => shot.preview === false),
+      `分鏡 preview 預設應為 false，實際 ${JSON.stringify(detail.data.shots.map((shot) => shot.preview))}`,
+    );
+    const previewOn = (await queryOk(`mutation($k: ID!, $s: ID!) {
+      updateShot(projectKey: $k, shotId: $s, preview: true) {
+        success message shots { id preview }
+      }
+    }`, { k: 'demo/story.json', s: 'shot_02' })).updateShot;
+    assert(
+      previewOn.success && previewOn.message.includes('預覽')
+      && previewOn.shots.find((shot) => shot.id === 'shot_02').preview === true
+      && previewOn.shots.find((shot) => shot.id === 'shot_01').preview === false,
+      `updateShot preview=true 應只開啟該分鏡的預覽模式，實際：${JSON.stringify(previewOn)}`,
+    );
+    const previewDisk = JSON.parse(await fs.readFile(path.join(demoDir, 'story.json'), 'utf8'));
+    assert(
+      previewDisk.shots[1].preview === true && previewDisk.shots[0].preview === undefined,
+      `preview 應寫回劇本 JSON 的對應分鏡，實際 ${JSON.stringify(previewDisk.shots.map((shot) => shot.preview))}`,
+    );
+    const previewOff = (await queryOk(`mutation($k: ID!, $s: ID!) {
+      updateShot(projectKey: $k, shotId: $s, preview: false) { success message shots { id preview } }
+    }`, { k: 'demo/story.json', s: 'shot_02' })).updateShot;
+    assert(
+      previewOff.success && previewOff.message.includes('預覽')
+      && previewOff.shots.find((shot) => shot.id === 'shot_02').preview === false,
+      `updateShot preview=false 應關閉預覽模式，實際：${JSON.stringify(previewOff)}`,
+    );
+    checks.push('分鏡預覽模式（shots[].preview）');
 
     // 3. 生成參考圖 A（autoSelect 預設 true）
     let generated = (await queryOk(`mutation($k: ID!, $r: ID!) {
@@ -1860,6 +1891,19 @@ async function main() {
       /\.gen-ref-types[\s\S]*?\.gen-check\b/.test(cssText),
       '引用類型勾選群組應有樣式',
     );
+    assert(
+      appJsText.includes('data-action="toggle-preview"')
+      && appJsText.includes('function previewSizeFor(')
+      && appJsText.includes('function togglePreview(')
+      && appJsText.includes('preview: $preview')
+      && appJsText.includes('preview-switch')
+      && appJsText.includes('class="preview-hint"'),
+      '分鏡影片區塊應有預覽勾選（左側）、預覽尺寸計算與 togglePreview',
+    );
+    assert(
+      /\.preview-switch input:checked[\s\S]*?\.preview-hint/.test(cssText),
+      '預覽開關與提示應有樣式',
+    );
     checks.push('專案名稱／排序與上傳標題自動代入');
 
     // 15c. 左側篩選（q）與排序（sort）同步到網址 hash
@@ -3005,6 +3049,67 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
       );
       checks.push('引用類型白名單過濾參考（--ref-types）');
 
+      // 24a-3. 分鏡預覽模式：勾選 preview 的分鏡忽略全域尺寸／turbo，改用目前方向最小尺寸＋ turbo
+      const previewDir = path.join(tempRoot, 'preview-live');
+      await fs.mkdir(previewDir, { recursive: true });
+      const previewStory = {
+        ...STORY,
+        shots: STORY.shots.map((shot) => ({ ...shot, preview: shot.id === 'shot_02' })),
+      };
+      await fs.writeFile(path.join(previewDir, 'story.json'), `${JSON.stringify(previewStory, null, 2)}\n`, 'utf8');
+      for (const reference of STORY.references) {
+        const refDir = path.join(previewDir, 'output', 'story', 'refs', reference.id);
+        await fs.mkdir(refDir, { recursive: true });
+        await fs.writeFile(path.join(refDir, 'plate.png'), 'fake-image');
+      }
+      await asyncGql(`mutation($k: ID!) {
+        updateGenerationSettings(projectKey: $k, width: 960, height: 544, turbo: false) { success }
+      }`, { k: 'preview-live/story.json' });
+      const previewSubmitted = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k) { success submitted failed items { shotId status } }
+      }`, { k: 'preview-live/story.json' })).submitVideoBatch;
+      assert(
+        previewSubmitted.success && previewSubmitted.submitted === previewStory.shots.length,
+        `預覽模式分鏡應可投稿，實際：${JSON.stringify(previewSubmitted)}`,
+      );
+      const previewArgs = JSON.parse(await fs.readFile(submitArgsLog, 'utf8')).slice(-previewStory.shots.length);
+      const argOf = (args, flag) => args[args.indexOf(flag) + 1];
+      const previewShot02Args = previewArgs.find((args) => argOf(args, '--id') === 'shot_02');
+      const previewShot01Args = previewArgs.find((args) => argOf(args, '--id') === 'shot_01');
+      assert(
+        argOf(previewShot02Args, '--width') === '608'
+        && argOf(previewShot02Args, '--height') === '352'
+        && previewShot02Args.includes('--turbo'),
+        `勾預覽的分鏡應使用橫式最小尺寸 608×352 + --turbo，實際：${JSON.stringify(previewShot02Args)}`,
+      );
+      assert(
+        argOf(previewShot01Args, '--width') === '960'
+        && argOf(previewShot01Args, '--height') === '544'
+        && previewShot01Args.includes('--no-turbo'),
+        `未勾預覽的分鏡應維持全域設定 960×544 --no-turbo，實際：${JSON.stringify(previewShot01Args)}`,
+      );
+      // 改成直式後，預覽分鏡應跟著換成直式最小尺寸 352×608（仍強制 turbo）
+      await asyncGql(`mutation($k: ID!) {
+        updateGenerationSettings(projectKey: $k, width: 544, height: 960, turbo: false) { success }
+      }`, { k: 'preview-live/story.json' });
+      const previewPortrait = (await asyncGql(`mutation($k: ID!) {
+        submitVideoBatch(projectKey: $k, shotIds: ["shot_02"]) { success submitted failed items { shotId status } }
+      }`, { k: 'preview-live/story.json' })).submitVideoBatch;
+      assert(previewPortrait.success && previewPortrait.submitted === 1,
+        `單獨投稿預覽分鏡應成功，實際：${JSON.stringify(previewPortrait)}`);
+      const previewPortraitArgs = JSON.parse(await fs.readFile(submitArgsLog, 'utf8')).at(-1);
+      assert(
+        argOf(previewPortraitArgs, '--width') === '352'
+        && argOf(previewPortraitArgs, '--height') === '608'
+        && previewPortraitArgs.includes('--turbo'),
+        `直式預覽分鏡應使用 352×608 + --turbo，實際：${JSON.stringify(previewPortraitArgs)}`,
+      );
+      checks.push('分鏡預覽模式（最小尺寸＋ turbo）');
+      // 停止 preview-live 的背景追蹤，避免清理 tempRoot 時還有 sweep 在讀檔（Windows EBUSY）。
+      await asyncGql(`mutation($k: ID!) {
+        resetVideoJobs(projectKey: $k) { success }
+      }`, { k: 'preview-live/story.json' });
+
       // 缺少 audio 參考檔時要明確指出是音訊
       const missingAudioDir = path.join(tempRoot, 'audio-missing');
       await fs.mkdir(missingAudioDir, { recursive: true });
@@ -3163,7 +3268,8 @@ console.log(JSON.stringify({ downloaded: rows.length, pending: [], failed: [] })
     for (const check of checks) console.log(`   - ${check}`);
   } finally {
     if (instance) await instance.close().catch(() => {});
-    await fs.rm(tempRoot, { recursive: true, force: true });
+    // Windows 上背景輪詢的假工具可能還在收尾，短暫鎖住 tempRoot；重試幾次再刪。
+    await fs.rm(tempRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

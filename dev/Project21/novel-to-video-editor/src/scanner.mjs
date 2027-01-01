@@ -119,6 +119,11 @@ export function normalizeProjectData(raw, label = '專案') {
       }
       musicVolume = item.music_volume;
     }
+    // 預覽模式：true 時生成影片忽略尺寸／turbo 設定，改用目前方向的最小尺寸＋ turbo。
+    if (item.preview !== undefined && item.preview !== null && typeof item.preview !== 'boolean') {
+      throw new ProjectValidationError(`${where}.preview 必須是布林值`);
+    }
+    const preview = item.preview === true;
 
     return {
       id,
@@ -129,6 +134,7 @@ export function normalizeProjectData(raw, label = '專案') {
       music_prompt: musicPrompt,
       music_duration: musicDuration,
       music_volume: musicVolume,
+      preview,
     };
   });
 

@@ -44,6 +44,21 @@ export function isSupportedVideoSize(width, height) {
   return VIDEO_SIZE_PRESETS.some((item) => item.width === width && item.height === height);
 }
 
+/**
+ * 預覽模式使用的尺寸：沿用目前選擇的直式／橫式（寬 > 高為橫式），
+ * 取該方向面積最小的 preset（直式 352×608、橫式 608×352）。
+ * 預覽一律使用 turbo（見 resolvers 的 generationConfigFor）。
+ */
+export function previewVideoSize(generation) {
+  const current = normalizeVideoSize(generation?.width, generation?.height);
+  const landscape = current.width > current.height;
+  const candidates = VIDEO_SIZE_PRESETS.filter((item) => (item.width > item.height) === landscape);
+  const pool = candidates.length ? candidates : VIDEO_SIZE_PRESETS;
+  return pool.reduce((best, item) => (
+    item.width * item.height < best.width * best.height ? item : best
+  ), pool[0]);
+}
+
 function normalizeVideoSize(width, height) {
   const w = Math.round(Number(width));
   const h = Math.round(Number(height));

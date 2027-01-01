@@ -345,7 +345,7 @@ const Q_PROJECT = `
       key
       data {
         references { id type prompt }
-        shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume }
+        shots { id prompt duration dialog ref_ids music_prompt music_duration music_volume preview }
         metadata {
           name
           description
@@ -493,7 +493,7 @@ const M_UPDATE_REF = `
 `;
 
 const M_UPDATE_SHOT = `
-  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int, $musicPrompt: String, $musicDuration: Float, $musicVolume: Float) {
+  mutation UpdateShot($projectKey: ID!, $shotId: ID!, $prompt: String, $duration: Int, $musicPrompt: String, $musicDuration: Float, $musicVolume: Float, $preview: Boolean) {
     updateShot(
       projectKey: $projectKey
       shotId: $shotId
@@ -502,6 +502,7 @@ const M_UPDATE_SHOT = `
       musicPrompt: $musicPrompt
       musicDuration: $musicDuration
       musicVolume: $musicVolume
+      preview: $preview
     ) {
       success projectKey targetId message
     }
@@ -2465,12 +2466,14 @@ function renderRefCard(reference, asset, metadata) {
 
 function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0, musicAsset = null) {
   const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`)
-    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`) || isBusy(`music:${shot.id}`);
+    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`) || isBusy(`music:${shot.id}`) || isBusy(`preview:${shot.id}`);
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
   const ignored = Boolean(asset?.isIgnored);
   const flagged = Boolean(asset?.isFlagged);
+  const preview = Boolean(shot.preview);
+  const previewSize = previewSizeFor(metadata?.generation);
   const selectedEntry = metadata.selectedVideos.find((entry) => entry.targetId === shot.id);
   const previewUrl = selectedEntry?.url || asset?.selectedUrl || urls[0] || null;
 
@@ -2519,10 +2522,15 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
           <div class="chips">${versionChips('video', shot.id, files, selectedFile)}</div>
         </div>
         <div class="card-actions">
+          <label class="switch preview-switch" title="勾選後，生成影片忽略上方尺寸與 turbo 設定，改用目前選擇的${esc(previewSize.orientation)}最小尺寸（${previewSize.width}×${previewSize.height}）＋ turbo 提交 ComfyUI">
+            <input type="checkbox" data-action="toggle-preview" data-id="${esc(shot.id)}" ${preview ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+            預覽
+          </label>
           <button type="button" class="btn primary" data-action="generate-video" data-id="${esc(shot.id)}" ${busy ? 'disabled' : ''}>
             ${isBusy(`video:${shot.id}`) ? '生成中…' : '生成影片'}
           </button>
-        </div>`;
+        </div>
+        ${preview ? `<p class="preview-hint">預覽模式：忽略上方生成設定，使用 ${esc(previewSize.orientation)}最小尺寸 ${previewSize.width}×${previewSize.height} ＋ turbo 提交</p>` : ''}`;
 
   const musicBody = editingMusic
     ? renderEditForm('shot-music', shot.id, { musicPrompt, musicDuration, musicVolume })
@@ -2808,6 +2816,21 @@ function generationRefTypes(generation = {}) {
     ? generation.refTypes.map((value) => String(value).toLowerCase()).filter(Boolean)
     : [];
   return stored.length ? stored : [...DEFAULT_REF_TYPES];
+}
+
+/**
+ * 預覽模式使用的尺寸：沿用目前選擇的直式／橫式，取該方向面積最小的選項。
+ * 與後端 metadataService.previewVideoSize 同一套規則（直式 352×608、橫式 608×352）。
+ */
+function previewSizeFor(generation = {}) {
+  const width = Number(generation.width) || DEFAULT_VIDEO_SIZE.width;
+  const height = Number(generation.height) || DEFAULT_VIDEO_SIZE.height;
+  const landscape = width > height;
+  const pool = VIDEO_SIZE_OPTIONS.filter((item) => (item.width > item.height) === landscape);
+  const candidates = pool.length ? pool : VIDEO_SIZE_OPTIONS;
+  return candidates.reduce((best, item) => (
+    item.width * item.height < best.width * best.height ? item : best
+  ), candidates[0]);
 }
 
 /** 分鏡 tab 上方的生成設定：尺寸、turbo 與引用類型；變更就寫回專案 metadata。 */
@@ -3357,6 +3380,32 @@ async function toggleIgnore(shotId, ignored) {
     await refreshProject();
   } catch (error) {
     showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
+    renderProject();
+  }
+}
+
+/** 切換分鏡的預覽模式（寫回劇本 JSON 的 shots[].preview）。 */
+async function togglePreview(shotId, preview) {
+  if (!state.project) return;
+  const busyKey = `preview:${shotId}`;
+  if (isBusy(busyKey)) return;
+  state.busy.add(busyKey);
+  renderProject();
+
+  try {
+    const data = await gql(M_UPDATE_SHOT, { projectKey: state.project.key, shotId, preview });
+    if (preview) {
+      const size = previewSizeFor(state.project.data?.metadata?.generation);
+      showToast(`已開啟預覽模式：${shotId}（生成時使用 ${size.width}×${size.height}＋ turbo，忽略生成設定）`, 'ok');
+    } else {
+      showToast(data?.updateShot?.message || `已關閉預覽模式：${shotId}`, 'ok');
+    }
+    await refreshProject();
+  } catch (error) {
+    showToast(error.message, 'error');
+    renderProject();
   } finally {
     state.busy.delete(busyKey);
     renderProject();
@@ -4948,6 +4997,10 @@ projectView.addEventListener('change', (event) => {
   }
   if (input.matches('[data-action="toggle-flag"]')) {
     toggleFlag(input.dataset.id, input.checked);
+    return;
+  }
+  if (input.matches('[data-action="toggle-preview"]')) {
+    togglePreview(input.dataset.id, input.checked);
     return;
   }
   if (input.matches('[data-action="copy-ref-target"]')) {

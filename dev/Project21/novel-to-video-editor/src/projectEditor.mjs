@@ -80,6 +80,12 @@ function normalizeMusicVolume(volume) {
   return value;
 }
 
+function normalizePreview(preview) {
+  if (preview === undefined || preview === null) return undefined;
+  if (typeof preview !== 'boolean') throw new Error(`preview 必須是布林值，收到：${preview}`);
+  return preview;
+}
+
 /**
  * 讀回劇本原始文字（給 UI 的 raw JSON 編輯器／下載用）。
  * 這裡回傳磁碟上的原樣內容，不做任何正規化或重新縮排。
@@ -250,21 +256,23 @@ export async function updateReference(project, refId, { prompt } = {}) {
   return { refId, prompt: nextPrompt };
 }
 
-/** 修改某個 shot 的 prompt / duration / music_prompt / music_duration / music_volume（可只傳其中幾個）。 */
-export async function updateShot(project, shotId, { prompt, duration, musicPrompt, musicDuration, musicVolume } = {}) {
+/** 修改某個 shot 的 prompt / duration / music_prompt / music_duration / music_volume / preview（可只傳其中幾個）。 */
+export async function updateShot(project, shotId, { prompt, duration, musicPrompt, musicDuration, musicVolume, preview } = {}) {
   const nextPrompt = normalizePrompt(prompt);
   const nextDuration = normalizeDuration(duration);
   const nextMusicPrompt = normalizePrompt(musicPrompt);
   const nextMusicDuration = normalizeMusicDuration(musicDuration);
   const nextMusicVolume = normalizeMusicVolume(musicVolume);
+  const nextPreview = normalizePreview(preview);
   if (
     nextPrompt === undefined
     && nextDuration === undefined
     && nextMusicPrompt === undefined
     && nextMusicDuration === undefined
     && nextMusicVolume === undefined
+    && nextPreview === undefined
   ) {
-    throw new Error('沒有要修改的欄位（prompt / duration / music_prompt / music_duration / music_volume）');
+    throw new Error('沒有要修改的欄位（prompt / duration / music_prompt / music_duration / music_volume / preview）');
   }
 
   const raw = await readRaw(project);
@@ -276,6 +284,7 @@ export async function updateShot(project, shotId, { prompt, duration, musicPromp
   if (nextMusicPrompt !== undefined) shot.music_prompt = nextMusicPrompt;
   if (nextMusicDuration !== undefined) shot.music_duration = nextMusicDuration;
   if (nextMusicVolume !== undefined) shot.music_volume = nextMusicVolume;
+  if (nextPreview !== undefined) shot.preview = nextPreview;
   await writeRaw(project, raw);
   return {
     shotId,
@@ -284,6 +293,7 @@ export async function updateShot(project, shotId, { prompt, duration, musicPromp
     music_prompt: shot.music_prompt ?? '',
     music_duration: shot.music_duration ?? 0,
     music_volume: shot.music_volume ?? 1,
+    preview: shot.preview === true,
   };
 }
 

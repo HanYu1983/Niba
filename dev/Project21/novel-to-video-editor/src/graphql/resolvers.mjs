@@ -28,6 +28,7 @@ import {
   clearProjectLinks as clearProjectLinksMeta,
   clearShotVideoSelection,
   normalizeGenerationSettings,
+  previewVideoSize,
   readMetadata,
   removeProjectLink as removeProjectLinkMeta,
   resolveShotReferences,
@@ -120,11 +121,22 @@ function missingRefDetail(item) {
  * 參考圖模型同樣存 metadata，空字串時沿用 config 預設。
  * 生成時用專案設定覆寫 config 的預設值，其餘（seed、timeout…）仍沿用 config。
  */
-function generationConfigFor(config, metadata) {
+/**
+ * 依專案 metadata 產生實際生成用的 config。
+ * preview=true（分鏡勾了「預覽」）時忽略尺寸與 turbo 設定：
+ * 沿用目前選擇的直式／橫式，取該方向最小尺寸並一律加 turbo。
+ */
+function generationConfigFor(config, metadata, { preview = false } = {}) {
   const generation = metadata?.generation || {};
-  const width = Number(generation.width) || config.generation.video.width;
-  const height = Number(generation.height) || config.generation.video.height;
-  const turbo = typeof generation.turbo === 'boolean' ? generation.turbo : config.generation.video.turbo;
+  let width = Number(generation.width) || config.generation.video.width;
+  let height = Number(generation.height) || config.generation.video.height;
+  let turbo = typeof generation.turbo === 'boolean' ? generation.turbo : config.generation.video.turbo;
+  if (preview) {
+    const size = previewVideoSize(generation);
+    width = size.width;
+    height = size.height;
+    turbo = true;
+  }
   const refModel = typeof generation.refModel === 'string' && generation.refModel.trim()
     ? generation.refModel.trim()
     : config.generation.refs.model;
@@ -423,7 +435,7 @@ export function createResolvers(config, videoJobs = null) {
         // 重新生成時清掉手動選用，避免舊選用擋住新結果；完成後由「工具取最新」接手。
         await clearShotVideoSelection(project, shotId);
 
-        const generationConfig = generationConfigFor(config, metadata);
+        const generationConfig = generationConfigFor(config, metadata, { preview: Boolean(shot.preview) });
         const generated = config.useMock
           ? await generateMockShotVideo({ project, shot, config: generationConfig })
           : await realGenerateShotVideo({ project, shot, references, config: generationConfig });
@@ -489,11 +501,12 @@ export function createResolvers(config, videoJobs = null) {
         }
 
         const items = [];
-        const generationConfig = generationConfigFor(config, metadata);
         for (const shot of targets) {
           try {
+            // 每個分鏡可各自勾「預覽」：勾了就忽略全域尺寸／turbo，用該方向最小尺寸＋ turbo。
+            const shotConfig = generationConfigFor(config, metadata, { preview: Boolean(shot.preview) });
             if (config.useMock) {
-              await generateMockShotVideo({ project, shot, config: generationConfig });
+              await generateMockShotVideo({ project, shot, config: shotConfig });
               items.push({ shotId: shot.id, promptId: null, seed: null, status: 'ready', error: null });
               continue;
             }
@@ -506,7 +519,7 @@ export function createResolvers(config, videoJobs = null) {
               const detail = missing.map(missingRefDetail).join('、');
               throw new Error(`分鏡 ${shot.id} 缺少參考：${detail}`);
             }
-            const submitted = await submitShotVideo({ project, shot, references, config: generationConfig });
+            const submitted = await submitShotVideo({ project, shot, references, config: shotConfig });
             items.push({
               shotId: shot.id,
               promptId: submitted.promptId,
@@ -540,9 +553,12 @@ export function createResolvers(config, videoJobs = null) {
         const project = await loadProject(config, projectKey);
         if (config.useMock) {
           const metadata = await readMetadata(project);
-          const generationConfig = generationConfigFor(config, metadata);
           for (const shot of project.data.shots) {
-            await generateMockShotVideo({ project, shot, config: generationConfig });
+            await generateMockShotVideo({
+              project,
+              shot,
+              config: generationConfigFor(config, metadata, { preview: Boolean(shot.preview) }),
+            });
           }
           return {
             success: true,
@@ -633,9 +649,9 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration, musicPrompt, musicDuration, musicVolume }) => {
+      updateShot: safe(async (_parent, { projectKey, shotId, prompt, duration, musicPrompt, musicDuration, musicVolume, preview }) => {
         const project = await loadProject(config, projectKey);
-        const result = await writeShot(project, shotId, { prompt, duration, musicPrompt, musicDuration, musicVolume });
+        const result = await writeShot(project, shotId, { prompt, duration, musicPrompt, musicDuration, musicVolume, preview });
         const refreshed = await loadProject(config, projectKey);
         const parts = [];
         if (prompt !== undefined && prompt !== null) parts.push('prompt');
@@ -643,6 +659,7 @@ export function createResolvers(config, videoJobs = null) {
         if (musicPrompt !== undefined && musicPrompt !== null) parts.push('music_prompt');
         if (musicDuration !== undefined && musicDuration !== null) parts.push(`music_duration=${result.music_duration}s`);
         if (musicVolume !== undefined && musicVolume !== null) parts.push(`music_volume=${result.music_volume}`);
+        if (preview !== undefined && preview !== null) parts.push(`預覽=${result.preview ? '開啟' : '關閉'}`);
         return {
           success: true,
           projectKey: project.key,

@@ -2,19 +2,23 @@
   "projectKey": "test_story13/ch2.json",
   "name": "",
   "description": "",
-  "updatedAt": "2026-12-31T17:35:08.508Z",
+  "updatedAt": "2027-01-01T08:07:37.513Z",
   "selectedRefs": {},
-  "selectedVideos": {},
-  "ignoredVideos": [],
-  "flaggedShots": [
+  "selectedVideos": {
+    "ch02_s01_shot_02": "_ch02_s01_shot_02_00004_.mp4"
+  },
+  "ignoredVideos": [
     "ch02_s02_shot_04a",
+    "ch02_s02_shot_04b"
+  ],
+  "flaggedShots": [
     "ch02_s02_shot_04b"
   ],
   "generation": {
     "width": 416,
     "height": 736,
     "turbo": false,
-    "refModel": "",
+    "refModel": "moodyRealMix_zitV7.safetensors",
     "refTypes": [
       "character",
       "env",
