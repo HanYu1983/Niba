@@ -2,18 +2,24 @@
   "projectKey": "test_story13/ch4.json",
   "name": "負罪者：審判之前 第四章：卷宗的重量",
   "description": "",
-  "updatedAt": "2027-01-01T12:31:00.396Z",
+  "updatedAt": "2027-01-02T03:34:51.799Z",
   "selectedRefs": {
     "audio_lin_ruoxi": "t2v_1798733013275_00001_.wav",
     "audio_shen": "t2v_1798732939779_00001_.wav"
   },
-  "selectedVideos": {},
+  "selectedVideos": {
+    "ch04_s09_shot_01": "_ch04_s09_shot_01_00002_.mp4",
+    "ch04_s09_shot_02": "_ch04_s09_shot_02_00002_.mp4"
+  },
   "ignoredVideos": [],
-  "flaggedShots": [],
+  "flaggedShots": [
+    "ch04_s09_shot_02",
+    "ch04_s09_shot_05"
+  ],
   "generation": {
-    "width": 352,
-    "height": 608,
-    "turbo": true,
+    "width": 416,
+    "height": 736,
+    "turbo": false,
     "refModel": "",
     "refTypes": [
       "character",

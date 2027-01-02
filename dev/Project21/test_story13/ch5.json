@@ -1,0 +1,309 @@
+{
+  "references": [
+    {
+      "id": "char_shen",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 22-year-old Taiwanese male, full head and entire short neat black hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, deep-set eyes, high nose bridge, cold aloof expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_shen",
+      "type": "audio",
+      "prompt": "22-year-old Taiwanese young man with a calm, restrained, slightly detached voice and clear articulation, speaking in Taiwan-accented Standard Mandarin: \"今天報到的實習檢察官，沈惟德。\""
+    },
+    {
+      "id": "char_professor",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 62-year-old Taiwanese male, full head and entire graying hair completely visible with generous headroom above the top of the hair, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, stern deep-set eyes, sharp facial contours, neutral expression, front-facing with even studio lighting against a plain neutral gray background."
+    },
+    {
+      "id": "audio_professor",
+      "type": "audio",
+      "prompt": "62-year-old Taiwanese male law professor with a deep, authoritative, resonant voice and steady, sharp pacing, speaking in Taiwan-accented Standard Mandarin: \"判決書是寫給活著的人看的。\""
+    },
+    {
+      "id": "audio_lin_ruoxi",
+      "type": "audio",
+      "prompt": "27-year-old Taiwanese woman with a cool, measured, crisp voice and steady calm pacing, speaking in Taiwan-accented Standard Mandarin: \"檢察官，你的同情心，請留到法庭上用。\""
+    },
+    {
+      "id": "env_high_court_corridor",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a Taiwanese High Court office corridor at seven at night, no people, 35mm realistic Taiwanese cinema style. Long quiet hallway with most office lights turned off, polished terrazzo floor reflecting dim ambient light, wooden office doors with a warm yellow strip of light leaking from under one door, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "env_professor_office",
+      "type": "env",
+      "prompt": "Empty wide-angle interior of a senior Taiwanese High Court judge's office at night, no people, 35mm realistic Taiwanese cinema style. Floor-to-ceiling wooden bookshelves receding into deep shadow, only one green-banker's desk lamp lit on a large dark wood desk splitting the room into light and shadow, leather swivel chair, bottom wooden drawer, wall clock, and a large window overlooking glowing red highway taillights in the night distance, clean unedited frame with no text or overlays."
+    },
+    {
+      "id": "char_lin_ruoxi",
+      "type": "character",
+      "prompt": "Centered studio head-and-neck portrait of a 27-year-old Taiwanese woman, full head and dark hair tied in a neat low bun completely visible with generous headroom above the top of the head, nothing cropped at the top or sides, bottom edge cropped cleanly at the mid-neck with no shoulders, no collar, no shirt, and no clothing visible at all, showing only bare neck, cool composed features, calm sharp eyes, neutral aloof expression, front-facing with even studio lighting against a plain neutral gray background."
+    }
+  ],
+  "shots": [
+    {
+      "id": "ch05_s12_shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, dark gray suit, white dress shirt, carrying a dark blue briefcase.\n<Subject 2> is the Taiwanese High Court office corridor at night from <Picture 2>: dark closed doors, dim terrazzo floor, warm yellow light leaking under one door.\nsummary:\nDark court corridor, judge nameplate with warm light under door, intern knocking twice, heavier knock with paper rustle inside, brass doorknob turning.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> dim night corridor and warm doorway glow, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme wide shot of <Subject 2> with most office lights off and faint ambient light reflecting off the polished terrazzo floor.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Close-up of a brass nameplate mounted beside a wooden door in <Subject 2> displaying visible on-screen text \"刑事庭審判長 李正義\", with a thin strip of warm yellow light glowing from the gap beneath the door.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> standing before the door in <Subject 2>, knocking twice lightly and waiting.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> knocking twice more with heavier force in <Subject 2>, listening as paper crumples and smooths flat behind the door.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of a hand turning the brass doorknob in <Subject 2> as the wooden door swings open.\noverall_soundscape:\nSoft footsteps on terrazzo floor, quiet stillness, two light knocks, two heavier knocks followed by paper crumpling and flattening inside, brass latch clicking and door hinge creaking.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_shen",
+        "env_high_court_corridor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_01",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1>: white dress shirt with rolled-off jacket, loosened dark tie, hunched shoulders.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: single green-shaded banker's lamp, floor-to-ceiling bookshelves, dark desk.\nsummary:\nLamp-lit shadowy office, judge hunched with back to door, blank seal box on judgment paper, poised fountain pen, tear blooming ink.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> stark chiaroscuro under green banker's lamp, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot of <Subject 2> lit only by a single green-shaded banker's lamp, splitting the floor-to-ceiling bookshelves into bright pools and deep shadow.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot from behind <Subject 1> seated with his back to the door in <Subject 2>, his suit jacket draped over the chair back, shoulders slumped forward in a white dress shirt and loosened dark tie.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert close-up of a formal legal document on the desk in <Subject 2> showing visible on-screen header text \"臺灣高等法院刑事判決\" with an empty presiding judge seal box.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of a black fountain pen hovering motionless a few millimeters above the paper in <Subject 2>.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme close-up of the paper surface in <Subject 2> as a single clear teardrop falls from above onto freshly written black ink, blooming into a soft wet ring.\noverall_soundscape:\nSteady mechanical wall-clock second hand ticking, faint soft splash of teardrop hitting paper.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_02",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, dark gray suit, white dress shirt, carrying dark blue briefcase.\n<Subject 2> is the 62-year-old graying male judge from <Picture 2> with the deep, authoritative voice from <Audio 1>: white dress shirt, loosened dark tie.\n<Subject 3> is the senior High Court judge's office at night from <Picture 3>: green banker's lamp, heavy wooden door, wall clock.\nsummary:\nIntern pauses at doorway, judge wipes eye without turning and tells him to close the door, intern shuts door softly.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> green-lamp chiaroscuro, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> standing motionless at the open doorway of <Subject 3>, neither stepping forward nor backing away while the wall clock ticks.\n[Shot 2]\n00:03-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the left in <Subject 3> drawing a quiet breath and wiping the corner of his eye with his thumb without turning around, speaking low.\nDialogue:\n<Subject 2> (with the voice of <Audio 1>) says, speaking in a quiet, weary tone:\n<d>\n[中文]\n進來吧。把門帶上。\n</d>\n[Shot 3]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> stepping inside <Subject 3> and gently pulling the wooden door shut behind him.\noverall_soundscape:\nWall-clock second hand ticking steadily, soft sniffle, gentle click of door latch closing. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "進來吧。把門帶上。",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_03",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, reddened eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, leather swivel chair, dark wooden desk.\nsummary:\nJudge sets pen down, swivels chair around with reddened sharp eyes, mentions media vans downstairs and director's complaint.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> on the left in <Subject 2> setting his black fountain pen down and slowly swiveling his leather chair toward the right, his eyes reddened yet piercing as he speaks steadily with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, sharp tone:\n<d>\n[中文]\n你來的時候，應該看見樓下的媒體車了。周主任今天跟檢察長說，你是我的學生，所以才這麼愛搞事。\n</d>\noverall_soundscape:\nFountain pen resting on paper, quiet swivel chair squeak, steady clock ticking. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "你來的時候，應該看見樓下的媒體車了。周主任今天跟檢察長說，你是我的學生，所以才這麼愛搞事。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_04",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, dark gray suit, dark blue briefcase.\n<Subject 2> is the 62-year-old graying male judge from <Picture 2> with the deep, authoritative voice from <Audio 2>: white dress shirt, loosened dark tie.\n<Subject 3> is the senior High Court judge's office at night from <Picture 3>: dark wooden desk, green banker's lamp.\nsummary:\nIntern sets briefcase on desk corner explaining missing ten minutes, judge twitches mouth and taps judgment paper calling it his seventh.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> green-lamp chiaroscuro, locked axis with <Subject 2> on left and <Subject 1> on right, clean bottom frame.\n[Shot 1]\n00:00-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the right in <Subject 3> setting his dark blue briefcase onto the corner of the desk and looking straight toward <Subject 2> on the left while speaking calmly.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, firm tone:\n<d>\n[中文]\n退卷是因為少了十分鐘，不是因為老師。我只是不想讓有洞的東西送進法院。\n</d>\n[Shot 2]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the left in <Subject 3>, the corner of his mouth twitching faintly as his index finger taps the judgment document on the desk.\nDialogue:\n<Subject 2> (with the voice of <Audio 2>) says, speaking in a quiet, heavy tone:\n<d>\n[中文]\n這是我的第七份。\n</d>\noverall_soundscape:\nBriefcase resting softly on wood, finger tapping crisp paper, quiet room tone. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "退卷是因為少了十分鐘，不是因為老師。我只是不想讓有洞的東西送進法院。這是我的第七份。",
+      "ref_ids": [
+        "char_shen",
+        "char_professor",
+        "env_professor_office",
+        "audio_shen",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_05",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, wooden desk.\nsummary:\nClose-up of arson case header upholding death penalty, slow push-in as judge quietly details four file reviews and six deliberations.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert macro close-up of the case summary box on the judgment paper in <Subject 2>, showing visible on-screen text \"滅門縱火案\" and \"維持死刑\".\n[Shot 2]\n00:02-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Slow push-in on <Subject 1> on the left in <Subject 2>, lowering his voice almost to a whisper as he speaks intently toward the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a very low, heavy tone:\n<d>\n[中文]\n證據確鑿，沒有任何疑點。我看了卷宗四遍，合議庭評議了六次，鑑定報告換了三家醫院。\n</d>\noverall_soundscape:\nSoft paper rustle, very low measured voice in silent office, faint clock ticking. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "證據確鑿，沒有任何疑點。我看了卷宗四遍，合議庭評議了六次，鑑定報告換了三家醫院。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_06",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the 22-year-old cold-eyed male intern prosecutor from <Picture 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 3> is the senior High Court judge's office at night from <Picture 3>: green banker's lamp.\nsummary:\nContinuous orbiting over-the-shoulder shot sweeping judge from left to right of intern as judge speaks, arcing to intern's front reaction and settling into reverse over-the-shoulder.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> green-lamp lighting, smooth continuous orbiting camera movement, clean bottom frame.\n[Shot 1]\n00:00-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Over-the-shoulder medium shot from behind <Subject 2> in <Subject 3>, with <Subject 2>'s blurred dark gray suit shoulder in the foreground right and <Subject 1> positioned on the left side of <Subject 2> speaking in a hushed, tight voice; the camera begins a smooth continuous arc behind <Subject 2>, orbiting until <Subject 1> shifts across to the right side of <Subject 2>.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a hushed, grim tone:\n<d>\n[中文]\n沒有瑕疵，沒有冤獄的可能，他甚至在庭上笑著問被害人家屬『你們家的味道好不好聞』。\n</d>\n[Shot 2]\n00:04-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Continuing the smooth orbiting camera movement in <Subject 3>, now framed over <Subject 2>'s left shoulder with <Subject 1> on the right side of <Subject 2> still speaking quietly, as the camera keeps arcing around <Subject 2>'s side toward the front of <Subject 2>'s face.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a strained, quiet tone:\n<d>\n[中文]\n可每次落筆的時候，我都覺得自己在殺人。\n</d>\n[Shot 3]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. The continuous orbiting camera reaches a front close-up of <Subject 2> in <Subject 3>, his lips parting slightly as if to speak and then closing in silence, as the camera keeps arcing slightly further to bring <Subject 1>'s blurred white-shirted shoulder into the foreground edge, settling into an over-the-shoulder shot facing <Subject 2>.\noverall_soundscape:\nFaint fluorescent lamp buzz, quiet strained voice, heavy silence. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "沒有瑕疵，沒有冤獄的可能，他甚至在庭上笑著問被害人家屬『你們家的味道好不好聞』。可每次落筆的時候，我都覺得自己在殺人。",
+      "ref_ids": [
+        "char_professor",
+        "char_shen",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_07",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: white dress shirt, loosened dark tie.\n<Subject 2> is the 22-year-old cold-eyed male intern prosecutor from <Picture 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 3> is the senior High Court judge's office at night from <Picture 3>: bottom wooden drawer, green banker's lamp.\nsummary:\nJudge opens bottom drawer revealing six unsealed blank kraft envelopes, gestures intern to open one, intern draws out letter.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> green-lamp lighting, locked axis with <Subject 1> on left and <Subject 2> on right, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the left in <Subject 3> bending down to pull open the bottom wooden desk drawer.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. High-angle top-down shot into the open drawer in <Subject 3> showing six plain kraft paper envelopes stacked neatly together, with no stamps, no addresses, and unsealed flaps tucked loosely inside.\n[Shot 3]\n00:04-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium two-shot in <Subject 3> with <Subject 1> on the left gesturing toward the drawer and speaking to <Subject 2> on the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, flat tone:\n<d>\n[中文]\n打開看看。\n</d>\n[Shot 4]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2>'s hand pausing for a beat over the drawer in <Subject 3>, picking up the top kraft envelope, and sliding out the folded letter paper.\noverall_soundscape:\nWooden drawer sliding open, dead stillness, crisp rustle of folded letter paper pulled from kraft envelope. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "打開看看。",
+      "ref_ids": [
+        "char_professor",
+        "char_shen",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_08",
+      "prompt": "subject_definitions:\n<Subject 1> is the senior High Court judge's office at night from <Picture 1>: green banker's lamp illuminating handwritten letter paper.\nsummary:\nMacro tilt down handwritten fountain-pen letter as judge's voiceover reads opening lines to defendant's family.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 1> warm green-lamp light on off-white letter paper, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Insert close-up of handwritten fountain-pen calligraphy in vertical lines on off-white letter paper under the desk lamp of <Subject 1>, camera tilting slowly downward line by line as the judge's voice reads off-screen.\nDialogue:\nOff-screen voiceover (with the voice of <Audio 1>) says, speaking in a calm, solemn, measured tone:\n<d>\n[中文]\n親愛的被告家屬：我是判決你親人死刑的法官。我寫這封信，不是為了請求你的原諒，也不是為了告訴你法律是對的。\n</d>\noverall_soundscape:\nFaint clock ticking in quiet night office, deep solemn voiceover reading aloud. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "親愛的被告家屬：我是判決你親人死刑的法官。我寫這封信，不是為了請求你的原諒，也不是為了告訴你法律是對的。",
+      "ref_ids": [
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_09",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, open drawer with kraft envelopes.\nsummary:\nLetter tilt reaches closing wish as voiceover finishes, intern's fingers freeze and flip open beginnings of the other five letters.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, clean bottom frame.\n[Shot 1]\n00:00-00:07\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Continuation insert close-up tilting down to the bottom margin of the handwritten letter under the lamp of <Subject 2> as the judge's voiceover finishes reading.\nDialogue:\nOff-screen voiceover (with the voice of <Audio 1>) says, speaking in a quiet, trembling-free yet heavy tone:\n<d>\n[中文]\n我只是想讓你知道，在簽下那個名字的時候，我的手也在發抖。願你活著。\n</d>\n[Shot 2]\n00:07-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s fingers freezing on the letter in <Subject 2>, then quickly flipping through the opening lines of the other five kraft envelopes, each addressed to a different family.\noverall_soundscape:\nCrisp hurried paper flipping sounds in the silent office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "我只是想讓你知道，在簽下那個名字的時候，我的手也在發抖。願你活著。",
+      "ref_ids": [
+        "char_shen",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_10",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 1>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, open wooden drawer.\nsummary:\nIntern folds letter back neatly and asks with dry voice why judge writes them if the verdicts were right.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing left from screen right, clean bottom frame.\n[Shot 1]\n00:00-00:03\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s hands on the right in <Subject 2> folding the letter back along its original creases and slipping it back into the envelope.\n[Shot 2]\n00:03-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 2> looking toward the left, speaking in a dry, tight voice with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a dry, shaken tone:\n<d>\n[中文]\n這就是『負罪』？老師，你明明知道沒有判錯，為什麼還要寫這些？\n</d>\noverall_soundscape:\nSoft crease of paper folding, dry strained voice in silent office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "這就是『負罪』？老師，你明明知道沒有判錯，為什麼還要寫這些？",
+      "ref_ids": [
+        "char_shen",
+        "env_professor_office",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_11",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: half-closed wooden drawer, green banker's lamp.\nsummary:\nJudge pushes drawer halfway shut and critiques abolitionist academics who think erasing the death penalty cleans their hands.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp chiaroscuro, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium shot of <Subject 1> on the left in <Subject 2> pushing the bottom wooden drawer halfway closed without shutting it completely, looking toward the right as he speaks with sharp conviction.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a biting, resolute tone:\n<d>\n[中文]\n因為廢死的人說我們冷血。他們站在研討會的冷氣房裡，高談不殺人的國家有多文明、多優雅。他們以為只要把死刑從法條上劃掉，這雙手就乾淨了。\n</d>\noverall_soundscape:\nWooden drawer sliding halfway shut, sharp resonant voice in quiet night office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "因為廢死的人說我們冷血。他們站在研討會的冷氣房裡，高談不殺人的國家有多文明、多優雅。他們以為只要把死刑從法條上劃掉，這雙手就乾淨了。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_12",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: wooden desk, old law book, green banker's lamp.\nsummary:\nJudge pulls five curled annotated photocopy pages from an old book, slides them across desk telling intern to read them tonight.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up on the wooden desk in <Subject 2> as <Subject 1>'s hand pulls five dog-eared photocopied pages covered in red and blue handwritten annotations out from an old hardcover book and slides them across the desk.\n[Shot 2]\n00:04-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Medium close-up of <Subject 1> on the left in <Subject 2> looking toward the right as he speaks steadily.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a firm, instructive tone:\n<d>\n[中文]\n你那本《法益真實論》還沒讀完吧，今晚再看看這五頁。\n</d>\noverall_soundscape:\nDry pages sliding out of old hardcover book and across wood desk. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "你那本《法益真實論》還沒讀完吧，今晚再看看這五頁。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_13",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp.\nsummary:\nJudge stares directly at intern declaring a bloodless system is moral laundering protecting institutional prestige over grieving mothers.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp chiaroscuro, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Eye-level close-up of <Subject 1> on the left in <Subject 2> staring intently toward the right, speaking with quiet, piercing authority and clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a stern, piercing tone:\n<d>\n[中文]\n不沾血的體制只是道德洗錢。他們保護的是司法制度的名譽，不是那個在殯儀館裡哭到昏倒的母親。\n</d>\noverall_soundscape:\nDead quiet night office, steady ticking of wall clock beneath resonant voice. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 8,
+      "dialog": "不沾血的體制只是道德洗錢。他們保護的是司法制度的名譽，不是那個在殯儀館裡哭到昏倒的母親。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_14",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: stern deep-set eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, wooden desk.\nsummary:\nJudge warns the system rots when taking a life becomes effortless, cut to bold red handwriting on photocopied note.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 2> holding his steady gaze toward the right as he delivers the warning.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a grave, unwavering tone:\n<d>\n[中文]\n如果連法官都不再因為奪走一條命而發抖，這個制度就會徹底爛掉——不是因為它太殘忍，而是因為它變得太輕鬆了。\n</d>\n[Shot 2]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert macro close-up of the photocopied sheet on the desk in <Subject 2>, showing bold red fountain-pen handwriting as visible on-screen text \"冷血的是制度，不是人。所以人必須替制度流血。\".\noverall_soundscape:\nQuiet office stillness dropping into complete silence on the red ink note. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 8,
+      "dialog": "如果連法官都不再因為奪走一條命而發抖，這個制度就會徹底爛掉——不是因為它太殘忍，而是因為它變得太輕鬆了。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_15",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: tired yet gentle eyes, white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp.\nsummary:\nJudge softens his tone, reminding intern that prosecutors seek sentences while judges decide lives.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp chiaroscuro, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 2>, his expression softening slightly as he speaks quietly and evenly toward the right.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a softened, grave tone:\n<d>\n[中文]\n惟德，你現在當檢察官，覺得求刑很重、退卷很累。但你要記住——你求的是刑，我判的是命。\n</d>\noverall_soundscape:\nSoft wall-clock ticking, gentle yet heavy voice in silent office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 8,
+      "dialog": "惟德，你現在當檢察官，覺得求刑很重、退卷很累。但你要記住——你求的是刑，我判的是命。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_16",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: white dress shirt, loosened dark tie.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp.\nsummary:\nJudge explains prosecutors can go home to sleep after kicking the ball into court, whereas judges have no cushion beneath the pen.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp chiaroscuro, locked facing right from screen left, clean bottom frame.\n[Shot 1]\n00:00-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 2>, holding the quiet eye contact toward the right with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a quiet, sober tone:\n<d>\n[中文]\n檢察官把球踢進法庭之後，可以回家睡覺；法官不行。法官的筆尖底下沒有緩衝墊。\n</d>\noverall_soundscape:\nSteady mechanical clock ticking in silent office. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 8,
+      "dialog": "檢察官把球踢進法庭之後，可以回家睡覺；法官不行。法官的筆尖底下沒有緩衝墊。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_17",
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old cold-eyed male intern prosecutor from <Picture 1> with the calm, restrained young male voice from <Audio 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, judgment document with empty seal box.\nsummary:\nIntern's knuckles whiten staring at empty seal box recalling psychologist's warning, then looks up asking what he should do if he faces such a case.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, locked facing left from screen right, clean bottom frame.\n[Shot 1]\n00:00-00:05\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1>'s white-knuckled hand on the desk in <Subject 2>, eyes fixed on the blank seal box with lips closed as the female psychologist's memory voice echoes.\nDialogue:\nOff-screen memory voiceover (with the voice of <Audio 1>) says, speaking in an even, sober tone:\n<d>\n[中文]\n從今天開始，你的卷宗只會越來越重。\n</d>\n[Shot 2]\n00:05-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the right in <Subject 2> lifting his eyes toward the left, asking earnestly with clearly moving lips.\nDialogue:\n<Subject 1> (with the voice of <Audio 2>) says, speaking in a quiet, earnest tone:\n<d>\n[中文]\n老師，如果有一天，我必須面對這樣的案子——我該怎麼辦？\n</d>\noverall_soundscape:\nQuiet office room tone, faint wall clock ticking. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "從今天開始，你的卷宗只會越來越重。老師，如果有一天，我必須面對這樣的案子——我該怎麼辦？",
+      "ref_ids": [
+        "char_shen",
+        "env_professor_office",
+        "audio_lin_ruoxi",
+        "audio_shen"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_18",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1> with the deep, authoritative voice from <Audio 1>: white dress shirt, loosened dark tie, black fountain pen.\n<Subject 2> is the senior High Court judge's office at night from <Picture 2>: green banker's lamp, judgment document.\nsummary:\nJudge uncaps pen looking down at judgment telling him never to evade or grow used to it, rack focus onto death penalty words as clock stops.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 2> green-lamp lighting, clean bottom frame.\n[Shot 1]\n00:00-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 1> on the left in <Subject 2> uncapping his black fountain pen and gazing down at the judgment paper as he speaks.\nDialogue:\n<Subject 1> (with the voice of <Audio 1>) says, speaking in a calm, uncompromising tone:\n<d>\n[中文]\n不要逃避。也不要習慣。只要有一天你覺得寫下這兩個字很輕鬆，就把辭呈遞上去。\n</d>\n[Shot 2]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or captions. Insert macro close-up focusing sharply on the main verdict text on the judgment sheet under <Subject 2>, showing visible on-screen text \"死刑\".\noverall_soundscape:\nCrisp metallic click of fountain pen cap removed, wall-clock second hand stopping abruptly on the final verdict. All spoken lines are delivered in Taiwan-accented Standard Mandarin (台灣腔普通話), no Cantonese.",
+      "duration": 10,
+      "dialog": "不要逃避。也不要習慣。只要有一天你覺得寫下這兩個字很輕鬆，就把辭呈遞上去。",
+      "ref_ids": [
+        "char_professor",
+        "env_professor_office",
+        "audio_professor"
+      ],
+      "music_prompt": "",
+      "music_duration": 0
+    },
+    {
+      "id": "ch05_s13_shot_19",
+      "prompt": "subject_definitions:\n<Subject 1> is the 62-year-old graying male judge from <Picture 1>: graying hair, white dress shirt, loosened dark tie, black fountain pen.\n<Subject 2> is the 22-year-old cold-eyed male intern prosecutor from <Picture 2>: short neat black hair, dark gray suit, white dress shirt.\n<Subject 3> is the senior High Court judge's office at night from <Picture 3>: green banker's lamp, tall bookshelves, window overlooking highway taillights.\nsummary:\nPen nib signing paper, red highway taillights outside, intern watching judge's trembling hand, slow pull-back into shadow and black.\ndetailed_description:\n35mm realistic Taiwanese cinema style, matching <Picture 3> green-lamp chiaroscuro, slow pull-back into darkness, clean bottom frame.\n[Shot 1]\n00:00-00:02\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Extreme close-up of the black fountain pen nib touching down onto the judgment sheet in <Subject 3>, signing stroke by stroke.\n[Shot 2]\n00:02-00:04\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Wide shot looking out the office window of <Subject 3> at elevated highway traffic taillights streaming into a continuous red line in the dark.\n[Shot 3]\n00:04-00:06\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Close-up of <Subject 2> on the right in <Subject 3> watching the old judge's faintly trembling hand continue writing.\n[Shot 4]\n00:06-00:08\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Slow pull-back wide shot inside <Subject 3> as the tall bookshelves sink into darkness, leaving only <Subject 1> bent under the green desk lamp.\n[Shot 5]\n00:08-00:10\nAction: Clean, raw unedited film frame, completely free of any subtitles or overlays. Continued slow pull-back into deep shadow until the frame fades completely to black.\noverall_soundscape:\nOnly sharp fountain pen nib scratching paper, faint distant highway traffic hum, scratchy pen continuing, then wall-clock second hand ticking again as screen fades to black.",
+      "duration": 10,
+      "dialog": "",
+      "ref_ids": [
+        "char_professor",
+        "char_shen",
+        "env_professor_office"
+      ],
+      "music_prompt": "Solo low cello drone with sparse, heavy piano single notes, cold and deeply solemn, lingering into silence as the screen fades to black.",
+      "music_duration": 10
+    }
+  ]
+}

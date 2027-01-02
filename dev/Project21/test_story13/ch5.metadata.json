@@ -1,0 +1,45 @@
+{
+  "projectKey": "test_story13/ch5.json",
+  "name": "負罪者：審判之前 第五章：李正義的眼淚",
+  "description": "",
+  "updatedAt": "2027-01-02T03:44:34.536Z",
+  "selectedRefs": {},
+  "selectedVideos": {},
+  "ignoredVideos": [],
+  "flaggedShots": [
+    "ch05_s13_shot_16",
+    "ch05_s13_shot_15",
+    "ch05_s13_shot_13",
+    "ch05_s13_shot_14"
+  ],
+  "generation": {
+    "width": 416,
+    "height": 736,
+    "turbo": false,
+    "refModel": "",
+    "refTypes": [
+      "character",
+      "env",
+      "audio"
+    ]
+  },
+  "links": [],
+  "youtube": {
+    "title": "",
+    "description": "",
+    "playlist": "",
+    "privacy": "public"
+  },
+  "tiktok": {
+    "title": "",
+    "privacy": "SELF_ONLY",
+    "disableComment": false,
+    "disableDuet": false,
+    "disableStitch": false
+  },
+  "music": {
+    "volume": 0.35,
+    "duck": true,
+    "fade": 1.2
+  }
+}

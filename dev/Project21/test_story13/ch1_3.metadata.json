@@ -1,10 +1,12 @@
 {
   "projectKey": "test_story13/ch1_3.json",
-  "name": "負罪者 第一章：最後一課 三四",
+  "name": "負罪者：審判之前 第一章：最後一課 三四",
   "description": "",
-  "updatedAt": "2027-01-01T10:35:04.000Z",
+  "updatedAt": "2027-01-01T13:20:50.769Z",
   "selectedRefs": {},
-  "selectedVideos": {},
+  "selectedVideos": {
+    "shot_10": "_shot_10_00031_.mp4"
+  },
   "ignoredVideos": [],
   "flaggedShots": [],
   "generation": {
@@ -20,9 +22,9 @@
   },
   "links": [],
   "youtube": {
-    "title": "負罪者 第一章：最後一課 三四",
+    "title": "負罪者：審判之前 第一章：最後一課 三四",
     "description": "",
-    "playlist": "負罪者",
+    "playlist": "負罪者：審判之前",
     "privacy": "public"
   },
   "tiktok": {

@@ -1,9 +1,11 @@
 {
   "projectKey": "test_story13/ch1_2.json",
-  "name": "負罪者 第一章：最後一課 二",
+  "name": "負罪者：審判之前 第一章：最後一課 二",
   "description": "",
-  "updatedAt": "2027-01-01T10:34:31.978Z",
-  "selectedRefs": {},
+  "updatedAt": "2027-01-01T16:43:55.054Z",
+  "selectedRefs": {
+    "char_student_shen": "plate_00333_.png"
+  },
   "selectedVideos": {},
   "ignoredVideos": [],
   "flaggedShots": [],
@@ -22,7 +24,7 @@
   "youtube": {
     "title": "負罪者 第一章：最後一課 二",
     "description": "",
-    "playlist": "負罪者",
+    "playlist": "負罪者：審判之前",
     "privacy": "public"
   },
   "tiktok": {

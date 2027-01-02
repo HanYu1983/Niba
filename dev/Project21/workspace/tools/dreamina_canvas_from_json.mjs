@@ -13,6 +13,10 @@
  *      yet the upload is skipped and the image node is still created carrying the prompt.
  *   2. every character reference      -> element node (main = its image node, voice = its paired audio node)
  *   3. every shot                     -> video node (mode m2v) wired to those elements
+ *   3b. shots with music_prompt        -> audio node (mode music, prompt + music_duration written,
+ *                                         NOT run). Needs a model from `model ls --type audio` whose
+ *                                         mode is "music"; override with `--music-model <id>`.
+ *                                         `--no-music` skips this step.
  *   4. one timeline at the bottom      -> every shot video node as a visual clip, in story order
  *      NOTE: Dreamina refuses to build a timeline while a source node has no bound media
  *      (error 20049 source_node_has_no_output). Un-run shot nodes therefore leave the
@@ -55,6 +59,8 @@
  *   --pairs a=b,c=d          character->audio pairing override (default: auto by id suffix)
  *   --raw-prompt             keep shot prompts verbatim (no <Picture>/<Audio>/<Subject> rewriting)
  *   --shots id1,id2          only build these shots (refs/elements are still built)
+ *   --music-model <id>       audio model for music nodes (default: first mode=music model in `model ls --type audio`)
+ *   --no-music               do not create music nodes from shot.music_prompt / music_duration
  *   --no-timeline            do not create/update the timeline node
  *   --timeline-title <name>  timeline node title (default "<metadata name or json base> timeline")
  *   --dry-run                plan only; no canvas, no uploads, no writes to the service
@@ -118,7 +124,7 @@ function isMediaNotReady(e) {
 /** Put the timeline under everything that already exists on the canvas. */
 function timelinePosition(state) {
   let bottom = 0;
-  for (const group of [state.refs, state.elements, state.shots]) {
+  for (const group of [state.refs, state.elements, state.shots, state.music]) {
     for (const v of Object.values(group ?? {})) {
       if (v.layout && Number.isFinite(v.layout.y) && Number.isFinite(v.layout.height)) {
         bottom = Math.max(bottom, v.layout.y + v.layout.height);
@@ -286,6 +292,68 @@ function resolveOption(spec, flagName, wanted) {
   return { value: fallback, note: `${flagName} ${wanted} not allowed; using ${fallback} (allowed: ${flag.values.join(", ")})` };
 }
 
+// ---------------------------------------------------------------- music spec
+
+let audioModelsCache = null;
+
+/** Friendly names shown in the Dreamina UI -> CLI model ids. */
+const MUSIC_MODEL_ALIASES = new Map([
+  ["minimax music 3.0", "minimax_music_3"],
+  ["minimax music 3.0 by minimax", "minimax_music_3"],
+  ["minimax_music_3.0", "minimax_music_3"],
+  ["mureka v8", "mureka_v8"],
+  ["mureka v8 by mureka", "mureka_v8"]
+]);
+/** Tried when `model ls --type audio` exposes no mode=music model at all. */
+const MUSIC_MODEL_FALLBACKS = ["minimax_music_3", "mureka_v8"];
+
+function normalizeMusicModel(id) {
+  const raw = String(id).trim();
+  return MUSIC_MODEL_ALIASES.get(raw.toLowerCase()) ?? raw;
+}
+
+/**
+ * Music generation needs an audio model whose mode is "music".
+ * With `preferred` (--music-model) that id is used as-is; otherwise the first such model
+ * from `model ls --type audio` is picked, falling back to known music model ids when the
+ * catalog lists none (some CLI builds do not expose them yet).
+ */
+function loadMusicSpec(preferred) {
+  let items = [];
+  let catalogError = null;
+  try {
+    const data = audioModelsCache ?? (audioModelsCache = cli(["model", "ls", "--type", "audio"]));
+    items = data.items ?? [];
+  } catch (e) {
+    catalogError = e;
+  }
+  const findMusicMode = (id) => {
+    const item = items.find((it) => it.model === id || (it.aliases ?? []).includes(id));
+    return { item, spec: (item?.modes ?? []).find((m) => m.name === "music") ?? null };
+  };
+
+  if (preferred) {
+    const id = normalizeMusicModel(preferred);
+    const { item, spec } = findMusicMode(id);
+    return { model: item?.model ?? id, spec, catalogError, note: spec ? null : `${id} is not listed with mode=music in \`model ls --type audio\`; using it as given` };
+  }
+  if (catalogError) throw catalogError;
+  for (const it of items) {
+    const spec = (it.modes ?? []).find((m) => m.name === "music");
+    if (spec) return { model: it.model, spec, catalogError: null, note: null };
+  }
+  for (const id of MUSIC_MODEL_FALLBACKS) {
+    const { item, spec } = findMusicMode(id);
+    if (spec) return { model: item.model, spec, catalogError: null, note: null };
+  }
+  return {
+    model: MUSIC_MODEL_FALLBACKS[0],
+    spec: null,
+    catalogError: null,
+    note: `no mode=music model in \`model ls --type audio\`; falling back to ${MUSIC_MODEL_FALLBACKS[0]} (override with --music-model <id>)`
+  };
+}
+
 // ---------------------------------------------------------------- shot prompt
 
 function buildShotPlan(shot, ctx, opts = {}) {
@@ -419,14 +487,17 @@ function main() {
   const resolutionWanted = String(args.resolution ?? "480p");
   const onlyShots = listArg(args, "shots");
   const rawPrompt = boolArg(args, "raw-prompt", false);
+  const wantMusic = boolArg(args, "music", true);
+  const musicModelWanted = args["music-model"] && args["music-model"] !== true ? String(args["music-model"]) : null;
 
   const state = dryRun
-    ? { version: 1, refs: {}, elements: {}, shots: {} }
-    : readJson(stateFile, null) ?? { version: 1, refs: {}, elements: {}, shots: {} };
+    ? { version: 1, refs: {}, elements: {}, shots: {}, music: {} }
+    : readJson(stateFile, null) ?? { version: 1, refs: {}, elements: {}, shots: {}, music: {} };
   state.version = 1;
   state.refs ??= {};
   state.elements ??= {};
   state.shots ??= {};
+  state.music ??= {};
 
   const refById = new Map(story.references.map((r) => [r.id, r]));
 
@@ -499,6 +570,7 @@ function main() {
       for (const r of Object.values(state.refs)) ids.add(r.nodeId);
       for (const e of Object.values(state.elements)) ids.add(e.nodeId);
       for (const s of Object.values(state.shots)) ids.add(s.nodeId);
+      for (const m of Object.values(state.music)) ids.add(m.nodeId);
       if (state.timeline?.nodeId) ids.add(state.timeline.nodeId);
       ids.delete(undefined);
       if (ids.size) {
@@ -520,6 +592,7 @@ function main() {
           for (const [k, v] of Object.entries(state.shots)) {
             if (gone.has(v.nodeId) || (v.refs ?? []).some((r) => gone.has(r.nodeId))) delete state.shots[k];
           }
+          for (const [k, v] of Object.entries(state.music)) if (gone.has(v.nodeId)) delete state.music[k];
           if (state.timeline?.nodeId && gone.has(state.timeline.nodeId)) delete state.timeline;
           console.log(`[info] ${gone.size} cached node(s) disappeared from canvas; they will be recreated`);
           writeJson(stateFile, state);
@@ -535,6 +608,7 @@ function main() {
     refY: 0,
     elemY: 0,
     videoCount: 0,
+    musicY: 0,
     ref(mediaType) {
       const h = mediaType === "audio" ? 340 : 420;
       const pos = { x: 0, y: this.refY };
@@ -550,6 +624,11 @@ function main() {
       const i = this.videoCount++;
       const cols = 4;
       return { x: 980 + (i % cols) * 380, y: Math.floor(i / cols) * 660 };
+    },
+    music() {
+      const pos = { x: 2500, y: this.musicY };
+      this.musicY += 380;
+      return pos;
     }
   };
   for (const r of Object.values(state.refs)) {
@@ -559,6 +638,9 @@ function main() {
     if (e.layout) layout.elemY = Math.max(layout.elemY, e.layout.y + e.layout.height + 40);
   }
   layout.videoCount = Object.keys(state.shots).length;
+  for (const m of Object.values(state.music)) {
+    if (m.layout) layout.musicY = Math.max(layout.musicY, m.layout.y + m.layout.height + 40);
+  }
 
   // ---- 1) reference media -> resource -> image/audio node
   // env 參考圖：只建立 image node。有圖片就上傳成 resource 並附在 node 上，同時把 ref.prompt
@@ -868,6 +950,120 @@ function main() {
     });
   }
 
+  // ---- 3b) music: shots with music_prompt / music_duration -> audio node (mode music, not run)
+  const musicPlan = [];
+  if (wantMusic) {
+    const musicShots = story.shots.filter((shot) => {
+      if (onlyShots.length && !onlyShots.includes(shot.id)) return false;
+      const p = String(shot.music_prompt ?? "").trim();
+      const d = Number(shot.music_duration ?? 0);
+      return p.length > 0 || (Number.isFinite(d) && d > 0);
+    });
+    if (musicShots.length) {
+      let musicSpec = null;
+      try {
+        musicSpec = loadMusicSpec(musicModelWanted);
+      } catch (e) {
+        if (!dryRun) throw e;
+        console.warn(`[warn] cannot query audio models: ${e.message}`);
+      }
+      for (const shot of musicShots) {
+        const prompt = String(shot.music_prompt ?? "").trim();
+        const requestedDuration = Number(shot.music_duration ?? 0);
+        const warnings = [];
+        const title = `${shot.id} music`;
+
+        if (!prompt) {
+          warnings.push("music_prompt is empty; music node skipped");
+          musicPlan.push({ shotId: shot.id, title, nodeId: state.music[shot.id]?.nodeId ?? null, skipped: true, prompt, duration: requestedDuration, warnings });
+          continue;
+        }
+        if (!musicSpec) {
+          warnings.push("no audio model with mode=music in `model ls --type audio`; pass --music-model <id> to create music nodes");
+          musicPlan.push({ shotId: shot.id, title, nodeId: state.music[shot.id]?.nodeId ?? null, skipped: true, prompt, duration: requestedDuration, warnings });
+          continue;
+        }
+
+        const shotDur = Number(shot.duration ?? 0);
+        const wantedDur = requestedDuration > 0 ? requestedDuration : (shotDur > 0 ? shotDur : 30);
+        if (!(requestedDuration > 0)) warnings.push(`music_duration is 0/empty; using ${wantedDur}s`);
+        if (musicSpec.note) warnings.push(musicSpec.note);
+        const dur = musicSpec.spec ? resolveDuration(musicSpec.spec, wantedDur) : { seconds: wantedDur, note: null };
+        if (dur.note) warnings.push(dur.note);
+
+        let entry = state.music[shot.id];
+        const same = entry
+          && entry.title === title
+          && entry.prompt === prompt
+          && entry.duration === dur.seconds
+          && entry.model === musicSpec.model;
+
+        if (dryRun) {
+          musicPlan.push({ shotId: shot.id, title, nodeId: entry?.nodeId ?? "(create)", model: musicSpec.model, prompt, duration: dur.seconds, requestedDuration, warnings });
+          continue;
+        }
+
+        // --duration is intentionally not passed: minimax_music_3 rejects params.duration_ms
+        // ("The field params.duration_ms is not accepted by the current specification.").
+        // NOTE: CLI v1.5.2 still injects its own default (durationSeconds: 30) for mode=music.
+        const genArgs = ["--mode", "music", "--model", musicSpec.model, "--prompt", prompt];
+        if (entry && same) {
+          // already configured exactly like this
+        } else {
+          try {
+            if (entry) {
+              cli(["node", "edit", "audio", "--project-id", state.projectId, "--node-id", entry.nodeId, "--title", title, ...genArgs]);
+              entry = { ...entry, title, model: musicSpec.model, prompt, duration: dur.seconds, requestedDuration, warnings };
+              state.music[shot.id] = entry;
+              writeJson(stateFile, state);
+              console.log(`updated music node ${shot.id}: ${entry.nodeId}`);
+            } else {
+              const pos = layout.music();
+              const data = cli([
+                "node", "create", "audio",
+                "--project-id", state.projectId,
+                "--title", title,
+                ...genArgs,
+                "--x", String(pos.x), "--y", String(pos.y)
+              ]);
+              entry = {
+                nodeId: data.node.nodeId,
+                shotId: shot.id,
+                title,
+                model: musicSpec.model,
+                prompt,
+                duration: dur.seconds,
+                requestedDuration,
+                warnings,
+                layout: data.node.layout ?? null
+              };
+              state.music[shot.id] = entry;
+              writeJson(stateFile, state);
+              console.log(`created music node ${shot.id}: ${entry.nodeId} (${musicSpec.model}, ${dur.seconds}s)`);
+            }
+          } catch (e) {
+            // keep building the rest of the canvas even if the music model is refused
+            warnings.push(`music node failed: ${e.message}`);
+            console.warn(`[warn] music node ${shot.id} failed — ${e.message}`);
+            musicPlan.push({ shotId: shot.id, title, nodeId: entry?.nodeId ?? null, model: musicSpec.model, prompt, duration: dur.seconds, requestedDuration, skipped: true, warnings });
+            continue;
+          }
+        }
+
+        musicPlan.push({
+          shotId: shot.id,
+          title: entry.title,
+          nodeId: entry.nodeId,
+          model: entry.model,
+          prompt: entry.prompt,
+          duration: entry.duration,
+          requestedDuration,
+          warnings
+        });
+      }
+    }
+  }
+
   // ---- 4) timeline: every shot video node as a visual clip, in story order
   const wantTimeline = boolArg(args, "timeline", true);
   const timelineTitle = String(args["timeline-title"] ?? `${metadata.name ?? base} timeline`);
@@ -934,11 +1130,13 @@ function main() {
       envs: story.references.filter((r) => isEnvRef(r)).length,
       audios: story.references.filter((r) => kindOf(r) === "audio").length,
       elements: elementPlan.length,
-      shots: shotPlan.length
+      shots: shotPlan.length,
+      music: musicPlan.length
     },
     refs: refPlan,
     elements: elementPlan,
     shots: Object.fromEntries(shotPlan.map((s) => [s.id, s])),
+    music: musicPlan,
     timeline: timelinePlan
   };
 
@@ -963,6 +1161,14 @@ function main() {
     const refs = s.refs.map((r) => `${r.sourceId}->${r.nodeId}`).join(", ") || "none";
     lines.push(`  - ${s.id}: ${s.duration}s${modeTag}, refs: ${refs}${clamp}`);
     for (const w of s.warnings) lines.push(`      ! ${w}`);
+  }
+  if (musicPlan.length) {
+    lines.push(`music:  ${musicPlan.length} node(s)${dryRun ? " (planned)" : ""}`);
+    for (const m of musicPlan) {
+      const head = m.skipped ? "(skipped)" : `${m.nodeId} ${m.duration}s${m.model ? ` ${m.model}` : ""}`;
+      lines.push(`  - ${m.shotId}: ${head}`);
+      for (const w of m.warnings) lines.push(`      ! ${w}`);
+    }
   }
   if (timelinePlan) {
     const t = timelinePlan;
