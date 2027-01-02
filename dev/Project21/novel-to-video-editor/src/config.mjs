@@ -225,7 +225,9 @@ export async function loadConfig(overrides = {}) {
     String(tiktokSetting.tokenPath || DEFAULTS.tiktok.tokenPath),
   );
 
-  const toolsDir = path.resolve(packageRoot, String(merged.tools.dir || DEFAULTS.tools.dir));
+  // 支援 NVE_TOOLS_DIR，並把 Windows 風格的反斜線正規化，讓 Docker（Linux）容器內也能解析 tools 路徑。
+  const toolsDirSetting = String(process.env.NVE_TOOLS_DIR || merged.tools.dir || DEFAULTS.tools.dir).replace(/\\/g, '/');
+  const toolsDir = path.resolve(packageRoot, toolsDirSetting);
   const videoMode = String(merged.generation.video.mode || DEFAULTS.generation.video.mode).toLowerCase();
   if (videoMode !== 'r2v' && videoMode !== 't2v') {
     throw new Error(`config.generation.video.mode 必須是 r2v 或 t2v，收到：${merged.generation.video.mode}`);

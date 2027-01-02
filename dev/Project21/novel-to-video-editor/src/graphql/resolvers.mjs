@@ -972,9 +972,12 @@ export function createResolvers(config, videoJobs = null) {
         };
       }),
 
-      syncDurations: safe(async (_parent, { projectKey, rate, minDuration, dryRun = false }) => {
+      syncDurations: safe(async (_parent, { projectKey, rate, minDuration, dryRun = false, shotIds = [] }) => {
         const project = await loadProject(config, projectKey);
-        const result = await runSyncDurations(project, config, { rate, minDuration, dryRun });
+        const targetIds = (Array.isArray(shotIds) ? shotIds : [])
+          .map((id) => String(id ?? '').trim())
+          .filter(Boolean);
+        const result = await runSyncDurations(project, config, { rate, minDuration, dryRun, shotIds: targetIds });
         const summary = result.summary ?? {};
         const changed = Number(summary.changed ?? 0);
 
@@ -995,9 +998,10 @@ export function createResolvers(config, videoJobs = null) {
           : (await loadProject(config, projectKey)).data.shots;
 
         const total = Number(summary.new_total_sec);
+        const prefix = targetIds.length ? `分鏡 ${targetIds.join('、')}：` : '';
         const message = dryRun
-          ? `試算完成：${changed} 個分鏡需要調整${Number.isFinite(total) ? `，總時長 ${total}s` : ''}（未寫檔）`
-          : `已依台詞校正 ${changed} 個分鏡時長${Number.isFinite(total) ? `，總時長 ${total}s` : ''}`;
+          ? `${prefix}試算完成：${changed} 個分鏡需要調整${Number.isFinite(total) ? `，總時長 ${total}s` : ''}（未寫檔）`
+          : `${prefix}已依台詞校正 ${changed} 個分鏡時長${Number.isFinite(total) ? `，總時長 ${total}s` : ''}`;
 
         return {
           success: true,

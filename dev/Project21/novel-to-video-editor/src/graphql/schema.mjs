@@ -851,6 +851,7 @@ export const typeDefs = /* GraphQL */ `
 
     """
     依台詞字數重算每個分鏡的 duration（呼叫 set_durations_from_dialog）。
+    shotIds 有值時只重算指定分鏡，其餘分鏡維持原值。
     預設會改寫劇本 JSON；dryRun 只回報不寫檔。
     """
     syncDurations(
@@ -858,6 +859,7 @@ export const typeDefs = /* GraphQL */ `
       rate: Float
       minDuration: Float
       dryRun: Boolean = false
+      shotIds: [ID!]
     ): SyncDurationsResult!
 
     """

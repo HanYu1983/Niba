@@ -476,8 +476,8 @@ const Q_MERGE_TRANSITIONS = `
 `;
 
 const M_SYNC_DURATIONS = `
-  mutation SyncDurations($projectKey: ID!) {
-    syncDurations(projectKey: $projectKey) {
+  mutation SyncDurations($projectKey: ID!, $shotIds: [ID!]) {
+    syncDurations(projectKey: $projectKey, shotIds: $shotIds) {
       success projectKey message changed totalSeconds dryRun
       shots { id duration }
     }
@@ -2466,7 +2466,8 @@ function renderRefCard(reference, asset, metadata) {
 
 function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0, musicAsset = null) {
   const busy = isBusy(`video:${shot.id}`) || isBusy(`select:video:${shot.id}`) || isBusy(`ignore:${shot.id}`)
-    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`) || isBusy(`music:${shot.id}`) || isBusy(`preview:${shot.id}`);
+    || isBusy(`flag:${shot.id}`) || isBusy(`move:${shot.id}`) || isBusy(`music:${shot.id}`) || isBusy(`preview:${shot.id}`)
+    || isBusy(`duration:${shot.id}`) || isBusy('sync-durations');
   const files = asset?.files || [];
   const urls = asset?.urls || [];
   const selectedFile = asset?.selectedFile || null;
@@ -2584,6 +2585,9 @@ function renderShotCard(shot, asset, metadata, refAssetMap, index = 0, total = 0
             <span class="shot-block-meta">${shot.duration}s</span>
             ${editingVideo ? '' : `
               <div class="shot-block-actions">
+                <button type="button" class="btn ghost mini" data-action="sync-shot-duration" data-id="${esc(shot.id)}"
+                  title="依這個分鏡的台詞字數重算 duration（只改本分鏡，沒有台詞則維持原值）"
+                  ${busy ? 'disabled' : ''}>${isBusy(`duration:${shot.id}`) ? '校正中…' : '校正時長'}</button>
                 <button type="button" class="btn ghost mini" data-action="edit" data-kind="shot" data-id="${esc(shot.id)}"
                   title="編輯這個分鏡的影片 prompt / duration">編輯</button>
               </div>`}
@@ -3695,13 +3699,40 @@ async function syncDurations() {
   renderProject();
 
   try {
-    const data = await gql(M_SYNC_DURATIONS, { projectKey: state.project.key });
+    const data = await gql(M_SYNC_DURATIONS, { projectKey: state.project.key, shotIds: null });
     showToast(data.syncDurations.message || '已校正時長', 'ok');
     await refreshProject();
   } catch (error) {
     showToast(error.message, 'error');
   } finally {
     state.busy.delete('sync-durations');
+    renderProject();
+  }
+}
+
+/** 只重算單一分鏡的 duration（依台詞字數），其餘分鏡維持原值。 */
+async function syncShotDuration(shotId) {
+  if (!state.project || isBusy(`duration:${shotId}`) || isBusy('sync-durations')) return;
+  const busyKey = `duration:${shotId}`;
+  state.busy.add(busyKey);
+  renderProject();
+
+  try {
+    const data = await gql(M_SYNC_DURATIONS, { projectKey: state.project.key, shotIds: [shotId] });
+    const result = data.syncDurations;
+    showToast(result.message || `已校正 ${shotId} 時長`, 'ok');
+    if (result.shots?.length) {
+      // 用後端回傳的實際寫入值就地更新，避免多一次整份專案查詢。
+      const durations = new Map(result.shots.map((shot) => [shot.id, shot.duration]));
+      state.project.data.shots = state.project.data.shots.map((shot) => (
+        durations.has(shot.id) ? { ...shot, duration: durations.get(shot.id) } : shot
+      ));
+    }
+    await refreshProject({ keepMerge: true });
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.busy.delete(busyKey);
     renderProject();
   }
 }
@@ -4931,6 +4962,7 @@ projectView.addEventListener('click', (event) => {
   else if (action === 'clear-project-links') clearProjectLinks();
   else if (action === 'sync-project-link') syncProjectLink(button.dataset.target);
   else if (action === 'sync-durations') syncDurations();
+  else if (action === 'sync-shot-duration') syncShotDuration(id);
   else if (action === 'switch-tab') {
     const tab = button.dataset.tab;
     if (!TABS.includes(tab) || tab === state.tab) return;

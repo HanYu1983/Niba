@@ -1,0 +1,40 @@
+services:
+  # 小說轉視頻編輯器（Node.js + GraphQL + 靜態資源）
+  novel-editor:
+    build:
+      context: .
+      dockerfile: Dockerfile.novel
+    container_name: novel-to-video-editor
+    working_dir: /project/novel-to-video-editor
+    command: ["node", "src/index.mjs"]
+    environment:
+      NVE_ROOT_DIR: /project
+      NVE_HOST: 0.0.0.0
+      NVE_PORT: "4000"
+      NVE_TOOLS_DIR: ../workspace/tools
+    volumes:
+      # 掛載整個 Project21，讓 rootDir 掃描與 workspace/tools 路徑與主機一致
+      - ..:/project
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+  # Lojban to Prompt 編輯器（靜態站）
+  lojban-editor:
+    image: nginx:1.25
+    container_name: lojban-to-prompt-editor
+    volumes:
+      - ../lojban-to-prompt-editor/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../lojban-to-prompt-editor/public:/han/public:ro
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+  # 開發用：編譯 Elm
+  # docker compose run --rm elm make src/Main.elm --optimize --output=public/elm.js
+  elm:
+    image: codesimple/elm:0.19
+    profiles: ["tools"]
+    working_dir: /han
+    volumes:
+      - ../lojban-to-prompt-editor:/han
